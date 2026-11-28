@@ -122,7 +122,7 @@ async function eventsDay(day) {
   const dir = tmp();
   const { feed } = await withClock(now, () => runEventsJob({
     fetch: replay(names(list)), now: now.getTime(), dataDir: join(dir, 'data'), failuresDir: join(dir, 'failures'),
-    config: { ...config, sources: config.sources.filter((s) => ids.has(s.id)) }, regions, env: {}, log: () => {},
+    config: { ...config, sources: config.sources.filter((s) => ids.has(s.id)) }, regions, env: {}, log: () => {}, marketsPerRun: Infinity, // every city, as the recording asked
   }));
   for (const s of feed.sources.filter((x) => x.id !== 'weekly-markets')) assert.ok(s.ok, `${s.id}: ${s.error}`);
   // Overpass often answers only some regions (its mirrors time out): the read finds what the recording had.
