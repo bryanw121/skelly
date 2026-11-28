@@ -13,7 +13,7 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 
 ## Dallas–Fort Worth, TX
 
-10 venues with sessions: 8 read directly or bookable, 2 second-hand only.
+9 venues with sessions: 7 read directly or bookable, 2 second-hand only.
 
 | Venue | City | Sport | Sessions | Seen via | Pin |
 |---|---|---|---|---|---|
