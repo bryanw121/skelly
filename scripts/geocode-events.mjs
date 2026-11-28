@@ -8,5 +8,6 @@
 //   node scripts/geocode-events.mjs          fill in what's missing and write the files
 //   node scripts/geocode-events.mjs --dry    print what it would set, write nothing
 import { runGeocodeEvents } from '../lib/geocode-events-job.js';
+import { withCrawl } from '../lib/crawl-run.js';
 
-await runGeocodeEvents({ dry: process.argv.includes('--dry') });
+await withCrawl('geocode', () => runGeocodeEvents({ dry: process.argv.includes('--dry') }));

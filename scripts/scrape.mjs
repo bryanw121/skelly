@@ -17,6 +17,7 @@ import { ADAPTERS, activeSources, loadSources } from '../lib/registry.js';
 import { planSources, runScrape, scrapePaths } from '../lib/pipeline.js';
 import { persistRun } from '../lib/db.js';
 import { withOffsite } from '../lib/offsite.js';
+import { withCrawl } from '../lib/crawl-run.js';
 
 loadEnv();
 
@@ -41,7 +42,8 @@ if (args.includes('--plan')) {
 const startedAt = new Date();
 mkdirSync(repoPath('scrape-failures'), { recursive: true });
 writeFileSync(repoPath('scrape-failures/database.md'), '');
-const result = await runScrape({ sources, manuals, force, summaryFile: process.env.GITHUB_STEP_SUMMARY });
+// Inside a crawl session: each site's gap and budget (config/hosts.json), backoff, and stats (#231).
+const result = await withCrawl('scrape', () => runScrape({ sources, manuals, force, summaryFile: process.env.GITHUB_STEP_SUMMARY }));
 await persistRun({
   url: process.env.DATABASE_URL,
   result,
