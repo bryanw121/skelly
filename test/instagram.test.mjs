@@ -161,3 +161,28 @@ test('tryAccountsTable: readable with events, unreadable, and not asked after a 
   assert.match(md, /@later \| not asked/);
   assert.match(md, /Stopped: Instagram API/);
 });
+
+test('usagePct and inMuseWindow: Meta\'s usage headers, and the morning hours left to Muse (#231)', async () => {
+  const { usagePct, inMuseWindow } = await import('../lib/instagram.js');
+  assert.equal(usagePct({ 'x-app-usage': '{"call_count":12,"total_cputime":3,"total_time":40}' }), 40);
+  assert.equal(usagePct({ 'x-business-use-case-usage': '{"123":[{"type":"instagram","call_count":75,"total_time":5}]}' }), 75);
+  assert.equal(usagePct({ 'x-app-usage': 'nonsense' }), null);
+  assert.equal(usagePct({}), null);
+  assert.equal(usagePct(undefined), null);
+  assert.equal(inMuseWindow(Date.parse('2026-11-28T15:00:00Z')), true, '9:00 in Texas');
+  assert.equal(inMuseWindow(Date.parse('2026-11-28T14:29:00Z')), false, '8:29');
+  assert.equal(inMuseWindow(Date.parse('2026-11-28T16:00:00Z')), false, '10:00 is after it');
+  assert.equal(inMuseWindow(Date.parse('2026-07-01T13:45:00Z')), true, '8:45 in summer time');
+});
+
+test('readInstagram stops once Meta says 70% of the hour is used, keeping what it read', async () => {
+  const calls = [];
+  const get = async (url) => {
+    calls.push(url);
+    const h = decodeURIComponent(url).match(/username\(([^)]+)\)/)[1];
+    return { ok: true, status: 200, text: answer(h, [post({ permalink: `https://www.instagram.com/p/${h}/` })]), headers: { 'x-app-usage': JSON.stringify({ call_count: calls.length === 2 ? 71 : 10 }) } };
+  };
+  const r = await readInstagram({ accounts: [{ handle: 'a' }, { handle: 'b' }, { handle: 'c' }] }, { get, today: TODAY, igUserId: '1', token: 'T' });
+  assert.deepEqual([r.ok, r.limited, r.usage, r.read, r.events.length, calls.length], [true, true, 71, ['a', 'b'], 2, 2]);
+  assert.match(r.error, /71% used: stopped after 2 account/);
+});
