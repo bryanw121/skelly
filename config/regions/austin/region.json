@@ -3,9 +3,23 @@
   "id": "austin",
   "name": "Austin, TX",
   "timezone": "America/Chicago",
-  "center": [
-    30.2672,
-    -97.7431
+  "center": [30.2672, -97.7431],
+  "radiusKm": 60,
+  "towns": [
+    {"name": "Austin", "center": [30.2672, -97.7431]},
+    {"name": "Round Rock", "center": [30.5083, -97.6789]},
+    {"name": "Cedar Park", "center": [30.5052, -97.8203]},
+    {"name": "Georgetown", "center": [30.6333, -97.6779]},
+    {"name": "Pflugerville", "center": [30.4394, -97.62]},
+    {"name": "Leander", "center": [30.5788, -97.8531]},
+    {"name": "San Marcos", "center": [29.8833, -97.9414]},
+    {"name": "Kyle", "center": [29.9888, -97.8772]},
+    {"name": "Buda", "center": [30.0852, -97.8403]},
+    {"name": "Lakeway", "center": [30.3638, -97.9795]},
+    {"name": "Bee Cave", "center": [30.3085, -97.9447]},
+    {"name": "Manor", "center": [30.3408, -97.5569]},
+    {"name": "Hutto", "center": [30.5427, -97.5467]},
+    {"name": "Dripping Springs", "center": [30.1902, -98.0867]}
   ],
-  "radiusKm": 60
+  "_towns": "Towns for the map (#239): the town someone is in (\"Near you · Plano\") and, zoomed out, one bubble per town. Centers are the towns' downtowns."
 }

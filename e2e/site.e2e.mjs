@@ -1643,6 +1643,44 @@ test('site: one map for every city: the other cities are bubbles, tapping or mov
   assert.deepEqual(pageErrors, []);
 });
 
+test('site: near you (#239): the map opens around the viewer with "Near you · Plano"; All of the city; zoomed out, one bubble per town', async () => {
+  const TOWNS = [{ name: 'Plano', center: [33.02, -96.7] }, { name: 'Frisco', center: [33.15, -96.82] }, { name: 'Fort Worth', center: [32.76, -97.33] }];
+  const INDEX = { generatedAt: SCHEDULE.generatedAt, regions: [
+    { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] },
+    { id: 'dallas', name: 'Dallas–Fort Worth, TX', timezone: 'America/Chicago', center: [32.8, -96.95], sports: ['volleyball'], towns: TOWNS },
+  ] };
+  const MAPS = { source: 'x', overview: { file: 'overview.pmtiles', bbox: [-98.7, 29.5, -96.1, 33.6], maxzoom: 8 }, maps: [...MAPS_AUSTIN.maps, { region: 'dallas', bbox: [-97.5, 32.5, -96.5, 33.3], maxzoom: 14 }] };
+  const venue = (id, name, lat, lng) => ({ id, name, city: name, lat, lng });
+  const sess = (id, venueId, venueName) => ({ ...SCHEDULE.sessions[0], id, date: TODAY, start: '18:00', end: '20:00', title: `Open gym ${id}`, venueId, venue: venueName, levelTag: 'all', sport: 'volleyball', region: 'dallas' });
+  const dallas = structuredClone(SCHEDULE); dallas.region = { id: 'dallas', name: 'Dallas–Fort Worth, TX', timezone: 'America/Chicago' };
+  dallas.venues = [venue('plano', 'Plano Gym', 33.03, -96.71), venue('plano2', 'East Plano Gym', 33.01, -96.66), venue('frisco', 'Frisco Gym', 33.15, -96.82), venue('fw', 'Fort Worth Gym', 32.75, -97.33)];
+  dallas.sessions = [sess('p', 'plano', 'Plano Gym'), sess('p2', 'plano2', 'East Plano Gym'), sess('f', 'frisco', 'Frisco Gym'), sess('w', 'fw', 'Fort Worth Gym')];
+  await open({ index: INDEX, regions: { austin: austinSched(), dallas }, maps: MAPS, url: '/?region=dallas&view=openplay', geolocation: { latitude: 33.02, longitude: -96.7 } });
+  await page.locator('#nearest').click(); // 📍: the viewer is in Plano
+  await page.waitForFunction(() => document.querySelector('#nearest').getAttribute('aria-pressed') === 'true');
+  await page.locator('#layout [data-layout="map"]').click();
+  await page.locator('#map .pin:not(.city)').first().waitFor({ state: 'attached' });
+  const near = page.locator('#mapNear');
+  await near.locator('.mn-you').waitFor();
+  assert.deepEqual(await near.locator('button').allTextContents(), ['Near you · Plano', 'All of Dallas–Fort Worth']);
+  const inView = () => page.evaluate(() => { const b = window.__schelaggMap.getBounds(); return { plano: b.contains([-96.7, 33.02]), fortWorth: b.contains([-97.33, 32.75]) }; });
+  assert.deepEqual(await inView(), { plano: true, fortWorth: false }, 'opens around the viewer, not on all of DFW');
+  await near.locator('.mn-all').click();
+  await page.waitForFunction(() => window.__schelaggMap.getBounds().contains([-97.33, 32.75]));
+  // Zoomed out past the city's detail: one bubble per town, the viewer's in its own colour; the pins step aside.
+  await page.evaluate(() => { const m = window.__schelaggMap; m.jumpTo({ center: [-96.95, 32.9], zoom: 8.6 }); m.fire('zoomend'); });
+  await page.locator('#map .pin.town').first().waitFor({ state: 'attached' });
+  const towns = await page.locator('#map .pin.town').evaluateAll((els) => els.map((e) => [e.dataset.town, e.querySelector('span').textContent, e.classList.contains('you-town')]));
+  assert.deepEqual(towns, [['Plano', '2 places', true], ['Fort Worth', '1 place', false], ['Frisco', '1 place', false]]);
+  assert.equal(await page.locator('#map .pin:not(.city)').first().isVisible(), false);
+  // Tapping a town zooms to it, and the pins come back.
+  await page.locator('#map .pin.town[data-town="Frisco"]').dispatchEvent('click');
+  await page.waitForFunction(() => window.__schelaggMap.getZoom() > 11);
+  await page.evaluate(() => window.__schelaggMap.fire('zoomend'));
+  assert.equal(await page.locator('#map .pin.town').count(), 0);
+  assert.deepEqual(pageErrors, []);
+});
+
 test('site: without the overview file the map is one city at a time, as before (no bubbles)', async () => {
   await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map', waitFor: '#map .pin' });
   await page.waitForFunction(() => window.__schelaggMap?.getStyle?.()?.sources?.osm); // the style arrives a moment after the map

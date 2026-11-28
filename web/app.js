@@ -20,6 +20,7 @@ import { drawEventsList } from './components/EventsList.tsx';
 import { drawSessionsList } from './components/SessionsList.tsx';
 import { drawPrograms } from './components/ProgramsList.tsx';
 import { drawMapPanel, drawPlaceSheet } from './components/MapPanel.tsx';
+import { createMap } from './map/view.ts';
 import { drawActs, drawAddFor, drawAddResult, drawCalErrors, drawCalOpts, drawCalPick, drawCityOptions, drawFooter } from './components/Sheets.tsx';
 import { drawBookingRows, drawCourts, drawSourceList, drawSubscribe, drawVenueCalendars } from './components/SportsPanels.tsx';
 import { drawDays, drawEventsCount, drawHosts, drawLayoutButton, drawLevelOptions, drawModes, drawPillLabel, drawSportOptions, drawTopicChips } from './components/Controls.tsx';
@@ -285,6 +286,25 @@ if (SPORTS[urlSport] && urlSport !== state.sport) { state.sport = urlSport; stat
 // open on the map) and ?event= (one event in the Events list, scrolled to and opened).
 { const i = WEEK.indexOf(params.get('day')); if (i > 0) state.di = i; }
 if (params.get('court') && tabsOf(state.sport)[params.get('court')]) state.tab = params.get('court');
+// The map itself (MapLibre, pins, city and town bubbles, Near you) is web/map/view.ts; what goes
+// on it and what its panels say is decided here.
+const MAPS = `${PAGES}maps/`;
+let maps = null; // maps.json: which regions have a map
+let mapPick = null; // the venue whose day is shown under the map
+const map = createMap({
+  maps: () => maps, region: () => region, regions: () => index?.regions ?? [], here: () => here,
+  pick: () => mapPick, setPick: (id) => { mapPick = id; }, save: () => save(), syncUrl: () => syncUrl(),
+  viewKey: () => (state.section === 'events' ? `${region.id}|events|all` : `${region.id}|${state.sport}|${state.view}|${state.di}|${state.tab}`),
+  isEvents: () => state.section === 'events', isBooking: () => state.view === 'booking', cityCount: (r) => cityCount(r),
+  hasPlaces: (id) => state.section !== 'events' || (events ? eventsForRegion(events, id) : []).some((ev) => (ev.endDate ?? ev.startDate) >= NOW.iso),
+  chooseRegion: (id, o) => chooseRegion(id, o), pinVisual: (p) => eventVisual(p.lead, 24, p),
+  drawPick: (places) => {
+    for (const r of $('mapPanel').querySelectorAll('.place-row')) { const on = r.dataset.pin === mapPick; r.classList.toggle('on', on); r.setAttribute('aria-pressed', String(on)); }
+    renderPlaceSheet(places, WEEK[state.di]);
+  },
+  failed: () => $('mapPanel').insertAdjacentHTML('afterbegin', '<p class="note">The map could not load. Switch to List.</p>'),
+}, PAGES);
+const mapReady = map.ready;
 let urlPlace = params.get('layout') === 'map' ? params.get('place') : null;
 let urlEvent = state.section === 'events' ? params.get('event') : null;
 let evLink = null; // the event whose details are open: what ?event= says
@@ -1428,7 +1448,7 @@ function renderFiltersSummary() {
   b.setAttribute('aria-expanded', String(filtersOpen));
   b.setAttribute('aria-label', `${parts.join(', ')}. ${filtersOpen ? 'Hide' : 'Change'} day and filters`);
 }
-$('filtersSummary').addEventListener('click', () => { filtersOpen = !filtersOpen; renderFiltersSummary(); fitHeader(); mapView?.resize(); });
+$('filtersSummary').addEventListener('click', () => { filtersOpen = !filtersOpen; renderFiltersSummary(); fitHeader(); map.resize(); });
 function fitHeader() { document.documentElement.style.setProperty('--hdr', `${document.querySelector('header').offsetHeight}px`); }
 addEventListener('resize', fitHeader);
 /** A failed load: show its error in the list, not a map of the last region. */
@@ -1444,16 +1464,6 @@ const unfold = () => {
 // directions. The map (public/maps/<region>.pmtiles, cut by scripts/build-maps.mjs) and its libraries
 // (public/vendor/map) load only when someone opens Map. Without WebGL or a map for the region, the
 // Map button doesn't appear and the list stays.
-const MAPS = `${PAGES}maps/`;
-const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
-let maps = null; // maps.json: which regions have a map
-let mapPick = null; // the venue whose day is shown under the map
-let mapView = null, mapMarkers = [], mapKey = '', mapLibs = null, youMarker = null;
-let mapRegion = null, mapDriven = false, cityMarkers = [];
-const DETAIL_ZOOM = 9; // the city's detailed map draws from here up; the overview below it
-const FAR_ZOOM = 7.8; // under this the current city's pins fold into its bubble, like the other cities'
-/** A region's own bounds with room to pan a pin clear of the place sheet (the map before the overview). */
-const regionBounds = (box) => [[box[0] - (box[2] - box[0]) * 0.6, box[1] - (box[3] - box[1]) * 0.75], [box[2] + (box[2] - box[0]) * 0.6, box[3] + (box[3] - box[1]) * 0.75]];
 const occCache = new Map(); // region id → its occurrences.json (for the other cities' bubbles)
 /** How much is on in a region for what the map is showing: { n, label } or null when unknown. */
 function cityCount(r) {
@@ -1461,68 +1471,13 @@ function cityCount(r) {
   if (state.view !== 'openplay') return null;
   const occ = occCache.get(r.id);
   if (!occ) {
-    if (!occCache.has(r.id)) { occCache.set(r.id, null); getJson(`${DATA}regions/${r.id}/occurrences.json`).then((d) => { occCache.set(r.id, d); renderCities(); }, () => {}); }
+    if (!occCache.has(r.id)) { occCache.set(r.id, null); getJson(`${DATA}regions/${r.id}/occurrences.json`).then((d) => { occCache.set(r.id, d); map.cities(); }, () => {}); }
     return null;
   }
   const iso = WEEK[state.di], day = new Intl.DateTimeFormat('en-CA', { timeZone: r.timezone ?? TZ });
   const n = occ.occurrences.filter((o) => o.sport === state.sport && !o.canceled && day.format(new Date(o.starts_at)) === iso).length;
   return { n, label: `${n} open play${n === 1 ? '' : 's'} ${state.di === 0 ? 'today' : fmtDate(iso, { weekday: 'short' })}` };
 }
-/**
- * One bubble per city on the one map: every other city always (tap it to go there), and the
- * current city too once the map is zoomed far out (its pins fold into it). A city with nothing
- * on for this view is a plain name.
- */
-function renderCities() {
-  for (const m of cityMarkers) m.remove();
-  cityMarkers = [];
-  if (!mapView || !maps?.overview || $('mapCard').hidden) return;
-  const far = mapView.getZoom() < FAR_ZOOM;
-  $('map').classList.toggle('far', far);
-  for (const r of index?.regions ?? []) {
-    if (!r.center || !maps.maps.some((m) => m.region === r.id) || (r.id === region.id && !far)) continue;
-    const c = cityCount(r), name = r.name.replace(/,\s*[A-Z]{2}$/, '');
-    // Events has nothing to show in a city without a feed: a plain name there, not a button.
-    const dead = state.section === 'events' && !c?.n;
-    const el = document.createElement(dead ? 'div' : 'button');
-    Object.assign(el, dead ? {} : { type: 'button' }, { className: `pin city${c && !c.n ? ' quiet' : ''}` });
-    if (!dead) el.dataset.city = r.id;
-    el.innerHTML = `<b>${esc(name)}</b>${c?.n ? `<span>${esc(c.label)}</span>` : ''}`;
-    if (!dead) el.setAttribute('aria-label', `${name}${c ? `: ${c.label}` : ''}. Show this city.`);
-    cityMarkers.push(new window.maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([r.center[1], r.center[0]]).addTo(mapView));
-  }
-}
-/** The map was moved onto another city (zoomed in enough to mean it): that city becomes the current one, without moving the map. */
-function followMap(e) {
-  if (!maps?.overview || !e?.originalEvent || mapView.getZoom() < 8) return;
-  const c = mapView.getCenter();
-  const has = (id) => state.section !== 'events' || (events ? eventsForRegion(events, id) : []).some((ev) => (ev.endDate ?? ev.startDate) >= NOW.iso);
-  const hit = maps.maps.find((m) => m.region !== region.id && has(m.region) && c.lng >= m.bbox[0] && c.lng <= m.bbox[2] && c.lat >= m.bbox[1] && c.lat <= m.bbox[3] && index?.regions?.some((r) => r.id === m.region));
-  if (hit) { mapDriven = true; mapPick = null; chooseRegion(hit.region, { keepDay: true }); }
-}
-let shownPick = null; // the pick the place sheet was last drawn for (to move the map once per pick)
-const mapReady = () => webgl && !!region && !!maps?.maps?.some((m) => m.region === region.id);
-
-/**
- * "Loading map…" over the map while its code or tiles download. It waits a moment before showing,
- * so a quick load (tiles already on the phone) doesn't flash it.
- */
-let mapBusyTimer = null;
-function mapBusy(on) {
-  const el = $('mapLoading');
-  if (!on) { clearTimeout(mapBusyTimer); mapBusyTimer = null; el.hidden = true; return; }
-  if (mapView?.loaded?.() && mapView.areTilesLoaded?.()) return;
-  if (!mapBusyTimer && el.hidden) mapBusyTimer = setTimeout(() => { mapBusyTimer = null; el.hidden = false; }, 250);
-}
-function loadMapLibs() {
-  const add = (tag, attrs) => new Promise((ok, fail) => { const el = Object.assign(document.createElement(tag), attrs); el.onload = ok; el.onerror = () => fail(new Error(`${attrs.src || attrs.href} did not load`)); document.head.append(el); });
-  mapLibs ??= Promise.all([
-    add('link', { rel: 'stylesheet', href: 'vendor/map/maplibre-gl.css' }),
-    add('script', { src: 'vendor/map/maplibre-gl.js' }).then(() => add('script', { src: 'vendor/map/pmtiles.js' })).then(() => add('script', { src: 'vendor/map/basemaps.js' })),
-  ]);
-  return mapLibs;
-}
-
 /**
  * A place's name for a map pin: the venue's own `short` name if it has one, else its name without a
  * leading "Austin", with "(Georgetown)" as plain words and "Recreation Center" as "Rec Center".
@@ -1667,97 +1622,8 @@ function renderPlaceSheet(places, iso) {
   drawPlaceSheet(s, { id: p.id, name: p.short || p.name, panel: mapPanel(places, iso, p.id) });
   if (!was) s.focus({ preventScroll: true });
 }
-const closePlace = () => { if (mapPick) { mapPick = null; save(); showPick(); } };
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mapPick && !document.querySelector('dialog.sheet[open]')) closePlace(); });
-// Swipe the sheet down by its handle or header to close it.
-{
-  let y0 = null;
-  const sheet = $('placeSheet');
-  sheet.addEventListener('pointerdown', (e) => { if (e.target.closest('.ps-grab, .g-venue') && !matchMedia('(min-width: 760px)').matches) y0 = e.clientY; });
-  sheet.addEventListener('pointermove', (e) => { if (y0 != null && e.clientY - y0 > 0) sheet.style.transform = `translateY(${e.clientY - y0}px)`; });
-  const end = (e) => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; sheet.style.transform = ''; if (dy > 70) closePlace(); };
-  sheet.addEventListener('pointerup', end); sheet.addEventListener('pointercancel', () => { y0 = null; sheet.style.transform = ''; });
-}
-
-/** Hide the labels of pins that would sit on top of another (the busier place keeps its label). */
-function declutter() {
-  // Pins that would sit on top of each other fold into the one kept there, which shows "+N more";
-  // tapping it zooms in on the group. The picked place and the most useful pins are kept first.
-  const kept = [];
-  for (const m of mapMarkers) { m.el.hidden = false; m.el.querySelector('.more')?.remove(); delete m.el.dataset.group; }
-  for (const m of [...mapMarkers].sort((a, b) => (b.p.id === mapPick) - (a.p.id === mapPick) || !!(a.p.done || a.p.full) - !!(b.p.done || b.p.full) || b.p.sessions.length - a.p.sessions.length)) {
-    const r = m.el.getBoundingClientRect();
-    const k = kept.find((x) => r.left < x.r.right + 4 && r.right > x.r.left - 4 && r.top < x.r.bottom + 4 && r.bottom > x.r.top - 4);
-    if (k && m.p.id !== mapPick) { k.group.push(m.p); m.el.hidden = true; } else kept.push({ m, r, group: [] });
-  }
-  for (const { m, group } of kept) {
-    if (!group.length) continue;
-    m.el.dataset.group = [m.p, ...group].map((p) => p.id).join(',');
-    (m.el.querySelector('.pin-t') ?? m.el).insertAdjacentHTML('beforeend', `<i class="more">+${group.length} more</i>`);
-    m.el.setAttribute('aria-label', `${m.p.aria}. ${group.length} more here: ${group.map((p) => p.name).join(', ')}. Tap to zoom in.`);
-  }
-}
-
-/**
- * Bring the picked pin into the part of the map the place sheet leaves free (above it on a
- * phone, right of it on a computer). A pin already in sight there doesn't move the map at all;
- * otherwise the map pans, and zooms in only when its bounds wouldn't let it pan far enough —
- * a zoom loads new map tiles, which is the slow part on a phone.
- */
-function revealPick() {
-  const hidden = () => {
-    const m = mapMarkers.find((x) => x.p.id === mapPick);
-    if (!m || !mapView) return null;
-    const map = $('map').getBoundingClientRect(), sh = $('placeSheet').getBoundingClientRect(), pin = m.el.getBoundingClientRect();
-    const docked = matchMedia('(min-width: 760px)').matches;
-    const free = docked ? { left: sh.right + 8, right: map.right - 8, top: map.top + 8, bottom: map.bottom - 8 } : { left: map.left + 8, right: map.right - 8, top: map.top + 8, bottom: sh.top - 8 };
-    if (pin.left >= free.left && pin.right <= free.right && pin.top >= free.top && pin.bottom <= free.bottom) return null;
-    return { p: m.p, offset: [Math.round((free.left + free.right) / 2 - (map.left + map.width / 2)), Math.round((free.top + free.bottom) / 2 - (map.top + map.height / 2))] };
-  };
-  const first = hidden();
-  if (!first) return;
-  const pick = mapPick;
-  mapView.easeTo({ center: [first.p.lng, first.p.lat], offset: first.offset, duration: 200 });
-  mapView.once('moveend', () => {
-    const still = mapPick === pick ? hidden() : null;
-    if (still) mapView.easeTo({ center: [still.p.lng, still.p.lat], zoom: Math.min(mapView.getZoom() + 1.5, 13), offset: still.offset, duration: 250 });
-  });
-}
-
-/**
- * A pick (or closing one) on a map that's already drawn: mark the pin and its row, fill the
- * place sheet, and nothing else. The pins, the rows under the map and the map itself stay as
- * they are (renderMap rebuilds all of them, which made a tap wait).
- */
-function showPick() {
-  if (!mapView || !mapMarkers.length || $('mapCard').hidden) return renderMap();
-  for (const m of mapMarkers) { const on = m.p.id === mapPick; m.el.classList.toggle('sel', on); m.el.setAttribute('aria-pressed', String(on)); }
-  for (const r of $('mapPanel').querySelectorAll('.place-row')) { const on = r.dataset.pin === mapPick; r.classList.toggle('on', on); r.setAttribute('aria-pressed', String(on)); }
-  renderPlaceSheet(mapMarkers.map((m) => m.p), WEEK[state.di]);
-  if (mapPick && shownPick !== mapPick) revealPick();
-  shownPick = mapPick;
-  syncUrl(); // the address names the open place, so the link can be shared
-  requestAnimationFrame(declutter); // the picked pin is never folded into a neighbour
-}
-
-// Phones: the map opens on the top half of the screen with its places under it, so the page
-// scrolls from anywhere below the map; one button makes the map fill the screen and back. The
-// choice is remembered on the device.
-let mapBig = false;
-try { mapBig = localStorage.getItem('schelagg.mapBig') === '1'; } catch { /* private mode: half map */ }
-function renderMapSize(n) {
-  const b = $('mapSize');
-  b.innerHTML = mapBig ? '<span aria-hidden="true">⤡</span> Collapse map' : '<span aria-hidden="true">⤢</span> Expand map';
-  b.setAttribute('aria-pressed', String(mapBig));
-}
-$('mapSize').addEventListener('click', () => {
-  mapBig = !mapBig;
-  try { localStorage.setItem('schelagg.mapBig', mapBig ? '1' : '0'); } catch { /* not remembered */ }
-  document.body.classList.toggle('map-big', mapBig);
-  renderMapSize(mapMarkers.length);
-  mapView?.resize();
-  if (!mapBig) $('mapCard').scrollIntoView({ block: 'start' });
-});
+/** A pick (or closing one) on a map that's already drawn; otherwise the map is drawn whole. */
+function showPick() { if (!map.showPick()) renderMap(); }
 async function renderMap() {
   // Events with nothing to pin here (a region without a feed yet) have no map.
   const noEvents = state.section === 'events' && !(regionEvents() ?? []).some((e) => Number.isFinite(e.lat));
@@ -1769,7 +1635,7 @@ async function renderMap() {
   drawLayoutButton($('layout'), mapReady() ? (on ? { to: 'list', icon: LIST_ICON } : { to: 'map', icon: MAP_ICON }) : null);
   $('mapCard').hidden = !on;
   document.body.classList.toggle('layout-map', on);
-  document.body.classList.toggle('map-big', on && mapBig);
+  document.body.classList.toggle('map-big', on && map.isBig());
   // In the events map the list (cards, pager) steps aside for the map, as the sessions list does
   // in the sports map. Its filter chips (kind, When, Near me) sit above the map and stay.
   if (state.section === 'events') $('eventsPanel').hidden = on;
@@ -1784,87 +1650,7 @@ async function renderMap() {
   $('mapTitle').textContent = state.section === 'events' ? 'Events · upcoming' : `${state.view === 'booking' ? 'Court booking' : 'Open play'} · ${state.di === 0 ? 'Today' : fmtDate(iso)}`;
   drawMapPanel($('mapPanel'), mapPanel(places, iso, null));
   renderPlaceSheet(places, iso);
-  mapBusy(true); // the map's code, then its first tiles
-  try { await loadMapLibs(); } catch { mapBusy(false); $('mapPanel').insertAdjacentHTML('afterbegin', '<p class="note">The map could not load. Switch to List.</p>'); return; }
-  const gl = window.maplibregl;
-  if (!mapView) {
-    const proto = new window.pmtiles.Protocol();
-    gl.addProtocol('pmtiles', proto.tile);
-    const dark = document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-    const base = new URL(MAPS, location.href).href, flavor = dark ? 'dark' : 'light';
-    const box = maps.maps.find((m) => m.region === region.id).bbox;
-    const ov = maps.overview ?? null, OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>';
-    const basemapLayers = (source) => window.basemaps.layers(source, window.basemaps.namedFlavor(flavor), { lang: 'en' });
-    mapView = new gl.Map({
-      container: 'map',
-      // One map for every city (when the build made the overview file): a light file of the whole
-      // area under zoom 9, and the current city's detailed file from zoom 9 up, drawn over it. The
-      // detail source's file follows the city the map is on (setUrl in renderMap).
-      style: { version: 8, glyphs: `${base}fonts/{fontstack}/{range}.pbf`, sprite: `${base}sprites/${flavor}`,
-        sources: { ...(ov ? { overview: { type: 'vector', url: `pmtiles://${base}${ov.file}`, attribution: OSM } } : {}), osm: { type: 'vector', url: `pmtiles://${base}${region.id}.pmtiles`, attribution: OSM } },
-        layers: ov
-          ? [...basemapLayers('overview').map((l) => (l.type === 'symbol' ? { ...l, maxzoom: Math.min(l.maxzoom ?? 24, DETAIL_ZOOM) } : l)),
-            ...basemapLayers('osm').filter((l) => l.type !== 'background').map((l) => ({ ...l, id: `d-${l.id}`, minzoom: Math.max(l.minzoom ?? 0, DETAIL_ZOOM) }))]
-          : basemapLayers('osm') },
-      // Room to pan past the region's edge: a picked pin near the edge can then slide clear of the place
-      // sheet without zooming (a zoom fetches new tiles; the blank margin sits behind the sheet).
-      bounds: [[box[0], box[1]], [box[2], box[3]]], maxBounds: ov ? [[ov.bbox[0], ov.bbox[1]], [ov.bbox[2], ov.bbox[3]]] : regionBounds(box), ...(ov ? { minZoom: 4.5 } : {}),
-      attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, cooperativeGestures: false,
-    });
-    mapView.touchZoomRotate.disableRotation();
-    mapView.addControl(new gl.NavigationControl({ showCompass: false }), 'top-right');
-    mapView.on('zoomend', declutter); mapView.on('moveend', declutter);
-    // New tiles after a zoom or a pan: say so while they download ('idle' = everything asked for is drawn).
-    mapView.on('dataloading', () => mapBusy(true)); mapView.on('idle', () => mapBusy(false)); mapView.on('error', () => mapBusy(false));
-    // While it zooms, a few times a second: a "+N more" pin opens up as soon as there is room.
-    let lastFold = 0;
-    mapView.on('zoom', () => { const t = performance.now(); if (t - lastFold > 90) { lastFold = t; declutter(); } });
-    mapView.on('moveend', followMap); mapView.on('zoomend', renderCities);
-    mapRegion = region.id;
-    mapView.on('click', (e) => { if (!e.originalEvent?.target?.closest?.('.pin')) closePlace(); }); // a tap on the map itself closes the place sheet
-    window.__schelaggMap = mapView; // for tests
-  }
-  if (mapRegion !== region.id) {
-    // Another city: its detailed file, and (without the overview) its own bounds.
-    mapRegion = region.id;
-    const box = maps.maps.find((m) => m.region === region.id).bbox;
-    mapView.getSource('osm')?.setUrl(`pmtiles://${new URL(MAPS, location.href).href}${region.id}.pmtiles`);
-    if (!maps.overview) mapView.setMaxBounds(regionBounds(box));
-  }
-  for (const m of mapMarkers) m.marker.remove();
-  renderMapSize(places.length);
-  mapMarkers = places.map((p) => {
-    const el = document.createElement('button');
-    Object.assign(el, { type: 'button', className: `pin${p.court ? ' free' : state.view === 'booking' ? ' book' : ''}${p.done || p.full ? ' done' : ''}${p.id === mapPick ? ' sel' : ''}` });
-    // Sports pins name the place; events pins name the event (and how many more are there).
-    if (p.avatar || p.lead) el.classList.add('has-av'); // a picture leads the pin: the organizer's photo or the tag's icon
-    el.innerHTML = p.title ? `${eventVisual(p.lead, 24, p)}<span class="pin-t"><b>${esc(p.title)}</b>${p.more ? `<span>+${p.more} more here</span>` : ''}</span>` : `<b>${esc(p.short)}</b>`; // (.more is the declutter's "+N more" for hidden neighbours)
-    el.dataset.pin = p.id; el.setAttribute('aria-label', p.aria); el.setAttribute('aria-pressed', String(p.id === mapPick));
-    return { el, p, marker: new gl.Marker({ element: el, anchor: 'center' }).setLngLat([p.lng, p.lat]).addTo(mapView) };
-  });
-  youMarker?.remove(); youMarker = null;
-  if (here) { const el = Object.assign(document.createElement('div'), { className: 'you', title: 'You (from 📍)' }); youMarker = new gl.Marker({ element: el }).setLngLat([here.lng, here.lat]).addTo(mapView); }
-  // A new sport, view or day frames its places; picking a pin keeps the view and brings it into sight.
-  const key = state.section === 'events' ? `${region.id}|events|all` : `${region.id}|${state.sport}|${state.view}|${state.di}|${state.tab}`;
-  if (key !== mapKey && mapDriven) { mapKey = key; mapDriven = false; } // the user moved the map to this city: leave it where they put it
-  else if (key !== mapKey && places.length) {
-    mapKey = key;
-    const lngs = places.map((p) => p.lng), lats = places.map((p) => p.lat);
-    mapView.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], { padding: { top: 48, right: 48, left: 48, bottom: 96 }, maxZoom: 12, duration: 0 });
-  } else if (key !== mapKey && maps.overview) { // a city with nothing to pin for this view: still go to it
-    mapKey = key;
-    const b = maps.maps.find((m) => m.region === region.id).bbox;
-    mapView.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 24, duration: 0 });
-  } else if (mapPick) {
-    const p = places.find((x) => x.id === mapPick);
-    if (p && !mapView.getBounds().contains([p.lng, p.lat])) mapView.easeTo({ center: [p.lng, p.lat] });
-  }
-  mapView.resize();
-  if (mapPick && shownPick !== mapPick) revealPick();
-  shownPick = mapPick;
-  syncUrl(); // the address names the open place, so the link can be shared
-  renderCities();
-  requestAnimationFrame(declutter);
+  await map.show(places, { section: state.section });
 }
 
 let userPickedRegion = false; // once someone picks a city, a late "nearest city" answer never overrides it
@@ -2051,22 +1837,10 @@ document.addEventListener('click', async (e) => {
     }
     return;
   }
-  const cityPin = e.target.closest('[data-city]');
-  if (cityPin) { // a city's bubble: go there (its pins frame themselves)
-    if (cityPin.dataset.city === region?.id) { const b = maps.maps.find((m) => m.region === region.id).bbox; mapView.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 24 }); }
-    else { mapPick = null; chooseRegion(cityPin.dataset.city, { keepDay: true }); }
-    return;
-  }
+  if (map.tap(e.target)) return; // city and town bubbles, a "+N more" pin, Near you / All of …
   const pin = e.target.closest('[data-pin]');
   if (pin) {
-    // A pin standing for a group zooms in on it first; a single place opens (or closes) its day.
-    if (pin.dataset.group && mapView && mapView.getZoom() < 14.5) {
-      const ps = mapMarkers.filter((m) => pin.dataset.group.split(',').includes(m.p.id)).map((m) => m.p);
-      const lngs = ps.map((p) => p.lng), lats = ps.map((p) => p.lat);
-      // Quick, and the pins come apart while it zooms (declutter on 'move' below), not once it has stopped.
-      mapView.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], { padding: 80, maxZoom: 15, duration: 220 });
-      return;
-    }
+    // A single place opens (or closes) its day.
     mapPick = mapPick === pin.dataset.pin ? null : pin.dataset.pin;
     showPick();
     if (mapPick && pin.closest('#mapPanel')) $('map').scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -2240,4 +2014,4 @@ render();
 setInterval(() => { if (state.section === 'sports') renderMeta(); }, 60_000); // keep "x min ago" current while the page stays open (the events line is an absolute date)
 
 // Warm the map's libraries once the page is idle, so the first tap on Map doesn't wait for them.
-if (mapReady() && state.layout !== 'map') (window.requestIdleCallback ?? ((f) => setTimeout(f, 1500)))(() => { loadMapLibs().catch(() => { mapLibs = null; }); });
+if (mapReady() && state.layout !== 'map') (window.requestIdleCallback ?? ((f) => setTimeout(f, 1500)))(() => map.preload());

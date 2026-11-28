@@ -3,9 +3,27 @@
   "id": "dallas",
   "name": "Dallas–Fort Worth, TX",
   "timezone": "America/Chicago",
-  "center": [
-    32.8,
-    -96.95
+  "center": [32.8, -96.95],
+  "radiusKm": 60,
+  "towns": [
+    {"name": "Dallas", "center": [32.7767, -96.797]},
+    {"name": "Fort Worth", "center": [32.7555, -97.3308]},
+    {"name": "Plano", "center": [33.0198, -96.6989]},
+    {"name": "Frisco", "center": [33.1507, -96.8236]},
+    {"name": "McKinney", "center": [33.1972, -96.6398]},
+    {"name": "Allen", "center": [33.1032, -96.6706]},
+    {"name": "Richardson", "center": [32.9483, -96.7299]},
+    {"name": "Garland", "center": [32.9126, -96.6389]},
+    {"name": "Irving", "center": [32.814, -96.9489]},
+    {"name": "Arlington", "center": [32.7357, -97.1081]},
+    {"name": "Grand Prairie", "center": [32.7459, -96.9978]},
+    {"name": "Denton", "center": [33.2148, -97.1331]},
+    {"name": "Lewisville", "center": [33.0462, -96.9942]},
+    {"name": "Carrollton", "center": [32.9756, -96.89]},
+    {"name": "Grapevine", "center": [32.9343, -97.0781]},
+    {"name": "Mansfield", "center": [32.5632, -97.1417]},
+    {"name": "Addison", "center": [32.9618, -96.8292]},
+    {"name": "Mesquite", "center": [32.7668, -96.5992]}
   ],
-  "radiusKm": 60
+  "_towns": "Towns for the map (#239): the town someone is in (\"Near you · Plano\") and, zoomed out, one bubble per town. Centers are the towns' downtowns."
 }

@@ -177,3 +177,17 @@ test('paused sources keep their config but are not scraped', async () => {
   }
   assert.equal(active.length, all.filter((s) => !s.paused).length);
 });
+
+test('regions: towns (for the map, #239) pass through to the region and are checked', async () => {
+  const { regionInfo } = await import('../lib/regions.js');
+  for (const id of regionIds()) {
+    const r = regionInfo(id);
+    assert.ok(r.towns.length >= 10, `${id} lists its towns`);
+    for (const t of r.towns) assert.ok(Math.hypot(t.center[0] - r.center[0], t.center[1] - r.center[1]) < 1.2, `${id}: ${t.name} is near the region`);
+  }
+  const dir = tempDir();
+  write(join(dir, 'xx/region.json'), { id: 'xx', name: 'X', timezone: 'America/Chicago', center: [30, -97], towns: [{ name: 'Bad' }] });
+  assert.throws(() => regionInfo('xx', dir), /towns must be/);
+  write(join(dir, 'yy/region.json'), { id: 'yy', name: 'Y', timezone: 'America/Chicago', center: [30, -97] });
+  assert.equal(regionInfo('yy', dir).towns, undefined, 'no towns: no key');
+});
