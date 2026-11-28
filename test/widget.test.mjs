@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { eventLink, runWidgetFeeds, sessionLink, widgetFeed } from '../lib/widget.js';
 
 const NOW = Date.parse('2026-11-28T16:00:00Z'); // Sat Nov 28, 10am in Texas
@@ -70,7 +71,7 @@ test('scripts/widget-feed.mjs writes the files and says how many', () => {
   after(() => rmSync(dir, { recursive: true, force: true }));
   const soon = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
   writeFileSync(join(dir, 'events.json'), JSON.stringify({ events: [ev('soon', { startDate: soon })] }));
-  const out = execFileSync(process.execPath, [new URL('../scripts/widget-feed.mjs', import.meta.url).pathname, '--data', dir], { encoding: 'utf8' });
+  const out = execFileSync(process.execPath, [fileURLToPath(new URL('../scripts/widget-feed.mjs', import.meta.url)), '--data', dir], { encoding: 'utf8' });
   assert.match(out, /widget\/dallas\.json: 1 events, 0 sessions/);
   assert.equal(JSON.parse(readFileSync(join(dir, 'widget', 'dallas.json'), 'utf8')).events[0].id, 'soon');
 });
