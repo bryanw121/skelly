@@ -1,0 +1,9 @@
+{
+  "_doc": "How each site is asked (#231): gapMs between requests (the longer of this and SCHELAGG_HOST_GAP_MS), and perRun, the most requests one run sends it. A subdomain uses its parent's entry (www.allevents.in → allevents.in). A 429, 503 or timeout puts a site in backoff (public/data/host-health.json): skipped until then, its sources keep their last good answer. Raise perRun only with a reason; lower gapMs never.",
+  "defaults": { "gapMs": 1000, "perRun": 150 },
+  "hosts": {
+    "allevents.in": { "gapMs": 2000, "perRun": 160 },
+    "graph.facebook.com": { "gapMs": 500, "perRun": 130 },
+    "geocoding.geo.census.gov": { "gapMs": 1000, "perRun": 200 }
+  }
+}

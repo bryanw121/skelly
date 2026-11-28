@@ -9,6 +9,8 @@
 //   node scripts/events.mjs --dry      print what it found, write nothing
 //   node scripts/events.mjs --now      build now (the same as no flag; the workflow passes it on a code push)
 import { runEventsJob } from '../lib/events-job.js';
+import { withCrawl } from '../lib/crawl-run.js';
 
 const args = new Set(process.argv.slice(2));
-await runEventsJob({ ifDue: args.has('--if-due'), dry: args.has('--dry') });
+// Inside a crawl session: each site's gap and budget (config/hosts.json), backoff, and stats (#231).
+await withCrawl('events', () => runEventsJob({ ifDue: args.has('--if-due'), dry: args.has('--dry') }));
