@@ -181,3 +181,25 @@ test('mergeEvents: a read that failed for one region still adds what the others 
   const out = mergeEvents(previous, [{ id: 'weekly-markets', ok: false, error: 'houston: timeout', events: [ev('m-a', 'Mueller Farmers Market', 'austin')] }], TODAY, ['Weekly markets']);
   assert.deepEqual(out.map((e) => e.id).sort(), ['m-a', 'm-h']);
 });
+
+test('mergeEvents: an event its source stops listing stays, unconfirmed, until 3 reads in a row and a day have missed it (#231)', () => {
+  const ev = { id: 'e1', title: 'Holiday Market', startDate: '2026-12-05', source: 'AllEvents', sourceId: 'allevents-austin', sourceUrl: 'https://allevents.in/m' };
+  const other = { id: 'e2', title: 'Other Fair', startDate: '2026-12-06', source: 'AllEvents', sourceId: 'allevents-austin', sourceUrl: 'https://allevents.in/o' };
+  const run = (prev, today) => mergeEvents({ events: prev }, [{ id: 'allevents-austin', ok: true, events: [other] }], today, ['AllEvents']);
+  const first = run([ev, other], '2026-11-28');
+  const kept = first.find((e) => e.id === 'e1');
+  assert.deepEqual([kept.missedReads, kept.unconfirmedSince], [1, '2026-11-28'], 'one read missed it: kept');
+  const second = run(first, '2026-11-28');
+  assert.deepEqual(second.find((e) => e.id === 'e1').missedReads, 2);
+  const third = run(second, '2026-11-28');
+  assert.ok(third.find((e) => e.id === 'e1'), 'three misses on the same day: still kept, a day hasn\'t passed');
+  const fourth = run(third, '2026-11-29');
+  assert.equal(fourth.find((e) => e.id === 'e1'), undefined, 'gone after 3+ misses and a day');
+  // Listed again: it comes back clean, without the marks.
+  const back = mergeEvents({ events: second }, [{ id: 'allevents-austin', ok: true, events: [other, ev] }], '2026-11-29', ['AllEvents']);
+  const again = back.find((e) => e.id === 'e1');
+  assert.deepEqual([again.missedReads, again.unconfirmedSince], [undefined, undefined]);
+  // A past event isn't held, and another source's events aren't affected.
+  const past = run([{ ...ev, startDate: '2026-11-20' }], '2026-11-28');
+  assert.equal(past.find((e) => e.id === 'e1'), undefined);
+});
