@@ -4,6 +4,7 @@
   "hosts": {
     "allevents.in": { "gapMs": 2000, "perRun": 160 },
     "graph.facebook.com": { "gapMs": 500, "perRun": 130 },
-    "geocoding.geo.census.gov": { "gapMs": 1000, "perRun": 200 }
+    "geocoding.geo.census.gov": { "gapMs": 1000, "perRun": 200 },
+    "app.getopencourt.com": { "gapMs": 1000, "perRun": 320, "_why": "Live court lanes: one request per club, court and day; ~293 a run on Nov 28 (crawl-stats.json). The default 150 cut it short." }
   }
 }
