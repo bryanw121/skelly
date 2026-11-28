@@ -72,7 +72,7 @@ test('readMarkets: Overpass down keeps the last answer (next week\'s dates, no a
   const now = Date.parse('2026-11-22T12:00:00Z');
   const OTHER = { ...AUSTIN, id: 'dallas', name: 'Dallas, TX', center: [32.78, -96.8] };
   const cache = { [AUSTIN.id]: { at: '2026-11-20T12:00:00Z', elements: [el(1, { name: 'Mueller Farmers Market', opening_hours: 'Su 10:00-14:00' })] } };
-  const fetch = async (url, init) => (decodeURIComponent(init.body).includes('32.78') ? { ok: true, text: async () => JSON.stringify({ elements: [el(2, { name: 'Dallas Farmers Market', opening_hours: 'Sa 08:00-12:00' }, 32.78, -96.8)] }) } : { ok: false, status: 502 });
+  const fetch = async (url, init) => (decodeURIComponent(init.body).includes('(32.') ? { ok: true, text: async () => JSON.stringify({ elements: [el(2, { name: 'Dallas Farmers Market', opening_hours: 'Sa 08:00-12:00' }, 32.78, -96.8)] }) } : { ok: false, status: 502 });
   const r = await readMarkets([AUSTIN, OTHER], { fetch, today: '2026-11-29', now, cache, endpoints: ['https://a/api'] });
   assert.equal(r.ok, true, 'two days without an answer is not an alert');
   assert.deepEqual(r.events.map((e) => [e.title, e.startDate]), [['Mueller Farmers Market', '2026-11-29'], ['Dallas Farmers Market', '2026-12-05']], 'the kept answer gives this week\'s date; Dallas still read');
@@ -113,4 +113,23 @@ test('readMarkets stops asking Overpass once its time budget is spent; those reg
   assert.equal(asked.length, 3, 'three tries fit in 120 s at 50 s each, then nothing more');
   assert.ok(asked.every((u) => !u.includes('b')), 'region b never asked');
   assert.deepEqual(r.cache.b, kept.b);
+});
+
+test('readMarkets asks only the stalest region a run, with a box query; the others keep their answers', async () => {
+  const { readMarkets, marketQuery } = await import('../lib/markets.js');
+  assert.equal(marketQuery([30, -97], 10), '[out:json][timeout:40];nwr["amenity"="marketplace"]["name"](29.9102,-97.1037,30.0898,-96.8963);out tags center;');
+  const now = Date.parse('2026-11-28T12:00:00Z');
+  const day = 864e5;
+  const regions = [{ id: 'a', center: [30, -97], radiusKm: 10 }, { id: 'b', center: [32, -96], radiusKm: 10 }, { id: 'c', center: [29, -95], radiusKm: 10 }];
+  const cache = { a: { at: new Date(now - 2 * day).toISOString(), elements: [] }, b: { at: new Date(now - 5 * day).toISOString(), elements: [] }, c: { at: new Date(now - 2 * 3600e3).toISOString(), elements: [] } };
+  const asked = [];
+  const fetch = async (url, init) => { asked.push(decodeURIComponent(init.body)); return { ok: true, text: async () => '{"elements":[]}' }; };
+  const r = await readMarkets(regions, { today: '2026-11-28', now, cache, fetch, endpoints: ['https://a/api'] });
+  assert.equal(asked.length, 1, 'one region a run');
+  assert.match(asked[0], /\(31\.9/, 'b, the stalest, first');
+  assert.equal(r.cache.b.at, new Date(now).toISOString());
+  assert.equal(r.cache.a.at, cache.a.at, 'a waits for a later run, keeping its answer');
+  assert.equal(r.ok, true, 'a is 2 days old: not an alert yet');
+  const all = await readMarkets(regions, { today: '2026-11-28', now, cache, fetch, endpoints: ['https://a/api'], perRun: Infinity });
+  assert.deepEqual(Object.keys(all.cache).filter((k) => all.cache[k].at === new Date(now).toISOString()).sort(), ['a', 'b'], 'the canary asks every stale region');
 });
