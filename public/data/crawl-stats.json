@@ -1,0 +1,28 @@
+{
+ "runs": [
+  {
+   "job": "geocode",
+   "at": "2026-11-28T23:05:47.503Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-11-28T23:05:47.432Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-11-28T23:05:46.077Z",
+   "hosts": {
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 246
+    }
+   }
+  }
+ ]
+}
