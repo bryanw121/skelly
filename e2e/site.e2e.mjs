@@ -1579,6 +1579,12 @@ test('site: Events map: one pin per venue; a pin opens the place sheet (readable
   await goTab('events');
   assert.equal(await page.locator('#eventsPanel').isVisible(), true);
   assert.equal(await page.evaluate(() => document.body.classList.contains('split')), true);
+  // Opening Skelly again (a bare address) after using the Map opens the list, not the map.
+  await goTab('map');
+  await page.goto(`${origin}/`);
+  await page.locator(EV_WAIT).first().waitFor();
+  assert.equal(await tabOn(), 'events');
+  assert.equal(new URL(page.url()).searchParams.has('layout'), false);
   assert.deepEqual(pageErrors, []);
 });
 
@@ -1679,6 +1685,13 @@ test('site: near you (#239): the map opens around the viewer with "Near you · P
   await page.locator('#map .pin.town').first().waitFor({ state: 'attached' });
   const towns = await page.locator('#map .pin.town').evaluateAll((els) => els.map((e) => [e.dataset.town, e.querySelector('span').textContent, e.classList.contains('you-town')]));
   assert.deepEqual(towns, [['Plano', '2 places', true], ['Fort Worth', '1 place', false], ['Frisco', '1 place', false]]);
+  // Dark mode: the town bubbles stand out from a dark map (light text on a lighter fill, a light edge); yours stays blue.
+  await page.emulateMedia({ colorScheme: 'dark' });
+  const lum = (c) => { const [r, g, b] = c.match(/\d+/g).map(Number); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const [bg, fg, edge] = await page.locator('#map .pin.town[data-town="Frisco"]').evaluate((e) => { const c = getComputedStyle(e); return [c.backgroundColor, c.color, c.borderTopColor]; });
+  assert.ok(lum(bg) > 50 && lum(fg) - lum(bg) > 120 && lum(edge) > 150, `a dark-mode town bubble reads (${fg} on ${bg}, edge ${edge})`);
+  assert.notEqual(await page.locator('#map .pin.town.you-town').evaluate((e) => getComputedStyle(e).backgroundColor), bg, 'your town stays its own colour');
+  await page.emulateMedia({ colorScheme: 'light' });
   assert.equal(await page.locator('#map .pin:not(.city)').first().isVisible(), false);
   // Tapping a town zooms to it, and the pins come back.
   await page.locator('#map .pin.town[data-town="Frisco"]').dispatchEvent('click');

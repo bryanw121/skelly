@@ -243,7 +243,6 @@ try {
   if (typeof s.showAll === 'boolean') state.showAll = s.showAll;
   if (viewFrom(s.view, s.kind)) state.view = viewFrom(s.view, s.kind);
   if (typeof s.host === 'string' && s.host) state.host = s.host;
-  if (s.layout === 'map') state.layout = 'map';
   if (['events', 'sports', 'saved'].includes(s.section)) state.section = s.section;
   if (Array.isArray(s.evWhat)) state.evWhat = s.evWhat.filter(isWhat);
   if ([5, 10, 15].includes(s.evFar)) state.evFar = s.evFar;
@@ -311,7 +310,7 @@ let home = null; // the Events tab, its sheets and Saved (web/events-tab.tsx), m
 const search = createSearch({ st: state, hasSchedule: () => !!schedule, sportLabel: () => SPORTS[state.sport].label, region: () => usageRegion(), changed: () => { mapPick = null; render(); }, toEvents: () => shell.go('events') });
 const shell = createShell({ st: state, region: () => region, regions: () => index?.regions ?? [], here: () => here, saved: () => home?.savedCount() ?? 0, mapReady: () => mapReady(),
   pick: (id) => { userPickedRegion = true; chooseRegion(id); }, changed: () => { mapPick = null; save(); render(); } });
-const save = () => { try { localStorage.setItem('vatx', JSON.stringify({ region: state.region, sport: state.sport, tab: state.tab, showAll: state.showAll, view: state.view, layout: state.layout, host: state.host, section: state.section, evWhat: state.evWhat, evFar: state.evFar, evFree: state.evFree })); } catch {} };
+const save = () => { try { localStorage.setItem('vatx', JSON.stringify({ region: state.region, sport: state.sport, tab: state.tab, showAll: state.showAll, view: state.view, host: state.host, section: state.section, evWhat: state.evWhat, evFar: state.evFar, evFree: state.evFree })); } catch {} };
 /** Keep ?region= and ?sport= in the address bar so the view can be shared (the defaults are left out). */
 function syncUrl() {
   const u = new URL(location.href);
