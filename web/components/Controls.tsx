@@ -4,11 +4,12 @@
 // the count line over the Events list, and the Map / List button. app.js decides what each shows and
 // handles every tap through the data-* attributes (data-di, data-tab, data-view, data-sport,
 // data-host, data-topic, data-evclear, data-evanyday, data-layout).
-import { render, type ComponentChildren } from 'preact';
+import type { ComponentChildren } from 'preact';
+import { mount } from './mount';
 import { EVENT_ICONS } from '../search.js';
 import { Icon, ICON } from './Icons';
 
-const draw = (el: HTMLElement, node: ComponentChildren) => render(<>{node}</>, el);
+const draw = (el: HTMLElement, node: ComponentChildren) => mount(<>{node}</>, el);
 
 export type DayView = { i: number; iso: string; name: string; date: number; label: string; on: boolean; pips: string[] };
 export const drawDays = (el: HTMLElement, days: DayView[]) => draw(el, days.map((d) => (

@@ -1,6 +1,6 @@
 // Saved (#249): what someone tapped ♡ on, by day, with Add all to calendar (one file with a
 // reminder an hour before each). Kept on this device only (web/saved.js).
-import { render } from 'preact';
+import { mount } from './mount';
 import { Icon, ICON } from './Icons';
 import { dayLabel, fmtSpan } from '../home.js';
 
@@ -70,4 +70,4 @@ export function Saved(p: SavedProps) {
     </div>
   );
 }
-export const drawSaved = (el: HTMLElement, p: SavedProps) => render(<Saved {...p} />, el);
+export const drawSaved = (el: HTMLElement, p: SavedProps) => mount(<Saved {...p} />, el);

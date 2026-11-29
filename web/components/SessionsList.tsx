@@ -2,7 +2,7 @@
 // Preact. app.js decides what each row says (a SessionView: times, status, chips, sign-up) and keeps
 // handling taps through the data-* attributes (data-cal, data-di, data-view). Rows are keyed by
 // session, so a redraw keeps an open Details or "ended earlier today".
-import { render } from 'preact';
+import { mount } from './mount';
 import { Icon, ICON } from './Icons';
 
 export type Signup =
@@ -110,4 +110,4 @@ function HeadsUp({ to, lead, text }: { to: string; lead: string; text: string })
   return <button type="button" class="heads-up" data-view={to}><b>{lead}</b> {text}<span aria-hidden="true">›</span></button>;
 }
 
-export const drawSessionsList = (el: HTMLElement, p: SessionsListProps) => render(<SessionsList {...p} />, el);
+export const drawSessionsList = (el: HTMLElement, p: SessionsListProps) => mount(<SessionsList {...p} />, el);

@@ -1,7 +1,7 @@
 // The Leagues and Tournaments tabs (#programs), drawn live by Preact: sections (Closing this week,
 // Open, a month, Elsewhere in Texas…) of program cards, and the loading, error and empty states.
 // app.js decides what each card says (a ProgramView); the program feed is described in app.js.
-import { render } from 'preact';
+import { mount } from './mount';
 
 export type ProgramView = {
   key: string;
@@ -53,4 +53,4 @@ export function ProgramsList(p: ProgramsProps) {
   );
 }
 
-export const drawPrograms = (el: HTMLElement, p: ProgramsProps) => render(<ProgramsList {...p} />, el);
+export const drawPrograms = (el: HTMLElement, p: ProgramsProps) => mount(<ProgramsList {...p} />, el);

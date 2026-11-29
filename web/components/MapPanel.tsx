@@ -3,7 +3,7 @@
 // and, for a picked place, the same event cards as the list. For Sports: the day's places nearest
 // first and, for a picked one, its sessions, a Book button or a free court's directions. app.js
 // decides what each says; taps go through data-pin, data-cal, copy-address as before.
-import { render } from 'preact';
+import { mount } from './mount';
 import type { SkellyEvent } from '../types';
 import { EventCard, EventFacts, EventKicker, EventVisual, directionsHtml, hasFacts, type CardContext } from './EventCard';
 import { Location, type Place } from './SportsPanels';
@@ -108,10 +108,10 @@ export function MapPanel(p: MapPanelProps) {
   }
 }
 
-export const drawMapPanel = (el: HTMLElement, p: MapPanelProps) => render(<MapPanel {...p} />, el);
+export const drawMapPanel = (el: HTMLElement, p: MapPanelProps) => mount(<MapPanel {...p} />, el);
 
 /** The place sheet: a handle, ✕ and the picked place (or nothing). */
-export const drawPlaceSheet = (el: HTMLElement, s: { id: string; name: string; panel: MapPanelProps } | null) => render(s ? (
+export const drawPlaceSheet = (el: HTMLElement, s: { id: string; name: string; panel: MapPanelProps } | null) => mount(s ? (
   <>
     <div class="ps-grab" aria-hidden="true" />
     <button type="button" class="ps-x" data-pin={s.id} aria-label={`Close ${s.name}`}>✕</button>
