@@ -85,36 +85,40 @@
 
 <script>
 (function ($) {
-function replaceSpecialChars() {
-$('body *').contents().filter(function () {
-return this.nodeType === 3;
-}).each(function () {
-if ($(this.parentNode).hasClass('special-char')) {
-return;
-}
-const text = this.nodeValue;
-if (/[&$]/.test(text)) {
-$(this).replaceWith(
-text.replace(
-/([&$])/g,
-'<span class="special-char">$1</span>'
-)
-);
-}
-});
-}
-$(document).ready(function () {
-replaceSpecialChars();
-const fontObserver = new MutationObserver(function () {
-replaceSpecialChars();
-});
-fontObserver.observe(document.body, {
-childList: true,
-subtree: true
-});
-});
+    function replaceSpecialChars() {
+        $('body *').contents().filter(function () {
+            return this.nodeType === 3;
+        }).each(function () {
+            if ($(this.parentNode).hasClass('special-char')) {
+                return;
+            }
+            const text = this.nodeValue;
+            if (/[&$]/.test(text)) {
+                $(this).replaceWith(
+                    text.replace(
+                        /([&$])/g,
+                        '<span class="special-char">$1</span>'
+                    )
+                );
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        replaceSpecialChars();
+
+        const fontObserver = new MutationObserver(function () {
+            replaceSpecialChars();
+        });
+
+        fontObserver.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    });
 })(jQuery);
 </script>
+
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -126,14 +130,15 @@ gtag('config', 'G-CYERXJ6KGK');
 
 
 
+
 <script>
-var defaultCalendarColor = "#3788d8";
-var ImportCals = [];
-var calendarProps = {'1' : { 'color' : '#004a98' , 'name' : 'City Events' },
+	var defaultCalendarColor = "#3788d8";
+	var ImportCals = [];
+	var calendarProps = {'1' : { 'color' : '#004a98' , 'name' : 'City Events' },
 '2' : { 'color' : '#ffc641' , 'name' : 'Library Events' },
 '7' : { 'color' : '#0d0e59' , 'name' : 'EDC Events' },
 };
-var RZCalendarTimezone = "";
+	var RZCalendarTimezone = "";
 </script>
 </head>
 <body id="freeform" class="rz-page-links-172" data-zipcode="78738" data-header-left="false">
@@ -285,14 +290,14 @@ href="residents/events/bee_cave_on_ice/index.php#rz-content-wrap">
 <div class="center-top">
 <div class="rz-btns-container">
 <script>
-RZ.module = 'generic';
-RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/buttons-editform.jsp";
-RZ.img = '<span class="rzBtn rzBtn-xs">Edit Buttons</span>';
-RZ.caption = '';
-RZ.set = 'pageid=e2f1511c-0dc4-46f9-8c38-8db16a5a471f';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+								RZ.module = 'generic';
+								RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/buttons-editform.jsp";
+								RZ.img = '<span class="rzBtn rzBtn-xs">Edit Buttons</span>';
+								RZ.caption = '';
+								RZ.set = 'pageid=e2f1511c-0dc4-46f9-8c38-8db16a5a471f';
+								RZ.options = '';
+								if (typeof RZaction != 'undefined') RZaction('editform');
+						</script>
 </div>
 </div>
 <div class="rz-element rz-button-wrap d-flex flex-wrap" 
@@ -616,14 +621,14 @@ aria-label="Search" tabindex="0">
 <div class="center-center">
 <div class="rz-btns-container">
 <script language="JavaScript" type="text/JavaScript">
-RZ.module = 'generic';
-RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/slider-editform.jsp";
-RZ.img = '<span class="rzBtn rzBtn-sm">Edit Slider</span>';
-RZ.caption = '';
-RZ.set = 'pageid=slider-172';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+                RZ.module = 'generic';
+                RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/slider-editform.jsp";
+                RZ.img = '<span class="rzBtn rzBtn-sm">Edit Slider</span>';
+                RZ.caption = '';
+                RZ.set = 'pageid=slider-172';
+                RZ.options = '';
+                if (typeof RZaction != 'undefined') RZaction('editform');
+            </script>
 </div>
 </div>
 
@@ -682,15 +687,15 @@ data-style="background:url('Images/Events/Bee Cave on Ice 2025-3 - Copy.jpg?t=20
 <div class="sticky-top freeform-leftcol-builder-edit-btn-wrap">
 <div class="rz-btns-container freeform-leftcol-builder-edit-btn-container">
 <script language="JavaScript" type="text/JavaScript">
-RZ.module = 'page_builder'; RZ.linkname = '';
-RZ.template = '*none*'; RZ.recordid = '';
-RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/site_builder-editform.jsp?type=leftnav";
-RZ.popupwidth = ''; RZ.popupheight = ''; RZ.popupscroll = '';
-RZ.img = '<span class="rzBtn rzBtn freeform-builder-edit-btn" data-bs-toggle="tooltip" data-placement="right" aria-label="Edit column with builder" data-bs-original-title="Edit column with builder"><i class="bi bi-columns-gap fs-4"></i></span>';
-RZ.set = 'pageid=leftnav-links-172';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('edititem');
-</script>
+									RZ.module = 'page_builder'; RZ.linkname = '';
+									RZ.template = '*none*'; RZ.recordid = '';
+									RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/site_builder-editform.jsp?type=leftnav";
+									RZ.popupwidth = ''; RZ.popupheight = ''; RZ.popupscroll = '';
+									RZ.img = '<span class="rzBtn rzBtn freeform-builder-edit-btn" data-bs-toggle="tooltip" data-placement="right" aria-label="Edit column with builder" data-bs-original-title="Edit column with builder"><i class="bi bi-columns-gap fs-4"></i></span>';
+									RZ.set = 'pageid=leftnav-links-172';
+									RZ.options = '';
+									if (typeof RZaction != 'undefined') RZaction('edititem');
+								</script>
 </div>
 </div> 
 
@@ -711,23 +716,24 @@ if (typeof RZaction != 'undefined') RZaction('edititem');
 
 <div class="rz-btns-container center-top">
 <script language="JavaScript" type="text/JavaScript">
-RZ.module = 'links';
-RZ.nexturl = "/revize/plugins/menus/webspace_menu-editlist.jsp?pageid=links-172&"
-+ "linksfilter=linkplacement=leftnav and linkparentid=172&"
-+ "numberoflevels=2&"
-+ "linkoptions=url,template,file&"
-+ "linknewsection=*all*";
-RZ.img = '<span class="rzBtn rzBtn-sm">Edit Submenu</span>';
-RZ.caption = '';
-RZ.set = "links.linkplacement=leftnav"
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editlist');
-</script>
+							RZ.module = 'links';
+							RZ.nexturl = "/revize/plugins/menus/webspace_menu-editlist.jsp?pageid=links-172&"
+									 + "linksfilter=linkplacement=leftnav and linkparentid=172&"
+									 + "numberoflevels=2&"
+									 + "linkoptions=url,template,file&"
+									 + "linknewsection=*all*";
+							RZ.img = '<span class="rzBtn rzBtn-sm">Edit Submenu</span>';
+							RZ.caption = '';
+							RZ.set = "links.linkplacement=leftnav"
+							RZ.options = '';
+							if (typeof RZaction != 'undefined') RZaction('editlist');
+						</script>
 </div>
 
 <ul id="submenu" class="v08-30-2012">
 <li id="li-176" class="menuLI level0 menuSelectedChild first"><a class="menuA level0 menuSelectedChild first" href="residents/events/bee_cave_on_ice/faqs.php" target="_self" >FAQs</a></li>
 <li id="li-1068" class="menuLI level0 menuSelectedChild"><a class="menuA level0 menuSelectedChild" href="residents/events/bee_cave_on_ice/ice_rink_events_calendar.php" target="_self" >Ice Rink Events Calendar</a></li>
+<li id="li-1072" class="menuLI level0 menuSelectedChild"><a class="menuA level0 menuSelectedChild" href="Documents/Residents/Events/Holiday Bingo Card (5x7) (1).pdf" target="_blank" >Holiday Events Bingo Card</a></li>
 </ul>
 
 </nav>
@@ -779,13 +785,13 @@ Bee Cave on Ice
 <div class="center-top">
 <div class="rz-btns-container">
 <script language="JavaScript" type="text/JavaScript">
-RZ.module = 'generic';
-RZ.nexturl = '/revize/plugins/zbuilder/v1/website/editforms/rte-editform.jsp';
-RZ.img = '<span class="rzBtn rzBtn-xs">Edit Content</span>';
-RZ.set = 'pageid=3a1fb59e-4e66-4bf6-b025-4e6435b8c6ed';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+                                RZ.module = 'generic';
+                                RZ.nexturl = '/revize/plugins/zbuilder/v1/website/editforms/rte-editform.jsp';
+                                RZ.img = '<span class="rzBtn rzBtn-xs">Edit Content</span>';
+                                RZ.set = 'pageid=3a1fb59e-4e66-4bf6-b025-4e6435b8c6ed';
+                                RZ.options = '';
+                                if (typeof RZaction != 'undefined') RZaction('editform');
+                        </script>
 </div>
 </div>
 
@@ -810,14 +816,14 @@ if (typeof RZaction != 'undefined') RZaction('editform');
 <div class="center-top">
 <div class="rz-btns-container">
 <script language="JavaScript" type="text/JavaScript">
-RZ.module = 'generic';
-RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/section_header-editform.jsp";
-RZ.img = '<span class="rzBtn rzBtn-sm">Edit Section Header</span>';
-RZ.caption = '';
-RZ.set = 'pageid=8df6669c-ae9f-48e2-ae89-15a54088a0ef';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+								RZ.module  = 'generic';
+								RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/section_header-editform.jsp";
+								RZ.img     = '<span class="rzBtn rzBtn-sm">Edit Section Header</span>';
+								RZ.caption = '';
+								RZ.set     = 'pageid=8df6669c-ae9f-48e2-ae89-15a54088a0ef';
+								RZ.options = '';
+								if (typeof RZaction != 'undefined') RZaction('editform');
+						</script>
 </div>
 </div>
 <div class="rz-element rz-section-header-wrap align-items-start text-start d-flex align-items-center gap-2">
@@ -860,14 +866,14 @@ Reserve your ice skating tickets today. Popular dates fill fast.
 <div class="center-top">
 <div class="rz-btns-container">
 <script>
-RZ.module = 'generic';
-RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/buttons-editform.jsp";
-RZ.img = '<span class="rzBtn rzBtn-xs">Edit Buttons</span>';
-RZ.caption = '';
-RZ.set = 'pageid=37691664-af59-4dd2-8cb1-44b338191b87';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+								RZ.module = 'generic';
+								RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/buttons-editform.jsp";
+								RZ.img = '<span class="rzBtn rzBtn-xs">Edit Buttons</span>';
+								RZ.caption = '';
+								RZ.set = 'pageid=37691664-af59-4dd2-8cb1-44b338191b87';
+								RZ.options = '';
+								if (typeof RZaction != 'undefined') RZaction('editform');
+						</script>
 </div>
 </div>
 <div class="rz-element rz-button-wrap d-flex flex-wrap" 
@@ -945,14 +951,14 @@ Buy Tickets
 <div class="center-top">
 <div class="rz-btns-container">
 <script>
-RZ.module = 'generic';
-RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/photo_gallery-editform.jsp";
-RZ.img = '<span class="rzBtn rzBtn-sm">Edit Gallery</span>';
-RZ.caption = '';
-RZ.set = 'pageid=a4df98b6-13f3-4c40-99d5-59476e21d684';
-RZ.options = '';
-if (typeof RZaction !== 'undefined') RZaction('editform');
-</script>
+				RZ.module = 'generic';
+				RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/photo_gallery-editform.jsp";
+				RZ.img = '<span class="rzBtn rzBtn-sm">Edit Gallery</span>';
+				RZ.caption = '';
+				RZ.set = 'pageid=a4df98b6-13f3-4c40-99d5-59476e21d684';
+				RZ.options = '';
+				if (typeof RZaction !== 'undefined') RZaction('editform');
+			</script>
 </div>
 </div>
 
@@ -1145,13 +1151,13 @@ alt=""
 <div class="center-top">
 <div class="rz-btns-container">
 <script language="JavaScript" type="text/JavaScript">
-RZ.module = 'generic';
-RZ.nexturl = '/revize/plugins/zbuilder/v1/website/editforms/rte-editform.jsp';
-RZ.img = '<span class="rzBtn rzBtn-xs">Edit Content</span>';
-RZ.set = 'pageid=b9dd1c8a-6535-4f21-9c19-3e0ceeb0c336';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+                                RZ.module = 'generic';
+                                RZ.nexturl = '/revize/plugins/zbuilder/v1/website/editforms/rte-editform.jsp';
+                                RZ.img = '<span class="rzBtn rzBtn-xs">Edit Content</span>';
+                                RZ.set = 'pageid=b9dd1c8a-6535-4f21-9c19-3e0ceeb0c336';
+                                RZ.options = '';
+                                if (typeof RZaction != 'undefined') RZaction('editform');
+                        </script>
 </div>
 </div>
 
@@ -1266,13 +1272,13 @@ if (typeof RZaction != 'undefined') RZaction('editform');
 <div class="center-top">
 <div class="rz-btns-container">
 <script language="JavaScript" type="text/JavaScript">
-RZ.module = 'generic';
-RZ.nexturl = '/revize/plugins/zbuilder/v1/website/editforms/rte-editform.jsp';
-RZ.img = '<span class="rzBtn rzBtn-xs">Edit Content</span>';
-RZ.set = 'pageid=11c6786b-1153-4bde-b395-b5279297eb0a';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+                                RZ.module = 'generic';
+                                RZ.nexturl = '/revize/plugins/zbuilder/v1/website/editforms/rte-editform.jsp';
+                                RZ.img = '<span class="rzBtn rzBtn-xs">Edit Content</span>';
+                                RZ.set = 'pageid=11c6786b-1153-4bde-b395-b5279297eb0a';
+                                RZ.options = '';
+                                if (typeof RZaction != 'undefined') RZaction('editform');
+                        </script>
 </div>
 </div>
 
@@ -1370,14 +1376,14 @@ if (typeof RZaction != 'undefined') RZaction('editform');
 <div class="center-top">
 <div class="rz-btns-container">
 <script>
-RZ.module = 'generic';
-RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/buttons-editform.jsp";
-RZ.img = '<span class="rzBtn rzBtn-xs">Edit Buttons</span>';
-RZ.caption = '';
-RZ.set = 'pageid=99320483-76d1-448e-b6ca-a38bf11ae689';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+								RZ.module = 'generic';
+								RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/buttons-editform.jsp";
+								RZ.img = '<span class="rzBtn rzBtn-xs">Edit Buttons</span>';
+								RZ.caption = '';
+								RZ.set = 'pageid=99320483-76d1-448e-b6ca-a38bf11ae689';
+								RZ.options = '';
+								if (typeof RZaction != 'undefined') RZaction('editform');
+						</script>
 </div>
 </div>
 <div class="rz-element rz-button-wrap d-flex flex-wrap" 
@@ -1522,14 +1528,14 @@ class="rz-btn-element d-flex align-items-center justify-content-center btn btn-p
 <div class="center-center">
 <div class="rz-btns-container">
 <script language="JavaScript" type="text/JavaScript">
-RZ.module = 'generic';
-RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/image-editform.jsp";
-RZ.img = '<span class="rzBtn rzBtn-xs">Edit Image</span>';
-RZ.caption = '';
-RZ.set = 'pageid=4531e6f8-27f0-4222-b41c-34daf46c02e3';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+								RZ.module = 'generic';
+								RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/image-editform.jsp";
+								RZ.img = '<span class="rzBtn rzBtn-xs">Edit Image</span>';
+								RZ.caption = '';
+								RZ.set = 'pageid=4531e6f8-27f0-4222-b41c-34daf46c02e3';
+								RZ.options = '';
+								if (typeof RZaction != 'undefined') RZaction('editform');
+						</script>
 </div>
 </div>
 
@@ -1561,14 +1567,14 @@ alt="highlight-bg"
 <div class="center-center">
 <div class="rz-btns-container">
 <script language="JavaScript" type="text/JavaScript">
-RZ.module = 'generic';
-RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/image-editform.jsp";
-RZ.img = '<span class="rzBtn rzBtn-xs">Edit Image</span>';
-RZ.caption = '';
-RZ.set = 'pageid=87f6a5db-104b-4115-ad33-65564c5aaa02';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+								RZ.module = 'generic';
+								RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/image-editform.jsp";
+								RZ.img = '<span class="rzBtn rzBtn-xs">Edit Image</span>';
+								RZ.caption = '';
+								RZ.set = 'pageid=87f6a5db-104b-4115-ad33-65564c5aaa02';
+								RZ.options = '';
+								if (typeof RZaction != 'undefined') RZaction('editform');
+						</script>
 </div>
 </div>
 
@@ -1600,14 +1606,14 @@ alt="social-bg"
 <div class="center-center">
 <div class="rz-btns-container">
 <script language="JavaScript" type="text/JavaScript">
-RZ.module = 'generic';
-RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/image-editform.jsp";
-RZ.img = '<span class="rzBtn rzBtn-xs">Edit Image</span>';
-RZ.caption = '';
-RZ.set = 'pageid=1973be60-807e-42cb-88a1-653e3ef3c877';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+								RZ.module = 'generic';
+								RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/image-editform.jsp";
+								RZ.img = '<span class="rzBtn rzBtn-xs">Edit Image</span>';
+								RZ.caption = '';
+								RZ.set = 'pageid=1973be60-807e-42cb-88a1-653e3ef3c877';
+								RZ.options = '';
+								if (typeof RZaction != 'undefined') RZaction('editform');
+						</script>
 </div>
 </div>
 
@@ -1637,14 +1643,14 @@ alt="alert-icon"
 <div class="center-top">
 <div class="rz-btns-container">
 <script language="JavaScript" type="text/JavaScript">
-RZ.module = 'generic';
-RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/raw_html-editform.jsp";
-RZ.img = '<span class="rzBtn rzBtn-xs">Edit HTML</span>';
-RZ.caption = '';
-RZ.set = 'pageid=8d587821-6718-4e82-bdb0-c2dd2519e752';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+								RZ.module = 'generic';
+								RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/raw_html-editform.jsp";
+								RZ.img = '<span class="rzBtn rzBtn-xs">Edit HTML</span>';
+								RZ.caption = '';
+								RZ.set = 'pageid=8d587821-6718-4e82-bdb0-c2dd2519e752';
+								RZ.options = '';
+								if (typeof RZaction != 'undefined') RZaction('editform');
+						</script>
 </div>
 </div>
 
@@ -1656,37 +1662,39 @@ if (typeof RZaction != 'undefined') RZaction('editform');
 <button class="close-ai-bot-moblie" aria-label="Close Chat">
 </button>
 <script>
-$('#ai-chat-button').click(function() {
-var disButton = $(this),
-userScalableTag = $("<meta>", {
-name: "viewport",
-id: "meta-no-zoom",
-content: "width=device-width, user-scalable=no"
-});
-$('#botIframe').toggleClass('show-ai-chat hide-ai-chat');
-disButton.toggleClass('close-ai-bot open-ai-bot');
-$('html').toggleClass('ai-chat-open');
-if($(window).width() < 991) {
-$("head").append(userScalableTag);
-}
-});
-$('.close-ai-bot-moblie').click(function() {
-$('#botIframe').toggleClass('show-ai-chat hide-ai-chat');
-$('#ai-chat-button').toggleClass('close-ai-bot open-ai-bot');
-$('html').toggleClass('ai-chat-open');
-$("head #meta-no-zoom").remove();
-});
-$('#ai-chat-button').mouseup(function(e) {
-var container = $("#botIframe");
-if($(e.target).parents("#ai-chat-button, .close-ai-bot-moblie").length == 0) {
-container.removeClass('show-ai-chat').addClass('hide-ai-chat');
-$('#ai-chat-button').removeClass('close-ai-bot').addClass('open-ai-bot');
-$('html').removeClass('ai-chat-open');
-$("head").remove(userScalableTag);
-e.preventDefault()
-e.stopPropagation()
-}
-});
+	$('#ai-chat-button').click(function() {
+		var disButton = $(this),
+			userScalableTag = $("<meta>", {
+				name: "viewport",
+				id: "meta-no-zoom",
+				content: "width=device-width, user-scalable=no"
+			});
+		$('#botIframe').toggleClass('show-ai-chat hide-ai-chat');
+		disButton.toggleClass('close-ai-bot open-ai-bot');
+		$('html').toggleClass('ai-chat-open');
+		if($(window).width() < 991) {
+			$("head").append(userScalableTag);
+		}
+	});
+
+	$('.close-ai-bot-moblie').click(function() {
+		$('#botIframe').toggleClass('show-ai-chat hide-ai-chat');
+		$('#ai-chat-button').toggleClass('close-ai-bot open-ai-bot');
+		$('html').toggleClass('ai-chat-open');
+		$("head #meta-no-zoom").remove();
+	});
+
+	$('#ai-chat-button').mouseup(function(e) {
+		var container = $("#botIframe");
+		if($(e.target).parents("#ai-chat-button, .close-ai-bot-moblie").length == 0) {
+			container.removeClass('show-ai-chat').addClass('hide-ai-chat');
+			$('#ai-chat-button').removeClass('close-ai-bot').addClass('open-ai-bot');
+			$('html').removeClass('ai-chat-open');
+			$("head").remove(userScalableTag);
+			e.preventDefault()
+			e.stopPropagation()
+		}
+	});
 </script>
 </div>
 </div>
@@ -1702,14 +1710,14 @@ e.stopPropagation()
 <div class="center-top">
 <div class="rz-btns-container">
 <script language="JavaScript" type="text/JavaScript">
-RZ.module = 'generic';
-RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/link_list-editform.jsp";
-RZ.img = '<span class="rzBtn rzBtn-sm">Edit Links</span>';
-RZ.caption = '';
-RZ.set = 'pageid=416ee3c5-308f-48a3-8476-cc405c0536ae';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+				RZ.module  = 'generic';
+				RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/link_list-editform.jsp";
+				RZ.img     = '<span class="rzBtn rzBtn-sm">Edit Links</span>';
+				RZ.caption = '';
+				RZ.set     = 'pageid=416ee3c5-308f-48a3-8476-cc405c0536ae';
+				RZ.options = '';
+				if (typeof RZaction != 'undefined') RZaction('editform');
+			</script>
 </div>
 </div>
 
@@ -1773,14 +1781,14 @@ class="list-group-item list-group-item-action bg-transparent d-flex align-items-
 <div class="center-top">
 <div class="rz-btns-container">
 <script language="JavaScript" type="text/JavaScript">
-RZ.module = 'generic';
-RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/link_list-editform.jsp";
-RZ.img = '<span class="rzBtn rzBtn-sm">Edit Links</span>';
-RZ.caption = '';
-RZ.set = 'pageid=f92166e9-f3ff-43a8-86f5-2b26e001962f';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+				RZ.module  = 'generic';
+				RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/link_list-editform.jsp";
+				RZ.img     = '<span class="rzBtn rzBtn-sm">Edit Links</span>';
+				RZ.caption = '';
+				RZ.set     = 'pageid=f92166e9-f3ff-43a8-86f5-2b26e001962f';
+				RZ.options = '';
+				if (typeof RZaction != 'undefined') RZaction('editform');
+			</script>
 </div>
 </div>
 
@@ -1846,14 +1854,14 @@ class="list-group-item list-group-item-action bg-transparent d-flex align-items-
 <div class="center-top">
 <div class="rz-btns-container">
 <script language="JavaScript" type="text/JavaScript">
-RZ.module = 'generic';
-RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/link_list-editform.jsp";
-RZ.img = '<span class="rzBtn rzBtn-sm">Edit Links</span>';
-RZ.caption = '';
-RZ.set = 'pageid=f3ba823f-cf02-4e66-99f0-26ba6f80ab2c';
-RZ.options = '';
-if (typeof RZaction != 'undefined') RZaction('editform');
-</script>
+				RZ.module  = 'generic';
+				RZ.nexturl = "/revize/plugins/zbuilder/v1/website/editforms/link_list-editform.jsp";
+				RZ.img     = '<span class="rzBtn rzBtn-sm">Edit Links</span>';
+				RZ.caption = '';
+				RZ.set     = 'pageid=f3ba823f-cf02-4e66-99f0-26ba6f80ab2c';
+				RZ.options = '';
+				if (typeof RZaction != 'undefined') RZaction('editform');
+			</script>
 </div>
 </div>
 
@@ -2128,71 +2136,71 @@ class="btn btn-primary border-0" id="modal-event-readmore">Read More</a>
 </div>
 
 <script>
-$(document).ready(function () {
-// Build social share URLs from current page
-var pageUrl = window.location.href;
-var encodedUrl = encodeURIComponent(pageUrl);
-
-$('.btn-facebook').attr(
-'href',
-'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl
-);
-
-$('.btn-twitter').attr(
-'href',
-'https://twitter.com/intent/tweet?url=' + encodedUrl
-);
-
-$('.btn-linkedin').attr(
-'href',
-'https://www.linkedin.com/sharing/share-offsite/?url=' + encodedUrl
-);
-
-$('.btn-reddit').attr(
-'href',
-'https://www.reddit.com/submit?url=' + encodedUrl
-);
-
-// Copy to clipboard
-$('.share-copy-link').on('click', function (e) {
-e.preventDefault();
-
-var urlToCopy = $(this).attr('href') || $(this).data('url') || window.location.href;
-
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard
-.writeText(urlToCopy)
-.then(function () {
-new bootstrap.Toast(document.getElementById('coppiedToast')).show();
-})
-.catch(function () {
-fallbackCopy(urlToCopy);
-});
-} else {
-fallbackCopy(urlToCopy);
-}
-});
-
-function fallbackCopy(text) {
-var $tempInput = $('<input>');
-$('body').append($tempInput);
-$tempInput.val(text).select();
-document.execCommand('copy');
-$tempInput.remove();
-new bootstrap.Toast(document.getElementById('coppiedToast')).show();
-}
-
-// Email page link
-$('.emailpage').on('click', function (e) {
-e.preventDefault();
-
-var pageUrl = window.location.href;
-var subject = encodeURIComponent('Check out this page');
-var body = encodeURIComponent('Hey,\n\nI thought you might find this interesting:\n' + pageUrl);
-window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
-});
-});
-</script>
+						 $(document).ready(function () {
+							 // Build social share URLs from current page
+							 var pageUrl      = window.location.href;
+							 var encodedUrl   = encodeURIComponent(pageUrl);
+					 
+							 $('.btn-facebook').attr(
+								 'href',
+								 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl
+							 );
+					 
+							 $('.btn-twitter').attr(
+								 'href',
+								 'https://twitter.com/intent/tweet?url=' + encodedUrl
+							 );
+					 
+							 $('.btn-linkedin').attr(
+								 'href',
+								 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodedUrl
+							 );
+					 
+							 $('.btn-reddit').attr(
+								 'href',
+								 'https://www.reddit.com/submit?url=' + encodedUrl
+							 );
+					 
+							 // Copy to clipboard
+							 $('.share-copy-link').on('click', function (e) {
+								 e.preventDefault();
+					 
+								 var urlToCopy = $(this).attr('href') || $(this).data('url') || window.location.href;
+					 
+								 if (navigator.clipboard && navigator.clipboard.writeText) {
+									 navigator.clipboard
+										 .writeText(urlToCopy)
+										 .then(function () {
+											 new bootstrap.Toast(document.getElementById('coppiedToast')).show();
+										 })
+										 .catch(function () {
+											 fallbackCopy(urlToCopy);
+										 });
+								 } else {
+									 fallbackCopy(urlToCopy);
+								 }
+							 });
+					 
+							 function fallbackCopy(text) {
+								 var $tempInput = $('<input style="position:absolute;left:-9999px;">');
+								 $('body').append($tempInput);
+								 $tempInput.val(text).select();
+								 document.execCommand('copy');
+								 $tempInput.remove();
+								 new bootstrap.Toast(document.getElementById('coppiedToast')).show();
+							 }
+					 
+							 // Email page link
+							 $('.emailpage').on('click', function (e) {
+								 e.preventDefault();
+					 
+								 var pageUrl = window.location.href;
+								 var subject = encodeURIComponent('Check out this page');
+								 var body = encodeURIComponent('Hey,\n\nI thought you might find this interesting:\n' + pageUrl);
+								 window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
+							 });
+						 });
+					 </script>
 
 <div class="toast-container position-fixed top-0 start-50 translate-middle-x">
 <div id="coppiedToast" class="toast align-items-center align-items-center text-bg-success border-0 border-0 fade" role="alert" aria-live="assertive" aria-atomic="true">
@@ -2638,10 +2646,10 @@ URL copied to clipboard!
 <div id="google-translate" class="d-none"></div>
 <script>
 function googleTranslateElementInit() {
-new google.translate.TranslateElement(
-{ pageLanguage: 'en', autoDisplay: false, layout: google.translate.TranslateElement.InlineLayout.SIMPLE },
-'google-translate'
-);
+	new google.translate.TranslateElement(
+		{ pageLanguage: 'en', autoDisplay: false, layout: google.translate.TranslateElement.InlineLayout.SIMPLE },
+		'google-translate'
+	);
 }
 </script>
 <script>
@@ -2649,213 +2657,213 @@ var translateURL = "//translate.google.com/translate_a/element.js?cb=googleTrans
 $.getScript(translateURL);
 
 function clickLanguage(langText, maxTries, intervalMs) {
-langText = (langText || '').trim();
-maxTries = maxTries || 30;
-intervalMs = intervalMs || 200;
-var tries = 0;
-var timer = setInterval(function () {
-var $frame = $("iframe.skiptranslate");
-if ($frame.length) {
-var doc = $frame.contents();
-var $target = doc.find('span.text').filter(function () {
-return $(this).text().trim() === langText;
-}).closest('a');
-if (!$target.length) {
-$target = doc.find('span.text').filter(function () {
-return $(this).text().trim() === 'English';
-}).closest('a');
-}
-if ($target.length) {
-$target.get(0).click();
-clearInterval(timer);
-return;
-}
-}
-tries++;
-if (tries >= maxTries) clearInterval(timer);
-}, intervalMs);
+	langText = (langText || '').trim();
+	maxTries = maxTries || 30;
+	intervalMs = intervalMs || 200;
+	var tries = 0;
+	var timer = setInterval(function () {
+		var $frame = $("iframe.skiptranslate");
+		if ($frame.length) {
+			var doc = $frame.contents();
+			var $target = doc.find('span.text').filter(function () {
+				return $(this).text().trim() === langText;
+			}).closest('a');
+			if (!$target.length) {
+				$target = doc.find('span.text').filter(function () {
+					return $(this).text().trim() === 'English';
+				}).closest('a');
+			}
+			if ($target.length) {
+				$target.get(0).click();
+				clearInterval(timer);
+				return;
+			}
+		}
+		tries++;
+		if (tries >= maxTries) clearInterval(timer);
+	}, intervalMs);
 }
 
 function getCookie(cname) {
-let name = cname + "=";
-let ca = document.cookie.split(';');
-for(let i = 0; i < ca.length; i++) {
-let c = ca[i];
-while (c.charAt(0) == ' ') c = c.substring(1);
-if (c.indexOf(name) == 0) return c.substring(name.length, c.length);
-}
-return "";
+	let name = cname + "=";
+	let ca = document.cookie.split(';');
+	for(let i = 0; i < ca.length; i++) {
+		let c = ca[i];
+		while (c.charAt(0) == ' ') c = c.substring(1);
+		if (c.indexOf(name) == 0) return c.substring(name.length, c.length);
+	}
+	return "";
 }
 
 function sanitizeFlag(code) {
-var v = (code || "").toLowerCase().trim();
-if (!v || v === "undefined" || v === "null") return "";
-if (!/^[a-z]{2}$/.test(v)) return "";
-return v;
+	var v = (code || "").toLowerCase().trim();
+	if (!v || v === "undefined" || v === "null") return "";
+	if (!/^[a-z]{2}$/.test(v)) return "";
+	return v;
 }
 
 function applyActiveFromCookie() {
-var code = sanitizeFlag(getCookie('lang')) || sanitizeFlag(getCookie('code')) || 'us';
-var $btn = $('.translation-links button').filter(function(){
-var dataCode = ($(this).data('code') || '').toString().toLowerCase();
-if (dataCode && dataCode === code) return true;
-var cls = ($(this).find('span[class*="fi-"]').attr('class') || '');
-var m = cls.match(/\bfi-([a-z]{2})\b/i);
-return m && m[1].toLowerCase() === code;
-}).first();
-if (!$btn.length && code === 'us') $btn = $('.translation-links button[data-lang="English"]').first();
-$('.translation-links button').removeClass('active');
-if ($btn.length) $btn.addClass('active');
+	var code = sanitizeFlag(getCookie('lang')) || sanitizeFlag(getCookie('code')) || 'us';
+	var $btn = $('.translation-links button').filter(function(){
+		var dataCode = ($(this).data('code') || '').toString().toLowerCase();
+		if (dataCode && dataCode === code) return true;
+		var cls = ($(this).find('span[class*="fi-"]').attr('class') || '');
+		var m = cls.match(/\bfi-([a-z]{2})\b/i);
+		return m && m[1].toLowerCase() === code;
+	}).first();
+	if (!$btn.length && code === 'us') $btn = $('.translation-links button[data-lang="English"]').first();
+	$('.translation-links button').removeClass('active');
+	if ($btn.length) $btn.addClass('active');
 }
 
 (function initSelectedFlag(){
-var initialCode = sanitizeFlag(getCookie('lang')) || sanitizeFlag(getCookie('code')) || "us";
-$('.selected-flag').attr('class', 'fi fi-' + initialCode + ' selected-flag');
-$('.c-code').text(initialCode);
-applyActiveFromCookie();
+	var initialCode = sanitizeFlag(getCookie('lang')) || sanitizeFlag(getCookie('code')) || "us";
+	$('.selected-flag').attr('class', 'fi fi-' + initialCode + ' selected-flag');
+	$('.c-code').text(initialCode);
+	applyActiveFromCookie();
 })();
 
 $(".translation-links button").on("click", function () {
-var lang = $(this).data("lang");
-$('.translation-links button').removeClass('active');
-$(this).addClass('active');
-clickLanguage(lang);
-var cCode = $(this).data('code');
-if (!cCode) {
-var cls = $(this).find('span[class*="fi-"]').attr('class') || '';
-var m = cls.match(/\bfi-([a-z]{2})\b/i);
-if (m) cCode = m[1].toLowerCase();
-}
-if (!cCode) cCode = 'us';
-$('.selected-flag').attr('class', 'fi fi-' + cCode + ' selected-flag');
-$('.c-code').text(cCode);
-document.cookie = 'lang=' + cCode + '; path=/';
-document.cookie = 'code=' + cCode + '; path=/';
-return false;
+	var lang = $(this).data("lang");
+	$('.translation-links button').removeClass('active');
+	$(this).addClass('active');
+	clickLanguage(lang);
+	var cCode = $(this).data('code');
+	if (!cCode) {
+		var cls = $(this).find('span[class*="fi-"]').attr('class') || '';
+		var m = cls.match(/\bfi-([a-z]{2})\b/i);
+		if (m) cCode = m[1].toLowerCase();
+	}
+	if (!cCode) cCode = 'us';
+	$('.selected-flag').attr('class', 'fi fi-' + cCode + ' selected-flag');
+	$('.c-code').text(cCode);
+	document.cookie = 'lang=' + cCode + '; path=/';
+	document.cookie = 'code=' + cCode + '; path=/';
+	return false;
 });
 
 var $translateReset = $(".translate-reset");
 $translateReset.on("keydown click", function (e) {
-if (e.keyCode === 13 || e.type === "click") {
-clickLanguage('English');
-$('.translation-links button').removeClass('active');
-$('.translation-links button[data-lang="English"]').addClass('active');
-$('.selected-flag').attr('class','fi fi-us selected-flag');
-$('.c-code').text('us');
-document.cookie = 'lang=us; path=/';
-document.cookie = 'code=us; path=/';
-}
+	if (e.keyCode === 13 || e.type === "click") {
+		clickLanguage('English');
+		$('.translation-links button').removeClass('active');
+		$('.translation-links button[data-lang="English"]').addClass('active');
+		$('.selected-flag').attr('class','fi fi-us selected-flag');
+		$('.c-code').text('us');
+		document.cookie = 'lang=us; path=/';
+		document.cookie = 'code=us; path=/';
+	}
 });
 
 (function($){
-var $form = $('.translate-search');
-var $input = $form.find('input[type="search"]');
-var $list = $('.translation-links');
-var $btns = $list.find('div');
-var $empty = $('.lang-no-results');
-var $status = $('.lang-search-status');
-$form.on('submit', function(e){ e.preventDefault(); });
-function norm(s){
-return (s||'').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-}
-$btns.each(function(){
-var $b = $(this);
-var txt = $b.text().trim();
-var lang = ($b.data('lang')||'')+'';
-$b.attr('data-search', norm(txt + ' ' + lang));
-});
-function updateStatus(visible, total){
-if ($status.length) $status.text(visible + ' of ' + total + ' languages');
-if ($empty.length) $empty.toggleClass('d-none', visible > 0);
-}
-var total = $btns.length;
-updateStatus(total, total);
-function filter(){
-var q = norm($input.val());
-if (!q){
-$btns.removeClass('d-none');
-updateStatus(total, total);
-return;
-}
-var visible = 0;
-$btns.each(function(){
-var $b = $(this);
-var hay = $b.attr('data-search') || '';
-var match = hay.indexOf(q) !== -1;
-$b.toggleClass('d-none', !match);
-if (match) visible++;
-});
-$btns.filter('.d-none').attr('tabindex', -1);
-$btns.not('.d-none');
-updateStatus(visible, total);
-}
-$input.on('input keyup', filter);
+	var $form = $('.translate-search');
+	var $input = $form.find('input[type="search"]');
+	var $list = $('.translation-links');
+	var $btns = $list.find('div');
+	var $empty = $('.lang-no-results');
+	var $status = $('.lang-search-status');
+	$form.on('submit', function(e){ e.preventDefault(); });
+	function norm(s){
+		return (s||'').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+	}
+	$btns.each(function(){
+		var $b = $(this);
+		var txt = $b.text().trim();
+		var lang = ($b.data('lang')||'')+'';
+		$b.attr('data-search', norm(txt + ' ' + lang));
+	});
+	function updateStatus(visible, total){
+		if ($status.length) $status.text(visible + ' of ' + total + ' languages');
+		if ($empty.length)  $empty.toggleClass('d-none', visible > 0);
+	}
+	var total = $btns.length;
+	updateStatus(total, total);
+	function filter(){
+		var q = norm($input.val());
+		if (!q){
+			$btns.removeClass('d-none');
+			updateStatus(total, total);
+			return;
+		}
+		var visible = 0;
+		$btns.each(function(){
+			var $b = $(this);
+			var hay = $b.attr('data-search') || '';
+			var match = hay.indexOf(q) !== -1;
+			$b.toggleClass('d-none', !match);
+			if (match) visible++;
+		});
+		$btns.filter('.d-none').attr('tabindex', -1);
+		$btns.not('.d-none');
+		updateStatus(visible, total);
+	}
+	$input.on('input keyup', filter);
 })(jQuery);
 // ADA, Fix Google Translate Inputs
 function fixGoogleTranslateInputs() {
-const inputs = [
-{ id: "goog-gt-votingInputSrcLang", label: "Source Language Input" },
-{ id: "goog-gt-votingInputTrgLang", label: "Target Language Input" },
-{ id: "goog-gt-votingInputSrcText", label: "Source Text Input" },
-{ id: "goog-gt-votingInputTrgText", label: "Target Text Input" },
-{ id: "goog-gt-votingInputVote", label: "Vote Input" },
-];
+		const inputs = [
+			{ id: "goog-gt-votingInputSrcLang", label: "Source Language Input" },
+			{ id: "goog-gt-votingInputTrgLang", label: "Target Language Input" },
+			{ id: "goog-gt-votingInputSrcText", label: "Source Text Input" },
+			{ id: "goog-gt-votingInputTrgText", label: "Target Text Input" },
+			{ id: "goog-gt-votingInputVote", label: "Vote Input" },
+		];
 
-let allLabelsSet = true;
-inputs.forEach((item) => {
-const input = document.getElementById(item.id);
-if (input) {
-input.setAttribute("aria-label", item.label);
-} else {
-allLabelsSet = false;
-}
-});
+		let allLabelsSet = true;
+		inputs.forEach((item) => {
+			const input = document.getElementById(item.id);
+			if (input) {
+				input.setAttribute("aria-label", item.label);
+			} else {
+				allLabelsSet = false;
+			}
+		});
 
-if (allLabelsSet) {
-googleObserver.disconnect();
-}
-}
-const googleObserver = new MutationObserver((mutationsList, observer) => {
-for (let mutation of mutationsList) {
-if (mutation.type === "childList") {
-fixGoogleTranslateInputs();
-}
-}
-});
-googleObserver.observe(document.body, { childList: true, subtree: true });
-fixGoogleTranslateInputs();
+		if (allLabelsSet) {
+			googleObserver.disconnect();
+		}
+	}
+	const googleObserver = new MutationObserver((mutationsList, observer) => {
+		for (let mutation of mutationsList) {
+			if (mutation.type === "childList") {
+				fixGoogleTranslateInputs();
+			}
+		}
+	});
+	googleObserver.observe(document.body, { childList: true, subtree: true });
+ fixGoogleTranslateInputs();
 </script>
 <script>
 // === prevent translation on certain elements ===
 var NO_TRANSLATE_SELECTORS = [
-'.material-icons',
-'.main-logo',
-'.nav-label',
-'.mini-calendar',
-'.rz-address-wrapper',
-'[data-no-translate]',
-'a[href^="mailto:"]'
+	'.material-icons',
+	'.main-logo',
+	'.nav-label',
+	'.mini-calendar',
+	'.rz-address-wrapper',
+	'[data-no-translate]',
+	'a[href^="mailto:"]'
 ];
 
 function applyNoTranslate() {
-try {
-NO_TRANSLATE_SELECTORS.forEach(function (sel) {
-var $els = $(sel);
-if ($els.length) {
-$els
-.addClass('notranslate')
-.attr('translate', 'no')
-.attr('lang', $els.attr('lang') || 'en');
-}
-});
-} catch (e){
-
-}
+	try {
+		NO_TRANSLATE_SELECTORS.forEach(function (sel) {
+			var $els = $(sel);
+			if ($els.length) {
+				$els
+					.addClass('notranslate')
+					.attr('translate', 'no')
+					.attr('lang', $els.attr('lang') || 'en');
+			}
+		});
+	} catch (e){
+		
+	}
 }
 
 $(applyNoTranslate);
 var noTranslateObserver = new MutationObserver(function () {
-applyNoTranslate();
+	applyNoTranslate();
 });
 noTranslateObserver.observe(document.documentElement, { childList: true, subtree: true });
 </script>
@@ -2958,187 +2966,187 @@ var catalogueDetailsMap = { modal: null };
 var catalogueJSONData = null;
 
 if (typeof indexByIdOrRid !== 'function') {
-function indexByIdOrRid(data){
-if (!data) return {};
-if (!Array.isArray(data)) return data;
-return data.reduce((m, item) => {
-if (!item) return m;
-const key = item.rid ?? item.id;
-if (key != null) m[String(key)] = item;
-return m;
-}, {});
-}
+	function indexByIdOrRid(data){
+		if (!data) return {};
+		if (!Array.isArray(data)) return data;
+		return data.reduce((m, item) => {
+			if (!item) return m;
+			const key = item.rid ?? item.id;
+			if (key != null) m[String(key)] = item;
+			return m;
+		}, {});
+	}
 }
 
 function openCatalogueDetails(rid) {
-if (!catalogueDetailsMap.modal || !catalogueJSONData) return;
+	if (!catalogueDetailsMap.modal || !catalogueJSONData) return;
 
-rid = String(rid);
-var cRecord = catalogueJSONData[rid];
-if (!cRecord) return;
+	rid = String(rid);
+	var cRecord = catalogueJSONData[rid];
+	if (!cRecord) return;
 
-var m = catalogueDetailsMap;
+	var m = catalogueDetailsMap;
 
-var parsedOptions = cRecord.options;
-if (typeof parsedOptions === 'string') {
-try { parsedOptions = JSON.parse(parsedOptions); } catch(e){ parsedOptions = {}; }
-}
-parsedOptions = parsedOptions || {};
+	var parsedOptions = cRecord.options;
+	if (typeof parsedOptions === 'string') {
+		try { parsedOptions = JSON.parse(parsedOptions); } catch(e){ parsedOptions = {}; }
+	}
+	parsedOptions = parsedOptions || {};
 
-var imgURL = (cRecord.image || '').trim();
-if (imgURL && !imgURL.endsWith('/')) {
-m.img && m.img.classList.remove('d-none');
-if (m.img) {
-m.img.style.backgroundImage = "url('" + imgURL + "')";
-}
-} else {
-if (m.img) {
-m.img.style.backgroundImage = '';
-m.img.classList.add('d-none');
-}
-}
+	var imgURL = (cRecord.image || '').trim();
+	if (imgURL && !imgURL.endsWith('/')) {
+		m.img && m.img.classList.remove('d-none');
+		if (m.img) {
+			m.img.style.backgroundImage = "url('" + imgURL + "')";
+		}
+	} else {
+		if (m.img) {
+			m.img.style.backgroundImage = '';
+			m.img.classList.add('d-none');
+		}
+	}
 
-// Title
-if (m.title) {
-var rawTitle = cRecord.title || cRecord.name || "";
-m.title.textContent = decodeHtmlEntities(rawTitle);
-}
+	// Title
+	if (m.title) {
+		var rawTitle = cRecord.title || cRecord.name || "";
+		m.title.textContent = decodeHtmlEntities(rawTitle);
+	}
 
-if (m.helpful) {
-var links = m.helpful.querySelectorAll("a");
-if (links.length) {
-var el = links[0];
-var webUrl = (parsedOptions.website_url || "").trim();
-var webText = (parsedOptions.website_text || "Visit Website").trim();
-if (webUrl && webUrl !== "#") {
-el.href = webUrl;
-el.target = "_blank";
-var span = el.querySelector("span");
-if (span) span.innerText = webText;
-el.parentElement && el.parentElement.classList.remove("d-none");
-} else {
-el.href = "";
-el.parentElement && el.parentElement.classList.add("d-none");
-}
-}
-}
+	if (m.helpful) {
+		var links = m.helpful.querySelectorAll("a");
+		if (links.length) {
+			var el = links[0];
+			var webUrl  = (parsedOptions.website_url || "").trim();
+			var webText = (parsedOptions.website_text || "Visit Website").trim();
+			if (webUrl && webUrl !== "#") {
+				el.href = webUrl;
+				el.target = "_blank";
+				var span = el.querySelector("span");
+				if (span) span.innerText = webText;
+				el.parentElement && el.parentElement.classList.remove("d-none");
+			} else {
+				el.href = "";
+				el.parentElement && el.parentElement.classList.add("d-none");
+			}
+		}
+	}
 
-if (m.maplink) {
-var mapAs = m.maplink.querySelectorAll("a");
-if (mapAs.length) {
-var mapEl = mapAs[0];
-var addr = (parsedOptions.val_address || "").trim();
-if (addr) {
-var encoded = encodeURIComponent(addr).replace(/%20/g, "+");
-mapEl.href = "https://www.google.com/maps/search/?api=1&query=" + encoded;
-mapEl.target = "_blank";
-mapEl.parentElement && mapEl.parentElement.classList.remove('d-none');
-} else {
-mapEl.href = "";
-mapEl.parentElement && mapEl.parentElement.classList.add('d-none');
-}
-}
-}
+	if (m.maplink) {
+		var mapAs = m.maplink.querySelectorAll("a");
+		if (mapAs.length) {
+			var mapEl = mapAs[0];
+			var addr = (parsedOptions.val_address || "").trim();
+			if (addr) {
+				var encoded = encodeURIComponent(addr).replace(/%20/g, "+");
+				mapEl.href = "https://www.google.com/maps/search/?api=1&query=" + encoded;
+				mapEl.target = "_blank";
+				mapEl.parentElement && mapEl.parentElement.classList.remove('d-none');
+			} else {
+				mapEl.href = "";
+				mapEl.parentElement && mapEl.parentElement.classList.add('d-none');
+			}
+		}
+	}
 
-if (m.contacts) {
-m.contacts.innerHTML = "";
-if (Array.isArray(parsedOptions.contacts)) {
-parsedOptions.contacts.forEach(function(contact) {
-var newAddress = document.createElement("address");
-newAddress.innerHTML = '<strong class="small text-muted">' + (contact.val_header||'') + '</strong><br>';
+	if (m.contacts) {
+		m.contacts.innerHTML = "";
+		if (Array.isArray(parsedOptions.contacts)) {
+			parsedOptions.contacts.forEach(function(contact) {
+				var newAddress = document.createElement("address");
+				newAddress.innerHTML = '<strong class="small text-muted">' + (contact.val_header||'') + '</strong><br>';
 
-var inner = contact.val_text || '';
-if (contact.val_href) {
-try {
-var href = contact.val_href;
-var isSelf = href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith(location.origin);
-inner = '<a href="'+href+'" target="'+(isSelf?'_self':'_blank')+'">'+ inner +'</a>';
-} catch(e) { /* ignore bad href */ }
-}
-newAddress.innerHTML += inner;
-m.contacts.append(newAddress);
-});
-}
-}
+				var inner = contact.val_text || '';
+				if (contact.val_href) {
+					try {
+						var href = contact.val_href;
+						var isSelf = href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith(location.origin);
+						inner = '<a href="'+href+'" target="'+(isSelf?'_self':'_blank')+'">'+ inner +'</a>';
+					} catch(e) { /* ignore bad href */ }
+				}
+				newAddress.innerHTML += inner;
+				m.contacts.append(newAddress);
+			});
+		}
+	}
 
-if (m.hours) {
-const table = m.hours; 
-const dayKeys = [
-'val_sunday','val_monday','val_tuesday','val_wednesday',
-'val_thursday','val_friday','val_saturday'
-];
+	if (m.hours) {
+		const table = m.hours; 
+		const dayKeys = [
+			'val_sunday','val_monday','val_tuesday','val_wednesday',
+			'val_thursday','val_friday','val_saturday'
+		];
+	
+		const tds = Array.from(table.querySelectorAll('tbody td'));
+		let hasAny = false;
+	
+		tds.forEach((td, i) => {
+			const val = parsedOptions.hours && parsedOptions.hours[dayKeys[i]];
+			const v = (val || '').trim();
+			td.textContent = v;
+			if (v) hasAny = true;
+		});
+	
+		table.classList.toggle('d-none', !hasAny);
+	}
 
-const tds = Array.from(table.querySelectorAll('tbody td'));
-let hasAny = false;
+	if (m.detail) {
+		const pane = m.detail;
+		const tabPane = pane.closest('.tab-pane');
+		const tabLink = tabPane ? document.querySelector(`[data-bs-target="#${tabPane.id}"]`) : null;
+	
+		pane.innerHTML = "Loading...";
+	
+		fetch('catalogue/' + encodeURIComponent(rid) + '.php?display=json')
+			.then(res => res.json())
+			.then(data => {
+				const html = (data && data.details) ? data.details.trim() : "";
+	
+				pane.innerHTML = html || "";
+	
+				const isEmpty = !html;
+				if (tabPane) tabPane.classList.toggle('d-none', isEmpty);
+				if (tabLink) tabLink.classList.toggle('d-none', isEmpty);
+			})
+			.catch(() => {
+				pane.innerHTML = "";
+				if (tabPane) tabPane.classList.add('d-none');
+				if (tabLink) tabLink.classList.add('d-none');
+			});
+	}
 
-tds.forEach((td, i) => {
-const val = parsedOptions.hours && parsedOptions.hours[dayKeys[i]];
-const v = (val || '').trim();
-td.textContent = v;
-if (v) hasAny = true;
-});
+	// Gallery #TODO)
+	if (m.gallery) m.gallery.innerHTML = "";
 
-table.classList.toggle('d-none', !hasAny);
-}
+	try {
+		bootstrap.Offcanvas.getOrCreateInstance(m.modal).show();
+	} catch(e) {
+		console.error('Offcanvas show failed:', e);
+	}
 
-if (m.detail) {
-const pane = m.detail;
-const tabPane = pane.closest('.tab-pane');
-const tabLink = tabPane ? document.querySelector(`[data-bs-target="#${tabPane.id}"]`) : null;
-
-pane.innerHTML = "Loading...";
-
-fetch('catalogue/' + encodeURIComponent(rid) + '.php?display=json')
-.then(res => res.json())
-.then(data => {
-const html = (data && data.details) ? data.details.trim() : "";
-
-pane.innerHTML = html || "";
-
-const isEmpty = !html;
-if (tabPane) tabPane.classList.toggle('d-none', isEmpty);
-if (tabLink) tabLink.classList.toggle('d-none', isEmpty);
-})
-.catch(() => {
-pane.innerHTML = "";
-if (tabPane) tabPane.classList.add('d-none');
-if (tabLink) tabLink.classList.add('d-none');
-});
-}
-
-// Gallery #TODO)
-if (m.gallery) m.gallery.innerHTML = "";
-
-try {
-bootstrap.Offcanvas.getOrCreateInstance(m.modal).show();
-} catch(e) {
-console.error('Offcanvas show failed:', e);
-}
-
-if (window.pushOcState) pushOcState('catalogueDetails', rid);
+	if (window.pushOcState) pushOcState('catalogueDetails', rid);
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-var modal = document.querySelector("#catalogueDetails");
-if (!modal) return;
+	var modal = document.querySelector("#catalogueDetails");
+	if (!modal) return;
 
-catalogueDetailsMap = {
-modal: modal,
-img: modal.querySelector(".featured-image-wrap"),
-title: modal.querySelector(".offcanvas-body .catalogue-title"),
-helpful: modal.querySelector(".catalogue-helpful-links"),
-maplink: modal.querySelector(".catalogue-map-link"),
-contacts: modal.querySelector(".catalogue-contacts"),
-hours: modal.querySelector(".catalogue-hours"),
-detail: modal.querySelector("#about-tab-pane"),
-gallery: modal.querySelector("#businessDetailslightgallery"),
-};
+	catalogueDetailsMap = {
+		modal: modal,
+		img: modal.querySelector(".featured-image-wrap"),
+		title: modal.querySelector(".offcanvas-body .catalogue-title"),
+		helpful: modal.querySelector(".catalogue-helpful-links"),
+		maplink: modal.querySelector(".catalogue-map-link"),
+		contacts: modal.querySelector(".catalogue-contacts"),
+		hours: modal.querySelector(".catalogue-hours"),
+		detail: modal.querySelector("#about-tab-pane"),
+		gallery: modal.querySelector("#businessDetailslightgallery"),
+	};
 
-fetch('_includes_/published/catalogue.json')
-.then(res => res.json())
-.then(data => { catalogueJSONData = indexByIdOrRid(data); })
-.then(() => { if (typeof tryDeepLinkNow === 'function') tryDeepLinkNow('catalogueDetails'); })
-.catch((e) => { console.error('catalogue.json load failed', e); catalogueJSONData = {}; });
+	fetch('_includes_/published/catalogue.json')
+		.then(res => res.json())
+		.then(data => { catalogueJSONData = indexByIdOrRid(data); })
+		.then(() => { if (typeof tryDeepLinkNow === 'function') tryDeepLinkNow('catalogueDetails'); })
+		.catch((e) => { console.error('catalogue.json load failed', e); catalogueJSONData = {}; });
 });
 </script><div class="offcanvas offcanvas-bottom offcanvas-news-item mx-auto rounded-0 bg-body" tabindex="-1" id="newsDetails">
 <div class="progress rounded-0" role="progressbar" aria-label="Scroll Progress" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
@@ -3196,138 +3204,138 @@ var newsDetailsMap = { modal: null };
 var newsJSONData = null;
 
 if (typeof indexByIdOrRid !== 'function') {
-function indexByIdOrRid(data){
-if (!data) return {};
-if (!Array.isArray(data)) return data;
-return data.reduce((m, item) => {
-if (!item) return m;
-const key = item.rid ?? item.id;
-if (key != null) m[String(key)] = item;
-return m;
-}, {});
-}
+	function indexByIdOrRid(data){
+		if (!data) return {};
+		if (!Array.isArray(data)) return data;
+		return data.reduce((m, item) => {
+			if (!item) return m;
+			const key = item.rid ?? item.id;
+			if (key != null) m[String(key)] = item;
+			return m;
+		}, {});
+	}
 }
 
 function hasImg(url) {
-if (!url) return false;
-var s = String(url).trim();
-if (!s) return false;
-if (/^(null|undefined|none|n\/a)$/i.test(s)) return false;
-return true;
+	if (!url) return false;
+	var s = String(url).trim();
+	if (!s) return false;
+	if (/^(null|undefined|none|n\/a)$/i.test(s)) return false;
+	return true;
 }
 
 /* global helper: decode &#10024; &amp; etc */
 window.decodeHtmlEntities = window.decodeHtmlEntities || function (str) {
-if (str == null) return '';
-const ta = document.createElement('textarea');
-ta.innerHTML = String(str);
-return ta.value;
+	if (str == null) return '';
+	const ta = document.createElement('textarea');
+	ta.innerHTML = String(str);
+	return ta.value;
 };
 
 function setFeaturedImage(url) {
-var m = newsDetailsMap;
-var modal = m.modal;
-if (!modal) return;
+	var m = newsDetailsMap;
+	var modal = m.modal;
+	if (!modal) return;
 
-var wrap = modal.querySelector(".featured-image-wrapper");
-if (!wrap) return;
+	var wrap = modal.querySelector(".featured-image-wrapper");
+	if (!wrap) return;
 
-if (hasImg(url)) {
-wrap.className = "featured-image-wrapper ratio ratio-16x9 mb-4 featured-image-wrap rounded";
-wrap.style.backgroundImage = "url('" + url + "')";
-m.img = wrap;
-} else {
-wrap.className = "featured-image-wrapper";
-wrap.style.backgroundImage = "";
-m.img = null;
-}
+	if (hasImg(url)) {
+		wrap.className = "featured-image-wrapper ratio ratio-16x9 mb-4 featured-image-wrap rounded";
+		wrap.style.backgroundImage = "url('" + url + "')";
+		m.img = wrap;
+	} else {
+		wrap.className = "featured-image-wrapper";
+		wrap.style.backgroundImage = "";
+		m.img = null;
+	}
 }
 
 function openNewsDetails(rid) {
-if (!newsDetailsMap.modal || !newsJSONData) return;
+	if (!newsDetailsMap.modal || !newsJSONData) return;
 
-rid = String(rid);
-var cRecord = newsJSONData[rid];
-if (!cRecord) return;
+	rid = String(rid);
+	var cRecord = newsJSONData[rid];
+	if (!cRecord) return;
 
-var m = newsDetailsMap;
+	var m = newsDetailsMap;
 
-setFeaturedImage(cRecord.image);
+	setFeaturedImage(cRecord.image);
+	
+	const titleDecoded = decodeHtmlEntities(cRecord.title || "");
+	
+	m.title.textContent      = titleDecoded;
+	m.date.textContent       = cRecord.date || cRecord.posted || "";
+	m.breadcrumb.textContent = titleDecoded;
 
-const titleDecoded = decodeHtmlEntities(cRecord.title || "");
+	m.detail.innerHTML = "Loading...";
+	fetch('articles/' + encodeURIComponent(rid) + '.php?display=json')
+		.then(res => res.json())
+		.then(newsData => { m.detail.innerHTML = newsData.details || ""; })
+		.catch(() => { m.detail.innerHTML = ""; });
 
-m.title.textContent = titleDecoded;
-m.date.textContent = cRecord.date || cRecord.posted || "";
-m.breadcrumb.textContent = titleDecoded;
+	try {
+		bootstrap.Offcanvas.getOrCreateInstance(m.modal).show();
+	} catch(e) {
+		console.error('Offcanvas show failed:', e);
+	}
 
-m.detail.innerHTML = "Loading...";
-fetch('articles/' + encodeURIComponent(rid) + '.php?display=json')
-.then(res => res.json())
-.then(newsData => { m.detail.innerHTML = newsData.details || ""; })
-.catch(() => { m.detail.innerHTML = ""; });
-
-try {
-bootstrap.Offcanvas.getOrCreateInstance(m.modal).show();
-} catch(e) {
-console.error('Offcanvas show failed:', e);
-}
-
-if (window.pushOcState) pushOcState('newsDetails', rid);
+	if (window.pushOcState) pushOcState('newsDetails', rid);
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-var modal = document.querySelector("#newsDetails");
-if (!modal) return; 
+	var modal = document.querySelector("#newsDetails");
+	if (!modal) return; 
 
-newsDetailsMap = {
-modal: modal,
-img: modal.querySelector(".featured-image-wrapper"),
-title: modal.querySelector("h3.h3"),
-date: modal.querySelector(".post-published>time"),
-breadcrumb: modal.querySelector(".breadcrumb-item.active"),
-detail: modal.querySelector("#news-full-details")
-};
+	newsDetailsMap = {
+		modal: modal,
+		img: modal.querySelector(".featured-image-wrapper"),
+		title: modal.querySelector("h3.h3"),
+		date: modal.querySelector(".post-published>time"),
+		breadcrumb: modal.querySelector(".breadcrumb-item.active"),
+		detail: modal.querySelector("#news-full-details")
+	};
+	
+	// Scroll progress bar
+	var scrollTarget  = modal.querySelector('.offcanvas-body');
+	var progressBar   = modal.querySelector('.progress-bar');
+	var progressOuter = modal.querySelector('.progress[role="progressbar"]');
+	
+	function updateScrollProgress() {
+		if (!scrollTarget || !progressBar) return;
+	
+		var maxScroll = scrollTarget.scrollHeight - scrollTarget.clientHeight;
+		var current   = scrollTarget.scrollTop || 0;
+	
+		var pct = 0;
+		if (maxScroll > 0) {
+			pct = (current / maxScroll) * 100;
+		}
+		pct = Math.min(Math.max(pct, 0), 100);
+	
+		progressBar.style.width = pct + '%';
+		if (progressOuter) {
+			progressOuter.setAttribute('aria-valuenow', Math.round(pct));
+		}
+	}
+	
+	if (scrollTarget && progressBar) {
+		scrollTarget.addEventListener('scroll', updateScrollProgress, { passive: true });
+	
+		modal.addEventListener('show.bs.offcanvas', function () {
+			if (!scrollTarget) return;
+			scrollTarget.scrollTop = 0;
+			updateScrollProgress();
+		});
+	
+		updateScrollProgress();
+	}
 
-// Scroll progress bar
-var scrollTarget = modal.querySelector('.offcanvas-body');
-var progressBar = modal.querySelector('.progress-bar');
-var progressOuter = modal.querySelector('.progress[role="progressbar"]');
-
-function updateScrollProgress() {
-if (!scrollTarget || !progressBar) return;
-
-var maxScroll = scrollTarget.scrollHeight - scrollTarget.clientHeight;
-var current = scrollTarget.scrollTop || 0;
-
-var pct = 0;
-if (maxScroll > 0) {
-pct = (current / maxScroll) * 100;
-}
-pct = Math.min(Math.max(pct, 0), 100);
-
-progressBar.style.width = pct + '%';
-if (progressOuter) {
-progressOuter.setAttribute('aria-valuenow', Math.round(pct));
-}
-}
-
-if (scrollTarget && progressBar) {
-scrollTarget.addEventListener('scroll', updateScrollProgress, { passive: true });
-
-modal.addEventListener('show.bs.offcanvas', function () {
-if (!scrollTarget) return;
-scrollTarget.scrollTop = 0;
-updateScrollProgress();
-});
-
-updateScrollProgress();
-}
-
-fetch('_includes_/published/news_list.json')
-.then(res => res.json())
-.then(data => { newsJSONData = indexByIdOrRid(data); })
-.then(() => { if (typeof tryDeepLinkNow === 'function') tryDeepLinkNow('newsDetails'); })
-.catch((e) => { console.error('news_list.json load failed', e); newsJSONData = {}; });
+	fetch('_includes_/published/news_list.json')
+		.then(res => res.json())
+		.then(data => { newsJSONData = indexByIdOrRid(data); })
+		.then(() => { if (typeof tryDeepLinkNow === 'function') tryDeepLinkNow('newsDetails'); })
+		.catch((e) => { console.error('news_list.json load failed', e); newsJSONData = {}; });
 });
 </script><div class="offcanvas offcanvas-end offcanvas-job-item"
 tabindex="-1"
@@ -3404,125 +3412,125 @@ var jobDetailsMap = { modal: null };
 var jobJSONData = null;
 
 if (typeof indexByIdOrRid !== 'function') {
-function indexByIdOrRid(data){
-if (!data) return {};
-if (!Array.isArray(data)) return data; 
-return data.reduce((m, item) => {
-if (!item) return m;
-const key = item.rid ?? item.id;
-if (key != null) m[String(key)] = item;
-return m;
-}, {});
-}
+	function indexByIdOrRid(data){
+		if (!data) return {};
+		if (!Array.isArray(data)) return data; 
+		return data.reduce((m, item) => {
+			if (!item) return m;
+			const key = item.rid ?? item.id;
+			if (key != null) m[String(key)] = item;
+			return m;
+		}, {});
+	}
 }
 
 function openJobDetails(rid) {
-if (!jobDetailsMap.modal || !jobJSONData) return;
+	if (!jobDetailsMap.modal || !jobJSONData) return;
 
-rid = String(rid);
-var cRecord = jobJSONData[rid];
-if (!cRecord) return;
+	rid = String(rid);
+	var cRecord = jobJSONData[rid];
+	if (!cRecord) return;
 
-var m = jobDetailsMap;
-var parsedOptions = cRecord.options || {};
+	var m = jobDetailsMap;
+	var parsedOptions = cRecord.options || {};
 
-if (m.titleB) m.titleB.textContent = decodeHtmlEntities(cRecord.title || "");
+	if (m.titleB) m.titleB.textContent = decodeHtmlEntities(cRecord.title || "");
 
-if (m.callouts) {
-m.callouts.innerHTML = "";
-if (Array.isArray(parsedOptions.attributes)) {
-parsedOptions.attributes.forEach(function(attr) {
-var header = attr.val_header || "";
-var text = attr.val_text || "";
-var icon = parseIconClass(attr.val_icon) || { class: "bi bi-info-circle", ligature: "" };
-var wrap = document.createElement("div");
-wrap.innerHTML = `
-<p class="d-flex gap-3 align-items-center my-2 my-lg-3">
-<i class="${icon.class} flex-shrink-0 d-flex align-items-center justify-content-center text-primary bg-white rounded-circle w-h-48 fs-5">${icon.ligature}</i>
-<span><strong class="small text-muted lh-1">${header}</strong><br>${text}</span>
-</p>`;
-m.callouts.append(wrap.firstElementChild);
-});
-}
+	if (m.callouts) {
+		m.callouts.innerHTML = "";
+		if (Array.isArray(parsedOptions.attributes)) {
+			parsedOptions.attributes.forEach(function(attr) {
+				var header = attr.val_header || "";
+				var text   = attr.val_text   || "";
+				var icon   = parseIconClass(attr.val_icon) || { class: "bi bi-info-circle", ligature: "" };
+				var wrap = document.createElement("div");
+				wrap.innerHTML = `
+					<p class="d-flex gap-3 align-items-center my-2 my-lg-3">
+						<i class="${icon.class} flex-shrink-0 d-flex align-items-center justify-content-center text-primary bg-white rounded-circle w-h-48 fs-5">${icon.ligature}</i>
+						<span><strong class="small text-muted lh-1">${header}</strong><br>${text}</span>
+					</p>`;
+				m.callouts.append(wrap.firstElementChild);
+			});
+		}
 
-var posted = cRecord.posted || "";
-if (posted) {
-var pWrap = document.createElement('div');
-pWrap.innerHTML = `
-<p class="d-flex gap-3 align-items-center">
-<i class="bi bi-clock flex-shrink-0 d-flex align-items-center justify-content-center text-primary bg-white rounded-circle w-h-48 fs-5"></i>
-<span><strong class="small text-muted lh-1">Posted</strong><br>${posted}</span>
-</p>`;
-m.callouts.append(pWrap.firstElementChild);
-}
-}
+		var posted = cRecord.posted || "";
+		if (posted) {
+			var pWrap = document.createElement('div');
+			pWrap.innerHTML = `
+				<p class="d-flex gap-3 align-items-center">
+					<i class="bi bi-clock flex-shrink-0 d-flex align-items-center justify-content-center text-primary bg-white rounded-circle w-h-48 fs-5"></i>
+					<span><strong class="small text-muted lh-1">Posted</strong><br>${posted}</span>
+				</p>`;
+			m.callouts.append(pWrap.firstElementChild);
+		}
+	}
 
-if (m.apply) {
-var btnURL = (parsedOptions.website_url || "").trim();
-var btnText = (parsedOptions.website_text || "Learn More").trim();
+	if (m.apply) {
+		var btnURL  = (parsedOptions.website_url || "").trim();
+		var btnText = (parsedOptions.website_text || "Learn More").trim();
 
-if (btnURL && btnURL !== "#") {
-m.apply.classList.remove("d-none");
-m.apply.setAttribute("href", btnURL);
-m.apply.setAttribute("target", "_blank");
-m.apply.innerHTML = btnText + '<i class="bi bi-box-arrow-up-right ms-2"></i>';
-} else {
-m.apply.classList.add("d-none");
-m.apply.setAttribute("href", "#");
-}
-}
+		if (btnURL && btnURL !== "#") {
+			m.apply.classList.remove("d-none");
+			m.apply.setAttribute("href", btnURL);
+			m.apply.setAttribute("target", "_blank");
+			m.apply.innerHTML = btnText + '<i class="bi bi-box-arrow-up-right ms-2"></i>';
+		} else {
+			m.apply.classList.add("d-none");
+			m.apply.setAttribute("href", "#");
+		}
+	}
 
-if (m.detail) {
-const pane = m.detail;
-const tabPane = pane.closest('.tab-pane');
-const tabLink = tabPane ? document.querySelector(`[data-bs-target="#${tabPane.id}"]`) : null;
+	if (m.detail) {
+		const pane = m.detail;
+		const tabPane = pane.closest('.tab-pane');
+		const tabLink = tabPane ? document.querySelector(`[data-bs-target="#${tabPane.id}"]`) : null;
+	
+		pane.innerHTML = "Loading...";
+	
+		fetch('jobs/' + encodeURIComponent(rid) + '.php?display=json')
+			.then(res => res.json())
+			.then(data => {
+				const html = (data && data.details) ? data.details.trim() : "";
+	
+				pane.innerHTML = html || "";
+	
+				const isEmpty = !html;
+				if (tabPane) tabPane.classList.toggle('d-none', isEmpty);
+				if (tabLink) tabLink.classList.toggle('d-none', isEmpty);
+			})
+			.catch(() => {
+				pane.innerHTML = "";
+				if (tabPane) tabPane.classList.add('d-none');
+				if (tabLink) tabLink.classList.add('d-none');
+			});
+	}
 
-pane.innerHTML = "Loading...";
+	try {
+		bootstrap.Offcanvas.getOrCreateInstance(m.modal).show();
+	} catch(e) {
+		console.error('Offcanvas show failed:', e);
+	}
 
-fetch('jobs/' + encodeURIComponent(rid) + '.php?display=json')
-.then(res => res.json())
-.then(data => {
-const html = (data && data.details) ? data.details.trim() : "";
-
-pane.innerHTML = html || "";
-
-const isEmpty = !html;
-if (tabPane) tabPane.classList.toggle('d-none', isEmpty);
-if (tabLink) tabLink.classList.toggle('d-none', isEmpty);
-})
-.catch(() => {
-pane.innerHTML = "";
-if (tabPane) tabPane.classList.add('d-none');
-if (tabLink) tabLink.classList.add('d-none');
-});
-}
-
-try {
-bootstrap.Offcanvas.getOrCreateInstance(m.modal).show();
-} catch(e) {
-console.error('Offcanvas show failed:', e);
-}
-
-if (window.pushOcState) pushOcState('jobDetails', rid);
+	if (window.pushOcState) pushOcState('jobDetails', rid);
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-var modal = document.querySelector("#jobDetails");
-if (!modal) return; 
+	var modal = document.querySelector("#jobDetails");
+	if (!modal) return; 
 
-jobDetailsMap = {
-modal: modal,
-titleB: modal.querySelector(".job-position"),
-callouts: modal.querySelector(".attribute-callouts"),
-detail: modal.querySelector(".job-full-details"),
-apply: modal.querySelector(".apply-link")
-};
+	jobDetailsMap = {
+		modal: modal,
+		titleB: modal.querySelector(".job-position"),
+		callouts: modal.querySelector(".attribute-callouts"),
+		detail: modal.querySelector(".job-full-details"),
+		apply: modal.querySelector(".apply-link")
+	};
 
-fetch('_includes_/published/job_list.json')
-.then(res => res.json())
-.then(data => { jobJSONData = indexByIdOrRid(data); })
-.then(() => { if (typeof tryDeepLinkNow === 'function') tryDeepLinkNow('jobDetails'); })
-.catch((e) => { console.error('job_list.json load failed', e); jobJSONData = {}; });
+	fetch('_includes_/published/job_list.json')
+		.then(res => res.json())
+		.then(data => { jobJSONData = indexByIdOrRid(data); })
+		.then(() => { if (typeof tryDeepLinkNow === 'function') tryDeepLinkNow('jobDetails'); })
+		.catch((e) => { console.error('job_list.json load failed', e); jobJSONData = {}; });
 });
 
 </script>
@@ -3593,151 +3601,151 @@ var bidDetailsMap = { modal: null };
 var bidJSONData = null;
 
 if (typeof indexByIdOrRid !== 'function') {
-function indexByIdOrRid(data){
-if (!data) return {};
-if (!Array.isArray(data)) return data;
-return data.reduce((m, item) => {
-if (!item) return m;
-const key = item.rid ?? item.id;
-if (key != null) m[String(key)] = item;
-return m;
-}, {});
-}
+	function indexByIdOrRid(data){
+		if (!data) return {};
+		if (!Array.isArray(data)) return data;
+		return data.reduce((m, item) => {
+			if (!item) return m;
+			const key = item.rid ?? item.id;
+			if (key != null) m[String(key)] = item;
+			return m;
+		}, {});
+	}
 }
 
 function fmtDate(iso) {
-if (!iso) return "";
-var s = String(iso).trim();
-if (!s) return "";
-var d = new Date(s.slice(0, 10) + "T00:00:00");
-if (Number.isNaN(d.getTime())) return s;
-return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+	if (!iso) return "";
+	var s = String(iso).trim();
+	if (!s) return "";
+	var d = new Date(s.slice(0, 10) + "T00:00:00");
+	if (Number.isNaN(d.getTime())) return s;
+	return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 }
 
 function statusClass(status) {
-var s = String(status || "").trim().toLowerCase();
-if (s === "open") return "text-bg-success";
-if (s === "closed") return "text-bg-danger";
-if (s === "awarded") return "text-bg-primary";
-if (s === "canceled" || s === "cancelled") return "text-bg-dark";
-if (s === "pending") return "text-bg-secondary";
-return "text-bg-secondary";
+	var s = String(status || "").trim().toLowerCase();
+	if (s === "open") return "text-bg-success";
+	if (s === "closed") return "text-bg-danger";
+	if (s === "awarded") return "text-bg-primary";
+	if (s === "canceled" || s === "cancelled") return "text-bg-dark";
+	if (s === "pending") return "text-bg-secondary";
+	return "text-bg-secondary";
 }
 
 function openBidDetails(rid) {
-if (!bidDetailsMap.modal || !bidJSONData) return false;
+	if (!bidDetailsMap.modal || !bidJSONData) return false;
 
-rid = String(rid);
-var cRecord = bidJSONData[rid];
-if (!cRecord) return false;
+	rid = String(rid);
+	var cRecord = bidJSONData[rid];
+	if (!cRecord) return false;
 
-var m = bidDetailsMap;
-var parsedOptions = cRecord.options || {};
+	var m = bidDetailsMap;
+	var parsedOptions = cRecord.options || {};
 
-if (m.titleB) m.titleB.textContent = cRecord.title || "";
+	if (m.titleB) m.titleB.textContent = cRecord.title || "";
 
-// STATUS
-if (m.statusEl) {
-var status = (parsedOptions.val_status || "").trim();
-if (status) {
-m.statusEl.className = "small px-2 py-1 rounded-1 bid-status " + statusClass(status);
-m.statusEl.textContent = status;
-m.statusEl.classList.remove("d-none");
-} else {
-m.statusEl.classList.add("d-none");
-m.statusEl.textContent = "";
-}
-}
+	// STATUS
+	if (m.statusEl) {
+		var status = (parsedOptions.val_status || "").trim();
+		if (status) {
+			m.statusEl.className = "small px-2 py-1 rounded-1 bid-status " + statusClass(status);
+			m.statusEl.textContent = status;
+			m.statusEl.classList.remove("d-none");
+		} else {
+			m.statusEl.classList.add("d-none");
+			m.statusEl.textContent = "";
+		}
+	}
 
-// DATES (Start/End)
-var sd = fmtDate(parsedOptions.start_date || parsedOptions.startDate);
-var ed = fmtDate(parsedOptions.end_date || parsedOptions.endDate);
+	// DATES (Start/End)
+	var sd = fmtDate(parsedOptions.start_date || parsedOptions.startDate);
+	var ed = fmtDate(parsedOptions.end_date   || parsedOptions.endDate);
+	
+	if (m.startWrap && m.startEl) {
+		if (sd) {
+			m.startEl.textContent = sd;
+			m.startWrap.classList.remove("d-none");
+		} else {
+			m.startEl.textContent = "";
+			m.startWrap.classList.add("d-none");
+		}
+	}
+	
+	if (m.endWrap && m.endEl) {
+		if (ed) {
+			m.endEl.textContent = ed;
+			m.endWrap.classList.remove("d-none");
+		} else {
+			m.endEl.textContent = "";
+			m.endWrap.classList.add("d-none");
+		}
+	}
 
-if (m.startWrap && m.startEl) {
-if (sd) {
-m.startEl.textContent = sd;
-m.startWrap.classList.remove("d-none");
-} else {
-m.startEl.textContent = "";
-m.startWrap.classList.add("d-none");
-}
-}
+	if (m.apply) {
+		var btnURL  = (parsedOptions.website_url || "").trim();
+		var btnText = (parsedOptions.website_text || "Learn More").trim();
 
-if (m.endWrap && m.endEl) {
-if (ed) {
-m.endEl.textContent = ed;
-m.endWrap.classList.remove("d-none");
-} else {
-m.endEl.textContent = "";
-m.endWrap.classList.add("d-none");
-}
-}
+		if (btnURL && btnURL !== "#") {
+			m.apply.classList.remove("d-none");
+			m.apply.setAttribute("href", btnURL);
+			m.apply.setAttribute("target", "_blank");
+			m.apply.innerHTML = btnText + '<i class="bi bi-box-arrow-up-right ms-2"></i>';
+		} else {
+			m.apply.classList.add("d-none");
+			m.apply.setAttribute("href", "#");
+		}
+	}
 
-if (m.apply) {
-var btnURL = (parsedOptions.website_url || "").trim();
-var btnText = (parsedOptions.website_text || "Learn More").trim();
+	if (m.detail) {
+		var pane = m.detail;
+		pane.innerHTML = "Loading...";
 
-if (btnURL && btnURL !== "#") {
-m.apply.classList.remove("d-none");
-m.apply.setAttribute("href", btnURL);
-m.apply.setAttribute("target", "_blank");
-m.apply.innerHTML = btnText + '<i class="bi bi-box-arrow-up-right ms-2"></i>';
-} else {
-m.apply.classList.add("d-none");
-m.apply.setAttribute("href", "#");
-}
-}
+		fetch('bids/' + encodeURIComponent(rid) + '.php?display=json')
+			.then(function(res){ return res.json(); })
+			.then(function(data){
+				var html = (data && data.details) ? String(data.details).trim() : "";
+				pane.innerHTML = html || "";
+			})
+			.catch(function(){
+				pane.innerHTML = "";
+			});
+	}
 
-if (m.detail) {
-var pane = m.detail;
-pane.innerHTML = "Loading...";
+	try {
+		bootstrap.Offcanvas.getOrCreateInstance(m.modal).show();
+	} catch(e) {
+		console.error('Offcanvas show failed:', e);
+	}
 
-fetch('bids/' + encodeURIComponent(rid) + '.php?display=json')
-.then(function(res){ return res.json(); })
-.then(function(data){
-var html = (data && data.details) ? String(data.details).trim() : "";
-pane.innerHTML = html || "";
-})
-.catch(function(){
-pane.innerHTML = "";
-});
-}
+	if (window.pushOcState) pushOcState('bidDetails', rid);
 
-try {
-bootstrap.Offcanvas.getOrCreateInstance(m.modal).show();
-} catch(e) {
-console.error('Offcanvas show failed:', e);
-}
-
-if (window.pushOcState) pushOcState('bidDetails', rid);
-
-return false;
+	return false;
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-var modal = document.querySelector("#bidDetails");
-if (!modal) return;
+	var modal = document.querySelector("#bidDetails");
+	if (!modal) return;
 
-bidDetailsMap = {
-modal: modal,
-titleB: modal.querySelector(".bid-title"),
-statusEl: modal.querySelector(".bid-status"),
-startWrap: modal.querySelector(".bid-start-wrap"),
-endWrap: modal.querySelector(".bid-end-wrap"),
-startEl: modal.querySelector(".bid-start-date"),
-endEl: modal.querySelector(".bid-end-date"),
-detail: modal.querySelector(".bid-full-details"),
-apply: modal.querySelector(".apply-link")
-};
+	bidDetailsMap = {
+		modal: modal,
+		titleB: modal.querySelector(".bid-title"),
+		statusEl: modal.querySelector(".bid-status"),
+		startWrap: modal.querySelector(".bid-start-wrap"),
+		endWrap: modal.querySelector(".bid-end-wrap"),
+		startEl: modal.querySelector(".bid-start-date"),
+		endEl: modal.querySelector(".bid-end-date"),
+		detail: modal.querySelector(".bid-full-details"),
+		apply: modal.querySelector(".apply-link")
+	};
 
-fetch('_includes_/published/bids_list.json')
-.then(function(res){ return res.json(); })
-.then(function(data){ bidJSONData = indexByIdOrRid(data); })
-.then(function(){ if (typeof tryDeepLinkNow === 'function') tryDeepLinkNow('bidDetails'); })
-.catch(function(e){
-console.error('bids_list.json load failed', e);
-bidJSONData = {};
-});
+	fetch('_includes_/published/bids_list.json')
+		.then(function(res){ return res.json(); })
+		.then(function(data){ bidJSONData = indexByIdOrRid(data); })
+		.then(function(){ if (typeof tryDeepLinkNow === 'function') tryDeepLinkNow('bidDetails'); })
+		.catch(function(e){
+			console.error('bids_list.json load failed', e);
+			bidJSONData = {};
+		});
 });
 </script>
 <div class="rz-brand-footer bg-black small text-white py-3 py-lg-2">
@@ -3761,89 +3769,109 @@ Designed &amp; Powered by <a href="https://www.revize.com/" target="_blank" clas
 
 
 <script>
+
 function RZRenderMini(elementList) {
-$(document)
-.off('mouseenter', '.cal-event-wrap')
-.on('mouseenter', '.cal-event-wrap', function () {
-var eventImg = $(this).find('.cal-image-wrap img').attr('src');
-var mainImg = $('.default-event-img img');
-if (eventImg && !eventImg.includes('placeholder')) {
-mainImg.stop(true, true).fadeOut(200, function () {
-$(this).attr('src', eventImg).fadeIn(300);
-});
+
+    $(document)
+        .off('mouseenter', '.cal-event-wrap')
+        .on('mouseenter', '.cal-event-wrap', function () {
+            var eventImg = $(this).find('.cal-image-wrap img').attr('src');
+            var mainImg = $('.default-event-img img');
+
+            if (eventImg && !eventImg.includes('placeholder')) {
+                mainImg.stop(true, true).fadeOut(200, function () {
+                    $(this).attr('src', eventImg).fadeIn(300);
+                });
+            }
+        });
+
+   $(document)
+        .off('mouseleave', '.cal-event-wrap')
+        .on('mouseleave', '.cal-event-wrap', function () {
+            var mainImg = $('.default-event-img img');
+
+            mainImg.stop(true, true).fadeOut(200, function () {
+                $(this).attr('src', 'website_assets/calendar-default-img.jpg').fadeIn(300);
+            });
+        });
+
+    $('.cal-event-time time').each(function () {
+
+        if ($(this).data('formatted')) return;
+        const dt = $(this).attr('datetime');
+        if (dt) {
+            const date = new Date(dt);
+            let hours = date.getHours();
+            let minutes = date.getMinutes();
+            const ampm = hours >= 12 ? 'pm' : 'am';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            minutes = minutes.toString().padStart(2, '0');
+            const formattedTime =
+                minutes === '00'
+                    ? `${hours} ${ampm}`
+                    : `${hours}:${minutes} ${ampm}`;
+
+            $(this)
+                .text(formattedTime)
+                .data('formatted', true);
+        }
+    });
 }
-});
-$(document)
-.off('mouseleave', '.cal-event-wrap')
-.on('mouseleave', '.cal-event-wrap', function () {
-var mainImg = $('.default-event-img img');
-mainImg.stop(true, true).fadeOut(200, function () {
-$(this).attr('src', 'website_assets/calendar-default-img.jpg').fadeIn(300);
-});
-});
-$('.cal-event-time time').each(function () {
-if ($(this).data('formatted')) return;
-const dt = $(this).attr('datetime');
-if (dt) {
-const date = new Date(dt);
-let hours = date.getHours();
-let minutes = date.getMinutes();
-const ampm = hours >= 12 ? 'pm' : 'am';
-hours = hours % 12;
-hours = hours ? hours : 12;
-minutes = minutes.toString().padStart(2, '0');
-const formattedTime =
-minutes === '00'
-? `${hours} ${ampm}`
-: `${hours}:${minutes} ${ampm}`;
-$(this)
-.text(formattedTime)
-.data('formatted', true);
-}
-});
-}
+
+
+
 $('.cal-image').each(function () {
-let img = $(this).find('img');
-if (img.length) {
-if (img.attr('src') === '/revize/plugins/_editforms_/v2/images/default-event.jpg') {
-img.attr('src', 'website_assets/default-event-img.png');
-}
-} else {
-$(this).append('<img src="website_assets/default-event-img.png" alt="vkb-seal wide">');
-}
+    let img = $(this).find('img');
+    if (img.length) {
+        if (img.attr('src') === '/revize/plugins/_editforms_/v2/images/default-event.jpg') {
+            img.attr('src', 'website_assets/default-event-img.png');
+        }
+    } else {
+        $(this).append('<img src="website_assets/default-event-img.png" alt="vkb-seal wide">');
+    }
 });
+
 const targetNode = document.body;
 const config = { childList: true, subtree: true, attributes: true };
+
 const callback = function (mutationsList) {
-$('.event-modal-header').each(function () {
-let bgImage = $(this).css('background-image');
-if (bgImage.includes('_assets_/plugins/revizeCalendar/images/default-event.jpg') ||
-bgImage.includes('event-default-logo.png')) {
-$(this).css({
-'background-image': 'url("website_assets/default-event-img.png")'
-});
-}
-});
+    $('.event-modal-header').each(function () {
+        let bgImage = $(this).css('background-image');
+
+        if (bgImage.includes('_assets_/plugins/revizeCalendar/images/default-event.jpg') || 
+            bgImage.includes('event-default-logo.png')) {
+            $(this).css({
+                'background-image': 'url("website_assets/default-event-img.png")'
+            });
+        }
+    });
 };
+
 const observer = new MutationObserver(callback);
 observer.observe(targetNode, config);
+
+
 const calendarObserver = new MutationObserver(() => {
-$('.fc-event').each(function() {
-const borderColor = $(this).css('border-color');
-$(this).find('.fc-daygrid-event-dot').each(function() {
-this.style.setProperty('border-color', borderColor, 'important');
-this.style.setProperty('background-color', borderColor, 'important');
+    $('.fc-event').each(function() {
+        const borderColor = $(this).css('border-color');
+        $(this).find('.fc-daygrid-event-dot').each(function() {
+            this.style.setProperty('border-color', borderColor, 'important');
+            this.style.setProperty('background-color', borderColor, 'important');
+        });
+    });
 });
-});
-});
+
 calendarObserver.observe(document.querySelector('#calendar'), {
-childList: true,
-subtree: true
+    childList: true,
+    subtree: true
 });
+
 $('.col-side .rz-staffmember-card').each(function() {
-var $info = $(this).find('.staffmember-info');
-var $location = $(this).find('.staffmember-location');
-$location.insertAfter($info);
+    var $info = $(this).find('.staffmember-info');
+    var $location = $(this).find('.staffmember-location');
+
+    $location.insertAfter($info);
 });
 $('.floating-alert-header, .floating-alert-inner').wrapAll('<div class="floating-body"></div>');
 $('.highlight-bg-img').appendTo('.highlight-section');
