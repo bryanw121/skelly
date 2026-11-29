@@ -6,6 +6,7 @@
 // data-host, data-topic, data-evclear, data-evanyday, data-layout).
 import { render, type ComponentChildren } from 'preact';
 import { EVENT_ICONS } from '../search.js';
+import { Icon, ICON } from './Icons';
 
 const draw = (el: HTMLElement, node: ComponentChildren) => render(<>{node}</>, el);
 
@@ -36,8 +37,11 @@ export const drawModes = (el: HTMLElement, modes: Mode[]) => draw(el, modes.map(
 )));
 
 export type SportOpt = { id: string; label: string; menu: string; on: boolean };
+/** The sport chips at the top of Sports (#249): an icon and the name, the picked one outlined. */
 export const drawSportOptions = (el: HTMLElement, sports: SportOpt[]) => draw(el, sports.map((s) => (
-  <button key={s.id} type="button" class="tab opt sport" aria-pressed={s.on} data-sport={s.id}><span class="lbl">{s.label}<small>{s.menu}</small></span></button>
+  <button key={s.id} type="button" class="sp-chip" aria-pressed={s.on} data-sport={s.id} title={s.menu}>
+    <Icon d={(ICON as Record<string, string>)[s.id] ?? ICON.sports} size={22} />{s.label}
+  </button>
 )));
 
 export type HostChip = { id: string; label: string; n: number; on: boolean };
@@ -56,17 +60,4 @@ export const drawTopicChips = (el: HTMLElement, chips: TopicChip[]) => draw(el, 
   );
 }));
 
-export type EventsCount = { shown: number; total: number; q: string; topic: string; when: string; otherDays: number } | null;
-/** "3 of 140 events for “matcha” · This weekend · 2 more on other days · Clear filters". */
-export const drawEventsCount = (el: HTMLElement, c: EventsCount) => draw(el, c ? (
-  <>
-    {c.shown} of {c.total} events{c.q ? ` for “${c.q}”` : c.topic ? ` tagged ${c.topic}` : ''}{c.when ? ` · ${c.when}` : ''}
-    {c.otherDays > 0 ? <> · <button type="button" class="linkish" data-evanyday>{c.otherDays} more on other days</button></> : null}
-    {' · '}<button type="button" class="linkish" data-evclear>Clear filters</button>
-  </>
-) : null);
 
-/** The floating Map / List button (its icon is the page's own SVG text). */
-export const drawLayoutButton = (el: HTMLElement, b: { to: 'map' | 'list'; icon: string } | null) => draw(el, b ? (
-  <button class="fab" type="button" data-layout={b.to}><span style="display:contents" dangerouslySetInnerHTML={{ __html: b.icon }} />{b.to === 'map' ? 'Map' : 'List'}</button>
-) : null);

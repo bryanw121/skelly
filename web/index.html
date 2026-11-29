@@ -11,46 +11,41 @@
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <!-- Brand row: Events or Sports (Sports opens the sport sheet), Usage on the owner's unlocked devices only, and 📍; under it the city and how fresh the data is. -->
-    <div class="brand">
-      <h1>Skel<span>ly</span></h1>
-      <div class="seg" role="group" aria-label="Events or sports" id="topTabs"><button class="seg-btn" type="button" data-section="events" aria-pressed="true">Events</button><button class="seg-btn" type="button" data-section="sports" aria-pressed="false" aria-haspopup="dialog">Sports</button><a class="seg-btn top-usage" id="usageTab" href="usage.html" hidden>Usage</a></div>
-      <button type="button" id="nearest" class="nearest" title="Nearest city to me" aria-label="Nearest city to me" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button>
-    </div>
-    <div class="sub"><span class="region"><span id="regionName"></span><select id="regionPick" aria-label="City" hidden></select></span><span class="asof" id="asof">Loading…</span><a class="sources-link" id="sourcesLink" href="sources.html" hidden></a></div>
+  <!-- One line (#249): the name, the sections (on a computer), where (Near Plano ▾: the city or your location) and search. -->
+  <div class="wrap hdr">
+    <h1><a class="home-link" href="./">Skel<span>ly</span></a></h1>
+    <nav class="topnav" id="topNav" aria-label="Sections"></nav>
+    <button type="button" id="placeBtn" class="place-btn" aria-haspopup="dialog"></button>
+    <button type="button" id="searchBtn" class="search-btn" aria-expanded="false" aria-controls="searchWrap"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sb-l">Search events, places, hosts</span><span class="vh">Search</span></button>
+  </div>
+  <!-- Sports: the sport (icons), the day, then Open play · Courts · Leagues and the level and time pills. -->
+  <div class="wrap sport-head" id="sportHead" hidden>
+    <div class="sp-chips" role="group" aria-label="Sport" id="sportsOpts"></div>
     <!-- Phones, Sports map: the day and filters fold into this one line so the map gets the screen; a tap opens them. -->
     <button type="button" id="filtersSummary" class="filters-summary" aria-expanded="false" aria-controls="filters" hidden></button>
     <div id="filters" class="filters">
       <div class="days" role="group" aria-label="Day" id="days"></div>
+      <div class="modes" role="group" aria-label="What to find" id="calendarModes"></div>
       <div class="chips-row">
-        <div class="seg" role="group" aria-label="What to find" id="calendarModes"></div>
         <button type="button" id="levelBtn" class="pill-btn chip-btn" data-sheet="levelSheet" aria-haspopup="dialog" hidden></button>
         <button type="button" id="timeBtn" class="pill-btn chip-btn" data-sheet="whenSheet" aria-haspopup="dialog" hidden></button>
       </div>
     </div>
   </div>
 </header>
+<!-- Phones: the sections at the bottom, one thumb tap each (Events, Sports, Map, Saved). -->
+<nav class="tabbar" id="tabBar" aria-label="Sections"></nav>
 
 <!-- Bottom sheets: tap an option and it applies at once (Esc, ✕ or a tap outside closes). -->
-<dialog class="sheet" id="sportSheet" aria-labelledby="sportSheetTitle">
+<dialog class="sheet" id="citySheet" aria-labelledby="citySheetTitle">
   <div class="sheet-in">
-    <div class="sheet-head"><h2 id="sportSheetTitle">Sports</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
-    <div class="opts" role="group" aria-label="Sport" id="sportsOpts"></div>
+    <div class="sheet-head"><h2 id="citySheetTitle">Where?</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
+    <button type="button" id="nearest" class="wh-loc" aria-pressed="false"></button>
+    <div class="opts" role="group" aria-label="City" id="cityOpts"></div>
   </div>
 </dialog>
-<dialog class="sheet" id="eventsSheet" aria-labelledby="eventsSheetTitle">
-  <div class="sheet-in">
-    <div class="sheet-head"><h2 id="eventsSheetTitle">Events</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
-    <div class="opts" role="group" aria-label="Kind and tags" id="eventsOpts"></div>
-  </div>
-</dialog>
-<dialog class="sheet" id="sortSheet" aria-labelledby="sortSheetTitle">
-  <div class="sheet-in">
-    <div class="sheet-head"><h2 id="sortSheetTitle">Sort events</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
-    <div class="opts" role="group" aria-label="Sort order" id="sortOpts"></div>
-  </div>
-</dialog>
+<dialog class="sheet ev-sheet" id="eventSheet" aria-labelledby="eventSheetTitle"><div class="sheet-in" id="eventSheetIn"></div></dialog>
+<dialog class="sheet" id="filtersSheet" aria-labelledby="filtersSheetTitle"><div class="sheet-in" id="filtersIn"></div></dialog>
 <dialog class="sheet" id="calSheet" aria-labelledby="calSheetTitle">
   <div class="sheet-in">
     <div class="sheet-head"><h2 id="calSheetTitle">Add to calendar</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
@@ -84,7 +79,7 @@
 </dialog>
 <dialog class="sheet" id="whenSheet" aria-labelledby="whenSheetTitle">
   <div class="sheet-in">
-    <div class="sheet-head"><h2 id="whenSheetTitle">When?</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
+    <div class="sheet-head"><h2 id="whenSheetTitle">What time?</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
     <div class="opts" id="whenOpts"></div>
   </div>
 </dialog>
@@ -96,9 +91,6 @@
   </div>
 </dialog>
 
-<!-- List / Map: one floating button for the other view. -->
-<div class="layout-fab" id="layout" hidden></div>
-
 <main>
   <div class="wrap">
     <!-- Search: narrows the Events list (with tags to tap once the box is open) or the day's open play. -->
@@ -106,12 +98,9 @@
       <div class="search-box"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="search" placeholder="Search events" aria-label="Search events" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="searchClear" class="search-x" aria-label="Clear search" hidden>✕</button></div>
       <div class="chips-row kinds" role="group" aria-label="Tags" id="searchTags" hidden></div>
     </div>
-    <!-- Events: the filter chips and what they leave, above the list and above the map alike. -->
-    <div class="chips-row kinds" role="group" aria-label="Filter events" id="eventCats"></div>
-    <p class="note" id="eventsCount" role="status"></p>
     <section class="card map-card" id="mapCard" hidden>
       <div class="dayhead"><h3 id="mapTitle">Map</h3></div>
-      <div class="map-wrap"><div class="map-box"><div id="map" class="map" role="region" aria-label="Map of the day's places"></div><div id="mapNear" class="map-near" hidden></div><div id="mapLoading" class="map-loading" role="status" hidden><span class="spin" aria-hidden="true"></span>Loading map…</div><button type="button" id="mapSize" class="map-size" aria-pressed="false"></button><div id="placeSheet" class="place-sheet" role="dialog" tabindex="-1" hidden></div></div><div id="mapPanel" class="map-panel" aria-live="polite"></div></div>
+      <div class="map-wrap"><div class="map-box"><div id="mapSwitch" class="map-switch-host"></div><div id="map" class="map" role="region" aria-label="Map of the day's places"></div><div id="mapNear" class="map-near" hidden></div><div id="mapLoading" class="map-loading" role="status" hidden><span class="spin" aria-hidden="true"></span>Loading map…</div><button type="button" id="mapSize" class="map-size" aria-pressed="false"></button><div id="placeSheet" class="place-sheet" role="dialog" tabindex="-1" hidden></div></div><div id="mapPanel" class="map-panel" aria-live="polite"></div></div>
     </section>
     <div id="sessionsPanel">
       <div class="dayhead">
@@ -123,18 +112,19 @@
 
     <!-- Leagues / Tournaments: open for registration (data/programs.json, twice a day), filtered by host. -->
     <div id="signupsPanel" hidden>
+      <div class="seg prog-kinds" role="group" aria-label="Leagues or tournaments" id="programKinds"></div>
       <div class="chips-row kinds" role="group" aria-label="Host" id="hosts"></div>
       <p class="vh" id="programsCount" role="status"></p>
       <div class="programs" id="programs"><p class="loading">Loading leagues and tournaments…</p></div>
       <p class="note" id="programsNote"></p>
     </div>
 
-    <!-- Events: pop-ups and seasonal events (data/events.json) under On now, This week(end),
-         Next week and month headings; filters in the events sheet; the map pins them by venue. -->
+    <!-- Events (#249): On now near you, the day chips and Filters, then compact rows nearest first (web/events-tab.tsx). -->
     <div id="eventsPanel" hidden>
-      <div class="list" id="events"><p class="loading">Loading events…</p></div>
-      <p class="note" id="eventsNote"></p>
+      <div id="events"><p class="loading">Loading events…</p></div>
     </div>
+    <!-- Saved: what was ♡'d, by day, on this device only. -->
+    <div id="savedPanel" hidden></div>
 
     <section class="card" id="glance">
       <div class="dayhead"><h3 id="calTitle">Day at a glance</h3></div>
@@ -183,6 +173,7 @@
       <p class="note" style="margin:0" id="subscribe"></p>
     </section>
 
+    <p class="page-meta"><span class="asof" id="asof">Loading…</span> <a class="sources-link" id="sourcesLink" href="sources.html" hidden></a></p>
     <footer id="footer"></footer>
     <p class="foot-act"><span class="foot-q">Know a place we're missing?</span><button type="button" class="pill-btn" id="addSourceBtn" aria-haspopup="dialog">Add a source</button><button type="button" class="pill-btn" id="feedbackBtn" aria-haspopup="dialog">Send feedback</button></p>
   </div>

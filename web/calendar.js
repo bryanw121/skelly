@@ -70,5 +70,26 @@ export function icsFile(item, { uid, now = new Date() } = {}) {
   ];
   return `${lines.filter(Boolean).map(fold).join('\r\n')}\r\n`;
 }
+/**
+ * Several items in one .ics (Saved's "Add all to calendar"), each with a reminder `alarmMin`
+ * minutes before a timed start (whole days get theirs at 9 AM the day before).
+ */
+export function icsAll(items, { now = new Date(), alarmMin = 60 } = {}) {
+  const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Skelly//Saved//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+  for (const item of items) {
+    const s = calendarSpan(item);
+    lines.push('BEGIN:VEVENT', `UID:${esc(item.uid ?? `${s.from}-${item.title}`)}@skelly`, `DTSTAMP:${stamp}`,
+      s.allDay ? `DTSTART;VALUE=DATE:${s.from}` : `DTSTART;TZID=${item.tz}:${s.from}`,
+      s.allDay ? `DTEND;VALUE=DATE:${s.to}` : `DTEND;TZID=${item.tz}:${s.to}`,
+      `SUMMARY:${esc(item.title)}`);
+    if (item.location) lines.push(`LOCATION:${esc(item.location)}`);
+    if (detailsOf(item)) lines.push(`DESCRIPTION:${esc(detailsOf(item))}`);
+    if (item.url) lines.push(`URL:${item.url}`);
+    lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(item.title)}`, `TRIGGER:${s.allDay ? '-PT15H' : `-PT${alarmMin}M`}`, 'END:VALARM', 'END:VEVENT');
+  }
+  lines.push('END:VCALENDAR');
+  return `${lines.map(fold).join('\r\n')}\r\n`;
+}
 /** A safe file name for the download: "night-market.ics". */
 export const icsName = (title) => `${String(title ?? 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'event'}.ics`;

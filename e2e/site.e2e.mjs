@@ -162,12 +162,33 @@ async function pick(k) {
   await tab(k).click();
   await page.locator('#levelSheet').waitFor({ state: 'hidden' });
 }
-/** A sport is picked in the sheet the Sports tab opens (it closes on the pick). */
+/** A sport is picked from the chips at the top of Sports (#249). */
 async function pickSport(k) {
-  await page.locator('#topTabs [data-section="sports"]').click();
+  if (!(await page.locator('#sportHead').isVisible())) await goTab('sports');
   await page.locator(`#sportsOpts [data-sport="${k}"]`).click();
-  await page.locator('#sportSheet').waitFor({ state: 'hidden' });
 }
+/** A section in the sections bar (the header's on a computer, the bottom bar on a phone): events, sports, map, saved. */
+const goTab = (t) => page.locator(`[data-tab-go="${t}"]:visible`).click();
+/** 📍: Near Plano ▾ opens Where?, and "Use my location" (#nearest) shares it (tapped again: stops). */
+async function locate() {
+  if (!(await page.locator('#citySheet').isVisible())) await page.locator('#placeBtn').click();
+  await page.locator('#nearest').click();
+}
+/** A city picked in Where? (it closes). */
+async function pickCity(id) {
+  await page.locator('#placeBtn').click();
+  await page.locator(`#cityOpts [data-city="${id}"]`).click();
+  await page.locator('#citySheet').waitFor({ state: 'hidden' });
+}
+/** The city picked in Where? */
+const cityOn = () => page.evaluate(() => document.querySelector('#cityOpts [aria-pressed="true"]')?.dataset.city ?? null);
+/** The Events home (#249): its rows' and tiles' titles, its day headings, and what shows once it has drawn. */
+const rowTitles = () => page.locator('#events .hm-row .hm-t').allTextContents();
+const tileTitles = () => page.locator('#events .hm-tile .hm-tile-t').allTextContents();
+const dayHeads = () => page.locator('#events .hm-sec .hm-day').allTextContents();
+const EV_WAIT = '#events .hm-tile, #events .hm-row, #events .empty, #events .ev-away';
+/** Which section the sections bar says is open. */
+const tabOn = () => page.evaluate(() => [...document.querySelectorAll('[data-tab-go]')].find((a) => a.getAttribute('aria-current') === 'page' && a.offsetParent)?.dataset.tabGo ?? null);
 /** Each option's name and count ("Beginner3"), without its description line. */
 const tabTexts = () => page.locator('#tabs .tab').evaluateAll((bs) => bs.map((b) => b.querySelector('.lbl').firstChild.textContent + b.querySelector('.n').textContent));
 
@@ -369,7 +390,7 @@ test('site: surface tabs filter the list, show counts and are remembered across 
 test('site: the sport switcher shows each sport on its own, with its own filters, and is shareable', async () => {
   await open();
   const sport = (k) => page.locator(`#sportsOpts [data-sport="${k}"]`);
-  assert.deepEqual(await page.locator('#sportsOpts .tab .lbl').evaluateAll((els) => els.map((e) => e.firstChild.textContent)), ['Volleyball', 'Ice skating']);
+  assert.deepEqual(await page.locator('#sportsOpts [data-sport]').allTextContents(), ['Volleyball', 'Ice skating']);
   assert.equal(await sport('volleyball').getAttribute('aria-pressed'), 'true');
   assert.ok(!(await titles()).includes('Public Skating')); // other sports stay out of the volleyball list
   await pick('sand');
@@ -494,7 +515,8 @@ test('site: 📍 orders the calendar\'s venues nearest first, unsure ones a litt
   // Before anyone shares a location: no prompt, the usual order (first session of the day).
   assert.deepEqual(await names(), ['No Coordinates Gym', 'Far Gym', 'Near Gym', 'Mid Gym', 'Unsure Gym']);
   const pin = page.locator('#nearest');
-  assert.equal(await pin.isVisible(), true); // one city: 📍 still shows, for distance
+  await page.locator('#placeBtn').click();
+  assert.equal(await pin.isVisible(), true); // one city: "Use my location" still shows, for distance
   assert.equal(await pin.getAttribute('aria-pressed'), 'false');
   await pin.click();
   await page.waitForFunction(() => document.querySelector('#nearest').getAttribute('aria-pressed') === 'true');
@@ -507,8 +529,8 @@ test('site: 📍 orders the calendar\'s venues nearest first, unsure ones a litt
   await page.reload();
   await page.locator('#cal .g-row').first().waitFor();
   assert.equal((await names())[0], 'Near Gym');
-  // …and tapping 📍 again goes back to the usual order.
-  await pin.click();
+  // …and tapping it again goes back to the usual order.
+  await locate();
   assert.deepEqual(await names(), ['No Coordinates Gym', 'Far Gym', 'Near Gym', 'Mid Gym', 'Unsure Gym']);
 });
 
@@ -579,16 +601,16 @@ test('site: regions: one city at a time, in its own time zone, with a picker, a 
   const austin = { ...SCHEDULE, region: { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' } };
   await open({ index: INDEX, regions: { austin, denver } });
   // Austin first (the first region), with its courts and a city menu.
-  assert.equal(await page.locator('#regionPick').isVisible(), true);
-  assert.deepEqual(await page.locator('#regionPick option').allTextContents(), ['Austin, TX', 'Denver, CO']);
+  assert.equal(await page.locator('#placeBtn').textContent(), 'Austin');
+  assert.deepEqual(await page.locator('#cityOpts [data-city]').allTextContents(), ['Austin, TX', 'Denver, CO']);
   assert.equal(await page.locator('#list .now').textContent(), 'Now · 5pm'); // Austin time
   await page.locator('[data-view="booking"]').click();
   assert.ok((await page.locator('#cal .g-venue').allTextContents()).some((t) => t.startsWith('Roots · Treehouse Gym')));
 
-  await page.locator('#regionPick').selectOption('denver');
+  await pickCity('denver');
   await page.locator('#list .row .title', { hasText: 'Mile High Skate' }).waitFor();
   // Denver only has skating; its time zone is an hour behind; Austin's courts aren't shown.
-  assert.deepEqual(await page.locator('#sportsOpts .tab .lbl').evaluateAll((els) => els.map((e) => e.firstChild.textContent)), ['Ice skating']);
+  assert.deepEqual(await page.locator('#sportsOpts [data-sport]').allTextContents(), ['Ice skating']);
   assert.equal(await page.locator('#list .now').textContent(), 'Now · 4pm');
   assert.equal(new URL(page.url()).searchParams.get('region'), 'denver');
   assert.match(await page.locator('#subscribe a').first().getAttribute('href'), /\/data\/regions\/denver\/ice_skating\.ics$/);
@@ -600,7 +622,7 @@ test('site: regions: one city at a time, in its own time zone, with a picker, a 
   await page.locator('#list .row .title', { hasText: 'Mile High Skate' }).waitFor();
   await context.close();
   await open({ index: INDEX, regions: { austin, denver }, url: '/?region=denver&sport=ice_skating' });
-  assert.equal(await page.locator('#regionPick').inputValue(), 'denver');
+  assert.equal(await cityOn(), 'denver');
   assert.deepEqual(await titles(), ['Mile High Skate']);
 });
 
@@ -622,9 +644,8 @@ test('site: Map view: one pin per place with the first session\'s time, tap for 
   const courts = { ...COURTS, venues: [{ id: 'gymcourts', sport: 'volleyball', region: 'austin', calendar: 'https://club.podplay.app/book/main', calendarDay: null, hours: Array(7).fill(['07:00', '23:00']),
     facilities: [{ id: 'gymcourts', venueId: 'gym', name: 'North Gym', city: 'Austin', surface: 'indoor', courts: [{ name: 'Court 1', days: { [TODAY]: [['17:00', '19:00']] } }, { name: 'Court 2', days: { [TODAY]: [['17:00', '23:00']] } }] }] }] };
   await open({ index: INDEX, regions: { austin: sched }, maps: MAPS, courts });
-  const layout = page.locator('#layout');
-  assert.equal(await layout.isVisible(), true);
-  await layout.locator('[data-layout="map"]').click();
+  assert.equal(await page.locator('[data-tab-go="map"]:visible').count(), 1);
+  await goTab('map');
   assert.equal(new URL(page.url()).searchParams.get('layout'), 'map');
   assert.equal(await page.locator('#mapCard').isVisible(), true);
   assert.equal(await page.locator('#glance').isHidden(), true);
@@ -679,7 +700,7 @@ test('site: Map view: one pin per place with the first session\'s time, tap for 
   await page.reload();
   await page.locator('#map .pin').first().waitFor();
   assert.equal(await page.locator('#mapCard').isVisible(), true);
-  await page.locator('[data-layout="list"]').click();
+  await goTab('sports');
   assert.equal(await page.locator('#mapCard').isHidden(), true);
   assert.equal(new URL(page.url()).searchParams.get('layout'), null);
 });
@@ -760,13 +781,8 @@ test('site: the level sheet and the sport sheet apply on a tap and close by Esc,
   // Counts follow the day being viewed: tomorrow has no sand.
   await page.locator('#days [data-di="1"]').click();
   assert.deepEqual(await page.locator('#tabs .tab .n').allTextContents(), ['2', '2', '', '']);
-  // The Sports tab opens the sport sheet: it closes on a tap outside, and the current sport is
-  // the pressed option.
+  // The sports are chips at the top of Sports; the current sport is the pressed one.
   assert.equal(await page.locator('#sportsOpts [data-sport="volleyball"]').getAttribute('aria-pressed'), 'true');
-  await page.locator('#topTabs [data-section="sports"]').click();
-  assert.equal(await page.locator('#sportSheet').isVisible(), true);
-  await page.mouse.click(10, 10);
-  assert.equal(await page.locator('#sportSheet').isHidden(), true);
   await pickSport('ice_skating');
   assert.equal(await page.locator('#sportsOpts [data-sport="ice_skating"]').getAttribute('aria-pressed'), 'true');
   assert.equal(await btn.isHidden(), true, 'skating has no level or court type');
@@ -790,17 +806,17 @@ test('site: late in the day, "Nothing else today" leads to tomorrow, and the end
 
 test('site: no Map button without a map for the region', async () => {
   await open({ index: { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }] }, regions: { austin: SCHEDULE }, url: '/?layout=map' });
-  assert.equal(await page.locator('#layout').isHidden(), true);
+  assert.equal(await page.locator('[data-tab-go="map"]').count(), 0);
   assert.equal(await page.locator('#mapCard').isHidden(), true);
   assert.equal(await page.locator('#glance').isVisible(), true);
   assert.equal(new URL(page.url()).searchParams.get('layout'), null);
 });
 
-test('site: with one region the city is a plain label, not a menu', async () => {
+test('site: with one region Where? lists no cities, only your location', async () => {
   const INDEX = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball', 'ice_skating'] }] };
   await open({ index: INDEX, regions: { austin: { ...SCHEDULE, region: { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' } } } });
-  assert.equal(await page.locator('#regionPick').isHidden(), true);
-  assert.equal(await page.locator('#regionName').textContent(), 'Austin, TX');
+  assert.equal(await page.locator('#placeBtn').textContent(), 'Austin');
+  assert.equal(await page.locator('#cityOpts [data-city]').count(), 0);
   assert.equal(new URL(page.url()).searchParams.get('region'), null);
   assert.match(await page.locator('#subscribe a').first().getAttribute('href'), /\/data\/regions\/austin\/volleyball\.ics$/);
 });
@@ -1108,7 +1124,7 @@ const groups = () => page.locator('#programs .p-group').evaluateAll((hs) => hs.m
 const hostChips = () => page.locator('#hosts .pill-btn').evaluateAll((bs) => bs.map((b) => b.firstChild.textContent.trim() + b.querySelector('.n').textContent));
 const card = (t) => page.locator('#programs .prog', { has: page.locator('.p-title', { hasText: t }) });
 
-test('site: Leagues and Tournaments are their own tabs, by deadline, filtered by host', async () => {
+test('site: Leagues and Tournaments sit under Leagues (#249), by deadline, filtered by host', async () => {
   await open({ programs: PROGRAMS, index: AUSTIN_INDEX, regions: { austin: SCHEDULE } });
   // Open play today: a league closing today is called out above the list, and leads to Leagues.
   const heads = page.locator('#list .heads-up');
@@ -1133,7 +1149,7 @@ test('site: Leagues and Tournaments are their own tabs, by deadline, filtered by
   assert.equal(await page.locator('#hosts .pill-btn').count(), 0);
 
   // Tournaments: the region's, then the rest of Texas; hosts to filter by.
-  await page.locator('#calendarModes [data-view="tournaments"]').click();
+  await page.locator('#programKinds [data-view="tournaments"]').click();
   // By the month they happen (sign-up deadlines stay on the cards), then the rest of Texas.
   assert.deepEqual(await groups(), ['November 2026', 'December 2026', 'Elsewhere in Texas']);
   assert.deepEqual(await progTitles(), ['Austin Pride Cup', 'Holiday Spikes', 'Battle of the Example']);
@@ -1161,7 +1177,7 @@ test('site: Leagues and Tournaments are their own tabs, by deadline, filtered by
   await context.close();
   await open({ programs: PROGRAMS, index: AUSTIN_INDEX, regions: { austin: SCHEDULE }, url: '/?view=signups&kind=nagva' });
   await page.locator('#programs .prog').first().waitFor();
-  assert.equal(await page.locator('#calendarModes [data-view="tournaments"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#programKinds [data-view="tournaments"]').getAttribute('aria-pressed'), 'true');
   assert.deepEqual(await progTitles(), ['Austin Pride Cup', 'Battle of the Example']);
   // A host with nothing listed falls back to every host.
   await context.close();
@@ -1194,7 +1210,7 @@ test('site: Leagues work when the day\'s schedule can\'t load; a price step gets
   await page.locator('#list .heads-up').waitFor();
   assert.match(await page.locator('#list .heads-up').textContent(), /Last day at today's price:\s*Early Bird Cup/);
   await page.locator('#list .heads-up').click();
-  assert.equal(await page.locator('#calendarModes [data-view="tournaments"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#programKinds [data-view="tournaments"]').getAttribute('aria-pressed'), 'true');
 });
 
 test('site: a session with no venue name (a Meetup event) renders on every day, in List and Map, with no script errors', async () => {
@@ -1208,7 +1224,7 @@ test('site: a session with no venue name (a Meetup event) renders on every day, 
   sched.sessions = [0, 1, 2, 3, 4, 5, 6].flatMap((n) => [at(`nv${n}`, day(n), null), at(`sg${n}`, day(n), 'Sports Garden', 'src-t4-court-rentals')]);
   await open({ index: INDEX, regions: { dallas: sched }, maps: MAPS, url: '/?region=dallas' });
   for (const layout of ['list', 'map']) {
-    if (layout === 'map') await page.locator('#layout [data-layout="map"]').click();
+    if (layout === 'map') await goTab('map');
     for (let di = 0; di < 7; di++) {
       await page.locator(`#days [data-di="${di}"]`).click();
       if (layout === 'list') assert.ok((await titles()).some((t) => /Adult Open Gym Volleyball nv/.test(t)), `day ${di}: the venue-less session is listed`);
@@ -1290,242 +1306,231 @@ const EVENTS_MAP = { feedVersion: 1, generatedAt: '2026-10-25T21:00:00.000Z', ev
 const AUSTIN_ONLY = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }] };
 const MAPS_AUSTIN = { source: '20261107.pmtiles', maps: [{ region: 'austin', bbox: [-98.05, 30.1, -97.47, 30.78], maxzoom: 14 }] };
 const austinSched = () => { const s = structuredClone(SCHEDULE); s.region = { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' }; return s; };
-const headings = () => page.locator('#events .ev-day').evaluateAll((els) => els.map((e) => [e.firstChild.textContent, e.querySelector('small').textContent]));
 
 test('site: usage: the page sends anonymous events (open, view, search, filter, detail, out), and none in a test browser by default', async () => {
-  await open({ events: EVENTS, url: '/', waitFor: '#events .row', usage: true });
+  await open({ events: EVENTS, url: '/', waitFor: EV_WAIT, usage: true });
   await page.waitForTimeout(3300); // no city list in this fixture: the first event waits up to 3 s for it
-  await page.locator('#eventCats [data-sheet="sortSheet"]').click();
-  await page.locator('#sortOpts [data-evsort="ending"]').click();
-  await page.locator('#sortSheet [data-close]').first().click();
-  await page.locator('#events .row', { hasText: 'Matcha Cart' }).locator('details.more summary').click();
-  await page.waitForTimeout(100); // the toggle event comes a moment after the click
+  await page.locator('#filtersBtn').click();
+  await page.locator('#filtersSheet [data-what="food"]').click();
+  await page.keyboard.press('Escape');
+  await page.locator('#filtersBtn').click();
+  await page.locator('#filtersSheet .fs-clear').click();
+  await page.keyboard.press('Escape');
+  await page.locator('#events .hm-tile', { hasText: 'Matcha Cart' }).click();
+  await page.keyboard.press('Escape');
   await page.evaluate(() => window.__skellyFlush());
   await page.waitForTimeout(200);
   const evs = hits.flatMap((h) => h.e);
   assert.ok(hits.length >= 1 && /^[a-z0-9]{24}$/.test(hits[0].d) && /^[a-z0-9]{24}$/.test(hits[0].s), 'random device and session ids');
   assert.deepEqual(evs.map((e) => e.n), ['open', 'filter', 'detail']);
-  assert.deepEqual(evs[0].p, { tab: 'events', region: 'austin', layout: 'list', how: 'all' });
-  assert.deepEqual(evs[1].p, { tab: 'events', what: 'sort', value: 'ending', region: 'austin' });
-  assert.equal(evs[2].p.kind, 'event');
+  assert.deepEqual(evs[0].p, { tab: 'events', region: 'austin', layout: 'list', how: 'today' });
+  assert.deepEqual(evs[1].p, { tab: 'events', what: 'what', value: 'food', region: 'austin' });
+  assert.deepEqual([evs[2].p.kind, evs[2].p.source], ['event', 'Example']);
   // A search is sent once typing pauses, with its result count.
-  await page.locator('#q, #evQ, input[type="search"]').first().fill('matcha');
+  await page.locator('#searchBtn').click();
+  await page.locator('#search').fill('matcha');
   await page.waitForTimeout(1700);
   await page.evaluate(() => window.__skellyFlush());
   await page.waitForTimeout(200);
   const search = hits.flatMap((h) => h.e).find((e) => e.n === 'search');
   assert.deepEqual([search.p.q, search.p.results], ['matcha', 1]);
   // Without the test switch an automated browser sends nothing.
-  await open({ events: EVENTS, url: '/', waitFor: '#events .row' });
+  await open({ events: EVENTS, url: '/', waitFor: EV_WAIT });
   assert.equal(await page.evaluate(() => typeof window.__skellyFlush), 'undefined');
   assert.deepEqual(pageErrors, []);
 });
 
-test('site: Every week: weekly markets on their next day, then the ones without hours linked to where the hours are', async () => {
+
+test('site: Every week: Markets lists the weekly markets, then the ones without hours linked to where the hours are', async () => {
   const feed = { ...EVENTS, events: [...EVENTS.events, { id: 'mkt-mueller', category: 'popup', kind: 'weekly', tags: [], title: "Texas Farmers' Market at Mueller", venue: "Texas Farmers' Market at Mueller", city: 'Austin', startDate: '2026-10-25', startTime: '10:00', endTime: '14:00', sourceUrl: 'https://www.openstreetmap.org/node/1', source: 'Weekly markets', description: 'Every Sunday, 10am–2pm.', region: 'austin', lat: 30.3, lng: -97.71, located: 'source' }],
     markets: [{ id: 'node/2', name: 'Sunset Valley Farmers Market', city: 'Austin', region: 'austin', lat: 30.23, lng: -97.81, url: 'https://sunsetvalleyfarmersmarket.org/' }, { id: 'node/3', name: 'Lakeline Farmers Market', city: 'Cedar Park', region: 'austin', lat: 30.48, lng: -97.79 }, { id: 'node/4', name: 'Dallas Farmers Market', city: 'Dallas', region: 'dallas', lat: 32.77, lng: -96.79 }] };
-  await open({ events: feed, url: '/?type=weekly', waitFor: '#events .row' });
-  assert.deepEqual(await page.locator('#events .ev-row .title').allTextContents(), ["Texas Farmers' Market at Mueller"], 'only weekly markets');
-  assert.equal(await page.locator('#events .ev-row .ev-kick').textContent(), 'Farmers market·Every week');
+  // An old ?type=weekly link reads as Markets.
+  await open({ events: feed, url: '/?type=weekly&when=all', waitFor: EV_WAIT });
+  assert.deepEqual(await rowTitles(), ["Texas Farmers' Market at Mueller", 'Sunday Pop-up', 'Vintage Market', 'Lakeline Farmers Market', 'Sunset Valley Farmers Market'], 'only markets (vintage counts): the dated ones, then those without hours');
+  assert.equal(await page.locator('#events .hm-row .hm-kick').first().textContent(), 'FARMERS MARKET');
   const un = page.locator('#events .mk-unlisted');
-  assert.equal(await un.locator('h2').textContent(), 'Hours not listed2 more weekly markets · check the day before you go');
-  assert.deepEqual(await un.locator('.mk-name').evaluateAll((els) => els.map((e) => e.firstChild.textContent)), ['Lakeline Farmers Market', 'Sunset Valley Farmers Market'], 'this city only, by name');
+  assert.equal(await un.locator('h2').textContent(), 'Hours not listed · 2 more weekly markets');
   const [lake, sunset] = await un.locator('.mk-go').all();
-  assert.equal(await sunset.textContent(), 'Hours on their site ↗');
   assert.equal(await sunset.getAttribute('href'), 'https://sunsetvalleyfarmersmarket.org/');
   assert.equal(await lake.textContent(), 'Hours on Google Maps ↗');
   assert.equal(await lake.getAttribute('href'), 'https://www.google.com/maps/search/?api=1&query=Lakeline%20Farmers%20Market%2C%20Cedar%20Park');
-  assert.equal(await lake.getAttribute('target'), '_blank');
-  // The filter sheet counts them under Every week; All events doesn't list them.
-  await page.locator('#eventCats [data-sheet="eventsSheet"]').click();
-  assert.equal(await page.locator('#eventsOpts [data-evkind="weekly"] .n').textContent(), '3');
-  await page.locator('#eventsOpts [data-evkind="all"]').click();
+  assert.deepEqual(new URL(page.url()).searchParams.getAll('what'), ['markets']);
+  // Clearing the filter takes them away.
+  await page.locator('#events .hm-narrow button').click();
   assert.equal(await page.locator('#events .mk-unlisted').count(), 0);
   assert.deepEqual(pageErrors, []);
 });
 
-test('site: Events cards lead with their topic; Sort orders the list, For you puts picked topics first', async () => {
-  // Sun Oct 25 again. On now: Sunday Pop-up, Autumn Market, Matcha Cart (ending soonest first).
-  await open({ events: EVENTS, url: '/', waitFor: '#events .row' });
-  const matcha = page.locator('#events .row', { hasText: 'Matcha Cart' });
-  assert.equal(await matcha.locator('.ev-what').textContent(), 'Iced matcha and hojicha, poured to order.');
-  assert.equal(await matcha.locator('.ev-ic.ic-matcha').count(), 1, 'the tile is the topic\'s');
-  // Facts: a free event says Free once, not "Free" twice.
-  const night = page.locator('#events .row', { hasText: 'Night Market' }).first();
-  assert.deepEqual(await night.locator('.ev-facts .fact').allTextContents(), ['Free']);
-  // Sort: Ending soon reorders inside each heading; the link carries it.
-  const sortBtn = page.locator('#eventCats [data-sheet="sortSheet"]');
-  assert.equal(await sortBtn.textContent(), 'Sort: Soonest ▾');
-  await sortBtn.click();
-  assert.equal(await page.locator('#sortSheet').getAttribute('open'), '');
-  assert.equal(await page.locator('#sortAdv').getAttribute('open'), null, 'Advanced starts closed');
-  await page.locator('#sortOpts [data-evsort="ending"]').click();
-  assert.equal(new URL(page.url()).searchParams.get('sort'), 'ending');
-  assert.deepEqual(await page.locator('#events .ev-group[data-group="2026-11"] .title').allTextContents(), ['Ramen Pop-up', 'Vintage Market', 'Front Market', 'Flower Shop'], 'ending first');
-  // Back to Soonest, then pick a topic under Advanced: For you turns on and Matcha leads On now.
-  await page.locator('#sortOpts [data-evsort="soonest"]').click();
-  assert.equal(new URL(page.url()).searchParams.has('sort'), false, 'Soonest is the default and stays out of links');
-  await page.locator('#sortAdv summary').click();
-  await page.locator('#sortOpts [data-evlike="matcha"]').click();
-  assert.equal(await page.locator('#sortOpts [data-evlike="matcha"]').getAttribute('aria-pressed'), 'true');
-  assert.equal(await page.locator('#sortOpts [data-evsort="foryou"]').getAttribute('aria-pressed'), 'true');
-  assert.equal(new URL(page.url()).searchParams.get('sort'), 'foryou');
-  assert.ok(!/matcha/.test(new URL(page.url()).search), 'what someone is into never goes in a link');
-  assert.equal(await page.locator('#events .ev-group[data-group="now"] .title').first().textContent(), 'Matcha Cart');
-  assert.deepEqual(await headings().then((h) => h[0]), ['On now', '3 events'], 'no "ending soonest first" when another sort is on');
-  await page.locator('#sortSheet [data-close]').first().click();
-  assert.equal(await sortBtn.textContent(), 'Sort: For you ▾');
-  // Remembered on this device.
-  await page.reload(); await page.waitForSelector('#events .row');
-  assert.equal(await page.locator('#eventCats [data-sheet="sortSheet"]').textContent(), 'Sort: For you ▾');
-  assert.equal(await page.locator('#events .ev-group[data-group="now"] .title').first().textContent(), 'Matcha Cart');
-  assert.deepEqual(pageErrors, []);
-});
-
-test('site: Events is the front page: On now, Next week and months, a few under each, Show more', async () => {
-  // Sun Oct 25: three events are on now; Night Market and Dia de los Muertos are next week.
-  await open({ events: EVENTS, url: '/', waitFor: '#events .row' });
-  assert.equal(await page.locator('#topTabs [data-section="events"]').getAttribute('aria-pressed'), 'true');
-  assert.equal(await page.locator('#topTabs [data-section="sports"]').getAttribute('aria-pressed'), 'false');
-  assert.deepEqual(await headings(), [
-    ['On now', '3 events · ending soonest first'],
-    ['Next week', 'Mon Oct 26 – Sun Nov 1 · 2 events'],
-    ['November', '2026 · 5 events'],
-    ['December', '2026 · 2 events'],
-  ]);
-  assert.deepEqual(await page.locator('#events .ev-group[data-group="now"] .title').allTextContents(), ['Sunday Pop-up', 'Autumn Market', 'Matcha Cart'], 'ending soonest first');
-  assert.equal(await page.locator('#events .ev-group[data-group="now"] .pill.fresh').count(), 3);
-  // November has five: four shown, then Show 1 more.
-  const nov = page.locator('#events .ev-group[data-group="2026-11"]');
-  assert.equal(await nov.locator('.row').count(), 4);
-  await nov.locator('[data-evmore]').click();
-  assert.equal(await page.locator('#events .ev-group[data-group="2026-11"] .row').count(), 5);
-  assert.equal(await page.locator('#events .ev-group[data-group="2026-11"] [data-evmore]').count(), 0);
-  // A card: the date column, plain chips (a kind, a dashed tag), one main button, Details.
-  const autumn = page.locator('#events .row', { hasText: 'Autumn Market' });
-  assert.match(await autumn.locator('.time').textContent(), /^Thru FriOct 30/);
-  assert.deepEqual(await autumn.locator('.ev-kick .kick').allTextContents(), ['Seasonal'], 'a market whose description mentions food trucks is not a food event: it shows its kind');
-  assert.equal(await autumn.locator('.chip.surf').count(), 0, 'no court-surface colours on events');
-  assert.equal(await autumn.locator('a.signup').textContent(), 'Event page ↗');
-  assert.equal(await autumn.locator('a.signup').getAttribute('href'), 'https://example.test/autumn');
-  assert.equal(await autumn.locator('details.more').getAttribute('open'), null);
-  await autumn.locator('details.more summary').click();
-  assert.equal(await autumn.locator('details.more .note').textContent(), 'Local makers and food trucks under the oaks.');
-  assert.match(await autumn.locator('details.more .actions').textContent(), /Google Maps/);
-  assert.equal(await autumn.locator('.via').textContent(), 'Found via Example');
-  const matcha = page.locator('#events .row', { hasText: 'Matcha Cart' });
-  assert.deepEqual(await matcha.locator('.ev-kick .kick').allTextContents(), ['Matcha', 'Asian-inspired'], 'the topic leads, the theme follows');
-  assert.equal(await page.locator('#eventsPager').count(), 0, 'no pager');
+test('site: Events is the front page (#249): On now in tiles, today\'s rows, then Tomorrow and everything coming up', async () => {
+  // Sun Oct 25, 5pm: Autumn Market (10–6), Matcha Cart and Sunday Pop-up (no hours) are on now; nothing else is today.
+  await open({ events: EVENTS, url: '/', waitFor: EV_WAIT });
+  assert.equal(await tabOn(), 'events');
+  assert.equal(await page.locator('#hmNowH').textContent(), 'On now', 'no location: not "near you"');
+  assert.deepEqual(await tileTitles(), ['Autumn Market', 'Matcha Cart', 'Sunday Pop-up']);
+  assert.deepEqual(await page.locator('#events .hm-tile .hm-tile-m').allTextContents(), ['all week', 'through Sun, Nov 1', 'all day']);
+  assert.equal(await page.locator('#events .hm-chip[data-when="today"]').getAttribute('aria-pressed'), 'true');
+  assert.match(await page.locator('#events .hm-empty').textContent(), /^Nothing else on later today\./);
+  assert.deepEqual(await page.locator('#events .hm-next-btn').allTextContents(), ['Tomorrow · Mon, Oct 26 · 2 events →', 'Everything coming up →']);
   assert.equal(await page.locator('#asof').textContent(), '12 events · checked Sun, Oct 25');
+  // Tomorrow: its rows, each with its hours, place and when a run ends.
+  await page.locator('#events .hm-chip[data-when="tomorrow"]').click();
+  assert.equal(new URL(page.url()).searchParams.get('when'), 'tomorrow');
+  assert.deepEqual(await dayHeads(), ['Tomorrow · Mon, Oct 26']);
+  assert.deepEqual(await rowTitles(), ['Autumn Market', 'Matcha Cart']);
+  assert.equal(await page.locator('#events .hm-row', { hasText: 'Autumn Market' }).locator('.hm-m').textContent(), '10 AM–6 PM · Zilker Park · through Fri, Oct 30');
+  assert.equal(await page.locator('#events .hm-row', { hasText: 'Matcha Cart' }).locator('.hm-kick').textContent(), 'MATCHA');
+  // Everything coming up: a section per day, all twelve.
+  await page.locator('#events .hm-next-btn', { hasText: 'Everything coming up' }).click();
+  assert.equal(new URL(page.url()).searchParams.get('when'), 'all');
+  assert.equal(await page.locator('#events .hm-row').count(), 12);
+  assert.deepEqual((await dayHeads()).slice(0, 3), ['Today · Sun, Oct 25', 'Wed, Oct 28', 'Sun, Nov 1']);
+  // The ✕ on the chip goes back to Today.
+  await page.locator('#events .hm-chip[data-when="all"]').click();
+  assert.equal(new URL(page.url()).searchParams.has('when'), false);
+  // See all (On now) lists what's on as rows.
+  await page.locator('#events .hm-chip[data-when="tomorrow"]').click();
+  await page.locator('#events .hm-seeall').click();
+  assert.deepEqual(await rowTitles(), ['Autumn Market', 'Matcha Cart', 'Sunday Pop-up']);
   assert.deepEqual(pageErrors, []);
 });
 
-test('site: Events filters: the sheet picks a kind and tags, This weekend narrows, links share them', async () => {
-  await open({ events: EVENTS, url: '/', waitFor: '#events .row' });
-  const pill = page.locator('#eventCats [data-sheet="eventsSheet"]');
-  assert.equal(await pill.textContent(), 'All events ▾');
-  await pill.click();
-  const sheet = page.locator('#eventsSheet');
-  assert.equal(await sheet.isVisible(), true);
-  assert.deepEqual(await sheet.locator('.tab.opt:not([data-evtopic])').evaluateAll((els) => els.map((e) => [e.querySelector('.lbl').firstChild.textContent, e.querySelector('.n').textContent, e.getAttribute('aria-pressed')])), [
-    ['All events', '12', 'true'], ['Pop-ups', '3', 'false'], ['Seasonal', '6', 'false'], ['Asian-inspired', '3', 'false'],
-  ]);
-  await sheet.locator('[data-evkind="seasonal"]').click();
-  assert.equal(await sheet.locator('.go-btn').textContent(), 'Show 6 events');
-  await sheet.locator('.go-btn').click();
-  assert.equal(await sheet.isHidden(), true);
-  assert.equal(await pill.textContent(), 'Seasonal ▾');
-  assert.equal(await page.locator('#events .row').count(), 6, 'no heading has more than four seasonal events, so all six show');
-  assert.match(await page.locator('#eventsCount').textContent(), /^6 of 12 events · Clear filters$/);
-  assert.equal(new URL(page.url()).searchParams.get('type'), 'seasonal');
-  // A tag on top of a kind: both must match (no seasonal event is Asian-inspired).
-  await pill.click();
-  await page.locator('#eventsSheet [data-evtag="asian-inspired"]').click();
-  assert.equal(await page.locator('#eventsSheet .go-btn').textContent(), 'Show 0 events');
-  await page.locator('#eventsSheet [data-evkind="all"]').click();
-  assert.equal(await page.locator('#eventsSheet .go-btn').textContent(), 'Show 3 events');
+test('site: an event opens in a sheet: hours, place, the main link, Directions, Calendar, Save, Share; ?event= opens it', async () => {
+  await open({ events: EVENTS, url: '/?view=events&when=all', waitFor: EV_WAIT });
+  await page.locator('#events .hm-row', { hasText: 'Night Market' }).first().locator('.hm-open').click();
+  const sheet = page.locator('#eventSheet');
+  await sheet.waitFor();
+  assert.equal(await sheet.locator('.es-title').textContent(), 'Night Market');
+  assert.equal(await sheet.locator('.es-f1').first().textContent(), 'Wed, Oct 28 · 5–10 PM');
+  assert.equal(await sheet.locator('.es-go').textContent(), 'Event page ↗');
+  assert.equal(await sheet.locator('.es-go').getAttribute('href'), 'https://example.test/night');
+  assert.equal(await sheet.locator('a.es-act').getAttribute('href'), 'https://www.google.com/maps/dir/?api=1&destination=30.271%2C-97.747');
+  assert.equal(await sheet.locator('.es-foot').textContent(), 'Found on Example · checked today');
+  assert.equal(new URL(page.url()).searchParams.get('event'), 'evt-night');
+  // Save: pressed here, and on its row.
+  await sheet.locator('.es-act', { hasText: 'Save' }).click();
+  assert.equal(await sheet.locator('.es-act[aria-pressed]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#events .hm-row', { hasText: 'Night Market' }).first().locator('.hm-heart').getAttribute('aria-pressed'), 'true');
+  // Calendar opens the calendar sheet; Esc closes the event.
   await page.keyboard.press('Escape');
-  assert.deepEqual(await page.locator('#events .row .title').allTextContents(), ['Matcha Cart', 'Ramen Pop-up', 'Night Market Finale']);
-  assert.deepEqual(new URL(page.url()).searchParams.getAll('tag'), ['asian-inspired']);
-  // Clear filters, then When: a month calendar. Today (a Sunday) is picked with one tap.
-  await page.locator('#eventsCount [data-evclear]').click();
-  assert.equal(await page.locator('#eventsCount').textContent(), '');
-  await page.locator('#whenBtn').click();
-  assert.equal(await page.locator('#calMonthName').textContent(), 'October 2026');
-  assert.equal(await page.locator('#whenSheet .cal-day').count(), 31);
-  assert.equal(await page.locator('#whenSheet .cal-day[data-evday="2026-10-24"]').isDisabled(), true, 'days gone by can\'t be picked');
-  assert.equal(await page.locator('#whenSheet .cal-day[data-evday="2026-10-28"]').evaluate((b) => b.classList.contains('has')), true, 'a dot on days with events');
-  assert.equal(await page.locator('#whenSheet [data-calnav="-1"]').isDisabled(), true);
-  const today = page.locator('#whenSheet .cal-day[data-evday="2026-10-25"]');
-  await today.click();
-  assert.equal(await today.getAttribute('aria-pressed'), 'true');
-  await page.locator('#whenSheet .go-btn').click();
-  assert.equal(await page.locator('#whenBtn').textContent(), 'Today ▾');
-  assert.deepEqual(await page.locator('#events .row .title').allTextContents(), ['Sunday Pop-up', 'Autumn Market', 'Matcha Cart']);
-  assert.equal(new URL(page.url()).searchParams.get('on'), '2026-10-25');
-  // Next month, a day there, then "Any day" puts everything back. An old ?weekend=1 link still works.
-  await page.locator('#whenBtn').click();
-  await page.locator('#whenSheet [data-calnav="1"]').click();
-  assert.equal(await page.locator('#calMonthName').textContent(), 'November 2026');
-  await page.locator('#whenSheet .cal-day[data-evday="2026-11-01"]').click();
-  assert.equal(new URL(page.url()).searchParams.get('on'), '2026-11-01');
-  await page.locator('#whenSheet .cal-any').click();
-  assert.equal(new URL(page.url()).searchParams.has('on'), false);
-  await page.locator('#whenSheet .go-btn').click();
-  await open({ events: EVENTS, url: '/?view=events&weekend=1', waitFor: '#events .row' });
-  assert.equal(await page.locator('#whenBtn').textContent(), 'This weekend ▾');
-  // Links open with their filters; an old ?cat= link still works (asian-inspired is a tag now).
-  await open({ events: EVENTS, url: '/?view=events&type=popup', waitFor: '#events .row' });
-  assert.deepEqual(await page.locator('#events .row .title').allTextContents(), ['Sunday Pop-up', 'Night Market', 'Vintage Market']);
-  await open({ events: EVENTS, url: '/?view=events&cat=asian-inspired', waitFor: '#events .row' });
-  assert.deepEqual(await page.locator('#events .row .title').allTextContents(), ['Matcha Cart', 'Ramen Pop-up', 'Night Market Finale']);
+  assert.equal(await sheet.isVisible(), false);
+  assert.equal(new URL(page.url()).searchParams.has('event'), false);
+  // A link to one event opens its sheet.
+  await open({ events: EVENTS, url: '/?view=events&event=evt-tree', waitFor: '#eventSheet .es-title' });
+  assert.equal(await page.locator('#eventSheet .es-title').textContent(), 'Tree Lighting');
+  await page.locator('#eventSheet [data-cal]').click();
+  assert.equal(await page.locator('#calSheet').isVisible(), true);
   assert.deepEqual(pageErrors, []);
 });
 
-test('site: the Sports tab opens the sport sheet; picking a sport loads it; Events is one tap back', async () => {
+test('site: Filters (#249): what, when, free only; how far once the location is shared; links carry them; old links still work', async () => {
+  await open({ events: EVENTS, url: '/?view=events&when=all', waitFor: EV_WAIT });
+  await page.locator('#filtersBtn').click();
+  const sheet = page.locator('#filtersSheet');
+  assert.equal(await sheet.isVisible(), true);
+  assert.equal(await sheet.locator('.fs-what').count(), 9);
+  assert.equal(await sheet.locator('.fs-locate').textContent(), 'Use my location', 'how far needs the location');
+  await sheet.locator('[data-what="popups"]').click();
+  assert.equal(await sheet.locator('[data-what="popups"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await sheet.locator('.fs-go').textContent(), 'Show 4 events');
+  await sheet.locator('.fs-free input').check();
+  assert.equal(await sheet.locator('.fs-go').textContent(), 'Show 1 event');
+  await sheet.locator('.fs-go').click();
+  assert.equal(await sheet.isVisible(), false);
+  assert.deepEqual(await rowTitles(), ['Night Market']);
+  assert.equal(await page.locator('#filtersBtn .hm-n').textContent(), '2');
+  assert.equal(await page.locator('#events .hm-narrow').textContent(), 'Pop-ups · free · Clear');
+  const u = new URL(page.url());
+  assert.deepEqual([u.searchParams.getAll('what'), u.searchParams.get('free')], [['popups'], '1']);
+  // When in the sheet: Today.
+  await page.locator('#filtersBtn').click();
+  await sheet.locator('.fs-clear').click();
+  await sheet.locator('[data-fwhen="today"]').click();
+  assert.equal(await sheet.locator('.fs-go').textContent(), 'Show 3 events');
+  await page.keyboard.press('Escape');
+  // Old links: ?cat=asian-inspired (a theme), ?type=popup, ?weekend=1.
+  await open({ events: EVENTS, url: '/?view=events&cat=asian-inspired&when=all', waitFor: EV_WAIT });
+  assert.deepEqual(await rowTitles(), ['Matcha Cart', 'Ramen Pop-up', 'Night Market Finale']);
+  await open({ events: EVENTS, url: '/?view=events&type=popup&when=all', waitFor: EV_WAIT });
+  assert.deepEqual(await rowTitles(), ['Matcha Cart', 'Sunday Pop-up', 'Night Market', 'Vintage Market']);
+  await open({ events: EVENTS, url: '/?view=events&weekend=1', waitFor: EV_WAIT });
+  assert.equal(await page.locator('#events .hm-chip[data-when="weekend"]').getAttribute('aria-pressed'), 'true');
+  // With the location: how far, nearest first, and "near you".
+  await open({ events: EVENTS, url: '/?view=events&when=all', waitFor: EV_WAIT, geolocation: { latitude: 30.2672, longitude: -97.7431 } });
+  await locate();
+  await page.locator('#citySheet').waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('#hmNowH').textContent(), 'On now near you');
+  await page.locator('#filtersBtn').click();
+  await page.locator('#filtersSheet [data-far="5"]').click();
+  await page.locator('#filtersSheet .fs-go').click();
+  assert.equal(new URL(page.url()).searchParams.get('far'), '5');
+  assert.equal(await rowTitles().then((t) => t.includes('Vintage Market')), false, 'Driftwood is too far');
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: Saved (#249): ♡ on an event or a session keeps it here by day, on this device; remove; add all to calendar', async () => {
+  await open({ events: EVENTS, url: '/?view=events&when=all', waitFor: EV_WAIT });
+  await page.locator('#events .hm-row', { hasText: 'Night Market' }).first().locator('.hm-heart').click();
+  assert.equal(await page.locator('[data-tab-go="saved"]:visible').textContent(), 'Saved · 1');
+  await goTab('saved');
+  assert.equal(new URL(page.url()).searchParams.get('view'), 'saved');
+  assert.deepEqual(await page.locator('#savedPanel .sv-row .hm-t').allTextContents(), ['Night Market']);
+  assert.deepEqual(await page.locator('#savedPanel .hm-day').allTextContents(), ['Wed, Oct 28']);
+  assert.equal(await page.locator('#savedPanel .sv-st').textContent(), 'Starts at 5 PM');
+  // A session from Sports, saved with its day.
+  await goTab('sports');
+  await page.locator('#list .row', { hasText: 'Afternoon Sand Open Play' }).locator('[data-ssave]').click();
+  await goTab('saved');
+  assert.deepEqual(await page.locator('#savedPanel .sv-row .hm-t').allTextContents(), ['Afternoon Sand Open Play', 'Night Market']);
+  // Kept on this device.
+  await page.reload();
+  await page.locator('#savedPanel .sv-row').first().waitFor();
+  assert.equal(await page.locator('#savedPanel .sv-row').count(), 2);
+  const download = page.waitForEvent('download');
+  await page.locator('#savedPanel .sv-all').click();
+  assert.equal((await download).suggestedFilename(), 'skelly-saved.ics');
+  await page.locator('#savedPanel .sv-row', { hasText: 'Night Market' }).locator('.hm-heart').click();
+  await page.locator('#savedPanel .sv-row', { hasText: 'Afternoon' }).locator('.hm-heart').click();
+  assert.match(await page.locator('#savedPanel .sv-empty').textContent(), /Nothing saved yet\./);
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: Sports (#249): the sports are chips with icons; picking one loads it; Events is one tap back', async () => {
   const INDEX = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball', 'pickleball', 'ice_skating'] }] };
-  await open({ index: INDEX, regions: { austin: austinSched() }, events: EVENTS, url: '/', waitFor: '#events .row' });
-  const sheet = page.locator('#sportSheet');
-  assert.equal(await sheet.isHidden(), true);
-  await page.locator('#topTabs [data-section="sports"]').click();
-  assert.equal(await sheet.isVisible(), true);
-  assert.deepEqual(await page.locator('#sportsOpts .tab.opt .lbl').evaluateAll((els) => els.map((e) => e.firstChild.textContent)), ['Volleyball', 'Pickleball', 'Ice skating']);
-  await page.keyboard.press('Escape');
-  assert.equal(await sheet.isHidden(), true);
-  assert.equal(await page.locator('#topTabs [data-section="events"]').getAttribute('aria-pressed'), 'true', 'closing the sheet keeps Events');
-  await page.locator('#topTabs [data-section="sports"]').click();
-  await page.locator('#sportsOpts [data-sport="ice_skating"]').click();
-  assert.equal(await sheet.isHidden(), true);
-  assert.equal(await page.locator('#topTabs [data-section="sports"]').getAttribute('aria-pressed'), 'true');
+  await open({ index: INDEX, regions: { austin: austinSched() }, events: EVENTS, url: '/', waitFor: EV_WAIT });
+  assert.equal(await page.locator('#sportHead').isHidden(), true, 'Events has no sport row');
+  await goTab('sports');
+  assert.equal(await tabOn(), 'sports');
+  assert.deepEqual(await page.locator('#sportsOpts [data-sport]').allTextContents(), ['Volleyball', 'Pickleball', 'Ice skating']);
+  assert.equal(await page.locator('#sportsOpts [data-sport] svg').count(), 3);
+  assert.deepEqual(await page.locator('#calendarModes .seg-btn').allTextContents(), ['Open play', 'Courts', 'Leagues']);
+  await pickSport('ice_skating');
   await page.locator('#list .row').first().waitFor({ state: 'attached' });
   assert.deepEqual(await page.locator('#list .row .title').allTextContents(), ['Public Skating', 'Evening Session', 'Holiday Rink', 'Adult Skate']);
-  await page.locator('#topTabs [data-section="events"]').click();
-  await page.locator('#events .row').first().waitFor();
-  assert.equal((await headings())[0][0], 'On now');
+  await goTab('events');
+  await page.locator('#events .hm-tile').first().waitFor();
+  assert.equal(await tabOn(), 'events');
   assert.deepEqual(pageErrors, []);
 });
 
-test('site: Events in a city without an events feed: says so, no Austin events, no map, a way to its open play', async () => {
+test('site: Events in a city without an events feed: says so, no Austin events, a way to its open play', async () => {
   const INDEX = { generatedAt: SCHEDULE.generatedAt, regions: [
     { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] },
     { id: 'dallas', name: 'Dallas–Fort Worth, TX', timezone: 'America/Chicago', center: [32.78, -96.8], sports: ['volleyball'] },
   ] };
   const dallas = structuredClone(SCHEDULE); dallas.region = { id: 'dallas', name: 'Dallas–Fort Worth, TX', timezone: 'America/Chicago' };
-  const MAPS = { source: 'x', maps: [...MAPS_AUSTIN.maps, { region: 'dallas', bbox: [-97.5, 32.5, -96.5, 33.3], maxzoom: 14 }] };
-  await open({ index: INDEX, regions: { austin: austinSched(), dallas }, maps: MAPS, events: EVENTS, url: '/?region=dallas&view=events', waitFor: '#events .ev-away' });
-  assert.equal(await page.locator('#events .ev-away h2').textContent(), 'Events are Austin-only for now');
-  assert.equal(await page.locator('#events .row').count(), 0);
-  assert.equal(await page.locator('#layout').isHidden(), true, 'no map of Austin pins in Dallas');
+  await open({ index: INDEX, regions: { austin: austinSched(), dallas }, events: EVENTS, url: '/?region=dallas&view=events', waitFor: '#events .ev-away' });
+  assert.equal(await page.locator('#events .ev-away h2').textContent(), 'No events here yet');
+  assert.equal(await page.locator('#events .hm-row, #events .hm-tile').count(), 0);
   await page.locator('[data-go-sports]').click();
   await page.locator('#list .row').first().waitFor({ state: 'attached' });
-  assert.equal(await page.locator('#topTabs [data-section="sports"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await tabOn(), 'sports');
   assert.deepEqual(pageErrors, []);
 });
 
 test('site: Events map: one pin per venue; a pin opens the place sheet (readable, closes by ✕, Esc or the map)', async () => {
-  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events', waitFor: '#events .row' });
-  await page.locator('#layout [data-layout="map"]').click();
-  assert.equal(await page.locator('#mapTitle').textContent(), 'Events · upcoming');
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&when=all', waitFor: EV_WAIT });
+  await goTab('map');
+  assert.equal(await page.locator('#mapTitle').textContent(), 'Events · Coming up');
   const pins = page.locator('#map .pin');
   await pins.first().waitFor();
   // Six events, five venues: Zilker Park hosts two, so one pin per venue, named for its event
@@ -1568,11 +1573,12 @@ test('site: Events map: one pin per venue; a pin opens the place sheet (readable
   await sheet.waitFor();
   await page.keyboard.press('Escape');
   assert.equal(await sheet.isHidden(), true);
-  // The view is shareable and remembered; List brings the events list back.
+  // The view is shareable and remembered; Events brings the list back, beside the map on a computer.
   await page.reload();
   await page.locator('#map .pin').first().waitFor();
-  await page.locator('[data-layout="list"]').click();
-  assert.equal(await page.locator('#mapCard').isHidden(), true);
+  await goTab('events');
+  assert.equal(await page.locator('#eventsPanel').isVisible(), true);
+  assert.equal(await page.evaluate(() => document.body.classList.contains('split')), true);
   assert.deepEqual(pageErrors, []);
 });
 
@@ -1580,18 +1586,19 @@ test('site: an event with a saved organizer picture shows it on its card, its ma
   const feed = structuredClone(EVENTS_MAP);
   Object.assign(feed.events[0], { account: 'examplemarket', avatar: 'avatars/examplemarket.jpg', sourceId: 'instagram' });
   Object.assign(feed.events[1], { account: 'evil', avatar: 'https://evil.test/x.jpg' }); // not a saved picture: ignored
-  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: feed, url: '/?view=events', waitFor: '#events .row' });
-  const card = page.locator('#events .row', { hasText: feed.events[0].title });
-  assert.equal(await card.locator('.ev-by').textContent(), 'by @examplemarket');
-  assert.equal(await card.locator('> img.av').getAttribute('src'), 'data/avatars/examplemarket.jpg', 'the organizer\'s picture leads the card');
-  assert.equal(await card.locator('> img.av').getAttribute('alt'), '', 'decorative: the account is named beside it');
-  assert.equal(await page.locator('#events img.av').count(), 1, 'only the event with a saved picture');
-  // Every other card leads with an icon for its tag or kind, so each event has exactly one picture.
-  const cards = await page.locator('#events .ev-row').count();
-  assert.equal(await page.locator('#events .ev-row > .ev-ic').count(), cards - 1);
-  assert.equal(await page.locator('#events .ev-row > .ev-ic svg[aria-hidden="true"]').count(), cards - 1, 'icons are decorative: the tag is named on its chip');
-  assert.equal(await page.locator('#events .ev-by').count(), 1);
-  await page.locator('#layout [data-layout="map"]').click();
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: feed, url: '/?view=events&when=all', waitFor: EV_WAIT });
+  const card = page.locator('#events .hm-row', { hasText: feed.events[0].title });
+  assert.equal(await card.locator('img.av').getAttribute('src'), 'data/avatars/examplemarket.jpg', 'the organizer\'s picture leads the row');
+  assert.equal(await card.locator('img.av').getAttribute('alt'), '', 'decorative: the title is beside it');
+  assert.equal(await page.locator('#events .hm-row img.av').count(), 1, 'only the event with a saved picture');
+  // Every other row leads with an icon for its topic or kind, so each event has exactly one picture.
+  const cards = await page.locator('#events .hm-row').count();
+  assert.equal(await page.locator('#events .hm-row .ev-ic').count(), cards - 1);
+  assert.equal(await page.locator('#events .hm-row .ev-ic svg[aria-hidden="true"]').count(), cards - 1);
+  await card.locator('.hm-open').click();
+  assert.equal(await page.locator('#eventSheet .es-by').textContent(), 'by @examplemarket');
+  await page.keyboard.press('Escape');
+  await goTab('map');
   await page.locator('#map .pin').first().waitFor();
   assert.equal(await page.locator('#map .pin img.av').count(), 1);
   assert.equal(await page.locator('#map .pin.has-av img.av').getAttribute('src'), 'data/avatars/examplemarket.jpg');
@@ -1618,7 +1625,7 @@ test('site: one map for every city: the other cities are bubbles, tapping or mov
   const styleNow = () => page.evaluate(() => { const s = window.__schelaggMap.getStyle(); return { sources: Object.fromEntries(Object.entries(s.sources).map(([k, v]) => [k, v.url.split('/').pop()])), detailMin: Math.min(...s.layers.filter((l) => l.source === 'osm').map((l) => l.minzoom)), backgrounds: s.layers.filter((l) => l.type === 'background').length }; });
   assert.deepEqual(await style(), { sources: { overview: 'overview.pmtiles', osm: 'austin.pmtiles' }, detailMin: 9, backgrounds: 1 });
   // Opens on its own city with that city's pins; the other city is a bubble that says how much is on.
-  assert.equal(await page.locator('#regionPick').inputValue(), 'austin');
+  assert.equal(await cityOn(), 'austin');
   assert.deepEqual(await page.locator('#map .pin:not(.city)').allTextContents(), ['North Gym']);
   const bubble = page.locator('#map .pin.city');
   await page.locator('#map .pin.city span').waitFor({ state: 'attached' });
@@ -1632,13 +1639,13 @@ test('site: one map for every city: the other cities are bubbles, tapping or mov
   // Tap the other city's bubble: it becomes the city, with its pins and its detailed map.
   await page.locator('#map .pin.city[data-city="dallas"]').dispatchEvent('click');
   await page.locator('#map .pin:not(.city)', { hasText: 'Dallas Gym' }).waitFor();
-  assert.equal(await page.locator('#regionPick').inputValue(), 'dallas');
+  assert.equal(await cityOn(), 'dallas');
   assert.equal((await style()).sources.osm, 'dallas.pmtiles');
   assert.equal(await page.locator('#map .pin.city[data-city="austin"]').count(), 1, 'Austin is the bubble now');
   // Moving the map onto another city (zoomed in) switches to it and leaves the map where it was put.
   await page.evaluate(() => { const m = window.__schelaggMap; m.jumpTo({ center: [-97.74, 30.27], zoom: 10 }); m.fire('moveend', { originalEvent: {} }); });
   await page.locator('#map .pin:not(.city)', { hasText: 'North Gym' }).waitFor({ state: 'attached' });
-  assert.equal(await page.locator('#regionPick').inputValue(), 'austin');
+  assert.equal(await cityOn(), 'austin');
   assert.deepEqual(await page.evaluate(() => { const m = window.__schelaggMap; return [m.getZoom(), +m.getCenter().lat.toFixed(2)]; }), [10, 30.27], 'the map stayed put');
   assert.deepEqual(pageErrors, []);
 });
@@ -1656,9 +1663,9 @@ test('site: near you (#239): the map opens around the viewer with "Near you · P
   dallas.venues = [venue('plano', 'Plano Gym', 33.03, -96.71), venue('plano2', 'East Plano Gym', 33.01, -96.66), venue('frisco', 'Frisco Gym', 33.15, -96.82), venue('fw', 'Fort Worth Gym', 32.75, -97.33)];
   dallas.sessions = [sess('p', 'plano', 'Plano Gym'), sess('p2', 'plano2', 'East Plano Gym'), sess('f', 'frisco', 'Frisco Gym'), sess('w', 'fw', 'Fort Worth Gym')];
   await open({ index: INDEX, regions: { austin: austinSched(), dallas }, maps: MAPS, url: '/?region=dallas&view=openplay', geolocation: { latitude: 33.02, longitude: -96.7 } });
-  await page.locator('#nearest').click(); // 📍: the viewer is in Plano
+  await locate(); // 📍: the viewer is in Plano
   await page.waitForFunction(() => document.querySelector('#nearest').getAttribute('aria-pressed') === 'true');
-  await page.locator('#layout [data-layout="map"]').click();
+  await goTab('map');
   await page.locator('#map .pin:not(.city)').first().waitFor({ state: 'attached' });
   const near = page.locator('#mapNear');
   await near.locator('.mn-you').waitFor();
@@ -1713,8 +1720,9 @@ test('site: on a phone the place sheet sits at the bottom of the screen and the 
     await sheet.waitFor();
     await page.waitForTimeout(900); // the map eases the pin up (a pan, then a zoom if the pan couldn't clear the sheet)
     const [m, s, p] = await page.evaluate(() => ['#map', '#placeSheet', '.pin.sel'].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right }; }));
-    // The map is the top half of the screen now: the sheet rises from the bottom of the screen and leaves map above it.
-    assert.ok(Math.abs(s.bottom - 760) < 2 && s.top - m.top >= 100, `${w}px: the sheet sits at the bottom of the screen with map left above it (${s.top} vs ${m.top})`);
+    // The sheet rises from just above the sections bar and leaves map above it.
+    const bar = await page.evaluate(() => document.querySelector('#tabBar').getBoundingClientRect().top);
+    assert.ok(Math.abs(s.bottom - bar) < 2 && s.top - m.top >= 100, `${w}px: the sheet sits on the sections bar with map left above it (${s.top} vs ${m.top})`);
     // (Checked at 390: this fixture has no Texas-wide overview map, so at 320 the half-height map is already at the
     // edge of where it may pan. The live site has the overview and room to pan at every width.)
     if (w === 390) assert.ok(p.bottom <= s.top, `${w}px: the picked pin is above the sheet (${p.bottom} ≤ ${s.top})`);
@@ -1731,53 +1739,51 @@ test('site: on a phone the place sheet sits at the bottom of the screen and the 
   assert.deepEqual(pageErrors, []);
 });
 
-test('site: Events on a phone: header, filters and Show more fit; tap targets are 44px; the map FAB stays clear', async () => {
-  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS, url: '/', waitFor: '#events .row', touch: true });
+test('site: Events on a phone (#249): one-line header, the sections bar at the bottom, 44px targets, nothing sideways', async () => {
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS, url: '/?view=events&when=all', waitFor: EV_WAIT, touch: true });
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
   const box = (sel) => page.locator(sel).first().evaluate((el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; });
   for (const w of [390, 320]) {
     await page.setViewportSize({ width: w, height: 760 });
     assert.equal(await fits(), true, `${w}px: the page fits`);
-    assert.ok((await box('#topTabs')).right <= w, `${w}px: the Events/Sports seg fits`);
-    assert.ok((await box('#topTabs .seg-btn')).height >= 44, 'coarse pointer: seg buttons are 44px');
-    assert.ok((await box('#eventCats .pill-btn')).height >= 44, 'coarse pointer: filter pills are 44px');
-    assert.ok((await box('#events .show-more')).height >= 44, 'Show more is 44px');
-    assert.ok((await box('#events a.signup')).height >= 40, 'the main button is a real button');
+    const hdr = await box('header .hdr');
+    assert.ok(hdr.height <= 70, `${w}px: the header is one line (${hdr.height}px)`);
+    for (const sel of ['#placeBtn', '#searchBtn', '#tabBar .tb', '#events .hm-heart', '#events .hm-chip', '#events .hm-open']) assert.ok((await box(sel)).height >= 44, `${w}px: ${sel} is 44px`);
+    const bar = await box('#tabBar');
+    assert.ok(Math.abs(bar.bottom - 760) < 2 && bar.width === w, `${w}px: the sections bar is at the bottom`);
+    assert.equal(await page.locator('#topNav').isVisible(), false);
+    assert.deepEqual(await page.locator('#tabBar .tb').allTextContents(), ['Events', 'Sports', 'Map', 'Saved']);
+    const heart = await box('#events .hm-row .hm-heart');
+    assert.ok(heart.right <= w, `${w}px: ♡ is on screen`);
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator('#layout [data-layout="map"]').click();
+  // Map: the map under the header, its places rising over its bottom edge; the bar stays.
+  await goTab('map');
   await page.locator('#map .pin').first().waitFor();
-  const fab = await box('#layout .fab');
-  assert.ok(fab.height >= 44 && fab.right <= 390, '390px map: the FAB fits');
-  const lastRow = page.locator('#mapPanel .place-row').last();
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  const row = await lastRow.evaluate((el) => { const r = el.getBoundingClientRect(); return { bottom: r.bottom }; });
-  assert.ok(row.bottom <= (await box('#layout .fab')).top, '390px map: the last place row scrolls clear of the FAB');
+  assert.equal(await tabOn(), 'map');
+  assert.deepEqual(await page.locator('#mapSwitch button').allTextContents(), ['Events', 'Volleyball']);
+  const map = await box('#map'), panel = await box('#mapPanel');
+  assert.ok(map.height > 400, 'the map gets most of the screen');
+  assert.ok(panel.top < map.bottom, 'the list rises over the map');
+  await page.locator('#mapSwitch button', { hasText: 'Volleyball' }).click();
+  assert.equal(new URL(page.url()).searchParams.get('view'), 'openplay');
+  assert.equal(await tabOn(), 'map');
   assert.deepEqual(pageErrors, []);
 });
 
-test('site: When on Events: a day and a time of day narrow the list, rows say how they fit, links carry it', async () => {
-  await open({ events: EVENTS, url: '/?view=events&on=2026-10-28&from=17:00&to=24:00', waitFor: '#events .row' });
-  assert.equal(await page.locator('#whenBtn').textContent(), 'Wed, Oct 28 · Evening ▾');
-  const evening = await page.locator('#events .row .title').allTextContents();
+test('site: an old Events link with a day and a time of day still narrows the list, and Clear puts it back', async () => {
+  await open({ events: EVENTS, url: '/?view=events&on=2026-10-28&from=17:00&to=24:00', waitFor: EV_WAIT });
+  const chip = page.locator('#events .hm-chip[data-when="2026-10-28"]');
+  assert.equal(await chip.getAttribute('aria-pressed'), 'true');
+  assert.equal(await chip.textContent(), 'Wed, Oct 28 ✕');
+  const evening = await rowTitles();
   assert.ok(evening.includes('Night Market'), 'the 5pm market is on that evening');
-  assert.match(await page.locator('#eventsCount').textContent(), /^\d+ of 12 events · Wed, Oct 28 · Evening · Clear filters$/);
-  // Autumn Market runs 10am to 6pm on that day: it overlaps the evening and says so.
-  assert.equal(await page.locator('#events .row', { hasText: 'Autumn Market' }).locator('.fit').textContent(), 'Started at 10am');
-  // Morning instead: the evening market goes, the day stays.
-  await page.locator('#whenBtn').click();
-  assert.equal(await page.locator('#whenSheet [data-time="evening"]').getAttribute('aria-pressed'), 'true');
-  await page.locator('#whenSheet [data-time="morning"]').click();
-  await page.locator('#whenSheet .go-btn').click();
-  assert.equal(await page.locator('#whenBtn').textContent(), 'Wed, Oct 28 · Morning ▾');
-  assert.ok(!(await page.locator('#events .row .title').allTextContents()).includes('Night Market'));
-  assert.equal(new URL(page.url()).searchParams.get('from'), '00:00');
-  assert.equal(new URL(page.url()).searchParams.get('to'), '12:00');
-  // Clear filters puts everything back.
-  await page.locator('#eventsCount [data-evclear]').click();
-  assert.equal(await page.locator('#whenBtn').textContent(), 'When ▾');
-  assert.equal(new URL(page.url()).searchParams.has('on'), false);
+  assert.match(await page.locator('#events .hm-narrow').textContent(), /Evening · Clear$/);
+  await open({ events: EVENTS, url: '/?view=events&on=2026-10-28&from=00:00&to=12:00', waitFor: EV_WAIT });
+  assert.ok(!(await rowTitles()).includes('Night Market'));
+  await page.locator('#events .hm-narrow button').click();
   assert.equal(new URL(page.url()).searchParams.has('from'), false);
+  assert.ok((await rowTitles()).includes('Night Market'));
   assert.deepEqual(pageErrors, []);
 });
 
@@ -1807,63 +1813,53 @@ test('site: What time on Sports: open play narrows to the window; leagues ignore
 });
 
 test('site: Events links never name a sport', async () => {
-  await open({ events: EVENTS, url: '/?view=events&sport=pickleball', waitFor: '#events .row' });
+  await open({ events: EVENTS, url: '/?view=events&sport=pickleball', waitFor: EV_WAIT });
   assert.equal(new URL(page.url()).searchParams.has('sport'), false);
   assert.deepEqual(pageErrors, []);
 });
 
 test('site: coming to Sports from Events brings back the day strip and the Open play / Courts switch', async () => {
-  await open({ events: EVENTS, schedule: SCHEDULE, url: '/', waitFor: '#events .row' });
+  await open({ events: EVENTS, schedule: SCHEDULE, url: '/', waitFor: EV_WAIT });
   assert.equal(await page.locator('#filters').isHidden(), true, 'Events has its own filters');
-  await page.locator('#topTabs [data-section="sports"]').click();
-  await page.locator('#sportSheet [data-sport="volleyball"]').click();
+  await pickSport('volleyball');
   assert.equal(await page.locator('#days .day').first().isVisible(), true);
   await page.locator('#calendarModes [data-view="booking"]').click();
   assert.equal(new URL(page.url()).searchParams.get('view'), 'booking');
   assert.deepEqual(pageErrors, []);
 });
 
-test('site: search on Events: typing narrows the list, tags show once the box is open, cards\' tags search, links carry it', async () => {
-  await open({ events: EVENTS, url: '/', waitFor: '#events .row' });
+test('site: search on Events: 🔍 opens the box, typing narrows the list, tags show while it is open, links carry it', async () => {
+  await open({ events: EVENTS, url: '/?view=events&when=all', waitFor: EV_WAIT });
   const box = page.locator('#search'), tags = page.locator('#searchTags');
+  assert.equal(await page.locator('#searchWrap').isHidden(), true, 'a clean page: search waits for 🔍');
+  await page.locator('#searchBtn').click();
+  assert.equal(await page.locator('#searchBtn').getAttribute('aria-expanded'), 'true');
   assert.equal(await box.getAttribute('placeholder'), 'Search events');
-  assert.equal(await tags.isHidden(), true, 'a clean page: tags wait for a tap on the box');
-  await box.click();
+  assert.equal(await box.evaluate((el) => document.activeElement === el), true);
   assert.equal(await tags.isVisible(), true);
   assert.ok((await tags.locator('button').allTextContents()).some((t) => /^Night market \d+$/.test(t)));
-  // Typing: every keystroke narrows, the match is marked, the count says what for.
   await box.pressSequentially('night mar');
-  const titles = await page.locator('#events .row .title').allTextContents();
-  assert.ok(titles.length > 0 && titles.every((t) => /night market/i.test(t)), titles.join(' | '));
-  assert.equal(await page.locator('#events .row .title mark').first().textContent(), 'Night');
-  assert.match(await page.locator('#eventsCount').textContent(), /^\d+ of 12 events for “night mar” · Clear filters$/);
+  const found = await rowTitles();
+  assert.ok(found.length > 0 && found.every((t) => /night market/i.test(t)), found.join(' | '));
+  assert.equal(await page.locator('#events .hm-narrow').textContent(), 'Results for “night mar” · Clear');
   assert.equal(new URL(page.url()).searchParams.get('q'), 'night mar');
   assert.equal(await box.evaluate((el) => document.activeElement === el), true, 'the box keeps focus while typing');
-  // ✕ clears; a tag under the box is a one-tap search.
   await page.locator('#searchClear').click();
-  assert.equal(await page.locator('#eventsCount').textContent(), '');
-  // A tag is exactly its events (the count on the tag), not a word search for its name.
+  assert.equal(await page.locator('#events .hm-narrow').count(), 0);
+  // A tag is exactly its events (the count on the tag).
+  await box.focus();
   const n = +(await tags.locator('button', { hasText: 'Food' }).locator('.n').textContent());
   await tags.locator('button', { hasText: 'Food' }).click();
   assert.equal(await box.inputValue(), 'Food');
-  assert.equal(await tags.isHidden(), true);
   assert.equal(new URL(page.url()).searchParams.get('topic'), 'food');
-  assert.equal(new URL(page.url()).searchParams.has('q'), false);
-  assert.match(await page.locator('#eventsCount').textContent(), new RegExp(`^${n} of 12 events tagged Food · Clear filters$`));
-  for (const row of await page.locator('#events .row').all()) assert.ok((await row.locator('.ev-kick [data-topic]').allTextContents()).includes('Food'), 'every event shown carries the tag');
-  // A tag on a card searches for it too.
-  await page.locator('#eventsCount [data-evclear]').click();
-  await page.locator('#events .row', { hasText: 'Ramen Pop-up' }).locator('.ev-kick [data-topic]', { hasText: 'Food' }).click();
-  assert.equal(await box.inputValue(), 'Food');
-  const food = await page.locator('#events .row .title').allTextContents();
+  assert.equal(await page.locator('#events .hm-row').count(), n);
+  const food = await rowTitles();
   assert.ok(food.includes('Ramen Pop-up') && !food.includes('Autumn Market'), 'a market that merely has food trucks is not tagged Food');
-  // A link opens with its search; a day that hides matches offers them.
-  await open({ events: EVENTS, url: '/?view=events&q=night%20market&on=2026-10-25', waitFor: '#eventsCount' });
+  // A link opens with its search, the box showing it.
+  await open({ events: EVENTS, url: '/?view=events&q=night%20market&when=all', waitFor: EV_WAIT });
   assert.equal(await page.locator('#search').inputValue(), 'night market');
-  assert.match(await page.locator('#eventsCount').textContent(), /^0 of 12 events for “night market” · Today · \d+ more on other days · Clear filters$/);
-  await page.locator('[data-evanyday]').click();
-  assert.ok((await page.locator('#events .row').count()) > 0);
-  assert.equal(new URL(page.url()).searchParams.has('on'), false);
+  assert.equal(await page.locator('#searchWrap').isVisible(), true);
+  assert.deepEqual(await rowTitles(), ['Night Market', 'Night Market Finale']);
   assert.deepEqual(pageErrors, []);
 });
 
@@ -1880,43 +1876,22 @@ test('site: search on open play: venue and session names narrow the day; Events 
   // Leagues have no search box; Events starts with its own, empty search.
   await page.locator('#calendarModes [data-view="leagues"]').click();
   assert.equal(await page.locator('#searchWrap').isHidden(), true);
-  await page.locator('#topTabs [data-section="events"]').click();
-  await page.locator('#events .row').first().waitFor();
+  await goTab('events');
+  await page.locator(EV_WAIT).first().waitFor();
   assert.equal(await box.inputValue(), '');
   assert.equal(new URL(page.url()).searchParams.has('q'), false);
   assert.deepEqual(pageErrors, []);
 });
 
-test('site: on a phone the map takes the top of the screen with its places under it; Expand map fills the screen and back', async () => {
+test('site: on a phone the Map tab is the map down to the sections bar, its places under it under the same headings', async () => {
   await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map', waitFor: '#map .pin', touch: true });
   await page.setViewportSize({ width: 390, height: 760 });
-  const box = () => page.evaluate(() => { const m = document.getElementById('map').getBoundingClientRect(), r = document.querySelector('#mapPanel .place-row').getBoundingClientRect(); return { h: Math.round(m.height), rowTop: Math.round(r.top) }; });
-  const half = await box();
-  assert.ok(half.h >= 240 && half.h <= 760 * 0.5, `the map is about half the screen (${half.h}px)`);
-  assert.ok(half.rowTop < 760, `the first place is on screen under the map (${half.rowTop})`);
-  const btn = page.locator('#mapSize');
-  assert.equal((await btn.textContent()).trim(), '⤢ Expand map');
-  assert.ok((await btn.evaluate((e) => e.getBoundingClientRect().height)) >= 40);
-  await btn.click();
-  const big = await box();
-  assert.equal(big.h, 760, 'expanded: the map is the whole screen, over the header too');
-  assert.equal(await page.evaluate(() => Math.round(document.getElementById('map').getBoundingClientRect().top)), 0);
-  assert.equal(await page.evaluate(() => { const b = document.getElementById('mapSize').getBoundingClientRect(); return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)?.closest('#mapSize') != null; }), true, 'Collapse map is on top and tappable');
-  assert.equal((await btn.textContent()).trim(), '⤡ Collapse map');
-  // It stays reachable with a place open: the sheet rises from the bottom, the button is at the top.
-  await page.locator('#map .pin').first().click();
-  await page.locator('#placeSheet').waitFor();
-  assert.equal(await page.evaluate(() => { const b = document.getElementById('mapSize').getBoundingClientRect(); return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)?.closest('#mapSize') != null; }), true, 'Collapse map is tappable above an open place');
-  await page.locator('#placeSheet .ps-x').click();
-  await page.reload(); await page.locator('#map .pin').first().waitFor();
-  assert.equal(await page.evaluate(() => document.body.classList.contains('map-big')), true, 'the choice is remembered');
-  await page.locator('#mapSize').click();
-  assert.equal((await box()).h, half.h);
-  // The places sit under the same headings as the list.
-  assert.ok((await page.locator('#mapPanel .place-group .ev-day').count()) >= 1);
+  const m = await page.evaluate(() => { const r = document.getElementById('map').getBoundingClientRect(); return { top: r.top, h: r.height }; });
+  assert.ok(m.h >= 400, `the map gets most of the screen (${m.h}px)`);
+  assert.ok(m.top < 90, 'right under the one-line header');
+  assert.equal(await page.locator('#mapSize').isVisible(), false, 'no Expand map: it is already the screen');
+  assert.ok((await page.locator('#mapPanel .place-group .hm-day, #mapPanel .place-group .ev-day').count()) >= 1);
   assert.equal(await page.locator('#mapPanel .place-group .place-row').count(), await page.locator('#mapPanel .place-row').count(), 'every place is under a heading');
-  await page.setViewportSize({ width: 1280, height: 900 });
-  assert.equal(await page.locator('#mapSize').isVisible(), false, 'a computer shows map and list together already');
   assert.deepEqual(pageErrors, []);
 });
 
@@ -1929,17 +1904,15 @@ test('site: links carry what is on screen: the view, the day, the open place and
   const link = page.url();
   await open({ schedule: SCHEDULE, url: new URL(link).pathname + new URL(link).search, clock: new Date('2026-10-25T12:00:00Z') });
   assert.equal(await page.locator('#days [data-di="2"]').getAttribute('aria-pressed') ?? await page.locator('#days [data-di="2"]').getAttribute('aria-selected'), 'true');
-  // Events list: opening an event's details names it in the address; the link opens on it.
-  await open({ events: EVENTS, url: '/', waitFor: '#events .row' });
-  const card = page.locator('#events .ev-row', { hasText: 'Autumn Market' });
-  await card.locator('summary').click();
-  const id = await card.getAttribute('data-ev');
+  // Events: an open event names it in the address; the link opens on it.
+  await open({ events: EVENTS, url: '/', waitFor: EV_WAIT });
+  const tile = page.locator('#events .hm-tile', { hasText: 'Autumn Market' });
+  const id = await tile.getAttribute('data-ev');
+  await tile.click();
   await page.waitForFunction((id) => new URL(location.href).searchParams.get('event') === id, id);
-  await open({ events: EVENTS, url: `/?view=events&event=${encodeURIComponent(id)}`, waitFor: '#events .row' });
-  const linked = page.locator('#events .ev-row.linked');
-  assert.equal(await linked.locator('.title').textContent(), 'Autumn Market');
-  assert.equal(await linked.locator('details.more').evaluate((d) => d.open), true);
-  await linked.locator('summary').click();
+  await open({ events: EVENTS, url: `/?view=events&event=${encodeURIComponent(id)}`, waitFor: '#eventSheet .es-title' });
+  assert.equal(await page.locator('#eventSheet .es-title').textContent(), 'Autumn Market');
+  await page.locator('#eventSheet .es-x').click();
   await page.waitForFunction(() => !new URL(location.href).searchParams.has('event')); // closing it takes it out of the address
   // Map: the open place is in the address, and the link opens its sheet.
   await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map', waitFor: '#map .pin' });
@@ -1976,18 +1949,18 @@ test('site: on a phone the Sports map folds the day and filters into one line; a
   await sum.click();
   assert.equal(await hdr(), folded);
   // The list view and a computer keep the day strip in view.
-  await page.locator('#layout [data-layout="list"]').click();
+  await goTab('sports');
   assert.equal(await page.locator('#days').isVisible(), true);
   assert.equal(await sum.isVisible(), false);
   assert.deepEqual(pageErrors, []);
 });
 
 test('site: Add to calendar on an event and on a session: Google Calendar filled in, or a calendar file', async () => {
-  await open({ events: EVENTS, url: '/', waitFor: '#events .row' });
-  const card = page.locator('#events .ev-row', { hasText: 'Night Market' }).first();
-  await card.locator('.cal-add').click();
+  await open({ events: EVENTS, url: '/?view=events&when=all', waitFor: EV_WAIT });
+  await page.locator('#events .hm-row', { hasText: 'Night Market' }).first().locator('.hm-open').click();
+  await page.locator('#eventSheet [data-cal]').click();
   assert.equal(await page.locator('#calSheetTitle').textContent(), 'Add to calendar');
-  assert.equal(await page.locator('#calSheetWhat').textContent(), await card.locator('.title').textContent());
+  assert.equal(await page.locator('#calSheetWhat').textContent(), 'Night Market');
   const g = new URL(await page.locator('#calOpts a').first().getAttribute('href'));
   assert.equal(g.hostname, 'calendar.google.com');
   assert.equal(g.searchParams.get('dates'), '20261028T170000/20261028T220000');
@@ -2016,8 +1989,9 @@ test('site: Add to calendar on an event and on a session: Google Calendar filled
 });
 
 test('site: Add to calendar on something that runs for days asks which day and time, and adds only that visit', async () => {
-  await open({ events: EVENTS, url: '/', waitFor: '#events .row' });
-  await page.locator('#events .ev-row', { hasText: 'Autumn Market' }).first().locator('.cal-add').click();
+  await open({ events: EVENTS, url: '/', waitFor: EV_WAIT });
+  await page.locator('#events .hm-tile', { hasText: 'Autumn Market' }).click();
+  await page.locator('#eventSheet [data-cal]').click();
   assert.equal(await page.locator('#calDay').inputValue(), '2026-10-25', 'starts on today, not the first day of the run');
   assert.equal(await page.locator('#calDay').getAttribute('max'), '2026-10-30');
   assert.equal(await page.locator('#calTime').inputValue(), '10:00', 'starts on its opening time');
@@ -2033,28 +2007,26 @@ test('site: Add to calendar on something that runs for days asks which day and t
   assert.equal(await dates(), '20261028/20261029', 'no time: that one day');
   await page.keyboard.press('Escape');
   // A single-day event has nothing to ask.
-  await page.locator('#events .ev-row', { hasText: 'Night Market' }).first().locator('.cal-add').click();
+  await page.locator('#eventSheet .es-x').click();
+  await page.locator('#events .hm-chip[data-when="weekend"]').click();
+  await page.locator('#events .hm-next-btn', { hasText: 'Everything coming up' }).click();
+  await page.locator('#events .hm-row', { hasText: 'Night Market' }).first().locator('.hm-open').click();
+  await page.locator('#eventSheet [data-cal]').click();
   assert.equal(await page.locator('#calPick').isHidden(), true);
   await page.keyboard.press('Escape');
 });
 
-test('site: the Events map keeps the filter chips: When opens the same calendar and time, and the pins follow it', async () => {
-  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map', waitFor: '#map .pin' });
-  assert.equal(await page.locator('#whenBtn').isVisible(), true, 'When is on the map view');
-  assert.equal(await page.locator('#eventCats [data-sheet="eventsSheet"]').isVisible(), true);
-  const before = await page.locator('#map .pin').count();
-  await page.locator('#whenBtn').click();
-  await page.locator('#whenOpts .cal-day:not([disabled])').first().waitFor();
-  assert.ok(await page.locator('#whenOpts [data-time]').count() > 1, 'time of day is in the same sheet');
-  await page.locator('#whenOpts .cal-day.has').last().click();
-  await page.locator('#whenOpts .go-btn').click();
-  assert.match(await page.locator('#whenBtn').textContent(), /\w{3}, \w{3} \d+/);
-  assert.match(await page.locator('#eventsCount').textContent(), /of \d+ events/);
-  assert.ok(await page.locator('#map .pin').count() <= before);
-  assert.match(page.url(), /on=\d{4}-\d\d-\d\d/);
+test('site: the Events map shows what the list shows: the day and filters picked there decide the pins', async () => {
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map&when=all', waitFor: '#map .pin' });
+  const all = await page.locator('#map .pin').count();
+  assert.equal(await page.locator('#mapTitle').textContent(), 'Events · Coming up');
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map&on=2026-10-28', waitFor: '#map .pin' });
+  assert.equal(await page.locator('#mapTitle').textContent(), 'Events · Wed, Oct 28');
+  assert.ok((await page.locator('#map .pin').count()) < all, 'fewer pins on one day');
+  assert.deepEqual(pageErrors, []);
 });
 
-test('site: the map\'s place sheet and rows show an event\'s hours, or say where they are; the Events sheet lists every tag', async () => {
+test('site: the map\'s place sheet and rows show an event\'s hours, or say where they are', async () => {
   const timed = { ...EVENTS_MAP, events: EVENTS_MAP.events.map((e, i) => (i === 0 ? { ...e, startTime: '11:00', endTime: '15:00' } : { ...e, startTime: undefined, endTime: undefined })) };
   await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: timed, url: '/?view=events&layout=map', waitFor: '#map .pin' });
   await page.locator('#mapPanel .place-row').first().waitFor();
@@ -2067,18 +2039,6 @@ test('site: the map\'s place sheet and rows show an event\'s hours, or say where
     }
     await page.locator('#placeSheet .ps-x').click();
   }
-  // The Events sheet: the search tags are there with counts; one tap filters, another clears.
-  await open({ events: EVENTS, url: '/', waitFor: '#events .row' });
-  await page.locator('#eventCats [data-sheet="eventsSheet"]').click();
-  const tags = page.locator('#eventsOpts [data-evtopic]');
-  assert.ok(await tags.count() >= 2, 'more than the one tag');
-  const first = tags.first(), id = await first.getAttribute('data-evtopic'), n = Number(await first.locator('.n').textContent());
-  await first.click();
-  assert.equal(await page.locator(`#eventsOpts [data-evtopic="${id}"]`).getAttribute('aria-pressed'), 'true');
-  assert.match(await page.locator('#eventsOpts .go-btn').textContent(), new RegExp(`^Show ${n} event`));
-  assert.match(page.url(), new RegExp(`topic=${id}`));
-  await page.locator(`#eventsOpts [data-evtopic="${id}"]`).click();
-  assert.equal(await page.locator(`#eventsOpts [data-evtopic="${id}"]`).getAttribute('aria-pressed'), 'false');
   assert.deepEqual(pageErrors, []);
 });
 
@@ -2094,7 +2054,7 @@ test('site: loading is shown: a spinner on the map while tiles download (gone on
   assert.equal(await page.locator('#mapLoading').isHidden(), true);
   // Location: a lookup that hasn't answered yet spins on 📍 and stops when it does.
   await page.evaluate(() => { navigator.geolocation.getCurrentPosition = (ok, fail) => { window.__geoFail = fail; }; });
-  await page.locator('#nearest').click();
+  await locate();
   assert.equal(await page.evaluate(() => document.body.classList.contains('locating')), true);
   assert.equal(await page.locator('#nearest').getAttribute('aria-busy'), 'true');
   await page.evaluate(() => window.__geoFail());
@@ -2103,7 +2063,7 @@ test('site: loading is shown: a spinner on the map while tiles download (gone on
 });
 
 test('site: Send feedback in the footer: sends a few words, says so, and offers GitHub when it cannot send from here', async () => {
-  await open({ events: EVENTS, url: '/', waitFor: '#events .row' });
+  await open({ events: EVENTS, url: '/', waitFor: EV_WAIT });
   const posts = [];
   let answer = { status: 200, body: { ok: true } };
   await page.route('**/api/feedback', async (route) => { posts.push(JSON.parse(route.request().postData())); await route.fulfill({ status: answer.status, contentType: 'application/json', body: JSON.stringify(answer.body) }); });
@@ -2139,7 +2099,7 @@ test('site: Send feedback in the footer: sends a few words, says so, and offers 
 });
 
 test('site: Add a source in the footer: checks a name or link while you wait and says added, already there, or why not', async () => {
-  await open({ events: EVENTS, url: '/', waitFor: '#events .row' });
+  await open({ events: EVENTS, url: '/', waitFor: EV_WAIT });
   const asks = [];
   let answer = null;
   await page.route('**/api/add-source', async (route) => { asks.push(JSON.parse(route.request().postData())); await new Promise((r) => setTimeout(r, 150)); await route.fulfill({ status: answer.http ?? 200, contentType: 'application/json', body: JSON.stringify(answer.body) }); });
@@ -2184,25 +2144,25 @@ test('site: Add a source in the footer: checks a name or link while you wait and
 test('site: a first visit opens on the city nearest the visitor (asked of the site\'s own server); a saved or linked city wins', async () => {
   const two = { ...AUSTIN_ONLY, regions: [...AUSTIN_ONLY.regions, { ...AUSTIN_ONLY.regions[0], id: 'dallas', name: 'Dallas, TX', center: [32.78, -96.8] }] };
   const regions = { austin: austinSched(), dallas: austinSched() };
-  await open({ index: two, regions, events: EVENTS, url: '/', waitFor: '#regionPick option[value="dallas"]', where: 'dallas' });
-  await page.waitForFunction(() => document.getElementById('regionPick').value === 'dallas');
+  await open({ index: two, regions, events: EVENTS, url: '/', waitFor: '#cityOpts [data-city="dallas"]', where: 'dallas' });
+  await page.waitForFunction(() => document.querySelector('#cityOpts [aria-pressed="true"]')?.dataset.city === 'dallas');
   assert.equal(apiCalls.filter((c) => c.startsWith('/api/where')).length, 1);
   assert.match(page.url(), /region=dallas/);
   // A link that names a city is left alone, and nothing is asked.
-  await open({ index: two, regions, events: EVENTS, url: '/?region=austin', waitFor: '#regionPick option[value="dallas"]', where: 'dallas' });
+  await open({ index: two, regions, events: EVENTS, url: '/?region=austin', waitFor: '#cityOpts [data-city="dallas"]', where: 'dallas' });
   await page.waitForTimeout(400);
-  assert.equal(await page.locator('#regionPick').inputValue(), 'austin');
+  assert.equal(await cityOn(), 'austin');
   assert.equal(apiCalls.filter((c) => c.startsWith('/api/where')).length, 0);
   // Nowhere near a covered city: the default stays.
-  await open({ index: two, regions, events: EVENTS, url: '/', waitFor: '#regionPick option[value="dallas"]', where: null });
+  await open({ index: two, regions, events: EVENTS, url: '/', waitFor: '#cityOpts [data-city="dallas"]', where: null });
   await page.waitForTimeout(400);
-  assert.equal(await page.locator('#regionPick').inputValue(), 'austin');
+  assert.equal(await cityOn(), 'austin');
   assert.deepEqual(pageErrors, []);
 });
 
 test('site: usage page: locked until the owner key, then the totals; the Usage tab shows on that device only', async () => {
-  await open({ url: '/', events: EVENTS, waitFor: '#events .row' });
-  assert.equal(await page.locator('#usageTab').isVisible(), false, 'no Usage tab for visitors');
+  await open({ url: '/', events: EVENTS, waitFor: EV_WAIT });
+  assert.equal(await page.locator('#topNav .tb-usage').count(), 0, 'no Usage tab for visitors');
   await page.goto(`${origin}/usage.html`);
   await page.locator('#lock').waitFor();
   await page.fill('#key', 'not-the-key-123');
@@ -2218,7 +2178,7 @@ test('site: usage page: locked until the owner key, then the totals; the Usage t
   assert.equal(await page.locator('#searches tr.us-zero').count(), 1, 'a search that found nothing is highlighted');
   assert.equal(await page.locator('#cities .us-bar').count(), 2);
   await page.goto(`${origin}/`);
-  await page.locator('#usageTab').waitFor({ state: 'visible' });
+  await page.locator('#topNav .tb-usage').waitFor({ state: 'visible' });
   await page.goto(`${origin}/usage.html`);
   await page.locator('#stats').waitFor();
   await page.click('#forget');
@@ -2226,16 +2186,16 @@ test('site: usage page: locked until the owner key, then the totals; the Usage t
   assert.deepEqual(pageErrors, []);
 });
 
-test('site: Events list (Preact): an open Details stays open when the list redraws (a new sort)', async () => {
-  await open({ events: EVENTS, url: '/', waitFor: '#events .row' });
-  const card = page.locator('#events .ev-row', { hasText: 'Matcha Cart' });
-  await card.locator('details.more summary').click();
-  assert.equal(await card.locator('details.more').getAttribute('open'), '');
-  await page.locator('#eventCats [data-sheet="sortSheet"]').click();
-  await page.locator('#sortOpts [data-evsort="ending"]').click();
-  await page.locator('#sortSheet [data-close]').first().click();
-  assert.equal(await page.locator('#eventCats [data-sheet="sortSheet"]').textContent().then((t) => t.includes('Ending soon')), true, 'the list was redrawn with the new sort');
-  assert.equal(await card.locator('details.more').getAttribute('open'), '', 'still open');
+test('site: Events (Preact): an open event sheet stays open, and Show more stays open, when the list redraws', async () => {
+  const many = { ...EVENTS, events: Array.from({ length: 40 }, (_, k) => ({ ...EVENTS.events[3], id: `evt-n${k}`, title: `Night stall ${String(k).padStart(2, '0')}` })) };
+  await open({ events: many, url: '/?view=events&on=2026-10-28', waitFor: EV_WAIT });
+  assert.equal(await page.locator('#events .hm-row').count(), 30);
+  await page.locator('#events .hm-more').click();
+  assert.equal(await page.locator('#events .hm-row').count(), 40);
+  await page.locator('#events .hm-row').first().locator('.hm-open').click();
+  await page.locator('#eventSheet .es-act', { hasText: 'Save' }).click(); // a save redraws the list
+  assert.equal(await page.locator('#eventSheet').isVisible(), true, 'the sheet stays open');
+  assert.equal(await page.locator('#events .hm-row').count(), 40, 'Show more stays open');
   assert.deepEqual(pageErrors, []);
 });
 

@@ -50,3 +50,21 @@ export const drawFooter = (el: HTMLElement, text: string) => render(<>{text}</>,
 /** The Add source sheet's result line (a spinner while it checks). */
 export const drawAddResult = (el: HTMLElement, r: { busy: boolean; title: string; detail: string }) => render(
   <><b>{r.busy ? <><span class="spin" aria-hidden="true" /> </> : null}{r.title}</b>{r.detail ? <span>{r.detail}</span> : null}</>, el);
+
+/** Sports' What time? sheet (open play): Any time, the times of day, or one's own From and To (inputs #whenFrom / #whenTo). Taps go through data-time. */
+export type WhenSheetProps = { presets: { id: string; label: string; hint: string }[]; on: string | null; own: { from: string; to: string } | null; n: number };
+export const drawWhenSheet = (el: HTMLElement, p: WhenSheetProps) => render(
+  <>
+    <div class="when-grid">
+      {[{ id: 'any', label: 'Any time', hint: '' }, ...p.presets].map((o) => (
+        <button key={o.id} type="button" class="tab opt" data-time={o.id} aria-pressed={o.id === 'any' ? !p.on && !p.own : p.on === o.id}>
+          <span class="lbl">{o.label}{o.hint ? <small>{o.hint}</small> : null}</span>
+        </button>
+      ))}
+    </div>
+    <div class={`when-range${p.own ? ' on' : ''}`}>
+      <label class="when-field"><span>From</span><input type="time" id="whenFrom" step={900} value={p.own?.from ?? ''} /></label>
+      <label class="when-field"><span>To</span><input type="time" id="whenTo" step={900} value={p.own?.to ?? ''} /></label>
+    </div>
+    <button type="button" class="go-btn" data-close>Show {p.n} session{p.n === 1 ? '' : 's'}</button>
+  </>, el);

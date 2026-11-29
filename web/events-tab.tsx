@@ -1,0 +1,225 @@
+// The Events tab, its sheets and Saved (#249), moved out of web/app.js (#191). app.js keeps the
+// data, the city, the location and the URL; this decides what the Events home, the event sheet,
+// the Filters sheet and Saved show, and handles their taps.
+import type { Market, SkellyEvent } from './types';
+import { drawEventsHome, type HomeProps } from './components/EventsHome';
+import { drawEventSheet } from './components/EventSheet';
+import { drawFiltersSheet } from './components/FiltersSheet';
+import { drawSaved, type SavedItem } from './components/Saved';
+import { ICON } from './components/Icons';
+import { WHATS, homeView, narrow, normalWhen, whenLabel, countFor, addDays, dayName, fmtMi } from './home.js';
+import { load, store, toggle, prune, byDay, savedEvent, savedSession } from './saved.js';
+import { icsAll, icsName } from './calendar.js';
+import { EVENT_ICONS, eventIcon, searchTagLabel } from './search.js';
+import { eventKind, avatarPath } from './events-ui.js';
+import { milesBetween } from '../lib/near.js';
+import { track } from './usage.js';
+import { windowLabel } from './when.js';
+
+type Ev = SkellyEvent & { avatar?: string };
+/** The parts of app.js's state this reads and writes. */
+export type HomeState = {
+  section: string; layout: string; region: string | null;
+  evWhen: string; evWhat: string[]; evFar: number | null; evFree: boolean;
+  evQ: string; evTopic: string | null; win: { from: number; to: number } | null;
+};
+export type HomeCtx = {
+  st: HomeState;
+  events: () => Ev[] | null; // this city's, or null before the feed lands
+  markets: () => Market[]; // this city's weekly markets without hours
+  error: () => string | null;
+  regionName: () => string;
+  generatedAt: () => string | null;
+  today: () => string;
+  nowMin: () => number;
+  here: () => { lat: number; lng: number } | null;
+  town: () => string | null; // "Plano" when the viewer is inside the city
+  dataBase: string;
+  tz: () => string;
+  calKey: (ev: Ev) => string; // registers it for the Calendar sheet
+  changed: () => void; // a filter changed: save, redraw everything, update the URL
+  syncUrl: () => void;
+  locate: () => void; // the Where? sheet's "Use my location"
+  ios: boolean;
+  usageRegion: () => string; // the city usage events name
+};
+
+const $ = (id: string) => document.getElementById(id)!;
+const wide = () => matchMedia('(min-width: 1000px)').matches;
+
+export function createHome(ctx: HomeCtx) {
+  let saved: SavedItem[] = load();
+  let openId: string | null = null;
+  let shared = '';
+  const st = ctx.st;
+  const note = (what: string, value: string) => track('filter', { tab: 'events', what, value: value.slice(0, 40), region: ctx.usageRegion() });
+
+  const milesOf = (ev: { lat?: number | null; lng?: number | null }) => {
+    const h = ctx.here();
+    return h && Number.isFinite(ev.lat) && Number.isFinite(ev.lng) ? milesBetween([h.lat, h.lng], [ev.lat as number, ev.lng as number]) : null;
+  };
+  const upcoming = () => (ctx.events() ?? []).filter((e) => (e.endDate ?? e.startDate) >= ctx.today());
+  const when = () => normalWhen(st.evWhen, ctx.today());
+  const narrowOpts = () => ({ whats: st.evWhat, far: ctx.here() ? st.evFar : null, free: st.evFree, window: st.win, q: st.evTopic ? '' : st.evQ.trim(), topic: st.evTopic });
+  const narrowed = () => narrow(upcoming(), narrowOpts(), milesOf);
+  const view = () => homeView(narrowed(), { when: when(), today: ctx.today(), nowMin: ctx.nowMin(), milesOf });
+  const isSaved = (ev: Ev) => saved.some((x) => x.key === `ev:${ev.id}`);
+  const filtersOn = () => st.evWhat.length + (st.evFar && ctx.here() ? 1 : 0) + (st.evFree ? 1 : 0) + (st.win ? 1 : 0);
+  const href = (ev: Ev) => { const u = new URL(location.href); u.search = ''; u.searchParams.set('view', 'events'); if (st.region) u.searchParams.set('region', st.region); u.searchParams.set('event', ev.id); return u.href; };
+
+  function setSaved(next: SavedItem[]) { saved = next; store(saved); ctx.changed(); }
+  function saveEv(ev: Ev) { setSaved(toggle(saved, savedEvent(ev, st.region)) as SavedItem[]); }
+
+  function setWhen(w: string) { note('when', w); st.evWhen = normalWhen(w, ctx.today()); ctx.changed(); if ($('filtersSheet').hasAttribute('open')) drawFilters(); }
+  function clear() { st.evWhat = []; st.evFar = null; st.evFree = false; st.evQ = ''; st.evTopic = null; st.win = null; const s = document.getElementById('search') as HTMLInputElement | null; if (s) s.value = ''; ctx.changed(); if ($('filtersSheet').hasAttribute('open')) drawFilters(); }
+
+  /** What's narrowing the list, in words (shown over it with Clear), or ''. */
+  function narrowedLine() {
+    const bits = [];
+    if (st.evTopic) bits.push(`Tagged ${searchTagLabel(st.evTopic)}`);
+    else if (st.evQ.trim()) bits.push(`Results for “${st.evQ.trim()}”`);
+    const whats = WHATS.filter((w) => st.evWhat.includes(w.id)).map((w) => w.label);
+    if (whats.length) bits.push(whats.join(', '));
+    if (st.evFar && ctx.here()) bits.push(`within ${st.evFar} mi`);
+    if (st.evFree) bits.push('free');
+    if (st.win) bits.push(windowLabel(st.win) as string);
+    return bits.join(' · ');
+  }
+
+  /** What to look at after the list: the next day, the weekend, everything coming up. */
+  function nextLinks(list: Ev[]) {
+    const t = ctx.today(), w = when();
+    const n = (x: string) => countFor(list, { when: x, today: t, nowMin: ctx.nowMin(), milesOf });
+    const out: { label: string; when: string }[] = [];
+    if (w === 'today') { const k = n('tomorrow'); if (k) out.push({ label: `Tomorrow · ${dayName(addDays(t, 1))} · ${k} event${k === 1 ? '' : 's'}`, when: 'tomorrow' }); }
+    if (w === 'tomorrow') { const k = n('weekend'); if (k) out.push({ label: `This weekend · ${k} event${k === 1 ? '' : 's'}`, when: 'weekend' }); }
+    if (w !== 'all') out.push({ label: 'Everything coming up', when: 'all' });
+    return out;
+  }
+
+  function render() {
+    const el = $('events');
+    const events = ctx.events();
+    if (!events) { drawEventsHome(el, ctx.error() ? { status: 'error', message: ctx.error()! } : { status: 'loading' }); return; }
+    if (!events.length) { drawEventsHome(el, { status: 'away', regionName: ctx.regionName() }); return; }
+    const v = view();
+    const props: HomeProps = {
+      status: 'list', today: ctx.today(), when: when(), near: !!ctx.here(), railTotal: v.rail.total, rail: v.rail.events, sections: v.sections,
+      filtersOn: filtersOn(), narrowed: narrowedLine(), next: nextLinks(narrowed()),
+      markets: st.evWhat.includes('markets') && !st.evQ.trim() && !st.evTopic ? [...ctx.markets()].sort((a, b) => (milesOf(a) ?? 0) - (milesOf(b) ?? 0) || a.name.localeCompare(b.name)) : [], dataBase: ctx.dataBase, milesOf, saved: isSaved, href,
+      act: { open: (ev) => open(ev.id), save: saveEv, when: setWhen, filters: openFilters, clear },
+    };
+    drawEventsHome(el, props);
+    if (openId) drawSheet();
+    if ($('filtersSheet').hasAttribute('open')) drawFilters();
+  }
+
+  /** The events the list shows (tiles too): what the map pins. */
+  function shown(): Ev[] {
+    const v = view();
+    return [...new Set([...(when() === 'today' ? v.rail.events : []), ...v.sections.flatMap((s) => s.events)])];
+  }
+
+  // ---------- the event sheet ----------
+  function drawSheet() {
+    const ev = (ctx.events() ?? []).find((e) => e.id === openId);
+    if (!ev) { drawEventSheet($('eventSheetIn'), null); return; }
+    const gen = ctx.generatedAt();
+    const checked = gen ? (gen.slice(0, 10) === ctx.today() ? 'today' : dayName(gen.slice(0, 10))) : 'recently';
+    drawEventSheet($('eventSheetIn'), {
+      ev, today: ctx.today(), nowMin: ctx.nowMin(), miles: milesOf(ev), dataBase: ctx.dataBase, saved: isSaved(ev), calKey: ctx.calKey(ev), checked,
+      close, save: () => saveEv(ev), share: () => share(ev), shared,
+    });
+  }
+  function open(id: string, opener?: Element | null) {
+    if (!(ctx.events() ?? []).some((e) => e.id === id)) return false;
+    openId = id; shared = '';
+    const ev = (ctx.events() ?? []).find((e) => e.id === id);
+    track('detail', { tab: 'events', kind: 'event', source: ev?.source?.slice(0, 40), region: ctx.usageRegion() });
+    drawSheet();
+    const d = $('eventSheet') as HTMLDialogElement & { returnTo?: Element | null };
+    d.returnTo = opener ?? document.activeElement;
+    d.classList.toggle('docked', wide());
+    if (!d.open) { if (wide()) d.show(); else d.showModal(); }
+    (d.querySelector('.es-x') as HTMLElement | null)?.focus({ preventScroll: true });
+    ctx.syncUrl();
+    return true;
+  }
+  function close() { const d = $('eventSheet') as HTMLDialogElement; if (d.open) d.close(); openId = null; ctx.syncUrl(); } // the close event comes a moment later
+  $('eventSheet').addEventListener('close', () => { openId = null; drawEventSheet($('eventSheetIn'), null); ctx.syncUrl(); });
+  // Esc closes it wherever focus is (docked on a computer it isn't modal, so focus may be on the list).
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ($('eventSheet') as HTMLDialogElement).open && !document.querySelector('dialog.sheet[open]:not(#eventSheet)')) close(); });
+  async function share(ev: Ev) {
+    const url = href(ev);
+    try {
+      if (navigator.share && !wide()) { await navigator.share({ title: ev.title, url }); return; }
+      await navigator.clipboard.writeText(url); shared = 'Link copied';
+    } catch { shared = shared || ''; }
+    drawSheet();
+  }
+
+  // ---------- Filters ----------
+  function drawFilters() {
+    const list = narrow(upcoming(), { ...narrowOpts() }, milesOf);
+    drawFiltersSheet($('filtersIn'), {
+      whats: WHATS.map((w) => ({ id: w.id, label: w.label, icon: w.icon, on: st.evWhat.includes(w.id) })),
+      when: when(), today: ctx.today(), far: st.evFar, free: st.evFree, near: !!ctx.here(), town: ctx.town() ?? 'you',
+      count: countFor(list, { when: when(), today: ctx.today(), nowMin: ctx.nowMin(), milesOf }),
+      act: {
+        what: (id) => { note('what', id); st.evWhat = st.evWhat.includes(id) ? st.evWhat.filter((x) => x !== id) : [...st.evWhat, id]; ctx.changed(); drawFilters(); },
+        when: setWhen,
+        far: (mi) => { note('far', String(mi ?? 'any')); st.evFar = mi; ctx.changed(); drawFilters(); },
+        free: (on) => { note('free', String(on)); st.evFree = on; ctx.changed(); drawFilters(); },
+        clear,
+        locate: () => { ($('filtersSheet') as HTMLDialogElement).close(); ctx.locate(); },
+        close: () => ($('filtersSheet') as HTMLDialogElement).close(),
+      },
+    });
+  }
+  function openFilters(opener: HTMLElement) {
+    drawFilters();
+    const d = $('filtersSheet') as HTMLDialogElement & { returnTo?: Element | null };
+    d.returnTo = opener;
+    if (!d.open) d.showModal();
+    (d.querySelector('.fs-what') as HTMLElement | null)?.focus();
+  }
+
+  // ---------- Saved ----------
+  const savedIcon = (x: SavedItem) => {
+    if (x.kind === 'session') return { cls: 'sv-sport', path: (ICON as Record<string, string>)[x.sport ?? 'volleyball'] ?? ICON.sports, raw: false };
+    const ev = (ctx.events() ?? []).find((e) => e.id === x.id) ?? ({ title: x.title } as Ev);
+    const icon = (eventIcon as (e: unknown, k?: string | null) => string)(ev, eventKind(ev) as string | null);
+    return { cls: `ic-${icon}`, path: (EVENT_ICONS as Record<string, string>)[icon] ?? EVENT_ICONS.popup, raw: true };
+  };
+  function renderSaved() {
+    saved = prune(load(), ctx.today()) as SavedItem[];
+    const items = saved.filter((x) => !st.region || !(x as SavedItem & { region?: string }).region || (x as SavedItem & { region?: string }).region === st.region);
+    drawSaved($('savedPanel'), {
+      days: byDay(items, ctx.today()) as { day: string; items: SavedItem[] }[], today: ctx.today(), nowMin: ctx.nowMin(), dataBase: ctx.dataBase,
+      miles: (x) => fmtMi(milesOf(x as unknown as { lat: number; lng: number })), icon: savedIcon,
+      act: {
+        open: (x) => { if (x.kind === 'event' && open(x.id)) return; if (/^https:\/\//.test(x.url)) window.open(x.url, '_blank', 'noopener'); },
+        remove: (x) => setSaved(saved.filter((y) => y.key !== x.key)),
+        addAll: () => addAll(items),
+      },
+    });
+  }
+  function addAll(items: SavedItem[]) {
+    const ics = icsAll(items.map((x) => ({ uid: x.key, title: x.title, date: x.date, endDate: x.endDate, start: x.start ?? undefined, end: x.end ?? undefined, tz: ctx.tz(), location: [x.venue, x.city].filter(Boolean).join(', '), url: x.url })));
+    const a = document.createElement('a');
+    a.href = ctx.ios ? `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}` : URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    if (!ctx.ios) a.download = icsName('skelly-saved');
+    document.body.append(a); a.click(); a.remove();
+  }
+
+  return {
+    render, renderSaved, shown, open, openId: () => openId, when,
+    savedCount: () => prune(saved, ctx.today()).filter((x) => !st.region || !(x as { region?: string }).region || (x as { region?: string }).region === st.region).length,
+    /** Sessions: ♡ on a Sports card (app.js passes the session and its day). */
+    isSessionSaved: (key: string) => saved.some((x) => x.key === key),
+    toggleSession: (x: Parameters<typeof savedSession>[0], date: string) => setSaved(toggle(saved, savedSession(x, date, st.region)) as SavedItem[]),
+    hasAvatar: (ev: Ev) => !!avatarPath(ev),
+    label: () => whenLabel(when(), ctx.today()),
+  };
+}
+export type Home = ReturnType<typeof createHome>;

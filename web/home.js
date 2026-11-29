@@ -1,0 +1,223 @@
+// The Events tab after the revamp (#249): pure helpers, no DOM, no network (node tests import them).
+// What a row says, what "on now" means, which day is picked, the Filters sheet's choices and how
+// the list is ordered: nearest first when the viewer shared a location, else soonest.
+import { eventKind, eventTags, eventPlaceParts, eventPinName, isOn, weekendRange } from './events-ui.js';
+import { matchesText, eventText, searchTags, eventTopics, searchTagLabel } from './search.js';
+import { inWindow } from './when.js';
+
+const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const parseDay = (iso) => { const [y, m, d] = (iso || '').split('-').map(Number); return new Date(Date.UTC(y || 1970, (m || 1) - 1, d || 1)); };
+export const addDays = (iso, n) => { const d = parseDay(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+/** "Sat, Nov 28" */
+export const dayName = (iso) => { const d = parseDay(iso); return `${WEEKDAY[d.getUTCDay()]}, ${MONTH[d.getUTCMonth()]} ${d.getUTCDate()}`; };
+const lastDay = (ev) => ev.endDate ?? ev.startDate;
+const toMin = (t) => { if (!/^\d{1,2}:\d{2}$/.test(t ?? '')) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+
+// ---------- what (the Filters sheet's grid) ----------
+/** Each choice is a set of topics (search tags), kinds or theme tags; an event matches if it has any. */
+export const WHATS = [
+  { id: 'popups', label: 'Pop-ups', icon: 'popup', kinds: ['popup'], topics: ['matcha'] },
+  { id: 'markets', label: 'Markets', icon: 'makers-market', kinds: ['weekly'], topics: ['makers-market', 'farmers-market', 'vintage'] },
+  { id: 'night', label: 'Night markets', icon: 'night-market', topics: ['night-market'] },
+  { id: 'food', label: 'Food & drink', icon: 'food', topics: ['food', 'matcha', 'drinks'] },
+  { id: 'holiday', label: 'Holiday', icon: 'holiday', kinds: ['seasonal'], topics: ['holiday'] },
+  { id: 'kids', label: 'Kids & family', icon: 'kids-family', topics: ['kids-family'] },
+  { id: 'art', label: 'Art & lights', icon: 'art-lights', topics: ['art-lights'] },
+  { id: 'culture', label: 'Music & culture', icon: 'culture', topics: ['music', 'culture'] },
+  { id: 'asian', label: 'Asian-inspired', icon: 'matcha', tags: ['asian-inspired'] },
+];
+export const isWhat = (id) => WHATS.some((w) => w.id === id);
+/** Old links' ?type= and ?tag= as a What choice. */
+export const whatFromOld = (v) => ({ popup: 'popups', weekly: 'markets', seasonal: 'holiday', 'asian-inspired': 'asian' })[v] ?? null;
+export function matchesWhat(ev, whats) {
+  if (!whats?.length) return true;
+  const topics = searchTags(ev), kind = eventKind(ev), tags = eventTags(ev);
+  return whats.some((id) => {
+    const w = WHATS.find((x) => x.id === id);
+    return !!w && ((w.kinds ?? []).includes(kind) || (w.topics ?? []).some((t) => topics.includes(t)) || (w.tags ?? []).some((t) => tags.includes(t)));
+  });
+}
+export const isFree = (ev) => /^\s*free\b/i.test(ev?.price ?? '') || searchTags(ev).includes('free');
+
+// ---------- when ----------
+/**
+ * The day picked: 'today' (the default), 'tomorrow', 'weekend', 'now' (what's on right now), 'all'
+ * (everything coming up) or a date. Anything else, or a date already past, reads as today.
+ */
+export function normalWhen(v, today) {
+  if (['today', 'tomorrow', 'weekend', 'now', 'all'].includes(v)) return v;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v ?? '') && v >= today) return v === today ? 'today' : v === addDays(today, 1) ? 'tomorrow' : v;
+  return 'today';
+}
+/** The days a When covers, or null for any day. */
+export function whenDays(when, today) {
+  if (when === 'all') return null;
+  if (when === 'today' || when === 'now') return { from: today, to: today };
+  if (when === 'tomorrow') { const t = addDays(today, 1); return { from: t, to: t }; }
+  if (when === 'weekend') return weekendRange(today);
+  return { from: when, to: when };
+}
+export function whenLabel(when, today) {
+  if (when === 'today') return 'Today';
+  if (when === 'tomorrow') return 'Tomorrow';
+  if (when === 'weekend') return 'This weekend';
+  if (when === 'now') return 'On now';
+  if (when === 'all') return 'Coming up';
+  return dayName(when);
+}
+
+/** An event's hours as minutes [from, to] (to past midnight when it closes after 12 AM), or null. */
+export function hoursOf(ev) {
+  const a = toMin(ev.startTime), b = toMin(ev.endTime);
+  if (a == null) return null;
+  if (b == null || b === a) return [a, null];
+  return [a, b > a ? b : b + 1440];
+}
+/**
+ * On right now: on today, and inside its hours when it lists them. An event that lists only a
+ * start counts from then for three hours; one with no hours counts all day.
+ */
+export function onNow(ev, today, nowMin) {
+  if (!isOn(ev, today)) return false;
+  const h = hoursOf(ev);
+  if (!h) return true;
+  const end = h[1] ?? h[0] + 180;
+  return nowMin >= h[0] && nowMin < end;
+}
+/** Over for today: its hours (or its start plus three hours) are behind us. */
+export function doneToday(ev, nowMin) {
+  const h = hoursOf(ev);
+  if (!h) return false;
+  return nowMin >= (h[1] ?? h[0] + 180);
+}
+
+// ---------- words ----------
+/** "7 PM", "4–11 PM", "10 AM–2 PM", "12–6 PM", "6:30 PM" */
+export function fmtSpan(start, end) {
+  const a = toMin(start), b0 = toMin(end);
+  if (a == null) return '';
+  const b = b0 == null || b0 === a ? null : b0;
+  const part = (m) => { const h = Math.floor(m / 60) % 24, mm = m % 60; return { n: `${h % 12 || 12}${mm ? `:${String(mm).padStart(2, '0')}` : ''}`, ap: h >= 12 ? 'PM' : 'AM' }; };
+  const x = part(a);
+  if (b == null) return `${x.n} ${x.ap}`;
+  const y = part(b);
+  return x.ap === y.ap ? `${x.n}–${y.n} ${y.ap}` : `${x.n} ${x.ap}–${y.n} ${y.ap}`;
+}
+/** "<1 mi", "2.4 mi", "17 mi" */
+export const fmtMi = (mi) => (mi == null || !Number.isFinite(mi) ? '' : mi < 0.95 ? '<1 mi' : `${mi < 9.95 ? mi.toFixed(1) : Math.round(mi)} mi`);
+/** The short place name for a row: the venue's name (before its address), else the area or city. */
+export function placeName(ev) {
+  const v = eventPinName(ev?.venue);
+  if (v && !/^\d+\s/.test(v)) return v;
+  return eventPlaceParts(ev)[1] ?? ev?.city ?? v ?? '';
+}
+/** The line above the title: its main topics, else its kind ("MATCHA · POP-UP", "HOLIDAY"). */
+export function kicker(ev) {
+  const topics = eventTopics(ev).slice(0, 2).map(searchTagLabel);
+  const kind = eventKind(ev);
+  const k = kind === 'popup' ? 'Pop-up' : kind === 'weekly' ? 'Every week' : kind === 'seasonal' ? 'Seasonal' : null;
+  const parts = topics.length ? [...topics, ...(kind === 'popup' && topics.length < 2 ? ['Pop-up'] : [])] : k ? [k] : [];
+  return parts.join(' · ').toUpperCase();
+}
+/** How long it's on, for a tile in On now: "until 6 PM", "all week", "all day", "last day". */
+export function tileWhen(ev, today) {
+  const h = hoursOf(ev);
+  const end = lastDay(ev);
+  if (end > today) {
+    const left = Math.round((parseDay(end) - parseDay(today)) / 864e5);
+    return left <= 6 ? 'all week' : `through ${dayName(end)}`;
+  }
+  if (h?.[1] != null) return `until ${fmtSpan(ev.endTime)}`;
+  return h ? `from ${fmtSpan(ev.startTime)}` : 'all day';
+}
+/** A row's second line: "7 PM · 2.4 mi · Eisemann Center", plus "through Sun, Dec 13" for a run. */
+export function rowMeta(ev, { day, miles }) {
+  const parts = [fmtSpan(ev.startTime, ev.endTime), fmtMi(miles), placeName(ev)];
+  if (day && lastDay(ev) > day && lastDay(ev) !== ev.startDate) parts.push(`through ${dayName(lastDay(ev))}`);
+  else if (!day) parts.unshift(ev.startDate === lastDay(ev) ? dayName(ev.startDate) : `${dayName(ev.startDate)} – ${dayName(lastDay(ev))}`);
+  return parts.filter(Boolean).join(' · ');
+}
+
+// ---------- the list ----------
+/**
+ * Everything the Filters sheet and search narrow by, except the day: what, how far (needs
+ * `milesOf`), free only, a time window from an old link, and the search words or tag.
+ * @param {any[]} events
+ * @param {{ whats?: string[], far?: number|null, free?: boolean, window?: {from:number,to:number}|null, q?: string, topic?: string|null }} [opts]
+ * @param {(e: any) => number|null} [milesOf]
+ * @returns {any[]}
+ */
+export function narrow(events, { whats = [], far = null, free = false, window = null, q = '', topic = null } = {}, milesOf = () => null) {
+  return (events ?? []).filter((e) => matchesWhat(e, whats)
+    && (!far || ((m) => m != null && m <= far)(milesOf(e)))
+    && (!free || isFree(e))
+    && inWindow(e.startTime, e.endTime, window)
+    && (!topic || searchTags(e).includes(topic))
+    && (!q || matchesText(eventText(e), q)));
+}
+/**
+ * Nearest first when distances are known, then soonest start, then title.
+ * @param {any[]} list
+ * @param {(e: any) => number|null} [milesOf]
+ */
+export function byNear(list, milesOf = () => null) {
+  return [...list].sort((a, b) => {
+    const ma = milesOf(a), mb = milesOf(b);
+    if (ma != null || mb != null) { const d = (ma ?? 1e9) - (mb ?? 1e9); if (d) return d; }
+    return (a.startDate || '').localeCompare(b.startDate || '') || (toMin(a.startTime) ?? 1e4) - (toMin(b.startTime) ?? 1e4) || a.title.localeCompare(b.title);
+  });
+}
+/**
+ * The Events home: the On now tiles and the list under the chips, as day sections.
+ * `events` are already narrowed; `when` is normalWhen's. Returns
+ * { rail: { events, total }, sections: [{ key, label, events }], count }.
+ * Today's list leaves out what the tiles show and what has finished for the day.
+ * @param {any[]} events
+ * @param {{ when: string, today: string, nowMin: number, milesOf?: (e: any) => number|null, railMax?: number }} opts
+ * @returns {{ rail: { events: any[], total: number }, sections: { key: string, label: string, events: any[] }[], count: number }}
+ */
+export function homeView(events, { when, today, nowMin, milesOf = () => null, railMax = 10 }) {
+  const live = (events ?? []).filter((e) => lastDay(e) >= today);
+  const now = byNear(live.filter((e) => onNow(e, today, nowMin)), milesOf);
+  const rail = { events: now.slice(0, railMax), total: now.length };
+  const shownInRail = new Set(when === 'today' ? rail.events : []);
+  let sections;
+  if (when === 'now') sections = [{ key: 'now', label: 'On now', events: now }];
+  else if (when === 'all') {
+    // Everything coming up, a section per day (runs under the day they start, or today when on).
+    const byDay = new Map();
+    for (const e of live) { const d = e.startDate < today ? today : e.startDate; if (!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(e); }
+    sections = [...byDay].sort(([a], [b]) => a.localeCompare(b)).map(([d, list]) => ({ key: d, label: dayLabel(d, today), events: byNear(list, milesOf) }));
+  } else {
+    const { from, to } = whenDays(when, today);
+    sections = [];
+    for (let d = from; d <= to; d = addDays(d, 1)) {
+      let list = live.filter((e) => e.startDate <= d && lastDay(e) >= d);
+      if (d === today) list = list.filter((e) => !shownInRail.has(e) && !doneToday(e, nowMin));
+      // A weekend shows a run once, on its first day in the range.
+      if (d > from) list = list.filter((e) => e.startDate === d);
+      if (list.length) sections.push({ key: d, label: dayLabel(d, today), events: byNear(list, milesOf) });
+    }
+  }
+  const count = new Set(sections.flatMap((s) => s.events)).size;
+  return { rail, sections, count };
+}
+export const dayLabel = (d, today) => (d === today ? `Today · ${dayName(d)}` : d === addDays(today, 1) ? `Tomorrow · ${dayName(d)}` : dayName(d));
+/**
+ * How many events a When would show, tiles included (the Filters sheet's "Show N events").
+ * @param {any[]} events
+ * @param {{ when: string, today: string, nowMin: number, milesOf?: (e: any) => number|null }} opts
+ */
+export function countFor(events, opts) {
+  const v = homeView(events, opts);
+  return v.count + (opts.when === 'today' ? v.rail.events.length : 0);
+}
+
+/** Directions to an event: its coordinates when it has them, else its venue and city. */
+export function directionsUrl(ev) {
+  const dest = Number.isFinite(ev?.lat) && Number.isFinite(ev?.lng) ? `${ev.lat},${ev.lng}` : [ev?.venue, ev?.city].filter(Boolean).join(', ');
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`;
+}
+/** Where a listing was found, for the sheet's last line ("Instagram", "AllEvents"). */
+export const foundOn = (ev) => (/(^|\.)instagram\.com$/i.test((() => { try { return new URL(ev.sourceUrl).hostname; } catch { return ''; } })()) ? 'Instagram' : (ev?.source ?? '').split(' / ')[0] || 'the web');
