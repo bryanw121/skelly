@@ -1,9 +1,9 @@
-import { pagesBase } from './pages.js';
+import { dataBase, pagesBase } from './pages.js';
 // The sources page: for one city, every source Schelagg reads, grouped by sport (open play) and
 // then leagues & tournaments, each with a link to the source, what kind of source it is, what it
 // gives this week, and whether it's working. Data: data/index.json, data/regions/<id>/schedule.json
 // (sources[], sessions[]), data/programs.json (sources[], programs[]).
-const DATA = `${await pagesBase()}data/`; // public/pages.js
+const DATA = `${dataBase(await pagesBase())}data/`; // public/pages.js
 const SPORTS = { volleyball: ['Volleyball', 'open play'], pickleball: ['Pickleball', 'open play'], ice_skating: ['Ice skating', 'public skate'] };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

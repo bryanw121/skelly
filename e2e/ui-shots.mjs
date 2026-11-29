@@ -39,7 +39,7 @@ const rows = [], errors = [];
 for (const scheme of ['light', 'dark']) {
   for (const [size, viewport, phone] of SIZES) {
     const ctx = await browser.newContext({ viewport, colorScheme: scheme, isMobile: phone, hasTouch: phone, timezoneId: 'America/Chicago', locale: 'en-US' });
-    await ctx.addInitScript(() => { try { localStorage.setItem('skelly.tabsSeen', '1'); localStorage.setItem('skelly.usage', 'off'); } catch {} });
+    await ctx.addInitScript(() => { try { localStorage.setItem('skelly.tabsSeen', '1'); localStorage.setItem('skelly.usage', 'off'); } catch {} window.__lt = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push(Math.round(e.duration)); }).observe({ type: 'longtask', buffered: true }); } catch {} });
     for (const [name, url, act] of VIEWS) {
       const p = await ctx.newPage();
       p.on('pageerror', (e) => errors.push(`${name} ${size} ${scheme}: ${e.message}`));
@@ -55,9 +55,9 @@ for (const scheme of ['light', 'dark']) {
           const h = document.querySelector('header')?.getBoundingClientRect().height ?? 0, bar = document.getElementById('tabBar');
           const barH = bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().height : 0; // fixed: no offsetParent
           const loading = [...document.querySelectorAll('.loading')].filter((e) => e.offsetParent).length;
-          return { controls: Math.round((100 * (h + barH)) / innerHeight), loading, sideways: document.documentElement.scrollWidth > innerWidth + 1 };
+          return { controls: Math.round((100 * (h + barH)) / innerHeight), loading, sideways: document.documentElement.scrollWidth > innerWidth + 1, freeze: Math.max(0, ...(window.__lt ?? [])) };
         });
-        rows.push([name, size, `${m.controls}%`, m.loading ? `**${m.loading}**` : '0', m.sideways ? '**yes**' : 'no', file]);
+        rows.push([name, size, `${m.controls}%`, m.loading ? `**${m.loading}**` : '0', m.sideways ? '**yes**' : 'no', `${m.freeze} ms`, file]);
       }
       await p.close();
     }
@@ -66,7 +66,7 @@ for (const scheme of ['light', 'dark']) {
 }
 await browser.close();
 server.close();
-const md = ['| Screen | Size | Controls (header + bar) | Loading lines left | Scrolls sideways | Shot |', '|---|---|---:|---:|---|---|',
+const md = ['| Screen | Size | Controls (header + bar) | Loading lines left | Scrolls sideways | Longest freeze | Shot |', '|---|---|---:|---:|---|---:|---|',
   ...rows.map((r) => `| ${r.join(' | ')} |`), '', errors.length ? `**Page errors:**\n${errors.map((e) => `- ${e}`).join('\n')}` : 'No page errors.',
   '', 'All screenshots (light and dark) are in the **ui-shots** artifact. Review them against docs/ui-checklist.md.'].join('\n');
 writeFileSync(join(OUT, 'summary.md'), md + '\n');
