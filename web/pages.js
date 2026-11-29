@@ -18,8 +18,9 @@ export async function firstUp(bases, { fetch: f = globalThis.fetch, timeoutMs = 
 /** '' on GitHub Pages or a local copy (files sit next to the page); otherwise the Pages address that works. */
 export async function pagesBase() {
   if (!OFF_PAGES) return '';
-  try { const saved = sessionStorage.getItem('skelly.pages'); if (BASES.includes(saved)) return saved; } catch { /* private mode */ }
+  // Remembered for a day on this device (#258): a return visit skips the check's round trip.
+  try { const saved = JSON.parse(localStorage.getItem('skelly.pages') || 'null'); if (BASES.includes(saved?.base) && Date.now() - saved.at < 864e5) return saved.base; } catch { /* private mode */ }
   const base = await firstUp(BASES);
-  try { sessionStorage.setItem('skelly.pages', base); } catch { /* fine */ }
+  try { localStorage.setItem('skelly.pages', JSON.stringify({ base, at: Date.now() })); } catch { /* fine */ }
   return base;
 }

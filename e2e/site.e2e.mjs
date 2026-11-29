@@ -8,6 +8,7 @@
 import { test, before, after, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { repoPath, loadEnv } from '../lib/paths.js';
 
@@ -1320,8 +1321,15 @@ test('site: usage: the page sends anonymous events (open, view, search, filter, 
   await page.keyboard.press('Escape');
   await page.evaluate(() => window.__skellyFlush());
   await page.waitForTimeout(200);
-  const evs = hits.flatMap((h) => h.e);
+  const all = hits.flatMap((h) => h.e);
   assert.ok(hits.length >= 1 && /^[a-z0-9]{24}$/.test(hits[0].d) && /^[a-z0-9]{24}$/.test(hits[0].s), 'random device and session ids');
+  // #258: how long the first screen took, once, with the tab (and its data file's download where the
+  // browser times it: requests this test answers itself have no timing entry).
+  const load = all.filter((e) => e.n === 'load');
+  assert.equal(load.length, 1);
+  assert.equal(load[0].p.tab, 'events');
+  assert.ok(Number.isInteger(load[0].p.ms) && load[0].p.ms > 0 && (load[0].p.data_ms === undefined || Number.isInteger(load[0].p.data_ms)), JSON.stringify(load[0].p));
+  const evs = all.filter((e) => e.n !== 'load');
   assert.deepEqual(evs.map((e) => e.n), ['open', 'filter', 'detail']);
   assert.deepEqual(evs[0].p, { tab: 'events', region: 'austin', layout: 'list', how: 'today' });
   assert.deepEqual(evs[1].p, { tab: 'events', what: 'what', value: 'food', region: 'austin' });
@@ -2352,4 +2360,40 @@ test('site: Map has a way back: ☰ List and Back return to the same list, day a
     assert.equal(await tabOn(), 'events');
     await context.close();
   }
+});
+
+// #258: a phone opening Events downloads only what Events needs to draw (no map library), within
+// the first-load budget, and its first rows appear within the time budget on a 4x slower CPU.
+test('site: first-load budget: a phone opening Events stays within web/perf-budget.json, without the map library (#258)', async () => {
+  const budget = JSON.parse(readFileSync(new URL('../web/perf-budget.json', import.meta.url), 'utf8'));
+  context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'America/Chicago', locale: 'en-US' });
+  page = await context.newPage();
+  await page.clock.setFixedTime(CLOCK);
+  const own = [];
+  await page.route('**/*', (route) => {
+    const u = new URL(route.request().url());
+    if (u.origin !== origin) return route.abort();
+    const json = (v) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(v) });
+    if (u.pathname === '/data/index.json') return json(MAP_INDEX);
+    if (u.pathname === '/data/regions/austin/schedule.json') return json(MAP_SCHED);
+    if (u.pathname === '/data/events.json') return json(EVENTS);
+    if (u.pathname === '/data/programs.json') return json(PROGRAMS);
+    if (u.pathname === '/data/courts.json') return json(COURTS);
+    if (u.pathname === '/maps/maps.json') return json(MAP_MAPS);
+    if (u.pathname.startsWith('/api/')) return route.fulfill({ status: 404, body: '' });
+    return route.continue();
+  });
+  page.on('response', async (r) => { const u = new URL(r.url()); if (u.origin === origin && /\.(html|js|css)$|\/$/.test(u.pathname)) own.push([u.pathname, (await r.body().catch(() => Buffer.alloc(0))).length]); });
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  const t0 = Date.now();
+  await page.goto(`${origin}/?view=events`);
+  await page.locator(EV_WAIT).first().waitFor({ state: 'attached' });
+  const firstRows = await page.evaluate(() => Math.round(performance.now()));
+  await page.waitForTimeout(2500); // idle: anything warmed after first paint shows up here
+  const kb = Math.round(own.reduce((a, [, n]) => a + n, 0) / 1024);
+  assert.ok(kb <= budget.firstLoadKB, `first load is ${kb} KB, budget ${budget.firstLoadKB} KB: ${own.map(([p, n]) => `${p} ${Math.round(n / 1024)}KB`).join(', ')}`);
+  assert.ok(firstRows <= budget.eventsFirstRowsMs, `first rows after ${firstRows} ms (4x CPU), budget ${budget.eventsFirstRowsMs} ms`);
+  assert.deepEqual(own.map(([p]) => p).filter((p) => /maplibre|pmtiles|basemaps/.test(p)), [], 'no map library on a phone list');
+  console.log(`# first load ${kb} KB, first rows ${firstRows} ms (4x CPU), wall ${Date.now() - t0} ms`);
 });
