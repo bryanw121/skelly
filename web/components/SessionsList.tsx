@@ -3,6 +3,7 @@
 // handling taps through the data-* attributes (data-cal, data-di, data-view). Rows are keyed by
 // session, so a redraw keeps an open Details or "ended earlier today".
 import { render } from 'preact';
+import { Icon, ICON } from './Icons';
 
 export type Signup =
   | { kind: 'link'; url: string; label: string } // a sign-up page
@@ -31,6 +32,8 @@ export type SessionView = {
   signup: Signup;
   calKey: string | null;
   calTitle: string;
+  saveKey: string | null; // "<id>|<day>" for ♡ (data-ssave), null when it can't be saved (ended, canceled)
+  saved: boolean;
   detailsHtml: string; // the inside of Details (location, note, source links), escaped HTML
 };
 
@@ -73,6 +76,7 @@ export function SessionCard({ x }: { x: SessionView }) {
         <div class="actions">
           <SignupLinks s={x.signup} />
           {x.calKey ? <button type="button" class="cal-add" data-cal={x.calKey} aria-haspopup="dialog" aria-label={`Add ${x.calTitle} to your calendar`}><span aria-hidden="true">＋</span> Calendar</button> : null}
+          {x.saveKey ? <button type="button" class={`hm-heart${x.saved ? ' on' : ''}`} data-ssave={x.saveKey} aria-pressed={x.saved} aria-label={`${x.saved ? 'Saved' : 'Save'}: ${x.calTitle}`}><Icon d={ICON.heart} size={20} fill={x.saved} /></button> : null}
         </div>
         <details class="more" dangerouslySetInnerHTML={{ __html: `<summary>Details</summary>${x.detailsHtml}` }} />
       </div>

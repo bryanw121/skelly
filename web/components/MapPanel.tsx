@@ -31,7 +31,7 @@ export function MapPanel(p: MapPanelProps) {
     case 'event-places':
       return (
         <>
-          <p class="map-hint"><b>{p.count} place{p.count === 1 ? '' : 's'}</b> with events coming up. Tap one for its events.</p>
+          <p class="map-hint"><b>{p.count} place{p.count === 1 ? "" : "s"} with events</b> · tap a pin, or swipe up for the list</p>
           {p.groups.map((g) => (
             <section class="place-group" data-group={g.key} key={g.key}>
               <h3 class="ev-day">{g.label}<small>{g.sub}</small></h3>
