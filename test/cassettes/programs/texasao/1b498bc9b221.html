@@ -39,56 +39,69 @@ aria-label="Countdown to the tournament">Loading countdown…</span>
 </div>
 </footer>
 <script>
-// Load the decorative video after the page is ready. Visitors who prefer
-// reduced motion or have data-saving enabled keep the lightweight poster.
-(function () {
-const video = document.querySelector('.hero-video-bg');
-const source = video && video.querySelector('source[data-src]');
-if (!video || !source) return;
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-if (reducedMotion || saveData) return;
-video.addEventListener('playing', () => {
-video.classList.add('is-ready');
-video.closest('.hero')?.classList.add('video-ready');
-}, { once: true });
-const loadVideo = () => {
-source.src = source.dataset.src;
-video.load();
-video.play().catch(() => {
-// The poster remains visible if autoplay is blocked.
-});
-};
-if ('requestIdleCallback' in window) {
-requestIdleCallback(loadVideo, { timeout: 800 });
-} else {
-setTimeout(loadVideo, 0);
-}
-})();
-// Tournament countdown: Nov 14, 2026 at 1:00 PM Central Standard Time.
-(function () {
-const countdown = document.getElementById('event-countdown');
-if (!countdown) return;
-const eventTime = new Date('2026-11-14T13:00:00-06:00').getTime();
-const pad = value => String(value).padStart(2, '0');
-let timer;
-function updateCountdown() {
-const remaining = eventTime - Date.now();
-if (remaining <= 0) {
-countdown.textContent = 'Event started!';
-if (timer) clearInterval(timer);
-return;
-}
-const days = Math.floor(remaining / 86400000);
-const hours = Math.floor((remaining % 86400000) / 3600000);
-const minutes = Math.floor((remaining % 3600000) / 60000);
-const seconds = Math.floor((remaining % 60000) / 1000);
-countdown.textContent = `Starts in ${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
-}
-updateCountdown();
-timer = setInterval(updateCountdown, 1000);
-document.addEventListener('visibilitychange', updateCountdown);
-})();
+    // Load the decorative video after the page is ready. Visitors who prefer
+    // reduced motion or have data-saving enabled keep the lightweight poster.
+    (function () {
+        const video = document.querySelector('.hero-video-bg');
+        const source = video && video.querySelector('source[data-src]');
+        if (!video || !source) return;
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+        if (reducedMotion || saveData) return;
+
+        video.addEventListener('playing', () => {
+            video.classList.add('is-ready');
+            video.closest('.hero')?.classList.add('video-ready');
+        }, { once: true });
+
+        const loadVideo = () => {
+            source.src = source.dataset.src;
+            video.load();
+            video.play().catch(() => {
+                // The poster remains visible if autoplay is blocked.
+            });
+        };
+
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(loadVideo, { timeout: 800 });
+        } else {
+            setTimeout(loadVideo, 0);
+        }
+    })();
+
+    // Tournament countdown: Nov 14, 2026 at 1:00 PM Central Standard Time.
+    (function () {
+        const countdown = document.getElementById('event-countdown');
+        if (!countdown) return;
+
+        const eventTime = new Date('2026-11-14T13:00:00-06:00').getTime();
+        const pad = value => String(value).padStart(2, '0');
+        let timer;
+
+        function updateCountdown() {
+            const remaining = eventTime - Date.now();
+
+            if (remaining <= 0) {
+                countdown.textContent = 'Event started!';
+                if (timer) clearInterval(timer);
+                return;
+            }
+
+            const days = Math.floor(remaining / 86400000);
+            const hours = Math.floor((remaining % 86400000) / 3600000);
+            const minutes = Math.floor((remaining % 3600000) / 60000);
+            const seconds = Math.floor((remaining % 60000) / 1000);
+
+            countdown.textContent = `Starts in ${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+        }
+
+        updateCountdown();
+        timer = setInterval(updateCountdown, 1000);
+        document.addEventListener('visibilitychange', updateCountdown);
+    })();
+
 </script>
+
 </body>
 </html>
