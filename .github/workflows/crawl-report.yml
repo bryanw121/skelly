@@ -1,0 +1,38 @@
+name: Weekly crawl report
+
+# #231 step 6: once a week, how much each site was asked (and how much the revisit schedule and
+# "has it changed?" requests saved), and what each events source gave, as a comment on the
+# "Weekly crawl report" issue (opened the first time). Reads the data branch; writes nothing there.
+on:
+  schedule:
+    - cron: '29 15 * * 1' # Mondays, 9:29 AM Chicago
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Load the latest data
+        run: scripts/data-branch.sh pull
+      - name: Write the report
+        run: |
+          node scripts/crawl-report.mjs
+          cat crawl-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Post it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="Weekly crawl report"
+          n=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file crawl-report.md
+          else gh issue create --title "$title" --body-file crawl-report.md --label report 2>/dev/null || gh issue create --title "$title" --body-file crawl-report.md; fi

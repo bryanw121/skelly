@@ -42,15 +42,15 @@ test('events job: reads the listings, the markets and the hours, and writes the 
   for (const f of ['event-listings.json', 'event-hours.json', 'markets-osm.json', 'event-accounts.json']) assert.ok(existsSync(join(dataDir, f)), f);
   assert.equal(readFileSync(join(failuresDir, 'events-sources.md'), 'utf8'), '');
 
-  // Within 5 hours, --if-due reads nothing.
+  // Within the hour, --if-due reads nothing.
   const again = fakes();
-  const r = await runEventsJob({ ...quiet, ...again, now: NOW + 3600e3, dataDir, failuresDir, ifDue: true });
+  const r = await runEventsJob({ ...quiet, ...again, now: NOW + 30 * 60e3, dataDir, failuresDir, ifDue: true });
   assert.equal(r.skipped, 'not due');
   assert.deepEqual(again.asked, []);
 
   // Another writer dropped the listing events: --if-due puts them back without reading.
   writeFileSync(join(dataDir, 'events.json'), JSON.stringify({ ...written, events: [] }));
-  const back = await runEventsJob({ ...quiet, ...fakes(), now: NOW + 3600e3, dataDir, failuresDir, ifDue: true });
+  const back = await runEventsJob({ ...quiet, ...fakes(), now: NOW + 30 * 60e3, dataDir, failuresDir, ifDue: true });
   assert.equal(back.putBack, 2);
   assert.equal(JSON.parse(readFileSync(join(dataDir, 'events.json'), 'utf8')).events.length, 2);
 });

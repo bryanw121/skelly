@@ -62,8 +62,8 @@ test('tally and statsTable: per host, busiest first, with backoff', () => {
   tally(s, 'b.test', { ok: true, ms: 50 });
   assert.deepEqual(s['a.test'], { requests: 3, ok: 1, strikes: 1, failed: 1, skipped: 1, ms: 400 });
   const t = statsTable(s, { 'a.test': { notBefore: new Date(NOW + 1000).toISOString() } }, NOW);
-  assert.match(t.split('\n')[2], /^\| a\.test \| 3 \| 1 \| 1 \| 1 \| 1 \| 133 \| 2026-11-28T22:00:01\.000Z \|$/);
-  assert.equal(t.split('\n')[3], '| b.test | 1 | 1 | 0 | 0 | 0 | 50 |  |');
+  assert.match(t.split('\n')[2], /^\| a\.test \| 3 \| 1 \| 0 \| 0 \| 1 \| 1 \| 1 \| 133 \| 2026-11-28T22:00:01\.000Z \|$/);
+  assert.equal(t.split('\n')[3], '| b.test | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 50 |  |');
   assert.equal(statsTable({}), '');
 });
 
@@ -109,7 +109,7 @@ test('withCrawl: saves health and stats (newest run first, 50 kept), says who is
   const runs = JSON.parse(readFileSync(join(data, 'crawl-stats.json'), 'utf8')).runs;
   assert.deepEqual([runs.length, runs[0].job, runs[0].hosts['old.test'].skipped, runs[0].hosts['ok.test'].ok], [50, 'events', 1, 1]);
   assert.match(logs[0], /^Backing off: old\.test until .* \(HTTP 503\); busy\.test until 2026-11-28T22:30:00\.000Z \(HTTP 503\)$/);
-  assert.match(readFileSync(summary, 'utf8'), /### Requests per site \(events\)[\s\S]*\| busy\.test \| 1 \| 0 \| 1 \|/);
+  assert.match(readFileSync(summary, 'utf8'), /### Requests per site \(events\)[\s\S]*\| busy\.test \| 1 \| 0 \| 0 \| 0 \| 1 \|/);
   await assert.rejects(withCrawl('scrape', async () => { throw new Error('boom'); }, { configPath: join(dir, 'missing.json'), dataDir: join(dir, 'fresh'), summaryFile: null, clock: () => NOW, log: () => {} }), /boom/);
   assert.deepEqual(JSON.parse(readFileSync(join(dir, 'fresh', 'host-health.json'), 'utf8')), {}, 'written even when the job threw');
 });
