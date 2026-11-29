@@ -1,0 +1,67 @@
+// The Sports head on a phone (moved out of web/app.js, #191): the sport chips, day strip,
+// Open play · Courts · Leagues and the pills fold into one line that says what is chosen
+// ("Sun 29 · Open play · Sand  Change ▾"). It folds on the Sports map (so the map gets the
+// screen) and while scrolling the list (#255, rules in web/fold.js); a tap opens it, scrolling
+// up opens it too. Also keeps --hdr (the header's height) current for the map's layout.
+import { mount } from './components/mount';
+import { nextFold } from './fold.js';
+
+export type HeadFoldCtx = {
+  st: { section: string; layout: string; di: number; view: string };
+  /** "Today", "Tomorrow", "Sun 29": the picked day. */
+  day: () => string;
+  /** The day-based view's filter label ("Sand"), or ''. */
+  tab: () => string;
+  /** The time window ("After 5 PM"), or ''. */
+  win: () => string;
+  programView: () => boolean;
+  resizeMap: () => void;
+};
+const VIEWS: Record<string, string> = { openplay: 'Open play', booking: 'Court bookings', leagues: 'Leagues', tournaments: 'Tournaments' };
+const PHONE = '(max-width: 699px)';
+
+export function createHeadFold(ctx: HeadFoldCtx) {
+  const b = document.getElementById('filtersSummary') as HTMLButtonElement;
+  const header = document.querySelector('header') as HTMLElement;
+  let open = false; // tapped open
+  let scroll = { folded: false, upFrom: null as number | null };
+  let lastY = scrollY;
+  let settleUntil = 0; // a fold changes the page's height; ignore the scroll that causes
+
+  const phone = () => matchMedia(PHONE).matches;
+  const listFold = () => ctx.st.section === 'sports' && ctx.st.layout !== 'map' && phone();
+
+  function fit() { document.documentElement.style.setProperty('--hdr', `${header.offsetHeight}px`); }
+
+  function render() {
+    b.hidden = ctx.st.section !== 'sports';
+    document.body.classList.toggle('head-fold', listFold() && scroll.folded);
+    document.body.classList.toggle('filters-open', open);
+    if (b.hidden) { mount(null, b); return; }
+    const dayView = !ctx.programView();
+    const parts = [dayView ? ctx.day() : '', VIEWS[ctx.st.view] ?? '', dayView ? ctx.tab() : '', ctx.st.view === 'openplay' ? ctx.win() : ''].filter(Boolean);
+    const isOpen = open;
+    mount(<><span class="fs-t">{parts.join(' · ')}</span><span class="fs-a">{isOpen ? 'Done' : 'Change'} <span class="caret" aria-hidden="true">{isOpen ? '▴' : '▾'}</span></span></>, b);
+    b.setAttribute('aria-expanded', String(isOpen));
+    b.setAttribute('aria-label', `${parts.join(', ')}. ${isOpen ? 'Hide' : 'Change'} day and filters`);
+  }
+
+  b.addEventListener('click', () => {
+    if (listFold() && scroll.folded) { scroll = { folded: false, upFrom: null }; open = false; }
+    else open = !open;
+    settleUntil = performance.now() + 250;
+    render(); fit(); ctx.resizeMap();
+  });
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (!listFold() || performance.now() < settleUntil) { lastY = y; return; }
+    const next = nextFold(scroll, lastY, y);
+    lastY = y;
+    if (next.folded === scroll.folded) { scroll = next; return; }
+    scroll = next; open = false;
+    settleUntil = performance.now() + 250;
+    render(); fit();
+  }, { passive: true });
+  addEventListener('resize', fit);
+  return { render, fit };
+}

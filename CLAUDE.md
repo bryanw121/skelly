@@ -22,5 +22,9 @@
 ## Other rules that already apply
 - Keep the list view and the map view consistent: a feature on one belongs on the other.
 - Mobile first: touch targets 44px+, inputs 16px+, works at 320px wide.
+  - Sticky chrome folds while scrolling: on a 375×812 phone, scrolled, the header plus the bottom bar take at most 25% of the screen (e2e #255).
+  - Stacked control rows are 8px+ apart; use the `--gap-s/m/l` tokens (e2e #256).
+  - Every screen you can open has a visible way back on the screen itself, not only the bottom bar or Back (e2e #253).
+  - Draw Preact only through `web/components/mount.ts` (#252, `test/mount.test.mjs`).
 - Public repo: no secrets in files (GitHub Actions or Vercel secrets only).
 - Skelly stays independent of vteam: it never writes to vteam and has no credentials for it.

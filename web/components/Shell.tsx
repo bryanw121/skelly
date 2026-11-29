@@ -1,11 +1,24 @@
 // The frame around every screen (#249): the one-line header's place button ("Near Plano ▾"), the
 // sections bar (at the bottom on a phone, in the header on a computer: Events, Sports, Map, Saved)
 // and the "Where?" sheet the place button opens. web/app.js says what's current and does the switching.
+import { useEffect, useState } from 'preact/hooks';
 import { mount } from './mount';
 import { Icon, ICON } from './Icons';
 
 export type Tab = 'events' | 'sports' | 'map' | 'saved';
-export type TabsProps = { current: Tab; saved: number; map: boolean; usage: boolean; go: (t: Tab) => void };
+export type TabsProps = { current: Tab; saved: number; map: boolean; usage: boolean; go: (t: Tab) => void; tip?: boolean };
+
+/** First visit on a phone (#254): one line above the bar for 4 s, never again once the bar is tapped. */
+export const TIP_KEY = 'skelly.tabsSeen';
+const seen = () => { try { return !!localStorage.getItem(TIP_KEY); } catch { return true; } };
+const markSeen = () => { try { localStorage.setItem(TIP_KEY, '1'); } catch { /* storage off */ } };
+
+let tipNow = !seen(); // this visit shows the tip (once; a tap on the bar ends it)
+function Tip() {
+  const [on, setOn] = useState(true);
+  useEffect(() => { markSeen(); const t = setTimeout(() => { tipNow = false; setOn(false); }, 4000); return () => clearTimeout(t); }, []);
+  return on ? <p class="tb-tip" role="status">Events, Sports, Map and Saved are down here</p> : null;
+}
 
 const TABS: [Tab, string, string][] = [['events', 'Events', ICON.events], ['sports', 'Sports', ICON.sports], ['map', 'Map', ICON.map], ['saved', 'Saved', ICON.heart]];
 
@@ -13,12 +26,14 @@ export function Tabs(p: TabsProps) {
   return (
     <>
       {TABS.filter(([t]) => t !== 'map' || p.map).map(([t, label, d]) => (
-        <a key={t} href={`?view=${t}`} class="tb" data-tab-go={t} aria-current={p.current === t ? 'page' : undefined} onClick={(e) => { e.preventDefault(); p.go(t); }}>
+        <a key={t} href={`?view=${t}`} class="tb" data-tab-go={t} aria-current={p.current === t ? 'page' : undefined} onClick={(e) => { e.preventDefault(); tipNow = false; p.go(t); }}>
           <Icon d={d} size={24} fill={t === 'saved' && p.current === t} />
+          {t === 'saved' && p.saved && p.tip !== undefined ? <span class="tb-badge" aria-hidden="true">{p.saved > 99 ? '99+' : p.saved}</span> : null}
           <span class="tb-l">{label}{t === 'saved' && p.saved ? <span class="tb-n"> · {p.saved}</span> : null}</span>
         </a>
       ))}
       {p.usage ? <a class="tb tb-usage" href="usage.html">Usage</a> : null}
+      {p.tip && tipNow ? <Tip /> : null}
     </>
   );
 }

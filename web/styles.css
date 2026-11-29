@@ -558,10 +558,10 @@ button.chip-q{background:none;cursor:pointer;font:600 11px var(--mono);touch-act
   body.layout-map.map-big .map-size{z-index:4;left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;height:44px;padding:0 16px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
   body.layout-map.map-big .place-sheet{border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
   /* Sports map: the day and filters fold into one line until it is tapped. */
-  body.layout-map .filters-summary:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:600 14px var(--body);text-align:left;cursor:pointer;touch-action:manipulation}
+  body:is(.layout-map,.head-fold) .filters-summary:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:600 14px var(--body);text-align:left;cursor:pointer;touch-action:manipulation}
   .filters-summary .fs-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .filters-summary .fs-a{flex:none;color:var(--accent);font-weight:700;font-size:13px}
-  body.layout-map:not(.filters-open) #filters{display:none}
+  body:is(.layout-map,.head-fold):not(.filters-open) #filters{display:none}
 }
 
 /* When sheet: a month calendar. A dot marks days with events; the picked day is filled. */
@@ -949,10 +949,35 @@ body.layout-map .map-near button{min-width:0;white-space:nowrap;overflow:hidden;
 .mk-row .mk-go{flex:none;font-size:13px;font-weight:600;padding:0 8px;min-height:44px;display:flex;align-items:center}
 .mk-row .ev-ic{--s:48px!important;border-radius:12px;border:0}
 /* Phones, Sports map: the sport chips fold away with the day and filters (the switch over the map names the sport). */
-@media (max-width:699px){body.layout-map:not(.filters-open) .sp-chips{display:none}}
+@media (max-width:699px){body:is(.layout-map,.head-fold):not(.filters-open) .sp-chips{display:none}}
 /* A place open over the map: the Events | sport switch steps aside so it never covers the sheet. */
 .map-box:has(.place-sheet:not([hidden])) .map-switch-host{display:none}
 /* Dark map: the town and other-city bubbles were the dark panel colour on a dark map. Lift them off it. */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pin.city.town,:root:not([data-theme="light"]) .pin.city.quiet{background:#2f4257;color:#f2f6fa;border:1.5px solid rgba(255,255,255,.6);box-shadow:0 2px 10px rgba(0,0,0,.6)}}
 :root[data-theme="dark"] .pin.city.town,:root[data-theme="dark"] .pin.city.quiet{background:#2f4257;color:#f2f6fa;border:1.5px solid rgba(255,255,255,.6);box-shadow:0 2px 10px rgba(0,0,0,.6)}
 :root .pin.city.town.you-town{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* ---------- Nov 29 feedback (#253–#256) ---------- */
+/* Spacing tokens: stacked control rows get one of these, never 0 (test: the e2e layout check). */
+:root{--gap-s:8px;--gap-m:12px;--gap-l:16px}
+/* #256: the day strip, Open play · Courts · Leagues and the pills each sit apart. */
+.filters{display:grid;gap:var(--gap-s)}
+.filters>.chips-row{margin-top:var(--gap-s)}
+header .wrap.sport-head{gap:var(--gap-m);padding-bottom:var(--gap-m)}
+/* #255: folded, the head is one line under the logo row. */
+body.head-fold header .wrap.sport-head{gap:0;padding-bottom:var(--gap-s)}
+/* #254: the sections bar reads as the way around: raised, a filled pill behind the current icon. */
+.tabbar{border-top:0;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+.tb{font:600 12px var(--body);gap:2px}
+.tb svg{box-sizing:content-box;padding:4px 18px;border-radius:16px}
+.tb[aria-current="page"]{color:var(--accent)}
+.tb[aria-current="page"] svg{background:color-mix(in srgb,var(--accent) 16%,var(--panel))}
+.tabbar .tb{position:relative}
+.tabbar .tb-badge{position:absolute;top:2px;left:calc(50% + 10px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--accent);color:var(--accent-ink);font:700 11px/18px var(--body);text-align:center}
+.tb-tip{pointer-events:none;position:fixed;left:12px;right:12px;bottom:calc(var(--tb) + 10px + env(safe-area-inset-bottom,0px));z-index:9;margin:0 auto;max-width:360px;padding:10px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font:600 14px var(--body);text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tb-tip::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+@media (min-width:760px){.tb-tip{display:none}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabbar{box-shadow:0 -2px 12px rgba(0,0,0,.5)}}
+/* #253: ☰ List over the map, bottom centre, back to the list you came from. */
+.map-list{position:absolute;z-index:4;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--ink);color:var(--bg);font:700 15px var(--body);box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;touch-action:manipulation}
+.map-box:has(.place-sheet:not([hidden])) .map-list{display:none}
