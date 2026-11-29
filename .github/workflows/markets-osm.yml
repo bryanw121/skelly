@@ -1,0 +1,50 @@
+name: Weekly markets from OpenStreetMap
+
+# The weekly markets (Events: Every week) come from OpenStreetMap. The public Overpass servers
+# block GitHub's runners and time out under load (#223, #237), so once a week this downloads the
+# state's extract from Geofabrik (one file, updated daily), keeps only named marketplaces with
+# osmium, and writes them into the markets cache on the data branch (lib/markets-osm.js). The
+# events job reads that cache; Overpass is only its fallback when the extract is over 9 days old.
+on:
+  schedule:
+    - cron: '13 9 * * 1' # Mondays, 3:13 AM Chicago
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-branch-markets
+  cancel-in-progress: false
+
+jobs:
+  markets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --omit=dev
+      - name: Load the latest data
+        run: scripts/data-branch.sh pull
+      - name: Install osmium
+        run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+      - name: Download the extract and keep the marketplaces
+        run: |
+          for ex in $(node -e "import('./lib/regions.js').then(async (r) => { const { extractOf } = await import('./lib/markets-osm.js'); console.log([...new Set(r.loadRegions().map((x) => extractOf(x.info)))].join(' ')); })"); do
+            f="/tmp/$(basename "$ex").osm.pbf"
+            curl -fsSL --retry 3 -A "Skelly/1.0 (+https://github.com/bryanw121/skelly)" -o "$f" "https://download.geofabrik.de/$ex-latest.osm.pbf"
+            osmium tags-filter "$f" nwr/amenity=marketplace -o "/tmp/m-$(basename "$ex").osm.pbf" --overwrite
+          done
+          osmium merge /tmp/m-*.osm.pbf -o /tmp/markets.osm.pbf --overwrite
+          osmium export /tmp/markets.osm.pbf -f geojsonseq --add-unique-id=type_id -o /tmp/markets.geojsonseq --overwrite
+      - name: Into the markets cache
+        run: node scripts/markets-osm.mjs /tmp/markets.geojsonseq
+      - name: Commit to the data branch
+        run: |
+          git config user.name "volley-atx-bot"
+          git config user.email "volley-atx-bot@users.noreply.github.com"
+          scripts/data-branch.sh push "Weekly markets from the OpenStreetMap extract $(date -u +'%F')"
