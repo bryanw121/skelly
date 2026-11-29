@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T21:12:41.163Z",
+  "generatedAt": "2026-11-29T21:47:33.329Z",
   "region": {
     "id": "austin",
     "name": "Austin, TX",
@@ -17,8 +17,8 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-11-29T21:07:02.663Z",
-      "count": 251
+      "checkedAt": "2026-11-29T21:41:39.261Z",
+      "count": 247
     },
     {
       "id": "austin-picklehaus",
@@ -30,7 +30,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-11-29T21:07:02.663Z",
+      "checkedAt": "2026-11-29T21:41:39.262Z",
       "count": 115
     },
     {
@@ -43,7 +43,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-11-29T21:07:02.663Z",
+      "checkedAt": "2026-11-29T21:41:39.262Z",
       "count": 0
     },
     {
@@ -56,7 +56,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-11-29T21:07:02.663Z",
+      "checkedAt": "2026-11-29T21:41:39.262Z",
       "count": 10
     },
     {
@@ -109,7 +109,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-11-29T20:43:58.622Z",
+      "checkedAt": "2026-11-29T21:41:39.263Z",
       "count": 4
     },
     {
@@ -136,7 +136,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-11-29T20:43:58.622Z",
+      "checkedAt": "2026-11-29T21:41:39.263Z",
       "count": 3
     },
     {
@@ -206,7 +206,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-11-29T21:07:02.664Z",
+      "checkedAt": "2026-11-29T21:41:39.590Z",
       "count": 33
     },
     {
@@ -219,7 +219,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-11-29T21:07:02.664Z",
+      "checkedAt": "2026-11-29T21:41:40.270Z",
       "count": 16
     },
     {
@@ -248,118 +248,13 @@
       "kind": "City parks schedule",
       "site": "https://parks.georgetown.org/?p=18244",
       "ok": false,
-      "checkedAt": "2026-11-29T21:07:03.722Z",
+      "checkedAt": "2026-11-29T21:41:42.470Z",
       "failingSince": "2026-11-15T16:13:18.374Z",
       "error": "fetch failed",
       "kept": 0
     }
   ],
   "sessions": [
-    {
-      "id": "openplay-austin-pickle-ranch-01a1750c-96fb-7bbd-9d56-455216e49019",
-      "date": "2026-11-29",
-      "start": "13:00",
-      "end": "15:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 1",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Nov 29, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a1750c-96fb-7bbd-9d56-455216e49019",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a17518-1de3-7bbd-9d84-bbc3feb46683",
-      "date": "2026-11-29",
-      "start": "13:00",
-      "end": "15:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 2",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Nov 29, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a17518-1de3-7bbd-9d84-bbc3feb46683",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a1751b-c7fc-7bbd-9d9f-016a6a5539e4",
-      "date": "2026-11-29",
-      "start": "13:00",
-      "end": "15:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 3",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Nov 29, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a1751b-c7fc-7bbd-9d9f-016a6a5539e4",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a17530-0fd4-7bbd-9e19-9402eeed9e4b",
-      "date": "2026-11-29",
-      "start": "13:00",
-      "end": "15:00",
-      "sport": "pickleball",
-      "title": "Open Play: 3.25+ DUPR",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "3.25+",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Nov 29, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a17530-0fd4-7bbd-9e19-9402eeed9e4b",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
     {
       "id": "openplay-eastside-paddle-club-01a20914-7fbf-7ff9-adf5-aa91dda220eb",
       "date": "2026-11-29",
@@ -12308,8 +12203,8 @@
       "days": [
         "Mon"
       ],
-      "start": "19:30",
-      "end": "22:00",
+      "start": "20:30",
+      "end": "22:30",
       "title": "ACES Indoor Open Play",
       "venue": "Volleyworld (Pflugerville)",
       "city": "Pflugerville",
@@ -12317,42 +12212,14 @@
       "type": "Open play",
       "level": "All levels, 18+",
       "price": "$6 online · $10 door",
-      "verifiedAt": "2026-10-24",
-      "note": "1 court (more if signups allow). Winner stays on, games to 21. Entered by hand: ACES's site blocks our checker, so confirm on ACES before you go.",
+      "verifiedAt": "2026-11-29",
+      "note": "1 court (more if signups allow). Winner stays on, games to 21. ACES lists the dates a few weeks at a time (Nov 9, 16 and 30; Wednesdays are on hold), so confirm on ACES before you go.",
       "signup": {
         "url": "https://acesintexas.com/ptx-monday-indoor-open-plays-volleyworld-pflugerville/",
         "label": "Register on ACES"
       },
       "source": "https://acesintexas.com/ptx-monday-indoor-open-plays-volleyworld-pflugerville/",
-      "sourceId": "manual",
-      "sport": "volleyball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "watchError": "HTTP 403",
-      "venueId": "volleyworld-pflugerville",
-      "status": "scheduled"
-    },
-    {
-      "id": "aces-open-wed",
-      "days": [
-        "Wed"
-      ],
-      "start": "19:30",
-      "end": "22:00",
-      "title": "ACES Indoor Open Play",
-      "venue": "Volleyworld (Pflugerville)",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels, 18+",
-      "price": "$6 online · $10 door",
-      "verifiedAt": "2026-10-24",
-      "note": "1 court (more if signups allow). Winner stays on, games to 21. Entered by hand: ACES's site blocks our checker, so confirm on ACES before you go.",
-      "signup": {
-        "url": "https://acesintexas.com/wednesday-indoor-open-plays-volleyworld-pflugerville/",
-        "label": "Register on ACES"
-      },
-      "source": "https://acesintexas.com/wednesday-indoor-open-plays-volleyworld-pflugerville/",
+      "validUntil": "2026-11-30",
       "sourceId": "manual",
       "sport": "volleyball",
       "region": "austin",
@@ -12376,19 +12243,18 @@
       "type": "Open play",
       "level": "All levels",
       "price": "$5",
-      "verifiedAt": null,
-      "note": "Only source is a third-party listing from August. Call before going.",
+      "verifiedAt": "2026-11-29",
+      "note": "Every Friday and Sunday, 6–11 PM, $5 a player, 21+ (Hanovers' own events page).",
       "signup": {
-        "url": null,
+        "url": "https://www.hanoversaustin.com/events/hanovers-open-play-volleyball-250/",
         "label": "Drop in · $5 at the door",
         "dropIn": true
       },
-      "source": "https://www.planomato.com/en/austin/p/open-play-volleyball-austin",
+      "source": "https://www.hanoversaustin.com/events/hanovers-open-play-volleyball-250/",
       "sourceId": "manual",
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "sourceChanged": "2026-11-18",
       "venueId": "hanovers",
       "status": "scheduled"
     },
@@ -12677,6 +12543,93 @@
       "region": "austin",
       "timezone": "America/Chicago",
       "venueId": "dripping-springs-ranch-park",
+      "status": "scheduled"
+    },
+    {
+      "id": "dittmar-open-wed",
+      "days": [
+        "Wed"
+      ],
+      "start": "18:00",
+      "end": "21:00",
+      "title": "Volleyball Open Play",
+      "venue": "Dittmar Recreation Center",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "city": "Austin",
+      "verifiedAt": "2026-11-29",
+      "price": null,
+      "note": "City recreation center open gym (its October 2026 gym schedule). Schedules change monthly; call (512) 974-6096 to confirm.",
+      "signup": {
+        "url": null,
+        "label": "Drop in",
+        "dropIn": true
+      },
+      "source": "https://austin.widen.net/view/pdf/jnfqs1xi9i",
+      "sourceId": "manual",
+      "sport": "volleyball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "venueId": "austin-dittmar-rec",
+      "status": "scheduled"
+    },
+    {
+      "id": "gus-garcia-open-fri",
+      "days": [
+        "Fri"
+      ],
+      "start": "18:00",
+      "end": "21:00",
+      "title": "Volleyball Open Play",
+      "venue": "Gus Garcia Recreation Center",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "city": "Austin",
+      "verifiedAt": "2026-11-29",
+      "price": null,
+      "note": "City recreation center open gym (its Fall 2026 gym schedule). Call 512-978-2525 to confirm.",
+      "signup": {
+        "url": null,
+        "label": "Drop in",
+        "dropIn": true
+      },
+      "source": "https://austin.widen.net/s/dnnxpgpcjv/ggrc-gym-fall-schedule-2026",
+      "sourceId": "manual",
+      "sport": "volleyball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "venueId": "austin-gus-garcia-rec",
+      "status": "scheduled"
+    },
+    {
+      "id": "gus-garcia-open-sat",
+      "days": [
+        "Sat"
+      ],
+      "start": "12:00",
+      "end": "16:00",
+      "title": "Basketball & Volleyball Open Play",
+      "venue": "Gus Garcia Recreation Center",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "city": "Austin",
+      "verifiedAt": "2026-11-29",
+      "price": null,
+      "note": "Shared with basketball (Fall 2026 gym schedule). Call 512-978-2525 to confirm.",
+      "signup": {
+        "url": null,
+        "label": "Drop in",
+        "dropIn": true
+      },
+      "source": "https://austin.widen.net/s/dnnxpgpcjv/ggrc-gym-fall-schedule-2026",
+      "sourceId": "manual",
+      "sport": "volleyball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "venueId": "austin-gus-garcia-rec",
       "status": "scheduled"
     }
   ],
@@ -13274,6 +13227,15 @@
       "address": "5801 Ainez Dr, Austin, TX 78744",
       "lat": 30.18754,
       "lng": -97.73957,
+      "region": "austin"
+    },
+    {
+      "id": "austin-dittmar-rec",
+      "name": "Dittmar Recreation Center",
+      "city": "Austin",
+      "address": "1009 W Dittmar Rd, Austin, TX 78745",
+      "lat": 30.18665,
+      "lng": -97.80094,
       "region": "austin"
     },
     {
