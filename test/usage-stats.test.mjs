@@ -20,6 +20,9 @@ async function seeded() {
     { n: 'search', p: { q: 'Roller Skating', results: 0, tab: 'events' } },
     { n: 'search', p: { q: 'matcha', results: 4, tab: 'events' } },
     { n: 'out', p: { link: 'instagram', source: 'x', tab: 'events' } },
+    { n: 'load', p: { tab: 'events', ms: 1200, data_ms: 400, net: '4g' } },
+    { n: 'load', p: { tab: 'events', ms: 3400, data_ms: 900, net: '3g' } },
+    { n: 'load', p: { tab: 'sports', ms: 900, data_ms: 300 } },
   ] }, HEAD));
   await insertUsage(db, usageRows({ d: 'devBBBBBBBBBBBB', s: 'sesBBBBBBBBBBBB', e: [{ n: 'open', p: { tab: 'events' } }, { n: 'search', p: { q: 'roller skating', results: 0 } }] }, HEAD));
   await db.query(`insert into usage_events (name, device, session, props, at) values ('open', 'devOLD000000000', 'sesOLD000000000', '{"tab":"events"}', now() - interval '20 days')`);
@@ -48,6 +51,9 @@ test('usageStats: totals for the span, by tab or sport, city, search and link, n
   assert.deepEqual(s.searches.map((r) => [r.q, r.searches, r.results]), [['roller skating', 2, 0], ['matcha', 1, 4]]);
   assert.deepEqual(s.outs, [{ link: 'Instagram', taps: 1 }]);
   assert.deepEqual(s.devices, [{ device_type: 'Phone', visitors: 2 }]);
+  // #258: first-screen times per tab and device, middle and slow end.
+  assert.deepEqual(s.speed.map((r) => [r.tab, r.device_type, r.loads, r.p50, r.p90, r.data_p50]), [['Events', 'Phone', 2, 2300, 3180, 650], ['Sports', 'Phone', 1, 900, 900, 300]]);
+  assert.equal(s.loadBudgetMs, 3000);
   assert.ok(!JSON.stringify(s).includes('devAAAA'), 'no device ids leave the server');
   assert.equal((await usageStats(db, 30)).summary.visitors, 3, '30 days reaches the older visit');
 });

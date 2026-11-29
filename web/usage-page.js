@@ -58,6 +58,24 @@ function searches(el, rows) {
   t.append(tb); el.append(t);
 }
 
+/** #258: first screen per tab and device; the slow end (p90) is flagged past the budget. */
+function speed(el, rows, budget) {
+  el.replaceChildren();
+  if (!rows?.length) { const p = document.createElement('p'); p.className = 'us-note'; p.textContent = 'No load times yet.'; el.append(p); return; }
+  const t = document.createElement('table'); t.className = 'us-table';
+  const head = document.createElement('tr');
+  for (const [h, c] of [['Tab', ''], ['Device', ''], ['Loads', 'us-num'], ['Typical', 'us-num'], ['Slowest 10%', 'us-num'], ['Data file', 'us-num']]) { const th = document.createElement('th'); th.textContent = h; if (c) th.className = c; head.append(th); }
+  const th = document.createElement('thead'); th.append(head); t.append(th);
+  const tb = document.createElement('tbody');
+  const sec = (ms) => (ms == null ? '—' : `${(ms / 1000).toFixed(1)} s`);
+  for (const r of rows) {
+    const tr = document.createElement('tr'); if (r.p90 > budget) tr.className = 'us-zero';
+    for (const [v, c] of [[r.tab, ''], [r.device_type, ''], [fmt(r.loads), 'us-num'], [sec(r.p50), 'us-num'], [sec(r.p90), 'us-num'], [sec(r.data_p50), 'us-num']]) { const td = document.createElement('td'); td.textContent = v; if (c) td.className = c; tr.append(td); }
+    tb.append(tr);
+  }
+  t.append(tb); el.append(t);
+}
+
 function show(s) {
   const k = s.summary ?? {};
   $('k-online').textContent = fmt(k.online_now);
@@ -71,6 +89,7 @@ function show(s) {
   bars($('cities'), s.cities, (r) => r.place, 'visitors', 'No visitors yet.');
   searches($('searches'), s.searches);
   bars($('outs'), s.outs, (r) => r.link, 'taps', 'Nobody has tapped out yet.');
+  speed($('speed'), s.speed, s.loadBudgetMs ?? 3000);
   bars($('devices'), s.devices, (r) => r.device_type, 'visitors', 'No visitors yet.');
   $('asof').textContent = `Updated ${new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })} · refreshes every minute`;
 }

@@ -3,6 +3,7 @@
 // the bottom on a phone, in the header on a computer). app.js keeps the data and does the loading.
 import { drawTabs, drawPlace, drawLocate, drawCities, type Tab } from './components/Shell';
 import { nearestTown, inBox } from '../lib/near.js';
+import { watchFirstScreen } from './load-timing';
 import type { Region } from './types';
 
 type Town = { name: string; center: [number, number] };
@@ -21,6 +22,7 @@ const $ = (id: string) => document.getElementById(id)!;
 
 export function createShell(ctx: ShellCtx) {
   const st = ctx.st;
+  watchFirstScreen(() => st.section, () => ctx.region()?.id ?? null);
   /** "Plano" when the viewer shared a location inside the city's area, else null. */
   function town(): string | null {
     const h = ctx.here(), r = ctx.region();

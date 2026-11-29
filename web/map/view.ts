@@ -93,7 +93,14 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     return libs;
   }
   /** Fetch the map's code while the browser is idle, so opening Map later is quick. */
-  function preload() { if (!ready()) return; loadLibs().catch(() => { libs = null; }); }
+  /** Warm the map's libraries (~275 KB gzipped) when idle, only where a map is likely soon (#258):
+   * a computer (Events shows one beside the list) on a connection that isn't slow or saving data.
+   * A phone loads them when Map is tapped ("Loading map…"), so a list visit doesn't pay for them. */
+  function preload() {
+    const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (!ready() || !matchMedia('(min-width: 1000px)').matches || c?.saveData || /(^|-)(2g|3g)$/.test(c?.effectiveType ?? '')) return;
+    loadLibs().catch(() => { libs = null; });
+  }
 
   /** Where the viewer is, when that's inside the current city: { at, town }. */
   function nearYou() {

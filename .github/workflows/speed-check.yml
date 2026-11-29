@@ -1,0 +1,44 @@
+name: Load-time check
+
+# Weekly (#258): how long the first screen takes on people's phones (the anonymous `load` usage
+# events), against the budget in lib/usage-stats.js. Over budget: an issue opens (or gets this
+# week's numbers); back under: it closes. The table is in the run summary every week.
+on:
+  schedule:
+    - cron: '17 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --omit=dev
+      - name: Read the week's load times
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          node scripts/speed-check.mjs
+          [ -f speed-report.md ] && cat speed-report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Open or close the over-budget issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="Load times over budget on phones"
+          open=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ "$(cat speed-over.txt)" = "yes" ]; then
+            if [ -n "$open" ]; then gh issue comment "$open" --body-file speed-report.md
+            else gh issue create --title "$title" --body-file speed-report.md --assignee "$GITHUB_REPOSITORY_OWNER"; fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Back within budget on $(date -u +'%F')."
+          fi
