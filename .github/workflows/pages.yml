@@ -72,6 +72,9 @@ jobs:
       # The page (web/) built into dist/, with public/ (data, maps, vendor) copied in as it is.
       - run: npm ci
       - run: npm run build
+      # The crawler's kept copies of listing pages (#231) stay on the data branch; they aren't the site's to serve.
+      - name: Leave the crawler's working files out of the site
+        run: rm -f dist/data/page-cache.json dist/data/robots-delays.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

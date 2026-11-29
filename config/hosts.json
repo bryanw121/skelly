@@ -1,10 +1,34 @@
 {
-  "_doc": "How each site is asked (#231): gapMs between requests (the longer of this and SCHELAGG_HOST_GAP_MS), and perRun, the most requests one run sends it. A subdomain uses its parent's entry (www.allevents.in → allevents.in). A 429, 503 or timeout puts a site in backoff (public/data/host-health.json): skipped until then, its sources keep their last good answer. Raise perRun only with a reason; lower gapMs never.",
-  "defaults": { "gapMs": 1000, "perRun": 150 },
+  "_doc": "How each site is asked (#231): gapMs between requests (the longer of this and SCHELAGG_HOST_GAP_MS), and perRun, the most requests one run sends it. A subdomain uses its parent's entry (www.allevents.in \u2192 allevents.in). A 429, 503 or timeout puts a site in backoff (public/data/host-health.json): skipped until then, its sources keep their last good answer. Raise perRun only with a reason; lower gapMs never. revisitH [min, max] hours: how often a listing page read with revisit (the events job's listing readers) is read again; it adapts within these bounds (lib/revisit.js). Robots.txt Crawl-delay is honoured as a floor under gapMs.",
+  "defaults": {
+    "gapMs": 1000,
+    "perRun": 150,
+    "revisitH": [
+      2,
+      24
+    ]
+  },
   "hosts": {
-    "allevents.in": { "gapMs": 2000, "perRun": 160 },
-    "graph.facebook.com": { "gapMs": 500, "perRun": 130 },
-    "geocoding.geo.census.gov": { "gapMs": 1000, "perRun": 200 },
-    "app.getopencourt.com": { "gapMs": 1000, "perRun": 320, "_why": "Live court lanes: one request per club, court and day; ~293 a run on Nov 28 (crawl-stats.json). The default 150 cut it short." }
+    "allevents.in": {
+      "gapMs": 2000,
+      "perRun": 160,
+      "revisitH": [
+        2,
+        12
+      ]
+    },
+    "graph.facebook.com": {
+      "gapMs": 500,
+      "perRun": 130
+    },
+    "geocoding.geo.census.gov": {
+      "gapMs": 1000,
+      "perRun": 200
+    },
+    "app.getopencourt.com": {
+      "gapMs": 1000,
+      "perRun": 320,
+      "_why": "Live court lanes: one request per club, court and day; ~293 a run on Nov 28 (crawl-stats.json). The default 150 cut it short."
+    }
   }
 }
