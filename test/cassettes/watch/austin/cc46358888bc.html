@@ -6,109 +6,111 @@
 <meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
 
 <script>(function(w,d,s,l,i){w.GAMeasurementID='G-WL7YDVYY2L';w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','cpDataLayerGA4','GTM-K73C5PS');</script>
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+				j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+				'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+				})(window,document,'script','cpDataLayerGA4','GTM-K73C5PS');</script>
 
 <script type='text/javascript'>
-var enableTelemetry = 'false'
-var aiConfig = {
-instrumentationKey: '1cde048e-3185-4906-aa46-c92a7312b60f' 
-}
-var appInsights = window.appInsights || function (a) { function b(a) { c[a] = function () { var b = arguments; c.queue.push(function () { c[a].apply(c, b) }) } } var c = { config: a }, d = document, e = window; setTimeout(function () { var b = d.createElement('script'); b.src = a.url || 'https://js.monitor.azure.com/scripts/a/ai.0.js', d.getElementsByTagName('script')[0].parentNode.appendChild(b) }); try { c.cookie = d.cookie } catch (a) { } c.queue = []; for (var f = ['Event', 'Exception', 'Metric', 'PageView', 'Trace', 'Dependency']; f.length;)b('track' + f.pop()); if (b('setAuthenticatedUserContext'), b('clearAuthenticatedUserContext'), b('startTrackEvent'), b('stopTrackEvent'), b('startTrackPage'), b('stopTrackPage'), b('flush'), !a.disableExceptionTracking) { f = 'onerror', b('_' + f); var g = e[f]; e[f] = function (a, b, d, e, h) { var i = g && g(a, b, d, e, h); return !0 !== i && c['_' + f](a, b, d, e, h), i } } return c }(aiConfig);
-window.appInsights = appInsights, appInsights.queue && 0 === appInsights.queue.length;
-// Add telemetry initializer
-appInsights.queue.push(function() {
-appInsights.context.addTelemetryInitializer(function(envelope) {
-var telemetryItem = envelope.data.baseData;
-// To check the telemetry item’s type:
-if (!false)
-{
-//If the telemetry is not enabled, we still want to capture Google map custom event, so only allow that
-if (envelope.name.indexOf('.Event') == -1)
-return false;
-}
-});
-}); 
-appInsights.trackPageView();
-</script>
+					var enableTelemetry = 'false'
+					var aiConfig = {
+					instrumentationKey: '1cde048e-3185-4906-aa46-c92a7312b60f'						
+					}
+					var appInsights = window.appInsights || function (a) { function b(a) { c[a] = function () { var b = arguments; c.queue.push(function () { c[a].apply(c, b) }) } } var c = { config: a }, d = document, e = window; setTimeout(function () { var b = d.createElement('script'); b.src = a.url || 'https://js.monitor.azure.com/scripts/a/ai.0.js', d.getElementsByTagName('script')[0].parentNode.appendChild(b) }); try { c.cookie = d.cookie } catch (a) { } c.queue = []; for (var f = ['Event', 'Exception', 'Metric', 'PageView', 'Trace', 'Dependency']; f.length;)b('track' + f.pop()); if (b('setAuthenticatedUserContext'), b('clearAuthenticatedUserContext'), b('startTrackEvent'), b('stopTrackEvent'), b('startTrackPage'), b('stopTrackPage'), b('flush'), !a.disableExceptionTracking) { f = 'onerror', b('_' + f); var g = e[f]; e[f] = function (a, b, d, e, h) { var i = g && g(a, b, d, e, h); return !0 !== i && c['_' + f](a, b, d, e, h), i } } return c }(aiConfig);
+					window.appInsights = appInsights, appInsights.queue && 0 === appInsights.queue.length;
+					// Add telemetry initializer
+					appInsights.queue.push(function() {
+						appInsights.context.addTelemetryInitializer(function(envelope) {
+							var telemetryItem = envelope.data.baseData;
+							// To check the telemetry item’s type:
+							if (!false)
+							{
+								//If the telemetry is not enabled, we still want to capture Google map custom event, so only allow that
+								if (envelope.name.indexOf('.Event') == -1)
+									return false;
+							}
+						});
+					});						
+					appInsights.trackPageView();
+				</script>
 <script>
-function populateAntiForgery(token) {
-var input = document.createElement("input");
-input.name = "__RequestVerificationToken";
-input.type = "hidden";
-input.value = token;
-var absPat = /^https?:\/\/|^\/\//i;
-var forms = document.getElementsByTagName("form");
-for (var i = 0; i < forms.length; i++) {
-if (forms[i].method == "post" &&
-!forms[i].querySelector('[name="__RequestVerificationToken"]') &&
-!absPat.test(forms[i].getAttribute("action"))) {
-forms[i].appendChild(input.cloneNode());
-}
-}
-}
-function getAntiForgeryToken(callback, error) {
-var xhr = new XMLHttpRequest();
-xhr.open("GET", "/antiforgery");
-xhr.addEventListener("load", function() {
-try {
-if (this.status !== 200) {
-throw Error("Invalid status. Could not retrieve antiforgery token.");
-}
-var obj = JSON.parse(this.responseText);
-callback(obj.token);
-} catch (e) {
-typeof error === "function" && error(e);
-}
-});
-xhr.send();
-}
-getAntiForgeryToken(function(token) {
-if (document.readyState === "complete"
-|| document.readyState === "loaded"
-|| document.readyState === "interactive") {
-populateAntiForgery(token);
-return;
-}
-document.addEventListener("DOMContentLoaded", function() {
-populateAntiForgery(token);
-}, false);
-}, console.error);
-</script>
+		function populateAntiForgery(token) {
+			var input = document.createElement("input");
+			input.name = "__RequestVerificationToken";
+			input.type = "hidden";
+			input.value = token;
+			var absPat = /^https?:\/\/|^\/\//i;
+			var forms = document.getElementsByTagName("form");
+			for (var i = 0; i < forms.length; i++) {
+				if (forms[i].method == "post" &&
+					!forms[i].querySelector('[name="__RequestVerificationToken"]') &&
+					!absPat.test(forms[i].getAttribute("action"))) {
+					forms[i].appendChild(input.cloneNode());
+				}
+			}
+		}
+
+		function getAntiForgeryToken(callback, error) {
+			var xhr = new XMLHttpRequest();
+			xhr.open("GET", "/antiforgery");
+			xhr.addEventListener("load", function() {
+				try {
+					if (this.status !== 200) {
+						throw Error("Invalid status. Could not retrieve antiforgery token.");
+					}
+					var obj = JSON.parse(this.responseText);
+					callback(obj.token);
+				} catch (e) {
+					typeof error === "function" && error(e);
+				}
+			});
+			xhr.send();
+		}
+
+		getAntiForgeryToken(function(token) {
+			if (document.readyState === "complete"
+				|| document.readyState === "loaded" 
+				|| document.readyState === "interactive") {
+				populateAntiForgery(token);
+				return;
+			}
+			document.addEventListener("DOMContentLoaded", function() {
+				populateAntiForgery(token);
+			}, false);
+		}, console.error);
+	</script>
 
 
 <script type="text/javascript">
-window.departmentHeader = {};
-window.pageSectionTracker = {};
-window.isResponsiveEnabled = true;
-window.isRemoveSetHeights= true;
-if (window.isRemoveSetHeights) {
-document.documentElement.className += ' removeSetHeights';
-}
-window.mainMenuMediaQuery = 'screen and (max-width: 40em)';
-window.isMobileBrowserIncludingTablets = false;
-window.fixedResponsiveMenu = false;
-window.fullWidthResponsiveMenu = true;
-window.responsiveMenuHeight = '';
-window.responsiveMenuFontSize = '';
-window.isContentAdvisor = false;
-(function () {
-window.setSizeCookie = function () {
-document.cookie = "dpi=" + window.devicePixelRatio + "; path=/";
-document.cookie = "viewportWidth=" + window.innerWidth + "; path=/";
-document.cookie = "viewportHeight=" + window.innerHeight + "; path=/";
-if (screen && screen.width && screen.height) {
-document.cookie = "screenWidth=" + screen.width + "; path=/";
-document.cookie = "screenHeight=" + screen.height + "; path=/";
-}
-document.cookie = "responsiveGhost=1; path=/";
-};
+		window.departmentHeader = {};
+		window.pageSectionTracker = {};
+		window.isResponsiveEnabled = true;
+		window.isRemoveSetHeights= true;
+		if (window.isRemoveSetHeights) {
+			document.documentElement.className += ' removeSetHeights';
+		}
+		window.mainMenuMediaQuery = 'screen and (max-width: 40em)';
+		window.isMobileBrowserIncludingTablets = false;
+		window.fixedResponsiveMenu = false;
+		window.fullWidthResponsiveMenu = true;
+		window.responsiveMenuHeight = '';
+		window.responsiveMenuFontSize = '';
+		window.isContentAdvisor = false;
+		(function () {
+			window.setSizeCookie = function () {
+				document.cookie = "dpi=" + window.devicePixelRatio + "; path=/";
+				document.cookie = "viewportWidth=" + window.innerWidth + "; path=/";
+				document.cookie = "viewportHeight=" + window.innerHeight + "; path=/";
+				if (screen && screen.width && screen.height) {
+					document.cookie = "screenWidth=" + screen.width + "; path=/";
+					document.cookie = "screenHeight=" + screen.height + "; path=/";
+				}
+				document.cookie = "responsiveGhost=1; path=/";
+			};
 
-setSizeCookie();
-}());
-</script>
+			setSizeCookie();
+		}());
+	</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
@@ -131,231 +133,234 @@ setSizeCookie();
 
 
 
-
-
-
-
-<script type="text/javascript"></script>
-
-
-
-
-<script type="text/javascript">
-window.Pages = window.Pages || {};
-// FrontEnd RWD initialization
-window.Pages.rwdReady = $.Deferred();
-window.Pages.toolBarDeferred = $.Deferred();
-window.Pages.rwdSetupComplete = $.Deferred();
-window.Pages.megaMenuLoaded = $.Deferred();
-window.Pages.angularToolbarComplete = $.Deferred();
-window.Pages.frontEndToolbarComplete = $.Deferred();
-</script>
-
-
-
-
-
-
-
-
-
-
-
+<!--[if IE 6]><script language="JavaScript" type="text/javascript"> var isie6 = true; </script><![endif]-->
+<!--[if IE 7]><script language="JavaScript" type="text/javascript"> var isie7 = true; </script><![endif]-->
+<!--[if IE 8]><script language="JavaScript" type="text/javascript"> var isie8 = true; </script><![endif]-->
+<!--[if IE 9]><script language="JavaScript" type="text/javascript"> var isie8 = true; </script><![endif]-->
+<script type="text/javascript"><!--
+	var intCountryCode = 840;
+	var order = '';
+//--></script>
 
 
 
 
 <script type="text/javascript">
-setEditorVariables(false, 840);
-function getPrintPreviewType() { return 0; } function printPreview() {pPreview(getPrintPreviewType()); }
-</script>
+		window.Pages = window.Pages || {};
+		// FrontEnd RWD initialization
+		window.Pages.rwdReady = $.Deferred();
+		window.Pages.toolBarDeferred = $.Deferred();
+		window.Pages.rwdSetupComplete = $.Deferred();
+		window.Pages.megaMenuLoaded = $.Deferred();
+		window.Pages.angularToolbarComplete = $.Deferred();
+		window.Pages.frontEndToolbarComplete = $.Deferred();
+	</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--[if lt IE 9]><![endif]-->
+
+<script type="text/javascript">
+		setEditorVariables(false, 840);
+		function getPrintPreviewType() { return 0; } function printPreview() {pPreview(getPrintPreviewType()); }
+	</script>
 
 </head>
 <body class="wide " >
 
 <script>jQuery(document).click(function (event) {
-var target = jQuery(event.target);
-if (target.attr('src') && target.parents('.image').length && target.parents('.widget').length) {
-var text = target.attr('title');
-
-if (!text.length) {
-text = "N/A";
-}
-ga('send',
-{
-hitType: 'event',
-eventCategory: 'Image',
-eventAction: 'Image - ' + text,
-eventLabel: window.location.href
-});
-}
-if (target.is('button') || target.hasClass('button') || target.parents().hasClass('button')) {
-var text = "";
-if (target.parents('.button')[0]) {
-text = target.parents('.button').first().text();
-} else if (target.text().length) {
-text = target.text();
-} else if (target.attr('title').length) {
-text = target.attr('title');
-}
-if (!text.length) {
-text = "N/A";
-}
-ga('send',
-{
-hitType: 'event',
-eventCategory: 'Button',
-eventAction: 'Button - ' + text,
-eventLabel: window.location.href
-});
-}
-if (target.parents('.widgetCustomHtml').length) {
-ga('send',
-{
-hitType: 'event',
-eventCategory: 'Custom Html',
-eventAction: 'Custom Html Clicked',
-eventLabel: window.location.href
-});
-}
-if (target.parents('.editor').length) {
-ga('send',
-{
-hitType: 'event',
-eventCategory: 'Editor',
-eventAction: 'Editor Link Clicked',
-eventLabel: window.location.href
-});
-}
-if (target.parents('.GraphicLinks').length) {
-var text = "";
-var targetGraphicLink = target;
-if (target.hasClass('widgetGraphicLinksLink')) {
-targetGraphicLink = jQuery(target.children()[0]);
-}
-if (targetGraphicLink.hasClass('text')) {
-text = targetGraphicLink.text();
-} else if (targetGraphicLink.attr('src').length) {
-if (targetGraphicLink.attr('alt').length) {
-text = targetGraphicLink.attr('alt');
-} else {
-text = targetGraphicLink.attr('src');
-}
-} else {
-text = "N/A";
-}
-ga('send',
-{
-hitType: 'event',
-eventCategory: 'Graphic Links',
-eventAction: 'Graphic Link - ' + text,
-eventLabel: window.location.href
-});
-}
-if (target.parents('.InfoAdvanced').length) {
-ga('send',
-{
-hitType: 'event',
-eventCategory: 'Info Advanced',
-eventAction: 'Info Advanced Clicked',
-eventLabel: window.location.href
-});
-}
-if (target.parents('.list').length) {
-ga('send',
-{
-hitType: 'event',
-eventCategory: 'List',
-eventAction: 'List Clicked',
-eventLabel: window.location.href
-});
-}
-if (target.parents('.megaMenuItem').length || target.parents('.topMenuItem').length) {
-var megaMenuText = jQuery('.topMenuItem.mouseover').find('span').text();
-var breadCrumbs = [];
-jQuery('.breadCrumbs > li').each(function () {
-breadCrumbs.push(this.textContent);
-});
-var pageTitle = breadCrumbs.join('>');
-var subTitleText = target.parents('.megaMenuItem').children('.widgetTitle').children().text();
-var text = "";
-if (pageTitle) {
-text += pageTitle + " | ";
-} else {
-text += document.title + ' - ';
-}
-if (target.text() == "" && megaMenuText == "") {
-text += "N/A";
-} else if (target.text().length && megaMenuText.length) {
-if (megaMenuText == target.text()) {
-text += megaMenuText;
-} else {
-text += megaMenuText + " - " + subTitleText + " - " + target.text();
-}
-} else if (target.text() == "") {
-text += megaMenuText;
-} else {
-text += target.text();
-}
-if (!text.length) {
-text = "N/A";
-}
-ga('send',
-{
-hitType: 'event',
-eventCategory: 'Mega Menu',
-eventAction: 'Mega Menu : ' + text,
-eventLabel: window.location.href
-});
-}
-if (target.parents('.widgetNewsFlash').length && target.parents('.widgetItem').length) {
-var text = jQuery(target.parents('.widgetItem')[0]).find('.widgetTitle').children().text();
-if (!text.length) {
-text = "N/A";
-}
-ga('send',
-{
-hitType: 'event',
-eventCategory: 'News Flash',
-eventAction: 'News Flash - ' + text,
-eventLabel: window.location.href
-});
-}
-if (target.hasClass('widgetQuickLinksLink') || target.find('.widgetQuickLinksLink').length) {
-var text = target.text();
-if (!text.length) {
-text = "N/A";
-}
-ga('send',
-{
-hitType: 'event',
-eventCategory: 'Quick Links',
-eventAction: 'Quick Links - ' + text,
-eventLabel: window.location.href
-});
-}
-if (target.attr('src') && target.parents('.cpSlideshow').length) {
-var text = target.attr('title');
-if (!text.length) {
-text = "N/A";
-}
-ga('send',
-{
-hitType: 'event',
-eventCategory: 'Slideshow',
-eventAction: 'Slideshow - ' + text,
-eventLabel: window.location.href
-});
-}
-if (target.parents('.widgetText').length) {
-ga('send',
-{
-hitType: 'event',
-eventCategory: 'Text',
-eventAction: 'Text Link Clicked',
-eventLabel: window.location.href
-});
-}
+	var target = jQuery(event.target);
+	if (target.attr('src') && target.parents('.image').length && target.parents('.widget').length) {
+		var text = target.attr('title');
+		
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Image',
+				eventAction: 'Image - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.is('button') || target.hasClass('button') || target.parents().hasClass('button')) {
+		var text = "";
+		if (target.parents('.button')[0]) {
+			text = target.parents('.button').first().text();
+		} else if (target.text().length) {
+			text = target.text();
+		} else if (target.attr('title').length) {
+			text = target.attr('title');
+		}
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Button',
+				eventAction: 'Button - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.widgetCustomHtml').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Custom Html',
+				eventAction: 'Custom Html Clicked',
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.editor').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Editor',
+				eventAction: 'Editor Link Clicked',
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.GraphicLinks').length) {
+		var text = "";
+		var targetGraphicLink = target;
+		if (target.hasClass('widgetGraphicLinksLink')) {
+			targetGraphicLink = jQuery(target.children()[0]);
+		}
+		if (targetGraphicLink.hasClass('text')) {
+			text = targetGraphicLink.text();
+		} else if (targetGraphicLink.attr('src').length) {
+			if (targetGraphicLink.attr('alt').length) {
+				text = targetGraphicLink.attr('alt');
+			} else {
+				text = targetGraphicLink.attr('src');
+			}
+		} else {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Graphic Links',
+				eventAction: 'Graphic Link - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.InfoAdvanced').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Info Advanced',
+				eventAction: 'Info Advanced Clicked',
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.list').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'List',
+				eventAction: 'List Clicked',
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.megaMenuItem').length || target.parents('.topMenuItem').length) {
+		var megaMenuText = jQuery('.topMenuItem.mouseover').find('span').text();
+		var breadCrumbs = [];
+		jQuery('.breadCrumbs > li').each(function () {
+			 breadCrumbs.push(this.textContent);
+		});
+		var pageTitle = breadCrumbs.join('>');
+		var subTitleText = target.parents('.megaMenuItem').children('.widgetTitle').children().text();
+		var text = "";
+		if (pageTitle) {
+			text += pageTitle + " | ";
+		} else {
+			text += document.title + ' - ';
+		}
+		if (target.text() == "" && megaMenuText == "") {
+			text += "N/A";
+		} else if (target.text().length && megaMenuText.length) {
+			if (megaMenuText == target.text()) {
+				text += megaMenuText;
+			} else {
+				text += megaMenuText + " - " + subTitleText + " - " + target.text();
+			}
+		} else if (target.text() == "") {
+			text += megaMenuText;
+		} else {
+			text += target.text();
+		}
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Mega Menu',
+				eventAction: 'Mega Menu : ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.widgetNewsFlash').length && target.parents('.widgetItem').length) {
+		var text = jQuery(target.parents('.widgetItem')[0]).find('.widgetTitle').children().text();
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'News Flash',
+				eventAction: 'News Flash - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.hasClass('widgetQuickLinksLink') || target.find('.widgetQuickLinksLink').length) {
+		var text = target.text();
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Quick Links',
+				eventAction: 'Quick Links - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.attr('src') && target.parents('.cpSlideshow').length) {
+		var text = target.attr('title');
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Slideshow',
+				eventAction: 'Slideshow - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.widgetText').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Text',
+				eventAction: 'Text Link Clicked',
+				eventLabel: window.location.href
+			});
+	}
 });</script>
 <div id="popoverModal" class="cp-PopOver cp-PopOver--modal cp-AdminWrap">
 <div class="cp-PopOver-header">
@@ -408,23 +413,23 @@ eventLabel: window.location.href
 </div>
 </div>
 <script>
-$(document).ready(function () {
-$('#signedOutToolbarCreateProfileButton').click(function (event) {
-event.preventDefault();
-window.location.href = '/MyAccount/ProfileCreate?from=url&url=/&dn=' + window.location.origin;
-});
+    $(document).ready(function () {
+        $('#signedOutToolbarCreateProfileButton').click(function (event) {
+            event.preventDefault();
+            window.location.href = '/MyAccount/ProfileCreate?from=url&url=/&dn=' + window.location.origin;
+        });
 
+			
+				$('#loggedOutToolbarSignInButton').click(function (event) {
+					event.preventDefault();
+					window.location.href = '/MyAccount/?from=url&url=' + encodeURIComponent(window.location.href.replace(window.location.origin, '')) + '&dn=' + window.location.host;
+				});
+			
 
-$('#loggedOutToolbarSignInButton').click(function (event) {
-event.preventDefault();
-window.location.href = '/MyAccount/?from=url&url=' + encodeURIComponent(window.location.href.replace(window.location.origin, '')) + '&dn=' + window.location.host;
-});
-
-
-if ('False' == 'True') {
-$('#loggedOutToolbarSignInButton').hide();
-}
-})
+		if ('False' == 'True') {
+            $('#loggedOutToolbarSignInButton').hide();
+		}
+    })
 </script>
 
 
@@ -450,42 +455,42 @@ $('#loggedOutToolbarSignInButton').hide();
 
 
 <script type="text/javascript">
-(function () {
-function setupMenu() {
-const menuID = 'mainNavMenu';
-const menuType = MAIN_MENU;
+		(function () {
+			function setupMenu() {
+				const menuID = 'mainNavMenu';
+				const menuType = MAIN_MENU;
 
-//setup menu manager properties for main menu
-if (!menuManager.mobileMainNav && false)
-menuManager.adjustMainItemsWidth('#' + menuID);
-menuManager.isMainMenuEditable = false;
-menuManager.mainMenuMaxSubMenuLevels = 4;
-menuManager.setMOMMode(2, menuType);
+				//setup menu manager properties for main menu
+				if (!menuManager.mobileMainNav && false)
+					menuManager.adjustMainItemsWidth('#' + menuID);
+				menuManager.isMainMenuEditable = false;
+				menuManager.mainMenuMaxSubMenuLevels = 4;
+				menuManager.setMOMMode(2, menuType);
 
-//Init main menu
-const setupDraggable = menuManager.isMainMenuEditable;
-const urlToGetHiddenMenus = '/Pages/MenuMain/HiddenMainSubMenus?pageID=220&moduleID=&themeID=25&menuContainerID=mainNav';
+				//Init main menu
+				const setupDraggable = menuManager.isMainMenuEditable;
+				const urlToGetHiddenMenus = '/Pages/MenuMain/HiddenMainSubMenus?pageID=220&moduleID=&themeID=25&menuContainerID=mainNav';
 
-menuManager.setupMenu(menuID, 'mainNav', menuType, setupDraggable, urlToGetHiddenMenus);
-menuManager.mainMenuInit = true;
-menuManager.mainMenuTextResizer = true;
-if (1.00 > 0)
-menuManager.mainMenuTextResizerRatio = 1.00;
-if (window.isResponsiveEnabled)
-menuManager.mainMenuReady.resolve();
+				menuManager.setupMenu(menuID, 'mainNav', menuType, setupDraggable, urlToGetHiddenMenus);
+				menuManager.mainMenuInit = true;
+				menuManager.mainMenuTextResizer = true;
+				if (1.00 > 0)
+					menuManager.mainMenuTextResizerRatio = 1.00;
+				if (window.isResponsiveEnabled)
+					menuManager.mainMenuReady.resolve();
 
-}
+			}
 
-if (document.readyState === "complete"
-|| document.readyState === "loaded"
-|| document.readyState === "interactive") {
-setupMenu();
-return;
-}
+			if (document.readyState === "complete"
+				|| document.readyState === "loaded"
+				|| document.readyState === "interactive") {
+				setupMenu();
+				return;
+			}
 
-document.addEventListener("DOMContentLoaded", setupMenu);
-})();
-</script>
+			document.addEventListener("DOMContentLoaded", setupMenu);
+		})();
+	</script>
 
 
 <aside data-cpRole="megaMenu" id="megaMenu" class="megaMenu"><input type="hidden" id="megaMenuPopupDirection" value="0"><input type="hidden" id="megaMenuWidthReference" value="1"></aside></nav>
@@ -497,212 +502,235 @@ document.addEventListener("DOMContentLoaded", setupMenu);
 <div class="row nest first last wide">
 <div class="inner col col24 first last id5f811f90-fbde-4b11-a667-becf1a8c07c3" data-widgetcontainerid="5f811f90-fbde-4b11-a667-becf1a8c07c3">	
 <div data-widget-id="b28fcb47-87c7-4411-b0f6-6b4a3d62e9ff" data-widget-controller-path="/Layout/WidgetSearch">
+
+
 <script defer type="text/javascript">
-$(document).ready(function () {
-try {
-// Minimum characters required before performing a search/autocomplete
-var minPrefixLength = 3;
-var autoCompleteDebounceDelay = 500;
-var searchFieldSelector = "#searchField" + 'b28fcb47-87c7-4411-b0f6-6b4a3d62e9ff';
-var checkboxSelector = "#ysnSearchOnlyDept" + 'b28fcb47-87c7-4411-b0f6-6b4a3d62e9ff';
-var buttonSelector = ".widgetSearchButton" + 'b28fcb47-87c7-4411-b0f6-6b4a3d62e9ff';
-var autoCompleteCache = {};
-var autoCompleteCacheKeys = [];
-var autoCompleteCacheLimit = 25;
-var currentAutoCompleteRequest = null;
-var currentAutoCompleteRequestKey = null;
-var autoCompleteDebounceTimer = null;
-var autoCompleteDebounceKey = null;
-var pendingAutoCompleteResponses = [];
-function normalizeAutoCompleteTerm(term) {
-return $.trim((term || "") + "").replace(/\s+/g, " ");
-}
-function shouldSearch(term) {
-return normalizeAutoCompleteTerm(term).length >= minPrefixLength;
-}
-function getAutoCompleteUrl() {
-return '/Search/AutoComplete' + ($(checkboxSelector).is(':checked') || false? '?departmentId=0' : '');
-}
-function getAutoCompleteCacheKey(requestUrl, term) {
-return requestUrl + "|" + term.toLowerCase();
-}
-function cacheAutoCompleteResult(cacheKey, data) {
-if (!Object.prototype.hasOwnProperty.call(autoCompleteCache, cacheKey)) {
-autoCompleteCacheKeys.push(cacheKey);
-if (autoCompleteCacheKeys.length > autoCompleteCacheLimit) {
-delete autoCompleteCache[autoCompleteCacheKeys.shift()];
-}
-}
-autoCompleteCache[cacheKey] = data;
-}
-function respondToPendingAutoComplete(data) {
-var responses = pendingAutoCompleteResponses;
-pendingAutoCompleteResponses = [];
-for (var i = 0; i < responses.length; i++) {
-responses[i](data);
-}
-}
-function cancelPendingAutoComplete() {
-clearTimeout(autoCompleteDebounceTimer);
-autoCompleteDebounceKey = null;
-if (currentAutoCompleteRequest != null) {
-currentAutoCompleteRequest.abort();
-currentAutoCompleteRequest = null;
-}
-currentAutoCompleteRequestKey = null;
-respondToPendingAutoComplete([]);
-}
-function createWidgetAutoCompleteSource(options) {
-return function (request, response) {
-var term = normalizeAutoCompleteTerm(request.term);
-if (!options.shouldSearch(term)) {
-response([]);
-return;
-}
-var requestUrl = options.url();
-var cacheKey = getAutoCompleteCacheKey(requestUrl, term);
-if (Object.prototype.hasOwnProperty.call(autoCompleteCache, cacheKey)) {
-response(autoCompleteCache[cacheKey]);
-if (options.success) {
-options.success(autoCompleteCache[cacheKey]);
-}
-return;
-}
-if (currentAutoCompleteRequestKey === cacheKey || autoCompleteDebounceKey === cacheKey) {
-pendingAutoCompleteResponses.push(response);
-return;
-}
-cancelPendingAutoComplete();
-autoCompleteDebounceKey = cacheKey;
-pendingAutoCompleteResponses.push(response);
-autoCompleteDebounceTimer = setTimeout(function () {
-autoCompleteDebounceKey = null;
-currentAutoCompleteRequestKey = cacheKey;
-currentAutoCompleteRequest = $.ajax({
-url: requestUrl,
-dataType: "json",
-timeout: options.timeout,
-data: {
-term: term,
-},
-success: function (data) {
-if (currentAutoCompleteRequestKey === cacheKey) {
-cacheAutoCompleteResult(cacheKey, data);
-respondToPendingAutoComplete(data);
-if (options.success) {
-options.success(data);
-}
-}
-},
-error: function (xmlhttprequest, textstatus, message) {
-if (textstatus === "abort") {
-return;
-}
-if (options.error) {
-options.error(xmlhttprequest, textstatus, message);
-}
-respondToPendingAutoComplete([]);
-},
-complete: function (xmlhttprequest) {
-if (currentAutoCompleteRequest === xmlhttprequest) {
-currentAutoCompleteRequest = null;
-currentAutoCompleteRequestKey = null;
-}
-}
-});
-}, options.delay);
-};
-}
-// click handler for search buttons
-$(buttonSelector).click(function (e) {
-e.preventDefault();
-var $btn = $(this);
-var $field = $btn.siblings(".widgetSearchBox");
-var term = $field.val() + "";
-if (!shouldSearch(term)) {
-// do nothing until user types enough characters
-$field.focus();
-return;
-}
-if ($(checkboxSelector).is(':checked') || false)
-{
-doWidgetSearch($.trim(term), Number(0));
-}
-else {
-doWidgetSearch($.trim(term), 0);
-}
-});
-// enter key handler for the search field
-$(searchFieldSelector).keypress(function (e) {
-var code = e.which || e.keyCode;
-if (code === 13) {
-e.preventDefault();
-var $this = $(this);
-var term = $this.val() + "";
-if (!shouldSearch(term)) {
-// do nothing until user types enough characters
-$this.focus();
-return false;
-}
-if ($(checkboxSelector).is(':checked') || false) {
-doWidgetSearch($.trim(term), Number(0));
-} else {
-doWidgetSearch($.trim(term), 0);
-}
-return false;
-}
-return true;
-});
-// autocomplete: set minLength and guard source
-if (true) {
-var $searchField = $(searchFieldSelector).autocomplete({
-minLength: minPrefixLength,
-source: createWidgetAutoCompleteSource({
-delay: autoCompleteDebounceDelay,
-timeout: 10000,
-shouldSearch: shouldSearch,
-url: getAutoCompleteUrl,
-success: function () {
-$('.autoCompleteError').remove();
-},
-error: function (xmlhttprequest, textstatus, message) {
-if (textstatus === "timeout") {
-if ($(searchFieldSelector).siblings('.autoCompleteError').length == 0)
-$('<span class="autoCompleteError"><p class="alert error">Search autocomplete is currently not responding. Please try again later.</p></span>').insertAfter($(searchFieldSelector));
-}
-}
-}),
-html: true,
-delay: 0,
-select: function (event, ui) {
-$(this).val(ui.item.value);
-$(this).next().click();
-}
-});
-$searchField.data("ui-autocomplete")._renderItem = function (ul, item) {
-return $("<li class=\"itemList\"></li>")
-.data("ui-autocomplete-item", item)
-.append("<a>" + item.label + "</a>")
-.appendTo(ul);
-};
-}
-// keep searchBtnApplyQuery consistent with prefix rule
-window.searchBtnApplyQuery = function() {
-var $field = $(searchFieldSelector);
-var term = $field.val() + "";
-if (shouldSearch(term)) {
-// update href for the icon/button (if present)
-var btn = document.getElementById("btnSearchIcon");
-if (btn) btn.href = "/Search?searchPhrase=" + encodeURIComponent($.trim(term));
-} else {
-var btn = document.getElementById("btnSearchIcon");
-if (btn) btn.href = "#";
-}
-};
-}
-catch(e) {} //we're going to eat this error. Autocomplete won't work but we dont wan't to break anything else on the page.
-});
-</script>
+
+		$(document).ready(function () {
+			try {
+				// Minimum characters required before performing a search/autocomplete
+				var minPrefixLength = 3;
+				var autoCompleteDebounceDelay = 500;
+				var searchFieldSelector = "#searchField" + 'b28fcb47-87c7-4411-b0f6-6b4a3d62e9ff';
+				var checkboxSelector = "#ysnSearchOnlyDept" + 'b28fcb47-87c7-4411-b0f6-6b4a3d62e9ff';
+				var buttonSelector = ".widgetSearchButton" + 'b28fcb47-87c7-4411-b0f6-6b4a3d62e9ff';
+				var autoCompleteCache = {};
+				var autoCompleteCacheKeys = [];
+				var autoCompleteCacheLimit = 25;
+				var currentAutoCompleteRequest = null;
+				var currentAutoCompleteRequestKey = null;
+				var autoCompleteDebounceTimer = null;
+				var autoCompleteDebounceKey = null;
+				var pendingAutoCompleteResponses = [];
+
+				function normalizeAutoCompleteTerm(term) {
+					return $.trim((term || "") + "").replace(/\s+/g, " ");
+				}
+
+				function shouldSearch(term) {
+					return normalizeAutoCompleteTerm(term).length >= minPrefixLength;
+				}
+
+				function getAutoCompleteUrl() {
+					return '/Search/AutoComplete' + ($(checkboxSelector).is(':checked') || false? '?departmentId=0' : '');
+				}
+
+				function getAutoCompleteCacheKey(requestUrl, term) {
+					return requestUrl + "|" + term.toLowerCase();
+				}
+
+				function cacheAutoCompleteResult(cacheKey, data) {
+					if (!Object.prototype.hasOwnProperty.call(autoCompleteCache, cacheKey)) {
+						autoCompleteCacheKeys.push(cacheKey);
+						if (autoCompleteCacheKeys.length > autoCompleteCacheLimit) {
+							delete autoCompleteCache[autoCompleteCacheKeys.shift()];
+						}
+					}
+					autoCompleteCache[cacheKey] = data;
+				}
+
+				function respondToPendingAutoComplete(data) {
+					var responses = pendingAutoCompleteResponses;
+					pendingAutoCompleteResponses = [];
+					for (var i = 0; i < responses.length; i++) {
+						responses[i](data);
+					}
+				}
+
+				function cancelPendingAutoComplete() {
+					clearTimeout(autoCompleteDebounceTimer);
+					autoCompleteDebounceKey = null;
+					if (currentAutoCompleteRequest != null) {
+						currentAutoCompleteRequest.abort();
+						currentAutoCompleteRequest = null;
+					}
+					currentAutoCompleteRequestKey = null;
+					respondToPendingAutoComplete([]);
+				}
+
+				function createWidgetAutoCompleteSource(options) {
+					return function (request, response) {
+						var term = normalizeAutoCompleteTerm(request.term);
+						if (!options.shouldSearch(term)) {
+							response([]);
+							return;
+						}
+
+						var requestUrl = options.url();
+						var cacheKey = getAutoCompleteCacheKey(requestUrl, term);
+						if (Object.prototype.hasOwnProperty.call(autoCompleteCache, cacheKey)) {
+							response(autoCompleteCache[cacheKey]);
+							if (options.success) {
+								options.success(autoCompleteCache[cacheKey]);
+							}
+							return;
+						}
+
+						if (currentAutoCompleteRequestKey === cacheKey || autoCompleteDebounceKey === cacheKey) {
+							pendingAutoCompleteResponses.push(response);
+							return;
+						}
+
+						cancelPendingAutoComplete();
+						autoCompleteDebounceKey = cacheKey;
+						pendingAutoCompleteResponses.push(response);
+						autoCompleteDebounceTimer = setTimeout(function () {
+							autoCompleteDebounceKey = null;
+							currentAutoCompleteRequestKey = cacheKey;
+							currentAutoCompleteRequest = $.ajax({
+								url: requestUrl,
+								dataType: "json",
+								timeout: options.timeout,
+								data: {
+									term: term,
+								},
+								success: function (data) {
+									if (currentAutoCompleteRequestKey === cacheKey) {
+										cacheAutoCompleteResult(cacheKey, data);
+										respondToPendingAutoComplete(data);
+										if (options.success) {
+											options.success(data);
+										}
+									}
+								},
+								error: function (xmlhttprequest, textstatus, message) {
+									if (textstatus === "abort") {
+										return;
+									}
+
+									if (options.error) {
+										options.error(xmlhttprequest, textstatus, message);
+									}
+
+									respondToPendingAutoComplete([]);
+								},
+								complete: function (xmlhttprequest) {
+									if (currentAutoCompleteRequest === xmlhttprequest) {
+										currentAutoCompleteRequest = null;
+										currentAutoCompleteRequestKey = null;
+									}
+								}
+							});
+						}, options.delay);
+					};
+				}
+
+				// click handler for search buttons
+				$(buttonSelector).click(function (e) {
+					e.preventDefault();
+					var $btn = $(this);
+					var $field = $btn.siblings(".widgetSearchBox");
+					var term = $field.val() + "";
+					if (!shouldSearch(term)) {
+						// do nothing until user types enough characters
+						$field.focus();
+						return;
+					}
+
+					if ($(checkboxSelector).is(':checked') || false)
+					{
+						doWidgetSearch($.trim(term), Number(0));
+					}
+					else {
+						doWidgetSearch($.trim(term), 0);
+					}
+				});
+
+				// enter key handler for the search field
+				$(searchFieldSelector).keypress(function (e) {
+					var code = e.which || e.keyCode;
+					if (code === 13) {
+						e.preventDefault();
+						var $this = $(this);
+						var term = $this.val() + "";
+						if (!shouldSearch(term)) {
+							// do nothing until user types enough characters
+							$this.focus();
+							return false;
+						}
+
+						if ($(checkboxSelector).is(':checked') || false) {
+							doWidgetSearch($.trim(term), Number(0));
+						} else {
+							doWidgetSearch($.trim(term), 0);
+						}
+						return false;
+					}
+					return true;
+				});
+
+				// autocomplete: set minLength and guard source
+				if (true) {
+					var $searchField = $(searchFieldSelector).autocomplete({
+						minLength: minPrefixLength,
+						source: createWidgetAutoCompleteSource({
+							delay: autoCompleteDebounceDelay,
+							timeout: 10000,
+							shouldSearch: shouldSearch,
+							url: getAutoCompleteUrl,
+							success: function () {
+								$('.autoCompleteError').remove();
+							},
+							error: function (xmlhttprequest, textstatus, message) {
+								if (textstatus === "timeout") {
+									if ($(searchFieldSelector).siblings('.autoCompleteError').length == 0)
+										$('<span class="autoCompleteError"><p class="alert error">Search autocomplete is currently not responding. Please try again later.</p></span>').insertAfter($(searchFieldSelector));
+								}
+							}
+						}),
+						html: true,
+						delay: 0,
+						select: function (event, ui) {
+							$(this).val(ui.item.value);
+							$(this).next().click();
+						}
+					});
+
+					$searchField.data("ui-autocomplete")._renderItem = function (ul, item) {
+						return $("<li class=\"itemList\"></li>")
+							.data("ui-autocomplete-item", item)
+							.append("<a>" + item.label + "</a>")
+							.appendTo(ul);
+					};
+				}
+
+				// keep searchBtnApplyQuery consistent with prefix rule
+				window.searchBtnApplyQuery = function() {
+					var $field = $(searchFieldSelector);
+					var term = $field.val() + "";
+					if (shouldSearch(term)) {
+						// update href for the icon/button (if present)
+						var btn = document.getElementById("btnSearchIcon");
+						if (btn) btn.href = "/Search?searchPhrase=" + encodeURIComponent($.trim(term));
+					} else {
+						var btn = document.getElementById("btnSearchIcon");
+						if (btn) btn.href = "#";
+					}
+				};
+			}
+			catch(e) {} //we're going to eat this error. Autocomplete won't work but we dont wan't to break anything else on the page.
+		});
+	</script>
 <section id="widgetPreviewSearch" class="widget widgetSearch skin62 widgetOptionSet34" aria-label="Search">
 <div class="widgetBody buttonRightInside">
 <input class="widgetSearchBox widgetSearchBoxb28fcb47-87c7-4411-b0f6-6b4a3d62e9ff" cp5ph="true" id="searchFieldb28fcb47-87c7-4411-b0f6-6b4a3d62e9ff" name="searchField" onchange="searchBtnApplyQuery();" placeholder="Search" type="text" value="" />
@@ -711,10 +739,10 @@ catch(e) {} //we're going to eat this error. Autocomplete won't work but we dont
 </div>
 </section>
 <script type="text/javascript">
-//Updates search icons href to have the correct queryString
-function searchBtnApplyQuery() {
-document.getElementById("btnSearchIcon").href = "/Search?searchPhrase=" + document.getElementById("searchFieldb28fcb47-87c7-4411-b0f6-6b4a3d62e9ff").value;
-}
+	//Updates search icons href to have the correct queryString
+	function searchBtnApplyQuery() {
+		document.getElementById("btnSearchIcon").href = "/Search?searchPhrase=" + document.getElementById("searchFieldb28fcb47-87c7-4411-b0f6-6b4a3d62e9ff").value;
+	}
 </script>
 
 </div>
@@ -747,18 +775,18 @@ document.getElementById("btnSearchIcon").href = "/Search?searchPhrase=" + docume
 
 <div id="banner1-88"></div>
 <script type="text/javascript">
-$(window).on("load", function () {
-$.when(window.Pages.rwdSetupComplete)
-.done(function () {
-renderBanner('banner1-88',
-'banner1',
-{"BannerOptionID":88,"ThemeID":25,"SlotName":"banner1","Name":"Default","IsDefault":true,"BannerMode":1,"SlideShowSlideTiming":null,"SlideshowTransition":0,"SlideShowTransitionTiming":null,"ImageScale":true,"ImageAlignment":1,"ImageScroll":true,"MuteSound":true,"VideoType":0,"Status":40,"SlideshowControlsPosition":0,"SlideshowControlsAlignment":0,"SlideshowBannerControlsColorScheme":0,"DisplayVideoPauseButton":false,"VideoPauseButtonAlignment":1,"VideoPauseButtonControlsAlignment":0,"VideoPauseButtonStyle":"#FFFFFF","VideoPauseButtonBackgroundStyle":"#000000","VideoPauseButtonAlignmentClass":"alignRight viewport","DisplaySlideshowPauseButton":true,"SlideshowControlsColor":"#FFFFFF","SlideshowControlsBackgroundColor":"#000000","SlideshowPauseButtonClass":"isHidden","BannerImages":[{"BannerImageID":238,"BannerOptionID":88,"FileName":"/ImageRepository/Document?documentID=3764","Height":633,"Width":1731,"StartingOn":null,"StoppingOn":null,"IsLink":false,"LinkAddress":null,"Sequence":1,"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/","AltText":null},{"BannerImageID":239,"BannerOptionID":88,"FileName":"/ImageRepository/Document?documentID=3775","Height":800,"Width":2200,"StartingOn":null,"StoppingOn":null,"IsLink":false,"LinkAddress":null,"Sequence":2,"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/","AltText":null}],"BannerVideos":[],"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/"},
-{"BannerImageID":238,"BannerOptionID":88,"FileName":"/ImageRepository/Document?documentID=3764","Height":633,"Width":1731,"StartingOn":null,"StoppingOn":null,"IsLink":false,"LinkAddress":null,"Sequence":1,"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/","AltText":null},
-'/App_Themes/Interior/Images/',
-'<img alt="" class="bannerObject" src="/ImageRepository/Document?documentID=3764" />');
-});
-});
-</script>
+				$(window).on("load", function () {
+					$.when(window.Pages.rwdSetupComplete)
+						.done(function () {
+							renderBanner('banner1-88',
+								'banner1',
+								{"BannerOptionID":88,"ThemeID":25,"SlotName":"banner1","Name":"Default","IsDefault":true,"BannerMode":1,"SlideShowSlideTiming":null,"SlideshowTransition":0,"SlideShowTransitionTiming":null,"ImageScale":true,"ImageAlignment":1,"ImageScroll":true,"MuteSound":true,"VideoType":0,"Status":40,"SlideshowControlsPosition":0,"SlideshowControlsAlignment":0,"SlideshowBannerControlsColorScheme":0,"DisplayVideoPauseButton":false,"VideoPauseButtonAlignment":1,"VideoPauseButtonControlsAlignment":0,"VideoPauseButtonStyle":"#FFFFFF","VideoPauseButtonBackgroundStyle":"#000000","VideoPauseButtonAlignmentClass":"alignRight viewport","DisplaySlideshowPauseButton":true,"SlideshowControlsColor":"#FFFFFF","SlideshowControlsBackgroundColor":"#000000","SlideshowPauseButtonClass":"isHidden","BannerImages":[{"BannerImageID":238,"BannerOptionID":88,"FileName":"/ImageRepository/Document?documentID=3764","Height":633,"Width":1731,"StartingOn":null,"StoppingOn":null,"IsLink":false,"LinkAddress":null,"Sequence":1,"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/","AltText":null},{"BannerImageID":239,"BannerOptionID":88,"FileName":"/ImageRepository/Document?documentID=3775","Height":800,"Width":2200,"StartingOn":null,"StoppingOn":null,"IsLink":false,"LinkAddress":null,"Sequence":2,"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/","AltText":null}],"BannerVideos":[],"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/"},
+								{"BannerImageID":238,"BannerOptionID":88,"FileName":"/ImageRepository/Document?documentID=3764","Height":633,"Width":1731,"StartingOn":null,"StoppingOn":null,"IsLink":false,"LinkAddress":null,"Sequence":1,"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/","AltText":null},
+								'/App_Themes/Interior/Images/',
+								'<img alt="" class="bannerObject" src="/ImageRepository/Document?documentID=3764" />');
+						});
+				});
+			</script>
 
 </div>
 </div><main data-cpRole="structuralContainer" id="mainSectionTS">
@@ -788,58 +816,58 @@ renderBanner('banner1-88',
 
 
 <script type="text/javascript">
-(function () {
-function setupSecondaryMenuProperties() {
-//setup menu manager properties for secondary menu
-menuManager.isSideMenuEditable = false;
-menuManager.sideMenuMaxSubMenuLevels = 4;
-menuManager.sideMenuHasCustomLinks = false;
-}
+		(function () {
+			function setupSecondaryMenuProperties() {
+				//setup menu manager properties for secondary menu
+				menuManager.isSideMenuEditable = false;
+				menuManager.sideMenuMaxSubMenuLevels = 4;
+				menuManager.sideMenuHasCustomLinks = false;
+			}
 
-if (document.readyState === "loading") {
-document.addEventListener("DOMContentLoaded", setupSecondaryMenuProperties, { once: true });
-return;
-}
+			if (document.readyState === "loading") {
+				document.addEventListener("DOMContentLoaded", setupSecondaryMenuProperties, { once: true });
+				return;
+			}
 
-setupSecondaryMenuProperties();
-})();
-</script>
+			setupSecondaryMenuProperties();
+		})();
+	</script>
 
 <script type="text/javascript">
-(function () {
-function setupAccordionSecondaryNav() {
-var $menuContainer = $('#secondaryNav');
+		(function () {
+			function setupAccordionSecondaryNav() {
+				var $menuContainer = $('#secondaryNav');
 
-$menuContainer.find('*[id^="SideItem"]').each(function () {
-var ids = $('[id="' + this.id + '"]');
-if (ids.length > 1)
-$.each(ids, function (index, value) {
-value.id = value.id + '_' + index;
-});
-});
+				$menuContainer.find('*[id^="SideItem"]').each(function () {
+					var ids = $('[id="' + this.id + '"]');
+					if (ids.length > 1)
+						$.each(ids, function (index, value) {
+							value.id = value.id + '_' + index;
+						});
+				});
 
-$menuContainer.find('.hasAccordionChildren .openAccordionNav').off('click.secondaryNav').on('click.secondaryNav', function (e) {
-e.preventDefault();
-showHideAccordionMenuForSecondaryNav($(this));
-});
+				$menuContainer.find('.hasAccordionChildren .openAccordionNav').off('click.secondaryNav').on('click.secondaryNav', function (e) {
+					e.preventDefault();
+					showHideAccordionMenuForSecondaryNav($(this));
+				});
 
-$menuContainer.find(".grippy").each(function () {
-menuManager.setupDraggableElement($(this), SIDE_MENU, '#secondaryNav');
-});
+				$menuContainer.find(".grippy").each(function () {
+					menuManager.setupDraggableElement($(this), SIDE_MENU, '#secondaryNav');
+				});
 
-$menuContainer.find("li").each(function () {
-menuManager.setupDroppableAccordionElement($(this), SIDE_MENU);
-});
-}
+				$menuContainer.find("li").each(function () {
+					menuManager.setupDroppableAccordionElement($(this), SIDE_MENU);
+				});
+			}
 
-if (document.readyState === "loading") {
-document.addEventListener("DOMContentLoaded", setupAccordionSecondaryNav, { once: true });
-return;
-}
+			if (document.readyState === "loading") {
+				document.addEventListener("DOMContentLoaded", setupAccordionSecondaryNav, { once: true });
+				return;
+			}
 
-setupAccordionSecondaryNav();
-})();
-</script>
+			setupAccordionSecondaryNav();
+		})();
+	</script>
 
 
 
@@ -889,9 +917,9 @@ Ice Skating </h1>
 </div>
 
 <script type="text/javascript">
-$(document).ready(function (e) { 
-renderSlideshowIfApplicable($('#divEditor' + '7a31ea79-daf0-4e33-ac2a-1bdf761f49a7'));
-});
+	$(document).ready(function (e) {		
+	    renderSlideshowIfApplicable($('#divEditor' + '7a31ea79-daf0-4e33-ac2a-1bdf761f49a7'));
+	});
 </script>
 </div>
 </div> 
@@ -1106,12 +1134,12 @@ renderSlideshowIfApplicable($('#divEditor' + '7a31ea79-daf0-4e33-ac2a-1bdf761f49
 
 
 <script type="text/javascript">
-//Render slideshow if info advacned items contain one.
-$(document).ready(function (e) {
-$('#divInfoAdv3a9ccf40-24ab-4fab-9742-23c3ba85cfe3 .InfoAdvanced.widgetItem').each(function () {
-renderSlideshowIfApplicable($(this)); 
-});
-});
+	//Render slideshow if info advacned items contain one.
+	$(document).ready(function (e) {
+		$('#divInfoAdv3a9ccf40-24ab-4fab-9742-23c3ba85cfe3 .InfoAdvanced.widgetItem').each(function () {
+			renderSlideshowIfApplicable($(this));		
+		});
+	});
 </script></div>
 </div> 
 
@@ -1195,12 +1223,12 @@ onblur="this.src='/ImageRepository/Document?documentID=48'">
 
 
 <script type="text/javascript">
-//Render slideshow if info advacned items contain one.
-$(document).ready(function (e) {
-$('#divInfoAdvcad90d0c-7598-4700-b603-1c3e9b51bb98 .InfoAdvanced.widgetItem').each(function () {
-renderSlideshowIfApplicable($(this)); 
-});
-});
+	//Render slideshow if info advacned items contain one.
+	$(document).ready(function (e) {
+		$('#divInfoAdvcad90d0c-7598-4700-b603-1c3e9b51bb98 .InfoAdvanced.widgetItem').each(function () {
+			renderSlideshowIfApplicable($(this));		
+		});
+	});
 </script></div>
 </div> 
 
@@ -1370,12 +1398,12 @@ renderSlideshowIfApplicable($(this));
 
 
 <script type="text/javascript">
-//Render slideshow if info advacned items contain one.
-$(document).ready(function (e) {
-$('#divInfoAdvf3a95838-c900-4b6b-9967-e4a3944207c0 .InfoAdvanced.widgetItem').each(function () {
-renderSlideshowIfApplicable($(this)); 
-});
-});
+	//Render slideshow if info advacned items contain one.
+	$(document).ready(function (e) {
+		$('#divInfoAdvf3a95838-c900-4b6b-9967-e4a3944207c0 .InfoAdvanced.widgetItem').each(function () {
+			renderSlideshowIfApplicable($(this));		
+		});
+	});
 </script></div>
 </div> 
 
@@ -1448,14 +1476,14 @@ Loading
 
 <script>
 
-$(document).ready(function () {
-var filter = {
-targetId: '510',
-targetType: 1
-}
+		$(document).ready(function () {
+			var filter = {
+				targetId: '510',
+				targetType: 1
+			}
 
-new SplashModalRender().triggerRender(filter);
-});
+			new SplashModalRender().triggerRender(filter);
+		});
 </script>
 
 
@@ -1477,244 +1505,244 @@ new SplashModalRender().triggerRender(filter);
 <script>(function(i,s,o,g,r,a,m){i["GoogleAnalyticsObject"]=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)})(window,document,"script","https://www.google-analytics.com/analytics.js","ga");ga("create", "UA-24843727-72", {"cookieDomain":"auto"});ga("set", "anonymizeIp", true);ga("send", "pageview");</script>
 
 <script>
-function getValueTS(elem, attr) {
-const val = elem.css(attr);
-if (val === undefined) return undefined;
-const num = parseInt(val, 10);
-if (num === NaN) return undefined;
-return num;
-}
+  function getValueTS(elem, attr) {
+    const val = elem.css(attr);
+    if (val === undefined) return undefined;
+    const num = parseInt(val, 10);
+    if (num === NaN) return undefined;
+    return num;
+  }
 
-function clampTS(number, min, max) {
-return Math.min(Math.max(number, min), max);
-}
+  function clampTS(number, min, max) {
+    return Math.min(Math.max(number, min), max);
+  }
 
-function isPageEditingTS() {
-return (
-$("#doneEditing").length > 0 || // In live edit
-typeof DesignCenter !== "undefined" // In theme manager
-);
-}
+  function isPageEditingTS() {
+    return (
+      $("#doneEditing").length > 0 || // In live edit
+      typeof DesignCenter !== "undefined" // In theme manager
+    );
+  }
 
-const bgColorRegexTS = /rgba\((\d+), (\d+), (\d+), (\d*\.?\d*)\)/;
-function isTransparentTS(elem) {
-const bg = elem.css('background-color');
-if (typeof bg !== "string" || !bg.startsWith('rgba(')) return false;
-const matchState = bg.match(bgColorRegexTS);
-if (!matchState || matchState.length !== 5) return false;
-const alpha = parseFloat(matchState[4], 10);
-if (!(alpha >= 0 && alpha < 1)) return false;
-return true;
-}
+  const bgColorRegexTS = /rgba\((\d+), (\d+), (\d+), (\d*\.?\d*)\)/;
+  function isTransparentTS(elem) {
+    const bg = elem.css('background-color');
+    if (typeof bg !== "string" || !bg.startsWith('rgba(')) return false;
+    const matchState = bg.match(bgColorRegexTS);
+    if (!matchState || matchState.length !== 5) return false;
+    const alpha = parseFloat(matchState[4], 10);
+    if (!(alpha >= 0 && alpha < 1)) return false;
+    return true;
+  }
 
-function iterateLeftpads(cb) {
-const containersTS = $("[class^='siteWrap'],[class*=' siteWrap']");
-for (let i = 0; i < containersTS.length; i++) {
-const containerTS = containersTS[i];
-// Skip the body container and anything with data-skip-leftpad
-if (
-containerTS.id !== "bodyContainerTS" &&
-containerTS.getAttribute('data-skip-leftpad') === null
-) {
-cb(containerTS);
-}
-}
-}
+  function iterateLeftpads(cb) {
+    const containersTS = $("[class^='siteWrap'],[class*=' siteWrap']");
+    for (let i = 0; i < containersTS.length; i++) {
+      const containerTS = containersTS[i];
+      // Skip the body container and anything with data-skip-leftpad
+      if (
+        containerTS.id !== "bodyContainerTS" &&
+        containerTS.getAttribute('data-skip-leftpad') === null
+      ) {
+        cb(containerTS);
+      }
+    }
+  }
 
-function iterateRightpads(cb) {
-const containersTS = $("[class^='siteWrap'],[class*=' siteWrap']");
-for (let i = 0; i < containersTS.length; i++) {
-const containerTS = containersTS[i];
-// Skip the body container and anything with data-skip-rightpad
-if (
-containerTS.id !== "bodyContainerTS" &&
-containerTS.getAttribute('data-skip-rightpad') === null
-) {
-cb(containerTS);
-}
-}
-}
+  function iterateRightpads(cb) {
+    const containersTS = $("[class^='siteWrap'],[class*=' siteWrap']");
+    for (let i = 0; i < containersTS.length; i++) {
+      const containerTS = containersTS[i];
+      // Skip the body container and anything with data-skip-rightpad
+      if (
+        containerTS.id !== "bodyContainerTS" &&
+        containerTS.getAttribute('data-skip-rightpad') === null
+      ) {
+        cb(containerTS);
+      }
+    }
+  }
 
-const anchor = $("#divToolbars");
+  const anchor = $("#divToolbars");
 
-// Outer banner padding (push banner down)
-const outerSizingTS = $("#bannerContainerTS");
-// Inner banner padding (push banner content down) - Transparent header OR on attaching headers
-const innerSizingTS = $("#bannerSizingTS");
-const bodyContainerTS = $("#bodyContainerTS");
-const headerContainerTS = $("#headerContainerTS");
-const forceUnfixClassTS = "forceUnfixTS";
+  // Outer banner padding (push banner down)
+  const outerSizingTS = $("#bannerContainerTS");
+  // Inner banner padding (push banner content down) - Transparent header OR on attaching headers
+  const innerSizingTS = $("#bannerSizingTS");
+  const bodyContainerTS = $("#bodyContainerTS");
+  const headerContainerTS = $("#headerContainerTS");
+  const forceUnfixClassTS = "forceUnfixTS";
 
-const fixedTopTS = $(".fixedTopTS");
-const fixedBottomTS = $(".fixedBottomTS");
-const fixedLeftTS = $(".fixedLeftTS");
-const fixedRightTS = $(".fixedRightTS");
+  const fixedTopTS = $(".fixedTopTS");
+  const fixedBottomTS = $(".fixedBottomTS");
+  const fixedLeftTS = $(".fixedLeftTS");
+  const fixedRightTS = $(".fixedRightTS");
 
-var initialTopTS;
-var topAttachTS;
-if (fixedTopTS && fixedTopTS.length === 1) {
-initialTopTS = getValueTS(fixedTopTS, 'top');
-const attachment = fixedTopTS.attr('data-attach');
-if (attachment) topAttachTS = $("#" + attachment);
-if (!topAttachTS || topAttachTS.length !== 1) topAttachTS = undefined;
-}
+  var initialTopTS;
+  var topAttachTS;
+  if (fixedTopTS && fixedTopTS.length === 1) {
+    initialTopTS = getValueTS(fixedTopTS, 'top');
+    const attachment = fixedTopTS.attr('data-attach');
+    if (attachment) topAttachTS = $("#" + attachment);
+    if (!topAttachTS || topAttachTS.length !== 1) topAttachTS = undefined;
+  }
 
-function resizeAdjustmentTS() {
-const editing = isPageEditingTS();
+  function resizeAdjustmentTS() {
+    const editing = isPageEditingTS();
 
-// Fixed top script
-(function () {
-if (!fixedTopTS || fixedTopTS.length !== 1 || initialTopTS === undefined) return;
+    // Fixed top script
+    (function () {
+      if (!fixedTopTS || fixedTopTS.length !== 1 || initialTopTS === undefined) return;
 
-if (editing) {
-fixedTopTS[0].classList.add(forceUnfixClassTS);
-} else {
-fixedTopTS[0].classList.remove(forceUnfixClassTS);
-}
+      if (editing) {
+        fixedTopTS[0].classList.add(forceUnfixClassTS);
+      } else {
+        fixedTopTS[0].classList.remove(forceUnfixClassTS);
+      }
 
-const topPosition = fixedTopTS.css('position');
-if (topPosition === 'fixed') {
-if (topAttachTS) {
-scrollAdjustmentTS();
-} else {
-const anchorHeight = anchor.outerHeight() - 1;
-fixedTopTS.css('top', anchorHeight + initialTopTS);
-}
-} else {
-fixedTopTS.css('top', initialTopTS);
-}
+      const topPosition = fixedTopTS.css('position');
+      if (topPosition === 'fixed') {
+        if (topAttachTS) {
+          scrollAdjustmentTS();
+        } else {
+          const anchorHeight = anchor.outerHeight() - 1;
+          fixedTopTS.css('top', anchorHeight + initialTopTS);
+        }
+      } else {
+        fixedTopTS.css('top', initialTopTS);
+      }
 
-if (topPosition === 'fixed' || topPosition === 'absolute') {
-// Bump the banner content down
-if (isTransparentTS(fixedTopTS)) {
-innerSizingTS.css('padding-top', initialTopTS + fixedTopTS.outerHeight() - 1);
-outerSizingTS.css('padding-top', '');
+      if (topPosition === 'fixed' || topPosition === 'absolute') {
+        // Bump the banner content down
+        if (isTransparentTS(fixedTopTS)) {
+          innerSizingTS.css('padding-top', initialTopTS + fixedTopTS.outerHeight() - 1);
+          outerSizingTS.css('padding-top', '');
 
-try {
-window.Pages.onResizeHandlersExecute();
-} catch (e) { }
-} else {
-outerSizingTS.css('padding-top', fixedTopTS.outerHeight() - 1);
-innerSizingTS.css('padding-top', '');
-}
-} else {
-innerSizingTS.css('padding-top', '');
-outerSizingTS.css('padding-top', '');
-}
-})();
+          try {
+            window.Pages.onResizeHandlersExecute();
+          } catch (e) { }
+        } else {
+          outerSizingTS.css('padding-top', fixedTopTS.outerHeight() - 1);
+          innerSizingTS.css('padding-top', '');
+        }
+      } else {
+        innerSizingTS.css('padding-top', '');
+        outerSizingTS.css('padding-top', '');
+      }
+    })();
 
-// Fixed bottom script
-(function () {
-if (!fixedBottomTS || fixedBottomTS.length === 0) return;
+    // Fixed bottom script
+    (function () {
+      if (!fixedBottomTS || fixedBottomTS.length === 0) return;
 
-// If the widget has gone narrow, force unfix
-if (editing || fixedBottomTS.outerHeight() > 200) {
-fixedBottomTS[0].classList.add(forceUnfixClassTS);
-} else {
-fixedBottomTS[0].classList.remove(forceUnfixClassTS);
-}
+      // If the widget has gone narrow, force unfix
+      if (editing || fixedBottomTS.outerHeight() > 200) {
+        fixedBottomTS[0].classList.add(forceUnfixClassTS);
+      } else {
+        fixedBottomTS[0].classList.remove(forceUnfixClassTS);
+      }
 
-if (fixedBottomTS.css('position') === 'fixed') {
-bodyContainerTS.css('padding-bottom', fixedBottomTS.outerHeight());
-} else {
-bodyContainerTS.css('padding-bottom', '');
-}
-})();
+      if (fixedBottomTS.css('position') === 'fixed') {
+        bodyContainerTS.css('padding-bottom', fixedBottomTS.outerHeight());
+      } else {
+        bodyContainerTS.css('padding-bottom', '');
+      }
+    })();
 
-// Fixed left script
-(function () {
-if (!fixedLeftTS || fixedLeftTS.length === 0) return;
+    // Fixed left script
+    (function () {
+      if (!fixedLeftTS || fixedLeftTS.length === 0) return;
 
-if (editing) {
-fixedLeftTS[0].classList.add(forceUnfixClassTS);
-} else {
-fixedLeftTS[0].classList.remove(forceUnfixClassTS);
-}
+      if (editing) {
+        fixedLeftTS[0].classList.add(forceUnfixClassTS);
+      } else {
+        fixedLeftTS[0].classList.remove(forceUnfixClassTS);
+      }
 
-if (fixedLeftTS.css('position') === 'fixed') {
-const anchorHeight = anchor.outerHeight() - 1;
-const headerHeight = headerContainerTS.outerHeight() - 1;
-fixedLeftTS.css('top', anchorHeight + headerHeight + 100);
-const leftBoundingTS = fixedLeftTS[0].getBoundingClientRect();
-iterateLeftpads(function (containerTS) {
-const containerBoundingTS = containerTS.getBoundingClientRect();
-if (containerBoundingTS.left <= leftBoundingTS.right) {
-$(containerTS).css('padding-left', leftBoundingTS.width + 16);
-}
-});
-} else {
-fixedLeftTS.css('top', '');
-iterateLeftpads(function (containerTS) {
-$(containerTS).css('padding-left', '');
-});
-}
-})();
+      if (fixedLeftTS.css('position') === 'fixed') {
+        const anchorHeight = anchor.outerHeight() - 1;
+        const headerHeight = headerContainerTS.outerHeight() - 1;
+        fixedLeftTS.css('top', anchorHeight + headerHeight + 100);
+        const leftBoundingTS = fixedLeftTS[0].getBoundingClientRect();
+        iterateLeftpads(function (containerTS) {
+          const containerBoundingTS = containerTS.getBoundingClientRect();
+          if (containerBoundingTS.left <= leftBoundingTS.right) {
+            $(containerTS).css('padding-left', leftBoundingTS.width + 16);
+          }
+        });
+      } else {
+        fixedLeftTS.css('top', '');
+        iterateLeftpads(function (containerTS) {
+          $(containerTS).css('padding-left', '');
+        });
+      }
+    })();
 
-// Fixed right script
-(function () {
-if (!fixedRightTS || fixedRightTS.length === 0) return;
+    // Fixed right script
+    (function () {
+      if (!fixedRightTS || fixedRightTS.length === 0) return;
 
-if (editing) {
-fixedRightTS[0].classList.add(forceUnfixClassTS);
-} else {
-fixedRightTS[0].classList.remove(forceUnfixClassTS);
-}
+      if (editing) {
+        fixedRightTS[0].classList.add(forceUnfixClassTS);
+      } else {
+        fixedRightTS[0].classList.remove(forceUnfixClassTS);
+      }
 
-if (fixedRightTS.css('position') === 'fixed') {
-const anchorHeight = anchor.outerHeight() - 1;
-const headerHeight = headerContainerTS.outerHeight() - 1;
-fixedRightTS.css('top', anchorHeight + headerHeight + 100);
-const rightBoundingTS = fixedRightTS[0].getBoundingClientRect();
-iterateRightpads(function (containerTS) {
-const containerBoundingTS = containerTS.getBoundingClientRect();
-if (containerBoundingTS.right >= rightBoundingTS.left) {
-$(containerTS).css('padding-right', rightBoundingTS.width + 16);
-}
-});
-} else {
-fixedRightTS.css('top', '');
-iterateRightpads(function (containerTS) {
-$(containerTS).css('padding-right', '');
-});
-}
-})();
-}
+      if (fixedRightTS.css('position') === 'fixed') {
+        const anchorHeight = anchor.outerHeight() - 1;
+        const headerHeight = headerContainerTS.outerHeight() - 1;
+        fixedRightTS.css('top', anchorHeight + headerHeight + 100);
+        const rightBoundingTS = fixedRightTS[0].getBoundingClientRect();
+        iterateRightpads(function (containerTS) {
+          const containerBoundingTS = containerTS.getBoundingClientRect();
+          if (containerBoundingTS.right >= rightBoundingTS.left) {
+            $(containerTS).css('padding-right', rightBoundingTS.width + 16);
+          }
+        });
+      } else {
+        fixedRightTS.css('top', '');
+        iterateRightpads(function (containerTS) {
+          $(containerTS).css('padding-right', '');
+        });
+      }
+    })();
+  }
 
-function scrollAdjustmentTS() {
-if (!fixedTopTS || fixedTopTS.length !== 1 || !topAttachTS || topAttachTS.length !== 1) return;
-const topPosition = fixedTopTS.css('position');
-if (topPosition === 'fixed' || topPosition === 'absolute') {
-const anchorBounding = anchor[0].getBoundingClientRect();
-const attachBounding = topAttachTS[0].getBoundingClientRect();
-const scrollTop = $(window).scrollTop();
+  function scrollAdjustmentTS() {
+    if (!fixedTopTS || fixedTopTS.length !== 1 || !topAttachTS || topAttachTS.length !== 1) return;
+    const topPosition = fixedTopTS.css('position');
+    if (topPosition === 'fixed' || topPosition === 'absolute') {
+      const anchorBounding = anchor[0].getBoundingClientRect();
+      const attachBounding = topAttachTS[0].getBoundingClientRect();
+      const scrollTop = $(window).scrollTop();
 
-fixedTopTS.css('top', Math.max(anchorBounding.bottom - 1, attachBounding.bottom));
-} else {
-fixedTopTS.css('top', initialTopTS);
-}
-}
+      fixedTopTS.css('top', Math.max(anchorBounding.bottom - 1, attachBounding.bottom));
+    } else {
+      fixedTopTS.css('top', initialTopTS);
+    }
+  }
 
-$(window).load(function () {
-setTimeout(function () {
-resizeAdjustmentTS();
-}, 350);
+  $(window).load(function () {
+    setTimeout(function () {
+      resizeAdjustmentTS();
+    }, 350);
 
-$(window).scroll(function () {
-scrollAdjustmentTS();
-});
+    $(window).scroll(function () {
+      scrollAdjustmentTS();
+    });
 
-var adjustTimeoutTS;
-$(window).resize(function () {
-clearTimeout(adjustTimeoutTS);
-adjustTimeoutTS = setTimeout(function () {
-resizeAdjustmentTS();
-}, 350);
-});
+    var adjustTimeoutTS;
+    $(window).resize(function () {
+      clearTimeout(adjustTimeoutTS);
+      adjustTimeoutTS = setTimeout(function () {
+        resizeAdjustmentTS();
+      }, 350);
+    });
 
-$.when(window.Pages.angularToolbarComplete).done(function () {
-resizeAdjustmentTS();
-});
-});
+    $.when(window.Pages.angularToolbarComplete).done(function () {
+      resizeAdjustmentTS();
+    });
+  });
 </script>
 
 
@@ -1725,31 +1753,31 @@ resizeAdjustmentTS();
 
 
 <script>
-function moveBannerToOuterWrap() {
-if ($(".fixedBannerTS #bannerDivbanner2").length) {
-$(".fixedBannerTS #bannerDivbanner2").appendTo("#outer-wrap");
-} else {
-setTimeout(function () {
-moveBannerToOuterWrap();
-}, 500);
-}
-}
+  function moveBannerToOuterWrap() {
+    if ($(".fixedBannerTS #bannerDivbanner2").length) {
+      $(".fixedBannerTS #bannerDivbanner2").appendTo("#outer-wrap");
+    } else {
+      setTimeout(function () {
+        moveBannerToOuterWrap();
+      }, 500);
+    }
+  }
 
-moveBannerToOuterWrap();
+  moveBannerToOuterWrap();
 </script>
 
 
 <script type="text/javascript">
-$(function () {
-document.cookie = "responsiveGhost=0; path=/";
-});
-$(window).on("load", function () {
-$('body').addClass('doneLoading').removeClass('hideContent');
+        $(function () {
+            document.cookie = "responsiveGhost=0; path=/";
+        });
+        $(window).on("load", function () {
+            $('body').addClass('doneLoading').removeClass('hideContent');
 
-if ($('#404Content').length > 0)
-$('div#bodyWrapper').css('padding', '0px');
-});
-</script>
+            if ($('#404Content').length > 0)
+                $('div#bodyWrapper').css('padding', '0px');
+        });
+    </script>
 
 <noscript>
 
