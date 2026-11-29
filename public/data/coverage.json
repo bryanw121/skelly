@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T02:19:03.904Z",
+ "generatedAt": "2026-11-29T10:29:25.284Z",
  "regions": [
   {
    "id": "austin",
@@ -45,7 +45,7 @@
      "venue": "Eastside Paddle Club",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 86,
+     "sessions": 88,
      "pinned": true,
      "booking": true,
      "via": [
@@ -57,7 +57,7 @@
      "venue": "Pickle Pit Stop",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 83,
+     "sessions": 85,
      "pinned": true,
      "booking": true,
      "via": [
@@ -81,7 +81,7 @@
      "venue": "Chaparral Ice",
      "city": "N. Austin (Northcross)",
      "sport": "ice_skating",
-     "sessions": 34,
+     "sessions": 33,
      "pinned": true,
      "booking": false,
      "via": [
@@ -93,25 +93,11 @@
      "venue": "Ice & Field at The Crossover",
      "city": "Cedar Park",
      "sport": "ice_skating",
-     "sessions": 17,
+     "sessions": 16,
      "pinned": true,
      "booking": false,
      "via": [
       "ice-and-field"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Volleyworld (Pflugerville)",
-     "city": "Pflugerville",
-     "sport": "volleyball",
-     "sessions": 12,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "manual",
-      "reclub",
-      "volleyworld"
      ],
      "lead": false
     },
@@ -124,6 +110,20 @@
      "booking": true,
      "via": [
       "austin-pickleball-meetup"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Volleyworld (Pflugerville)",
+     "city": "Pflugerville",
+     "sport": "volleyball",
+     "sessions": 9,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "manual",
+      "reclub",
+      "volleyworld"
      ],
      "lead": false
     },
@@ -168,23 +168,11 @@
      "venue": "Austin Sports Center - Central",
      "city": "Austin",
      "sport": "volleyball",
-     "sessions": 2,
+     "sessions": 3,
      "pinned": true,
      "booking": false,
      "via": [
       "volleyball-austin"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Gus Garcia Recreation Center",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 2,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "austin-city-pickleball"
      ],
      "lead": false
     },
@@ -197,18 +185,6 @@
      "booking": false,
      "via": [
       "manual"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Montopolis Recreation and Community Center",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 2,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "austin-city-pickleball"
      ],
      "lead": false
     },
@@ -237,6 +213,18 @@
      "lead": false
     },
     {
+     "venue": "Gus Garcia Recreation Center",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "austin-city-pickleball"
+     ],
+     "lead": false
+    },
+    {
      "venue": "Hanovers Draught Haus",
      "city": "Pflugerville",
      "sport": "volleyball",
@@ -245,6 +233,18 @@
      "booking": false,
      "via": [
       "manual"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Montopolis Recreation and Community Center",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "austin-city-pickleball"
      ],
      "lead": false
     },
@@ -408,7 +408,7 @@
      "venue": "Collins Park",
      "city": "Houston",
      "sport": "volleyball",
-     "sessions": 6,
+     "sessions": 4,
      "pinned": true,
      "booking": false,
      "via": [
@@ -421,18 +421,6 @@
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 3,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
-     "venue": "Absolute Volleyball Academy and Absolute Beach",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 2,
      "pinned": true,
      "booking": false,
      "via": [
@@ -477,6 +465,18 @@
      "lead": true
     },
     {
+     "venue": "Absolute Volleyball Academy and Absolute Beach",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
      "venue": "Blastros",
      "city": "Houston",
      "sport": "volleyball",
@@ -490,18 +490,6 @@
     },
     {
      "venue": "Emancipation Park",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
-     "venue": "Houston Stars",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,
