@@ -102,7 +102,7 @@ test('every source and reader is a canary unit, or skipped with a reason', async
   for (const s of loadSources().sources) assert.ok(ids.has(`schedule:${s.id}`), s.id);
   for (const s of JSON.parse(readFileSync(new URL('../config/programs.json', import.meta.url))).sources) assert.ok(ids.has(`programs:${s.id}`), s.id);
   for (const s of JSON.parse(readFileSync(new URL('../config/events.json', import.meta.url))).sources) assert.ok(ids.has(`events:${s.id}`), s.id);
-  assert.ok(ids.has('markets'));
+  assert.ok(!ids.has('markets'), 'weekly markets come from the OpenStreetMap extract (markets-osm.yml), not a live source');
   assert.ok(ids.has('watch:austin'), 'the pages behind Austin\'s hand-checked sessions');
   for (const v of (await import('../lib/courts.js')).VENUES) assert.ok(ids.has(`courts:${v.id}`), v.id);
   assert.equal(new Set(units.map((u) => u.id)).size, units.length);
