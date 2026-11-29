@@ -8,6 +8,12 @@
   - `test/app-js-budget.test.mjs` (CI, every PR) fails if `app.js` grows past `web/app-js-budget.json`, and fails if it shrank and the budget wasn't lowered to match. Lower the numbers in that file; never raise them.
 - Before opening a PR: `npm test`, `npm run typecheck`, `npm run test:e2e` (builds the site, then the browser tests).
 
+## Every problem gets a guard, not just a fix
+- When something goes wrong (a bug, a slow screen, a confusing screen, a failed job), the PR that fixes it also adds what stops it from happening again: a test, a CI check, a budget or a lint rule that would have failed before the fix.
+- Guard the **pattern**, not only the instance: if one container kept a stale "Loading…", check every container; if one screen had no way back, check every screen.
+- Say in the PR which check now catches it. An issue for a problem isn't done until its "Keeping it from coming back" part is.
+- UI changes: go through `docs/ui-checklist.md` (#259) and look at the live site on a phone after merging; the mocked tests don't see real data.
+
 ## Tests never reach the sources (docs/testing.md)
 - Unit and integration tests replay recordings (`test/support/cassette.mjs`); a network kill switch fails any real request. Never add a test that scrapes live.
 - Only the scheduled canary records new answers, inside its weekly request budget.
