@@ -17,6 +17,7 @@ import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups } from './ev
 import { isWhat, whatFromOld, normalWhen } from './home.js';
 import { createHome } from './events-tab.tsx';
 import { createShell } from './shell.ts';
+import { createHeadFold } from './head-fold.tsx';
 import { createSearch } from './search-box.ts';
 import { pagesBase } from './pages.js';
 import { drawSessionsList } from './components/SessionsList.tsx';
@@ -308,6 +309,9 @@ let urlEvent = state.section === 'events' ? params.get('event') : null;
 if (urlEvent && !urlWhat.length) state.evWhat = []; // remembered filters mustn't hide the linked event
 let home = null; // the Events tab, its sheets and Saved (web/events-tab.tsx), made once the data's address is known
 const search = createSearch({ st: state, hasSchedule: () => !!schedule, sportLabel: () => SPORTS[state.sport].label, region: () => usageRegion(), changed: () => { mapPick = null; render(); }, toEvents: () => shell.go('events') });
+const headFold = createHeadFold({ st: state, programView: () => !!PROGRAM_VIEWS[state.view], resizeMap: () => map.resize(), win: () => (state.win ? windowLabel(state.win) : ''),
+  day: () => (state.di === 0 ? 'Today' : state.di === 1 ? 'Tomorrow' : `${DAYS[dowOf(WEEK[state.di])]} ${+WEEK[state.di].slice(8)}`),
+  tab: () => (state.tab !== 'all' ? tabsOf(state.sport)[state.tab]?.label ?? '' : '') });
 const shell = createShell({ st: state, region: () => region, regions: () => index?.regions ?? [], here: () => here, saved: () => home?.savedCount() ?? 0, mapReady: () => mapReady(),
   pick: (id) => { userPickedRegion = true; chooseRegion(id); }, changed: () => { mapPick = null; save(); render(); } });
 const save = () => { try { localStorage.setItem('vatx', JSON.stringify({ region: state.region, sport: state.sport, tab: state.tab, showAll: state.showAll, view: state.view, host: state.host, section: state.section, evWhat: state.evWhat, evFar: state.evFar, evFree: state.evFree })); } catch {} };
@@ -996,19 +1000,19 @@ function trackView() {
 function render() {
   syncUrl(); shell.render(); renderSports();
   queueMicrotask(trackView);
-  renderFiltersSummary();
+  headFold.render();
   $('sportHead').hidden = state.section !== 'sports';
   $('savedPanel').hidden = state.section !== 'saved';
-  if (state.section === 'saved') { for (const id of ['eventsPanel', 'sessionsPanel', 'glance', 'bookingCalendarsCard', 'venueCalendarsCard', 'courtsCard', 'sessionFreshness', 'signupsPanel', 'mapCard', 'searchWrap']) $(id).hidden = true; document.body.classList.remove('layout-map', 'split', 'view-booking'); home.renderSaved(); $('asof').textContent = ''; drawFooter($('footer'), ''); $('sourcesLink').hidden = true; fitHeader(); return; }
+  if (state.section === 'saved') { for (const id of ['eventsPanel', 'sessionsPanel', 'glance', 'bookingCalendarsCard', 'venueCalendarsCard', 'courtsCard', 'sessionFreshness', 'signupsPanel', 'mapCard', 'searchWrap']) $(id).hidden = true; document.body.classList.remove('layout-map', 'split', 'view-booking'); home.renderSaved(); $('asof').textContent = ''; drawFooter($('footer'), ''); $('sourcesLink').hidden = true; headFold.fit(); return; }
   // Events: the feed is the source of truth, so the view works without the day's schedule.
-  if (state.section === 'events') { $('timeBtn').hidden = true; renderEvents(); renderMap(); fitHeader(); return; }
+  if (state.section === 'events') { $('timeBtn').hidden = true; renderEvents(); renderMap(); headFold.fit(); return; }
   $('eventsPanel').hidden = true;
   $('filters').hidden = false;
   $('searchWrap').hidden = true; // shown again by search.render on open play
   // Without the day's schedule, Leagues and Tournaments (their own file) still work.
-  if (!schedule) { if (programs || programsError) { renderCalendarModes(); renderSignups(); fitHeader(); } return; }
+  if (!schedule) { if (programs || programsError) { renderCalendarModes(); renderSignups(); headFold.fit(); } return; }
   if (!['volleyball', 'pickleball'].includes(state.sport)) state.view = 'openplay';
-  renderTabs(); renderTimeBtn(); renderWhenSheet(); search.render(); renderDays(); renderCalendarModes(); renderGlance(); renderList(); renderVenueCalendars(); renderPublicCourts(); renderMeta(); renderMap(); renderSignups(); fitHeader();
+  renderTabs(); renderTimeBtn(); renderWhenSheet(); search.render(); renderDays(); renderCalendarModes(); renderGlance(); renderList(); renderVenueCalendars(); renderPublicCourts(); renderMeta(); renderMap(); renderSignups(); headFold.fit();
 }
 
 
@@ -1210,30 +1214,6 @@ function headsUp() {
   return closing.length ? { to, lead: 'Sign-ups closing today:', text: name(closing) } : { to, lead: "Last day at today's price:", text: name(pricier) };
 }
 
-// ---------- header height ----------
-/** The header's height, so on a phone the map can end at the bottom of the screen (where the List button floats). */
-// Phones, Sports map: the day strip, the Open play / Court bookings switch and the filter pills
-// fold into one line that says what is chosen ("Today · Open play · Sand"), so the map isn't
-// pushed down the screen; a tap opens them, another closes them.
-let filtersOpen = false;
-function renderFiltersSummary() {
-  const b = $('filtersSummary');
-  b.hidden = state.section !== 'sports';
-  document.body.classList.toggle('filters-open', filtersOpen);
-  if (b.hidden) return;
-  const iso = WEEK[state.di];
-  const day = state.di === 0 ? 'Today' : state.di === 1 ? 'Tomorrow' : `${DAYS[dowOf(iso)]} ${+iso.slice(8)}`;
-  const views = { openplay: 'Open play', booking: 'Court bookings', leagues: 'Leagues', tournaments: 'Tournaments' };
-  const dayView = !PROGRAM_VIEWS[state.view];
-  const tab = dayView && state.tab !== 'all' ? tabsOf(state.sport)[state.tab]?.label : '';
-  const parts = [dayView ? day : '', views[state.view] ?? '', tab, state.view === 'openplay' && state.win ? windowLabel(state.win) : ''].filter(Boolean);
-  b.innerHTML = `<span class="fs-t">${parts.map(esc).join(' · ')}</span><span class="fs-a">${filtersOpen ? 'Done' : 'Change'} <span class="caret" aria-hidden="true">${filtersOpen ? '▴' : '▾'}</span></span>`;
-  b.setAttribute('aria-expanded', String(filtersOpen));
-  b.setAttribute('aria-label', `${parts.join(', ')}. ${filtersOpen ? 'Hide' : 'Change'} day and filters`);
-}
-$('filtersSummary').addEventListener('click', () => { filtersOpen = !filtersOpen; renderFiltersSummary(); fitHeader(); map.resize(); });
-function fitHeader() { document.documentElement.style.setProperty('--hdr', `${document.querySelector('header').offsetHeight}px`); }
-addEventListener('resize', fitHeader);
 /** A failed load: show its error in the list, not a map of the last region. */
 const unfold = () => {
   document.body.classList.remove('layout-map');
@@ -1413,7 +1393,7 @@ async function renderMap() {
   $('mapCard').hidden = !on;
   document.body.classList.toggle('split', on && split);
   document.body.classList.toggle('layout-map', on && !split);
-  drawMapSwitch($('mapSwitch'), on && !split ? { events: state.section === 'events', sport: SPORTS[state.sport].label, pick: (ev) => { state.section = ev ? 'events' : 'sports'; mapPick = null; save(); render(); } } : null);
+  drawMapSwitch($('mapSwitch'), on && !split ? { events: state.section === 'events', sport: SPORTS[state.sport].label, pick: (ev) => { state.section = ev ? 'events' : 'sports'; mapPick = null; save(); render(); }, list: shell.toList } : null);
   document.body.classList.toggle('map-big', on && map.isBig());
   // In the events map the list (cards, pager) steps aside for the map, as the sessions list does
   // in the sports map. Its filter chips (kind, When, Near me) sit above the map and stay.

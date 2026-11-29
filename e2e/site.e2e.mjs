@@ -1774,7 +1774,7 @@ test('site: Events on a phone (#249): one-line header, the sections bar at the b
   await goTab('map');
   await page.locator('#map .pin').first().waitFor();
   assert.equal(await tabOn(), 'map');
-  assert.deepEqual(await page.locator('#mapSwitch button').allTextContents(), ['Events', 'Volleyball']);
+  assert.deepEqual(await page.locator('#mapSwitch .map-switch button').allTextContents(), ['Events', 'Volleyball']);
   const map = await box('#map'), panel = await box('#mapPanel');
   assert.ok(map.height > 400, 'the map gets most of the screen');
   assert.ok(panel.top < map.bottom, 'the list rises over the map');
@@ -2241,4 +2241,115 @@ test('site: once a tab has drawn, no "Loading …" line is left anywhere (#252)'
   await page.locator('#savedPanel').waitFor();
   assert.deepEqual(await stuck(), [], 'Saved');
   assert.deepEqual(pageErrors, []);
+});
+
+// ---------- Nov 29 feedback guards (#253–#256) ----------
+const MAP_INDEX = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }] };
+const MAP_SCHED = (() => { const s = structuredClone(SCHEDULE); s.region = { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' }; s.venues = [{ id: 'beach', name: 'ATX Beach', city: 'Austin', lat: 30.3, lng: -97.75 }, ...(s.venues ?? [])]; for (const x of s.sessions) if (!x.venueId) x.venueId = 'beach'; return s; })();
+const MAP_MAPS = { maps: [{ region: 'austin', bbox: [-98.05, 30.1, -97.47, 30.78], maxzoom: 14 }] };
+/** Visible stacked control rows, top to bottom, and the space between each pair. */
+const rowGaps = (sels) => page.evaluate((sels) => {
+  const rs = sels.flatMap((s) => [...document.querySelectorAll(s)]).filter((e) => e.offsetParent && e.getBoundingClientRect().height)
+    .map((e) => ({ id: e.id || e.className, r: e.getBoundingClientRect() })).sort((a, b) => a.r.top - b.r.top);
+  return rs.slice(1).map((x, i) => [`${rs[i].id} → ${x.id}`, Math.round(x.r.top - rs[i].r.bottom)]);
+}, sels);
+const CONTROL_ROWS = ['#sportsOpts', '#days', '#calendarModes', '.sport-head .chips-row', '#filtersSummary', '#events .hm-chips', '#events .hm-rail'];
+
+test('site: stacked control rows never touch: 8px or more between each (#256)', async () => {
+  for (const width of [320, 390, 1280]) {
+    await open({ events: EVENTS, programs: PROGRAMS, index: AUSTIN_INDEX, regions: { austin: SCHEDULE } });
+    await page.setViewportSize({ width, height: 812 });
+    for (const view of ['openplay', 'booking', 'leagues']) {
+      await page.locator(`#calendarModes [data-view="${view}"]`).click();
+      for (const [pair, gap] of await rowGaps(CONTROL_ROWS)) assert.ok(gap >= 8, `${width}px ${view}: ${pair} is ${gap}px apart`);
+    }
+    await goTab('events');
+    await page.locator(EV_WAIT).first().waitFor({ state: 'attached' });
+    for (const [pair, gap] of await rowGaps(CONTROL_ROWS)) assert.ok(gap >= 8, `${width}px Events: ${pair} is ${gap}px apart`);
+    await context.close();
+  }
+});
+
+test('site: on a phone, scrolled, the controls take at most a quarter of the screen; tap or scroll up opens them (#255)', async () => {
+  await open({ events: EVENTS, programs: PROGRAMS, index: AUSTIN_INDEX, regions: { austin: SCHEDULE }, touch: true });
+  await page.setViewportSize({ width: 375, height: 812 });
+  const chrome = () => page.evaluate(() => document.querySelector('header').getBoundingClientRect().height + document.getElementById('tabBar').getBoundingClientRect().height);
+  const scrollDown = async () => { await page.evaluate(() => { document.body.style.minHeight = '6000px'; scrollTo(0, 200); }); await page.waitForTimeout(300); await page.evaluate(() => scrollTo(0, 1200)); await page.waitForTimeout(400); };
+  for (const view of ['booking', 'leagues', 'openplay']) {
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300);
+    await page.locator(`#calendarModes [data-view="${view}"]`).click();
+    await scrollDown();
+    const h = await chrome();
+    assert.ok(h <= 812 * 0.25, `${view}: controls ${Math.round(h)}px of 812`);
+    assert.equal(await page.locator('#filtersSummary').isVisible(), true, view);
+  }
+  // Tap the line: the whole head opens where you are.
+  await page.locator('#filtersSummary').click();
+  assert.equal(await page.locator('#days').isVisible(), true);
+  // Scrolling down folds it again; scrolling up a little opens it.
+  await page.waitForTimeout(400);
+  await page.evaluate(() => scrollTo(0, 1300)); await page.waitForTimeout(400);
+  await page.evaluate(() => scrollTo(0, 1500)); await page.waitForTimeout(400);
+  assert.equal(await page.locator('#days').isVisible(), false);
+  await page.evaluate(() => scrollTo(0, 1420)); await page.waitForTimeout(400);
+  assert.equal(await page.locator('#days').isVisible(), true);
+  // Events, Saved: never more than a quarter either.
+  for (const t of ['events', 'saved']) {
+    await goTab(t); await scrollDown();
+    const h = await chrome();
+    assert.ok(h <= 812 * 0.25, `${t}: controls ${Math.round(h)}px of 812`);
+  }
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: the sections bar is on screen and uncovered on every tab, the Map with a place open too (#254)', async () => {
+  await open({ events: EVENTS, index: MAP_INDEX, regions: { austin: MAP_SCHED }, maps: MAP_MAPS, url: '/', waitFor: EV_WAIT });
+  await page.setViewportSize({ width: 375, height: 812 });
+  // First visit: one line says where the sections are; it goes once the bar is used.
+  assert.match(await page.locator('.tb-tip').textContent(), /Events, Sports, Map and Saved are down here/);
+  const covered = () => page.evaluate(() => [...document.querySelectorAll('#tabBar .tb')].filter((a) => {
+    const r = a.getBoundingClientRect();
+    if (r.bottom > innerHeight + 1 || r.top < 0) return true;
+    const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return !a.contains(at);
+  }).map((a) => a.dataset.tabGo));
+  for (const t of ['events', 'sports', 'saved', 'map']) {
+    await goTab(t);
+    assert.deepEqual(await covered(), [], t);
+    assert.equal(await tabOn(), t);
+  }
+  assert.equal(await page.locator('.tb-tip').count(), 0);
+  await page.locator('#map .pin').first().click();
+  await page.locator('#placeSheet').waitFor();
+  assert.deepEqual(await covered(), [], 'map, place open');
+  // A new visit: no tip.
+  await page.reload(); await page.locator('#tabBar .tb').first().waitFor();
+  assert.equal(await page.locator('.tb-tip').count(), 0);
+});
+
+test('site: Map has a way back: ☰ List and Back return to the same list, day and filters (#253)', async () => {
+  // A phone, and a computer narrow enough that Map takes the page (1000px+ shows it beside the list).
+  for (const width of [390, 800]) {
+    await open({ events: EVENTS, index: MAP_INDEX, regions: { austin: MAP_SCHED }, maps: MAP_MAPS });
+    await page.setViewportSize({ width, height: 812 });
+    await page.locator('#days [data-di="2"]').click();
+    const listUrl = page.url();
+    await goTab('map');
+    assert.match(page.url(), /layout=map/);
+    await page.locator('#mapList').click();
+    assert.equal(page.url(), listUrl, '☰ List: same list, same day');
+    assert.equal(await tabOn(), 'sports');
+    assert.equal(await page.locator('#days [data-di="2"]').getAttribute('aria-pressed'), 'true');
+    await goTab('map');
+    await page.goBack();
+    assert.equal(page.url(), listUrl, 'Back: same list');
+    assert.equal(await page.locator('#mapCard').isVisible(), false);
+    // From Events too.
+    await goTab('events'); await page.locator(EV_WAIT).first().waitFor({ state: 'attached' });
+    const evUrl = page.url();
+    await goTab('map'); await page.locator('#mapList').click();
+    assert.equal(page.url(), evUrl);
+    assert.equal(await tabOn(), 'events');
+    await context.close();
+  }
 });

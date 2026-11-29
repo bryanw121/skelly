@@ -18,11 +18,15 @@ export function MapNear({ town, all }: MapNearProps) {
 
 export const drawMapNear = (el: HTMLElement, p: MapNearProps | null) => mount(p ? <MapNear {...p} /> : null, el);
 
-/** The Map tab's switch over the map (#249): Events, or the sport picked on Sports. */
-export type MapSwitchProps = { events: boolean; sport: string; pick: (events: boolean) => void };
+/** The Map tab's switch over the map (#249): Events, or the sport picked on Sports; and ☰ List
+ * (#253), bottom centre, back to the list you came from. */
+export type MapSwitchProps = { events: boolean; sport: string; pick: (events: boolean) => void; list: () => void };
 export const drawMapSwitch = (el: HTMLElement, p: MapSwitchProps | null) => mount(p ? (
-  <div class="map-switch" role="group" aria-label="Show on the map">
-    <button type="button" aria-pressed={p.events} onClick={() => p.pick(true)}>Events</button>
-    <button type="button" aria-pressed={!p.events} onClick={() => p.pick(false)}>{p.sport}</button>
-  </div>
+  <>
+    <div class="map-switch" role="group" aria-label="Show on the map">
+      <button type="button" aria-pressed={p.events} onClick={() => p.pick(true)}>Events</button>
+      <button type="button" aria-pressed={!p.events} onClick={() => p.pick(false)}>{p.sport}</button>
+    </div>
+    <button type="button" class="map-list" id="mapList" onClick={p.list}><span aria-hidden="true">☰</span> List</button>
+  </>
 ) : null, el);

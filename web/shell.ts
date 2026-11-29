@@ -28,11 +28,23 @@ export function createShell(ctx: ShellCtx) {
     return (nearestTown(r.towns, [h.lat, h.lng]) as Town | null)?.name ?? null;
   }
   /** A tab in the sections bar: Events and Sports are lists, Map is the map of either, Saved is its own. */
+  let pushed = false; // Map was opened from a list in this visit: Back (or ☰ List) returns to it (#253)
   function go(t: Tab) {
+    if (t === 'map' && st.layout !== 'map' && st.section !== 'saved') { history.pushState(history.state, '', location.href); pushed = true; }
+    else if (t !== 'map') pushed = false;
     if (t === 'map') { if (st.section === 'saved') st.section = 'events'; st.layout = 'map'; } else { st.layout = 'list'; st.section = t; }
     for (const d of document.querySelectorAll<HTMLDialogElement>('dialog.sheet')) if (d.open) d.close();
     ctx.changed(); scrollTo({ top: 0 });
   }
+  /** ☰ List on the map: the list of the same section, day and filters. */
+  function toList() {
+    if (pushed) { history.back(); return; }
+    st.layout = 'list'; ctx.changed();
+  }
+  addEventListener('popstate', () => {
+    if (st.layout !== 'map') return;
+    pushed = false; st.layout = 'list'; ctx.changed();
+  });
   function render() {
     const t = town(), short = (ctx.region()?.name ?? '').split(',')[0], here = !!ctx.here();
     drawPlace($('placeBtn'), t ? `Near ${t}` : short || 'Pick a city');
@@ -44,8 +56,8 @@ export function createShell(ctx: ShellCtx) {
     drawCities($('cityOpts'), (regions.length > 1 ? regions : []).map((r) => ({ id: r.id, name: r.name, on: r.id === ctx.region()?.id })), (id) => { ($('citySheet') as HTMLDialogElement).close(); ctx.pick(id); });
     let usage = false; try { usage = !!localStorage.getItem('skelly.owner'); } catch { /* storage off */ }
     const tabs = { current: (st.section === 'saved' ? 'saved' : st.layout === 'map' && ctx.mapReady() ? 'map' : st.section) as Tab, saved: ctx.saved(), map: ctx.mapReady(), usage, go };
-    drawTabs($('tabBar'), tabs); drawTabs($('topNav'), tabs);
+    drawTabs($('tabBar'), { ...tabs, tip: true }); drawTabs($('topNav'), tabs);
     document.body.dataset.section = st.section;
   }
-  return { render, go, town };
+  return { render, go, town, toList };
 }
