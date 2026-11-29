@@ -9,6 +9,7 @@ import { test, before, after, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { splitEvents } from '../lib/events-split.js';
 import { chromium } from 'playwright';
 import { repoPath, loadEnv } from '../lib/paths.js';
@@ -109,7 +110,8 @@ let hits = []; // /api/hit batches the page sent (usage metrics)
 // or a sport/region link, which the app also reads as sports). `waitFor` is what the page
 // shows when its data arrives (the events list in the Events view, the session list in Sports).
 async function open({ where = null, programs = null, schedule = SCHEDULE, courts = COURTS, events = null, apiCourts = { status: 500, body: '{"error":"down"}' }, index = null, regions = {}, occurrences = {}, maps = null, url = '/?view=openplay', timezoneId = 'America/Los_Angeles', clock = CLOCK, geolocation = null, touch = false, usage = false, split = false, waitFor = '#list .row, #list .error, #list .empty' } = {}) {
-  context = await browser.newContext({ timezoneId, locale: 'en-US', ...(geolocation ? { geolocation, permissions: ['geolocation'] } : {}), ...(touch ? { hasTouch: true } : {}) }); // viewer elsewhere: the page still shows Austin time
+  // The service worker would fetch around page.route's fixtures: off here, on in its own test (#258).
+  context = await browser.newContext({ serviceWorkers: 'block', timezoneId, locale: 'en-US', ...(geolocation ? { geolocation, permissions: ['geolocation'] } : {}), ...(touch ? { hasTouch: true } : {}) }); // viewer elsewhere: the page still shows Austin time
   page = await context.newPage();
   pageErrors = [];
   page.on('pageerror', (e) => pageErrors.push(e.message));
@@ -2373,17 +2375,19 @@ test('site: Map has a way back: ☰ List and Back return to the same list, day a
 // the first-load budget, and its first rows appear within the time budget on a 4x slower CPU.
 test('site: first-load budget: a phone opening Events stays within web/perf-budget.json, without the map library (#258)', async () => {
   const budget = JSON.parse(readFileSync(new URL('../web/perf-budget.json', import.meta.url), 'utf8'));
-  context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'America/Chicago', locale: 'en-US' });
+  context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, timezoneId: 'America/Chicago', locale: 'en-US' });
   page = await context.newPage();
   await page.clock.setFixedTime(CLOCK);
   const own = [];
+  let schedAsked = null;
   await page.route('**/*', (route) => {
     const u = new URL(route.request().url());
     if (u.origin !== origin) return route.abort();
     const json = (v) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(v) });
     if (u.pathname === '/data/index.json') return json(MAP_INDEX);
-    if (u.pathname === '/data/regions/austin/schedule.json') return json(MAP_SCHED);
-    if (u.pathname === '/data/events.json') return json(EVENTS);
+    if (u.pathname === '/data/regions/austin/schedule.json') { schedAsked = page.evaluate(() => performance.now()).catch(() => null); return json(MAP_SCHED); }
+    // Events' file is the slow one here, as on a phone: Sports' schedule must still wait for its rows.
+    if (u.pathname === '/data/events.json') return new Promise((r) => setTimeout(r, 600)).then(() => json(EVENTS));
     if (u.pathname === '/data/programs.json') return json(PROGRAMS);
     if (u.pathname === '/data/courts.json') return json(COURTS);
     if (u.pathname === '/maps/maps.json') return json(MAP_MAPS);
@@ -2391,6 +2395,9 @@ test('site: first-load budget: a phone opening Events stays within web/perf-budg
     return route.continue();
   });
   page.on('response', async (r) => { const u = new URL(r.url()); if (u.origin === origin && /\.(html|js|css)$|\/$/.test(u.pathname)) own.push([u.pathname, (await r.body().catch(() => Buffer.alloc(0))).length]); });
+  // When Events' first rows appear, in the page's clock (#258: Sports' schedule waits for them).
+  await page.addInitScript(() => { window.__lt = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push(Math.round(e.duration)); }).observe({ type: 'longtask', buffered: true }); } catch {} });
+  await page.addInitScript(() => { new MutationObserver((_, o) => { if (document.querySelector('#events .hm-row, #events .hm-tile')) { window.__rowsAt = performance.now(); o.disconnect(); } }).observe(document, { childList: true, subtree: true }); });
   const cdp = await context.newCDPSession(page);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const t0 = Date.now();
@@ -2402,6 +2409,10 @@ test('site: first-load budget: a phone opening Events stays within web/perf-budg
   assert.ok(kb <= budget.firstLoadKB, `first load is ${kb} KB, budget ${budget.firstLoadKB} KB: ${own.map(([p, n]) => `${p} ${Math.round(n / 1024)}KB`).join(', ')}`);
   assert.ok(firstRows <= budget.eventsFirstRowsMs, `first rows after ${firstRows} ms (4x CPU), budget ${budget.eventsFirstRowsMs} ms`);
   assert.deepEqual(own.map(([p]) => p).filter((p) => /maplibre|pmtiles|basemaps/.test(p)), [], 'no map library on a phone list');
+  const longest = Math.max(0, ...(await page.evaluate(() => window.__lt)));
+  assert.ok(longest <= budget.longTaskMs, `the page froze for ${longest} ms in one go (budget ${budget.longTaskMs} ms)`);
+  const rowsAt = await page.evaluate(() => window.__rowsAt), schedAt = await schedAsked;
+  assert.ok(schedAt != null && rowsAt != null && schedAt >= rowsAt, `Sports' schedule asked at ${schedAt} ms, Events' rows at ${rowsAt} ms: it must wait for them`);
   console.log(`# first load ${kb} KB, first rows ${firstRows} ms (4x CPU), wall ${Date.now() - t0} ms`);
 });
 
@@ -2427,4 +2438,34 @@ test('site: a known city loads only its own events file; other cities are counte
   await open({ events: feed, index: INDEX2, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events&region=austin', waitFor: EV_WAIT });
   assert.ok(dataCalls.includes('/data/events.json'));
   assert.ok(!(await rowTitles()).includes('Dallas Thing'));
+});
+
+// #258: a return visit with no connection still draws Events from the service worker's copies,
+// and a return visit doesn't wait on the network for the page or the data.
+test('site: offline on a return visit, Events still draws from the service worker\'s copies (#258)', async () => {
+  // The worker's own requests skip Playwright's routing, so this test serves its data as files
+  // (paths every other test answers itself), and removes them after.
+  const { mkdirSync, writeFileSync, rmSync } = await import('node:fs');
+  const dist = repoPath('dist/data');
+  const files = { 'events.json': EVENTS, 'index.json': MAP_INDEX, 'regions/austin/schedule.json': MAP_SCHED };
+  for (const [f, v] of Object.entries(files)) { mkdirSync(join(dist, f, '..'), { recursive: true }); writeFileSync(join(dist, f), JSON.stringify(v)); }
+  try {
+    context = await browser.newContext({ timezoneId: 'America/Chicago', locale: 'en-US' });
+    page = await context.newPage();
+    pageErrors = [];
+    page.on('pageerror', (e) => pageErrors.push(e.message));
+    await page.clock.setFixedTime(CLOCK);
+    await context.route(/^(?!http:\/\/(127\.0\.0\.1|localhost))/, (route) => route.abort()); // nothing leaves the machine
+    await page.goto(`${origin}/?view=events`);
+    await page.locator(EV_WAIT).first().waitFor({ state: 'attached' });
+    await page.waitForFunction(() => !!navigator.serviceWorker?.controller, null, { timeout: 15000, polling: 250 });
+    await page.reload(); // this load goes through the worker and leaves its copies
+    await page.locator('#events .hm-row, #events .hm-tile').first().waitFor({ state: 'attached' });
+    await context.setOffline(true);
+    await page.reload();
+    await page.locator('#events .hm-row, #events .hm-tile').first().waitFor({ state: 'attached', timeout: 15000 });
+    assert.deepEqual(pageErrors, []);
+  } finally {
+    for (const f of Object.keys(files)) rmSync(join(dist, f), { force: true });
+  }
 });

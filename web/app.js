@@ -16,11 +16,11 @@ import { SEARCH_TAGS, highlightParts, matchesText, searchTagLabel, sessionText }
 import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups } from './events-ui.js';
 import { isWhat, whatFromOld, normalWhen } from './home.js';
 import { createHome } from './events-tab.tsx';
-import { createShell } from './shell.ts';
+import { createShell, sportsDataWait } from './shell.ts';
 import { createEventsData } from './events-data.ts';
 import { createHeadFold } from './head-fold.tsx';
 import { createSearch } from './search-box.ts';
-import { pagesBase } from './pages.js';
+import { dataBase, pagesBase } from './pages.js';
 import { drawSessionsList } from './components/SessionsList.tsx';
 import { drawPrograms } from './components/ProgramsList.tsx';
 import { drawMapPanel, drawPlaceSheet } from './components/MapPanel.tsx';
@@ -1651,7 +1651,7 @@ $('showAll').addEventListener('change', (e) => { state.showAll = e.target.checke
 // The scrape publishes data files to GitHub Pages only (the data branch); the copy Vercel
 // bundles from main goes stale. So the Vercel-hosted page reads them from Pages (which allows
 // cross-origin reads). Pages itself and local server.js use their own data/ folder.
-const DATA = `${PAGES}data/`;
+const DATA = `${dataBase(PAGES)}data/`;
 home = createHome({
   st: state, events: regionEvents, markets: () => (events?.markets ?? []).filter((m) => m.region === (region?.id ?? 'austin')), error: () => eventsError, regionName: () => region?.name ?? 'this city', generatedAt: () => events?.generatedAt ?? null,
   today: () => NOW.iso, nowMin: () => regionNow().minutes, here: () => here, town: () => shell.town(), dataBase: DATA, tz: () => TZ, ios: IOS, usageRegion: () => usageRegion(),
@@ -1660,8 +1660,7 @@ home = createHome({
 });
 
 async function getJson(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`); return r.json(); }
-/** Where this region's files are; data/ itself when there's no index (data published before regions). */
-const regionData = () => (index && region ? `${DATA}regions/${region.id}/` : DATA);
+const regionData = () => (index && region ? `${DATA}regions/${region.id}/` : DATA); // where this region's files are; data/ itself without an index
 
 /** Switch to a region: its time zone, its schedule, a sport it has. */
 async function chooseRegion(id, { keepDay = false } = {}) {
@@ -1670,6 +1669,7 @@ async function chooseRegion(id, { keepDay = false } = {}) {
   TZ = region?.timezone ?? TZ;
   setClock();
   if (!keepDay) state.di = 0;
+  if (!schedule) await sportsDataWait(state.section); // Events first: Sports' data waits until Events has drawn (#258)
   try {
     schedule = await getJson(`${regionData()}schedule.json`);
   } catch (e) {

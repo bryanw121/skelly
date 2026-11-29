@@ -6,6 +6,15 @@
 const BASES = ['https://bryanw121.github.io/skelly/', 'https://bryanw121.github.io/schelagg/'];
 const here = typeof location !== 'undefined' ? location.hostname : 'localhost';
 export const OFF_PAGES = !/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(here);
+/** The site's own addresses, where vercel.json passes /data/* through to GitHub Pages (#258). */
+export const OWN_HOST = /(^|\.)skellyevents\.com$|\.vercel\.app$/;
+
+/**
+ * Where to read data/ from (#258): on the site's own addresses, the same address (vercel.json
+ * forwards /data/* to GitHub Pages), so a phone opens no second connection and makes no check
+ * first; elsewhere, `pages` (GitHub Pages or a local copy).
+ */
+export const dataBase = (pages, host = here) => (OWN_HOST.test(host) ? '' : pages);
 
 /** The first base whose data/index.json answers; the first one when none does (its error is then shown as usual). */
 export async function firstUp(bases, { fetch: f = globalThis.fetch, timeoutMs = 6000 } = {}) {
@@ -18,6 +27,7 @@ export async function firstUp(bases, { fetch: f = globalThis.fetch, timeoutMs = 
 /** '' on GitHub Pages or a local copy (files sit next to the page); otherwise the Pages address that works. */
 export async function pagesBase() {
   if (!OFF_PAGES) return '';
+  if (OWN_HOST.test(here)) return BASES[0]; // only the map files come from here; data/ is same-address (dataBase)
   // Remembered for a day on this device (#258): a return visit skips the check's round trip.
   try { const saved = JSON.parse(localStorage.getItem('skelly.pages') || 'null'); if (BASES.includes(saved?.base) && Date.now() - saved.at < 864e5) return saved.base; } catch { /* private mode */ }
   const base = await firstUp(BASES);
