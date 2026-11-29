@@ -6,7 +6,7 @@ name: UI screenshots
 # "Loading…" lines, sideways scrolling). Review them against docs/ui-checklist.md.
 on:
   pull_request:
-    paths: ['web/**', 'vite.config.*', 'scripts/ui-shots.mjs', '.github/workflows/ui-shots.yml']
+    paths: ['web/**', 'vite.config.*', 'e2e/ui-shots.mjs', '.github/workflows/ui-shots.yml']
 
 permissions:
   contents: read
@@ -32,7 +32,7 @@ jobs:
           mkdir -p dist/maps && node -e "const fs=require('fs');const maps=fs.readdirSync('config/regions').map((id)=>{const r=JSON.parse(fs.readFileSync('config/regions/'+id+'/region.json'));const [la,ln]=r.center;return {region:id,bbox:[ln-0.6,la-0.5,ln+0.6,la+0.5],maxzoom:14};});fs.writeFileSync('dist/maps/maps.json',JSON.stringify({maps}))"
       - name: Screenshots
         run: |
-          node scripts/ui-shots.mjs dist ui-shots
+          node e2e/ui-shots.mjs dist ui-shots
           cat ui-shots/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()

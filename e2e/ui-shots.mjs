@@ -4,7 +4,7 @@
 // feedback was about and prints a table (docs/ui-checklist.md has the rest of the list).
 //
 //   npx vite build, then the data branch's public/data into dist/data and a maps.json (ui-shots.yml)
-//   node scripts/ui-shots.mjs [dist dir] [out dir]           (defaults: dist, ui-shots)
+//   node e2e/ui-shots.mjs [dist dir] [out dir]           (defaults: dist, ui-shots)
 import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
