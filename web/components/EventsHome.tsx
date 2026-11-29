@@ -1,7 +1,7 @@
 // The Events tab (#249): On now near you (tiles), Today · Tomorrow · This weekend · Filters, then
 // the picked day's events as compact rows, nearest first. A row opens the event sheet; ♡ saves it.
 // Drawn live by Preact from web/events-tab.tsx, which decides what it shows.
-import { render } from 'preact';
+import { mount } from './mount';
 import { useState } from 'preact/hooks';
 import type { Market, SkellyEvent } from '../types';
 import { EventVisual } from './EventCard';
@@ -160,4 +160,4 @@ export function EventsHome(p: HomeProps) {
   );
 }
 
-export const drawEventsHome = (el: HTMLElement, p: HomeProps) => render(<EventsHome {...p} />, el);
+export const drawEventsHome = (el: HTMLElement, p: HomeProps) => mount(<EventsHome {...p} />, el);

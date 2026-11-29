@@ -1,7 +1,7 @@
 // One event, opened from a row, a tile or a link (#249): a sheet from the bottom on a phone, a
 // panel over the map on a computer. Its date and hours, the place and how far, one line about it,
 // the main link out (See the post / Event page), then Directions · Calendar · Save · Share.
-import { render } from 'preact';
+import { mount } from './mount';
 import type { SkellyEvent } from '../types';
 import { EventVisual } from './EventCard';
 import { Icon, ICON } from './Icons';
@@ -64,4 +64,4 @@ export function EventSheet(p: EventSheetProps) {
   );
 }
 
-export const drawEventSheet = (el: HTMLElement, p: EventSheetProps | null) => render(p ? <EventSheet {...p} /> : null, el);
+export const drawEventSheet = (el: HTMLElement, p: EventSheetProps | null) => mount(p ? <EventSheet {...p} /> : null, el);

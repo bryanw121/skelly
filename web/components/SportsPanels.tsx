@@ -2,7 +2,7 @@
 // venue calendars (#venueCalendars), free public courts (#courts), the sources list
 // (#sourceList) and the calendar subscription line (#subscribe). app.js decides what they say;
 // taps (copy address, copy calendar link) are handled there through data-* attributes.
-import { render } from 'preact';
+import { mount } from './mount';
 
 /** A venue's address with directions and a Copy address button (app.js fills the status). */
 export function Location({ name, address, dest }: { name: string; address: string; dest?: string }) {
@@ -23,7 +23,7 @@ export type Place = { name: string; address: string; dest?: string } | null;
 
 export type BookingRow = { key: string; name: string; city: string; miles: string; price: string | null; noPrice: string; url: string; place: Place; note: string; priceSource: string | null };
 export function drawBookingRows(el: HTMLElement, rows: BookingRow[]) {
-  render(rows.length ? <>{rows.map((r) => {
+  mount(rows.length ? <>{rows.map((r) => {
     const more = !!(r.place || r.note || r.priceSource);
     return (
       <div class="book-row" key={r.key}>
@@ -44,7 +44,7 @@ export function drawBookingRows(el: HTMLElement, rows: BookingRow[]) {
 
 export type VenueCalendar = { key: string; name: string; city: string; place: Place; note: string; stale: boolean; details: { label: string; text: string; url: string | null }[]; reviewedOn: string; url: string };
 export function drawVenueCalendars(el: HTMLElement, list: VenueCalendar[]) {
-  render(<>{list.map((v) => (
+  mount(<>{list.map((v) => (
     <div class="venue-calendar" key={v.key}>
       <b>{v.name}</b> · {v.city}{v.place ? <Location {...v.place} /> : null}
       <p class="note">{v.note}</p>
@@ -58,14 +58,14 @@ export function drawVenueCalendars(el: HTMLElement, list: VenueCalendar[]) {
 }
 
 export type Court = { key: string; park: string; closed: string | null; what: string };
-export const drawCourts = (el: HTMLElement, courts: Court[]) => render(<>{courts.map((c) => (
+export const drawCourts = (el: HTMLElement, courts: Court[]) => mount(<>{courts.map((c) => (
   <div class={`court ${c.closed ? 'closed' : ''}`} key={c.key}><span>{c.park}</span><span>{c.closed ?? c.what}</span></div>
 ))}</>, el);
 
 export type SourceItem = { key: string; ok: boolean; name: string; line: string; warnings: string[] };
-export const drawSourceList = (el: HTMLElement, list: SourceItem[]) => render(<>{list.map((s) => (
+export const drawSourceList = (el: HTMLElement, list: SourceItem[]) => mount(<>{list.map((s) => (
   <li class={s.ok ? 'ok' : 'bad'} key={s.key}><b>{s.name}</b> <span>{s.line}</span> {s.warnings.map((w) => <div class="note">{w}</div>)}</li>
 ))}</>, el);
 
-export const drawSubscribe = (el: HTMLElement, s: { webcal: string; https: string; sport: string }) => render(
+export const drawSubscribe = (el: HTMLElement, s: { webcal: string; https: string; sport: string }) => mount(
   <>📅 <a href={s.webcal}>Subscribe in your calendar</a> to see {s.sport} here, updated hourly · <button type="button" class="copy-cal" data-copy={s.https} title="For calendars that add a subscription from a link, such as Google Calendar's 'From URL'">Copy calendar link</button></>, el);

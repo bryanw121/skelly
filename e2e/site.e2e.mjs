@@ -2222,3 +2222,23 @@ test('site: Sports list (Preact): an open Details stays open when the list redra
   assert.equal(await again.locator('details.more').getAttribute('open'), '', 'still open after the list was redrawn');
   assert.deepEqual(pageErrors, []);
 });
+
+// #252: the static "Loading …" placeholders in index.html stayed under the drawn lists for good
+// (Preact keeps what was in an element before its first draw). Every tab and mode, once its data
+// is in, shows no loading line anywhere on the page.
+test('site: once a tab has drawn, no "Loading …" line is left anywhere (#252)', async () => {
+  const stuck = () => page.evaluate(() => [...document.querySelectorAll('.loading, .spin')]
+    .filter((e) => e.offsetParent && !e.closest('[hidden]')).map((e) => `${e.parentElement?.id || e.parentElement?.className}: ${e.textContent.trim()}`));
+  await open({ events: EVENTS, programs: PROGRAMS, index: AUSTIN_INDEX, regions: { austin: SCHEDULE }, url: '/', waitFor: EV_WAIT });
+  assert.deepEqual(await stuck(), [], 'Events');
+  await goTab('sports');
+  await page.locator('#list .row, #list .empty').first().waitFor({ state: 'attached' });
+  assert.deepEqual(await stuck(), [], 'Sports: Open play');
+  await page.locator('#calendarModes [data-view="leagues"]').click();
+  await page.locator('#programs .prog').first().waitFor();
+  assert.deepEqual(await stuck(), [], 'Sports: Leagues');
+  await goTab('saved');
+  await page.locator('#savedPanel').waitFor();
+  assert.deepEqual(await stuck(), [], 'Saved');
+  assert.deepEqual(pageErrors, []);
+});

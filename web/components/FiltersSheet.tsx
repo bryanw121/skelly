@@ -1,6 +1,6 @@
 // Filters (#249): everything that narrows Events in one sheet. What (any of them), When, How far
 // (once the location is known) and Free only. Each choice applies at once; Show N events closes it.
-import { render } from 'preact';
+import { mount } from './mount';
 import { EVENT_ICONS } from '../search.js';
 import { Icon, ICON } from './Icons';
 
@@ -76,4 +76,4 @@ export function FiltersSheet(p: FiltersProps) {
   );
 }
 
-export const drawFiltersSheet = (el: HTMLElement, p: FiltersProps | null) => render(p ? <FiltersSheet {...p} /> : null, el);
+export const drawFiltersSheet = (el: HTMLElement, p: FiltersProps | null) => mount(p ? <FiltersSheet {...p} /> : null, el);
