@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        251,
         246,
         242,
         240,
@@ -11,13 +10,14 @@
         249,
         253,
         253,
-        256
+        256,
+        251
       ],
-      "sessions": 256,
+      "sessions": 251,
       "coverage": {
         "end": 1,
         "price": 1,
-        "level": 0.7,
+        "level": 0.71,
         "venue": 1,
         "city": 1,
         "surface": 1,
@@ -32,9 +32,9 @@
         115,
         115,
         115,
-        115,
         92,
         93,
+        115,
         115,
         115,
         115,
@@ -72,13 +72,13 @@
     },
     "volleyworld": {
       "counts": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
         10,
-        11,
-        11,
-        11,
-        11,
-        11,
-        11,
         10,
         10,
         10
@@ -214,16 +214,16 @@
       "counts": [
         5,
         5,
+        6,
+        6,
+        6,
+        6,
+        4,
+        4,
         5,
-        6,
-        6,
-        6,
-        6,
-        4,
-        4,
-        5
+        4
       ],
-      "sessions": 5,
+      "sessions": 4,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -276,8 +276,6 @@
         "participants[]",
         "participants[].createdAt",
         "participants[].externalReference",
-        "participants[].externalReference.level",
-        "participants[].externalReference.name",
         "participants[].id",
         "participants[].isCoach",
         "participants[].isHost",
@@ -301,7 +299,6 @@
         "scheduleId",
         "scheduleReference",
         "slots",
-        "slots[]",
         "sport",
         "sport.avgGameDuration",
         "sport.competitionType",
@@ -760,7 +757,7 @@
         34,
         34,
         34,
-        34,
+        33,
         33,
         33,
         33
@@ -827,7 +824,7 @@
         17,
         17,
         17,
-        17,
+        16,
         16,
         16,
         16
@@ -921,7 +918,7 @@
       "contentHash": "1a56c3b727a58c8f"
     },
     "georgetown-pickleball": {
-      "failStreak": 683
+      "failStreak": 684
     },
     "dallas-reclub": {
       "counts": [
@@ -1073,8 +1070,8 @@
         23,
         23,
         23,
-        23,
         25,
+        21,
         21,
         21,
         21

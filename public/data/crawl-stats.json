@@ -2,6 +2,78 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-11-29T20:49:54.308Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-11-29T20:49:54.235Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-11-29T20:49:52.165Z",
+   "hosts": {
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 199
+    },
+    "app.getopencourt.com": {
+     "requests": 294,
+     "ok": 294,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 51186
+    },
+    "sweatpals.com": {
+     "requests": 4,
+     "ok": 4,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2044
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 13,
+     "ok": 13,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 4006
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1242
+    },
+    "reclub.co": {
+     "requests": 43,
+     "ok": 43,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 59357
+    },
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 202
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-11-29T18:28:20.916Z",
    "hosts": {
     "geocoding.geo.census.gov": {
