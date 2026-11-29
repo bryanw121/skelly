@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T10:22:02.199Z",
+  "generatedAt": "2026-11-29T14:19:10.362Z",
   "sources": [
     {
       "id": "austin-club-openplay",
@@ -12,7 +12,7 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-11-29T10:16:11.891Z",
+      "checkedAt": "2026-11-29T14:13:20.946Z",
       "count": 253
     },
     {
@@ -25,7 +25,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-11-29T10:16:11.891Z",
+      "checkedAt": "2026-11-29T14:13:20.946Z",
       "count": 115
     },
     {
@@ -38,7 +38,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-11-29T10:16:11.892Z",
+      "checkedAt": "2026-11-29T14:13:20.946Z",
       "count": 0
     },
     {
@@ -51,7 +51,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-11-29T10:16:11.892Z",
+      "checkedAt": "2026-11-29T14:13:20.946Z",
       "count": 10
     },
     {
@@ -104,7 +104,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-11-29T10:16:11.894Z",
+      "checkedAt": "2026-11-29T14:13:20.947Z",
       "count": 4
     },
     {
@@ -131,7 +131,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-11-29T10:16:12.182Z",
+      "checkedAt": "2026-11-29T14:13:20.948Z",
       "count": 3
     },
     {
@@ -201,7 +201,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-11-29T10:16:15.105Z",
+      "checkedAt": "2026-11-29T14:13:21.266Z",
       "count": 33
     },
     {
@@ -214,7 +214,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-11-29T10:16:16.584Z",
+      "checkedAt": "2026-11-29T14:13:22.010Z",
       "count": 16
     },
     {
@@ -243,7 +243,7 @@
       "kind": "City parks schedule",
       "site": "https://parks.georgetown.org/?p=18244",
       "ok": false,
-      "checkedAt": "2026-11-29T10:16:21.800Z",
+      "checkedAt": "2026-11-29T14:13:26.160Z",
       "failingSince": "2026-11-15T16:13:18.374Z",
       "error": "fetch failed",
       "kept": 0
@@ -268,7 +268,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-11-29T10:16:21.962Z",
+      "checkedAt": "2026-11-29T14:13:26.212Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -420,7 +420,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-11-29T10:16:31.272Z",
+      "checkedAt": "2026-11-29T14:13:32.233Z",
       "count": 21
     },
     {
@@ -446,7 +446,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-11-29T10:16:32.905Z",
+      "checkedAt": "2026-11-29T14:13:36.166Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -15699,15 +15699,6 @@
       "region": "houston"
     },
     {
-      "id": "src-usspt",
-      "name": "USSPT",
-      "city": "Lewisville",
-      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
-      "lat": 33.06454,
-      "lng": -97.005745,
-      "region": "dallas"
-    },
-    {
       "id": "src-absolute-volleyball-academy-and-absolute-beach",
       "name": "Absolute Volleyball Academy and Absolute Beach",
       "city": "Houston",
@@ -15805,6 +15796,15 @@
       "lat": 29.72073,
       "lng": -95.50309,
       "region": "houston"
+    },
+    {
+      "id": "src-usspt",
+      "name": "USSPT",
+      "city": "Lewisville",
+      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
+      "lat": 33.06454,
+      "lng": -97.005745,
+      "region": "dallas"
     },
     {
       "id": "src-greenbriar-community-center",
