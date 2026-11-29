@@ -41,6 +41,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # The events feed per city (#258): visitors download their city's events, not every city's.
+      - name: Split the events feed by city
+        run: node scripts/split-events.mjs
       - id: pages
         uses: actions/configure-pages@v5
       - name: Fetch live court calendars
