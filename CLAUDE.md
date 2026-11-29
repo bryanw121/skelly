@@ -19,6 +19,10 @@
 - Only the scheduled canary records new answers, inside its weekly request budget.
 - Coverage of `lib/`, `api/` and `scripts/` only goes up (`test/coverage-floor.json`, checked by `npm run coverage` in CI).
 
+## UI changes (#259)
+- Review every UI pull request against `docs/ui-checklist.md`, with the phone and computer screenshots the **UI screenshots** job attaches (light and dark, real data).
+- After a UI merge, check the live site on a phone before calling it done.
+
 ## Other rules that already apply
 - Keep the list view and the map view consistent: a feature on one belongs on the other.
 - Mobile first: touch targets 44px+, inputs 16px+, works at 320px wide.

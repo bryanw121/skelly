@@ -1,0 +1,42 @@
+name: UI screenshots
+
+# Every pull request that changes the site (#259): phone and computer screenshots of Events,
+# Sports (each view, and scrolled), Map and Saved, light and dark, on the real published data,
+# plus a table of what the Nov 29 feedback was about (controls' share of the screen, leftover
+# "Loading…" lines, sideways scrolling). Review them against docs/ui-checklist.md.
+on:
+  pull_request:
+    paths: ['web/**', 'vite.config.*', 'scripts/ui-shots.mjs', '.github/workflows/ui-shots.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build with the published data
+        run: |
+          npx vite build
+          git fetch -q origin data
+          mkdir -p dist/data && git archive origin/data public/data | tar -x -C /tmp && cp -r /tmp/public/data/. dist/data/
+          # The map tiles are built only for the published site (pages.yml); the Map tab and its pins show without them.
+          mkdir -p dist/maps && node -e "const fs=require('fs');const maps=fs.readdirSync('config/regions').map((id)=>{const r=JSON.parse(fs.readFileSync('config/regions/'+id+'/region.json'));const [la,ln]=r.center;return {region:id,bbox:[ln-0.6,la-0.5,ln+0.6,la+0.5],maxzoom:14};});fs.writeFileSync('dist/maps/maps.json',JSON.stringify({maps}))"
+      - name: Screenshots
+        run: |
+          node scripts/ui-shots.mjs dist ui-shots
+          cat ui-shots/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-shots
+          path: ui-shots
+          retention-days: 30
