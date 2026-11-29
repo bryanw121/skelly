@@ -9,6 +9,7 @@ import { test, before, after, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { splitEvents } from '../lib/events-split.js';
 import { chromium } from 'playwright';
 import { repoPath, loadEnv } from '../lib/paths.js';
 
@@ -102,17 +103,18 @@ after(async () => {
 const titlesWithVenue = () => page.locator('#list .row .venue b').allTextContents();
 
 let pageErrors = [];
+let dataCalls = []; // the data files the page asked for
 let hits = []; // /api/hit batches the page sent (usage metrics)
 // The app defaults to Events; the sports tests open an explicit sports view (/?view=openplay
 // or a sport/region link, which the app also reads as sports). `waitFor` is what the page
 // shows when its data arrives (the events list in the Events view, the session list in Sports).
-async function open({ where = null, programs = null, schedule = SCHEDULE, courts = COURTS, events = null, apiCourts = { status: 500, body: '{"error":"down"}' }, index = null, regions = {}, occurrences = {}, maps = null, url = '/?view=openplay', timezoneId = 'America/Los_Angeles', clock = CLOCK, geolocation = null, touch = false, usage = false, waitFor = '#list .row, #list .error, #list .empty' } = {}) {
+async function open({ where = null, programs = null, schedule = SCHEDULE, courts = COURTS, events = null, apiCourts = { status: 500, body: '{"error":"down"}' }, index = null, regions = {}, occurrences = {}, maps = null, url = '/?view=openplay', timezoneId = 'America/Los_Angeles', clock = CLOCK, geolocation = null, touch = false, usage = false, split = false, waitFor = '#list .row, #list .error, #list .empty' } = {}) {
   context = await browser.newContext({ timezoneId, locale: 'en-US', ...(geolocation ? { geolocation, permissions: ['geolocation'] } : {}), ...(touch ? { hasTouch: true } : {}) }); // viewer elsewhere: the page still shows Austin time
   page = await context.newPage();
   pageErrors = [];
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.clock.setFixedTime(clock);
-  apiCalls = []; hits = [];
+  apiCalls = []; hits = []; dataCalls = [];
   if (usage) await page.addInitScript(() => localStorage.setItem('skelly.usage', 'on'));
   await page.route('**/*', (route) => {
     const u = new URL(route.request().url());
@@ -132,6 +134,11 @@ async function open({ where = null, programs = null, schedule = SCHEDULE, courts
     }
     // Without `index` there's no data/index.json: the page uses the combined schedule (data from before regions).
     if (u.pathname === '/data/index.json') return index ? json(index) : route.fulfill({ status: 404, body: 'Not found' });
+    if (u.pathname.startsWith('/data/')) dataCalls.push(u.pathname);
+    // The events feed per city, as pages.yml publishes it (#258): only when the test asks.
+    const evr = u.pathname.match(/^\/data\/regions\/([a-z-]+)\/events\.json$/);
+    if (evr) return split && events && splitEvents(events).files[evr[1]] ? json(splitEvents(events).files[evr[1]]) : route.fulfill({ status: 404, body: 'Not found' });
+    if (u.pathname === '/data/events-summary.json') return split && events ? json(splitEvents(events).summary) : route.fulfill({ status: 404, body: 'Not found' });
     const reg = u.pathname.match(/^\/data\/regions\/([a-z-]+)\/schedule\.json$/);
     if (reg) return regions[reg[1]] ? json(regions[reg[1]]) : route.fulfill({ status: 404, body: 'Not found' });
     const occ = u.pathname.match(/^\/data\/regions\/([a-z-]+)\/occurrences\.json$/);
@@ -2396,4 +2403,28 @@ test('site: first-load budget: a phone opening Events stays within web/perf-budg
   assert.ok(firstRows <= budget.eventsFirstRowsMs, `first rows after ${firstRows} ms (4x CPU), budget ${budget.eventsFirstRowsMs} ms`);
   assert.deepEqual(own.map(([p]) => p).filter((p) => /maplibre|pmtiles|basemaps/.test(p)), [], 'no map library on a phone list');
   console.log(`# first load ${kb} KB, first rows ${firstRows} ms (4x CPU), wall ${Date.now() - t0} ms`);
+});
+
+// #258: a visitor whose city is known downloads that city's events, not every city's; the city
+// list and map still count the other cities (from the summary); a city without its own file yet
+// falls back to the whole feed.
+test('site: a known city loads only its own events file; other cities are counted from the summary (#258)', async () => {
+  const feed = { ...EVENTS, events: [...EVENTS.events, { ...EVENTS.events[0], id: 'dal-1', region: 'dallas', title: 'Dallas Thing' }] };
+  const INDEX2 = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }, { id: 'dallas', name: 'Dallas, TX', timezone: 'America/Chicago', center: [32.78, -96.8], sports: ['volleyball'] }] };
+  await open({ events: feed, index: INDEX2, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events&region=austin', waitFor: EV_WAIT, split: true });
+  assert.ok(dataCalls.includes('/data/regions/austin/events.json'), dataCalls.join(', '));
+  assert.ok(!dataCalls.includes('/data/events.json'), 'not the whole feed');
+  assert.ok((await rowTitles()).length + (await tileTitles()).length > 0);
+  assert.ok(!(await rowTitles()).includes('Dallas Thing'));
+  // Switching city loads that city's file.
+  await pickCity('dallas');
+  await page.locator('#events .hm-row, #events .hm-tile').filter({ hasText: 'Dallas Thing' }).first().waitFor();
+  assert.ok(dataCalls.includes('/data/regions/dallas/events.json'));
+  assert.ok(!dataCalls.includes('/data/events.json'));
+  assert.deepEqual(pageErrors, []);
+  // Not split (an older deploy): the whole feed, as before.
+  await context.close();
+  await open({ events: feed, index: INDEX2, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events&region=austin', waitFor: EV_WAIT });
+  assert.ok(dataCalls.includes('/data/events.json'));
+  assert.ok(!(await rowTitles()).includes('Dallas Thing'));
 });

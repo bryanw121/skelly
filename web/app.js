@@ -17,6 +17,7 @@ import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups } from './ev
 import { isWhat, whatFromOld, normalWhen } from './home.js';
 import { createHome } from './events-tab.tsx';
 import { createShell } from './shell.ts';
+import { createEventsData } from './events-data.ts';
 import { createHeadFold } from './head-fold.tsx';
 import { createSearch } from './search-box.ts';
 import { pagesBase } from './pages.js';
@@ -295,7 +296,7 @@ const map = createMap({
   pick: () => mapPick, setPick: (id) => { mapPick = id; }, save: () => save(), syncUrl: () => syncUrl(),
   viewKey: () => (state.section === 'events' ? `${region.id}|events|all` : `${region.id}|${state.sport}|${state.view}|${state.di}|${state.tab}`),
   isEvents: () => state.section === 'events', isBooking: () => state.view === 'booking', cityCount: (r) => cityCount(r),
-  hasPlaces: (id) => state.section !== 'events' || (events ? eventsForRegion(events, id) : []).some((ev) => (ev.endDate ?? ev.startDate) >= NOW.iso),
+  hasPlaces: (id) => state.section !== 'events' || eventsData.upcoming(id, NOW.iso) > 0,
   chooseRegion: (id, o) => chooseRegion(id, o), pinVisual: (p) => eventVisual(p.lead, 24, p),
   drawPick: (places) => {
     for (const r of $('mapPanel').querySelectorAll('.place-row')) { const on = r.dataset.pin === mapPick; r.classList.toggle('on', on); r.setAttribute('aria-pressed', String(on)); }
@@ -1230,7 +1231,7 @@ const unfold = () => {
 const occCache = new Map(); // region id → its occurrences.json (for the other cities' bubbles)
 /** How much is on in a region for what the map is showing: { n, label } or null when unknown. */
 function cityCount(r) {
-  if (state.section === 'events') { const n = (events ? eventsForRegion(events, r.id) : []).filter((e) => (e.endDate ?? e.startDate) >= NOW.iso).length; return { n, label: `${n} event${n === 1 ? '' : 's'}` }; }
+  if (state.section === 'events') { const n = eventsData.upcoming(r.id, NOW.iso); return { n, label: `${n} event${n === 1 ? '' : 's'}` }; }
   if (state.view !== 'openplay') return null;
   const occ = occCache.get(r.id);
   if (!occ) {
@@ -1665,7 +1666,7 @@ const regionData = () => (index && region ? `${DATA}regions/${region.id}/` : DAT
 /** Switch to a region: its time zone, its schedule, a sport it has. */
 async function chooseRegion(id, { keepDay = false } = {}) {
   region = index?.regions?.find((r) => r.id === id) ?? index?.regions?.[0] ?? null;
-  state.region = region?.id ?? null;
+  state.region = region?.id ?? null; eventsData.load(state.region);
   TZ = region?.timezone ?? TZ;
   setClock();
   if (!keepDay) state.di = 0;
@@ -1682,9 +1683,8 @@ async function chooseRegion(id, { keepDay = false } = {}) {
   render();
 }
 
-// The events feed starts first and in parallel (Events is the front page); it renders as soon as
-// it lands, whatever else is still loading.
-getJson(`${DATA}events.json`).then((d) => { events = d; }, (e) => { eventsError = e.message; }).then(() => { if (state.section === 'events') render(); });
+// The events feed (web/events-data.ts) starts first and in parallel; it renders as soon as it lands.
+const eventsData = createEventsData({ base: DATA, getJson, loaded: (d, e) => { events = d; eventsError = e; if (state.section === 'events') render(); } }); eventsData.load(state.region);
 // The regions first, then the chosen region's schedule, then court calendars: the pre-built
 // file, or the live API when running locally. Without an index (data published before regions
 // existed) the combined data/schedule.json is the one region.
