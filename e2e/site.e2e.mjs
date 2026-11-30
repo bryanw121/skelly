@@ -2083,11 +2083,11 @@ test('site: loading is shown: a spinner on the map while tiles download (gone on
   await page.evaluate(() => window.__schelaggMap.fire('idle'));
   assert.equal(await page.locator('#mapLoading').isHidden(), true);
   // Location: a lookup that hasn't answered yet spins on 📍 and stops when it does.
-  await page.evaluate(() => { navigator.geolocation.getCurrentPosition = (ok, fail) => { window.__geoFail = fail; }; });
+  await page.evaluate(() => { navigator.geolocation.watchPosition = (ok, fail) => { window.__geoFail = fail; return 1; }; navigator.geolocation.clearWatch = () => {}; });
   await locate();
   assert.equal(await page.evaluate(() => document.body.classList.contains('locating')), true);
   assert.equal(await page.locator('#nearest').getAttribute('aria-busy'), 'true');
-  await page.evaluate(() => window.__geoFail());
+  await page.evaluate(() => window.__geoFail({ code: 3, PERMISSION_DENIED: 1 })); // timed out
   assert.equal(await page.evaluate(() => document.body.classList.contains('locating')), false);
   assert.deepEqual(pageErrors, []);
 });
@@ -2468,4 +2468,53 @@ test('site: offline on a return visit, Events still draws from the service worke
   } finally {
     for (const f of Object.keys(files)) rmSync(join(dist, f), { force: true });
   }
+});
+
+// Nov 29: "Use my location" read one position when tapped and kept it for a day, so "Using your
+// location · Near …" went on naming where the phone had been. It now follows the phone while on.
+test('site: "Use my location" follows the phone: Near <town> and the city change as it moves; off stays off', async () => {
+  const cfg = (id) => JSON.parse(readFileSync(new URL(`../config/regions/${id}/region.json`, import.meta.url), 'utf8'));
+  const reg = (id, name) => ({ id, name, timezone: 'America/Chicago', center: cfg(id).center, towns: cfg(id).towns, sports: ['volleyball'] });
+  const INDEX2 = { generatedAt: SCHEDULE.generatedAt, regions: [reg('austin', 'Austin, TX'), reg('dallas', 'Dallas–Fort Worth, TX')] };
+  const place = () => page.locator('#placeBtn').textContent();
+  const DOWNTOWN = { latitude: 30.2672, longitude: -97.7431 }, DELL_DIAMOND = { latitude: 30.5273, longitude: -97.6309 }, DALLAS = { latitude: 32.7755, longitude: -96.8089 };
+  await open({ index: INDEX2, regions: { austin: SCHEDULE, dallas: SCHEDULE }, geolocation: DOWNTOWN, url: '/?view=openplay&region=austin' });
+  await locate();
+  await page.waitForFunction(() => /Near Austin/.test(document.getElementById('placeBtn').textContent));
+  assert.equal(await page.locator('#nearest').getAttribute('aria-pressed'), 'true');
+  // Drive to Round Rock: the town follows (a move redraws within ~10 s).
+  await context.setGeolocation(DELL_DIAMOND);
+  await page.waitForFunction(() => /Near Round Rock/.test(document.getElementById('placeBtn').textContent), null, { timeout: 20000 });
+  // On to Dallas: the city switches at once.
+  await context.setGeolocation(DALLAS);
+  await page.waitForFunction(() => /region=dallas/.test(location.search) && /Near Dallas/.test(document.getElementById('placeBtn').textContent), null, { timeout: 20000 });
+  // Tap to stop: off, and moving no longer changes anything.
+  await locate();
+  assert.equal(await page.locator('#nearest').getAttribute('aria-pressed'), 'false');
+  await context.setGeolocation(DOWNTOWN);
+  await page.waitForTimeout(1500);
+  assert.match(page.url(), /region=dallas/);
+  assert.doesNotMatch(await place(), /Near Austin|Near Round Rock/);
+  // Off stays off on the next visit.
+  await page.reload();
+  await page.locator('#placeBtn').waitFor();
+  await page.waitForTimeout(1000);
+  assert.notEqual(await page.locator('#nearest').getAttribute('aria-pressed'), 'true');
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: left on, "Use my location" resumes on the next visit only where the browser already allows it', async () => {
+  const at = { latitude: 30.2672, longitude: -97.7431 };
+  await open({ geolocation: at });
+  await locate();
+  await page.waitForFunction(() => document.getElementById('nearest').getAttribute('aria-pressed') === 'true');
+  await page.reload();
+  await page.waitForFunction(() => document.getElementById('nearest').getAttribute('aria-pressed') === 'true', null, { timeout: 15000 });
+  // The permission taken away (settings): the next visit is off, and nothing asks.
+  await context.clearPermissions();
+  await page.reload();
+  await page.locator('#placeBtn').waitFor();
+  await page.waitForTimeout(1500);
+  assert.notEqual(await page.locator('#nearest').getAttribute('aria-pressed'), 'true');
+  assert.deepEqual(pageErrors, []);
 });
