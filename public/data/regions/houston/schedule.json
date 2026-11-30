@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T02:19:31.387Z",
+  "generatedAt": "2026-11-30T11:35:26.624Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -71,8 +71,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-11-30T02:14:10.459Z",
-      "count": 22
+      "checkedAt": "2026-11-30T11:29:49.852Z",
+      "count": 21
     },
     {
       "id": "houston-city-active",
@@ -97,7 +97,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-11-30T02:14:19.671Z",
+      "checkedAt": "2026-11-30T11:29:50.891Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -106,30 +106,30 @@
   ],
   "sessions": [
     {
-      "id": "reclub-3VBH4Z",
-      "date": "2026-11-29",
-      "start": "20:00",
-      "end": "22:00",
-      "title": "AVA Open Gym - 8 courts",
-      "venue": "Absolute Volleyball Academy and Absolute Beach",
+      "id": "reclub-KSUQQ3",
+      "date": "2026-11-30",
+      "start": "21:00",
+      "end": "24:00",
+      "title": "Men’s/Coed Open Gym 9PM (prepay to play)",
+      "venue": "Houston Stars",
       "city": "Houston",
       "surface": "indoor",
       "type": "Open play",
       "level": "All levels",
       "price": "$10",
-      "note": "Hosted by Houston Vball, every Sunday.",
-      "capacity": 145,
+      "note": "Hosted by Houston Stars (Adults), every Monday.",
+      "capacity": 120,
       "signup": {
-        "url": "https://reclub.co/m/3VBH4Z",
+        "url": "https://reclub.co/m/KSUQQ3",
         "label": "Sign up on Reclub"
       },
-      "source": "https://reclub.co/m/3VBH4Z",
+      "source": "https://reclub.co/m/KSUQQ3",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
-      "venueId": "src-absolute-volleyball-academy-and-absolute-beach",
+      "verifiedAt": "2026-11-30",
+      "venueId": "src-houston-stars",
       "status": "scheduled"
     },
     {
@@ -155,7 +155,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-skyline-volleyball-academy",
       "status": "scheduled"
     },
@@ -182,7 +182,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-tellepsen-family-downtown-ymca",
       "status": "scheduled"
     },
@@ -209,7 +209,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-tellepsen-family-downtown-ymca",
       "status": "scheduled"
     },
@@ -236,7 +236,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-absolute-volleyball-academy-and-absolute-beach",
       "status": "scheduled"
     },
@@ -263,7 +263,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-katy-sports-center",
       "status": "scheduled"
     },
@@ -290,7 +290,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-the-zone",
       "status": "scheduled"
     },
@@ -317,7 +317,34 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
+      "venueId": "src-katy-sports-center",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-2QEDOS",
+      "date": "2026-12-14",
+      "start": "19:00",
+      "end": "22:00",
+      "title": "50 pm)",
+      "venue": "Katy Sports Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Cultural Diversity Volleyball Social.",
+      "capacity": 40,
+      "signup": {
+        "url": "https://reclub.co/m/2QEDOS",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/2QEDOS",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-katy-sports-center",
       "status": "scheduled"
     },
@@ -344,7 +371,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-emancipation-park",
       "status": "scheduled"
     },
@@ -371,7 +398,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-champion-forest-baptist-church-champions-campus",
       "status": "scheduled"
     },
@@ -398,7 +425,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-champion-forest-baptist-church-champions-campus",
       "status": "scheduled"
     },
@@ -425,37 +452,9 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-champion-forest-baptist-church-champions-campus",
       "status": "scheduled"
-    },
-    {
-      "id": "reclub-3CUD10",
-      "date": "2026-11-29",
-      "start": "17:00",
-      "end": "21:00",
-      "title": "THE Blastros HTX VBALL",
-      "venue": "Blastros",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": "$7",
-      "note": "Hosted by HTX Volleyball, every Sunday.",
-      "capacity": 36,
-      "signup": {
-        "url": "https://reclub.co/m/3CUD10",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/3CUD10",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
-      "venueId": "src-blastros",
-      "status": "rescheduled",
-      "previousStart": "2026-11-29 18:30"
     },
     {
       "id": "reclub-HCF19K",
@@ -480,7 +479,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-t4-court-rentals",
       "status": "scheduled"
     },
@@ -507,7 +506,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-t4-court-rentals",
       "status": "scheduled"
     },
@@ -534,7 +533,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-collins-park",
       "status": "scheduled"
     },
@@ -561,7 +560,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-collins-park",
       "status": "scheduled"
     },
@@ -588,7 +587,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-collins-park",
       "status": "scheduled"
     },
@@ -615,7 +614,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-collins-park",
       "status": "scheduled"
     },
@@ -642,7 +641,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "venueId": "src-third-coast-volleyball-club",
       "status": "scheduled"
     }
@@ -898,12 +897,12 @@
       "region": "houston"
     },
     {
-      "id": "src-absolute-volleyball-academy-and-absolute-beach",
-      "name": "Absolute Volleyball Academy and Absolute Beach",
+      "id": "src-houston-stars",
+      "name": "Houston Stars",
       "city": "Houston",
-      "address": "380 Green Wing St, Webster, Tx",
-      "lat": 29.536505,
-      "lng": -95.1123,
+      "address": "6942 Cotton Drive, Houston, Tx",
+      "lat": 29.836397,
+      "lng": -95.49456,
       "region": "houston"
     },
     {
@@ -922,6 +921,15 @@
       "address": "808 Pease St, Houston, TX",
       "lat": 29.7521,
       "lng": -95.3703,
+      "region": "houston"
+    },
+    {
+      "id": "src-absolute-volleyball-academy-and-absolute-beach",
+      "name": "Absolute Volleyball Academy and Absolute Beach",
+      "city": "Houston",
+      "address": "380 Green Wing St, Webster, Tx",
+      "lat": 29.536505,
+      "lng": -95.1123,
       "region": "houston"
     },
     {
@@ -958,15 +966,6 @@
       "address": "15555 Stuebner Airline Road, Houston, Tx",
       "lat": 30.002792,
       "lng": -95.51335,
-      "region": "houston"
-    },
-    {
-      "id": "src-blastros",
-      "name": "Blastros",
-      "city": "Houston",
-      "address": "6922 Cotton Drive, Houston, TX 77092, USA",
-      "lat": 29.836542,
-      "lng": -95.49406,
       "region": "houston"
     },
     {
