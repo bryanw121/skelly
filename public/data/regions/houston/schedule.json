@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T22:10:01.588Z",
+  "generatedAt": "2026-11-30T02:19:31.387Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -71,8 +71,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-11-29T21:41:50.361Z",
-      "count": 21
+      "checkedAt": "2026-11-30T02:14:10.459Z",
+      "count": 22
     },
     {
       "id": "houston-city-active",
@@ -84,7 +84,7 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/houston-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-11-28T23:27:45.210Z",
+      "checkedAt": "2026-11-30T02:14:17.445Z",
       "count": 0
     },
     {
@@ -97,7 +97,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-11-29T21:41:51.168Z",
+      "checkedAt": "2026-11-30T02:14:19.671Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -214,6 +214,33 @@
       "status": "scheduled"
     },
     {
+      "id": "reclub-3Z18H4",
+      "date": "2026-12-05",
+      "start": "20:00",
+      "end": "23:00",
+      "title": "AVA Open Gym - 8 courts",
+      "venue": "Absolute Volleyball Academy and Absolute Beach",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Houston Vball, every Saturday.",
+      "capacity": 145,
+      "signup": {
+        "url": "https://reclub.co/m/3Z18H4",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/3Z18H4",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-11-29",
+      "venueId": "src-absolute-volleyball-academy-and-absolute-beach",
+      "status": "scheduled"
+    },
+    {
       "id": "reclub-WQR08J",
       "date": "2026-11-30",
       "start": "19:00",
@@ -226,7 +253,7 @@
       "level": "All levels",
       "price": "$10",
       "note": "Hosted by Cultural Diversity Volleyball Social.",
-      "capacity": 45,
+      "capacity": 40,
       "signup": {
         "url": "https://reclub.co/m/WQR08J",
         "label": "Sign up on Reclub"

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T22:17:53.073Z",
+ "generatedAt": "2026-11-30T02:29:29.097Z",
  "regions": [
   {
    "id": "austin",
@@ -42,10 +42,22 @@
      "lead": false
     },
     {
+     "venue": "Austin Pickle Ranch",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 88,
+     "pinned": true,
+     "booking": true,
+     "via": [
+      "austin-club-openplay"
+     ],
+     "lead": false
+    },
+    {
      "venue": "Eastside Paddle Club",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 89,
+     "sessions": 87,
      "pinned": true,
      "booking": true,
      "via": [
@@ -57,19 +69,7 @@
      "venue": "Pickle Pit Stop",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 82,
-     "pinned": true,
-     "booking": true,
-     "via": [
-      "austin-club-openplay"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Austin Pickle Ranch",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 76,
+     "sessions": 81,
      "pinned": true,
      "booking": true,
      "via": [
@@ -201,6 +201,18 @@
      "lead": false
     },
     {
+     "venue": "The Crossover",
+     "city": "Cedar Park",
+     "sport": "volleyball",
+     "sessions": 2,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "velocity"
+     ],
+     "lead": false
+    },
+    {
      "venue": "Dittmar Recreation Center",
      "city": "Austin",
      "sport": "volleyball",
@@ -285,18 +297,6 @@
      "lead": false
     },
     {
-     "venue": "The Crossover",
-     "city": "Cedar Park",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "velocity"
-     ],
-     "lead": false
-    },
-    {
      "venue": "Western Wonderland",
      "city": "Dripping Springs",
      "sport": "ice_skating",
@@ -351,31 +351,7 @@
      "lead": false
     },
     {
-     "venue": "Victory Forest Community Center",
-     "city": "Fort Worth",
-     "sport": "pickleball",
-     "sessions": 2,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "dfw-city-active-pickleball"
-     ],
-     "lead": false
-    },
-    {
      "venue": "Greenbriar Community Center",
-     "city": "Fort Worth",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "dfw-city-active"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "R.D. Evans Community Center",
      "city": "Fort Worth",
      "sport": "volleyball",
      "sessions": 1,
@@ -400,6 +376,18 @@
     },
     {
      "venue": "Riverside Community Center",
+     "city": "Fort Worth",
+     "sport": "pickleball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "dfw-city-active-pickleball"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Victory Forest Community Center",
      "city": "Fort Worth",
      "sport": "pickleball",
      "sessions": 1,
@@ -453,6 +441,18 @@
      "lead": true
     },
     {
+     "venue": "Absolute Volleyball Academy and Absolute Beach",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 2,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
      "venue": "Katy Sports Center",
      "city": "Houston",
      "sport": "volleyball",
@@ -481,18 +481,6 @@
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 2,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
-     "venue": "Absolute Volleyball Academy and Absolute Beach",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 1,
      "pinned": true,
      "booking": false,
      "via": [

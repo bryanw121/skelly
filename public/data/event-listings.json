@@ -1,5 +1,5 @@
 {
- "listingsAt": "2026-11-29T22:10:03.666Z",
+ "listingsAt": "2026-11-30T02:21:28.052Z",
  "events": [
   {
    "id": "evt-9838bd9bcfc5e733",
@@ -22,7 +22,9 @@
    "lng": -96.61547,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-b08715cc63748015",
@@ -45,7 +47,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -85,6 +87,28 @@
    "lat": 30.135549,
    "lng": -97.638274,
    "located": "manual"
+  },
+  {
+   "id": "evt-e2beebecd7d874b2",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "George Balanchine's The Nutcracker in Shared Reality",
+   "venue": "5776 Grandscape Blvd",
+   "city": "The Colony",
+   "startDate": "2026-11-17",
+   "endDate": "2026-11-30",
+   "startTime": "16:00",
+   "endTime": "16:00",
+   "sourceUrl": "https://allevents.in/the-colony/george-balanchines-the-nutcracker-in-shared-reality/200031049870426",
+   "source": "AllEvents",
+   "description": "This holiday season, witness one of the world's most beloved traditions reimagined.",
+   "region": "dallas",
+   "lat": 33.07349,
+   "lng": -96.85958,
+   "located": "source",
+   "sourceId": "allevents-fort-worth",
+   "firstSeen": "2026-11-29"
   },
   {
    "id": "evt-b06071a747e0ed50",
@@ -130,29 +154,6 @@
    "firstSeen": "2026-11-26"
   },
   {
-   "id": "evt-85623e0dac49f5c3",
-   "category": "seasonal",
-   "kind": "seasonal",
-   "tags": [],
-   "title": "Austin Domain, TX",
-   "venue": "Punch Bowl Social Austin Domain, 11310 Domain Dr",
-   "city": "Austin",
-   "startDate": "2026-11-19",
-   "endDate": "2026-12-27",
-   "startTime": "11:00",
-   "price": "Free",
-   "sourceUrl": "https://allevents.in/austin/austin-domain-tx-ugly-christmas-sweater-pop-up-punch-bowl-social/100002004076640179",
-   "source": "AllEvents",
-   "description": "The Ugly Christmas Sweater Shop is back with hundreds of vintage sweaters—the ugliest, coziest holiday threads around! About this Event It’s baaaaaaaaaaack!",
-   "region": "austin",
-   "lat": 30.40006,
-   "lng": -97.72543,
-   "located": "source",
-   "sourceId": "allevents-austin",
-   "endTime": "11:00",
-   "firstSeen": "2026-11-27"
-  },
-  {
    "id": "evt-e1fa6e6b5f9fc0d9",
    "category": "seasonal",
    "kind": "seasonal",
@@ -172,7 +173,9 @@
    "lng": -95.38947,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-ce2c3ab5b311fd14",
@@ -195,7 +198,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -219,7 +222,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -309,7 +312,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-29",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -355,7 +358,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -445,7 +448,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -470,7 +473,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-21",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -493,7 +496,9 @@
    "lng": -97.33835,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-28"
+   "firstSeen": "2026-11-28",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-aac77888d55012a7",
@@ -516,7 +521,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -563,7 +568,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -587,7 +592,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -611,7 +616,7 @@
    "sourceId": "allevents-dallas",
    "description": "Information THE GRINCH broke box office records for two consecutive years on Broadway during its holiday engagements at the St. James and Hilton theatres in New York.",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -634,7 +639,9 @@
    "lng": -97.17343,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-21"
+   "firstSeen": "2026-11-21",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-7452e515c6cb59b8",
@@ -655,7 +662,7 @@
    "located": "source",
    "startTime": "12:00",
    "sourceId": "allevents-austin",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -724,7 +731,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-25",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -745,7 +752,9 @@
    "startTime": "13:00",
    "endTime": "16:00",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-5ecaeec84fedc2e5",
@@ -768,7 +777,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-25",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -790,7 +799,9 @@
    "lng": -95.44147,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-11-21"
+   "firstSeen": "2026-11-21",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-e666b48cf4c1bc26",
@@ -810,7 +821,9 @@
    "startTime": "10:00",
    "endTime": "15:00",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-11-23"
+   "firstSeen": "2026-11-23",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-da2122ef1aa7312c",
@@ -830,7 +843,9 @@
    "startTime": "10:00",
    "endTime": "16:00",
    "sourceId": "allevents-north-dallas",
-   "firstSeen": "2026-11-25"
+   "firstSeen": "2026-11-25",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-9eab0bf2f7fe523a",
@@ -852,7 +867,7 @@
    "endTime": "11:00",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-21",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -915,7 +930,9 @@
    "startTime": "11:00",
    "endTime": "15:00",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-27"
+   "firstSeen": "2026-11-27",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-48e3a565001d5424",
@@ -955,7 +972,9 @@
    "startTime": "17:00",
    "sourceId": "allevents-austin",
    "description": "Escape to the mountains without leaving Austin at Foxy’s Après Holiday, an immersive après-ski Christmas pop-up bar that brings the magic of a festive alpine ski lodge to the…",
-   "firstSeen": "2026-11-28"
+   "firstSeen": "2026-11-28",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-2765302a26a06584",
@@ -996,7 +1015,9 @@
    "lng": -97.28085,
    "located": "source",
    "sourceId": "allevents-fort-worth",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-02e1f1207e486fc6",
@@ -1035,7 +1056,9 @@
    "lng": -95.35812,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "mkt-12405b2fd935cd07",
@@ -1118,7 +1141,9 @@
    "startTime": "11:00",
    "endTime": "17:00",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-22"
+   "firstSeen": "2026-11-22",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-a85508c37bcdbe9f",
@@ -1140,7 +1165,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -1159,7 +1184,9 @@
    "lng": -95.46892,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-4209369267de6fe8",
@@ -1195,7 +1222,9 @@
    "lng": -96.77119,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-8702edde6bbd3fea",
@@ -1231,7 +1260,9 @@
    "lng": -95.35613,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-19940a96c4f90ecf",
@@ -1309,7 +1340,9 @@
    "lng": -96.8116,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-28"
+   "firstSeen": "2026-11-28",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "mkt-18e62ddd3ac506a7",
@@ -1371,7 +1404,9 @@
    "located": "source",
    "startTime": "17:00",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-28"
+   "firstSeen": "2026-11-28",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-94a13ed86fde4020",
@@ -1390,8 +1425,7 @@
    "located": "source",
    "startTime": "14:00",
    "endTime": "20:00",
-   "sourceId": "allevents-fort-worth",
-   "description": "Posted by A&J's Texas Bakehouse on Instagram. See the post for details."
+   "sourceId": "allevents-fort-worth"
   },
   {
    "id": "mkt-033f2e5552cc8837",
@@ -1436,28 +1470,6 @@
    "firstSeen": "2026-11-25"
   },
   {
-   "id": "evt-e20e30787ea3b63a",
-   "category": "seasonal",
-   "kind": "seasonal",
-   "tags": [],
-   "title": "WINTER BALL CAFE",
-   "venue": "Popfancy Dessert Bar, 9393 Bellaire Boulevard",
-   "city": "Houston",
-   "startDate": "2026-11-29",
-   "sourceUrl": "https://allevents.in/houston/winter-ball-cafe-a-magical-winter-cafe/100002004870569844",
-   "source": "AllEvents",
-   "region": "houston",
-   "lat": 29.70453,
-   "lng": -95.54897,
-   "located": "source",
-   "sourceId": "allevents-houston",
-   "startTime": "13:00",
-   "endTime": "21:30",
-   "price": "$0–$3.57",
-   "description": "Join us this Winter for a special limited time magic school themed menu, immersive icy winter ball interior, cosplay fun, and so much more About this Event PLEASE READ: How to…",
-   "firstSeen": "2026-11-29"
-  },
-  {
    "id": "evt-cc0194a165e6f8e8",
    "category": "popup",
    "kind": "popup",
@@ -1475,7 +1487,9 @@
    "startTime": "12:00",
    "endTime": "17:00",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-21"
+   "firstSeen": "2026-11-21",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-4d1864c6d0a1dc75",
@@ -1496,9 +1510,7 @@
    "lng": -97.23312,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-28",
-   "missedReads": 1,
-   "unconfirmedSince": "2026-11-29"
+   "firstSeen": "2026-11-28"
   },
   {
    "id": "evt-0323a611d855312d",
@@ -1518,6 +1530,78 @@
    "startTime": "12:00",
    "sourceId": "allevents-fort-worth",
    "firstSeen": "2026-11-25"
+  },
+  {
+   "id": "evt-5818a1dc4fbdd00d",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Holidays at The Marquis, featuring Marquis Winter Lodge",
+   "venue": "Marriott Marquis Houston, Walker Street, Houston, TX, USA, 1777 Walker Street",
+   "city": "Houston",
+   "startDate": "2026-11-30",
+   "sourceUrl": "https://allevents.in/houston/holidays-at-the-marquis-featuring-marquis-winter-lodge/100002001066206892",
+   "source": "AllEvents",
+   "region": "houston",
+   "lat": 29.75445,
+   "lng": -95.35812,
+   "located": "source",
+   "sourceId": "allevents-houston",
+   "firstSeen": "2026-11-29"
+  },
+  {
+   "id": "evt-3d95fe9d3264db1a",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Santa's Christmas Wonderland Experience at Conservatory Galleria",
+   "venue": "Conservatory Dining Hall, Bar & Lounge, 5353 West Alabama Street",
+   "city": "Houston",
+   "startDate": "2026-11-30",
+   "sourceUrl": "https://allevents.in/houston/santas-christmas-wonderland-experience-at-conservatory-galleria/100002004697896373",
+   "source": "AllEvents",
+   "region": "houston",
+   "lat": 29.73756,
+   "lng": -95.46892,
+   "located": "source",
+   "sourceId": "allevents-houston",
+   "firstSeen": "2026-11-29"
+  },
+  {
+   "id": "evt-387883acba5d4de2",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Santa's Last Stop Holiday Pop Up @ Truck Yard Dallas",
+   "venue": "Truck Yard Dallas, 5624 Sears St.",
+   "city": "Dallas",
+   "startDate": "2026-11-30",
+   "sourceUrl": "https://allevents.in/dallas/santas-last-stop-holiday-pop-up-truck-yard-dallas/100002004149977533",
+   "source": "AllEvents",
+   "region": "dallas",
+   "lat": 32.81432,
+   "lng": -96.77119,
+   "located": "source",
+   "sourceId": "allevents-dallas",
+   "firstSeen": "2026-11-29"
+  },
+  {
+   "id": "evt-9ee68be08e298bc0",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Santa's Last Stop Holiday Pop Up @ Truck Yard Houston",
+   "venue": "Truck Yard Houston, 2118 Lamar St.",
+   "city": "Houston",
+   "startDate": "2026-11-30",
+   "sourceUrl": "https://allevents.in/houston/santas-last-stop-holiday-pop-up-truck-yard-houston/100002004150827074",
+   "source": "AllEvents",
+   "region": "houston",
+   "lat": 29.7496,
+   "lng": -95.35613,
+   "located": "source",
+   "sourceId": "allevents-houston",
+   "firstSeen": "2026-11-29"
   },
   {
    "id": "evt-e309856e0d61fe98",
@@ -1619,7 +1703,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -1729,7 +1813,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -1773,6 +1857,25 @@
    "firstSeen": "2026-11-21"
   },
   {
+   "id": "evt-d36ba8d821eaa06b",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Foxy's Après Holiday",
+   "venue": "Foxy's Proper Pub, 201 Brazos Street",
+   "city": "Austin",
+   "startDate": "2026-12-02",
+   "sourceUrl": "https://allevents.in/austin/foxys-après-holiday-holiday-pop-up-bar-in-downtown-austin/100002005583344773",
+   "source": "AllEvents",
+   "region": "austin",
+   "lat": 30.26428,
+   "lng": -97.74254,
+   "located": "source",
+   "startTime": "17:00",
+   "sourceId": "allevents-austin",
+   "firstSeen": "2026-11-29"
+  },
+  {
    "id": "evt-dda27ab148bbe175",
    "category": "seasonal",
    "kind": "seasonal",
@@ -1810,9 +1913,7 @@
    "lng": -95.81524,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-11-28",
-   "missedReads": 1,
-   "unconfirmedSince": "2026-11-29"
+   "firstSeen": "2026-11-28"
   },
   {
    "id": "evt-2104b18d40d13cca",
@@ -1877,7 +1978,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -1986,7 +2087,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -2009,7 +2110,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -2032,7 +2133,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -2075,9 +2176,7 @@
    "lng": -97.10756,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-28",
-   "missedReads": 1,
-   "unconfirmedSince": "2026-11-29"
+   "firstSeen": "2026-11-28"
   },
   {
    "id": "evt-c0b25da2467e36fe",
@@ -2110,15 +2209,16 @@
    "venue": "213 N Race St",
    "city": "Fort Worth",
    "startDate": "2026-12-03",
+   "startTime": "17:00",
+   "endTime": "21:00",
    "sourceUrl": "https://allevents.in/fort-worth/everman-christmas-festival-and-tree-lighting-ceremony/200030987604406",
    "source": "AllEvents",
+   "description": "🎄✨THE MAGIC OF CHRISTMAS IS COMING TO EVERMAN!✨🎅 It's almost the most wonderful time of the year, and we're getting ready to celebrate in a BIG way!",
    "region": "dallas",
    "lat": 32.63218,
    "lng": -97.2872,
    "located": "source",
-   "startTime": "17:00",
-   "endTime": "21:00",
-   "sourceId": "allevents-fort-worth",
+   "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-25"
   },
   {
@@ -2181,7 +2281,7 @@
    "lat": 32.58866,
    "lng": -96.95611,
    "located": "source",
-   "sourceId": "allevents-north-dallas",
+   "sourceId": "allevents-fort-worth",
    "firstSeen": "2026-11-28"
   },
   {
@@ -2269,7 +2369,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-29",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -2355,7 +2455,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -2400,7 +2500,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -2446,9 +2546,7 @@
    "lng": -96.77612,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-28",
-   "missedReads": 1,
-   "unconfirmedSince": "2026-11-29"
+   "firstSeen": "2026-11-28"
   },
   {
    "id": "evt-bbcb9fc0375e889a",
@@ -2575,7 +2673,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -2641,7 +2739,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -2744,7 +2842,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -2892,7 +2990,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -2935,7 +3033,9 @@
    "lng": -97.67682,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-736da3658782ad73",
@@ -2957,7 +3057,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -2981,11 +3081,11 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
-   "id": "evt-a47a0a3eb8db2417",
+   "id": "evt-267ace80ef51745a",
    "category": "popup",
    "kind": "popup",
    "tags": [],
@@ -2993,7 +3093,7 @@
    "venue": "Omni Dallas Hotel, 555 S Lamar,Dallas, Texas",
    "city": "Dallas",
    "startDate": "2026-12-04",
-   "sourceUrl": "https://allevents.in/dallas/k-pop-night-market-at-the-omni/200031148967559",
+   "sourceUrl": "https://allevents.in/dallas/k-pop-night-market-at-the-omni-tickets/200031148967559",
    "source": "AllEvents",
    "region": "dallas",
    "lat": 32.77526,
@@ -3151,7 +3251,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -3196,7 +3296,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -3219,7 +3319,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -3281,7 +3381,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -3307,6 +3407,27 @@
    "firstSeen": "2026-11-25"
   },
   {
+   "id": "evt-8f32f299c5b44994",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Winter Wonderland",
+   "venue": "Nas Jrb Fort Worth, Texas",
+   "city": "Fort Worth",
+   "startDate": "2026-12-04",
+   "startTime": "17:30",
+   "endTime": "20:30",
+   "sourceUrl": "https://allevents.in/fort-worth/winter-wonderland/200031074068351",
+   "source": "AllEvents",
+   "description": "Winter Wonderland returns on Friday, December 4, from 5:30-8:30 PM at East Gate Park! Bring the family out for an evening of holiday fun!",
+   "region": "dallas",
+   "lat": 32.7692,
+   "lng": -97.4417,
+   "located": "source",
+   "sourceId": "allevents-fort-worth",
+   "firstSeen": "2026-11-29"
+  },
+  {
    "id": "evt-41d53b8f2c63c727",
    "category": "seasonal",
    "kind": "seasonal",
@@ -3324,6 +3445,26 @@
    "startTime": "18:00",
    "endTime": "22:00",
    "sourceId": "allevents-austin"
+  },
+  {
+   "id": "evt-ec1db781c015a58a",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "11vo Christmas Lights VW-Show de luces navideñas 2026",
+   "venue": "3701 W Northwest Hwy",
+   "city": "Dallas",
+   "startDate": "2026-12-05",
+   "sourceUrl": "https://allevents.in/dallas/11vo-christmas-lights-vw-show-de-luces-navideñas-2026/200031167115100",
+   "source": "AllEvents",
+   "region": "dallas",
+   "lat": 32.86096,
+   "lng": -96.85746,
+   "located": "source",
+   "startTime": "19:00",
+   "endTime": "22:00",
+   "sourceId": "allevents-dallas",
+   "firstSeen": "2026-11-29"
   },
   {
    "id": "evt-3aad1f7fc28e4971",
@@ -3490,7 +3631,7 @@
    "located": "source",
    "sourceId": "allevents-fort-worth",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -3534,7 +3675,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -3661,7 +3802,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-27",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -3684,7 +3825,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -3729,7 +3870,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -3795,7 +3936,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -3930,7 +4071,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -4033,9 +4174,7 @@
    "startTime": "10:00",
    "endTime": "15:00",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-11-29",
-   "missedReads": 2,
-   "unconfirmedSince": "2026-11-29"
+   "firstSeen": "2026-11-29"
   },
   {
    "id": "evt-f189e57bdba5adb6",
@@ -4078,7 +4217,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -4101,7 +4240,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -4145,7 +4284,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -4251,7 +4390,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -4422,7 +4561,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -4442,8 +4581,6 @@
    "located": "source",
    "startTime": "11:00",
    "sourceId": "allevents-houston",
-   "endTime": "18:00",
-   "description": "Posted by Claudine Dehaquiz| Alcohol Ink Artist on Instagram. See the post for details.",
    "firstSeen": "2026-11-21"
   },
   {
@@ -4510,6 +4647,29 @@
    "firstSeen": "2026-11-28"
   },
   {
+   "id": "evt-8bf0195a3589f3da",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Frost & Flight",
+   "venue": "The Jungle Movement Academy, 2701 Gattis School Road",
+   "city": "Round Rock",
+   "startDate": "2026-12-05",
+   "endDate": "2026-12-06",
+   "startTime": "19:00",
+   "endTime": "16:00",
+   "price": "$25",
+   "sourceUrl": "https://allevents.in/round-rock/frost-and-flight-aerial-showcase/100002003866274971",
+   "source": "AllEvents",
+   "description": "A breathtaking winter aerial showcase where strength, grace, creativity, and a little holiday magic come together!",
+   "region": "austin",
+   "lat": 30.49525,
+   "lng": -97.6443,
+   "located": "source",
+   "sourceId": "allevents-austin",
+   "firstSeen": "2026-11-29"
+  },
+  {
    "id": "mkt-67b038144eb83e99",
    "category": "popup",
    "kind": "weekly",
@@ -4550,9 +4710,7 @@
    "lng": -96.79625,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-28",
-   "missedReads": 1,
-   "unconfirmedSince": "2026-11-29"
+   "firstSeen": "2026-11-28"
   },
   {
    "id": "evt-26c04f47e0a02fcd",
@@ -4634,7 +4792,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -4697,7 +4855,9 @@
    "lng": -97.75669,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-aecc9776548af3fc",
@@ -4720,7 +4880,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -4801,7 +4961,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -4927,7 +5087,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -4971,7 +5131,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -4994,7 +5154,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5038,7 +5198,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5083,7 +5243,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5165,7 +5325,7 @@
    "endTime": "13:00",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-21",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5207,7 +5367,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5231,7 +5391,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5294,7 +5454,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5336,7 +5496,7 @@
    "lat": 33.11879,
    "lng": -97.02765,
    "located": "source",
-   "sourceId": "allevents-north-dallas",
+   "sourceId": "allevents-fort-worth",
    "firstSeen": "2026-11-29"
   },
   {
@@ -5403,6 +5563,27 @@
    "firstSeen": "2026-11-21"
   },
   {
+   "id": "evt-73ea4abfdc8b224f",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Miracle on Morton Street part of Christmas In The Bend",
+   "venue": "310 Morton St",
+   "city": "Richmond",
+   "startDate": "2026-12-05",
+   "startTime": "10:00",
+   "endTime": "16:00",
+   "sourceUrl": "https://allevents.in/richmond/miracle-on-morton-street-part-of-christmas-in-the-bend/200030246038100",
+   "source": "AllEvents",
+   "description": "Richmond Texas celebrates the season of Christmas In The Bend beginning Friday night December 4th with the City Of Richmond's tree lighting in our city hall plaza at 6pm and the…",
+   "region": "houston",
+   "lat": 29.58306,
+   "lng": -95.76154,
+   "located": "source",
+   "sourceId": "allevents-houston",
+   "firstSeen": "2026-11-29"
+  },
+  {
    "id": "evt-d80b13df47fe7042",
    "category": "seasonal",
    "kind": "seasonal",
@@ -5422,7 +5603,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5465,7 +5646,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5488,7 +5669,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5530,8 +5711,6 @@
    "startTime": "13:00",
    "endTime": "16:00",
    "sourceId": "allevents-dallas",
-   "price": "$0–$45",
-   "description": "🎀 Put on your cutest PJs, grab your girls, and let’s make it a girls’ day!",
    "firstSeen": "2026-11-26"
   },
   {
@@ -5596,7 +5775,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5700,7 +5879,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5722,7 +5901,7 @@
    "startTime": "12:00",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-29",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5785,6 +5964,27 @@
    "firstSeen": "2026-11-29"
   },
   {
+   "id": "evt-0b1fe07054a0ac23",
+   "category": "popup",
+   "kind": "popup",
+   "tags": [],
+   "title": "Righteous Retro Market",
+   "venue": "The Highball, 1120 South Lamar Boulevard",
+   "city": "Austin",
+   "startDate": "2026-12-05",
+   "sourceUrl": "https://allevents.in/austin/righteous-retro-market/100002005559970861",
+   "source": "AllEvents",
+   "region": "austin",
+   "lat": 30.2562,
+   "lng": -97.76317,
+   "located": "source",
+   "startTime": "12:00",
+   "endTime": "18:00",
+   "sourceId": "allevents-austin",
+   "price": "Free",
+   "description": "Retro makers market, no cover."
+  },
+  {
    "id": "evt-bf282daf7a33c7bf",
    "category": "popup",
    "kind": "popup",
@@ -5824,7 +6024,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5847,7 +6047,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5891,7 +6091,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -5913,7 +6113,7 @@
    "lat": 32.82181,
    "lng": -97.17589,
    "located": "source",
-   "sourceId": "allevents-dallas",
+   "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-28"
   },
   {
@@ -6001,7 +6201,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-29",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -6024,7 +6224,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -6122,7 +6322,9 @@
    "lng": -96.5636,
    "located": "source",
    "sourceId": "allevents-north-dallas",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-5ce5988b8bdb4a95",
@@ -6183,6 +6385,28 @@
    "located": "source",
    "startTime": "11:00",
    "sourceId": "allevents-austin"
+  },
+  {
+   "id": "evt-87487fbe80790379",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "WINTER BALL CAFE",
+   "venue": "Popfancy Dessert Bar, 9393 Bellaire Boulevard",
+   "city": "Houston",
+   "startDate": "2026-12-05",
+   "sourceUrl": "https://allevents.in/houston/winter-ball-cafe-a-magical-winter-cafe/100002004870569844",
+   "source": "AllEvents",
+   "region": "houston",
+   "lat": 29.70453,
+   "lng": -95.54897,
+   "located": "source",
+   "sourceId": "allevents-houston",
+   "startTime": "13:00",
+   "endTime": "21:30",
+   "price": "$0–$3.57",
+   "description": "Join us this Winter for a special limited time magic school themed menu, immersive icy winter ball interior, cosplay fun, and so much more About this Event PLEASE READ: How to…",
+   "firstSeen": "2026-11-29"
   },
   {
    "id": "evt-e3178bd54ddaa123",
@@ -6264,7 +6488,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -6374,7 +6598,7 @@
    "lat": 32.83707,
    "lng": -97.08195,
    "located": "source",
-   "sourceId": "allevents-north-dallas",
+   "sourceId": "allevents-fort-worth",
    "firstSeen": "2026-11-29"
   },
   {
@@ -6498,7 +6722,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -6520,7 +6744,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -6604,7 +6828,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -6626,7 +6850,7 @@
    "endTime": "16:00",
    "sourceId": "allevents-fort-worth",
    "firstSeen": "2026-11-25",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -6728,7 +6952,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -6750,7 +6974,7 @@
    "endTime": "12:00",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-27",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -6773,7 +6997,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -6896,7 +7120,9 @@
    "lng": -98.02183,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-11-28"
+   "firstSeen": "2026-11-28",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-6679bdc924fde714",
@@ -7005,6 +7231,24 @@
    "firstSeen": "2026-11-24"
   },
   {
+   "id": "evt-d2f98d308981f346",
+   "category": "popup",
+   "kind": "popup",
+   "tags": [],
+   "title": "Sunday Funday with The Market On The Strip",
+   "venue": "3923 Cedar springs rd, Dallas, TX, 3038 Throckmorton St",
+   "city": "Dallas",
+   "startDate": "2026-12-06",
+   "sourceUrl": "https://allevents.in/dallas/sunday-funday-with-the-market-on-the-strip/200031065322145",
+   "source": "AllEvents",
+   "region": "dallas",
+   "lat": 32.81047,
+   "lng": -96.8116,
+   "located": "source",
+   "sourceId": "allevents-dallas",
+   "firstSeen": "2026-11-29"
+  },
+  {
    "id": "evt-ec2a45c4f071bd51",
    "category": "seasonal",
    "kind": "seasonal",
@@ -7021,6 +7265,25 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-22"
+  },
+  {
+   "id": "evt-19d2fecaddd8052b",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "The List Holiday Pop Up Movie Night",
+   "venue": "The List Naughty & Nice Holiday Pop-Up, 5670 Village Glen Drive",
+   "city": "Dallas",
+   "startDate": "2026-12-06",
+   "sourceUrl": "https://allevents.in/dallas/the-list-holiday-pop-up-movie-night/100002004386472897",
+   "source": "AllEvents",
+   "region": "dallas",
+   "lat": 32.85945,
+   "lng": -96.76237,
+   "located": "source",
+   "startTime": "17:00",
+   "sourceId": "allevents-dallas",
+   "firstSeen": "2026-11-29"
   },
   {
    "id": "evt-91d705566a5db492",
@@ -7083,7 +7346,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -7125,7 +7388,9 @@
    "lng": -95.43722,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-16c803ad898961a7",
@@ -7146,7 +7411,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -7169,7 +7434,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -7192,7 +7457,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -7360,7 +7625,7 @@
    "endTime": "21:00",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-27",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -7382,9 +7647,7 @@
    "lng": -97.73883,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-11-28",
-   "missedReads": 1,
-   "unconfirmedSince": "2026-11-29"
+   "firstSeen": "2026-11-28"
   },
   {
    "id": "evt-a1ab20672af25aa8",
@@ -7449,7 +7712,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-24",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -7632,7 +7895,7 @@
    "endTime": "21:00",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-29",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -7740,7 +8003,7 @@
    "endTime": "20:00",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-29",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -7784,7 +8047,7 @@
    "lat": 32.78283,
    "lng": -96.76521,
    "located": "source",
-   "sourceId": "allevents-north-dallas",
+   "sourceId": "allevents-fort-worth",
    "firstSeen": "2026-11-25"
   },
   {
@@ -7808,7 +8071,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-29",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -7831,7 +8094,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -7915,7 +8178,9 @@
    "lng": -96.7972,
    "located": "source",
    "sourceId": "allevents-fort-worth",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-e5231153b0e2a54d",
@@ -8129,7 +8394,7 @@
    "startTime": "10:00",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-22",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -8255,7 +8520,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -8324,9 +8589,7 @@
    "lng": -97.16617,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-11-28",
-   "missedReads": 1,
-   "unconfirmedSince": "2026-11-29"
+   "firstSeen": "2026-11-28"
   },
   {
    "id": "evt-d4ab70a1b1d387d9",
@@ -8451,7 +8714,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -8475,7 +8738,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -8521,7 +8784,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -8605,7 +8868,7 @@
    "located": "source",
    "sourceId": "allevents-fort-worth",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -8670,7 +8933,7 @@
    "lng": -97.73824,
    "located": "source",
    "sourceId": "allevents-austin",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -8879,6 +9142,7 @@
    "startTime": "08:30",
    "endTime": "10:00",
    "sourceId": "allevents-dallas",
+   "description": "Delight in the Season with a Breakfast Feast with a special appearance by Santa About this Event Join us for a morning filled with holiday fun!",
    "firstSeen": "2026-11-26"
   },
   {
@@ -8902,7 +9166,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -8971,7 +9235,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -9120,7 +9384,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -9144,7 +9408,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -9168,7 +9432,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -9211,7 +9475,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -9234,7 +9498,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -9322,7 +9586,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -9345,7 +9609,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-29",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -9369,7 +9633,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -9457,7 +9721,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -9561,6 +9825,26 @@
    "price": "Free",
    "description": "🎄✨ Holiday shopping under the lights! Join us for the Holiday Night Market and get your last-minute gifts while shopping local!",
    "firstSeen": "2026-11-25"
+  },
+  {
+   "id": "evt-3e930d470a1d9cbd",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Holiday Shop Party at lululemon The Domain",
+   "venue": "lululemon The Domain, 11600 Century Oaks Terrace",
+   "city": "Austin",
+   "startDate": "2026-12-12",
+   "sourceUrl": "https://allevents.in/austin/holiday-shop-party-at-lululemon-the-domain/100002004730807812",
+   "source": "AllEvents",
+   "region": "austin",
+   "lat": 30.40336,
+   "lng": -97.72518,
+   "located": "source",
+   "startTime": "09:00",
+   "endTime": "11:00",
+   "sourceId": "allevents-austin",
+   "firstSeen": "2026-11-27"
   },
   {
    "id": "evt-49ab66ec3dd6a624",
@@ -9831,7 +10115,9 @@
    "lng": -97.79907,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-0d509d1bd22278b2",
@@ -9873,7 +10159,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -9893,7 +10179,8 @@
    "lng": -97.7317,
    "located": "source",
    "startTime": "11:00",
-   "sourceId": "allevents-austin"
+   "sourceId": "allevents-austin",
+   "description": "Posted by Zoë's Wild Rise Sourdough on Instagram. See the post for details."
   },
   {
    "id": "evt-b1797d3a20dc452f",
@@ -9973,7 +10260,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -10079,7 +10366,7 @@
    "sourceId": "allevents-dallas",
    "description": "Information Make this the Christmas they'll never forget with NUTCRACKER! Magical Christmas Ballet.",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -10102,7 +10389,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -10146,7 +10433,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -10230,7 +10517,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -10522,7 +10809,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -10554,13 +10841,15 @@
    "venue": "231 W Jefferson Blvd",
    "city": "Dallas",
    "startDate": "2026-12-13",
+   "startTime": "17:00",
+   "endTime": "17:00",
    "sourceUrl": "https://allevents.in/dallas/an-evening-with-peter-billingsley-and-a-christmas-story/200030572915221",
    "source": "AllEvents",
+   "description": "Celebrate the holiday season with an unforgettable evening featuring a screening of the beloved classic “A Christmas Story” followed by a moderated interview and audience Q&A from…",
    "region": "dallas",
    "lat": 32.74352,
    "lng": -96.82586,
    "located": "source",
-   "startTime": "17:00",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-21"
   },
@@ -10640,7 +10929,9 @@
    "lng": -95.36815,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-11-29"
+   "firstSeen": "2026-11-29",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-11-29"
   },
   {
    "id": "evt-285f2524d26fd0ae",
@@ -10725,7 +11016,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -10952,7 +11243,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -11016,8 +11307,30 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-22",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
+  },
+  {
+   "id": "evt-cc3cb610ac1cd199",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [
+    "asian-inspired"
+   ],
+   "title": "K-POP MARKET HOLIDAY MARKET",
+   "venue": "Deep Ellum, Dallas, TX, USA, 2647 main st",
+   "city": "Dallas",
+   "startDate": "2026-12-13",
+   "sourceUrl": "https://allevents.in/dallas/k-pop-market-holiday-market-tickets/80001680788452",
+   "source": "AllEvents",
+   "region": "dallas",
+   "lat": 32.77667,
+   "lng": -96.79699,
+   "located": "source",
+   "startTime": "12:00",
+   "endTime": "17:00",
+   "sourceId": "allevents-dallas",
+   "firstSeen": "2026-11-29"
   },
   {
    "id": "evt-01710978c5b56c71",
@@ -11144,7 +11457,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-29",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -11527,7 +11840,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -11612,9 +11925,7 @@
    "located": "source",
    "startTime": "10:00",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-29",
-   "missedReads": 1,
-   "unconfirmedSince": "2026-11-29"
+   "firstSeen": "2026-11-29"
   },
   {
    "id": "evt-8848630f9404fa5d",
@@ -11719,7 +12030,7 @@
    "startTime": "10:00",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-29",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -11763,7 +12074,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -11978,7 +12289,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -12064,7 +12375,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 3,
+   "missedReads": 4,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -12233,7 +12544,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-28",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -12299,7 +12610,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-27",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -12421,9 +12732,27 @@
    "lng": -96.79699,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-27",
-   "missedReads": 1,
-   "unconfirmedSince": "2026-11-29"
+   "firstSeen": "2026-11-27"
+  },
+  {
+   "id": "evt-fb17864f29353826",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "A Drag Queen Christmas at Winspear Opera House",
+   "venue": "Winspear Opera House, 2403 Flora St",
+   "city": "Dallas",
+   "startDate": "2026-12-20",
+   "startTime": "19:30",
+   "endTime": "21:30",
+   "sourceUrl": "https://allevents.in/dallas/a-drag-queen-christmas-at-winspear-opera-house/2400030203010426",
+   "source": "AllEvents",
+   "region": "dallas",
+   "lat": 32.79084,
+   "lng": -96.79796,
+   "located": "source",
+   "sourceId": "allevents-north-dallas",
+   "firstSeen": "2026-11-29"
   },
   {
    "id": "evt-f412ecce7783f5b6",
@@ -12487,6 +12816,28 @@
    "firstSeen": "2026-11-29"
   },
   {
+   "id": "evt-d1b4327fcdd534c3",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Breakfast with Santa Willow Bend Neiman Marcus Sunday December 20, 9am",
+   "venue": "Neiman Marcus Willow Bend Mariposa, 2201 Dallas Parkway",
+   "city": "Plano",
+   "startDate": "2026-12-20",
+   "startTime": "09:00",
+   "endTime": "10:00",
+   "price": "$65.53–$82.85",
+   "sourceUrl": "https://allevents.in/plano/breakfast-with-santa-willow-bend-neiman-marcus-sunday-december-20-9am/100002001088767371",
+   "source": "AllEvents",
+   "description": "Join us for Breakfast with Santa! About this Event Neiman Marcus Willow Bend invites you and your family to join us for BREAKFAST WITH SANTA!",
+   "region": "dallas",
+   "lat": 33.03036,
+   "lng": -96.83158,
+   "located": "source",
+   "sourceId": "allevents-fort-worth",
+   "firstSeen": "2026-11-29"
+  },
+  {
    "id": "evt-6379afd0a8442a71",
    "category": "seasonal",
    "kind": "seasonal",
@@ -12526,6 +12877,27 @@
    "sourceId": "allevents-houston",
    "description": "Posted by Move Mountains Artisan Market on Instagram. See the post for details.",
    "firstSeen": "2026-11-28"
+  },
+  {
+   "id": "evt-9e238cfcf73302e2",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Holiday on the Harbor at King’s Harbor Waterfront Village",
+   "venue": "Kings Harbor Waterfront Village, 4501 Magnolia Cove Dr",
+   "city": "Kingwood",
+   "startDate": "2026-12-20",
+   "startTime": "13:00",
+   "endTime": "14:00",
+   "sourceUrl": "https://allevents.in/kingwood/holiday-on-the-harbor-at-kings-harbor-waterfront-village/80004737575404",
+   "source": "AllEvents",
+   "description": "Join us as we celebrate the holiday season at the Harbor on Sunday, December 20! Enjoy a fun-filled afternoon of holiday festivities!",
+   "region": "houston",
+   "lat": 30.03215,
+   "lng": -95.1731,
+   "located": "source",
+   "sourceId": "allevents-houston",
+   "firstSeen": "2026-11-29"
   },
   {
    "id": "evt-62be1f2769feb969",
@@ -12672,7 +13044,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-11-26",
-   "missedReads": 1,
+   "missedReads": 2,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -12775,6 +13147,7 @@
    "startTime": "03:30",
    "endTime": "05:30",
    "sourceId": "allevents-dallas",
+   "description": "📍 Venue: Fair Park - Dallas 🏠 Address: 3550 Grand Avenue, Dallas, TX 75210 🌆 City: Dallas 📍 Location: 32.7767, -96.797✨ Experience the magic of Lights All Night - 2 Day Pass…",
    "firstSeen": "2026-11-22"
   },
   {
@@ -12918,7 +13291,7 @@
    "endTime": "17:00",
    "sourceId": "allevents-fort-worth",
    "firstSeen": "2026-11-28",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-11-29"
   },
   {
@@ -12980,6 +13353,26 @@
    "endTime": "18:00",
    "sourceId": "allevents-fort-worth",
    "firstSeen": "2026-11-25"
+  },
+  {
+   "id": "evt-ff14916891c888cf",
+   "category": "popup",
+   "kind": "popup",
+   "tags": [],
+   "title": "Shop Local Vendor Markets",
+   "venue": "6635 Warren Parkway, Frisco, TX, United States, Texas 75034, 6633 Warren Pkwy",
+   "city": "Frisco",
+   "startDate": "2027-04-17",
+   "endDate": "2027-10-16",
+   "sourceUrl": "https://allevents.in/frisco/shop-local-vendor-markets/200031169759031",
+   "source": "AllEvents",
+   "region": "dallas",
+   "lat": 33.10647,
+   "lng": -96.82557,
+   "located": "source",
+   "startTime": "10:00",
+   "sourceId": "allevents-north-dallas",
+   "firstSeen": "2026-11-29"
   }
  ]
 }
