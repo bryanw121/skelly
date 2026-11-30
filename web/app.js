@@ -17,6 +17,7 @@ import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups } from './ev
 import { isWhat, whatFromOld, normalWhen } from './home.js';
 import { createHome } from './events-tab.tsx';
 import { createShell, sportsDataWait } from './shell.ts';
+import { createLocation } from './location.ts';
 import { createEventsData } from './events-data.ts';
 import { createHeadFold } from './head-fold.tsx';
 import { createSearch } from './search-box.ts';
@@ -696,17 +697,7 @@ function axisRow() {
 // ---------- distance (the viewer's 📍, only after they tap it) ----------
 // Kept on this device only, rounded to ~100 m, forgotten after a day. Never sent anywhere: distances
 // are worked out here in the browser from the venues' coordinates (config/regions/<id>/venues.json).
-const HERE_KEY = 'schelagg.here', HERE_MAX_AGE = 864e5;
-let here = (() => {
-  try {
-    const h = JSON.parse(localStorage.getItem(HERE_KEY) || 'null');
-    return h && Date.now() - h.at < HERE_MAX_AGE ? h : null;
-  } catch { return null; }
-})();
-function setHere(lat, lng) {
-  here = lat == null ? null : { lat: +lat.toFixed(3), lng: +lng.toFixed(3), at: Date.now() };
-  try { here ? localStorage.setItem(HERE_KEY, JSON.stringify(here)) : localStorage.removeItem(HERE_KEY); } catch { /* private mode: keep it for this visit */ }
-}
+let here = null; // where the phone is while "Use my location" is on (web/location.ts keeps it current)
 /** Straight-line miles from the viewer to a venue (its own coordinates, else its parent's), or null. */
 function milesTo(venueId) {
   if (!here || !venueId) return null;
@@ -1414,24 +1405,9 @@ async function renderMap() {
 }
 
 let userPickedRegion = false; // once someone picks a city, a late "nearest city" answer never overrides it
-$('nearest').addEventListener('click', () => {
-  if (here) { setHere(null); render(); return; } // tapping again goes back to the usual order
-  locating(true); // finding a phone can take seconds: 📍 and Near me spin until it answers
-  navigator.geolocation.getCurrentPosition((pos) => {
-    locating(false);
-    setHere(pos.coords.latitude, pos.coords.longitude);
-    const at = [here.lat, here.lng];
-    const d = (c) => (c[0] - at[0]) ** 2 + ((c[1] - at[1]) * Math.cos((at[0] * Math.PI) / 180)) ** 2;
-    const best = [...(index?.regions ?? [])].filter((r) => r.center).sort((a, b) => d(a.center) - d(b.center))[0];
-    if (best && best.id !== region?.id && (index?.regions?.length ?? 0) > 1) chooseRegion(best.id); else render();
-    if ($('citySheet').open) $('citySheet').close();
-  }, () => locating(false), { maximumAge: 3600e3, timeout: 10e3 });
-});
-/** Mark the location buttons busy (a spinner, and said to screen readers) while the phone is being found. */
-function locating(on) {
-  document.body.classList.toggle('locating', on);
-  for (const b of [$('nearest'), $('placeBtn')]) if (b) { if (on) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); }
-}
+const loc = createLocation({ regions: () => index?.regions ?? [], region: () => region, switchCity: (id) => chooseRegion(id), changed: (h) => { here = h; if (h && $('citySheet').open) $('citySheet').close(); render(); },
+  busy: (on) => { document.body.classList.toggle('locating', on); for (const b of [$('nearest'), $('placeBtn')]) if (b) { if (on) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); } } });
+$('nearest').addEventListener('click', () => loc.toggle());
 
 // ---------- feedback ----------
 // The footer's "Send feedback": a few words to /api/feedback, which files them for the maintainer.
