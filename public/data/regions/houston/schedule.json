@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T18:19:27.447Z",
+  "generatedAt": "2026-12-01T22:20:13.326Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -71,8 +71,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-01T18:13:47.118Z",
-      "count": 21
+      "checkedAt": "2026-12-01T22:14:09.216Z",
+      "count": 22
     },
     {
       "id": "houston-city-active",
@@ -97,7 +97,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-01T18:13:50.246Z",
+      "checkedAt": "2026-12-01T22:14:11.521Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -508,6 +508,33 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-01",
       "venueId": "src-t4-court-rentals",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-NXY3L4",
+      "date": "2026-12-05",
+      "start": "16:00",
+      "end": "24:00",
+      "title": "Saturday Open Play 4x4",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$12",
+      "note": "Hosted by Blastros Sand Volleyball, every Saturday.",
+      "capacity": 100,
+      "signup": {
+        "url": "https://reclub.co/m/NXY3L4",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/NXY3L4",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-01",
+      "venueId": "src-houston-stars",
       "status": "scheduled"
     },
     {

@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        247,
         256,
         261,
         261,
@@ -11,13 +10,14 @@
         255,
         237,
         253,
+        249,
         249
       ],
       "sessions": 249,
       "coverage": {
         "end": 1,
         "price": 1,
-        "level": 0.7,
+        "level": 0.69,
         "venue": 1,
         "city": 1,
         "surface": 1,
@@ -30,7 +30,6 @@
     "austin-picklehaus": {
       "counts": [
         115,
-        115,
         119,
         119,
         119,
@@ -38,6 +37,7 @@
         119,
         119,
         120,
+        119,
         119
       ],
       "sessions": 119,
@@ -79,8 +79,8 @@
         10,
         10,
         10,
-        10,
         11,
+        12,
         12
       ],
       "sessions": 12,
@@ -349,9 +349,9 @@
     "sweatpals": {
       "counts": [
         3,
+        2,
+        2,
         3,
-        2,
-        2,
         3,
         3,
         3,
@@ -674,10 +674,10 @@
       "counts": [
         2,
         2,
+        3,
+        3,
+        3,
         2,
-        3,
-        3,
-        3,
         2,
         2,
         2,
@@ -754,13 +754,13 @@
     "chaparral-ice": {
       "counts": [
         33,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
         33,
-        34,
-        34,
-        34,
-        34,
-        34,
-        34,
         33,
         33
       ],
@@ -821,7 +821,7 @@
     "ice-and-field": {
       "counts": [
         16,
-        16,
+        14,
         14,
         14,
         14,
@@ -920,7 +920,7 @@
       "contentHash": "1a56c3b727a58c8f"
     },
     "georgetown-pickleball": {
-      "failStreak": 697
+      "failStreak": 698
     },
     "dallas-reclub": {
       "counts": [
@@ -1067,7 +1067,6 @@
     },
     "houston-reclub": {
       "counts": [
-        21,
         22,
         21,
         21,
@@ -1076,12 +1075,13 @@
         25,
         23,
         21,
-        21
+        21,
+        22
       ],
-      "sessions": 21,
+      "sessions": 22,
       "coverage": {
         "end": 1,
-        "price": 0.57,
+        "price": 0.59,
         "level": 1,
         "venue": 1,
         "city": 1,
