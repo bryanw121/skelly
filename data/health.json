@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        256,
         251,
         251,
         247,
@@ -11,13 +10,14 @@
         261,
         261,
         257,
-        248
+        248,
+        255
       ],
-      "sessions": 248,
+      "sessions": 255,
       "coverage": {
         "end": 1,
         "price": 1,
-        "level": 0.7,
+        "level": 0.69,
         "venue": 1,
         "city": 1,
         "surface": 1,
@@ -34,7 +34,7 @@
         115,
         115,
         115,
-        115,
+        119,
         119,
         119,
         119,
@@ -192,7 +192,7 @@
         1,
         1,
         1,
-        1,
+        2,
         2
       ],
       "sessions": 2,
@@ -213,8 +213,8 @@
     "reclub": {
       "counts": [
         4,
-        4,
         5,
+        4,
         4,
         4,
         4,
@@ -302,6 +302,7 @@
         "scheduleId",
         "scheduleReference",
         "slots",
+        "slots[]",
         "sport",
         "sport.avgGameDuration",
         "sport.competitionType",
@@ -352,9 +353,9 @@
         3,
         3,
         3,
+        2,
+        2,
         3,
-        2,
-        2,
         3,
         3
       ],
@@ -677,10 +678,10 @@
         2,
         2,
         2,
+        3,
+        3,
+        3,
         2,
-        3,
-        3,
-        3,
         2,
         2
       ],
@@ -759,7 +760,7 @@
         33,
         33,
         33,
-        33,
+        34,
         34,
         34,
         34,
@@ -826,7 +827,7 @@
         16,
         16,
         16,
-        16,
+        14,
         14,
         14,
         14,
@@ -897,15 +898,15 @@
         9,
         9,
         9,
-        9,
         8,
         8,
         6,
         6,
         6,
-        4
+        4,
+        3
       ],
-      "sessions": 4,
+      "sessions": 3,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -921,7 +922,7 @@
       "contentHash": "1a56c3b727a58c8f"
     },
     "georgetown-pickleball": {
-      "failStreak": 693
+      "failStreak": 694
     },
     "dallas-reclub": {
       "counts": [
@@ -992,10 +993,10 @@
         5,
         5,
         5,
-        5,
         4,
         4,
         3,
+        2,
         2
       ],
       "sessions": 2,
@@ -1019,13 +1020,13 @@
         7,
         7,
         7,
-        7,
         6,
         4,
         4,
-        3
+        3,
+        1
       ],
-      "sessions": 3,
+      "sessions": 1,
       "coverage": {
         "end": 1,
         "price": 0,
@@ -1042,7 +1043,7 @@
     "dallas-meetup": {
       "counts": [
         12,
-        12,
+        11,
         11,
         11,
         11,
@@ -1072,17 +1073,17 @@
         21,
         21,
         21,
-        21,
         22,
         21,
         21,
         21,
-        21
+        21,
+        25
       ],
-      "sessions": 21,
+      "sessions": 25,
       "coverage": {
         "end": 1,
-        "price": 0.62,
+        "price": 0.6,
         "level": 1,
         "venue": 1,
         "city": 1,
@@ -1239,7 +1240,7 @@
       "counts": [
         12,
         12,
-        12,
+        14,
         14,
         14,
         14,
@@ -1267,6 +1268,7 @@
   "reported": [
     "austin-city-pickleball:warning:City pickleball review due by 2026-11-30; check venue schedules and holiday holds before extending.",
     "dallas-reclub:warning:No upcoming Reclub meets on any club page",
+    "dfw-city-active-pickleball:count",
     "foro:warning:FORO lists open play as \"coming soon\": no volleyball open play to show until it returns.",
     "georgetown-pickleball:failing",
     "houston-sweatpals:warning:no upcoming events matched on any host",

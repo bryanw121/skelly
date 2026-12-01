@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T22:27:05.991Z",
+ "generatedAt": "2026-12-01T02:31:16.898Z",
  "regions": [
   {
    "id": "austin",
@@ -42,6 +42,18 @@
      "lead": false
     },
     {
+     "venue": "Austin Pickle Ranch",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 90,
+     "pinned": true,
+     "booking": true,
+     "via": [
+      "austin-club-openplay"
+     ],
+     "lead": false
+    },
+    {
      "venue": "Eastside Paddle Club",
      "city": "Austin",
      "sport": "pickleball",
@@ -55,18 +67,6 @@
     },
     {
      "venue": "Pickle Pit Stop",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 83,
-     "pinned": true,
-     "booking": true,
-     "via": [
-      "austin-club-openplay"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Austin Pickle Ranch",
      "city": "Austin",
      "sport": "pickleball",
      "sessions": 82,
@@ -351,31 +351,7 @@
      "lead": false
     },
     {
-     "venue": "R.D. Evans Community Center",
-     "city": "Fort Worth",
-     "sport": "pickleball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "dfw-city-active-pickleball"
-     ],
-     "lead": false
-    },
-    {
      "venue": "Riverside Community Center",
-     "city": "Fort Worth",
-     "sport": "pickleball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "dfw-city-active-pickleball"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Victory Forest Community Center",
      "city": "Fort Worth",
      "sport": "pickleball",
      "sessions": 1,
@@ -408,7 +384,7 @@
      "venue": "Champion Forest Baptist Church - Champions Campus",
      "city": "Houston",
      "sport": "volleyball",
-     "sessions": 3,
+     "sessions": 4,
      "pinned": true,
      "booking": false,
      "via": [
@@ -420,7 +396,7 @@
      "venue": "Collins Park",
      "city": "Houston",
      "sport": "volleyball",
-     "sessions": 3,
+     "sessions": 4,
      "pinned": true,
      "booking": false,
      "via": [
@@ -433,6 +409,30 @@
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 3,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
+     "venue": "Absolute Volleyball Academy and Absolute Beach",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 2,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
+     "venue": "Houston Stars",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 2,
      "pinned": true,
      "booking": false,
      "via": [
@@ -465,18 +465,6 @@
      "lead": true
     },
     {
-     "venue": "Absolute Volleyball Academy and Absolute Beach",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
      "venue": "Emancipation Park",
      "city": "Houston",
      "sport": "volleyball",
@@ -490,18 +478,6 @@
     },
     {
      "venue": "Harvest Time Church",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
-     "venue": "Houston Stars",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,

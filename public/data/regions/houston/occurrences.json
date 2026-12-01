@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-11-30T22:19:37.970Z",
+  "generatedAt": "2026-12-01T02:19:20.009Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -25,7 +25,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
-        "capacity": 22
+        "capacity": 24
       },
       "venue_id": "src-champion-forest-baptist-church-champions-campus",
       "status": "scheduled",
@@ -196,6 +196,34 @@
         "capacity": 20
       },
       "venue_id": "src-champion-forest-baptist-church-champions-campus",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "reclub-SV0GOU",
+      "session_id": "reclub-SV0GOU",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "00PM / $7)",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "level": "All levels",
+      "price": "$7",
+      "starts_at": "2026-12-02T02:00:00.000Z",
+      "ends_at": "2026-12-02T04:30:00.000Z",
+      "signup_url": "https://reclub.co/m/SV0GOU",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Houston Stars (Adults), every Tuesday.",
+      "canceled": false,
+      "verified_at": "2026-11-30",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 48
+      },
+      "venue_id": "src-houston-stars",
       "status": "scheduled",
       "previous_starts_at": null
     },
@@ -452,6 +480,62 @@
       "previous_starts_at": null
     },
     {
+      "id": "reclub-DT0HS7",
+      "session_id": "reclub-DT0HS7",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "AVA Open Gym - 8 courts",
+      "venue": "Absolute Volleyball Academy and Absolute Beach",
+      "city": "Houston",
+      "level": "All levels",
+      "price": "$10",
+      "starts_at": "2026-12-07T02:00:00.000Z",
+      "ends_at": "2026-12-07T04:00:00.000Z",
+      "signup_url": "https://reclub.co/m/DT0HS7",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Houston Vball, every Sunday.",
+      "canceled": false,
+      "verified_at": "2026-11-30",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 145
+      },
+      "venue_id": "src-absolute-volleyball-academy-and-absolute-beach",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "reclub-6O1E2N",
+      "session_id": "reclub-6O1E2N",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "Sand Volleyball 🏐 @Champions",
+      "venue": "Champion Forest Baptist Church - Champions Campus",
+      "city": "Houston",
+      "level": "All levels",
+      "price": null,
+      "starts_at": "2026-12-08T00:45:00.000Z",
+      "ends_at": "2026-12-08T03:45:00.000Z",
+      "signup_url": "https://reclub.co/m/6O1E2N",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by HTX - Social, every Monday.",
+      "canceled": false,
+      "verified_at": "2026-11-30",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 20
+      },
+      "venue_id": "src-champion-forest-baptist-church-champions-campus",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
       "id": "reclub-Y2CRUB",
       "session_id": "reclub-Y2CRUB",
       "source_id": "houston-reclub",
@@ -476,6 +560,34 @@
         "capacity": 40
       },
       "venue_id": "src-katy-sports-center",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "reclub-3JEASV",
+      "session_id": "reclub-3JEASV",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "Volleyball Pickup with Kimberly",
+      "venue": "Collins Park",
+      "city": "Houston",
+      "level": "All levels",
+      "price": null,
+      "starts_at": "2026-12-08T01:30:00.000Z",
+      "ends_at": "2026-12-08T04:00:00.000Z",
+      "signup_url": "https://reclub.co/m/3JEASV",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by The Volleyball Hangout, every Monday.",
+      "canceled": false,
+      "verified_at": "2026-11-30",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 30
+      },
+      "venue_id": "src-collins-park",
       "status": "scheduled",
       "previous_starts_at": null
     },
