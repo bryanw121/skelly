@@ -3,7 +3,6 @@
     "austin-club-openplay": {
       "counts": [
         251,
-        251,
         247,
         247,
         256,
@@ -11,9 +10,10 @@
         261,
         257,
         248,
-        255
+        255,
+        237
       ],
-      "sessions": 255,
+      "sessions": 237,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -33,7 +33,7 @@
         115,
         115,
         115,
-        115,
+        119,
         119,
         119,
         119,
@@ -212,8 +212,8 @@
     },
     "reclub": {
       "counts": [
-        4,
         5,
+        4,
         4,
         4,
         4,
@@ -352,9 +352,9 @@
         3,
         3,
         3,
+        2,
+        2,
         3,
-        2,
-        2,
         3,
         3,
         3
@@ -759,7 +759,7 @@
         33,
         33,
         33,
-        33,
+        34,
         34,
         34,
         34,
@@ -826,7 +826,7 @@
         16,
         16,
         16,
-        16,
+        14,
         14,
         14,
         14,
@@ -922,7 +922,7 @@
       "contentHash": "1a56c3b727a58c8f"
     },
     "georgetown-pickleball": {
-      "failStreak": 694
+      "failStreak": 695
     },
     "dallas-reclub": {
       "counts": [
@@ -1072,18 +1072,18 @@
         21,
         21,
         21,
-        21,
         22,
         21,
         21,
         21,
         21,
-        25
+        25,
+        23
       ],
-      "sessions": 25,
+      "sessions": 23,
       "coverage": {
         "end": 1,
-        "price": 0.6,
+        "price": 0.61,
         "level": 1,
         "venue": 1,
         "city": 1,
@@ -1124,6 +1124,14 @@
         "isPast",
         "keywordSearch",
         "matchConfig",
+        "matchConfig.limitRounds",
+        "matchConfig.participantIds[]",
+        "matchConfig.prioritizeLeastMatches",
+        "matchConfig.rankingCriteria",
+        "matchConfig.scheme",
+        "matchConfig.sublocations[]",
+        "matchConfig.teamIds[]",
+        "matchConfig.totalSetPoints",
         "maxSportLevelValue",
         "minSportLevelId",
         "minSportLevelValue",
@@ -1239,7 +1247,7 @@
     "manual": {
       "counts": [
         12,
-        12,
+        14,
         14,
         14,
         14,
