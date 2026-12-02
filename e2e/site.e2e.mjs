@@ -101,7 +101,7 @@ after(async () => {
 });
 
 /** A fresh page (own localStorage) with data answered by `data` and the clock fixed. */
-const titlesWithVenue = () => page.locator('#list .row .venue b').allTextContents();
+const titlesWithVenue = async () => (await page.locator('#list .sx-row .hm-m').allTextContents()).map((m) => m.split(' · ')[1]);
 
 let pageErrors = [];
 let dataCalls = []; // the data files the page asked for
@@ -109,7 +109,7 @@ let hits = []; // /api/hit batches the page sent (usage metrics)
 // The app defaults to Events; the sports tests open an explicit sports view (/?view=openplay
 // or a sport/region link, which the app also reads as sports). `waitFor` is what the page
 // shows when its data arrives (the events list in the Events view, the session list in Sports).
-async function open({ where = null, programs = null, schedule = SCHEDULE, courts = COURTS, events = null, apiCourts = { status: 500, body: '{"error":"down"}' }, index = null, regions = {}, occurrences = {}, maps = null, url = '/?view=openplay', timezoneId = 'America/Los_Angeles', clock = CLOCK, geolocation = null, touch = false, usage = false, split = false, waitFor = '#list .row, #list .error, #list .empty' } = {}) {
+async function open({ where = null, programs = null, schedule = SCHEDULE, courts = COURTS, events = null, apiCourts = { status: 500, body: '{"error":"down"}' }, index = null, regions = {}, occurrences = {}, maps = null, url = '/?view=openplay', timezoneId = 'America/Los_Angeles', clock = CLOCK, geolocation = null, touch = false, usage = false, split = false, waitFor = '#list .sx-row, #list .error, #list .empty' } = {}) {
   // The service worker would fetch around page.route's fixtures: off here, on in its own test (#258).
   context = await browser.newContext({ serviceWorkers: 'block', timezoneId, locale: 'en-US', ...(geolocation ? { geolocation, permissions: ['geolocation'] } : {}), ...(touch ? { hasTouch: true } : {}) }); // viewer elsewhere: the page still shows Austin time
   page = await context.newPage();
@@ -162,16 +162,36 @@ async function open({ where = null, programs = null, schedule = SCHEDULE, courts
 beforeEach(() => { apiCalls = []; });
 afterEach(async () => { await context?.close(); context = null; });
 
-const rows = () => page.locator('#list .row');
-const titles = () => page.locator('#list .row .title').allTextContents();
-const row = (title) => page.locator('#list .row', { has: page.locator('.title', { hasText: title }) });
-const tab = (k) => page.locator(`#tabs [data-tab="${k}"]`);
-/** Level / court type and sport are chosen in bottom sheets: open the sheet, tap the option (it closes). */
-async function pick(k) {
-  await page.locator('#levelBtn').click();
-  await tab(k).click();
-  await page.locator('#levelSheet').waitFor({ state: 'hidden' });
+const rows = () => page.locator('#list .sx-row');
+const titles = () => page.locator('#list .sx-row .sx-title').allTextContents();
+const row = (title) => page.locator('#list .sx-row', { has: page.locator('.sx-title', { hasText: title }) });
+/** A session's sheet (#280): tap its row (opening "ended earlier today" if it's folded there); the sheet says the rest. */
+async function detail(title) {
+  if (!(await row(title).isVisible()) && await page.locator('#list details.earlier:not([open]) > summary').count()) await page.locator('#list details.earlier > summary').click();
+  await row(title).locator('.hm-open').click();
+  const s = page.locator('#sessionSheet');
+  await s.locator('.es-title').waitFor();
+  return s;
 }
+const closeDetail = async () => { await page.keyboard.press('Escape'); await page.locator('#sessionSheet').waitFor({ state: 'hidden' }); };
+/** What a session's sheet says in one place (its freshness pill, price line, …), then closed. */
+async function sheetText(title, sel) { const t = await (await detail(title)).locator(sel).first().textContent(); await closeDetail(); return t; }
+const tab = (k) => page.locator(`#tabs [data-tab="${k}"]`);
+/** Level / court type is in Sports' Filters sheet (#280): open it, tap the option (it closes). */
+async function pick(k) {
+  await page.locator('#spFiltersBtn').click();
+  await tab(k).click();
+  await page.locator('#spFiltersSheet').waitFor({ state: 'hidden' });
+}
+/** Sports' day (#280): Today and Tomorrow are chips; any other day is in the Filters sheet. */
+async function pickDay(di) {
+  if (di <= 1) { await page.locator(`#spWhen [data-di="${di}"]:not([data-wk]):not([data-clear])`).click(); return; }
+  await page.locator('#spFiltersBtn').click();
+  await page.locator(`#days [data-di="${di}"]`).click();
+  await page.locator('#spFiltersSheet').waitFor({ state: 'hidden' });
+}
+/** Whether the Filters sheet offers a level / court type here. */
+const levelOffered = () => page.evaluate(() => !document.getElementById('levelPart').hidden);
 /** A sport is picked from the chips at the top of Sports (#249). */
 async function pickSport(k) {
   if (!(await page.locator('#sportHead').isVisible())) await goTab('sports');
@@ -219,17 +239,22 @@ test('site: pickleball deep link, filters, directions and copy address keep spor
   assert.equal(await page.locator('#cal .g-venue', { hasText: 'Treehouse' }).count(), 0);
   assert.match(await page.locator('#subscribe a').first().getAttribute('href'), /pickleball\.ics$/);
   assert.match(await page.locator('#sourceStatus').textContent(), /hand-checked/);
-  const indoor = row('Indoor pickleball');
   await page.locator('#list details.earlier > summary').click(); // 10am–noon: ended by 5pm, folded away
-  // Address, directions and the fine print fold under Details (a tap, not a hover).
-  assert.equal(await indoor.getByRole('link', { name: 'Google Maps' }).count(), 0);
+  // A row opens its sheet (#280): Directions, and the address and fine print folded under a tap.
+  const outdoor = await detail('Outdoor pickleball');
+  assert.equal(await outdoor.locator('.location').count(), 0, 'no guessed address');
+  assert.equal(await outdoor.getByRole('link', { name: 'Directions' }).count(), 0);
+  await closeDetail();
+  const indoor = await detail('Indoor pickleball');
+  assert.equal(await indoor.getByRole('link', { name: 'Google Maps' }).isVisible(), false);
+  const dir = new URL(await indoor.getByRole('link', { name: 'Directions' }).getAttribute('href'));
+  assert.equal(dir.searchParams.get('destination'), 'Example Rec Center, 123 Main St, Suite A & B, Austin, TX 78701');
   await indoor.locator('details.more summary').click();
   const google = new URL(await indoor.getByRole('link', { name: 'Google Maps' }).getAttribute('href'));
   assert.equal(google.searchParams.get('destination'), 'Example Rec Center, 123 Main St, Suite A & B, Austin, TX 78701');
   const apple = new URL(await indoor.getByRole('link', { name: 'Apple Maps' }).getAttribute('href'));
   assert.equal(apple.searchParams.get('destination'), google.searchParams.get('destination'));
-  assert.equal(await row('Outdoor pickleball').locator('.location').count(), 0, 'no guessed address');
-  assert.ok(await indoor.locator(':scope .body > .actions :is(.signup, .dropin)').first().isVisible(), 'the sign-up action stays outside Details');
+  assert.ok(await indoor.locator('.es-go').isVisible(), 'the sign-up action stays outside the fold');
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text) => { window.copiedAddress = text; } } }));
   await indoor.getByRole('button', { name: 'Copy address' }).click();
   await indoor.getByRole('status').filter({ hasText: 'Address copied' }).waitFor();
@@ -237,12 +262,13 @@ test('site: pickleball deep link, filters, directions and copy address keep spor
   await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error('denied'); }; });
   await indoor.getByRole('button', { name: 'Copy address' }).click();
   await indoor.getByRole('status').filter({ hasText: 'Could not copy' }).waitFor();
+  await closeDetail();
   await pick('beginner');
   assert.deepEqual(await titles(), ['Indoor pickleball', 'Outdoor pickleball']); // no level listed: shown under every level
   await page.reload();
   await row('Outdoor pickleball').waitFor();
   assert.equal(await tab('beginner').getAttribute('aria-pressed'), 'true');
-  await page.locator('#days .day').nth(1).click();
+  await pickDay(1);
   assert.match(await page.locator('#list .empty').textContent(), /No confirmed beginner open-play sessions/);
   assert.doesNotMatch(await page.locator('#list .empty').textContent(), /Rinks|Courts open to rent/);
   await pickSport('volleyball');
@@ -271,8 +297,8 @@ test('site: external pickleball calendars are separate from sessions and source 
   };
   await open({ schedule, url: '/?sport=pickleball' });
   assert.deepEqual(await titles(), ['Indoor pickleball', 'Outdoor pickleball']);
-  assert.equal(await row('Indoor pickleball').locator('.pill').textContent(), 'Hours checked today');
-  assert.equal(await row('Outdoor pickleball').locator('.pill').textContent(), 'Scheduled now');
+  assert.equal(await sheetText('Indoor pickleball', '.es-foot .pill'), 'Hours checked today');
+  assert.equal(await sheetText('Outdoor pickleball', '.es-foot .pill'), 'Scheduled now');
   assert.equal(await page.locator('#venueCalendarsCard').isVisible(), true);
   assert.equal(await page.locator('#venueCalendars a', { hasText: 'View venue calendar' }).getAttribute('href'), `${SIGNUP}/club`);
   assert.match(await page.locator('#venueCalendars').textContent(), /Opening hours: Mon–Fri 7am–11pm/);
@@ -294,11 +320,12 @@ test('site: directory session prices and unlisted court types do not imply venue
     note: 'Listed by OpenPlay, an independent directory. Confirm final price at booking.',
   }] };
   await open({ schedule, url: '/?sport=pickleball' });
-  const listing = row('Ranch level 2 open play');
-  assert.equal(await listing.locator('.pill').textContent(), 'Listed today');
+  const listing = await detail('Ranch level 2 open play');
+  assert.equal(await listing.locator('.es-foot .pill').textContent(), 'Listed today');
   assert.match(await listing.textContent(), /\$12 \/ person \(listed\)/);
   assert.match(await listing.textContent(), /Court type unlisted/);
   assert.match(await listing.textContent(), /independent directory/);
+  await closeDetail();
   await pick('beginner'); // "level 2" is intermediate
   assert.equal(await rows().count(), 0);
   await pick('intermediate');
@@ -321,7 +348,7 @@ test('site: pickleball level chips read words, DUPR numbers and "Level N", and s
   await pick('advanced');
   assert.deepEqual((await titles()).sort(), ['Level 4 open play', 'Open play', 'Open play for all']);
   await page.locator('[data-view="booking"]').click();
-  assert.equal(await page.locator('#levelBtn').isHidden(), true, 'levels are for open play only');
+  assert.equal(await levelOffered(), false, 'levels are for open play only');
 });
 
 test('site: today\'s schedule renders in Austin time with freshness labels and sign-up links', async () => {
@@ -336,37 +363,44 @@ test('site: today\'s schedule renders in Austin time with freshness labels and s
   assert.deepEqual(await titles(), ['Morning Adult Training', 'Afternoon Sand Open Play', 'Evening Indoor Open Gym', 'Sunday Coed Net Volleyball', 'Sunday Sand Social']);
   assert.equal(await page.locator('#list > .empty').textContent(), '2 ended, canceled or unconfirmed sessions hidden.');
 
-  const pill = (title) => row(title).locator('.pill').textContent();
+  const pill = (title) => sheetText(title, '.es-foot .pill');
   assert.equal(await pill('Morning Adult Training'), 'Verified today');
   assert.equal(await pill('Afternoon Sand Open Play'), 'Happening now');
   assert.equal(await pill('Sunday Coed Net Volleyball'), "Couldn't recheck"); // source failed: kept from last run
   // …and the card says so, with when it was last confirmed and the source one tap away (#46).
   const unsure = row('Sunday Coed Net Volleyball');
   assert.match(await unsure.getAttribute('class'), /\bunsure\b/);
-  assert.equal(await unsure.locator('.recheck-note').textContent(), "Its source couldn't be read just now. Last confirmed earlier today. Check the source ↗");
-  assert.equal(await unsure.locator('.recheck-note a').getAttribute('href'), `${SIGNUP}/reclub`);
+  const unsureSheet = await detail('Sunday Coed Net Volleyball');
+  assert.equal(await unsureSheet.locator('.recheck-note').textContent(), "Its source couldn't be read just now. Last confirmed earlier today. Check the source ↗");
+  assert.equal(await unsureSheet.locator('.recheck-note a').getAttribute('href'), `${SIGNUP}/reclub`);
+  await closeDetail();
   assert.doesNotMatch(await row('Evening Indoor Open Gym').getAttribute('class'), /\bunsure\b/);
-  assert.equal(await row('Evening Indoor Open Gym').locator('.recheck-note').count(), 0);
+  assert.equal(await (await detail('Evening Indoor Open Gym')).locator('.recheck-note').count(), 0);
+  await closeDetail();
   assert.equal(await pill('Sunday Sand Social'), 'Source changed'); // hand-checked page changed
   assert.match(await row('Morning Adult Training').getAttribute('class'), /\bpast\b/);
 
   // Ended sessions fold into one line at the top; "Now" heads what's on and what's next.
   assert.equal(await page.locator('#list .now').textContent(), 'Now · 5pm');
-  const order = await page.locator('#list .row .title, #list .now').allTextContents();
+  const order = await page.locator('#list .sx-row .sx-title, #list .now').allTextContents();
   assert.deepEqual(order.slice(0, 4), ['Morning Adult Training', 'Now · 5pm', 'Afternoon Sand Open Play', 'Evening Indoor Open Gym']);
   const earlier = page.locator('#list details.earlier');
   assert.equal(await earlier.locator(':scope > summary').textContent(), '1 ended earlier today');
+  if (await earlier.getAttribute('open') !== null) await earlier.locator(':scope > summary').click(); // the sheet checks above opened it
   assert.equal(await row('Morning Adult Training').isVisible(), false, 'folded away');
   await earlier.locator(':scope > summary').click();
   assert.equal(await row('Morning Adult Training').isVisible(), true);
 
-  const signup = row('Evening Indoor Open Gym').locator('a.signup');
+  const signup = (await detail('Evening Indoor Open Gym')).locator('a.signup');
   assert.equal(await signup.getAttribute('href'), `${SIGNUP}/evening`);
   assert.equal(await signup.getAttribute('target'), '_blank');
   assert.equal(await signup.textContent(), 'Book on Volleyworld ↗');
-  // Drop-in sessions show a label plus a details link instead of a sign-up button.
-  assert.equal(await row('Afternoon Sand Open Play').locator('.dropin').textContent(), 'Drop in');
-  assert.equal(await row('Afternoon Sand Open Play').locator('a.signup').count(), 0);
+  await closeDetail();
+  // A drop-in with a page links to it, labelled as a drop-in.
+  const dropIn = await detail('Afternoon Sand Open Play');
+  assert.equal(await dropIn.locator('a.signup').textContent(), 'Drop in ↗');
+  assert.equal(await dropIn.locator('a.signup').getAttribute('href'), `${SIGNUP}/sand-now`);
+  await closeDetail();
 
   assert.equal(await page.locator('#sourceStatus').textContent(), 'Last check couldn\'t read: reclub. Their sessions show "Couldn\'t recheck".');
   assert.equal(await page.locator('#courtsTitle').textContent(), 'Free public courts · 2');
@@ -408,10 +442,11 @@ test('site: the sport switcher shows each sport on its own, with its own filters
   await pickSport('ice_skating');
   assert.equal(new URL(page.url()).searchParams.get('sport'), 'ice_skating');
   // No filter tabs for skating (almost all indoors); an outdoor rink says so on its session.
-  assert.equal(await page.locator('#levelBtn').isHidden(), true);
+  assert.equal(await levelOffered(), false);
   assert.deepEqual(await titles(), ['Public Skating', 'Evening Session', 'Holiday Rink', 'Adult Skate']);
-  assert.equal(await row('Public Skating').locator('.meta').textContent(), 'Public skateSilver Rink· $14 · skates $6');
-  assert.equal(await row('Holiday Rink').locator('.meta').textContent(), 'Public skateOutdoor');
+  assert.equal(await row('Public Skating').locator('.hm-kick').textContent(), 'Public skate · $14 · skates $6');
+  assert.equal(await sheetText('Public Skating', '.meta'), 'Silver Rink · $14 · skates $6');
+  assert.equal(await row('Holiday Rink').locator('.hm-kick').textContent(), 'Public skate · Outdoor');
   // Volleyball-only parts are hidden: court calendars, their key and note, and the free courts.
   assert.equal(await page.locator('#glance .key').isHidden(), true);
   assert.equal(await page.locator('#calNote').isHidden(), true);
@@ -433,7 +468,7 @@ test('site: the sport switcher shows each sport on its own, with its own filters
   assert.equal(await sport('ice_skating').getAttribute('aria-pressed'), 'true');
   await pickSport('volleyball');
   assert.equal(new URL(page.url()).searchParams.get('sport'), null);
-  assert.equal(await page.locator('#levelBtn').isHidden(), false);
+  assert.equal(await levelOffered(), true);
   assert.equal(await tab('all').getAttribute('aria-pressed'), 'true');
   await page.goto(`${origin}/?sport=ice_skating`);
   await rows().first().waitFor({ state: 'attached' });
@@ -459,11 +494,13 @@ test('site: freshness per source, calendar subscription, moved sessions and othe
   await page.locator('#subscribe .copy-cal', { hasText: 'Copied ✓' }).waitFor();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `${origin}/data/volleyball.ics`);
 
-  await page.locator('#days [data-di="1"]').click();
-  const moved = row('ACES Monday Open Play');
+  await pickDay(1);
+  assert.equal(await row('ACES Monday Open Play').locator('.sx-flag').textContent(), 'Moved from 7:30pm');
+  const moved = await detail('ACES Monday Open Play');
   assert.equal(await moved.locator('.moved').textContent(), 'Moved from 7:30pm');
   assert.equal(await moved.locator('a.also').textContent(), 'Also on Reclub ↗');
   assert.equal(await moved.locator('a.also').getAttribute('href'), `${SIGNUP}/reclub-dup`);
+  await closeDetail();
 
   await pickSport('ice_skating');
   assert.deepEqual(await page.locator('#sourceList li b').allTextContents(), ['Example Ice Rink']);
@@ -472,12 +509,15 @@ test('site: freshness per source, calendar subscription, moved sessions and othe
 
 test('site: spots left and capacity come from the source and say so', async () => {
   await open();
-  const cap = row('Evening Indoor Open Gym').locator('.cap');
-  assert.equal(await cap.textContent(), '· 3 of 12 spots left');
+  assert.equal(await row('Evening Indoor Open Gym').locator('.sx-flag').textContent(), '3 of 12 spots left');
+  const cap = (await detail('Evening Indoor Open Gym')).locator('.cap');
+  assert.equal(await cap.textContent(), ' · 3 of 12 spots left');
   assert.equal(await cap.getAttribute('title'), 'from Volleyworld at the last check');
-  assert.equal(await row('Morning Adult Training').locator('.cap').count(), 0); // no data: nothing guessed
+  await closeDetail();
+  assert.equal(await (await detail('Morning Adult Training')).locator('.cap').count(), 0); // no data: nothing guessed
+  await closeDetail();
   await pickSport('ice_skating');
-  assert.equal(await row('Public Skating').locator('.cap').count(), 0);
+  assert.equal(await (await detail('Public Skating')).locator('.cap').count(), 0);
 });
 
 test('site: overlapping sessions at one place merge into one block with a count, and tapping it lists each with its sign-up', async () => {
@@ -618,7 +658,7 @@ test('site: regions: one city at a time, in its own time zone, with a picker, a 
   assert.ok((await page.locator('#cal .g-venue').allTextContents()).some((t) => t.startsWith('Roots · Treehouse Gym')));
 
   await pickCity('denver');
-  await page.locator('#list .row .title', { hasText: 'Mile High Skate' }).waitFor();
+  await page.locator('#list .sx-row .sx-title', { hasText: 'Mile High Skate' }).waitFor();
   // Denver only has skating; its time zone is an hour behind; Austin's courts aren't shown.
   assert.deepEqual(await page.locator('#sportsOpts [data-sport]').allTextContents(), ['Ice skating']);
   assert.equal(await page.locator('#list .now').textContent(), 'Now · 4pm');
@@ -629,7 +669,7 @@ test('site: regions: one city at a time, in its own time zone, with a picker, a 
 
   // Remembered, and a shared link opens that city.
   await page.reload();
-  await page.locator('#list .row .title', { hasText: 'Mile High Skate' }).waitFor();
+  await page.locator('#list .sx-row .sx-title', { hasText: 'Mile High Skate' }).waitFor();
   await context.close();
   await open({ index: INDEX, regions: { austin, denver }, url: '/?region=denver&sport=ice_skating' });
   assert.equal(await cityOn(), 'denver');
@@ -768,36 +808,36 @@ test('site: Map view: pins at the same spot fold into one "+N more" that zooms i
   await page.waitForFunction((z) => window.__schelaggMap.getZoom() > z + 2 && !window.__schelaggMap.isMoving(), before, { timeout: 8000 });
 });
 
-test('site: the level sheet and the sport sheet apply on a tap and close by Esc, ✕ or a tap outside', async () => {
+test('site: the Filters sheet (#280) applies a court type on a tap and closes by Esc, ✕ or a tap outside', async () => {
   await open();
-  const btn = page.locator('#levelBtn'), sheet = page.locator('#levelSheet');
-  assert.equal(await btn.textContent(), 'All courts ▾');
+  const btn = page.locator('#spFiltersBtn'), sheet = page.locator('#spFiltersSheet');
+  assert.equal(await btn.textContent(), 'Filters');
   assert.equal(await sheet.isHidden(), true);
   await btn.click();
   assert.equal(await sheet.isVisible(), true);
   assert.equal(await page.locator('#levelSheetTitle').textContent(), 'Court type');
-  assert.equal(await page.evaluate(() => document.activeElement.dataset.tab), 'all', 'focus starts on the current choice');
+  assert.equal(await page.locator('#timePart').isVisible(), true, 'open play: the time of day too');
   await page.keyboard.press('Escape');
   assert.equal(await sheet.isHidden(), true);
-  assert.equal(await page.evaluate(() => document.activeElement.id), 'levelBtn', 'focus goes back to the chip');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'spFiltersBtn', 'focus goes back to the chip');
   await btn.click();
-  await sheet.locator('[data-close]').click();
+  await sheet.locator('.sheet-x').click();
   assert.equal(await sheet.isHidden(), true);
   await btn.click();
   await page.mouse.click(10, 10); // the dimmed backdrop above the sheet
   assert.equal(await sheet.isHidden(), true);
   await pick('sand');
-  assert.equal(await btn.textContent(), 'Sand ▾');
+  assert.equal(await btn.textContent(), 'Filters1');
   assert.equal(await btn.evaluate((e) => e.classList.contains('on')), true);
   assert.deepEqual(await titles(), ['Afternoon Sand Open Play', 'Sunday Sand Social']);
   // Counts follow the day being viewed: tomorrow has no sand.
-  await page.locator('#days [data-di="1"]').click();
+  await pickDay(1);
   assert.deepEqual(await page.locator('#tabs .tab .n').allTextContents(), ['2', '2', '', '']);
   // The sports are chips at the top of Sports; the current sport is the pressed one.
   assert.equal(await page.locator('#sportsOpts [data-sport="volleyball"]').getAttribute('aria-pressed'), 'true');
   await pickSport('ice_skating');
   assert.equal(await page.locator('#sportsOpts [data-sport="ice_skating"]').getAttribute('aria-pressed'), 'true');
-  assert.equal(await btn.isHidden(), true, 'skating has no level or court type');
+  assert.equal(await levelOffered(), false, 'skating has no level or court type');
 });
 
 test('site: late in the day, "Nothing else today" leads to tomorrow, and the ended fold stays open once opened', async () => {
@@ -806,14 +846,14 @@ test('site: late in the day, "Nothing else today" leads to tomorrow, and the end
   const empty = page.locator('#list .empty', { hasText: 'Nothing else today.' });
   assert.equal(await empty.isVisible(), true);
   await page.locator('#list details.earlier > summary').click();
-  await page.locator('#days [data-di="1"]').click(); // keyboard focus follows the redrawn day
+  await pickDay(1); // keyboard focus follows the redrawn chip
   assert.equal(await page.evaluate(() => document.activeElement.dataset.di), '1');
-  await page.locator('#days [data-di="0"]').click();
+  await pickDay(0);
   assert.equal(await page.locator('#list details.earlier').getAttribute('open'), '', 'still open after a redraw');
   await empty.locator('button').focus();
   await page.keyboard.press('Enter');
   assert.match(await page.locator('#dayTitle').textContent(), /^Tomorrow/);
-  assert.equal(await page.evaluate(() => document.activeElement.closest('#days') && document.activeElement.dataset.di), '1', 'focus lands on the day');
+  assert.equal(await page.evaluate(() => document.activeElement.closest('#spWhen') && document.activeElement.dataset.di), '1', 'focus lands on the day');
 });
 
 test('site: no Map button without a map for the region', async () => {
@@ -855,14 +895,17 @@ test('site: the day picker switches to other days of the week', async () => {
   assert.deepEqual(await page.locator('#days .day .dn').allTextContents(), ['Today', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
   assert.equal(await days.nth(1).getAttribute('aria-label'), 'Monday 26, 2 sessions');
 
-  await days.nth(1).click();
+  await pickDay(1);
+  assert.equal(await page.locator('#spWhen [data-di="1"]').getAttribute('aria-pressed'), 'true');
   assert.equal(await days.nth(1).getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('#dayTitle').textContent(), 'Tomorrow · Monday, Oct 26');
   assert.deepEqual(await titles(), ['Monday Night Training', 'ACES Monday Open Play']);
   assert.equal(await page.locator('#list .now').count(), 0, 'no "Now" marker on other days');
   assert.match(await page.locator('#calTitle').textContent(), /Open-play calendar · Mon, Oct 26/);
 
-  await days.nth(2).click();
+  await pickDay(2);
+  // A day past tomorrow shows as its own chip, which goes back to today.
+  assert.equal(await page.locator('#spWhen .hm-chip[aria-pressed="true"]').textContent(), 'Tue 27 ✕');
   assert.equal(await rows().count(), 0);
   assert.match(await page.locator('#list .empty').textContent(), /^No confirmed sessions\./);
 });
@@ -872,12 +915,13 @@ test('site: "Show ended & unconfirmed" reveals canceled and unconfirmed sessions
   await page.locator('#showAll').check();
   assert.deepEqual(await titles(), ['Morning Adult Training', 'Afternoon Sand Open Play', 'Canceled Adult Training', 'Evening Indoor Open Gym', 'Sunday Coed Net Volleyball', 'Sunday Sand Social', 'Sunday Indoor League']);
   const canceled = row('Canceled Adult Training');
-  assert.equal(await canceled.locator('.pill').textContent(), 'Canceled');
+  assert.equal(await canceled.locator('.sx-flag').textContent(), 'Canceled');
   assert.match(await canceled.getAttribute('class'), /\bdim\b/);
-  assert.equal(await canceled.locator('a.signup').count(), 0);
+  assert.equal(await (await detail('Canceled Adult Training')).locator('a.signup').count(), 0);
+  await closeDetail();
   const league = row('Sunday Indoor League');
-  assert.equal(await league.locator('.pill').textContent(), 'Unconfirmed');
-  assert.equal(await league.locator('.time').textContent(), 'TBD');
+  assert.equal(await league.locator('.sx-flag').textContent(), 'Unconfirmed');
+  assert.match(await league.locator('.hm-m').textContent(), /^TBD · /);
   assert.equal(await page.locator('#list > .empty').count(), 0);
 
   await page.reload();
@@ -940,7 +984,7 @@ test('site: long venue names show in full on a 320px phone and on desktop, and t
     const wide = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((el) => !el.closest('.gantt') && el.getBoundingClientRect().right > innerWidth + 0.5).map((el) => `${el.tagName}.${el.className}`).slice(0, 5));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: page fits the screen (too wide: ${wide.join(', ')})`);
     // Every place the name appears shows all of it: no ellipsis, clamp or clipping, nothing past the screen edge.
-    const cut = await page.evaluate((name) => [...document.querySelectorAll('.venue b, .g-lab, .title')].filter((el) => el.textContent.includes(name.split(' ')[0])).flatMap((el) => {
+    const cut = await page.evaluate((name) => [...document.querySelectorAll('.venue b, .g-lab, .title, .sx-title, .sx-row .hm-m')].filter((el) => el.textContent.includes(name.split(' ')[0])).flatMap((el) => {
       const cs = getComputedStyle(el), r = el.getBoundingClientRect();
       const bad = [];
       if (cs.textOverflow === 'ellipsis' || (cs.webkitLineClamp && cs.webkitLineClamp !== 'none')) bad.push('truncated');
@@ -949,7 +993,7 @@ test('site: long venue names show in full on a 320px phone and on desktop, and t
       return bad.map((b) => `${el.className}: ${b}`);
     }), LONG);
     assert.deepEqual(cut, [], `${width}px`);
-    assert.equal(await row(LONG).locator('.venue b').textContent(), LONG);
+    assert.ok((await row(LONG).locator('.hm-m').textContent()).includes(` · ${LONG} · `));
   }
   // In the chart the line under the name doesn't repeat it.
   const lab = page.locator('#cal .g-lab', { hasText: LONG });
@@ -960,7 +1004,7 @@ test('site: "Book a court" opens the venue calendar on the day being viewed', as
   await open({ url: '/?view=booking' });
   const book = () => page.locator('#cal .g-venue', { hasText: 'Roots · Treehouse Gym' }).locator('a.v-book');
   assert.equal(await book().getAttribute('href'), `https://treehousegym.skedda.com/booking?viewdate=${TODAY}`);
-  await page.locator('#days .day').nth(2).click();
+  await pickDay(2);
   const later = await page.locator('#days .day').nth(2).getAttribute('data-iso').catch(() => null);
   const href = await book().getAttribute('href');
   assert.match(href, /^https:\/\/treehousegym\.skedda\.com\/booking\?viewdate=\d{4}-\d{2}-\d{2}$/);
@@ -1019,9 +1063,9 @@ test('site: no live-check UI yet, so the page never calls /api/check', async () 
   // flow's assertions go once the site uses it.
   await open();
   await pick('indoor');
-  await page.locator('#days .day').nth(1).click();
+  await pickDay(1);
   await page.locator('#showAll').check();
-  await row('Monday Night Training').locator('a.signup').hover();
+  await (await detail('Monday Night Training')).locator('a.signup').hover();
   assert.deepEqual(apiCalls.filter((c) => c.startsWith('/api/check')), []);
 });
 
@@ -1040,7 +1084,7 @@ test('site: pickleball court booking shows live court lanes where a club publish
   await open({ schedule, url: '/?sport=pickleball&view=booking', courts: { ...COURTS, errors, venues: [...COURTS.venues, holy] } });
   await page.locator('#cal .g-venue', { hasText: 'Holy Courts' }).waitFor(); // court data loads after the schedule
   assert.equal(await page.locator('#glance').isVisible(), true);
-  assert.equal(await page.locator('#days').isVisible(), true);
+  assert.equal(await page.locator('#spWhen').isVisible(), true);
   const group = page.locator('#cal .g-venue', { hasText: 'Holy Courts' });
   assert.equal(await group.locator('small').textContent(), 'Austin · Price not listed · free 7am–11pm');
   // The venue with live courts is booked from its row; the list below is the other venues.
@@ -1073,9 +1117,10 @@ test('site: booking and sign-up links open on the chosen day where the site supp
   schedule.sessions = [{ ...one, id: 'dash', date: undefined, days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], title: 'Drop-in',
     signup: { url: 'https://apps.daysmartrecreation.com/dash/x/#/online/rink/calendar?location=1' } }];
   await open({ schedule, url: '/?sport=pickleball' });
-  await page.locator('#days .day').nth(2).click();
+  await pickDay(2);
   const day = await page.locator('#days .day').nth(2).getAttribute('data-iso');
-  assert.equal(await row('Drop-in').locator('a.signup').getAttribute('href'), `https://apps.daysmartrecreation.com/dash/x/#/online/rink/calendar?location=1&start=${day}&end=${day}`);
+  assert.equal(await (await detail('Drop-in')).locator('a.signup').getAttribute('href'), `https://apps.daysmartrecreation.com/dash/x/#/online/rink/calendar?location=1&start=${day}&end=${day}`);
+  await closeDetail();
   await page.locator('[data-view="booking"]').click();
   const book = (name) => page.locator('#bookingCalendars .book-row', { hasText: name });
   assert.equal(await book('Pod Club').locator('a.signup').getAttribute('href'), `https://club.podplay.app/book/main/${day}`);
@@ -1098,7 +1143,7 @@ test('site: pickleball booking is separate, shareable, remembered, and does not 
   // No live court data for pickleball: no empty chart, just the venues to book with (the day picker
   // stays, since booking links open on the chosen day where the venue's site allows it).
   assert.equal(await page.locator('#glance').isHidden(),true);
-  assert.equal(await page.locator('#days').isVisible(),true);
+  assert.equal(await page.locator('#spWhen').isVisible(),true);
   assert.equal(await page.locator('#cal a.g-bar').count(),0);
   assert.equal(await page.locator('#bookingCalendars a.signup', {hasText:'Book'}).getAttribute('href'),'https://example.test/book');
   assert.equal(new URL(page.url()).searchParams.get('view'),'booking');
@@ -1145,7 +1190,7 @@ test('site: Leagues and Tournaments sit under Leagues (#249), by deadline, filte
   assert.equal(await page.locator('#calendarModes [data-view="leagues"]').getAttribute('aria-pressed'), 'true');
   assert.match(page.url(), /view=leagues/);
   // Not about a day: the day strip, charts and session list step aside.
-  for (const id of ['days', 'sessionsPanel', 'glance', 'levelBtn']) assert.equal(await page.locator(`#${id}`).isHidden(), true, id);
+  for (const id of ['spWhen', 'sessionsPanel', 'glance']) assert.equal(await page.locator(`#${id}`).isHidden(), true, id);
   assert.deepEqual(await groups(), ['Closing this week', 'Open', 'Not open yet, full or closed']);
   // Leagues only, soonest deadline first; Dallas and pickleball aren't here.
   assert.deepEqual(await progTitles(), ['Last Call Sand League', 'Sunday Indoor League', 'Winter League']);
@@ -1238,7 +1283,7 @@ test('site: a session with no venue name (a Meetup event) renders on every day, 
   for (const layout of ['list', 'map']) {
     if (layout === 'map') await goTab('map');
     for (let di = 0; di < 7; di++) {
-      await page.locator(`#days [data-di="${di}"]`).click();
+      await pickDay(di);
       if (layout === 'list') assert.ok((await titles()).some((t) => /Adult Open Gym Volleyball nv/.test(t)), `day ${di}: the venue-less session is listed`);
       else {
         await page.locator('#map .pin').first().waitFor();
@@ -1497,7 +1542,7 @@ test('site: Saved (#249): ♡ on an event or a session keeps it here by day, on 
   assert.equal(await page.locator('#savedPanel .sv-st').textContent(), 'Starts at 5 PM');
   // A session from Sports, saved with its day.
   await goTab('sports');
-  await page.locator('#list .row', { hasText: 'Afternoon Sand Open Play' }).locator('[data-ssave]').click();
+  await page.locator('#list .sx-row', { hasText: 'Afternoon Sand Open Play' }).locator('[data-ssave]').click();
   await goTab('saved');
   assert.deepEqual(await page.locator('#savedPanel .sv-row .hm-t').allTextContents(), ['Afternoon Sand Open Play', 'Night Market']);
   // Kept on this device.
@@ -1523,8 +1568,8 @@ test('site: Sports (#249): the sports are chips with icons; picking one loads it
   assert.equal(await page.locator('#sportsOpts [data-sport] svg').count(), 3);
   assert.deepEqual(await page.locator('#calendarModes .seg-btn').allTextContents(), ['Open play', 'Court bookings', 'Leagues']);
   await pickSport('ice_skating');
-  await page.locator('#list .row').first().waitFor({ state: 'attached' });
-  assert.deepEqual(await page.locator('#list .row .title').allTextContents(), ['Public Skating', 'Evening Session', 'Holiday Rink', 'Adult Skate']);
+  await page.locator('#list .sx-row').first().waitFor({ state: 'attached' });
+  assert.deepEqual(await page.locator('#list .sx-row .sx-title').allTextContents(), ['Public Skating', 'Evening Session', 'Holiday Rink', 'Adult Skate']);
   await goTab('events');
   await page.locator('#events .hm-tile').first().waitFor();
   assert.equal(await tabOn(), 'events');
@@ -1541,7 +1586,7 @@ test('site: Events in a city without an events feed: says so, no Austin events, 
   assert.equal(await page.locator('#events .ev-away h2').textContent(), 'No events here yet');
   assert.equal(await page.locator('#events .hm-row, #events .hm-tile').count(), 0);
   await page.locator('[data-go-sports]').click();
-  await page.locator('#list .row').first().waitFor({ state: 'attached' });
+  await page.locator('#list .sx-row').first().waitFor({ state: 'attached' });
   assert.equal(await tabOn(), 'sports');
   assert.deepEqual(pageErrors, []);
 });
@@ -1784,6 +1829,7 @@ test('site: Events on a phone (#249): one-line header, the sections bar at the b
     const bar = await box('#tabBar');
     assert.ok(Math.abs(bar.bottom - 760) < 2 && bar.width === w, `${w}px: the sections bar is at the bottom`);
     assert.equal(await page.locator('#topNav').isVisible(), false);
+    await page.locator('#tabBar .tb', { hasText: 'Map' }).waitFor(); // Map joins once maps.json is in (it raced the check)
     assert.deepEqual(await page.locator('#tabBar .tb').allTextContents(), ['Events', 'Sports', 'Map', 'Saved']);
     const heart = await box('#events .hm-row .hm-heart');
     assert.ok(heart.right <= w, `${w}px: ♡ is on screen`);
@@ -1822,23 +1868,23 @@ test('site: an old Events link with a day and a time of day still narrows the li
 test('site: What time on Sports: open play narrows to the window; leagues ignore it', async () => {
   const at = (id, start, end) => ({ ...SESSIONS[0], id, title: `Open gym ${id}`, date: TODAY, days: undefined, start, end });
   await open({ schedule: { ...SCHEDULE, sessions: [at('am', '09:00', '11:00'), at('pm', '17:00', '19:00'), at('late', '20:00', '22:00')] }, url: '/?view=openplay', clock: new Date('2026-10-25T12:00:00Z') });
-  const btn = page.locator('#timeBtn');
-  assert.equal(await btn.textContent(), 'Any time ▾');
+  const btn = page.locator('#spFiltersBtn'), sheet = page.locator('#spFiltersSheet');
+  assert.equal(await btn.textContent(), 'Filters');
   assert.equal(await rows().count(), 3);
   await btn.click();
-  assert.equal(await page.locator('#whenSheetTitle').textContent(), 'What time?');
-  assert.equal(await page.locator('#whenSheet [data-evday]').count(), 0, 'the day strip picks the day');
+  assert.equal(await page.locator('#timePart h3').textContent(), 'What time?');
   await page.locator('#whenFrom').fill('14:00');
   await page.locator('#whenTo').fill('18:00');
   await page.locator('#whenTo').blur();
-  assert.equal(await page.locator('#whenSheet .go-btn').textContent(), 'Show 1 session');
-  await page.locator('#whenSheet .go-btn').click();
-  assert.equal(await btn.textContent(), '2pm–6pm ▾');
+  assert.equal(await page.locator('#spFiltersSheet .go-btn').textContent(), 'Show 1 session');
+  await page.locator('#spFiltersSheet .go-btn').click();
+  assert.equal(await btn.textContent(), 'Filters1');
+  assert.equal((await page.locator('#filtersSummary .fs-t').textContent()).includes('2pm–6pm'), true);
   assert.deepEqual(await titles(), ['Open gym pm']);
-  assert.equal(await rows().locator('.fit').textContent(), 'Runs past 6pm');
+  assert.equal(await rows().locator('.sx-flag').textContent(), 'Runs past 6pm');
   assert.equal(new URL(page.url()).searchParams.get('from'), '14:00');
   await btn.click();
-  await page.locator('#whenSheet [data-time="any"]').click();
+  await page.locator('#spFiltersSheet [data-time="any"]').click();
   await page.keyboard.press('Escape');
   assert.equal(await rows().count(), 3);
   assert.deepEqual(pageErrors, []);
@@ -1854,7 +1900,7 @@ test('site: coming to Sports from Events brings back the day strip and the Open 
   await open({ events: EVENTS, schedule: SCHEDULE, url: '/', waitFor: EV_WAIT });
   assert.equal(await page.locator('#filters').isHidden(), true, 'Events has its own filters');
   await pickSport('volleyball');
-  assert.equal(await page.locator('#days .day').first().isVisible(), true);
+  assert.equal(await page.locator('#spWhen').isVisible(), true);
   await page.locator('#calendarModes [data-view="booking"]').click();
   assert.equal(new URL(page.url()).searchParams.get('view'), 'booking');
   assert.deepEqual(pageErrors, []);
@@ -1930,12 +1976,17 @@ test('site: on a phone the Map tab is the map down to the sections bar, its plac
 test('site: links carry what is on screen: the view, the day, the open place and the open event', async () => {
   // Sports: a day and a court type.
   await open({ schedule: SCHEDULE, url: '/?view=openplay', clock: new Date('2026-10-25T12:00:00Z') });
-  await page.locator('#days [data-di="2"]').click();
+  await pickDay(2);
   assert.equal(new URL(page.url()).searchParams.get('day'), '2026-10-27');
   assert.equal(new URL(page.url()).searchParams.get('view'), 'openplay', 'open play is named: a bare link opens Events');
   const link = page.url();
   await open({ schedule: SCHEDULE, url: new URL(link).pathname + new URL(link).search, clock: new Date('2026-10-25T12:00:00Z') });
-  assert.equal(await page.locator('#days [data-di="2"]').getAttribute('aria-pressed') ?? await page.locator('#days [data-di="2"]').getAttribute('aria-selected'), 'true');
+  assert.equal(await page.locator('#days [data-di="2"]').getAttribute('aria-pressed'), 'true');
+  // This weekend is a link too, and shows Saturday and Sunday (#280).
+  await page.locator('#spWhen [data-wk]').click();
+  assert.equal(new URL(page.url()).searchParams.get('day'), 'weekend');
+  await open({ schedule: SCHEDULE, url: '/?view=openplay&day=weekend', clock: new Date('2026-10-25T12:00:00Z') });
+  assert.equal(await page.locator('#spWhen [data-wk]').getAttribute('aria-pressed'), 'true');
   // Events: an open event names it in the address; the link opens on it.
   await open({ events: EVENTS, url: '/', waitFor: EV_WAIT });
   const tile = page.locator('#events .hm-tile', { hasText: 'Autumn Market' });
@@ -1969,20 +2020,20 @@ test('site: on a phone the Sports map folds the day and filters into one line; a
   await page.setViewportSize({ width: 390, height: 700 });
   const sum = page.locator('#filtersSummary');
   assert.equal((await sum.locator('.fs-t').textContent()).trim(), 'Today · Court bookings');
-  assert.equal(await page.locator('#days').isVisible(), false, 'the day strip is folded away');
+  assert.equal(await page.locator('#spWhen').isVisible(), false, 'the When chips are folded away');
   const hdr = () => page.evaluate(() => document.querySelector('header').offsetHeight);
   const folded = await hdr();
   assert.ok(folded <= 170, `the header is short (${folded}px)`);
   assert.ok((await page.evaluate(() => document.getElementById('map').getBoundingClientRect().top)) < 350, 'the map starts high on the screen');
   await sum.click();
   assert.equal(await sum.getAttribute('aria-expanded'), 'true');
-  await page.locator('#days [data-di="1"]').click();
+  await pickDay(1);
   assert.equal((await sum.locator('.fs-t').textContent()).trim(), 'Tomorrow · Court bookings');
   await sum.click();
   assert.equal(await hdr(), folded);
-  // The list view and a computer keep the day strip in view.
+  // The list view and a computer keep the When chips in view.
   await goTab('sports');
-  assert.equal(await page.locator('#days').isVisible(), true);
+  assert.equal(await page.locator('#spWhen').isVisible(), true);
   assert.equal(await sum.isVisible(), false);
   assert.deepEqual(pageErrors, []);
 });
@@ -2005,7 +2056,8 @@ test('site: Add to calendar on an event and on a session: Google Calendar filled
   await page.keyboard.press('Escape');
   // A session: the day it is listed under.
   await open({ schedule: SCHEDULE, url: '/?view=openplay', clock: new Date('2026-10-25T12:00:00Z') });
-  await rows().first().locator('.cal-add').click();
+  await rows().first().locator('.hm-open').click();
+  await page.locator('#sessionSheet [data-cal]').click();
   const s = new URL(await page.locator('#calOpts a').first().getAttribute('href'));
   assert.match(s.searchParams.get('dates'), /^20261025T\d{6}\/2026102[56]T\d{6}$/);
   assert.ok(s.searchParams.get('text').length > 0);
@@ -2231,14 +2283,22 @@ test('site: Events (Preact): an open event sheet stays open, and Show more stays
   assert.deepEqual(pageErrors, []);
 });
 
-test('site: Sports list (Preact): an open Details stays open when the list redraws', async () => {
+test('site: Sports list (Preact): an open session sheet follows the list when it redraws (#280)', async () => {
   await open();
-  const first = page.locator('#list > .row').first(); // not one folded under "ended earlier today"
-  const title = await first.locator('.title').textContent();
-  await first.locator('details.more summary').click();
-  await page.locator('#showAll').check();
-  const again = page.locator('#list > .row', { has: page.locator('.title', { hasText: title }) }).first();
-  assert.equal(await again.locator('details.more').getAttribute('open'), '', 'still open after the list was redrawn');
+  const first = page.locator('#list > .hm-rows > .sx-row').first(); // not one folded under "ended earlier today"
+  const title = await first.locator('.sx-title').textContent();
+  await first.locator('.hm-open').click();
+  const sheet = page.locator('#sessionSheet');
+  await sheet.locator('.es-title', { hasText: title }).waitFor();
+  // ♡ in the sheet saves it; the list redraws and the sheet shows it saved, still open.
+  await sheet.locator('[data-ssave]').click();
+  await sheet.locator('[data-ssave][aria-pressed="true"]').waitFor();
+  assert.equal(await sheet.isVisible(), true);
+  assert.equal(await first.locator('.hm-heart').getAttribute('aria-pressed'), 'true');
+  // A computer docks it over the map, beside the list; Esc closes it.
+  assert.equal(await sheet.evaluate((d) => d.classList.contains('docked')), true);
+  await page.keyboard.press('Escape');
+  await sheet.waitFor({ state: 'hidden' });
   assert.deepEqual(pageErrors, []);
 });
 
@@ -2251,7 +2311,7 @@ test('site: once a tab has drawn, no "Loading …" line is left anywhere (#252)'
   await open({ events: EVENTS, programs: PROGRAMS, index: AUSTIN_INDEX, regions: { austin: SCHEDULE }, url: '/', waitFor: EV_WAIT });
   assert.deepEqual(await stuck(), [], 'Events');
   await goTab('sports');
-  await page.locator('#list .row, #list .empty').first().waitFor({ state: 'attached' });
+  await page.locator('#list .sx-row, #list .empty').first().waitFor({ state: 'attached' });
   assert.deepEqual(await stuck(), [], 'Sports: Open play');
   await page.locator('#calendarModes [data-view="leagues"]').click();
   await page.locator('#programs .prog').first().waitFor();
@@ -2272,7 +2332,7 @@ const rowGaps = (sels) => page.evaluate((sels) => {
     .map((e) => ({ id: e.id || e.className, r: e.getBoundingClientRect() })).sort((a, b) => a.r.top - b.r.top);
   return rs.slice(1).map((x, i) => [`${rs[i].id} → ${x.id}`, Math.round(x.r.top - rs[i].r.bottom)]);
 }, sels);
-const CONTROL_ROWS = ['#sportsOpts', '#days', '#calendarModes', '.sport-head .chips-row', '#filtersSummary', '#events .hm-chips', '#events .hm-rail'];
+const CONTROL_ROWS = ['#sportsOpts', '#calendarModes', '#spWhen', '#filtersSummary', '#events .hm-chips', '#events .hm-rail'];
 
 test('site: stacked control rows never touch: 8px or more between each (#256)', async () => {
   for (const width of [320, 390, 1280]) {
@@ -2304,14 +2364,14 @@ test('site: on a phone, scrolled, the controls take at most a quarter of the scr
   }
   // Tap the line: the whole head opens where you are.
   await page.locator('#filtersSummary').click();
-  assert.equal(await page.locator('#days').isVisible(), true);
+  assert.equal(await page.locator('#spWhen').isVisible(), true);
   // Scrolling down folds it again; scrolling up a little opens it.
   await page.waitForTimeout(400);
   await page.evaluate(() => scrollTo(0, 1300)); await page.waitForTimeout(400);
   await page.evaluate(() => scrollTo(0, 1500)); await page.waitForTimeout(400);
-  assert.equal(await page.locator('#days').isVisible(), false);
+  assert.equal(await page.locator('#spWhen').isVisible(), false);
   await page.evaluate(() => scrollTo(0, 1420)); await page.waitForTimeout(400);
-  assert.equal(await page.locator('#days').isVisible(), true);
+  assert.equal(await page.locator('#spWhen').isVisible(), true);
   // Events, Saved: never more than a quarter either.
   for (const t of ['events', 'saved']) {
     await goTab(t); await scrollDown();
@@ -2351,7 +2411,7 @@ test('site: Map has a way back: ☰ List and Back return to the same list, day a
   for (const width of [390, 800]) {
     await open({ events: EVENTS, index: MAP_INDEX, regions: { austin: MAP_SCHED }, maps: MAP_MAPS });
     await page.setViewportSize({ width, height: 812 });
-    await page.locator('#days [data-di="2"]').click();
+    await pickDay(2);
     const listUrl = page.url();
     await goTab('map');
     assert.match(page.url(), /layout=map/);
@@ -2540,10 +2600,33 @@ test('site: one way around (#280): Sports sits beside the map on a computer like
   await page.waitForFunction((b) => document.querySelector('#events .hm-rail').scrollLeft !== b, before);
   // Sports: the same split, the list on the left and the map on the right.
   await goTab('sports');
-  await page.locator('#list .row').first().waitFor({ state: 'attached' });
+  await page.locator('#list .sx-row').first().waitFor({ state: 'attached' });
   assert.equal(await page.evaluate(() => document.body.classList.contains('split')), true);
   assert.equal(await page.locator('#mapCard').isVisible(), true);
   const [list, map] = await Promise.all([page.locator('#sessionsPanel').boundingBox(), page.locator('#mapCard').boundingBox()]);
   assert.ok(list.x + list.width <= map.x, 'the list is left of the map');
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: Sports\' When chips (#280): This weekend lists Saturday then Sunday; the map pins both days', async () => {
+  // Wed Oct 28: the weekend is Sat 31 and Sun Nov 1.
+  const at = (id, date, venueId) => ({ ...SESSIONS[1], id, title: `Sand ${id}`, date, venueId, start: '10:00', end: '12:00' });
+  const sched = austinSched();
+  sched.venues = [{ id: 'a', name: 'Court A', city: 'Austin', lat: 30.3, lng: -97.7 }, { id: 'b', name: 'Court B', city: 'Austin', lat: 30.35, lng: -97.75 }];
+  sched.sessions = [at('wed', '2026-10-28', 'a'), at('sat', '2026-10-31', 'a'), at('sun', '2026-11-01', 'b')];
+  await open({ index: AUSTIN_ONLY, regions: { austin: sched }, maps: MAPS_AUSTIN, url: '/?view=openplay', clock: new Date('2026-10-28T17:00:00Z') });
+  assert.deepEqual(await page.locator('#spWhen .hm-chip').allTextContents(), ['Today', 'Tomorrow', 'This weekend', 'Filters']);
+  await page.locator('#spWhen [data-wk]').click();
+  assert.match(await page.locator('#dayTitle').textContent(), /^Saturday, Oct 31/);
+  assert.match(await page.locator('#dayTitle2').textContent(), /^Sunday, Nov 1/);
+  assert.deepEqual(await titles(), ['Sand sat']);
+  assert.deepEqual(await page.locator('#list2 .sx-row .sx-title').allTextContents(), ['Sand sun']);
+  assert.equal(new URL(page.url()).searchParams.get('day'), 'weekend');
+  await page.locator('#map .pin').first().waitFor({ state: 'attached' });
+  assert.equal(await page.locator('#map .pin').count(), 2, 'both days\' places');
+  // Back to one day: Sunday's list steps aside.
+  await pickDay(0);
+  assert.equal(await page.locator('#day2').isHidden(), true);
+  assert.deepEqual(await titles(), ['Sand wed']);
   assert.deepEqual(pageErrors, []);
 });

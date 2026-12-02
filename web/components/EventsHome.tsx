@@ -148,7 +148,7 @@ export function EventsHome(p: HomeProps) {
         {CHIPS.map(([id, label]) => <button key={id} type="button" class="hm-chip" aria-pressed={p.when === id} data-when={id} onClick={() => p.act.when(p.when === id && id !== 'today' ? 'today' : id)}>{label}</button>)}
         {dated || p.when === 'now' || p.when === 'all' ? <button type="button" class="hm-chip" aria-pressed="true" data-when={p.when} onClick={() => p.act.when('today')}>{p.when === 'now' ? 'On now' : p.when === 'all' ? 'Coming up' : p.sections[0]?.label ?? p.when} <span aria-hidden="true">✕</span></button> : null}
         <button type="button" class={`hm-chip hm-filt${p.filtersOn ? ' on' : ''}`} aria-haspopup="dialog" id="filtersBtn" onClick={(e) => p.act.filters(e.currentTarget)}>
-          <Icon d={ICON.filters} size={16} sw={2.2} />Filters{p.filtersOn ? <span class="hm-n">{p.filtersOn}</span> : null}
+          <Icon d={ICON.filters} size={16} sw={2.2} /><span class="hm-filt-l">Filters</span>{p.filtersOn ? <span class="hm-n">{p.filtersOn}</span> : null}
         </button>
       </div>
       {p.narrowed ? <p class="hm-narrow" role="status">{p.narrowed} · <button type="button" class="linkish" onClick={p.act.clear}>Clear</button></p> : null}

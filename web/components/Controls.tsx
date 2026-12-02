@@ -29,8 +29,6 @@ export const drawLevelOptions = (el: HTMLElement, opts: LevelOpt[]) => draw(el, 
   </button>
 )));
 
-/** A pill's label with its ▾ (the Level and Time buttons). */
-export const drawPillLabel = (el: HTMLElement, label: string) => draw(el, <>{label} <span class="caret" aria-hidden="true">▾</span></>);
 
 export type Mode = { id: string; label: string; on: boolean };
 export const drawModes = (el: HTMLElement, modes: Mode[]) => draw(el, modes.map((m) => (
