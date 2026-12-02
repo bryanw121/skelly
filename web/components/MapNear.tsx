@@ -33,14 +33,15 @@ export const drawMapLocate = (el: HTMLElement, p: MapLocateProps) => mount(
     {p.outside ? <p class="map-outside" role="status">You're outside the {p.outside} map</p> : null}
   </>, el);
 
-/** The Map tab's switch over the map (#249): Events, or the sport picked on Sports; and ☰ List
- * (#253), bottom centre, back to the list you came from. */
-export type MapSwitchProps = { events: boolean; sport: string; pick: (events: boolean) => void; list: () => void };
+/** The Map tab's switch over the map (#249): Events and each of the city's sports, picked right
+ * here (Dec 2; before, only the sport last picked on Sports); and ☰ List (#253), bottom centre,
+ * back to the list you came from. A sport picked here is the Sports tab's sport too. */
+export type MapSwitchProps = { events: boolean; sports: { id: string; label: string }[]; sport: string; pick: (id: string) => void; list: () => void };
 export const drawMapSwitch = (el: HTMLElement, p: MapSwitchProps | null) => mount(p ? (
   <>
     <div class="map-switch" role="group" aria-label="Show on the map">
-      <button type="button" aria-pressed={p.events} onClick={() => p.pick(true)}>Events</button>
-      <button type="button" aria-pressed={!p.events} onClick={() => p.pick(false)}>{p.sport}</button>
+      <button type="button" aria-pressed={p.events} data-mapsw="events" onClick={() => p.pick('events')}>Events</button>
+      {p.sports.map((s) => <button key={s.id} type="button" aria-pressed={!p.events && p.sport === s.id} data-mapsw={s.id} onClick={() => p.pick(s.id)}>{s.label}</button>)}
     </div>
     <button type="button" class="map-list" id="mapList" onClick={p.list}><span aria-hidden="true">☰</span> List</button>
   </>

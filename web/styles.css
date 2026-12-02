@@ -1006,3 +1006,7 @@ header .sp-when{margin:0;padding:0}
 .map-locate.on{color:#3b82f6}
 body.locating .map-locate svg{animation:spin 1s linear infinite}
 .map-outside{pointer-events:auto;margin:0;max-width:200px;padding:8px 12px;border-radius:12px;background:var(--ink);color:var(--bg);font:600 13px/1.3 var(--body);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+/* The map's switch lists every sport (Dec 2): it scrolls sideways when they don't fit, clear of + −. */
+.map-switch{right:64px;max-width:max-content;overflow-x:auto;scrollbar-width:none}
+.map-switch::-webkit-scrollbar{display:none}
+.map-switch button{flex:none}
