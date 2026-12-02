@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T18:19:39.983Z",
+  "generatedAt": "2026-12-02T18:27:41.190Z",
   "region": {
     "id": "austin",
     "name": "Austin, TX",
@@ -248,7 +248,7 @@
       "kind": "City parks schedule",
       "site": "https://parks.georgetown.org/?p=18244",
       "ok": false,
-      "checkedAt": "2026-12-02T18:13:38.464Z",
+      "checkedAt": "2026-12-02T18:27:40.825Z",
       "failingSince": "2026-11-15T16:13:18.374Z",
       "error": "fetch failed",
       "kept": 0
@@ -10061,7 +10061,6 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-02",
       "venueId": "volleyworld-pflugerville",
-      "status": "scheduled",
       "alsoOn": [
         {
           "sourceId": "reclub",
@@ -10077,7 +10076,8 @@
       "price": "$20",
       "fieldSources": {
         "price": "reclub"
-      }
+      },
+      "status": "scheduled"
     },
     {
       "id": "volleyworld-2026-12-03-20:30-georgetown",
