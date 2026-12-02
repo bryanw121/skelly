@@ -348,7 +348,10 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     if (h) { const el = Object.assign(document.createElement('div'), { className: 'you', title: 'You (from 📍)' }); you = new gl.Marker({ element: el }).setLngLat([h.lng, h.lat]).addTo(view); }
     // A new city, sport, view or day frames its places (around the viewer when they're in the city);
     // picking a pin keeps the view and brings it into sight.
-    const k = ctx.viewKey();
+    view.resize(); // the box may have changed size (beside the list → the Map tab): frame for the new one
+    // The viewer's location arriving (📍) counts too, and so does going from beside the list to the
+    // whole Map tab (a different size): the map frames again, once.
+    const k = `${ctx.viewKey()}|${nearYou() ? 'near' : ''}|${document.body.classList.contains('split') ? 'split' : ''}`;
     if (k !== key && driven) { key = k; driven = false; } // the user moved the map to this city: leave it where they put it
     else if (k !== key) { key = k; if (!frameNearYou()) frameAll(); }
     else if (pick) {
