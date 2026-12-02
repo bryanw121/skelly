@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T02:29:09.253Z",
+ "generatedAt": "2026-12-02T05:58:15.936Z",
  "regions": [
   {
    "id": "austin",
@@ -45,19 +45,7 @@
      "venue": "Eastside Paddle Club",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 84,
-     "pinned": true,
-     "booking": true,
-     "via": [
-      "austin-club-openplay"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Austin Pickle Ranch",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 81,
+     "sessions": 82,
      "pinned": true,
      "booking": true,
      "via": [
@@ -70,6 +58,18 @@
      "city": "Austin",
      "sport": "pickleball",
      "sessions": 78,
+     "pinned": true,
+     "booking": true,
+     "via": [
+      "austin-club-openplay"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Austin Pickle Ranch",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 73,
      "pinned": true,
      "booking": true,
      "via": [
@@ -102,22 +102,10 @@
      "lead": false
     },
     {
-     "venue": "Pickleland",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 10,
-     "pinned": true,
-     "booking": true,
-     "via": [
-      "austin-pickleball-meetup"
-     ],
-     "lead": false
-    },
-    {
      "venue": "Volleyworld (Georgetown)",
      "city": "Georgetown",
      "sport": "volleyball",
-     "sessions": 8,
+     "sessions": 14,
      "pinned": true,
      "booking": false,
      "via": [
@@ -129,13 +117,25 @@
      "venue": "Volleyworld (Pflugerville)",
      "city": "Pflugerville",
      "sport": "volleyball",
-     "sessions": 8,
+     "sessions": 12,
      "pinned": true,
      "booking": false,
      "via": [
       "manual",
       "reclub",
       "volleyworld"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Pickleland",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 10,
+     "pinned": true,
+     "booking": true,
+     "via": [
+      "austin-pickleball-meetup"
      ],
      "lead": false
     },
@@ -309,7 +309,7 @@
    "name": "Houston, TX",
    "rows": [
     {
-     "venue": "Champion Forest Baptist Church - Champions Campus",
+     "venue": "Collins Park",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 4,
@@ -321,10 +321,10 @@
      "lead": true
     },
     {
-     "venue": "Collins Park",
+     "venue": "Champion Forest Baptist Church - Champions Campus",
      "city": "Houston",
      "sport": "volleyball",
-     "sessions": 4,
+     "sessions": 3,
      "pinned": true,
      "booking": false,
      "via": [
@@ -381,18 +381,6 @@
      "lead": true
     },
     {
-     "venue": "Tellepsen Family Downtown YMCA",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 2,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
      "venue": "Ark Sports Center",
      "city": "Houston",
      "sport": "volleyball",
@@ -430,6 +418,18 @@
     },
     {
      "venue": "Skyline Volleyball Academy",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
+     "venue": "Tellepsen Family Downtown YMCA",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T02:19:48.427Z",
+  "generatedAt": "2026-12-02T05:50:12.874Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -71,8 +71,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-02T02:13:49.959Z",
-      "count": 25
+      "checkedAt": "2026-12-02T05:44:14.044Z",
+      "count": 23
     },
     {
       "id": "houston-city-active",
@@ -97,7 +97,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-02T02:13:52.073Z",
+      "checkedAt": "2026-12-02T05:44:15.399Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -106,57 +106,30 @@
   ],
   "sessions": [
     {
-      "id": "reclub-SV0GOU",
-      "date": "2026-12-01",
-      "start": "20:00",
-      "end": "22:30",
-      "title": "00PM / $7)",
+      "id": "reclub-DYRY82",
+      "date": "2026-12-02",
+      "start": "21:30",
+      "end": "24:00",
+      "title": "30PM (prepay to play)",
       "venue": "Houston Stars",
       "city": "Houston",
       "surface": "indoor",
       "type": "Open play",
       "level": "All levels",
-      "price": "$7",
-      "note": "Hosted by Houston Stars (Adults), every Tuesday.",
-      "capacity": 48,
+      "price": "$10",
+      "note": "Hosted by Houston Stars (Adults), every Wednesday.",
+      "capacity": 120,
       "signup": {
-        "url": "https://reclub.co/m/SV0GOU",
+        "url": "https://reclub.co/m/DYRY82",
         "label": "Sign up on Reclub"
       },
-      "source": "https://reclub.co/m/SV0GOU",
+      "source": "https://reclub.co/m/DYRY82",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-01",
       "venueId": "src-houston-stars",
-      "status": "scheduled"
-    },
-    {
-      "id": "reclub-67596L",
-      "date": "2026-12-01",
-      "start": "18:00",
-      "end": "20:30",
-      "title": "YMCA Open Gym-1 court",
-      "venue": "Tellepsen Family Downtown YMCA",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": null,
-      "note": "Hosted by Houston Vball, every Tuesday.",
-      "capacity": 10,
-      "signup": {
-        "url": "https://reclub.co/m/67596L",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/67596L",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-01",
-      "venueId": "src-tellepsen-family-downtown-ymca",
       "status": "scheduled"
     },
     {
@@ -373,33 +346,6 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-01",
       "venueId": "src-emancipation-park",
-      "status": "scheduled"
-    },
-    {
-      "id": "reclub-KVLH3A",
-      "date": "2026-12-01",
-      "start": "18:45",
-      "end": "21:45",
-      "title": "Sand Volleyball 🏐 @Champions",
-      "venue": "Champion Forest Baptist Church - Champions Campus",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": null,
-      "note": "Hosted by HTX - Social, every Tuesday.",
-      "capacity": 20,
-      "signup": {
-        "url": "https://reclub.co/m/KVLH3A",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/KVLH3A",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-01",
-      "venueId": "src-champion-forest-baptist-church-champions-campus",
       "status": "scheduled"
     },
     {
