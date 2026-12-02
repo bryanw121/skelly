@@ -7,7 +7,7 @@
 // button. Zoomed out past the city's detail, its pins fold into one bubble per town ("Plano · 10
 // events"), the viewer's town in blue; a tap zooms to the town.
 import { frameAround, inBox, nearestTown, townGroups } from '../../lib/near.js';
-import { drawMapNear } from '../components/MapNear';
+import { drawMapNear, drawMapLocate } from '../components/MapNear';
 
 type Box = [number, number, number, number]; // west, south, east, north
 export type Town = { name: string; center: [number, number] };
@@ -43,6 +43,8 @@ export type MapContext = {
   drawPick: (places: MapPlace[]) => void;
   /** The map couldn't load: say so under it. */
   failed: () => void;
+  /** 📍 on the map with location off: turn it on (the browser asks the first time). */
+  locate: () => void;
 };
 
 const DETAIL_ZOOM = 9; // the city's detailed map draws from here up; the overview below it
@@ -115,6 +117,7 @@ export function createMap(ctx: MapContext, pagesBase: string) {
   function drawNear(on: boolean) {
     const host = $('mapNear');
     const n = on ? nearYou() : null, r = ctx.region();
+    drawMapLocate($('mapLocate'), { on: !!ctx.here(), outside: ctx.here() && !n && r ? r.name.replace(/,\s*[A-Z]{2}$/, '') : null });
     host.hidden = !n || !r;
     drawMapNear(host, n && r ? { town: n.town?.name ?? null, all: r.name.replace(/,\s*[A-Z]{2}$/, '') } : null);
   }
@@ -385,6 +388,13 @@ export function createMap(ctx: MapContext, pagesBase: string) {
    * Returns true when it handled the tap (a single pin is the caller's: it opens that place).
    */
   function tap(target: HTMLElement): boolean {
+    if (target.closest('[data-map-locate]')) {
+      // Off: turn location on (the map frames around you when it arrives). On: back to the dot.
+      const h = ctx.here(), n = nearYou();
+      if (!h) ctx.locate();
+      else if (n && view) view.flyTo({ center: [h.lng, h.lat], zoom: Math.max(view.getZoom(), 12.5), duration: 400 });
+      return true;
+    }
     const near = target.closest<HTMLElement>('[data-map-near]');
     if (near && view) {
       if (near.dataset.mapNear === 'all') frameAll(300);

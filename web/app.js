@@ -295,7 +295,7 @@ const MAPS = `${PAGES}maps/`;
 let maps = null; // maps.json: which regions have a map
 let mapPick = null; // the venue whose day is shown under the map
 const map = createMap({
-  maps: () => maps, region: () => region, regions: () => index?.regions ?? [], here: () => here,
+  maps: () => maps, region: () => region, regions: () => index?.regions ?? [], here: () => here, locate: () => { if (!loc.on()) loc.toggle(); },
   pick: () => mapPick, setPick: (id) => { mapPick = id; }, save: () => save(), syncUrl: () => syncUrl(),
   viewKey: () => (state.section === 'events' ? `${region.id}|events|all` : `${region.id}|${state.sport}|${state.view}|${state.di}|${state.tab}`),
   isEvents: () => state.section === 'events', isBooking: () => state.view === 'booking', cityCount: (r) => cityCount(r),
