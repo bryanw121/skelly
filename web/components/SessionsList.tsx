@@ -1,9 +1,11 @@
 // The Sports tab's day list (#list): open play and other sessions on the picked day, drawn live by
-// Preact. app.js decides what each row says (a SessionView: times, status, chips, sign-up) and keeps
-// handling taps through the data-* attributes (data-cal, data-di, data-view). Rows are keyed by
-// session, so a redraw keeps an open Details or "ended earlier today".
+// Preact as compact rows that open one sheet, the same as Events' (#280, components/SessionSheet.tsx).
+// app.js decides what each row says (a SessionView) and keeps handling taps through the data-*
+// attributes (data-cal, data-ssave, data-di, data-view). Rows are keyed by session, so a redraw keeps
+// "ended earlier today" open.
 import { mount } from './mount';
-import { Icon, ICON } from './Icons';
+import { Rail } from './Rail';
+import { SessionRow, SessionTile, refreshSession } from './SessionSheet';
 
 export type Signup =
   | { kind: 'link'; url: string; label: string } // a sign-up page
@@ -35,12 +37,20 @@ export type SessionView = {
   saveKey: string | null; // "<id>|<day>" for ♡ (data-ssave), null when it can't be saved (ended, canceled)
   saved: boolean;
   detailsHtml: string; // the inside of Details (location, note, source links), escaped HTML
+  city: string;
+  miles: string; // "2.3 mi", or ''
+  mi: number | null; // for nearest first
+  price: string; // "$10", or ''
+  live: boolean; // happening now
+  place: { name: string; address: string; dest?: string } | null; // for Directions
 };
 
 export type SessionsListProps =
   | { status: 'error'; message: string }
   | {
     status: 'list';
+    sport: string; // the sport's icon
+    day: string; // "Wed, Dec 2", for the sheet
     headsUp: { to: string; lead: string; text: string } | null;
     earlier: SessionView[];
     earlierOpen: boolean;
@@ -51,39 +61,6 @@ export type SessionsListProps =
     hiddenNote: string; // "2 ended, canceled or unconfirmed sessions hidden."
   };
 
-function SignupLinks({ s }: { s: Signup }) {
-  if (s.kind === 'link') return <a class="signup" href={s.url} target="_blank" rel="noopener">{s.label} ↗</a>;
-  if (s.kind === 'dropin') return <><span class="dropin">{s.label}</span>{s.url ? <a class="src" href={s.url} target="_blank" rel="noopener">Details ↗</a> : null}</>;
-  return null;
-}
-
-export function SessionCard({ x }: { x: SessionView }) {
-  return (
-    <div class={`row ${x.dim ? 'dim' : ''} ${x.unsure ? 'unsure' : ''} ${x.past ? 'past' : ''}`}>
-      <div class="time">{x.start}<small>{x.end}</small></div>
-      <div class="body">
-        <div class="t1"><span class="title" dangerouslySetInnerHTML={{ __html: x.titleHtml }} /><span class={`pill ${x.pill.cls}`}>{x.pill.label}</span></div>
-        <div class="venue"><b>{x.venue}</b>{x.where}</div>
-        <div class="meta">
-          <span class="chip surf" style={`--c:${x.surface.color}`}>{x.surface.label}</span>
-          {x.chips.map((c) => <span class="chip">{c}</span>)}
-          {x.extras.map((t) => <span>{t}</span>)}
-          {x.capacity ? <span class={x.capacity.cls} title={x.capacity.title}>{x.capacity.text}</span> : null}
-        </div>
-        {x.recheck ? <div class="recheck-note">Its source couldn't be read just now. Last confirmed {x.recheck.last}.{x.recheck.source ? <> <a class="src" href={x.recheck.source} target="_blank" rel="noopener">Check the source ↗</a></> : null}</div> : null}
-        {x.moved ? <div class="moved">Moved from {x.moved}</div> : null}
-        {x.fit ? <div class="fit">{x.fit}</div> : null}
-        <div class="actions">
-          <SignupLinks s={x.signup} />
-          {x.calKey ? <button type="button" class="cal-add" data-cal={x.calKey} aria-haspopup="dialog" aria-label={`Add ${x.calTitle} to your calendar`}><span aria-hidden="true">＋</span> Calendar</button> : null}
-          {x.saveKey ? <button type="button" class={`hm-heart${x.saved ? ' on' : ''}`} data-ssave={x.saveKey} aria-pressed={x.saved} aria-label={`${x.saved ? 'Saved' : 'Save'}: ${x.calTitle}`}><Icon d={ICON.heart} size={20} fill={x.saved} /></button> : null}
-        </div>
-        <details class="more" dangerouslySetInnerHTML={{ __html: `<summary>Details</summary>${x.detailsHtml}` }} />
-      </div>
-    </div>
-  );
-}
-
 export function SessionsList(p: SessionsListProps) {
   if (p.status === 'error') return <div class="error">Couldn't load schedules: {p.message}</div>;
   if (p.empty) {
@@ -92,17 +69,31 @@ export function SessionsList(p: SessionsListProps) {
   return (
     <>
       {p.headsUp ? <HeadsUp {...p.headsUp} /> : null}
+      <OnNow p={p} />
       {p.earlier.length ? (
         <details class="earlier" open={p.earlierOpen}>
           <summary>{p.earlier.length} ended earlier today</summary>
-          {p.earlier.map((x) => <SessionCard key={x.key} x={x} />)}
+          <div class="hm-rows">{p.earlier.map((x) => <SessionRow key={x.key} x={x} sport={p.sport} day={p.day} />)}</div>
         </details>
       ) : null}
       {p.now ? <div class="now">{p.now}</div> : null}
       {p.nothingElse ? <div class="empty"><b>Nothing else today.</b> <button type="button" class="linkish" data-di="1">See tomorrow</button></div> : null}
-      {p.rest.map((x) => <SessionCard key={x.key} x={x} />)}
+      {p.rest.length ? <div class="hm-rows">{p.rest.map((x) => <SessionRow key={x.key} x={x} sport={p.sport} day={p.day} />)}</div> : null}
       {p.hiddenNote ? <div class="empty">{p.hiddenNote}</div> : null}
     </>
+  );
+}
+
+/** On now near you (#280), as on Events: what's happening now, nearest first. */
+function OnNow({ p }: { p: Extract<SessionsListProps, { status: 'list' }> }) {
+  const now = p.rest.filter((x) => x.live).sort((a, b) => (a.mi ?? 1e9) - (b.mi ?? 1e9));
+  if (now.length < 2) return null; // one is just the first row
+  const near = now.some((x) => x.mi != null);
+  return (
+    <section class="hm-rail-sec sx-now" aria-labelledby="sxNowH">
+      <div class="hm-rail-head"><h2 id="sxNowH">{near ? 'On now near you' : 'On now'}</h2></div>
+      <Rail label={near ? 'On now near you' : 'On now'}>{now.map((x) => <SessionTile key={x.key} x={x} sport={p.sport} day={p.day} />)}</Rail>
+    </section>
   );
 }
 
@@ -110,4 +101,7 @@ function HeadsUp({ to, lead, text }: { to: string; lead: string; text: string })
   return <button type="button" class="heads-up" data-view={to}><b>{lead}</b> {text}<span aria-hidden="true">›</span></button>;
 }
 
-export const drawSessionsList = (el: HTMLElement, p: SessionsListProps) => mount(<SessionsList {...p} />, el);
+export function drawSessionsList(el: HTMLElement, p: SessionsListProps) {
+  mount(<SessionsList {...p} />, el);
+  if (p.status === 'list') refreshSession([...p.earlier, ...p.rest]);
+}

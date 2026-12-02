@@ -20,18 +20,15 @@
     <button type="button" id="placeBtn" class="place-btn" aria-haspopup="dialog"></button>
     <button type="button" id="searchBtn" class="search-btn" aria-expanded="false" aria-controls="searchWrap"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sb-l">Search events, places, hosts</span><span class="vh">Search</span></button>
   </div>
-  <!-- Sports: the sport (icons), the day, then Open play · Courts · Leagues and the level and time pills. -->
+  <!-- Sports: the sport (icons), Open play · Court bookings · Leagues, then the When chips. -->
   <div class="wrap sport-head" id="sportHead" hidden>
     <div class="sp-chips" role="group" aria-label="Sport" id="sportsOpts"></div>
     <!-- Phones, Sports map: the day and filters fold into this one line so the map gets the screen; a tap opens them. -->
     <button type="button" id="filtersSummary" class="filters-summary" aria-expanded="false" aria-controls="filters" hidden></button>
     <div id="filters" class="filters">
-      <div class="days" role="group" aria-label="Day" id="days"></div>
       <div class="modes" role="group" aria-label="What to find" id="calendarModes"></div>
-      <div class="chips-row">
-        <button type="button" id="levelBtn" class="pill-btn chip-btn" data-sheet="levelSheet" aria-haspopup="dialog" hidden></button>
-        <button type="button" id="timeBtn" class="pill-btn chip-btn" data-sheet="whenSheet" aria-haspopup="dialog" hidden></button>
-      </div>
+      <!-- When, as on Events (#280): Today · Tomorrow · This weekend · Filters (web/sports-when.tsx). -->
+      <div class="hm-chips sp-when" role="group" aria-label="When" id="spWhen"></div>
     </div>
   </div>
 </header>
@@ -47,6 +44,7 @@
   </div>
 </dialog>
 <dialog class="sheet ev-sheet" id="eventSheet" aria-labelledby="eventSheetTitle"><div class="sheet-in" id="eventSheetIn"></div></dialog>
+<dialog class="sheet ev-sheet" id="sessionSheet" aria-labelledby="sessionSheetTitle"><div class="sheet-in" id="sessionSheetIn"></div></dialog>
 <dialog class="sheet" id="filtersSheet" aria-labelledby="filtersSheetTitle"><div class="sheet-in" id="filtersIn"></div></dialog>
 <dialog class="sheet" id="calSheet" aria-labelledby="calSheetTitle">
   <div class="sheet-in">
@@ -79,17 +77,13 @@
     <div class="opts" id="feedbackActs"><button type="submit" class="go-btn" id="feedbackSend">Send</button></div>
   </form>
 </dialog>
-<dialog class="sheet" id="whenSheet" aria-labelledby="whenSheetTitle">
+<!-- Sports' Filters (#280), as Events': the day, the level or court type, and on open play the time of day. -->
+<dialog class="sheet" id="spFiltersSheet" aria-labelledby="spFiltersTitle">
   <div class="sheet-in">
-    <div class="sheet-head"><h2 id="whenSheetTitle">What time?</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
-    <div class="opts" id="whenOpts"></div>
-  </div>
-</dialog>
-<dialog class="sheet" id="levelSheet" aria-labelledby="levelSheetTitle">
-  <div class="sheet-in">
-    <div class="sheet-head"><h2 id="levelSheetTitle">Level</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
-    <p class="note" id="levelNote"></p>
-    <div class="opts" role="group" aria-label="Level" id="tabs"></div>
+    <div class="sheet-head"><h2 id="spFiltersTitle">Filters</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
+    <section id="dayPart"><h3 class="opt-h" id="dayPartTitle">Day</h3><div class="days" role="group" aria-labelledby="dayPartTitle" id="days"></div></section>
+    <section id="levelPart"><h3 class="opt-h" id="levelSheetTitle">Level</h3><p class="note" id="levelNote"></p><div class="opts" role="group" aria-labelledby="levelSheetTitle" id="tabs"></div></section>
+    <section id="timePart"><h3 class="opt-h">What time?</h3><div class="opts" id="whenOpts"></div></section>
   </div>
 </dialog>
 
@@ -110,6 +104,7 @@
         <label class="toggle"><input type="checkbox" id="showAll"> Show ended &amp; unconfirmed</label>
       </div>
       <div class="list" id="list"><p class="loading">Loading schedules…</p></div>
+      <div id="day2" hidden><div class="dayhead"><h2 id="dayTitle2"></h2></div><div class="list" id="list2"></div></div>
     </div>
 
     <!-- Leagues / Tournaments: open for registration (data/programs.json, twice a day), filtered by host. -->
