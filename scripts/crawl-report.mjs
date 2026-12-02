@@ -7,6 +7,10 @@ import { crawlReport } from '../lib/crawl-report.js';
 
 const dir = process.argv[2] ?? repoPath('public/data');
 const read = (f, d) => { try { return JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { return d; } };
-const md = crawlReport(read('crawl-stats.json', { runs: [] }), read('events.json', null), Date.now() - 7 * 864e5);
+// events.json's `sources` can be missing (the events discovery rewrites the feed without it), so
+// each source's last read comes from events-sources.json.
+const feed = read('events.json', null);
+const status = read('events-sources.json', null);
+const md = crawlReport(read('crawl-stats.json', { runs: [] }), feed && { ...feed, sources: status?.sources ?? feed.sources }, Date.now() - 7 * 864e5);
 writeFileSync('crawl-report.md', `${md}\n`);
 console.log(md);
