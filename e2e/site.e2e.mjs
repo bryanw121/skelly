@@ -2657,3 +2657,21 @@ test('site: with 📍 on, the blue dot is on the map and in sight: phone Map, Ev
   }
   assert.deepEqual(pageErrors, []);
 });
+
+test('site: 📍 on the map turns location on and shows the dot; outside the city it says so (Dec 2)', async () => {
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map', waitFor: '#map .pin', geolocation: { latitude: 30.27, longitude: -97.75 } });
+  await page.setViewportSize({ width: 390, height: 844 });
+  const btn = page.locator('#mapLocate .map-locate');
+  assert.equal(await btn.getAttribute('aria-pressed'), 'false', 'location off: the button offers it');
+  assert.equal(await page.locator('#map .you').count(), 0);
+  await btn.click();
+  await page.locator('#map .you').waitFor();
+  assert.equal(await btn.getAttribute('aria-pressed'), 'true');
+  await page.locator('#mapNear .mn-you').waitFor();
+  // Far from the city: the map says so rather than leaving the dot off its edge.
+  await context.setGeolocation({ latitude: 40.71, longitude: -74.0 });
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map', waitFor: '#map .pin', geolocation: { latitude: 40.71, longitude: -74.0 } });
+  await page.locator('#mapLocate .map-locate').click();
+  assert.equal(await page.locator('#mapLocate .map-outside').textContent(), "You're outside the Austin map");
+  assert.deepEqual(pageErrors, []);
+});

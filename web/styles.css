@@ -325,7 +325,6 @@ body.layout-map .map .maplibregl-ctrl-bottom-right,body.layout-map .map .maplibr
 #eventsPanel{display:grid;gap:12px}
 #eventsPanel[hidden]{display:none}
 /* (Off: this rule followed a comment that had lost its opening, so browsers never applied it;
-   kept off so rows of chips still wrap. #eventCats scrolls sideways on phones by its own rule.)
 .kinds{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px} */
 .kinds::-webkit-scrollbar{display:none}
 .kinds .pill-btn{flex:0 0 auto}
@@ -405,9 +404,7 @@ header .wrap>*,.filters,.chips-row{min-width:0}.chips-row>.seg{max-width:100%}
 .ev-away h2{font-size:24px}
 .ev-away p{margin:0;color:var(--muted);font-size:14px;max-width:52ch}
 .ev-away .signup{border:0;cursor:pointer;min-height:44px}
-#eventsCount:empty{display:none}
 /* The chips, the count and the list read as one group above the list or the map. */
-#eventCats:not(:empty),#eventsCount:not(:empty){margin-top:-10px}
 .opts .opt-h{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
 #whenOpts .tab.opt[aria-pressed="true"] .lbl small,#eventsOpts .tab.opt[aria-pressed="true"] .lbl small,#eventsOpts .tab.opt[aria-pressed="true"] .n{color:inherit;opacity:.8}
 .go-btn{margin-top:6px;min-height:48px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:700 15px var(--body);cursor:pointer;touch-action:manipulation}
@@ -523,7 +520,6 @@ mark{background:color-mix(in srgb,#f5c400 38%,transparent);color:inherit;border-
   /* The place sheet rises from the bottom of the screen, leaving some map above it. */
   body.layout-map:not(.map-big) .place-sheet{position:fixed;z-index:30;max-height:max(220px,calc(100dvh - var(--hdr,200px) - 290px));border-radius:18px 18px 0 0}
   /* Events: the filter chips (and the count, when filtering) sit above the map, so the sheet stops lower. */
-  body.layout-map:not(.map-big):has(#eventCats:not(:empty)) .place-sheet{max-height:max(220px,calc(100dvh - var(--hdr,200px) - 400px))}
 }
 /* The event a shared link points at. */
 .ev-row.linked{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -826,8 +822,6 @@ dialog.ev-sheet .sheet-in::before{display:none}
 .fs-row{display:flex;flex-wrap:wrap;gap:8px}
 .fs-opt{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid color-mix(in srgb,var(--ink) 25%,var(--line));background:var(--panel);color:var(--ink);font:600 14px var(--body);display:inline-flex;align-items:center;gap:8px;cursor:pointer;touch-action:manipulation;position:relative}
 .fs-opt[aria-pressed="true"],.fs-date.on{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--ink)}
-.fs-date input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:16px}
-.fs-date.on input{position:static;opacity:1;width:auto;border:0;background:none;color:inherit;font:600 16px var(--body)}
 .fs-locate svg{color:var(--accent)}
 .fs-free{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-weight:600;border-top:1px solid var(--line);margin-top:4px}
 .fs-free input{appearance:none;width:52px;height:32px;border-radius:16px;background:var(--line);position:relative;cursor:pointer;transition:background .15s}
@@ -1006,3 +1000,9 @@ header .sp-when{margin:0;padding:0}
 .dp-day:disabled{opacity:.3;cursor:default}
 .dp-day:not(:disabled):hover{background:var(--chip-bg)}
 .dp-note{margin:10px 0 0}
+/* 📍 on the map (Dec 2): under the zoom buttons; filled while your location is on. */
+.map-locate-host{position:absolute;top:96px;right:10px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+.map-locate{pointer-events:auto;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer;touch-action:manipulation}
+.map-locate.on{color:#3b82f6}
+body.locating .map-locate svg{animation:spin 1s linear infinite}
+.map-outside{pointer-events:auto;margin:0;max-width:200px;padding:8px 12px;border-radius:12px;background:var(--ink);color:var(--bg);font:600 13px/1.3 var(--body);box-shadow:0 2px 6px rgba(0,0,0,.25)}
