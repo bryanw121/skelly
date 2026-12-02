@@ -124,6 +124,12 @@ jobs:
       # went quiet on Nov 30, 2026): an issue 10 days ahead, kept open until reviewedThrough moves.
       - name: Check the source review dates
         run: node scripts/check-reviews.mjs
+      # Any source, in any city and any feed, that answers but has listed nothing for 12 hours (or
+      # nothing since it was added, or far less than usual): a "Sources went quiet" issue (lib/quiet.js).
+      # Before the commit, so its memory (public/data/source-yield.json) is pushed with the data.
+      - name: Check for sources that went quiet
+        continue-on-error: true
+        run: node scripts/check-quiet.mjs
       # To the data branch, never main: a push to main is a Vercel deployment.
       - name: Commit updated data
         run: |
@@ -153,6 +159,7 @@ jobs:
             elif [ "$key" = feeds ]; then title="Schedule scrape: feeds failed the check, not published"
             elif [ "$key" = data-size ]; then title="Published data grew sharply"
             elif [ "$key" = reviews ]; then title="Source reviews due"
+            elif [ "$key" = quiet ]; then title="Sources went quiet"
             else title="Schedule scrape: source failed in $key"; fi
             open=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "[.[] | select(.title | startswith(\"$title\"))][0].number // empty")
             if [ -s "$f" ]; then
