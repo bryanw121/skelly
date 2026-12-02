@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T22:20:13.326Z",
+  "generatedAt": "2026-12-02T02:19:48.427Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -71,8 +71,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-01T22:14:09.216Z",
-      "count": 22
+      "checkedAt": "2026-12-02T02:13:49.959Z",
+      "count": 25
     },
     {
       "id": "houston-city-active",
@@ -84,7 +84,7 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/houston-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-12-01T02:14:05.847Z",
+      "checkedAt": "2026-12-02T02:13:51.166Z",
       "count": 0
     },
     {
@@ -97,7 +97,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-01T22:14:11.521Z",
+      "checkedAt": "2026-12-02T02:13:52.073Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -457,6 +457,33 @@
       "status": "scheduled"
     },
     {
+      "id": "reclub-YSMTLI",
+      "date": "2026-12-08",
+      "start": "18:45",
+      "end": "21:45",
+      "title": "Sand Volleyball 🏐 @Champions",
+      "venue": "Champion Forest Baptist Church - Champions Campus",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by HTX - Social, every Tuesday.",
+      "capacity": 20,
+      "signup": {
+        "url": "https://reclub.co/m/YSMTLI",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/YSMTLI",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-01",
+      "venueId": "src-champion-forest-baptist-church-champions-campus",
+      "status": "scheduled"
+    },
+    {
       "id": "reclub-HCF19K",
       "date": "2026-12-04",
       "start": "21:00",
@@ -513,8 +540,8 @@
     {
       "id": "reclub-NXY3L4",
       "date": "2026-12-05",
-      "start": "16:00",
-      "end": "24:00",
+      "start": "13:00",
+      "end": "21:00",
       "title": "Saturday Open Play 4x4",
       "venue": "Houston Stars",
       "city": "Houston",
@@ -535,7 +562,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-01",
       "venueId": "src-houston-stars",
-      "status": "scheduled"
+      "status": "rescheduled",
+      "previousStart": "2026-12-05 16:00"
     },
     {
       "id": "reclub-MT3D3D",
@@ -562,6 +590,33 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-01",
       "venueId": "src-collins-park",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-5EMG6U",
+      "date": "2026-12-04",
+      "start": "20:00",
+      "end": "23:00",
+      "title": "Volleyball Pickup with Kimberly",
+      "venue": "Ark Sports Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$12",
+      "note": "Hosted by The Volleyball Hangout.",
+      "capacity": 30,
+      "signup": {
+        "url": "https://reclub.co/m/5EMG6U",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/5EMG6U",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-01",
+      "venueId": "src-ark-sports-center",
       "status": "scheduled"
     },
     {
@@ -643,6 +698,33 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-01",
       "venueId": "src-collins-park",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-UVHUH3",
+      "date": "2026-12-02",
+      "start": "19:00",
+      "end": "22:00",
+      "title": "Wednesday Volleyball at HFBC",
+      "venue": "Fitness & Recreation Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by HFBC Wednesday Night Volleyball, every Wednesday.",
+      "capacity": 60,
+      "signup": {
+        "url": "https://reclub.co/m/UVHUH3",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/UVHUH3",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-01",
+      "venueId": "src-fitness-recreation-center",
       "status": "scheduled"
     },
     {
@@ -1011,6 +1093,24 @@
       "address": "6727 Cypresswood Drive, Spring, TX",
       "lat": 30.011,
       "lng": -95.5077,
+      "region": "houston"
+    },
+    {
+      "id": "src-ark-sports-center",
+      "name": "Ark Sports Center",
+      "city": "Houston",
+      "address": "FM 529 Suite Q, Houston, TX",
+      "lat": 29.877848,
+      "lng": -95.61378,
+      "region": "houston"
+    },
+    {
+      "id": "src-fitness-recreation-center",
+      "name": "Fitness & Recreation Center",
+      "city": "Houston",
+      "address": "Fitness & Recreation Center, 7401 Katy Fwy, Houston, Tx",
+      "lat": 29.7822,
+      "lng": -95.45915,
       "region": "houston"
     },
     {

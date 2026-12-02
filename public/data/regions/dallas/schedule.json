@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T22:20:13.326Z",
+  "generatedAt": "2026-12-02T02:19:48.427Z",
   "region": {
     "id": "dallas",
     "name": "Dallas–Fort Worth, TX",
@@ -27,7 +27,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-01T22:14:00.980Z",
+      "checkedAt": "2026-12-02T02:13:37.972Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -43,7 +43,7 @@
       "kind": "Venue's open-play hours page",
       "site": "https://sportsgardendfw.com/open-play/",
       "ok": true,
-      "checkedAt": "2026-12-01T02:13:52.361Z",
+      "checkedAt": "2026-12-02T02:13:46.136Z",
       "count": 4
     },
     {
@@ -56,7 +56,7 @@
       "kind": "Venue's open-play hours page",
       "site": "https://www.forosportsclub.com/fridayopenplay",
       "ok": true,
-      "checkedAt": "2026-12-01T02:13:52.845Z",
+      "checkedAt": "2026-12-02T02:13:46.445Z",
       "count": 0,
       "warnings": [
         "FORO lists open play as \"coming soon\": no volleyball open play to show until it returns."
@@ -72,8 +72,8 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/fort-worth-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-12-01T02:13:53.490Z",
-      "count": 2
+      "checkedAt": "2026-12-02T02:13:46.907Z",
+      "count": 0
     },
     {
       "id": "dfw-city-active-pickleball",
@@ -85,8 +85,8 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/fort-worth-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-12-01T02:13:55.587Z",
-      "count": 1
+      "checkedAt": "2026-12-02T02:13:47.027Z",
+      "count": 0
     },
     {
       "id": "dallas-meetup",
@@ -146,7 +146,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-30",
+      "verifiedAt": "2026-12-01",
       "venueId": "sports-garden",
       "status": "scheduled"
     },
@@ -175,7 +175,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-30",
+      "verifiedAt": "2026-12-01",
       "venueId": "sports-garden",
       "status": "scheduled"
     },
@@ -204,7 +204,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-30",
+      "verifiedAt": "2026-12-01",
       "venueId": "sports-garden",
       "status": "scheduled"
     },
@@ -237,101 +237,8 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-30",
+      "verifiedAt": "2026-12-01",
       "venueId": "sports-garden",
-      "status": "scheduled"
-    },
-    {
-      "id": "active-110117958",
-      "days": [
-        "Mon"
-      ],
-      "start": "18:00",
-      "end": "20:00",
-      "startsOn": "2026-09-07",
-      "validUntil": "2026-11-30",
-      "title": "Open Play: Volleyball",
-      "venue": "Worth Heights Community Center",
-      "city": "Fort Worth",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": null,
-      "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
-      "signup": {
-        "url": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-volleyball-2026-110117958",
-        "label": "Details on ACTIVE"
-      },
-      "source": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-volleyball-2026-110117958",
-      "sourceId": "dfw-city-active",
-      "sport": "volleyball",
-      "region": "dallas",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-30",
-      "venueId": "fw-worth-heights",
-      "status": "scheduled"
-    },
-    {
-      "id": "active-110264694",
-      "days": [
-        "Mon",
-        "Tue",
-        "Wed",
-        "Thu"
-      ],
-      "start": "18:00",
-      "end": "20:00",
-      "startsOn": "2026-11-02",
-      "validUntil": "2026-11-30",
-      "title": "Open Play: Volleyball",
-      "venue": "Greenbriar Community Center",
-      "city": "Fort Worth",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": null,
-      "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
-      "signup": {
-        "url": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-volleyball-2026-110264694",
-        "label": "Details on ACTIVE"
-      },
-      "source": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-volleyball-2026-110264694",
-      "sourceId": "dfw-city-active",
-      "sport": "volleyball",
-      "region": "dallas",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-30",
-      "venueId": "src-greenbriar-community-center",
-      "status": "scheduled"
-    },
-    {
-      "id": "active-109915602",
-      "days": [
-        "Mon"
-      ],
-      "start": "18:30",
-      "end": "19:30",
-      "startsOn": "2026-09-07",
-      "validUntil": "2026-11-30",
-      "title": "Open Play: Pickleball",
-      "venue": "Riverside Community Center",
-      "city": "Fort Worth",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": null,
-      "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
-      "signup": {
-        "url": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-pickleball-2026-109915602",
-        "label": "Details on ACTIVE"
-      },
-      "source": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-pickleball-2026-109915602",
-      "sourceId": "dfw-city-active-pickleball",
-      "sport": "pickleball",
-      "region": "dallas",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-11-30",
-      "venueId": "fw-riverside",
       "status": "scheduled"
     },
     {
@@ -1084,15 +991,6 @@
       "address": "1501 Fairway Dr suite 200, Lewisville, TX",
       "lat": 33.06454,
       "lng": -97.005745,
-      "region": "dallas"
-    },
-    {
-      "id": "src-greenbriar-community-center",
-      "name": "Greenbriar Community Center",
-      "city": "Fort Worth",
-      "address": "5200 Hemphill Street, Fort Worth, TX, 76115",
-      "lat": 32.66901,
-      "lng": -97.33189,
       "region": "dallas"
     }
   ]

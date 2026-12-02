@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T22:26:36.274Z",
+ "generatedAt": "2026-12-02T02:29:09.253Z",
  "regions": [
   {
    "id": "austin",
@@ -42,10 +42,22 @@
      "lead": false
     },
     {
+     "venue": "Eastside Paddle Club",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 84,
+     "pinned": true,
+     "booking": true,
+     "via": [
+      "austin-club-openplay"
+     ],
+     "lead": false
+    },
+    {
      "venue": "Austin Pickle Ranch",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 87,
+     "sessions": 81,
      "pinned": true,
      "booking": true,
      "via": [
@@ -57,19 +69,7 @@
      "venue": "Pickle Pit Stop",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 82,
-     "pinned": true,
-     "booking": true,
-     "via": [
-      "austin-club-openplay"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Eastside Paddle Club",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 80,
+     "sessions": 78,
      "pinned": true,
      "booking": true,
      "via": [
@@ -301,42 +301,6 @@
       "sportsgarden"
      ],
      "lead": false
-    },
-    {
-     "venue": "Greenbriar Community Center",
-     "city": "Fort Worth",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "dfw-city-active"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Riverside Community Center",
-     "city": "Fort Worth",
-     "sport": "pickleball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "dfw-city-active-pickleball"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Worth Heights Community Center",
-     "city": "Fort Worth",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "dfw-city-active"
-     ],
-     "lead": false
     }
    ]
   },
@@ -345,7 +309,7 @@
    "name": "Houston, TX",
    "rows": [
     {
-     "venue": "Collins Park",
+     "venue": "Champion Forest Baptist Church - Champions Campus",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 4,
@@ -357,10 +321,10 @@
      "lead": true
     },
     {
-     "venue": "Champion Forest Baptist Church - Champions Campus",
+     "venue": "Collins Park",
      "city": "Houston",
      "sport": "volleyball",
-     "sessions": 3,
+     "sessions": 4,
      "pinned": true,
      "booking": false,
      "via": [
@@ -429,7 +393,31 @@
      "lead": true
     },
     {
+     "venue": "Ark Sports Center",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
      "venue": "Emancipation Park",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
+     "venue": "Fitness & Recreation Center",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,

@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        256,
         261,
         261,
         257,
@@ -11,13 +10,14 @@
         237,
         253,
         249,
-        249
+        249,
+        243
       ],
-      "sessions": 249,
+      "sessions": 243,
       "coverage": {
         "end": 1,
         "price": 1,
-        "level": 0.69,
+        "level": 0.7,
         "venue": 1,
         "city": 1,
         "surface": 1,
@@ -29,7 +29,6 @@
     },
     "austin-picklehaus": {
       "counts": [
-        115,
         119,
         119,
         119,
@@ -37,6 +36,7 @@
         119,
         119,
         120,
+        119,
         119,
         119
       ],
@@ -78,8 +78,8 @@
         10,
         10,
         10,
-        10,
         11,
+        12,
         12,
         12
       ],
@@ -191,7 +191,7 @@
         1,
         1,
         1,
-        1,
+        2,
         2,
         2
       ],
@@ -348,9 +348,9 @@
     },
     "sweatpals": {
       "counts": [
+        2,
+        2,
         3,
-        2,
-        2,
         3,
         3,
         3,
@@ -753,13 +753,13 @@
     },
     "chaparral-ice": {
       "counts": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
         33,
-        34,
-        34,
-        34,
-        34,
-        34,
-        34,
         33,
         33,
         33
@@ -820,7 +820,7 @@
     },
     "ice-and-field": {
       "counts": [
-        16,
+        14,
         14,
         14,
         14,
@@ -895,32 +895,20 @@
       "counts": [
         9,
         9,
-        9,
         8,
         8,
         6,
         6,
         6,
         4,
-        3
+        3,
+        0
       ],
-      "sessions": 3,
-      "coverage": {
-        "end": 1,
-        "price": 1,
-        "level": 0,
-        "venue": 1,
-        "city": 1,
-        "surface": 1,
-        "type": 1,
-        "capacity": 0,
-        "spotsLeft": 0,
-        "signup": 1
-      },
-      "contentHash": "1a56c3b727a58c8f"
+      "sessions": 0,
+      "coverage": {}
     },
     "georgetown-pickleball": {
-      "failStreak": 698
+      "failStreak": 699
     },
     "dallas-reclub": {
       "counts": [
@@ -990,30 +978,18 @@
         5,
         5,
         5,
-        5,
         4,
         4,
         3,
         2,
-        2
+        2,
+        0
       ],
-      "sessions": 2,
-      "coverage": {
-        "end": 1,
-        "price": 0,
-        "level": 1,
-        "venue": 1,
-        "city": 1,
-        "surface": 1,
-        "type": 1,
-        "capacity": 0,
-        "spotsLeft": 0,
-        "signup": 1
-      }
+      "sessions": 0,
+      "coverage": {}
     },
     "dfw-city-active-pickleball": {
       "counts": [
-        7,
         7,
         7,
         7,
@@ -1022,21 +998,11 @@
         4,
         4,
         3,
-        1
+        1,
+        0
       ],
-      "sessions": 1,
-      "coverage": {
-        "end": 1,
-        "price": 0,
-        "level": 1,
-        "venue": 1,
-        "city": 1,
-        "surface": 1,
-        "type": 1,
-        "capacity": 0,
-        "spotsLeft": 0,
-        "signup": 1
-      }
+      "sessions": 0,
+      "coverage": {}
     },
     "dallas-meetup": {
       "counts": [
@@ -1067,7 +1033,6 @@
     },
     "houston-reclub": {
       "counts": [
-        22,
         21,
         21,
         21,
@@ -1076,12 +1041,13 @@
         23,
         21,
         21,
-        22
+        22,
+        25
       ],
-      "sessions": 22,
+      "sessions": 25,
       "coverage": {
         "end": 1,
-        "price": 0.59,
+        "price": 0.56,
         "level": 1,
         "venue": 1,
         "city": 1,
@@ -1110,6 +1076,7 @@
         "feeType",
         "flags",
         "flags.GROUP_PROMOTED",
+        "flags.PROXIMITY_PROMOTED",
         "gender",
         "groupReference",
         "groups[]",
@@ -1122,6 +1089,14 @@
         "isPast",
         "keywordSearch",
         "matchConfig",
+        "matchConfig.limitRounds",
+        "matchConfig.participantIds[]",
+        "matchConfig.prioritizeLeastMatches",
+        "matchConfig.rankingCriteria",
+        "matchConfig.scheme",
+        "matchConfig.sublocations[]",
+        "matchConfig.teamIds[]",
+        "matchConfig.totalSetPoints",
         "maxSportLevelValue",
         "minSportLevelId",
         "minSportLevelValue",
@@ -1132,6 +1107,7 @@
         "participants[]",
         "participants[].createdAt",
         "participants[].externalReference",
+        "participants[].externalReference.age",
         "participants[].externalReference.level",
         "participants[].externalReference.name",
         "participants[].id",
@@ -1263,9 +1239,11 @@
   },
   "manual": {},
   "reported": [
-    "austin-city-pickleball:warning:City pickleball review due by 2026-11-30; check venue schedules and holiday holds before extending.",
+    "austin-city-pickleball:count",
+    "austin-city-pickleball:warning:City pickleball review expired; reconcile venue pages and holiday holds before extending reviewedThrough.",
     "dallas-reclub:warning:No upcoming Reclub meets on any club page",
     "dfw-city-active-pickleball:count",
+    "dfw-city-active:count",
     "foro:warning:FORO lists open play as \"coming soon\": no volleyball open play to show until it returns.",
     "georgetown-pickleball:failing",
     "houston-sweatpals:warning:no upcoming events matched on any host",
@@ -1280,6 +1258,7 @@
     "manual:beecave-on-ice-sun:stale:2026-10-26",
     "manual:beecave-on-ice-tue:changed:2026-11-24",
     "manual:beecave-on-ice-tue:stale:2026-10-26",
+    "manual:four-seasons-ice-rodeo:changed:2026-12-01",
     "manual:long-center-ice-weekdays:changed:2026-11-29",
     "manual:long-center-ice-weekends:changed:2026-11-29"
   ]
