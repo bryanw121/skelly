@@ -9,8 +9,9 @@ import { sessionProblems } from '../lib/session.js';
 const georgetown = readFileSync(new URL('./fixtures/sources/georgetown-pickleball.html', import.meta.url), 'utf8');
 const leander = readFileSync(new URL('./fixtures/sources/leander-pickleball.html', import.meta.url), 'utf8');
 const sources = loadSources().sources;
-const gt = sources.find((s) => s.id === 'georgetown-pickleball').options;
-const ld = sources.find((s) => s.id === 'leander-pickleball').options;
+// Review dates pinned here: renewing them in config (each re-review) never breaks these tests.
+const gt = { ...sources.find((s) => s.id === 'georgetown-pickleball').options, reviewedThrough: '2026-11-30' };
+const ld = { ...sources.find((s) => s.id === 'leander-pickleball').options, reviewedThrough: '2026-11-30' };
 const at = (sessions, venue) => sessions.filter((s) => s.venue === venue).map((s) => `${s.date} ${s.start}-${s.end}`);
 
 test('Georgetown: reviewed Recreation Center and Tennis Center blocks become a dated week; McMaster is never imported', () => {

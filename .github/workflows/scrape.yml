@@ -120,6 +120,10 @@ jobs:
       - name: Check the data sizes
         continue-on-error: true
         run: git fetch -q origin data || true; node scripts/check-data-size.mjs
+      # Hand-reviewed sources publish nothing after their review date (the city pickleball schedule
+      # went quiet on Nov 30, 2026): an issue 10 days ahead, kept open until reviewedThrough moves.
+      - name: Check the source review dates
+        run: node scripts/check-reviews.mjs
       # To the data branch, never main: a push to main is a Vercel deployment.
       - name: Commit updated data
         run: |
@@ -148,6 +152,7 @@ jobs:
             if [ "$key" = database ]; then title="Schedule scrape: database write failed"
             elif [ "$key" = feeds ]; then title="Schedule scrape: feeds failed the check, not published"
             elif [ "$key" = data-size ]; then title="Published data grew sharply"
+            elif [ "$key" = reviews ]; then title="Source reviews due"
             else title="Schedule scrape: source failed in $key"; fi
             open=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "[.[] | select(.title | startswith(\"$title\"))][0].number // empty")
             if [ -s "$f" ]; then

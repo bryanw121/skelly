@@ -5,13 +5,15 @@ import { parse, slots, scrape, SOURCE } from '../scripts/adapters/austin-pickleb
 import { loadSources } from '../lib/registry.js';
 
 const html = readFileSync(new URL('./fixtures/sources/austin-pickleball.html', import.meta.url), 'utf8');
-const { options } = loadSources().sources.find((s) => s.id === 'austin-city-pickleball');
+// The reviewed venues come from config; the review date is pinned here, so renewing it there (as
+// each re-review does) never breaks these tests.
+const options = { ...loadSources().sources.find((s) => s.id === 'austin-city-pickleball').options, reviewedThrough: '2026-11-30' };
 
 test('city pickleball: only reviewed program blocks become seven days of dated sessions', () => {
   const result = parse(html, '2026-11-02', options);
   assert.deepEqual(result.warnings, []);
-  assert.equal(result.sessions.length, 13);
-  assert.equal(new Set(result.sessions.map((s) => s.id)).size, 13);
+  assert.equal(result.sessions.length, 16);
+  assert.equal(new Set(result.sessions.map((s) => s.id)).size, 16);
   assert.ok(result.sessions.every((s) => s.date >= '2026-11-02' && s.date <= '2026-11-08' && !s.days));
   assert.equal(result.sessions.find((s) => s.venue.startsWith('Montopolis') && s.date === '2026-11-02').start, '18:00');
   assert.equal(result.sessions.find((s) => s.venue.startsWith('Dottie')).end, '19:00');
@@ -19,11 +21,11 @@ test('city pickleball: only reviewed program blocks become seven days of dated s
 
 test('city pickleball: changed or removed venue is withheld without dropping healthy venues', () => {
   const changed = parse(html.replace('4 p.m. to 8 p.m.', '5 p.m. to 8 p.m.'), '2026-11-02', options);
-  assert.equal(changed.sessions.length, 12);
+  assert.equal(changed.sessions.length, 15);
   assert.ok(!changed.sessions.some((s) => s.venue.startsWith('Alamo')));
   assert.match(changed.warnings[0], /Alamo.*changed \(fingerprint [0-9a-f]{16}\).*withheld/);
   const removed = parse(html.replace('Northwest Recreation Center', 'Different Recreation Center'), '2026-11-02', options);
-  assert.equal(removed.sessions.length, 11);
+  assert.equal(removed.sessions.length, 14);
   assert.match(removed.warnings[0], /Northwest.*disappeared/);
 });
 
@@ -50,7 +52,7 @@ test('city pickleball: one plain HTTP fetch, no browser or login', async () => {
   const calls = [];
   const result = await scrape({ ref: '2026-11-02', options, fetch: async (url) => { calls.push(url); return new Response(html); } });
   assert.deepEqual(calls, [SOURCE]);
-  assert.equal(result.sessions.length, 13);
+  assert.equal(result.sessions.length, 16);
 });
 
 test('city pickleball: Dove Springs and Gus Garcia day-per-line schedules (Nov 4 review)', () => {
