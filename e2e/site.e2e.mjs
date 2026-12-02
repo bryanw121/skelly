@@ -1852,7 +1852,7 @@ test('site: Events on a phone (#249): one-line header, the sections bar at the b
   await goTab('map');
   await page.locator('#map .pin').first().waitFor();
   assert.equal(await tabOn(), 'map');
-  assert.deepEqual(await page.locator('#mapSwitch .map-switch button').allTextContents(), ['Events', 'Volleyball']);
+  assert.deepEqual(await page.locator('#mapSwitch .map-switch button').allTextContents(), ['Events', 'Volleyball', 'Ice skating'], 'Events and every sport here');
   const map = await box('#map'), panel = await box('#mapPanel');
   assert.ok(map.height > 400, 'the map gets most of the screen');
   assert.ok(panel.top < map.bottom, 'the list rises over the map');
@@ -2673,5 +2673,28 @@ test('site: 📍 on the map turns location on and shows the dot; outside the cit
   await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map', waitFor: '#map .pin', geolocation: { latitude: 40.71, longitude: -74.0 } });
   await page.locator('#mapLocate .map-locate').click();
   assert.equal(await page.locator('#mapLocate .map-outside').textContent(), "You're outside the Austin map");
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: the map\'s switch offers Events and every sport here, picked on the map itself (Dec 2)', async () => {
+  const index = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball', 'pickleball'] }] };
+  const sched = structuredClone(PICKLE_SCHEDULE); sched.region = { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' };
+  await open({ index, regions: { austin: sched }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=openplay&layout=map', waitFor: '#mapSwitch .map-switch' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  const sw = page.locator('#mapSwitch .map-switch button');
+  assert.deepEqual(await sw.allTextContents(), ['Events', 'Volleyball', 'Pickleball', 'Ice skating']);
+  // They scroll sideways rather than run under + −.
+  const [last, zoom] = await Promise.all([page.locator('#mapSwitch .map-switch').boundingBox(), page.locator('.maplibregl-ctrl-top-right').boundingBox()]);
+  assert.ok(!zoom || last.x + last.width <= zoom.x, 'the switch stops short of the zoom buttons');
+  await page.locator('#mapSwitch [data-mapsw="pickleball"]').click();
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('sport') === 'pickleball');
+  assert.equal(await page.locator('#mapSwitch [data-mapsw="pickleball"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await tabOn(), 'map', 'still on the map');
+  await page.locator('#mapSwitch [data-mapsw="events"]').click();
+  assert.equal(new URL(page.url()).searchParams.get('view'), 'events');
+  // The Sports tab follows the sport picked on the map.
+  await page.locator('#mapSwitch [data-mapsw="pickleball"]').click();
+  await goTab('sports');
+  assert.equal(await page.locator('#sportsOpts [data-sport="pickleball"]').getAttribute('aria-pressed'), 'true');
   assert.deepEqual(pageErrors, []);
 });

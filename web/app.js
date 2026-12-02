@@ -488,11 +488,11 @@ function renderSourceList() {
 }
 
 // ---------- render ----------
+let sportsHere = []; // the city's sports, as chips on Sports and in the map's switch
 function renderSports() {
-  const today = (schedule?.sessions || []).filter((x) => !x.date || x.date >= NOW.iso);
-  const offered = new Set(region?.sports ?? []);
-  const list = Object.entries(SPORTS).filter(([k]) => k === state.sport || offered.has(k) || today.some((x) => sportOf(x) === k));
-  drawSportOptions($('sportsOpts'), list.map(([k, sp]) => ({ id: k, label: sp.label, menu: sp.menu, on: state.sport === k })));
+  const today = (schedule?.sessions || []).filter((x) => !x.date || x.date >= NOW.iso), offered = new Set(region?.sports ?? []);
+  sportsHere = Object.entries(SPORTS).filter(([k]) => k === state.sport || offered.has(k) || today.some((x) => sportOf(x) === k)).map(([k, sp]) => ({ id: k, label: sp.label, menu: sp.menu, on: state.sport === k }));
+  drawSportOptions($('sportsOpts'), sportsHere);
 }
 
 function renderTabs() {
@@ -1368,7 +1368,7 @@ async function renderMap() {
   $('mapCard').hidden = !on;
   document.body.classList.toggle('split', on && split);
   document.body.classList.toggle('layout-map', on && !split);
-  drawMapSwitch($('mapSwitch'), on && !split ? { events: state.section === 'events', sport: SPORTS[state.sport].label, pick: (ev) => { state.section = ev ? 'events' : 'sports'; mapPick = null; save(); render(); }, list: shell.toList } : null);
+  drawMapSwitch($('mapSwitch'), on && !split ? { events: state.section === 'events', sports: sportsHere, sport: state.sport, list: shell.toList, pick: (id) => { if (id === 'events') state.section = 'events'; else { if (id !== state.sport) state.tab = 'all'; state.section = 'sports'; state.sport = id; } mapPick = null; save(); render(); } } : null);
   document.body.classList.toggle('map-big', on && map.isBig());
   // In the events map the list (cards, pager) steps aside for the map, as the sessions list does
   // in the sports map. Its filter chips (kind, When, Near me) sit above the map and stay.
