@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T05:58:15.936Z",
+ "generatedAt": "2026-12-02T14:29:55.315Z",
  "regions": [
   {
    "id": "austin",
@@ -33,7 +33,7 @@
      "venue": "Austin PickleHaus",
      "city": "Pflugerville",
      "sport": "pickleball",
-     "sessions": 119,
+     "sessions": 117,
      "pinned": true,
      "booking": true,
      "via": [
@@ -42,10 +42,22 @@
      "lead": false
     },
     {
+     "venue": "Austin Pickle Ranch",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 86,
+     "pinned": true,
+     "booking": true,
+     "via": [
+      "austin-club-openplay"
+     ],
+     "lead": false
+    },
+    {
      "venue": "Eastside Paddle Club",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 82,
+     "sessions": 86,
      "pinned": true,
      "booking": true,
      "via": [
@@ -57,19 +69,7 @@
      "venue": "Pickle Pit Stop",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 78,
-     "pinned": true,
-     "booking": true,
-     "via": [
-      "austin-club-openplay"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Austin Pickle Ranch",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 73,
+     "sessions": 84,
      "pinned": true,
      "booking": true,
      "via": [
@@ -81,7 +81,7 @@
      "venue": "Chaparral Ice",
      "city": "N. Austin (Northcross)",
      "sport": "ice_skating",
-     "sessions": 33,
+     "sessions": 34,
      "pinned": true,
      "booking": false,
      "via": [
@@ -117,7 +117,7 @@
      "venue": "Volleyworld (Pflugerville)",
      "city": "Pflugerville",
      "sport": "volleyball",
-     "sessions": 12,
+     "sessions": 13,
      "pinned": true,
      "booking": false,
      "via": [
@@ -454,6 +454,18 @@
     },
     {
      "venue": "Third Coast Volleyball Club",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
+     "venue": "Wakefield Crowbar",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,

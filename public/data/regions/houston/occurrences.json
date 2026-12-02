@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-02T05:50:12.874Z",
+  "generatedAt": "2026-12-02T14:19:50.968Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -21,7 +21,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by The Volleyball Hangout, every Wednesday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -49,7 +49,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by HFBC Wednesday Night Volleyball, every Wednesday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -77,7 +77,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by Houston Stars (Adults), every Wednesday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -105,7 +105,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by Houston Vball, every Thursday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -133,7 +133,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by HTX - Social, every Thursday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -161,13 +161,41 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by Emancipation Park Indoor Volleyball, every Friday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
         "capacity": 18
       },
       "venue_id": "src-emancipation-park",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "reclub-IWYXTS",
+      "session_id": "reclub-IWYXTS",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "Friday Sand Volleyball ($10/person) @WAKEFIELD CROWBAR",
+      "venue": "Wakefield Crowbar",
+      "city": "Houston",
+      "level": "All levels",
+      "price": "$10",
+      "starts_at": "2026-12-05T01:30:00.000Z",
+      "ends_at": "2026-12-05T05:00:00.000Z",
+      "signup_url": "https://reclub.co/m/IWYXTS",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Cultural Diversity Volleyball Social.",
+      "canceled": false,
+      "verified_at": "2026-12-02",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 40
+      },
+      "venue_id": "src-wakefield-crowbar",
       "status": "scheduled",
       "previous_starts_at": null
     },
@@ -189,7 +217,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by The Volleyball Hangout.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -217,7 +245,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by T4 Late Nights, every Friday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -245,7 +273,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by Cultural Diversity Volleyball Social.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -273,7 +301,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by The Volleyball Hangout, every Saturday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -301,7 +329,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by The Volleyball Hangout, every Saturday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -329,7 +357,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by Houston Vball, every Saturday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -357,7 +385,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by Houston Vball, every Sunday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -385,7 +413,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by HTX - Social, every Monday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -413,7 +441,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by Cultural Diversity Volleyball Social.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -441,7 +469,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by The Volleyball Hangout, every Monday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -469,7 +497,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by Houston Vball, every Monday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -497,7 +525,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by HTX - Social, every Tuesday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -525,7 +553,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by T4 Late Nights, every Friday.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -553,7 +581,7 @@
       "signup_label": "Sign up on Reclub",
       "note": "Hosted by Cultural Diversity Volleyball Social.",
       "canceled": false,
-      "verified_at": "2026-12-01",
+      "verified_at": "2026-12-02",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
