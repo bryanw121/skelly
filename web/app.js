@@ -629,7 +629,7 @@ function renderVenueCalendars() {
 function renderCalendarModes() {
   const supportsBooking = ['volleyball', 'pickleball'].includes(state.sport);
   $('calendarModes').hidden = !supportsBooking;
-  drawModes($('calendarModes'), supportsBooking ? [['openplay', 'Open play'], ['booking', 'Courts'], ['leagues', 'Leagues']].map(([id, label]) => ({ id, label, on: state.view === id || (id === 'leagues' && state.view === 'tournaments') })) : []);
+  drawModes($('calendarModes'), supportsBooking ? [['openplay', 'Open play'], ['booking', 'Court bookings'], ['leagues', 'Leagues']].map(([id, label]) => ({ id, label, on: state.view === id || (id === 'leagues' && state.view === 'tournaments') })) : []);
   drawModes($('programKinds'), PROGRAM_VIEWS[state.view] ? [['leagues', 'Leagues'], ['tournaments', 'Tournaments']].map(([id, label]) => ({ id, label, on: state.view === id })) : []);
   // Booking puts the live court chart first; open play puts the list first (styles.css orders them).
   document.body.classList.toggle('view-booking', state.view === 'booking');
@@ -1379,8 +1379,8 @@ function showPick() { if (!map.showPick()) renderMap(); }
 async function renderMap() {
   // Events with nothing to pin here (a region without a feed yet) have no map.
   const noEvents = state.section === 'events' && !(regionEvents() ?? []).some((e) => Number.isFinite(e.lat));
-  // A computer shows Events as the list beside the map (#249); the Map tab is the map alone.
-  const split = state.section === 'events' && state.layout !== 'map' && matchMedia('(min-width: 1000px)').matches;
+  // A computer shows the list beside the map on Events and Sports alike (#249, #280); the Map tab is the map alone.
+  const split = state.layout !== 'map' && matchMedia('(min-width: 1000px)').matches;
   const on = (state.layout === 'map' || split) && mapReady() && !noEvents && (state.section === 'events' || !PROGRAM_VIEWS[state.view]);
   $('mapCard').hidden = !on;
   document.body.classList.toggle('split', on && split);
@@ -1390,8 +1390,8 @@ async function renderMap() {
   // In the events map the list (cards, pager) steps aside for the map, as the sessions list does
   // in the sports map. Its filter chips (kind, When, Near me) sit above the map and stay.
   if (state.section === 'events') $('eventsPanel').hidden = on && !split;
-  // The map replaces the day's chart and lists; the free-courts and sources cards stay.
-  for (const id of ['glance', 'sessionsPanel', 'bookingCalendarsCard', 'venueCalendarsCard']) if (on) $(id).hidden = true;
+  // The map replaces the day's chart and lists (beside the map, only the chart); the free-courts and sources cards stay.
+  for (const id of ['glance', 'sessionsPanel', 'bookingCalendarsCard', 'venueCalendarsCard']) if (on && (!split || id === 'glance')) $(id).hidden = true;
   if (!on) return;
   const iso = WEEK[state.di];
   const places = state.section === 'events' ? eventPlaces(home.shown(), NOW.iso) : mapPlaces(iso);

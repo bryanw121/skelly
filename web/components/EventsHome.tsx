@@ -6,6 +6,7 @@ import { useState } from 'preact/hooks';
 import type { Market, SkellyEvent } from '../types';
 import { EventVisual } from './EventCard';
 import { Icon, ICON } from './Icons';
+import { Rail } from './Rail';
 import { eventIcon } from '../search.js';
 import { eventKind } from '../events-ui.js';
 import { kicker, rowMeta, tileWhen, fmtMi } from '../home.js';
@@ -140,7 +141,7 @@ export function EventsHome(p: HomeProps) {
             <h2 id="hmNowH">{p.near ? 'On now near you' : 'On now'}</h2>
             {p.railTotal > p.rail.length || p.when !== 'today' ? <button type="button" class="linkish hm-seeall" onClick={() => p.act.when('now')}>See all {p.railTotal}</button> : null}
           </div>
-          <div class="hm-rail">{p.rail.map((ev) => <Tile key={ev.id} ev={ev} p={p} />)}</div>
+          <Rail label={p.near ? 'On now near you' : 'On now'}>{p.rail.map((ev) => <Tile key={ev.id} ev={ev} p={p} />)}</Rail>
         </section>
       ) : null}
       <div class="hm-chips" role="group" aria-label="When">

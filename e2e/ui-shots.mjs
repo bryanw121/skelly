@@ -1,5 +1,5 @@
 // The phone and computer screenshots every UI pull request gets (#259, ui-shots.yml): Events,
-// Sports (Open play, Courts, Leagues, and scrolled), Map and Saved, light and dark, on the real
+// Sports (Open play, Court bookings, Leagues, and scrolled), Map and Saved, light and dark, on the real
 // published data, so the review looks at what people will see. Also measures what the Nov 29
 // feedback was about and prints a table (docs/ui-checklist.md has the rest of the list).
 //

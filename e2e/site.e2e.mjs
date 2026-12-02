@@ -710,8 +710,10 @@ test('site: Map view: one pin per place with the first session\'s time, tap for 
   await page.reload();
   await page.locator('#map .pin').first().waitFor();
   assert.equal(await page.locator('#mapCard').isVisible(), true);
+  // On a computer the list comes back beside the map (#280), as on Events.
   await goTab('sports');
-  assert.equal(await page.locator('#mapCard').isHidden(), true);
+  assert.equal(await page.evaluate(() => document.body.classList.contains('split')), true);
+  assert.equal(await page.locator('#bookingCalendarsCard').isVisible(), true);
   assert.equal(new URL(page.url()).searchParams.get('layout'), null);
 });
 
@@ -1519,7 +1521,7 @@ test('site: Sports (#249): the sports are chips with icons; picking one loads it
   assert.equal(await tabOn(), 'sports');
   assert.deepEqual(await page.locator('#sportsOpts [data-sport]').allTextContents(), ['Volleyball', 'Pickleball', 'Ice skating']);
   assert.equal(await page.locator('#sportsOpts [data-sport] svg').count(), 3);
-  assert.deepEqual(await page.locator('#calendarModes .seg-btn').allTextContents(), ['Open play', 'Courts', 'Leagues']);
+  assert.deepEqual(await page.locator('#calendarModes .seg-btn').allTextContents(), ['Open play', 'Court bookings', 'Leagues']);
   await pickSport('ice_skating');
   await page.locator('#list .row').first().waitFor({ state: 'attached' });
   assert.deepEqual(await page.locator('#list .row .title').allTextContents(), ['Public Skating', 'Evening Session', 'Holiday Rink', 'Adult Skate']);
@@ -2516,5 +2518,32 @@ test('site: left on, "Use my location" resumes on the next visit only where the 
   await page.locator('#placeBtn').waitFor();
   await page.waitForTimeout(1500);
   assert.notEqual(await page.locator('#nearest').getAttribute('aria-pressed'), 'true');
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: one way around (#280): Sports sits beside the map on a computer like Events; the On now row has ‹ › and a wheel', async () => {
+  // Eight things on now, more than fit beside the map.
+  const many = { ...EVENTS, events: Array.from({ length: 8 }, (_, i) => ({ ...EVENTS.events[2], id: `evt-now-${i}`, title: `Pop-up ${i + 1}`, lat: 30.24 + i / 100 })) };
+  await open({ events: many, maps: MAPS_AUSTIN, index: AUSTIN_ONLY, regions: { austin: austinSched() }, url: '/?view=events', waitFor: EV_WAIT });
+  await page.waitForFunction(() => document.body.classList.contains('split'));
+  const rail = page.locator('#events .hm-rail');
+  const next = page.locator('#events .rail-arr.next'), prev = page.locator('#events .rail-arr.prev');
+  assert.equal(await next.isVisible(), true);
+  assert.equal(await prev.isVisible(), false, 'nothing to go back to at the start');
+  await next.click();
+  await page.waitForFunction(() => document.querySelector('#events .hm-rail').scrollLeft > 100);
+  await prev.waitFor();
+  // A vertical wheel over the row moves it sideways.
+  const before = await rail.evaluate((el) => el.scrollLeft);
+  await rail.hover();
+  await page.mouse.wheel(0, 200);
+  await page.waitForFunction((b) => document.querySelector('#events .hm-rail').scrollLeft !== b, before);
+  // Sports: the same split, the list on the left and the map on the right.
+  await goTab('sports');
+  await page.locator('#list .row').first().waitFor({ state: 'attached' });
+  assert.equal(await page.evaluate(() => document.body.classList.contains('split')), true);
+  assert.equal(await page.locator('#mapCard').isVisible(), true);
+  const [list, map] = await Promise.all([page.locator('#sessionsPanel').boundingBox(), page.locator('#mapCard').boundingBox()]);
+  assert.ok(list.x + list.width <= map.x, 'the list is left of the map');
   assert.deepEqual(pageErrors, []);
 });
