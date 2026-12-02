@@ -316,8 +316,8 @@ const search = createSearch({ st: state, hasSchedule: () => !!schedule, sportLab
 const headFold = createHeadFold({ st: state, programView: () => !!PROGRAM_VIEWS[state.view], resizeMap: () => map.resize(), win: () => (state.win ? windowLabel(state.win) : ''),
   day: () => (state.wk ? 'This weekend' : state.di === 0 ? 'Today' : state.di === 1 ? 'Tomorrow' : `${DAYS[dowOf(WEEK[state.di])]} ${+WEEK[state.di].slice(8)}`),
   tab: () => (state.tab !== 'all' ? tabsOf(state.sport)[state.tab]?.label ?? '' : '') });
-const sportsWhen = createSportsWhen({ st: state, week: () => WEEK, sessions: (iso) => (state.view === 'booking' ? null : sessionsOn(iso).filter((x) => !hidden(x.f)).map((x) => ({ c: tabOf(x).c }))),
-  dayName: (iso, long) => (long ? DAY_LONG : DAYS)[dowOf(iso)], timeOn: () => !!state.win,
+const sportsWhen = createSportsWhen({ st: state, week: () => WEEK, count: (iso) => (state.view === 'booking' ? 0 : sessionsOn(iso).filter((x) => !hidden(x.f)).length), changed: () => { mapPick = null; save(); render(); },
+  dayName: (iso) => fmtDate(iso, { weekday: 'short', month: 'short', day: 'numeric' }), timeOn: () => !!state.win,
   level: () => ({ off: !SPORTS[state.sport].by || !!(SPORTS[state.sport].filter && state.view === 'booking'), on: state.tab !== 'all' && !!tabsOf(state.sport)[state.tab] }) });
 const shell = createShell({ st: state, region: () => region, regions: () => index?.regions ?? [], here: () => here, saved: () => home?.savedCount() ?? 0, mapReady: () => mapReady(),
   pick: (id) => { userPickedRegion = true; chooseRegion(id); }, changed: () => { mapPick = null; save(); render(); } });
@@ -1586,13 +1586,13 @@ document.addEventListener('click', async (e) => {
   if (t.dataset.view && t.dataset.view !== state.view) state.host = 'all'; // each tab starts with every host
   if (t.dataset.tab) { state.tab = t.dataset.tab; save(); }
   if (t.dataset.view) { state.view = t.dataset.view; state.section = 'sports'; save(); }
-  if (t.dataset.di) { state.di = +t.dataset.di; state.wk = t.dataset.wk === '1'; }
+  if (t.dataset.di) { state.di = +t.dataset.di; state.wk = false; }
   // A choice in a sheet applies at once and closes it; focus returns to the chip that opened it.
   const inSheet = t.closest('dialog.sheet'); // asked before the redraw detaches t
   if (inSheet) closeSheets();
   render();
   // The control just used was redrawn; keep keyboard focus on its new copy (a sheet returns it to its chip).
-  if (!inSheet) (t.dataset.view ? document.querySelector(`#calendarModes [data-view="${t.dataset.view}"]`) : t.dataset.host ? document.querySelector(`#hosts [data-host="${CSS.escape(t.dataset.host)}"]`) : t.dataset.di ? document.querySelector(`#spWhen [data-di="${t.dataset.di}"]${t.dataset.wk ? '[data-wk]' : ':not([data-wk])'}`) : null)?.focus();
+  if (!inSheet) (t.dataset.view ? document.querySelector(`#calendarModes [data-view="${t.dataset.view}"]`) : t.dataset.host ? document.querySelector(`#hosts [data-host="${CSS.escape(t.dataset.host)}"]`) : t.dataset.di ? document.querySelector(`#spWhen [data-di="${t.dataset.di}"]`) ?? document.querySelector('#spWhen [data-daypick]') : null)?.focus();
 });
 $('showAll').checked = state.showAll;
 // The place button opens Where?

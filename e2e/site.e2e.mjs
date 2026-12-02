@@ -183,12 +183,21 @@ async function pick(k) {
   await tab(k).click();
   await page.locator('#spFiltersSheet').waitFor({ state: 'hidden' });
 }
-/** Sports' day (#280): Today and Tomorrow are chips; any other day is in the Filters sheet. */
+/** 📅 on Events or Sports: open the calendar and tap a quick pick ('today', 'weekend', 'all') or a date. */
+async function pickWhen(scope, v) {
+  await page.locator(`${scope} [data-daypick]`).click();
+  const s = page.locator('#dayPickSheet');
+  await s.locator('.dp-grid').waitFor();
+  await (/^\d/.test(v) ? s.locator(`[data-dp="${v}"]`) : s.locator(`[data-dpq="${v}"]`)).click();
+  await s.waitFor({ state: 'hidden' });
+}
+/** Sports' day: Today is a chip; any other day of the week is in the 📅 calendar (its di-th open day). */
 async function pickDay(di) {
-  if (di <= 1) { await page.locator(`#spWhen [data-di="${di}"]:not([data-wk]):not([data-clear])`).click(); return; }
-  await page.locator('#spFiltersBtn').click();
-  await page.locator(`#days [data-di="${di}"]`).click();
-  await page.locator('#spFiltersSheet').waitFor({ state: 'hidden' });
+  if (di === 0) { await page.locator('#spWhen [data-di="0"]').click(); return; }
+  await page.locator('#spWhen [data-daypick]').click();
+  const s = page.locator('#dayPickSheet');
+  await s.locator('.dp-day:not(:disabled)').nth(di).click();
+  await s.waitFor({ state: 'hidden' });
 }
 /** Whether the Filters sheet offers a level / court type here. */
 const levelOffered = () => page.evaluate(() => !document.getElementById('levelPart').hidden);
@@ -846,14 +855,14 @@ test('site: late in the day, "Nothing else today" leads to tomorrow, and the end
   const empty = page.locator('#list .empty', { hasText: 'Nothing else today.' });
   assert.equal(await empty.isVisible(), true);
   await page.locator('#list details.earlier > summary').click();
-  await pickDay(1); // keyboard focus follows the redrawn chip
-  assert.equal(await page.evaluate(() => document.activeElement.dataset.di), '1');
+  await pickDay(1); // keyboard focus goes back to the 📅 chip
+  assert.equal(await page.evaluate(() => document.activeElement.hasAttribute('data-daypick')), true);
   await pickDay(0);
   assert.equal(await page.locator('#list details.earlier').getAttribute('open'), '', 'still open after a redraw');
   await empty.locator('button').focus();
   await page.keyboard.press('Enter');
   assert.match(await page.locator('#dayTitle').textContent(), /^Tomorrow/);
-  assert.equal(await page.evaluate(() => document.activeElement.closest('#spWhen') && document.activeElement.dataset.di), '1', 'focus lands on the day');
+  assert.equal(await page.evaluate(() => !!document.activeElement.closest('#spWhen [data-daypick]')), true, 'focus lands on the 📅 chip, which says Tomorrow');
 });
 
 test('site: no Map button without a map for the region', async () => {
@@ -888,24 +897,27 @@ test('site: on the night clocks go back, 7:30pm CST is still Sunday Nov 1 in Aus
   assert.ok((await titles()).includes('Sunday Sand Social')); // weekly, 7–10pm: still on
 });
 
-test('site: the day picker switches to other days of the week', async () => {
+test('site: the 📅 calendar switches to other days of the week; days past it are greyed out', async () => {
   await open();
-  const days = page.locator('#days .day');
-  assert.equal(await days.count(), 7);
-  assert.deepEqual(await page.locator('#days .day .dn').allTextContents(), ['Today', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
-  assert.equal(await days.nth(1).getAttribute('aria-label'), 'Monday 26, 2 sessions');
+  await page.locator('#spWhen [data-daypick]').click();
+  await page.locator('#dayPickSheet .dp-grid').waitFor();
+  const days = page.locator('#dayPickSheet .dp-day:not(:disabled)');
+  assert.equal(await days.count(), 7, 'Sports offers the week its schedules cover');
+  assert.equal(await days.nth(1).getAttribute('aria-label'), 'Monday, October 26');
+  assert.equal(await days.nth(2).getAttribute('aria-label'), 'Tuesday, October 27, nothing listed');
+  await page.keyboard.press('Escape');
 
   await pickDay(1);
-  assert.equal(await page.locator('#spWhen [data-di="1"]').getAttribute('aria-pressed'), 'true');
-  assert.equal(await days.nth(1).getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#spWhen [data-daypick]').textContent(), 'Tomorrow');
+  assert.equal(await page.locator('#spWhen [data-daypick]').getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('#dayTitle').textContent(), 'Tomorrow · Monday, Oct 26');
   assert.deepEqual(await titles(), ['Monday Night Training', 'ACES Monday Open Play']);
   assert.equal(await page.locator('#list .now').count(), 0, 'no "Now" marker on other days');
   assert.match(await page.locator('#calTitle').textContent(), /Open-play calendar · Mon, Oct 26/);
 
   await pickDay(2);
-  // A day past tomorrow shows as its own chip, which goes back to today.
-  assert.equal(await page.locator('#spWhen .hm-chip[aria-pressed="true"]').textContent(), 'Tue 27 ✕');
+  // The 📅 chip says which day; Today goes back.
+  assert.equal(await page.locator('#spWhen .hm-chip[aria-pressed="true"]').textContent(), 'Tue, Oct 27');
   assert.equal(await rows().count(), 0);
   assert.match(await page.locator('#list .empty').textContent(), /^No confirmed sessions\./);
 });
@@ -1005,7 +1017,7 @@ test('site: "Book a court" opens the venue calendar on the day being viewed', as
   const book = () => page.locator('#cal .g-venue', { hasText: 'Roots · Treehouse Gym' }).locator('a.v-book');
   assert.equal(await book().getAttribute('href'), `https://treehousegym.skedda.com/booking?viewdate=${TODAY}`);
   await pickDay(2);
-  const later = await page.locator('#days .day').nth(2).getAttribute('data-iso').catch(() => null);
+  const later = new URL(page.url()).searchParams.get('day');
   const href = await book().getAttribute('href');
   assert.match(href, /^https:\/\/treehousegym\.skedda\.com\/booking\?viewdate=\d{4}-\d{2}-\d{2}$/);
   assert.notEqual(href, `https://treehousegym.skedda.com/booking?viewdate=${TODAY}`);
@@ -1118,7 +1130,7 @@ test('site: booking and sign-up links open on the chosen day where the site supp
     signup: { url: 'https://apps.daysmartrecreation.com/dash/x/#/online/rink/calendar?location=1' } }];
   await open({ schedule, url: '/?sport=pickleball' });
   await pickDay(2);
-  const day = await page.locator('#days .day').nth(2).getAttribute('data-iso');
+  const day = new URL(page.url()).searchParams.get('day');
   assert.equal(await (await detail('Drop-in')).locator('a.signup').getAttribute('href'), `https://apps.daysmartrecreation.com/dash/x/#/online/rink/calendar?location=1&start=${day}&end=${day}`);
   await closeDetail();
   await page.locator('[data-view="booking"]').click();
@@ -1437,8 +1449,9 @@ test('site: Events is the front page (#249): On now in tiles, today\'s rows, the
   assert.deepEqual(await page.locator('#events .hm-next-btn').allTextContents(), ['Tomorrow · Mon, Oct 26 · 2 events →', 'Everything coming up →']);
   assert.equal(await page.locator('#asof').textContent(), '12 events · checked Sun, Oct 25');
   // Tomorrow: its rows, each with its hours, place and when a run ends.
-  await page.locator('#events .hm-chip[data-when="tomorrow"]').click();
+  await pickWhen('#events', '2026-10-26');
   assert.equal(new URL(page.url()).searchParams.get('when'), 'tomorrow');
+  assert.equal(await page.locator('#events [data-daypick]').textContent(), 'Tomorrow');
   assert.deepEqual(await dayHeads(), ['Tomorrow · Mon, Oct 26']);
   assert.deepEqual(await rowTitles(), ['Autumn Market', 'Matcha Cart']);
   assert.equal(await page.locator('#events .hm-row', { hasText: 'Autumn Market' }).locator('.hm-m').textContent(), '10 AM–6 PM · Zilker Park · through Fri, Oct 30');
@@ -1448,11 +1461,11 @@ test('site: Events is the front page (#249): On now in tiles, today\'s rows, the
   assert.equal(new URL(page.url()).searchParams.get('when'), 'all');
   assert.equal(await page.locator('#events .hm-row').count(), 12);
   assert.deepEqual((await dayHeads()).slice(0, 3), ['Today · Sun, Oct 25', 'Wed, Oct 28', 'Sun, Nov 1']);
-  // The ✕ on the chip goes back to Today.
-  await page.locator('#events .hm-chip[data-when="all"]').click();
+  // Today goes back to today.
+  await page.locator('#events .hm-chip[data-when="today"]').click();
   assert.equal(new URL(page.url()).searchParams.has('when'), false);
   // See all (On now) lists what's on as rows.
-  await page.locator('#events .hm-chip[data-when="tomorrow"]').click();
+  await pickWhen('#events', '2026-10-26');
   await page.locator('#events .hm-seeall').click();
   assert.deepEqual(await rowTitles(), ['Autumn Market', 'Matcha Cart', 'Sunday Pop-up']);
   assert.deepEqual(pageErrors, []);
@@ -1505,19 +1518,19 @@ test('site: Filters (#249): what, when, free only; how far once the location is 
   assert.equal(await page.locator('#events .hm-narrow').textContent(), 'Pop-ups · free · Clear');
   const u = new URL(page.url());
   assert.deepEqual([u.searchParams.getAll('what'), u.searchParams.get('free')], [['popups'], '1']);
-  // When in the sheet: Today.
+  // Clear all, back on Today.
   await page.locator('#filtersBtn').click();
   await sheet.locator('.fs-clear').click();
-  await sheet.locator('[data-fwhen="today"]').click();
-  assert.equal(await sheet.locator('.fs-go').textContent(), 'Show 3 events');
   await page.keyboard.press('Escape');
+  await page.locator('#events .hm-chip[data-when="today"]').click();
+  assert.equal(await page.locator('#events .hm-chip[data-when="today"]').getAttribute('aria-pressed'), 'true');
   // Old links: ?cat=asian-inspired (a theme), ?type=popup, ?weekend=1.
   await open({ events: EVENTS, url: '/?view=events&cat=asian-inspired&when=all', waitFor: EV_WAIT });
   assert.deepEqual(await rowTitles(), ['Matcha Cart', 'Ramen Pop-up', 'Night Market Finale']);
   await open({ events: EVENTS, url: '/?view=events&type=popup&when=all', waitFor: EV_WAIT });
   assert.deepEqual(await rowTitles(), ['Matcha Cart', 'Sunday Pop-up', 'Night Market', 'Vintage Market']);
   await open({ events: EVENTS, url: '/?view=events&weekend=1', waitFor: EV_WAIT });
-  assert.equal(await page.locator('#events .hm-chip[data-when="weekend"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#events [data-daypick]').textContent(), 'This weekend');
   // With the location: how far, nearest first, and "near you".
   await open({ events: EVENTS, url: '/?view=events&when=all', waitFor: EV_WAIT, geolocation: { latitude: 30.2672, longitude: -97.7431 } });
   await locate();
@@ -1851,9 +1864,9 @@ test('site: Events on a phone (#249): one-line header, the sections bar at the b
 
 test('site: an old Events link with a day and a time of day still narrows the list, and Clear puts it back', async () => {
   await open({ events: EVENTS, url: '/?view=events&on=2026-10-28&from=17:00&to=24:00', waitFor: EV_WAIT });
-  const chip = page.locator('#events .hm-chip[data-when="2026-10-28"]');
+  const chip = page.locator('#events [data-daypick]');
   assert.equal(await chip.getAttribute('aria-pressed'), 'true');
-  assert.equal(await chip.textContent(), 'Wed, Oct 28 ✕');
+  assert.equal(await chip.textContent(), 'Wed, Oct 28');
   const evening = await rowTitles();
   assert.ok(evening.includes('Night Market'), 'the 5pm market is on that evening');
   assert.match(await page.locator('#events .hm-narrow').textContent(), /Evening · Clear$/);
@@ -1981,12 +1994,12 @@ test('site: links carry what is on screen: the view, the day, the open place and
   assert.equal(new URL(page.url()).searchParams.get('view'), 'openplay', 'open play is named: a bare link opens Events');
   const link = page.url();
   await open({ schedule: SCHEDULE, url: new URL(link).pathname + new URL(link).search, clock: new Date('2026-10-25T12:00:00Z') });
-  assert.equal(await page.locator('#days [data-di="2"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#spWhen [data-daypick]').textContent(), 'Tue, Oct 27');
   // This weekend is a link too, and shows Saturday and Sunday (#280).
-  await page.locator('#spWhen [data-wk]').click();
+  await pickWhen('#spWhen', 'weekend');
   assert.equal(new URL(page.url()).searchParams.get('day'), 'weekend');
   await open({ schedule: SCHEDULE, url: '/?view=openplay&day=weekend', clock: new Date('2026-10-25T12:00:00Z') });
-  assert.equal(await page.locator('#spWhen [data-wk]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#spWhen [data-daypick]').textContent(), 'This weekend');
   // Events: an open event names it in the address; the link opens on it.
   await open({ events: EVENTS, url: '/', waitFor: EV_WAIT });
   const tile = page.locator('#events .hm-tile', { hasText: 'Autumn Market' });
@@ -2092,7 +2105,7 @@ test('site: Add to calendar on something that runs for days asks which day and t
   await page.keyboard.press('Escape');
   // A single-day event has nothing to ask.
   await page.locator('#eventSheet .es-x').click();
-  await page.locator('#events .hm-chip[data-when="weekend"]').click();
+  await pickWhen('#events', 'weekend');
   await page.locator('#events .hm-next-btn', { hasText: 'Everything coming up' }).click();
   await page.locator('#events .hm-row', { hasText: 'Night Market' }).first().locator('.hm-open').click();
   await page.locator('#eventSheet [data-cal]').click();
@@ -2418,7 +2431,7 @@ test('site: Map has a way back: ☰ List and Back return to the same list, day a
     await page.locator('#mapList').click();
     assert.equal(page.url(), listUrl, '☰ List: same list, same day');
     assert.equal(await tabOn(), 'sports');
-    assert.equal(await page.locator('#days [data-di="2"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#spWhen [data-daypick]').getAttribute('aria-pressed'), 'true');
     await goTab('map');
     await page.goBack();
     assert.equal(page.url(), listUrl, 'Back: same list');
@@ -2608,15 +2621,15 @@ test('site: one way around (#280): Sports sits beside the map on a computer like
   assert.deepEqual(pageErrors, []);
 });
 
-test('site: Sports\' When chips (#280): This weekend lists Saturday then Sunday; the map pins both days', async () => {
+test('site: Sports\' When (#280): Today and a 📅 calendar; This weekend lists Saturday then Sunday; the map pins both days', async () => {
   // Wed Oct 28: the weekend is Sat 31 and Sun Nov 1.
   const at = (id, date, venueId) => ({ ...SESSIONS[1], id, title: `Sand ${id}`, date, venueId, start: '10:00', end: '12:00' });
   const sched = austinSched();
   sched.venues = [{ id: 'a', name: 'Court A', city: 'Austin', lat: 30.3, lng: -97.7 }, { id: 'b', name: 'Court B', city: 'Austin', lat: 30.35, lng: -97.75 }];
   sched.sessions = [at('wed', '2026-10-28', 'a'), at('sat', '2026-10-31', 'a'), at('sun', '2026-11-01', 'b')];
   await open({ index: AUSTIN_ONLY, regions: { austin: sched }, maps: MAPS_AUSTIN, url: '/?view=openplay', clock: new Date('2026-10-28T17:00:00Z') });
-  assert.deepEqual(await page.locator('#spWhen .hm-chip').allTextContents(), ['Today', 'Tomorrow', 'This weekend', 'Filters']);
-  await page.locator('#spWhen [data-wk]').click();
+  assert.deepEqual(await page.locator('#spWhen .hm-chip').allTextContents(), ['Today', 'Pick a day', 'Filters']);
+  await pickWhen('#spWhen', 'weekend');
   assert.match(await page.locator('#dayTitle').textContent(), /^Saturday, Oct 31/);
   assert.match(await page.locator('#dayTitle2').textContent(), /^Sunday, Nov 1/);
   assert.deepEqual(await titles(), ['Sand sat']);
@@ -2628,5 +2641,19 @@ test('site: Sports\' When chips (#280): This weekend lists Saturday then Sunday;
   await pickDay(0);
   assert.equal(await page.locator('#day2').isHidden(), true);
   assert.deepEqual(await titles(), ['Sand wed']);
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: with 📍 on, the blue dot is on the map and in sight: phone Map, Events map and beside the list on a computer', async () => {
+  for (const [vp, url] of [[{ width: 390, height: 844 }, '/?view=openplay&layout=map'], [{ width: 390, height: 844 }, '/?view=events&layout=map'], [{ width: 1280, height: 800 }, '/?view=openplay'], [{ width: 1280, height: 800 }, '/?view=events']]) {
+    await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url, waitFor: '#tabBar .tb, #topNav .tb', geolocation: { latitude: 30.27, longitude: -97.75 } });
+    await page.setViewportSize(vp);
+    await locate();
+    const dot = page.locator('#map .you');
+    await dot.waitFor();
+    const [d, m] = await Promise.all([dot.boundingBox(), page.locator('#map').boundingBox()]);
+    assert.ok(d.x >= m.x && d.x + d.width <= m.x + m.width && d.y >= m.y && d.y + d.height <= m.y + m.height, `${url} at ${vp.width}px: the dot is inside the map`);
+    assert.equal(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('.you, .maplibregl-marker') != null, { x: d.x + d.width / 2, y: d.y + d.height / 2 }), true, `${url} at ${vp.width}px: nothing covers it`);
+  }
   assert.deepEqual(pageErrors, []);
 });

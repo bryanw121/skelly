@@ -1,4 +1,4 @@
-// The site's smaller controls, drawn live by Preact: the Sports day strip, the level or court-type
+// The site's smaller controls, drawn live by Preact: the level or court-type
 // options, the mode switch (Open play, Court bookings, Leagues, Tournaments), the sport picker, the
 // Level and Time buttons, the host chips over leagues and tournaments, the search's topic chips,
 // the count line over the Events list, and the Map / List button. app.js decides what each shows and
@@ -10,14 +10,6 @@ import { EVENT_ICONS } from '../search.js';
 import { Icon, ICON } from './Icons';
 
 const draw = (el: HTMLElement, node: ComponentChildren) => mount(<>{node}</>, el);
-
-export type DayView = { i: number; iso: string; name: string; date: number; label: string; on: boolean; pips: string[] };
-export const drawDays = (el: HTMLElement, days: DayView[]) => draw(el, days.map((d) => (
-  <button key={d.iso} class="day" aria-pressed={d.on} data-di={d.i} data-iso={d.iso} aria-label={d.label}>
-    <span class="dn">{d.name}</span><span class="dd">{d.date}</span>
-    <span class="pips">{d.pips.map((c) => <span class="pip" style={`background:${c}`} />)}</span>
-  </button>
-)));
 
 export type LevelOpt = { id: string; label: string; color: string | null; desc: string | null; n: number; counting: boolean; on: boolean };
 export const drawLevelOptions = (el: HTMLElement, opts: LevelOpt[]) => draw(el, opts.map((o) => (

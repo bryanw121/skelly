@@ -17,6 +17,8 @@ export type HomeActions = {
   open: (ev: Ev) => void;
   save: (ev: Ev) => void;
   when: (w: string) => void;
+  /** The 📅 chip: the calendar sheet. */
+  pickDay: (opener: HTMLElement) => void;
   filters: (opener: HTMLElement) => void;
   clear: () => void;
 };
@@ -30,6 +32,7 @@ export type HomeProps =
     when: string; // normalWhen's
     near: boolean; // distances are known: lists are nearest first
     railTotal: number;
+    whenLabel: string; // "Sat, Dec 5", "This weekend": what the 📅 chip says once a day is picked
     rail: Ev[];
     sections: Section[];
     filtersOn: number; // how many filters are set (the chip's count)
@@ -118,7 +121,14 @@ function Rows({ s, p }: { s: Section; p: Extract<HomeProps, { status: 'list' }> 
   );
 }
 
-const CHIPS: [string, string][] = [['today', 'Today'], ['tomorrow', 'Tomorrow'], ['weekend', 'This weekend']];
+/** 📅: a calendar to pick any day (#280 follow-up); once one is picked it says which, pressed. */
+export function DayChip({ label, onClick }: { label: string; onClick: (e: { currentTarget: HTMLElement }) => void }) {
+  return (
+    <button type="button" class="hm-chip hm-daypick" aria-pressed={!!label} aria-haspopup="dialog" aria-label={label ? `${label}. Pick another day` : 'Pick a day'} data-daypick onClick={(e) => onClick(e as unknown as { currentTarget: HTMLElement })}>
+      <Icon d={ICON.calendar} size={16} sw={2.2} />{label ? <span>{label}</span> : <span class="hm-day-l">Pick a day</span>}
+    </button>
+  );
+}
 
 export function EventsHome(p: HomeProps) {
   if (p.status === 'loading') return <p class="loading">Loading events…</p>;
@@ -132,7 +142,6 @@ export function EventsHome(p: HomeProps) {
       </div>
     );
   }
-  const dated = /^\d{4}-\d{2}-\d{2}$/.test(p.when);
   return (
     <>
       {p.rail.length && p.when !== 'now' ? (
@@ -145,8 +154,8 @@ export function EventsHome(p: HomeProps) {
         </section>
       ) : null}
       <div class="hm-chips" role="group" aria-label="When">
-        {CHIPS.map(([id, label]) => <button key={id} type="button" class="hm-chip" aria-pressed={p.when === id} data-when={id} onClick={() => p.act.when(p.when === id && id !== 'today' ? 'today' : id)}>{label}</button>)}
-        {dated || p.when === 'now' || p.when === 'all' ? <button type="button" class="hm-chip" aria-pressed="true" data-when={p.when} onClick={() => p.act.when('today')}>{p.when === 'now' ? 'On now' : p.when === 'all' ? 'Coming up' : p.sections[0]?.label ?? p.when} <span aria-hidden="true">✕</span></button> : null}
+        <button type="button" class="hm-chip" aria-pressed={p.when === 'today'} data-when="today" onClick={() => p.act.when('today')}>Today</button>
+        <DayChip label={p.when === 'today' ? '' : p.whenLabel} onClick={(e) => p.act.pickDay(e.currentTarget)} />
         <button type="button" class={`hm-chip hm-filt${p.filtersOn ? ' on' : ''}`} aria-haspopup="dialog" id="filtersBtn" onClick={(e) => p.act.filters(e.currentTarget)}>
           <Icon d={ICON.filters} size={16} sw={2.2} /><span class="hm-filt-l">Filters</span>{p.filtersOn ? <span class="hm-n">{p.filtersOn}</span> : null}
         </button>

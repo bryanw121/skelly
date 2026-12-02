@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+import { createServer } from 'node:http'; import { readFileSync, existsSync, statSync } from 'node:fs'; import { join, extname } from 'node:path';
+const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json'};
+const srv=createServer((q,r)=>{let f=join('dist',decodeURIComponent(new URL(q.url,'http://x').pathname));if(existsSync(f)&&statSync(f).isDirectory())f=join(f,'index.html');if(!existsSync(f)){r.statusCode=404;return r.end();}r.setHeader('content-type',T[extname(f)]??'application/octet-stream');r.end(readFileSync(f));}).listen(5199);
+const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+const ctx=await b.newContext({viewport:{width:390,height:844},geolocation:{latitude:30.40,longitude:-97.72},permissions:['geolocation']});
+const p=await ctx.newPage(); const logs=[]; p.on('pageerror',e=>logs.push(e.message)); p.on('console',m=>{if(m.type()==='error')logs.push(m.text())});
+await p.goto('http://localhost:5199/?view=openplay&layout=map'); await p.waitForTimeout(2500);
+await p.locator('#placeBtn').click(); await p.locator('#nearest').click(); await p.waitForTimeout(2500);
+console.log(await p.evaluate(()=>({you:document.querySelectorAll('.you').length, pins:document.querySelectorAll('#map .pin').length, cls:document.body.className, near:document.getElementById('nearest')?.getAttribute('aria-pressed'), map:!!window.__schelaggMap})), logs.slice(0,5));
+await p.screenshot({path:process.argv[2]});
+await b.close();srv.close();
