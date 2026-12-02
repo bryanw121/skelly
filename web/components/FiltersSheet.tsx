@@ -1,5 +1,5 @@
-// Filters (#249): everything that narrows Events in one sheet. What (any of them), When, How far
-// (once the location is known) and Free only. Each choice applies at once; Show N events closes it.
+// Filters (#249): what narrows Events in one sheet. What (any of them), How far (once the location
+// is known) and Free only; the day is the 📅 chip's calendar (components/DayPicker.tsx), as on Sports. Each choice applies at once; Show N events closes it.
 import { mount } from './mount';
 import { EVENT_ICONS } from '../search.js';
 import { Icon, ICON } from './Icons';
@@ -24,11 +24,9 @@ export type FiltersProps = {
   };
 };
 
-const WHEN: [string, string][] = [['today', 'Today'], ['tomorrow', 'Tomorrow'], ['weekend', 'This weekend'], ['all', 'Any day']];
 const FAR: [number | null, string][] = [[5, '5 mi'], [10, '10 mi'], [15, '15 mi'], [null, 'Any']];
 
 export function FiltersSheet(p: FiltersProps) {
-  const dated = /^\d{4}-\d{2}-\d{2}$/.test(p.when);
   return (
     <>
       <div class="sheet-head fs-head">
@@ -45,16 +43,6 @@ export function FiltersSheet(p: FiltersProps) {
               {w.label}
             </button>
           ))}
-        </div>
-      </div>
-      <div class="fs-sec">
-        <h3 class="fs-h">When</h3>
-        <div class="fs-row" role="group" aria-label="When">
-          {WHEN.map(([id, label]) => <button key={id} type="button" class="fs-opt" aria-pressed={p.when === id} data-fwhen={id} onClick={() => p.act.when(id)}>{label}</button>)}
-          <label class={`fs-opt fs-date${dated ? ' on' : ''}`}>
-            <span>{dated ? 'Date' : 'Pick a date'}</span>
-            <input type="date" min={p.today} value={dated ? p.when : ''} aria-label="Pick a date" onChange={(e) => { const v = (e.currentTarget as HTMLInputElement).value; if (v) p.act.when(v); }} />
-          </label>
         </div>
       </div>
       <div class="fs-sec">

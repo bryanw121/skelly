@@ -104,10 +104,10 @@ export function createHome(ctx: HomeCtx) {
     if (!events.length) { drawEventsHome(el, { status: 'away', regionName: ctx.regionName() }); return; }
     const v = view();
     const props: HomeProps = {
-      status: 'list', today: ctx.today(), when: when(), near: !!ctx.here(), railTotal: v.rail.total, rail: v.rail.events, sections: v.sections,
+      status: 'list', today: ctx.today(), when: when(), whenLabel: whenLabel(when(), ctx.today()), near: !!ctx.here(), railTotal: v.rail.total, rail: v.rail.events, sections: v.sections,
       filtersOn: filtersOn(), narrowed: narrowedLine(), next: nextLinks(narrowed()),
       markets: st.evWhat.includes('markets') && !st.evQ.trim() && !st.evTopic ? [...ctx.markets()].sort((a, b) => (milesOf(a) ?? 0) - (milesOf(b) ?? 0) || a.name.localeCompare(b.name)) : [], dataBase: ctx.dataBase, milesOf, saved: isSaved, href,
-      act: { open: (ev) => open(ev.id), save: saveEv, when: setWhen, filters: openFilters, clear },
+      act: { open: (ev) => open(ev.id), save: saveEv, when: setWhen, pickDay, filters: openFilters, clear },
     };
     drawEventsHome(el, props);
     if (openId) drawSheet();
@@ -156,6 +156,18 @@ export function createHome(ctx: HomeCtx) {
       await navigator.clipboard.writeText(url); shared = 'Link copied';
     } catch { shared = shared || ''; }
     drawSheet();
+  }
+
+  // ---------- 📅 Pick a day ----------
+  function pickDay(opener: HTMLElement) {
+    const list = narrowed(), today = ctx.today();
+    const last = list.reduce((m, e) => { const d = e.endDate ?? e.startDate; return d > m ? d : m; }, today);
+    void import('./components/DayPicker').then(({ openDayPicker }) => openDayPicker({
+      today, on: when(), last: last < addDays(today, 120) ? last : addDays(today, 120),
+      has: (iso) => list.some((e) => e.startDate <= iso && iso <= (e.endDate ?? e.startDate)),
+      quick: [{ id: 'weekend', label: 'This weekend' }, { id: 'all', label: 'Any day' }],
+      pick: setWhen,
+    }, opener));
   }
 
   // ---------- Filters ----------

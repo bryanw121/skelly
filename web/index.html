@@ -27,7 +27,7 @@
     <button type="button" id="filtersSummary" class="filters-summary" aria-expanded="false" aria-controls="filters" hidden></button>
     <div id="filters" class="filters">
       <div class="modes" role="group" aria-label="What to find" id="calendarModes"></div>
-      <!-- When, as on Events (#280): Today · Tomorrow · This weekend · Filters (web/sports-when.tsx). -->
+      <!-- When, as on Events (#280): Today · 📅 · Filters (web/sports-when.tsx). -->
       <div class="hm-chips sp-when" role="group" aria-label="When" id="spWhen"></div>
     </div>
   </div>
@@ -77,11 +77,12 @@
     <div class="opts" id="feedbackActs"><button type="submit" class="go-btn" id="feedbackSend">Send</button></div>
   </form>
 </dialog>
-<!-- Sports' Filters (#280), as Events': the day, the level or court type, and on open play the time of day. -->
+<!-- Sports' Filters (#280): the level or court type, and on open play the time of day. -->
+<!-- 📅 Pick a day, on Events and Sports (components/DayPicker.tsx). -->
+<dialog class="sheet" id="dayPickSheet" aria-labelledby="dayPickTitle"><div class="sheet-in" id="dayPickIn"></div></dialog>
 <dialog class="sheet" id="spFiltersSheet" aria-labelledby="spFiltersTitle">
   <div class="sheet-in">
     <div class="sheet-head"><h2 id="spFiltersTitle">Filters</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
-    <section id="dayPart"><h3 class="opt-h" id="dayPartTitle">Day</h3><div class="days" role="group" aria-labelledby="dayPartTitle" id="days"></div></section>
     <section id="levelPart"><h3 class="opt-h" id="levelSheetTitle">Level</h3><p class="note" id="levelNote"></p><div class="opts" role="group" aria-labelledby="levelSheetTitle" id="tabs"></div></section>
     <section id="timePart"><h3 class="opt-h">What time?</h3><div class="opts" id="whenOpts"></div></section>
   </div>
