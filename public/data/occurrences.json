@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-03T17:05:00.103Z",
+  "generatedAt": "2026-12-03T18:19:48.362Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -54,90 +54,6 @@
         "type": "Open play"
       },
       "venue_id": "austin-picklehaus",
-      "status": "scheduled",
-      "previous_starts_at": null
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a17009-ec90-7bbd-9715-11e9b4340cd8",
-      "session_id": "openplay-austin-pickle-ranch-01a17009-ec90-7bbd-9715-11e9b4340cd8",
-      "source_id": "austin-club-openplay",
-      "sport": "pickleball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "title": "Open Play: Level 1 / Level 2",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "level": null,
-      "price": "$12 / person (listed)",
-      "starts_at": "2026-12-03T14:00:00.000Z",
-      "ends_at": "2026-12-03T16:00:00.000Z",
-      "signup_url": "https://austinpickleranch.podplay.app/community/events/01a17009-ec90-7bbd-9715-11e9b4340cd8",
-      "signup_label": "Book with venue",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "canceled": false,
-      "verified_at": "2026-12-03",
-      "attributes": {
-        "surface": "unspecified",
-        "type": "Open play",
-        "scheduleBasis": "directory_listing"
-      },
-      "venue_id": "austin-pickle-ranch",
-      "status": "scheduled",
-      "previous_starts_at": null
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a17013-ae0d-7aad-9bd4-6972ae1b6815",
-      "session_id": "openplay-austin-pickle-ranch-01a17013-ae0d-7aad-9bd4-6972ae1b6815",
-      "source_id": "austin-club-openplay",
-      "sport": "pickleball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "title": "Open Play: Level 3",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "level": null,
-      "price": "$12 / person (listed)",
-      "starts_at": "2026-12-03T14:00:00.000Z",
-      "ends_at": "2026-12-03T16:00:00.000Z",
-      "signup_url": "https://austinpickleranch.podplay.app/community/events/01a17013-ae0d-7aad-9bd4-6972ae1b6815",
-      "signup_label": "Book with venue",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "canceled": false,
-      "verified_at": "2026-12-03",
-      "attributes": {
-        "surface": "unspecified",
-        "type": "Open play",
-        "scheduleBasis": "directory_listing"
-      },
-      "venue_id": "austin-pickle-ranch",
-      "status": "scheduled",
-      "previous_starts_at": null
-    },
-    {
-      "id": "openplay-eastside-paddle-club-01a18453-1db4-7aae-b250-747870548722",
-      "session_id": "openplay-eastside-paddle-club-01a18453-1db4-7aae-b250-747870548722",
-      "source_id": "austin-club-openplay",
-      "sport": "pickleball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "title": "8:00am Early Bird (Intermediate Open Play)",
-      "venue": "Eastside Paddle Club",
-      "city": "Austin",
-      "level": "Intermediate",
-      "price": "$12 / person (listed)",
-      "starts_at": "2026-12-03T14:00:00.000Z",
-      "ends_at": "2026-12-03T16:00:00.000Z",
-      "signup_url": "https://espc.podplay.app/community/events/01a18453-1db4-7aae-b250-747870548722",
-      "signup_label": "Book with venue",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "canceled": false,
-      "verified_at": "2026-12-03",
-      "attributes": {
-        "surface": "unspecified",
-        "type": "Open play",
-        "scheduleBasis": "directory_listing"
-      },
-      "venue_id": "austin-eastside-paddle",
       "status": "scheduled",
       "previous_starts_at": null
     },
@@ -457,7 +373,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-03T16:00:00.000Z",
       "ends_at": "2026-12-03T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/XMIGDZF15273421?resId=63838010",
@@ -468,6 +384,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -597,7 +514,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "2.00–2.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-03T18:00:00.000Z",
       "ends_at": "2026-12-03T20:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/C8TFJE715273788?resId=63838684",
@@ -608,6 +525,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -850,7 +768,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": null,
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-03T20:00:00.000Z",
       "ends_at": "2026-12-03T22:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/2GCK8P915273774?resId=63838782",
@@ -861,6 +779,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -1071,7 +990,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-03T22:00:00.000Z",
       "ends_at": "2026-12-04T00:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/K5PQ2F515273270?resId=64053061",
@@ -1082,6 +1001,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -1819,7 +1739,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-04T02:00:00.000Z",
       "ends_at": "2026-12-04T04:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/AQYRQXB1527378?resId=64054080",
@@ -1830,6 +1750,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -1887,7 +1808,7 @@
         "surface": "indoor",
         "type": "Open play",
         "capacity": 48,
-        "spotsLeft": 48,
+        "spotsLeft": 47,
         "classId": "rBBQrnRHVsM1jFWdIng4"
       },
       "venue_id": "volleyworld-georgetown",
@@ -2181,7 +2102,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-04T14:00:00.000Z",
       "ends_at": "2026-12-04T16:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/QEFI9AK15273925?resId=63839005",
@@ -2192,6 +2113,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -2545,7 +2467,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-04T16:00:00.000Z",
       "ends_at": "2026-12-04T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/AXHCDPQ15273571?resId=63839972",
@@ -2556,6 +2478,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -2684,7 +2607,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-04T18:00:00.000Z",
       "ends_at": "2026-12-04T20:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/AZAJCFH15273115?resId=63838105",
@@ -2695,6 +2618,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -3325,7 +3249,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "2.00–2.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-04T23:00:00.000Z",
       "ends_at": "2026-12-05T01:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/SEPHKI515273799?resId=63839198",
@@ -3336,6 +3260,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -3653,7 +3578,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-05T01:00:00.000Z",
       "ends_at": "2026-12-05T03:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/9D71W1315273381?resId=63838886",
@@ -3664,9 +3589,38 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "reclub-EU1WXN",
+      "session_id": "reclub-EU1WXN",
+      "source_id": "reclub",
+      "sport": "volleyball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "title": "Friday Open Gym",
+      "venue": "St. Francis School",
+      "city": "Austin",
+      "level": "All levels",
+      "price": "$12",
+      "starts_at": "2026-12-05T01:00:00.000Z",
+      "ends_at": "2026-12-05T04:00:00.000Z",
+      "signup_url": "https://reclub.co/m/EU1WXN",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Vex Volleyball, every Friday.",
+      "canceled": false,
+      "verified_at": "2026-12-03",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 54
+      },
+      "venue_id": "src-st-francis-school",
       "status": "scheduled",
       "previous_starts_at": null
     },
@@ -3935,7 +3889,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-05T03:00:00.000Z",
       "ends_at": "2026-12-05T05:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/HQYNMGQ15273938?resId=63839293",
@@ -3946,6 +3900,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -4074,7 +4029,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-05T14:00:00.000Z",
       "ends_at": "2026-12-05T16:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/KNELI9U15273781?resId=64039064",
@@ -4085,6 +4040,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -4270,7 +4226,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-05T16:00:00.000Z",
       "ends_at": "2026-12-05T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/4DW2FQN15273907?resId=64038553",
@@ -4281,6 +4237,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -4607,7 +4564,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": null,
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-05T18:00:00.000Z",
       "ends_at": "2026-12-05T20:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/CEC4EV515273347?resId=63836767",
@@ -4618,6 +4575,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -5138,7 +5096,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-05T23:00:00.000Z",
       "ends_at": "2026-12-06T01:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/4HLKP2G1527351?resId=63836959",
@@ -5149,6 +5107,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -5334,7 +5293,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-06T01:00:00.000Z",
       "ends_at": "2026-12-06T03:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/MC5P9LR15273265?resId=63837107",
@@ -5345,6 +5304,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -5534,7 +5494,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-06T03:00:00.000Z",
       "ends_at": "2026-12-06T05:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/VAHR4V415273424?resId=63837198",
@@ -5545,6 +5505,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -5866,7 +5827,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-06T16:00:00.000Z",
       "ends_at": "2026-12-06T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/4FQFEZ715273521?resId=63836673",
@@ -5877,6 +5838,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -6452,7 +6414,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-06T23:00:00.000Z",
       "ends_at": "2026-12-07T01:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/12HCDYR15273111?resId=63836960",
@@ -6463,6 +6425,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -7173,7 +7136,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-07T16:00:00.000Z",
       "ends_at": "2026-12-07T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/YVYMKTZ15273566?resId=63837437",
@@ -7184,6 +7147,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -7285,7 +7249,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-07T18:00:00.000Z",
       "ends_at": "2026-12-07T20:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/LBT2NC315273251?resId=63837535",
@@ -7296,6 +7260,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -7727,7 +7692,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-07T23:00:00.000Z",
       "ends_at": "2026-12-08T01:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/TCJE7V215273725?resId=63837625",
@@ -7738,6 +7703,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -7837,7 +7803,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": null,
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-08T00:00:00.000Z",
       "ends_at": "2026-12-08T02:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/25URIX31527317?resId=63837726",
@@ -7848,6 +7814,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -8031,7 +7998,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-08T01:00:00.000Z",
       "ends_at": "2026-12-08T03:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/TX2TXEE15273414?resId=63837824",
@@ -8042,6 +8009,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -8580,7 +8548,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-08T16:00:00.000Z",
       "ends_at": "2026-12-08T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/2E2N9ER15273437?resId=63838011",
@@ -8591,6 +8559,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -8664,7 +8633,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-08T18:00:00.000Z",
       "ends_at": "2026-12-08T20:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/B2WENRG15273139?resId=63838106",
@@ -8675,6 +8644,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -8777,7 +8747,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": null,
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-08T20:00:00.000Z",
       "ends_at": "2026-12-08T22:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/RE9AM3V15273848?resId=64053670",
@@ -8788,6 +8758,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -9025,7 +8996,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-08T22:00:00.000Z",
       "ends_at": "2026-12-09T00:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/FU935BD15273553?resId=64053291",
@@ -9036,6 +9007,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -9603,7 +9575,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "2.00–2.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-09T14:00:00.000Z",
       "ends_at": "2026-12-09T16:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/YSPRCCK15273661?resId=63838379",
@@ -9614,6 +9586,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -9799,7 +9772,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-09T16:00:00.000Z",
       "ends_at": "2026-12-09T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/UMYJRJH15273790?resId=63838488",
@@ -9810,6 +9783,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -9854,7 +9828,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-09T18:00:00.000Z",
       "ends_at": "2026-12-09T20:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/OAT8LYL15273271?resId=63837536",
@@ -9865,6 +9839,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -10241,7 +10216,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-09T23:00:00.000Z",
       "ends_at": "2026-12-10T01:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/YY2BKJ715273124?resId=63838295",
@@ -10252,6 +10227,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -10541,7 +10517,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.5+",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-10T01:00:00.000Z",
       "ends_at": "2026-12-10T03:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/GWUX86115273524?resId=63838587",
@@ -10552,6 +10528,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -11013,7 +10990,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-10T16:00:00.000Z",
       "ends_at": "2026-12-10T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/LT4BZ6615273461?resId=63838012",
@@ -11024,6 +11001,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -11068,7 +11046,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "2.00–2.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-10T18:00:00.000Z",
       "ends_at": "2026-12-10T20:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/EL679XS15273839?resId=63838685",
@@ -11079,6 +11057,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -11180,7 +11159,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": null,
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-10T20:00:00.000Z",
       "ends_at": "2026-12-10T22:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/6NPFUP615273800?resId=63838783",
@@ -11191,6 +11170,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -11401,7 +11381,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-10T22:00:00.000Z",
       "ends_at": "2026-12-11T00:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/7GX3LG215273303?resId=64053062",
@@ -11412,6 +11392,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -11755,7 +11736,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-11T02:00:00.000Z",
       "ends_at": "2026-12-11T04:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/Q51B3AX1527388?resId=64054081",
@@ -11766,6 +11747,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -11895,7 +11877,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-11T14:00:00.000Z",
       "ends_at": "2026-12-11T16:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/B8523XI152730?resId=63839007",
@@ -11906,6 +11888,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -11981,7 +11964,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-11T16:00:00.000Z",
       "ends_at": "2026-12-11T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/GV5G7JH15273595?resId=63839973",
@@ -11992,6 +11975,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -12036,7 +12020,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-11T18:00:00.000Z",
       "ends_at": "2026-12-11T20:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/A9DTV8K15273164?resId=63838107",
@@ -12047,6 +12031,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -12287,7 +12272,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "2.00–2.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-11T23:00:00.000Z",
       "ends_at": "2026-12-12T01:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/P25JF1M15273821?resId=63839199",
@@ -12298,6 +12283,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -12451,7 +12437,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-12T01:00:00.000Z",
       "ends_at": "2026-12-12T03:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/D79GPLT15273678?resId=63838889",
@@ -12462,6 +12448,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -12539,7 +12526,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-12T03:00:00.000Z",
       "ends_at": "2026-12-12T05:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/NQUORH415273983?resId=63839294",
@@ -12550,6 +12537,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -12623,7 +12611,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-12T14:00:00.000Z",
       "ends_at": "2026-12-12T16:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/ORWRLOK15273797?resId=64039065",
@@ -12634,6 +12622,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -12679,7 +12668,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-12T16:00:00.000Z",
       "ends_at": "2026-12-12T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/6KQBVRV15273918?resId=64038554",
@@ -12690,6 +12679,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -12790,7 +12780,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": null,
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-12T18:00:00.000Z",
       "ends_at": "2026-12-12T20:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/5AYMJ6R15273539?resId=63836769",
@@ -12801,6 +12791,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -12987,7 +12978,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-12T23:00:00.000Z",
       "ends_at": "2026-12-13T01:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/PH14M3715273174?resId=63836961",
@@ -12998,6 +12989,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -13043,7 +13035,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-13T01:00:00.000Z",
       "ends_at": "2026-12-13T03:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/88XU3R215273420?resId=63837109",
@@ -13054,6 +13046,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -13131,7 +13124,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-13T03:00:00.000Z",
       "ends_at": "2026-12-13T05:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/9GZCMND15273458?resId=63837199",
@@ -13142,6 +13135,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -13215,7 +13209,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-13T16:00:00.000Z",
       "ends_at": "2026-12-13T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/ZVRSDCI15273846?resId=63836675",
@@ -13226,6 +13220,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -13243,7 +13238,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": null,
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-13T18:00:00.000Z",
       "ends_at": "2026-12-13T20:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/6ERX84Z15273635?resId=63836770",
@@ -13254,6 +13249,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -13412,7 +13408,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-13T23:00:00.000Z",
       "ends_at": "2026-12-14T01:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/KXLL9DD15273230?resId=63836962",
@@ -13423,6 +13419,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -13696,7 +13693,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-14T16:00:00.000Z",
       "ends_at": "2026-12-14T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/TBGPAF715273603?resId=63837438",
@@ -13707,6 +13704,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -13724,7 +13722,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-14T18:00:00.000Z",
       "ends_at": "2026-12-14T20:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/AU3YX6G15273287?resId=63837537",
@@ -13735,6 +13733,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -13947,7 +13946,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-14T23:00:00.000Z",
       "ends_at": "2026-12-15T01:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/HZQCTCT15273785?resId=63837626",
@@ -13958,6 +13957,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -14002,7 +14002,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": null,
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-15T00:00:00.000Z",
       "ends_at": "2026-12-15T02:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/BXF1ERS1527385?resId=63837727",
@@ -14013,6 +14013,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -14057,7 +14058,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-15T01:00:00.000Z",
       "ends_at": "2026-12-15T03:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/LE4V8LH15273459?resId=63837825",
@@ -14068,6 +14069,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -14197,7 +14199,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-15T16:00:00.000Z",
       "ends_at": "2026-12-15T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/ZHH927A15273477?resId=63838013",
@@ -14208,6 +14210,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -14225,7 +14228,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-15T18:00:00.000Z",
       "ends_at": "2026-12-15T20:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/1I4R8MW15273197?resId=63838108",
@@ -14236,6 +14239,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -14282,7 +14286,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": null,
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-15T20:00:00.000Z",
       "ends_at": "2026-12-15T22:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/GXKTGFY15273877?resId=64053671",
@@ -14293,6 +14297,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -14420,7 +14425,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-15T22:00:00.000Z",
       "ends_at": "2026-12-16T00:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/ELDENTQ15273558?resId=64053292",
@@ -14431,6 +14436,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -14586,7 +14592,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-16T01:00:00.000Z",
       "ends_at": "2026-12-16T03:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/UCMMLC415273774?resId=63838891",
@@ -14597,6 +14603,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -14672,7 +14679,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "2.00–2.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-16T14:00:00.000Z",
       "ends_at": "2026-12-16T16:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/RML5AV815273718?resId=63838380",
@@ -14683,6 +14690,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -14758,7 +14766,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-16T16:00:00.000Z",
       "ends_at": "2026-12-16T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/7BB8XKX15273862?resId=63838489",
@@ -14769,6 +14777,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -14786,7 +14795,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-16T18:00:00.000Z",
       "ends_at": "2026-12-16T20:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/JKX4ITY15273305?resId=63837538",
@@ -14797,6 +14806,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -14981,7 +14991,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-16T23:00:00.000Z",
       "ends_at": "2026-12-17T01:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/KNK8DVO15273596?resId=63838298",
@@ -14992,6 +15002,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -15117,7 +15128,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.5+",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-17T01:00:00.000Z",
       "ends_at": "2026-12-17T03:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/QPG5R5615273645?resId=63838588",
@@ -15128,6 +15139,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -15318,7 +15330,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-17T16:00:00.000Z",
       "ends_at": "2026-12-17T18:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/Z8OJPHY15273498?resId=63838014",
@@ -15329,6 +15341,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -15346,7 +15359,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "2.00–2.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-17T18:00:00.000Z",
       "ends_at": "2026-12-17T20:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/243CCIR15273977?resId=63838687",
@@ -15357,6 +15370,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -15403,7 +15417,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": null,
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-17T20:00:00.000Z",
       "ends_at": "2026-12-17T22:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/J79U9WD15273823?resId=63838784",
@@ -15414,6 +15428,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -15569,7 +15584,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "3.00–3.99",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-17T22:00:00.000Z",
       "ends_at": "2026-12-18T00:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/6V6EWVZ15273318?resId=64053063",
@@ -15580,6 +15595,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
@@ -15651,7 +15667,7 @@
       "venue": "Pickle Pit Stop",
       "city": "Austin",
       "level": "4.00–5.00",
-      "price": "Price not listed",
+      "price": "$18 / person (venue rate; confirm)",
       "starts_at": "2026-12-18T02:00:00.000Z",
       "ends_at": "2026-12-18T04:00:00.000Z",
       "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/CI4XJK415273104?resId=64054083",
@@ -15662,6 +15678,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
+        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
