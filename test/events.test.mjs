@@ -264,3 +264,23 @@ test('creditAccounts and promotedAccounts: an organizer the scout finds twice is
   assert.deepEqual(promotedAccounts(ledger, new Set(['roundup'])), ['tinyloaf'], 'round-up accounts set aside in config stay out');
   assert.deepEqual(promotedAccounts(ledger, new Set(['roundup', 'tinyloaf'])), [], 'already followed');
 });
+
+test('planEvents and writeEvents: duplicate event ids deduplicate (last wins) instead of failing ON CONFLICT (#275)', async () => {
+  const first = { ...EVENTS[0], title: 'First title' };
+  const second = { ...EVENTS[0], title: 'Updated title' };
+  // Also test implicit duplicate ids computed from the same sourceUrl + startDate.
+  const noIdA = { ...EVENTS[1], id: undefined, title: 'Matcha A' };
+  const noIdB = { ...EVENTS[1], id: undefined, title: 'Matcha B' };
+
+  const plan = planEvents({ prev: [], events: [first, second, noIdA, noIdB], at: NOW });
+  assert.equal(plan.upserts.length, 2);
+  assert.deepEqual(plan.upserts.map((u) => u.event.title), ['Updated title', 'Matcha B']);
+
+  await withDb(async (db) => {
+    const stats = await writeEvents(db, { events: [first, second, noIdA, noIdB], at: NOW });
+    assert.equal(stats.events, 2);
+    assert.equal(stats.added, 2);
+    const rows = await db.query('select title from events where removed_at is null order by title');
+    assert.deepEqual(rows.map((r) => r.title), ['Matcha B', 'Updated title']);
+  });
+});

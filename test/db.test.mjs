@@ -506,3 +506,20 @@ test('every SQL parameter in lib/db.js is cast from text (driver-neutral)', () =
   const typed = [...src.matchAll(/\$\d+::(?!text\b)\w+/g)].map((m) => m[0]);
   assert.deepEqual(typed, [], 'write $n::text::<type>');
 });
+
+test('writeRun: duplicate source, session, and occurrence ids deduplicate instead of failing ON CONFLICT (#275)', async () => {
+  const r = run();
+  const dupSchedule = {
+    ...r.out,
+    sources: [...r.out.sources, r.out.sources[0]],
+    sessions: [...r.out.sessions, { ...r.out.sessions[0], title: 'Updated session title' }],
+  };
+  const dupOccurrences = [...r.feed.occurrences, { ...r.feed.occurrences[0], title: 'Updated session title' }];
+
+  await withDb(async (db) => {
+    const stats = await writeRun(db, { schedule: dupSchedule, occurrences: dupOccurrences });
+    assert.equal(stats.skipped, undefined);
+    const [row] = await db.query('select title from sessions where id = $1', [r.out.sessions[0].id]);
+    assert.equal(row.title, 'Updated session title');
+  });
+});
