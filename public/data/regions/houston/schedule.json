@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T22:19:42.560Z",
+  "generatedAt": "2026-12-03T02:19:54.019Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -71,8 +71,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-02T22:14:06.769Z",
-      "count": 24
+      "checkedAt": "2026-12-03T02:13:51.227Z",
+      "count": 27
     },
     {
       "id": "houston-city-active",
@@ -84,7 +84,7 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/houston-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-12-02T02:13:51.166Z",
+      "checkedAt": "2026-12-03T02:14:02.065Z",
       "count": 0
     },
     {
@@ -97,7 +97,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-02T22:14:08.829Z",
+      "checkedAt": "2026-12-03T02:14:02.397Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -238,6 +238,33 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-02",
       "venueId": "src-skyline-volleyball-academy",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-WQ45RH",
+      "date": "2026-12-08",
+      "start": "18:00",
+      "end": "20:30",
+      "title": "YMCA Open Gym-1 court",
+      "venue": "Tellepsen Family Downtown YMCA",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by Houston Vball, every Tuesday.",
+      "capacity": 10,
+      "signup": {
+        "url": "https://reclub.co/m/WQ45RH",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/WQ45RH",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-02",
+      "venueId": "src-tellepsen-family-downtown-ymca",
       "status": "scheduled"
     },
     {
@@ -455,6 +482,33 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-02",
       "venueId": "src-champion-forest-baptist-church-champions-campus",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-J0LRZ1",
+      "date": "2026-12-06",
+      "start": "18:30",
+      "end": "22:30",
+      "title": "THE Blastros HTX VBALL",
+      "venue": "Blastros",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$7",
+      "note": "Hosted by HTX Volleyball, every Sunday.",
+      "capacity": 32,
+      "signup": {
+        "url": "https://reclub.co/m/J0LRZ1",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/J0LRZ1",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-02",
+      "venueId": "src-blastros",
       "status": "scheduled"
     },
     {
@@ -699,6 +753,33 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-02",
       "venueId": "src-fitness-recreation-center",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-OK5Y3S",
+      "date": "2026-12-04",
+      "start": "20:00",
+      "end": "24:00",
+      "title": "Timothy Project @ 6942 Cotton",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by HoH Sports, every Friday.",
+      "capacity": 120,
+      "signup": {
+        "url": "https://reclub.co/m/OK5Y3S",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/OK5Y3S",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-02",
+      "venueId": "src-houston-stars",
       "status": "scheduled"
     },
     {
@@ -1058,6 +1139,15 @@
       "address": "15555 Stuebner Airline Road, Houston, Tx",
       "lat": 30.002792,
       "lng": -95.51335,
+      "region": "houston"
+    },
+    {
+      "id": "src-blastros",
+      "name": "Blastros",
+      "city": "Houston",
+      "address": "6922 Cotton Drive, Houston, TX 77092, USA",
+      "lat": 29.836542,
+      "lng": -95.49406,
       "region": "houston"
     },
     {
