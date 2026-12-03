@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T08:00:34.778Z",
+ "generatedAt": "2026-12-03T10:16:50.041Z",
  "sources": [
   {
    "id": "allevents-austin",
@@ -8,8 +8,9 @@
   },
   {
    "id": "visit-austin",
-   "ok": true,
-   "count": 3
+   "ok": false,
+   "count": 0,
+   "error": "https://www.austintexas.org/events/december-and-january/: 403"
   },
   {
    "id": "added-allevents-in-austin",
@@ -24,22 +25,22 @@
   {
    "id": "allevents-north-dallas",
    "ok": true,
-   "count": 153
+   "count": 152
   },
   {
    "id": "allevents-fort-worth",
    "ok": true,
-   "count": 154
+   "count": 153
   },
   {
    "id": "visit-dfw",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "id": "allevents-houston",
    "ok": true,
-   "count": 113
+   "count": 112
   },
   {
    "id": "weekly-markets",
@@ -49,8 +50,7 @@
   {
    "id": "instagram",
    "ok": true,
-   "count": 96,
-   "error": "Meta's hourly allowance is 70% used: stopped after 65 account(s); the rest are first next run"
+   "count": 119
   }
  ]
 }
