@@ -22,7 +22,7 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 
 ## Houston, TX
 
-14 venues with sessions: 0 read directly or bookable, 14 second-hand only.
+15 venues with sessions: 0 read directly or bookable, 15 second-hand only.
 
 | Venue | City | Sport | Sessions | Seen via | Pin |
 |---|---|---|---|---|---|
@@ -37,6 +37,7 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 | Blastros | Houston | volleyball | 1 | houston-reclub | yes |
 | Emancipation Park | Houston | volleyball | 1 | houston-reclub | yes |
 | Skyline Volleyball Academy | Houston | volleyball | 1 | houston-reclub | yes |
+| Spike Sport Club | Houston | volleyball | 1 | houston-reclub | yes |
 | The Zone | Houston | volleyball | 1 | houston-reclub | yes |
 | Third Coast Volleyball Club | Houston | volleyball | 1 | houston-reclub | yes |
 | Wakefield Crowbar | Houston | volleyball | 1 | houston-reclub | yes |

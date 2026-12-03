@@ -1,56 +1,79 @@
 {
- "generatedAt": "2026-12-03T14:21:43.096Z",
+ "generatedAt": "2026-12-03T16:56:05.303Z",
  "sources": [
   {
    "id": "allevents-austin",
    "ok": true,
-   "count": 116
+   "count": 116,
+   "emptyRuns": 0,
+   "lastNonEmptyAt": "2026-12-03T16:56:05.303Z"
   },
   {
    "id": "visit-austin",
    "ok": true,
-   "count": 3
+   "count": 3,
+   "emptyRuns": 0,
+   "lastNonEmptyAt": "2026-12-03T16:56:05.303Z"
   },
   {
    "id": "added-allevents-in-austin",
    "ok": true,
-   "count": 1
+   "count": 1,
+   "emptyRuns": 0,
+   "lastNonEmptyAt": "2026-12-03T16:56:05.303Z"
   },
   {
    "id": "allevents-dallas",
    "ok": true,
-   "count": 136
+   "count": 135,
+   "emptyRuns": 0,
+   "lastNonEmptyAt": "2026-12-03T16:56:05.303Z"
   },
   {
    "id": "allevents-north-dallas",
    "ok": true,
-   "count": 152
+   "count": 150,
+   "emptyRuns": 0,
+   "lastNonEmptyAt": "2026-12-03T16:56:05.303Z"
   },
   {
    "id": "allevents-fort-worth",
    "ok": true,
-   "count": 152
+   "count": 152,
+   "emptyRuns": 0,
+   "lastNonEmptyAt": "2026-12-03T16:56:05.303Z"
   },
   {
    "id": "visit-dfw",
    "ok": true,
-   "count": 10
+   "count": 10,
+   "emptyRuns": 0,
+   "lastNonEmptyAt": "2026-12-03T16:56:05.303Z"
   },
   {
    "id": "allevents-houston",
    "ok": true,
-   "count": 110
+   "count": 110,
+   "emptyRuns": 0,
+   "lastNonEmptyAt": "2026-12-03T16:56:05.303Z"
   },
   {
    "id": "weekly-markets",
    "ok": true,
-   "count": 7
+   "count": 7,
+   "emptyRuns": 0,
+   "lastNonEmptyAt": "2026-12-03T16:56:05.303Z"
   },
   {
    "id": "instagram",
    "ok": true,
-   "count": 107,
-   "error": "Meta's hourly allowance is 70% used: stopped after 70 account(s); the rest are first next run"
+   "count": 102,
+   "emptyRuns": 0,
+   "lastNonEmptyAt": "2026-12-03T16:56:05.303Z",
+   "skipped": [
+    "blackgatomatcha"
+   ],
+   "error": "Meta's hourly allowance is 70% used: stopped after 63 account(s); the rest are first next run"
   }
  ]
 }

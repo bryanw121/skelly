@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T14:19:36.968Z",
+  "generatedAt": "2026-12-03T16:56:03.332Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -68,11 +68,15 @@
         {
           "name": "Hoh Sports",
           "url": "https://reclub.co/clubs/@hoh-sports"
+        },
+        {
+          "name": "Spike Sport",
+          "url": "https://reclub.co/clubs/@spike-sport"
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-03T14:14:23.409Z",
-      "count": 25
+      "checkedAt": "2026-12-03T16:50:24.017Z",
+      "count": 26
     },
     {
       "id": "houston-city-active",
@@ -97,7 +101,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-03T14:14:24.733Z",
+      "checkedAt": "2026-12-03T16:50:24.299Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -754,6 +758,33 @@
       "verifiedAt": "2026-12-03",
       "venueId": "src-third-coast-volleyball-club",
       "status": "scheduled"
+    },
+    {
+      "id": "reclub-FAYRAK",
+      "date": "2026-12-03",
+      "start": "19:30",
+      "end": "22:00",
+      "title": "30PM",
+      "venue": "Spike Sport Club",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Spike Sport, every Thursday.",
+      "capacity": 120,
+      "signup": {
+        "url": "https://reclub.co/m/FAYRAK",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/FAYRAK",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-03",
+      "venueId": "src-spike-sport-club",
+      "status": "scheduled"
     }
   ],
   "publicCourts": null,
@@ -1130,6 +1161,15 @@
       "address": "5652 Forney Drive, Houston, Tx",
       "lat": 29.72073,
       "lng": -95.50309,
+      "region": "houston"
+    },
+    {
+      "id": "src-spike-sport-club",
+      "name": "Spike Sport Club",
+      "city": "Houston",
+      "address": "15250 Hillcroft Avenue, Missouri City, Tx",
+      "lat": 29.604898,
+      "lng": -95.50035,
       "region": "houston"
     }
   ]
