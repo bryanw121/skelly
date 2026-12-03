@@ -144,3 +144,24 @@ test('events job: in Muse\'s morning window it leaves Instagram alone', async ()
   assert.ok(!feed.sources.some((s) => s.id === 'instagram'));
   assert.ok(logs.some((l) => /Muse's morning window/.test(l)));
 });
+
+test('events job: tracks consecutive emptyRuns and skipped Instagram handles in events-sources.json', async () => {
+  const { dataDir, failuresDir } = dirs();
+  const emptyGet = async (url) => {
+    if (url.includes('graph.facebook.com')) return { ok: false, status: 400, text: JSON.stringify({ error: { code: 100, error_subcode: 2207013, message: 'Invalid user id' } }) };
+    return { ok: true, status: 200, text: '<html><body></body></html>' };
+  };
+  const emptyFetch = async () => ({ ok: true, status: 200, json: async () => ({ elements: [] }) });
+  const cfg = { sources: [{ id: 'empty-site', name: 'Empty', region: 'austin', urls: ['https://example.test/empty'] }] };
+  const igCfg = () => ({ igUserId: '1', region: 'austin', city: 'Austin', accounts: [{ handle: 'gone_market' }] });
+
+  await runEventsJob({ ...quiet, config: cfg, get: emptyGet, fetch: emptyFetch, now: NOW, dataDir, failuresDir, env: { IG_ACCESS_TOKEN: 't' }, igConfig: igCfg });
+  let status = JSON.parse(readFileSync(join(dataDir, 'events-sources.json'), 'utf8'));
+  assert.equal(status.sources.find((s) => s.id === 'empty-site').emptyRuns, 1);
+  assert.deepEqual(status.sources.find((s) => s.id === 'instagram').skipped, ['gone_market']);
+
+  // Second consecutive empty run increments emptyRuns to 2.
+  await runEventsJob({ ...quiet, config: cfg, get: emptyGet, fetch: emptyFetch, now: NOW + 7200e3, dataDir, failuresDir, env: { IG_ACCESS_TOKEN: 't' }, igConfig: igCfg });
+  status = JSON.parse(readFileSync(join(dataDir, 'events-sources.json'), 'utf8'));
+  assert.equal(status.sources.find((s) => s.id === 'empty-site').emptyRuns, 2);
+});
