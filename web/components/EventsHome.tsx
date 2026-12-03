@@ -121,12 +121,22 @@ function Rows({ s, p }: { s: Section; p: Extract<HomeProps, { status: 'list' }> 
   );
 }
 
-/** 📅: a calendar to pick any day (#280 follow-up); once one is picked it says which, pressed. */
-export function DayChip({ label, onClick }: { label: string; onClick: (e: { currentTarget: HTMLElement }) => void }) {
-  return (
+/**
+ * 📅 Pick a day, on Events and Sports (Dec 3: no Today chip; today is what shows until you pick).
+ * Once a day is picked it says which, with ✕ back to today.
+ */
+export function DayChip({ label, onClick, clear, clearAttr }: { label: string; onClick: (e: { currentTarget: HTMLElement }) => void; clear?: () => void; clearAttr?: Record<string, string> }) {
+  const pick = (
     <button type="button" class="hm-chip hm-daypick" aria-pressed={!!label} aria-haspopup="dialog" aria-label={label ? `${label}. Pick another day` : 'Pick a day'} data-daypick onClick={(e) => onClick(e as unknown as { currentTarget: HTMLElement })}>
-      <Icon d={ICON.calendar} size={16} sw={2.2} />{label ? <span>{label}</span> : <span class="hm-day-l">Pick a day</span>}
+      <Icon d={ICON.calendar} size={16} sw={2.2} /><span>{label || 'Pick a day'}</span>
     </button>
+  );
+  // One wrapper either way, so the chip stays the same element (focus comes back to it after a pick).
+  return (
+    <span class={`hm-daypick-w${label ? ' on' : ''}`}>
+      {pick}
+      {label ? <button type="button" class="hm-dayclear" aria-label="Back to today" data-dayclear {...clearAttr} onClick={clear}>✕</button> : null}
+    </span>
   );
 }
 
@@ -154,8 +164,7 @@ export function EventsHome(p: HomeProps) {
         </section>
       ) : null}
       <div class="hm-chips" role="group" aria-label="When">
-        <button type="button" class="hm-chip" aria-pressed={p.when === 'today'} data-when="today" onClick={() => p.act.when('today')}>Today</button>
-        <DayChip label={p.when === 'today' ? '' : p.whenLabel} onClick={(e) => p.act.pickDay(e.currentTarget)} />
+        <DayChip label={p.when === 'today' ? '' : p.whenLabel} onClick={(e) => p.act.pickDay(e.currentTarget)} clear={() => p.act.when('today')} />
         <button type="button" class={`hm-chip hm-filt${p.filtersOn ? ' on' : ''}`} aria-haspopup="dialog" id="filtersBtn" onClick={(e) => p.act.filters(e.currentTarget)}>
           <Icon d={ICON.filters} size={16} sw={2.2} /><span class="hm-filt-l">Filters</span>{p.filtersOn ? <span class="hm-n">{p.filtersOn}</span> : null}
         </button>

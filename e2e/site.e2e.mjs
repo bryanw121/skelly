@@ -193,7 +193,7 @@ async function pickWhen(scope, v) {
 }
 /** Sports' day: Today is a chip; any other day of the week is in the 📅 calendar (its di-th open day). */
 async function pickDay(di) {
-  if (di === 0) { await page.locator('#spWhen [data-di="0"]').click(); return; }
+  if (di === 0) { if (await page.locator('#spWhen [data-dayclear]').count()) await page.locator('#spWhen [data-dayclear]').click(); return; } // today: ✕ on a picked day
   await page.locator('#spWhen [data-daypick]').click();
   const s = page.locator('#dayPickSheet');
   await s.locator('.dp-day:not(:disabled)').nth(di).click();
@@ -1444,7 +1444,7 @@ test('site: Events is the front page (#249): On now in tiles, today\'s rows, the
   assert.equal(await page.locator('#hmNowH').textContent(), 'On now', 'no location: not "near you"');
   assert.deepEqual(await tileTitles(), ['Autumn Market', 'Matcha Cart', 'Sunday Pop-up']);
   assert.deepEqual(await page.locator('#events .hm-tile .hm-tile-m').allTextContents(), ['all week', 'through Sun, Nov 1', 'all day']);
-  assert.equal(await page.locator('#events .hm-chip[data-when="today"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#events [data-daypick]').textContent(), 'Pick a day', 'today until a day is picked');
   assert.match(await page.locator('#events .hm-empty').textContent(), /^Nothing else on later today\./);
   assert.deepEqual(await page.locator('#events .hm-next-btn').allTextContents(), ['Tomorrow · Mon, Oct 26 · 2 events →', 'Everything coming up →']);
   assert.equal(await page.locator('#asof').textContent(), '12 events · checked Sun, Oct 25');
@@ -1461,8 +1461,8 @@ test('site: Events is the front page (#249): On now in tiles, today\'s rows, the
   assert.equal(new URL(page.url()).searchParams.get('when'), 'all');
   assert.equal(await page.locator('#events .hm-row').count(), 12);
   assert.deepEqual((await dayHeads()).slice(0, 3), ['Today · Sun, Oct 25', 'Wed, Oct 28', 'Sun, Nov 1']);
-  // Today goes back to today.
-  await page.locator('#events .hm-chip[data-when="today"]').click();
+  // ✕ goes back to today.
+  await page.locator('#events [data-dayclear]').click();
   assert.equal(new URL(page.url()).searchParams.has('when'), false);
   // See all (On now) lists what's on as rows.
   await pickWhen('#events', '2026-10-26');
@@ -1522,8 +1522,8 @@ test('site: Filters (#249): what, when, free only; how far once the location is 
   await page.locator('#filtersBtn').click();
   await sheet.locator('.fs-clear').click();
   await page.keyboard.press('Escape');
-  await page.locator('#events .hm-chip[data-when="today"]').click();
-  assert.equal(await page.locator('#events .hm-chip[data-when="today"]').getAttribute('aria-pressed'), 'true');
+  if (await page.locator('#events [data-dayclear]').count()) await page.locator('#events [data-dayclear]').click();
+  assert.equal(await page.locator('#events [data-daypick]').textContent(), 'Pick a day');
   // Old links: ?cat=asian-inspired (a theme), ?type=popup, ?weekend=1.
   await open({ events: EVENTS, url: '/?view=events&cat=asian-inspired&when=all', waitFor: EV_WAIT });
   assert.deepEqual(await rowTitles(), ['Matcha Cart', 'Ramen Pop-up', 'Night Market Finale']);
@@ -2035,6 +2035,7 @@ test('site: on a phone the Sports map folds the day and filters into one line; a
   assert.equal((await sum.locator('.fs-t').textContent()).trim(), 'Today · Court bookings');
   assert.equal(await page.locator('#spWhen').isVisible(), false, 'the When chips are folded away');
   const hdr = () => page.evaluate(() => document.querySelector('header').offsetHeight);
+  await page.waitForTimeout(350); // the one line grows in (.26s)
   const folded = await hdr();
   assert.ok(folded <= 170, `the header is short (${folded}px)`);
   assert.ok((await page.evaluate(() => document.getElementById('map').getBoundingClientRect().top)) < 350, 'the map starts high on the screen');
@@ -2043,11 +2044,14 @@ test('site: on a phone the Sports map folds the day and filters into one line; a
   await pickDay(1);
   assert.equal((await sum.locator('.fs-t').textContent()).trim(), 'Tomorrow · Court bookings');
   await sum.click();
+  await page.waitForTimeout(350); // the fold slides shut (.26s)
   assert.equal(await hdr(), folded);
   // The list view and a computer keep the When chips in view.
   await goTab('sports');
-  assert.equal(await page.locator('#spWhen').isVisible(), true);
+  await page.locator('#spWhen').waitFor(); // it slides open
   assert.equal(await sum.isVisible(), false);
+  // The fold slides rather than snapping (Dec 3), unless the phone asks for less motion.
+  assert.match(await page.evaluate(() => getComputedStyle(document.getElementById('filters')).transitionDuration), /0\.26s/);
   assert.deepEqual(pageErrors, []);
 });
 
@@ -2377,6 +2381,7 @@ test('site: on a phone, scrolled, the controls take at most a quarter of the scr
   }
   // Tap the line: the whole head opens where you are.
   await page.locator('#filtersSummary').click();
+  await page.locator('#spWhen').waitFor(); // it slides open
   assert.equal(await page.locator('#spWhen').isVisible(), true);
   // Scrolling down folds it again; scrolling up a little opens it.
   await page.waitForTimeout(400);
@@ -2628,7 +2633,7 @@ test('site: Sports\' When (#280): Today and a 📅 calendar; This weekend lists 
   sched.venues = [{ id: 'a', name: 'Court A', city: 'Austin', lat: 30.3, lng: -97.7 }, { id: 'b', name: 'Court B', city: 'Austin', lat: 30.35, lng: -97.75 }];
   sched.sessions = [at('wed', '2026-10-28', 'a'), at('sat', '2026-10-31', 'a'), at('sun', '2026-11-01', 'b')];
   await open({ index: AUSTIN_ONLY, regions: { austin: sched }, maps: MAPS_AUSTIN, url: '/?view=openplay', clock: new Date('2026-10-28T17:00:00Z') });
-  assert.deepEqual(await page.locator('#spWhen .hm-chip').allTextContents(), ['Today', 'Pick a day', 'Filters']);
+  assert.deepEqual(await page.locator('#spWhen .hm-chip').allTextContents(), ['Pick a day', 'Filters']);
   await pickWhen('#spWhen', 'weekend');
   assert.match(await page.locator('#dayTitle').textContent(), /^Saturday, Oct 31/);
   assert.match(await page.locator('#dayTitle2').textContent(), /^Sunday, Nov 1/);

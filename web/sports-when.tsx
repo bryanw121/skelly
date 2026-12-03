@@ -1,7 +1,7 @@
-// Sports' "when" row, the same as Events': Today · 📅 · Filters (#280). Today is one tap; any other
-// day (or This weekend) is the 📅 calendar (components/DayPicker.tsx), which only offers the week
-// Sports' schedules cover. The level and the time of day are the Filters sheet. Today goes through
-// app.js's data-di handler; a pick in the calendar sets the day here and asks app.js to redraw.
+// Sports' "when" row, the same as Events': 📅 Pick a day · Filters (#280; Dec 3: no Today chip, today
+// shows until you pick and a picked day's ✕ goes back). The 📅 calendar (components/DayPicker.tsx)
+// only offers the week Sports' schedules cover. The level and the time of day are the Filters sheet.
+// ✕ goes through app.js's data-di handler; a pick in the calendar sets the day here and redraws.
 import { mount } from './components/mount';
 import { Icon, ICON } from './components/Icons';
 import { DayChip } from './components/EventsHome';
@@ -41,12 +41,11 @@ export function createSportsWhen(ctx: SportsWhenCtx) {
     const label = st.wk ? 'This weekend' : st.di === 0 ? '' : st.di === 1 ? 'Tomorrow' : ctx.dayName(week[st.di]);
     mount(
       <>
-        <button type="button" class="hm-chip" aria-pressed={!st.wk && st.di === 0} data-di={0}>Today</button>
         <DayChip label={label} onClick={(e) => { const at = e.currentTarget; void import('./components/DayPicker').then(({ openDayPicker }) => openDayPicker({
           today: week[0], on: st.wk ? 'weekend' : st.di === 0 ? 'today' : week[st.di], last: week[week.length - 1],
           has: (iso) => ctx.count(iso) > 0, quick: weekendOf(week).length ? [{ id: 'weekend', label: 'This weekend' }] : [],
           note: 'Sports schedules go a week ahead.', pick,
-        }, at)); }} />
+        }, at)); }} clearAttr={{ 'data-di': '0' }} />
         {lv.off && !openplay ? null : (
           <button type="button" class={`hm-chip hm-filt${filtersOn ? ' on' : ''}`} data-sheet="spFiltersSheet" aria-haspopup="dialog" id="spFiltersBtn">
             <Icon d={ICON.filters} size={16} sw={2.2} /><span class="hm-filt-l">Filters</span>{filtersOn ? <span class="hm-n">{filtersOn}</span> : null}
