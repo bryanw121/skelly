@@ -49,7 +49,7 @@ export function createHeadFold(ctx: HeadFoldCtx) {
   b.addEventListener('click', () => {
     if (listFold() && scroll.folded) { scroll = { folded: false, upFrom: null }; open = false; }
     else open = !open;
-    settleUntil = performance.now() + 250;
+    settleUntil = performance.now() + 320; // the fold slides for .26s (styles.css)
     render(); fit(); ctx.resizeMap();
   });
   addEventListener('scroll', () => {
@@ -59,9 +59,11 @@ export function createHeadFold(ctx: HeadFoldCtx) {
     lastY = y;
     if (next.folded === scroll.folded) { scroll = next; return; }
     scroll = next; open = false;
-    settleUntil = performance.now() + 250;
+    settleUntil = performance.now() + 320; // the fold slides for .26s (styles.css)
     render(); fit();
   }, { passive: true });
   addEventListener('resize', fit);
+  // The fold slides: keep --hdr (the map's layout) current as it moves, and once it has settled.
+  header.addEventListener('transitionend', (e) => { if ((e.target as HTMLElement).matches('#filters, .sp-chips')) { fit(); ctx.resizeMap(); } });
   return { render, fit };
 }
