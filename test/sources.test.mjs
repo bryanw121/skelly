@@ -66,3 +66,57 @@ test('render: sports first, then leagues; failing sources say since when and why
   assert.match(html, /data-source="reclub"[^]*?<span class="count">Not working<\/span>/);
   assert.ok(html.indexOf('data-source="lonestar"') < html.indexOf('data-source="nagva"'));
 });
+
+test('render: includes Events sources (counts, emptyRuns, skipped IG) and Court bookings & OpenPlay links', () => {
+  const region = { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' };
+  const schedule = {
+    generatedAt: '2026-12-03T12:00:00Z',
+    sources: [],
+    sessions: [],
+    venues: [
+      {
+        id: 'austin-pickleland', name: 'Pickleland',
+        bookingLink: { sport: 'pickleball', url: 'https://play.pickleland.com/book/pickleland', reviewBy: '2027-01-31' },
+        calendarLink: { sport: 'pickleball', url: 'https://pickleland.com/calendar', reviewBy: '2027-01-31' },
+      },
+      {
+        id: 'austin-stale', name: 'Stale Club',
+        bookingLink: { sport: 'pickleball', url: 'https://stale.test/book', reviewBy: '2026-11-30' },
+      },
+    ],
+  };
+  const events = {
+    generatedAt: '2026-12-03T12:00:00Z',
+    events: [
+      { id: 'e1', region: 'austin', sourceId: 'allevents-austin' },
+      { id: 'e2', region: 'austin', sourceId: 'instagram' },
+      { id: 'e3', region: 'dallas', sourceId: 'allevents-dallas' },
+    ],
+  };
+  const eventsSources = {
+    generatedAt: '2026-12-03T12:00:00Z',
+    sources: [
+      { id: 'allevents-austin', ok: true, count: 10 },
+      { id: 'allevents-dallas', ok: true, count: 20 },
+      { id: 'visit-austin', ok: true, count: 0, emptyRuns: 3 },
+      { id: 'instagram', ok: true, count: 5, skipped: ['moved_market'] },
+    ],
+  };
+  const courts = {
+    generatedAt: '2026-12-03T12:00:00Z',
+    venues: [
+      { id: 'holy-pickle', system: 'opencourt', sport: 'pickleball', calendar: 'https://app.getopencourt.com/club/holy-pickle/book', facilities: [{ id: 'holy-pickle', venueId: 'austin-holy-pickle', name: 'Holy Pickle', spaces: ['Court 1', 'Court 2'] }] },
+    ],
+  };
+
+  const html = render({ region, schedule, programs: null, events, eventsSources, courts, sport: 'pickleball', now: Date.parse('2026-12-03T15:00:00Z') });
+  assert.match(html, /data-sport="events"/);
+  assert.match(html, /data-source="allevents-austin"[\s\S]*?1 event in Austin/);
+  assert.doesNotMatch(html, /data-source="allevents-dallas"/);
+  assert.match(html, /data-source="visit-austin"[\s\S]*?empty 3 consecutive runs/);
+  assert.match(html, /Skipped: @moved_market/);
+  assert.match(html, /data-sport="courts"/);
+  assert.match(html, /Holy Pickle[\s\S]*?2 courts · live booking/);
+  assert.match(html, /Pickleland[\s\S]*?Booking link · OpenPlay link/);
+  assert.match(html, /Stale Club[\s\S]*?review date expired/);
+});
