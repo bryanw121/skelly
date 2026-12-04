@@ -1,4 +1,220 @@
 {
   "_doc": "Canonical venues (#20). Sessions are matched to a venue by name or alias (case and punctuation ignored); a session at a name not listed here is reported as a source warning so it can be added. `parent` nests a sub-facility (a rink inside a sports complex). External ids (osm, googlePlaceId) and coordinates are filled in by discovery (#21) or by hand; leave them null rather than guessing. Only place ids may be stored from Google (refresh yearly); coordinates never come from Google. lat/lng (Nov 2026) are the US Census geocoder's match for the address (public domain), or OpenStreetMap Nominatim's (© OpenStreetMap contributors, ODbL) where Census had no match: austin-pickle-ranch and atx-beach (11000 Middle Fiskville Rd), leander-activity-center, mueller-lake-park (sand courts at Mary Elizabeth Branch Park) and austin-bouldin-braker. The site uses them only for the 📍 distance order. `short` (optional, up to 24 characters) is the name on map pins when the full name is long; otherwise the site shortens it.",
-  "venues": []
+  "venues": [
+    {
+      "id": "sno-king-ice-arena",
+      "name": "Sno-King Ice Arena",
+      "city": "Kirkland",
+      "aliases": [],
+      "sports": [
+        "ice_skating"
+      ],
+      "osm": "node/4470299294",
+      "googlePlaceId": null,
+      "lat": 47.730399,
+      "lng": -122.173728,
+      "website": "https://www.snokingicearenas.com",
+      "schedule": {
+        "surface": "platform:daysmart",
+        "platform": "daysmart",
+        "url": "https://apps.daysmartrecreation.com/dash/x/#/online/snoking/event-registration?facility_ids=1&#038;sport_ids=41",
+        "company": "snoking"
+      }
+    },
+    {
+      "id": "sno-king-ice-arena-node-5463399611",
+      "name": "Sno-King Ice Arena",
+      "city": "Renton",
+      "aliases": [],
+      "sports": [
+        "ice_skating"
+      ],
+      "osm": "node/5463399611",
+      "googlePlaceId": null,
+      "lat": 47.48983,
+      "lng": -122.121216,
+      "website": "https://www.snokingicearenas.com",
+      "schedule": {
+        "surface": "platform:daysmart",
+        "platform": "daysmart",
+        "url": "https://apps.daysmartrecreation.com/dash/x/#/online/snoking/event-registration?facility_ids=1&#038;sport_ids=41",
+        "company": "snoking"
+      }
+    },
+    {
+      "id": "kent-valley-ice-centre",
+      "name": "Kent Valley Ice Centre",
+      "city": "Kent",
+      "aliases": [],
+      "sports": [
+        "ice_skating"
+      ],
+      "osm": "way/53760169",
+      "googlePlaceId": null,
+      "lat": 47.385939,
+      "lng": -122.258167,
+      "website": "https://www.kentvalleyicecentre.net/",
+      "indoor": true,
+      "schedule": {
+        "surface": "website"
+      }
+    },
+    {
+      "id": "granite-curling-club",
+      "name": "Granite Curling Club",
+      "city": "Seattle",
+      "aliases": [],
+      "sports": [
+        "ice_skating"
+      ],
+      "osm": "way/220549155",
+      "googlePlaceId": null,
+      "lat": 47.722851,
+      "lng": -122.340618,
+      "website": "https://curlingseattle.org/",
+      "indoor": true,
+      "seasonal": true,
+      "schedule": {
+        "surface": "website"
+      }
+    },
+    {
+      "id": "tacoma-twin-rinks",
+      "name": "Tacoma Twin Rinks",
+      "city": "Tacoma",
+      "aliases": [],
+      "sports": [
+        "ice_skating"
+      ],
+      "osm": "way/286832812",
+      "googlePlaceId": null,
+      "lat": 47.185851,
+      "lng": -122.473435,
+      "website": "https://psicesports.com/",
+      "indoor": true,
+      "schedule": {
+        "surface": "website"
+      }
+    },
+    {
+      "id": "lynnwood-ice-arena",
+      "name": "Lynnwood Ice Arena",
+      "city": null,
+      "aliases": [],
+      "sports": [
+        "ice_skating"
+      ],
+      "osm": "way/341900538",
+      "googlePlaceId": null,
+      "lat": 47.819621,
+      "lng": -122.322893,
+      "website": null,
+      "indoor": true,
+      "schedule": {
+        "surface": "unknown"
+      }
+    },
+    {
+      "id": "olympicview-arena",
+      "name": "Olympicview Arena",
+      "city": "Mountlake Terrace",
+      "aliases": [],
+      "sports": [
+        "ice_skating"
+      ],
+      "osm": "way/341902322",
+      "googlePlaceId": null,
+      "lat": 47.797141,
+      "lng": -122.328382,
+      "website": "https://www.olympicviewarena.com",
+      "indoor": true,
+      "schedule": {
+        "surface": "website"
+      }
+    },
+    {
+      "id": "bremerton-ice-center",
+      "name": "Bremerton Ice Center",
+      "city": "Bremerton",
+      "aliases": [],
+      "sports": [
+        "ice_skating"
+      ],
+      "osm": "relation/5321281",
+      "googlePlaceId": null,
+      "lat": 47.578481,
+      "lng": -122.619965,
+      "website": "https://bremertonicecenter.com/",
+      "indoor": true,
+      "schedule": {
+        "surface": "platform:daysmart",
+        "platform": "daysmart",
+        "url": "https://apps.daysmartrecreation.com/dash/x/#/online/bremertonice/login",
+        "company": "bremertonice"
+      }
+    },
+    {
+      "id": "kraken-community-iceplex",
+      "name": "Kraken Community Iceplex",
+      "city": "Seattle",
+      "aliases": [],
+      "sports": [
+        "ice_skating"
+      ],
+      "osm": "way/940481177",
+      "googlePlaceId": null,
+      "lat": 47.706241,
+      "lng": -122.325192,
+      "website": "https://www.krakencommunityiceplex.com",
+      "indoor": true,
+      "access": "fee",
+      "schedule": {
+        "surface": "platform:daysmart",
+        "platform": "daysmart",
+        "url": "https://apps.daysmartrecreation.com/dash/x/#/online/kraken/login",
+        "company": "kraken"
+      }
+    },
+    {
+      "id": "sno-king-ice-arena-way-1066628551",
+      "name": "Sno-King Ice Arena",
+      "city": "Snoqualmie",
+      "aliases": [],
+      "sports": [
+        "ice_skating"
+      ],
+      "osm": "way/1066628551",
+      "googlePlaceId": null,
+      "lat": 47.52483,
+      "lng": -121.868858,
+      "website": "https://www.snokingicearenas.com/",
+      "indoor": true,
+      "schedule": {
+        "surface": "platform:daysmart",
+        "platform": "daysmart",
+        "url": "https://apps.daysmartrecreation.com/dash/x/#/online/snoking/event-registration?facility_ids=1&#038;sport_ids=41",
+        "company": "snoking"
+      }
+    },
+    {
+      "id": "bellevue-downtown-ice-rink",
+      "name": "Bellevue Downtown Ice Rink",
+      "city": "Bellevue",
+      "aliases": [],
+      "sports": [
+        "ice_skating"
+      ],
+      "osm": "way/1451219368",
+      "googlePlaceId": null,
+      "lat": 47.611942,
+      "lng": -122.204388,
+      "website": "https://bellevueicerink.com",
+      "indoor": true,
+      "access": "fee",
+      "seasonal": true,
+      "schedule": {
+        "surface": "website"
+      }
+    }
+  ]
 }
