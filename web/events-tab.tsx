@@ -3,7 +3,10 @@
 // the Filters sheet and Saved show, and handles their taps.
 import type { Market, SkellyEvent } from './types';
 import { drawEventsHome, type HomeProps } from './components/EventsHome';
-import { drawEventSheet } from './components/EventSheet';
+import type { EventSheetProps } from './components/EventSheet';
+// The event sheet (and the Instagram post in it, #300) loads with its first open, not with the page.
+const sheetMod = () => import('./components/EventSheet');
+const drawEventSheet = (el: HTMLElement, p: EventSheetProps | null) => sheetMod().then((m) => m.drawEventSheet(el, p));
 import { drawFiltersSheet } from './components/FiltersSheet';
 import { drawSaved, type SavedItem } from './components/Saved';
 import { ICON } from './components/Icons';
@@ -110,7 +113,7 @@ export function createHome(ctx: HomeCtx) {
       act: { open: (ev) => open(ev.id), save: saveEv, when: setWhen, pickDay, filters: openFilters, clear },
     };
     drawEventsHome(el, props);
-    if (openId) drawSheet();
+    if (openId) void drawSheet();
     if ($('filtersSheet').hasAttribute('open')) drawFilters();
   }
 
@@ -123,10 +126,10 @@ export function createHome(ctx: HomeCtx) {
   // ---------- the event sheet ----------
   function drawSheet() {
     const ev = (ctx.events() ?? []).find((e) => e.id === openId);
-    if (!ev) { drawEventSheet($('eventSheetIn'), null); return; }
+    if (!ev) return drawEventSheet($('eventSheetIn'), null);
     const gen = ctx.generatedAt();
     const checked = gen ? (gen.slice(0, 10) === ctx.today() ? 'today' : dayName(gen.slice(0, 10))) : 'recently';
-    drawEventSheet($('eventSheetIn'), {
+    return drawEventSheet($('eventSheetIn'), {
       ev, today: ctx.today(), nowMin: ctx.nowMin(), miles: milesOf(ev), dataBase: ctx.dataBase, saved: isSaved(ev), calKey: ctx.calKey(ev), checked,
       close, save: () => saveEv(ev), share: () => share(ev), shared,
     });
@@ -136,16 +139,24 @@ export function createHome(ctx: HomeCtx) {
     openId = id; shared = '';
     const ev = (ctx.events() ?? []).find((e) => e.id === id);
     track('detail', { tab: 'events', kind: 'event', source: ev?.source?.slice(0, 40), region: ctx.usageRegion() });
-    drawSheet();
     const d = $('eventSheet') as HTMLDialogElement & { returnTo?: Element | null };
     d.returnTo = opener ?? document.activeElement;
-    d.classList.toggle('docked', wide());
-    if (!d.open) { if (wide()) d.show(); else d.showModal(); }
-    (d.querySelector('.es-x') as HTMLElement | null)?.focus({ preventScroll: true });
+    void drawSheet().then(() => {
+      if (openId !== id) return; // closed or another opened meanwhile
+      d.classList.toggle('docked', wide());
+      if (!d.open) { if (wide()) d.show(); else d.showModal(); }
+      (d.querySelector('.es-x') as HTMLElement | null)?.focus({ preventScroll: true });
+    });
     ctx.syncUrl();
     return true;
   }
   function close() { const d = $('eventSheet') as HTMLDialogElement; if (d.open) d.close(); openId = null; ctx.syncUrl(); } // the close event comes a moment later
+  // The map's place cards: an Instagram post's "See the post" opens its sheet, where the post shows
+  // live (#300), the same as a tap in the list; the link still works if the event isn't loaded.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('a[data-evopen]') as HTMLAnchorElement | null;
+    if (a && !(e as MouseEvent).metaKey && !(e as MouseEvent).ctrlKey && open(a.dataset.evopen ?? '', a)) e.preventDefault();
+  });
   $('eventSheet').addEventListener('close', () => { openId = null; drawEventSheet($('eventSheetIn'), null); ctx.syncUrl(); });
   // Esc closes it wherever focus is (docked on a computer it isn't modal, so focus may be on the list).
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ($('eventSheet') as HTMLDialogElement).open && !document.querySelector('dialog.sheet[open]:not(#eventSheet)')) close(); });
@@ -155,7 +166,7 @@ export function createHome(ctx: HomeCtx) {
       if (navigator.share && !wide()) { await navigator.share({ title: ev.title, url }); return; }
       await navigator.clipboard.writeText(url); shared = 'Link copied';
     } catch { shared = shared || ''; }
-    drawSheet();
+    void drawSheet();
   }
 
   // ---------- 📅 Pick a day ----------

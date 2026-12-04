@@ -1485,7 +1485,7 @@ test('site: an event opens in a sheet: hours, place, the main link, Directions, 
   assert.equal(new URL(page.url()).searchParams.get('event'), 'evt-night');
   // Save: pressed here, and on its row.
   await sheet.locator('.es-act', { hasText: 'Save' }).click();
-  assert.equal(await sheet.locator('.es-act[aria-pressed]').getAttribute('aria-pressed'), 'true');
+  await sheet.locator('.es-act[aria-pressed="true"]').waitFor(); // the sheet redraws a moment later (it loads on first open, #300)
   assert.equal(await page.locator('#events .hm-row', { hasText: 'Night Market' }).first().locator('.hm-heart').getAttribute('aria-pressed'), 'true');
   // Calendar opens the calendar sheet; Esc closes the event.
   await page.keyboard.press('Escape');
@@ -1662,6 +1662,31 @@ test('site: Events map: one pin per venue; a pin opens the place sheet (readable
   await page.locator(EV_WAIT).first().waitFor();
   assert.equal(await tabOn(), 'events');
   assert.equal(new URL(page.url()).searchParams.has('layout'), false);
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: an Instagram event shows its post live from Instagram in the sheet; the map card opens the same sheet (#300)', async () => {
+  const feed = structuredClone(EVENTS_MAP);
+  Object.assign(feed.events.find((e) => e.id === 'evt-autumn'), { sourceUrl: 'https://www.instagram.com/p/AbC123xyz/', source: 'Instagram @exampletree', account: 'exampletree', sourceId: 'instagram' });
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: feed, url: '/?view=events&when=all&event=evt-autumn', waitFor: '#eventSheet .es-title' });
+  const frame = page.locator('#eventSheet iframe.es-ig-f');
+  assert.equal(await frame.getAttribute('src'), 'https://www.instagram.com/p/AbC123xyz/embed/captioned/', 'the post, from Instagram');
+  assert.match(await page.locator('#eventSheet .es-ig-l').textContent(), /Live from Instagram/);
+  assert.equal(await page.locator('#eventSheet .es-go.alt').getAttribute('href'), 'https://www.instagram.com/p/AbC123xyz/');
+  assert.match(await page.locator('#eventSheet .es-foot').textContent(), /@exampletree's post · the post above is the latest word/);
+  const box = await page.locator('#eventSheet').boundingBox(), fb = await frame.boundingBox();
+  assert.ok(box && fb && fb.width <= box.width, 'fits the sheet');
+  await page.keyboard.press('Escape');
+  await page.locator('#eventSheet').waitFor({ state: 'hidden' });
+  // The map: the place card's "See the post" opens the same sheet, not the Instagram app.
+  await goTab('map');
+  await page.locator('#map .pin[data-pin="event:30.26720,-97.77290"]').click();
+  const card = page.locator('#placeSheet .ev-row', { hasText: 'Autumn Market' });
+  await card.locator('a.ev-go').click();
+  await frame.waitFor({ state: 'attached' });
+  assert.equal(await page.locator('#eventSheet .es-title').textContent(), 'Autumn Market');
+  // Any other event keeps its Event page button and no post.
+  assert.equal(await page.locator('#placeSheet .ev-row', { hasText: 'Dia de los Muertos' }).locator('a.ev-go').getAttribute('target'), '_blank');
   assert.deepEqual(pageErrors, []);
 });
 

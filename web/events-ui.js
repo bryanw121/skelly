@@ -236,6 +236,18 @@ export function eventWhen(ev, today) {
   return { top: shortDay(ev.startDate), main: `to ${weekDay(end)} ${shortDay(end)}`, range: true, dow: weekDay(ev.startDate) };
 }
 
+/**
+ * An Instagram post's or reel's embed page ("https://www.instagram.com/p/<code>/embed/captioned/"),
+ * or null for any other link (#300). The event sheet shows the post live from Instagram in it:
+ * Skelly keeps no copy, so an edited or deleted post shows as Instagram has it.
+ */
+export function igEmbedUrl(u) {
+  let x;
+  try { x = new URL(u ?? ''); } catch { return null; }
+  if (x.protocol !== 'https:' || !/(^|\.)instagram\.com$/i.test(x.hostname)) return null;
+  const m = /^\/(?:[A-Za-z0-9._]+\/)?(p|reel|tv)\/([A-Za-z0-9_-]{5,40})\/?$/.exec(x.pathname);
+  return m ? `https://www.instagram.com/${m[1] === 'reel' ? 'reel' : 'p'}/${m[2]}/embed/captioned/` : null;
+}
 /** The card's main button: Instagram posts read "See the post", anything else "Event page". */
 export const eventCta = (ev) => (/(^|\.)instagram\.com$/i.test((() => { try { return new URL(ev.sourceUrl).hostname; } catch { return ''; } })()) ? 'See the post' : 'Event page');
 
