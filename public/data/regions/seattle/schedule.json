@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T23:12:36.030Z",
+  "region": {
+    "id": "seattle",
+    "name": "Seattle, WA",
+    "timezone": "America/Los_Angeles"
+  },
+  "sources": [
+    {
+      "id": "seattle-reclub",
+      "name": "Reclub · Seattle clubs",
+      "sport": "volleyball",
+      "region": "seattle",
+      "cadence": "1h",
+      "adapter": "reclub",
+      "kind": "Reclub club pages",
+      "site": "https://reclub.co/clubs/@skillsetvolleyball-seattle",
+      "links": [
+        {
+          "name": "Skillsetvolleyball Seattle",
+          "url": "https://reclub.co/clubs/@skillsetvolleyball-seattle"
+        },
+        {
+          "name": "Seattlevolleyball",
+          "url": "https://reclub.co/clubs/@seattlevolleyball"
+        }
+      ],
+      "ok": true,
+      "checkedAt": "2026-12-04T23:07:28.329Z",
+      "count": 0,
+      "warnings": [
+        "No upcoming Reclub meets on any club page"
+      ]
+    }
+  ],
+  "sessions": [],
+  "publicCourts": null,
+  "venues": []
+}

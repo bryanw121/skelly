@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        249,
         250,
         247,
         245,
@@ -11,9 +10,10 @@
         256,
         252,
         252,
-        249
+        249,
+        242
       ],
-      "sessions": 249,
+      "sessions": 242,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -32,10 +32,10 @@
         106,
         106,
         106,
-        106,
         105,
         103,
         103,
+        101,
         101,
         101,
         101
@@ -75,12 +75,12 @@
         22,
         22,
         22,
-        22,
         21,
         23,
         23,
         23,
         23,
+        22,
         22
       ],
       "sessions": 22,
@@ -213,7 +213,7 @@
     "reclub": {
       "counts": [
         4,
-        4,
+        5,
         5,
         5,
         5,
@@ -352,11 +352,11 @@
         3,
         3,
         3,
+        4,
+        4,
+        4,
+        4,
         3,
-        4,
-        4,
-        4,
-        4,
         3
       ],
       "sessions": 3,
@@ -708,7 +708,7 @@
         2,
         2,
         2,
-        2,
+        1,
         1,
         1,
         1,
@@ -762,10 +762,10 @@
         33,
         33,
         33,
-        33,
         34,
         34,
         34,
+        32,
         32,
         32
       ],
@@ -925,7 +925,7 @@
       "contentHash": "d629c9306111f449"
     },
     "georgetown-pickleball": {
-      "failStreak": 721
+      "failStreak": 722
     },
     "dallas-reclub": {
       "counts": [
@@ -1061,13 +1061,13 @@
     },
     "houston-reclub": {
       "counts": [
-        25,
         26,
         26,
         27,
         29,
         24,
         24,
+        23,
         23,
         23,
         23
@@ -1237,6 +1237,14 @@
       "sessions": 0,
       "coverage": {}
     },
+    "seattle-reclub": {
+      "counts": [
+        0
+      ],
+      "sessions": 0,
+      "coverage": {},
+      "shape": []
+    },
     "manual": {
       "counts": [
         14,
@@ -1283,6 +1291,7 @@
     "manual:beecave-on-ice-sun:stale:2026-10-26",
     "manual:beecave-on-ice-tue:changed:2026-11-24",
     "manual:beecave-on-ice-tue:stale:2026-10-26",
-    "manual:four-seasons-ice-rodeo:changed:2026-12-02"
+    "manual:four-seasons-ice-rodeo:changed:2026-12-02",
+    "seattle-reclub:warning:No upcoming Reclub meets on any club page"
   ]
 }

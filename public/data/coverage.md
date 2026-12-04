@@ -41,3 +41,7 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 | The Zone | Houston | volleyball | 1 | houston-reclub | yes |
 | Third Coast Volleyball Club | Houston | volleyball | 1 | houston-reclub | yes |
 
+## Seattle, WA
+
+0 venues with sessions: 0 read directly or bookable, 0 second-hand only.
+

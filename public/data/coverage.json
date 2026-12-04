@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T22:13:56.190Z",
+ "generatedAt": "2026-12-04T23:18:51.569Z",
  "regions": [
   {
    "id": "austin",
@@ -54,22 +54,10 @@
      "lead": false
     },
     {
-     "venue": "Austin Pickle Ranch",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 84,
-     "pinned": true,
-     "booking": true,
-     "via": [
-      "austin-club-openplay"
-     ],
-     "lead": false
-    },
-    {
      "venue": "Eastside Paddle Club",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 83,
+     "sessions": 81,
      "pinned": true,
      "booking": true,
      "via": [
@@ -81,7 +69,19 @@
      "venue": "Pickle Pit Stop",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 82,
+     "sessions": 81,
+     "pinned": true,
+     "booking": true,
+     "via": [
+      "austin-club-openplay"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Austin Pickle Ranch",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 80,
      "pinned": true,
      "booking": true,
      "via": [
@@ -561,6 +561,11 @@
      "lead": true
     }
    ]
+  },
+  {
+   "id": "seattle",
+   "name": "Seattle, WA",
+   "rows": []
   }
  ]
 }
