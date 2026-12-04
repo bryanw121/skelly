@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T02:31:37.271Z",
+ "generatedAt": "2026-12-04T08:49:39.138Z",
  "regions": [
   {
    "id": "austin",
@@ -45,7 +45,7 @@
      "venue": "Austin PickleHaus",
      "city": "Pflugerville",
      "sport": "pickleball",
-     "sessions": 105,
+     "sessions": 103,
      "pinned": true,
      "booking": true,
      "via": [
@@ -54,10 +54,22 @@
      "lead": false
     },
     {
+     "venue": "Pickle Pit Stop",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 85,
+     "pinned": true,
+     "booking": true,
+     "via": [
+      "austin-club-openplay"
+     ],
+     "lead": false
+    },
+    {
      "venue": "Eastside Paddle Club",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 83,
+     "sessions": 81,
      "pinned": true,
      "booking": true,
      "via": [
@@ -69,19 +81,7 @@
      "venue": "Austin Pickle Ranch",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 82,
-     "pinned": true,
-     "booking": true,
-     "via": [
-      "austin-club-openplay"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Pickle Pit Stop",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 79,
+     "sessions": 76,
      "pinned": true,
      "booking": true,
      "via": [
@@ -93,7 +93,7 @@
      "venue": "Chaparral Ice",
      "city": "N. Austin (Northcross)",
      "sport": "ice_skating",
-     "sessions": 33,
+     "sessions": 34,
      "pinned": true,
      "booking": false,
      "via": [
@@ -117,7 +117,7 @@
      "venue": "Volleyworld (Georgetown)",
      "city": "Georgetown",
      "sport": "volleyball",
-     "sessions": 13,
+     "sessions": 14,
      "pinned": true,
      "booking": false,
      "via": [
@@ -129,7 +129,7 @@
      "venue": "Volleyworld (Pflugerville)",
      "city": "Pflugerville",
      "sport": "volleyball",
-     "sessions": 12,
+     "sessions": 13,
      "pinned": true,
      "booking": false,
      "via": [
@@ -155,7 +155,7 @@
      "venue": "ATX Beach",
      "city": "North Austin",
      "sport": "volleyball",
-     "sessions": 5,
+     "sessions": 6,
      "pinned": true,
      "booking": false,
      "via": [
@@ -177,19 +177,7 @@
      "lead": false
     },
     {
-     "venue": "Gus Garcia Recreation Center",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 4,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "austin-city-pickleball"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Dittmar Recreation Center",
+     "venue": "George Morales Dove Springs Recreation Center",
      "city": "Austin",
      "sport": "pickleball",
      "sessions": 3,
@@ -201,7 +189,7 @@
      "lead": false
     },
     {
-     "venue": "George Morales Dove Springs Recreation Center",
+     "venue": "Gus Garcia Recreation Center",
      "city": "Austin",
      "sport": "pickleball",
      "sessions": 3,
@@ -221,6 +209,18 @@
      "booking": false,
      "via": [
       "volleyball-austin"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Dittmar Recreation Center",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 2,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "austin-city-pickleball"
      ],
      "lead": false
     },
@@ -285,18 +285,6 @@
      "lead": false
     },
     {
-     "venue": "Alamo Recreation Center",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "austin-city-pickleball"
-     ],
-     "lead": false
-    },
-    {
      "venue": "Dittmar Recreation Center",
      "city": "Austin",
      "sport": "volleyball",
@@ -305,18 +293,6 @@
      "booking": false,
      "via": [
       "manual"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Dottie Jordan Recreation Center",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "austin-city-pickleball"
      ],
      "lead": false
     },
@@ -429,18 +405,6 @@
    "name": "Houston, TX",
    "rows": [
     {
-     "venue": "Champion Forest Baptist Church - Champions Campus",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 5,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
      "venue": "Collins Park",
      "city": "Houston",
      "sport": "volleyball",
@@ -453,7 +417,7 @@
      "lead": true
     },
     {
-     "venue": "Houston Stars",
+     "venue": "Champion Forest Baptist Church - Champions Campus",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 3,
@@ -466,6 +430,18 @@
     },
     {
      "venue": "Absolute Volleyball Academy and Absolute Beach",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 2,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
+     "venue": "Houston Stars",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 2,
@@ -490,18 +466,6 @@
     },
     {
      "venue": "T4 Court Rentals",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 2,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
-     "venue": "Tellepsen Family Downtown YMCA",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 2,
@@ -561,7 +525,7 @@
      "lead": true
     },
     {
-     "venue": "Spike Sport Club",
+     "venue": "Tellepsen Family Downtown YMCA",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,

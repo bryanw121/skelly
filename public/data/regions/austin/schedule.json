@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T02:19:57.594Z",
+  "generatedAt": "2026-12-04T08:41:50.439Z",
   "region": {
     "id": "austin",
     "name": "Austin, TX",
@@ -17,8 +17,8 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-12-04T02:13:45.038Z",
-      "count": 244
+      "checkedAt": "2026-12-04T08:36:04.771Z",
+      "count": 242
     },
     {
       "id": "austin-picklehaus",
@@ -30,8 +30,8 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-12-04T02:13:45.106Z",
-      "count": 105
+      "checkedAt": "2026-12-04T08:36:04.772Z",
+      "count": 103
     },
     {
       "id": "holy-pickle",
@@ -43,7 +43,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-12-04T02:13:45.106Z",
+      "checkedAt": "2026-12-04T08:36:04.773Z",
       "count": 0
     },
     {
@@ -56,8 +56,8 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-12-04T02:13:45.106Z",
-      "count": 21
+      "checkedAt": "2026-12-04T08:36:04.773Z",
+      "count": 23
     },
     {
       "id": "atxbeach",
@@ -69,7 +69,7 @@
       "kind": "Venue's schedule page",
       "site": "https://goteamup.com/w9142954/p/9142954-atx-beach/memberships/223927/",
       "ok": true,
-      "checkedAt": "2026-12-03T22:14:09.665Z",
+      "checkedAt": "2026-12-04T08:36:04.774Z",
       "count": 2
     },
     {
@@ -109,7 +109,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-04T02:13:45.111Z",
+      "checkedAt": "2026-12-04T08:36:04.775Z",
       "count": 5
     },
     {
@@ -136,8 +136,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-04T02:13:45.488Z",
-      "count": 3
+      "checkedAt": "2026-12-04T08:36:05.073Z",
+      "count": 4
     },
     {
       "id": "volleyball-austin",
@@ -155,7 +155,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-03T22:14:11.204Z",
+      "checkedAt": "2026-12-04T08:36:06.323Z",
       "count": 2
     },
     {
@@ -174,7 +174,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-03T22:14:11.435Z",
+      "checkedAt": "2026-12-04T08:36:08.538Z",
       "count": 1
     },
     {
@@ -193,7 +193,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-03T22:14:11.676Z",
+      "checkedAt": "2026-12-04T08:36:08.712Z",
       "count": 10
     },
     {
@@ -206,8 +206,8 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-12-04T02:13:46.697Z",
-      "count": 33
+      "checkedAt": "2026-12-04T08:36:09.209Z",
+      "count": 34
     },
     {
       "id": "ice-and-field",
@@ -219,7 +219,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-12-04T02:13:47.992Z",
+      "checkedAt": "2026-12-04T08:36:10.039Z",
       "count": 14
     },
     {
@@ -245,253 +245,13 @@
       "kind": "City parks schedule",
       "site": "https://parks.georgetown.org/?p=18244",
       "ok": false,
-      "checkedAt": "2026-12-04T02:13:48.853Z",
+      "checkedAt": "2026-12-04T08:36:14.811Z",
       "failingSince": "2026-11-15T16:13:18.374Z",
       "error": "fetch failed",
       "kept": 0
     }
   ],
   "sessions": [
-    {
-      "id": "openplay-eastside-paddle-club-01a17e8d-893a-7338-8b25-b224a0ad6922",
-      "date": "2026-12-03",
-      "start": "18:00",
-      "end": "20:00",
-      "sport": "pickleball",
-      "title": " Level 3 Session (Intermediate Open Play)",
-      "venue": "Eastside Paddle Club",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "Intermediate",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://espc.podplay.app/community/events/01a17e8d-893a-7338-8b25-b224a0ad6922",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-eastside-paddle",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-eastside-paddle-club-01a17e8e-6f2d-7338-8b2f-2413be695cd0",
-      "date": "2026-12-03",
-      "start": "18:00",
-      "end": "20:00",
-      "sport": "pickleball",
-      "title": "4.0+ DUPR Session (Advanced Open Play)",
-      "venue": "Eastside Paddle Club",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "4.0+",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://espc.podplay.app/community/events/01a17e8e-6f2d-7338-8b2f-2413be695cd0",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-eastside-paddle",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a170f7-c1cb-7bbd-99d5-ddadf45b2ff1",
-      "date": "2026-12-03",
-      "start": "19:00",
-      "end": "21:00",
-      "sport": "pickleball",
-      "title": "Open Play: 4.0+ DUPR",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "4.0+",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a170f7-c1cb-7bbd-99d5-ddadf45b2ff1",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a170e3-5b40-7aad-9e63-07f899419daa",
-      "date": "2026-12-03",
-      "start": "19:00",
-      "end": "21:00",
-      "sport": "pickleball",
-      "title": "Open Play: 3.5+ DUPR",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "3.5+",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a170e3-5b40-7aad-9e63-07f899419daa",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a170c7-dfa9-7bbd-9939-9f810492a21e",
-      "date": "2026-12-03",
-      "start": "19:00",
-      "end": "21:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 3",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a170c7-dfa9-7bbd-9939-9f810492a21e",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a170be-369b-7bbd-9917-eb54458b679e",
-      "date": "2026-12-03",
-      "start": "19:00",
-      "end": "21:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 2",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a170be-369b-7bbd-9917-eb54458b679e",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-pickle-pit-stop-4fc0acd763378b3e",
-      "date": "2026-12-03",
-      "start": "20:00",
-      "end": "22:00",
-      "sport": "pickleball",
-      "title": "Open Play- Advanced (Suggested DUPR 4.00-5.00)",
-      "venue": "Pickle Pit Stop",
-      "city": "Austin",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "4.00–5.00",
-      "price": "$18 / person (venue rate; confirm)",
-      "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://app.courtreserve.com/Online/Events/Details/15273/AQYRQXB1527378?resId=64054080",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-pickle-pit-stop",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a22988-f6f4-7660-af79-ad9563e9049e",
-      "date": "2026-12-03",
-      "start": "21:00",
-      "end": "23:30",
-      "sport": "pickleball",
-      "title": "Open Play: Level 1 / Level 2",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$12 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a22988-f6f4-7660-af79-ad9563e9049e",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a17015-290d-7aad-9bde-31c267a35e8d",
-      "date": "2026-12-03",
-      "start": "21:00",
-      "end": "23:30",
-      "sport": "pickleball",
-      "title": "Open Play: Level 3",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$12 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a17015-290d-7aad-9bde-31c267a35e8d",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
     {
       "id": "openplay-pickle-pit-stop-c060d7edb5f17838",
       "date": "2026-12-04",
@@ -516,7 +276,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -543,7 +303,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -569,7 +329,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -595,7 +355,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -623,7 +383,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -650,7 +410,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -676,7 +436,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -703,7 +463,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -730,7 +490,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -757,7 +517,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -783,7 +543,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -811,7 +571,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -838,7 +598,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -864,7 +624,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -890,7 +650,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -916,7 +676,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -942,7 +702,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -968,7 +728,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -995,7 +755,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1022,7 +782,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -1049,7 +809,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -1075,7 +835,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1102,7 +862,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -1129,7 +889,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -1155,7 +915,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1181,7 +941,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1208,7 +968,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1235,7 +995,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1262,7 +1022,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1290,7 +1050,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -1316,7 +1076,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1344,7 +1104,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -1370,7 +1130,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1396,7 +1156,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1422,7 +1182,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1450,7 +1210,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -1476,7 +1236,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1503,7 +1263,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -1531,7 +1291,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -1557,7 +1317,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1583,7 +1343,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1609,7 +1369,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1636,7 +1396,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1663,7 +1423,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1691,7 +1451,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -1718,7 +1478,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -1744,7 +1504,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1770,7 +1530,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1796,7 +1556,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1823,7 +1583,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1850,7 +1610,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -1877,7 +1637,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -1904,7 +1664,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -1930,7 +1690,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1956,7 +1716,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -1982,7 +1742,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2008,7 +1768,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -2035,7 +1795,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -2061,7 +1821,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2087,7 +1847,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2114,7 +1874,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2141,7 +1901,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -2169,7 +1929,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -2195,7 +1955,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2221,7 +1981,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2247,7 +2007,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2275,7 +2035,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -2301,7 +2061,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2327,7 +2087,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2353,7 +2113,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2380,7 +2140,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -2408,7 +2168,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -2434,7 +2194,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2460,7 +2220,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2486,7 +2246,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2513,7 +2273,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -2539,7 +2299,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2565,7 +2325,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2591,7 +2351,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2618,7 +2378,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2645,7 +2405,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2673,7 +2433,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -2700,7 +2460,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -2726,7 +2486,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2752,7 +2512,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2778,7 +2538,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2805,7 +2565,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2832,7 +2592,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -2858,7 +2618,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2884,7 +2644,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2910,7 +2670,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2937,7 +2697,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -2964,7 +2724,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -2990,7 +2750,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3016,7 +2776,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3042,7 +2802,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -3069,7 +2829,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -3097,7 +2857,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -3123,7 +2883,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3149,7 +2909,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3175,7 +2935,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3202,7 +2962,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -3228,7 +2988,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3254,7 +3014,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3280,7 +3040,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3306,7 +3066,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3332,7 +3092,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3359,7 +3119,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -3387,7 +3147,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -3414,7 +3174,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3440,7 +3200,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3466,7 +3226,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3492,7 +3252,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3519,7 +3279,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3546,7 +3306,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
@@ -3573,7 +3333,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -3601,7 +3361,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -3628,7 +3388,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -3654,7 +3414,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -3681,7 +3441,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -3708,7 +3468,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -3735,7 +3495,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -3763,7 +3523,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -3790,7 +3550,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -3817,7 +3577,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -3844,7 +3604,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -3872,7 +3632,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -3899,7 +3659,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -3926,7 +3686,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -3953,7 +3713,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -3981,7 +3741,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -4008,7 +3768,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4036,7 +3796,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -4063,7 +3823,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4090,7 +3850,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -4117,7 +3877,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4145,7 +3905,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -4172,7 +3932,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4199,7 +3959,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4226,7 +3986,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4253,7 +4013,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4280,7 +4040,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4308,7 +4068,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -4335,7 +4095,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4362,7 +4122,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4390,7 +4150,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -4417,7 +4177,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4445,7 +4205,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -4472,7 +4232,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "rescheduled",
       "previousStart": "2026-12-09 14:00"
@@ -4499,7 +4259,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -4526,7 +4286,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4553,7 +4313,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4581,7 +4341,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -4608,7 +4368,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4635,7 +4395,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4663,7 +4423,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -4690,7 +4450,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4717,7 +4477,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4744,7 +4504,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4772,7 +4532,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -4799,7 +4559,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4827,7 +4587,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -4854,7 +4614,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4881,7 +4641,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -4908,7 +4668,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4936,7 +4696,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -4963,7 +4723,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -4990,7 +4750,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5017,7 +4777,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5044,7 +4804,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5072,7 +4832,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5100,7 +4860,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5127,7 +4887,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5154,7 +4914,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5182,7 +4942,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5210,7 +4970,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5236,7 +4996,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5263,7 +5023,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5290,7 +5050,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5318,7 +5078,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5345,7 +5105,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5372,7 +5132,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5400,7 +5160,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5426,7 +5186,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5454,7 +5214,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5482,7 +5242,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5509,7 +5269,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5537,7 +5297,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5564,7 +5324,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5591,7 +5351,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5618,7 +5378,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5645,7 +5405,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5671,7 +5431,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5698,7 +5458,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5725,7 +5485,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5753,7 +5513,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5781,7 +5541,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5808,7 +5568,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5836,7 +5596,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5863,7 +5623,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5891,7 +5651,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5918,7 +5678,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -5945,7 +5705,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5971,7 +5731,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -5998,7 +5758,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -6026,7 +5786,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6053,7 +5813,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -6081,7 +5841,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6108,7 +5868,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -6136,7 +5896,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6162,7 +5922,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6189,7 +5949,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -6217,7 +5977,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6244,7 +6004,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6272,7 +6032,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6299,7 +6059,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -6327,7 +6087,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6355,7 +6115,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6382,7 +6142,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6410,7 +6170,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6438,7 +6198,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6466,7 +6226,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6493,7 +6253,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -6521,7 +6281,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6549,7 +6309,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6575,7 +6335,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6603,7 +6363,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6631,7 +6391,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6658,7 +6418,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -6686,7 +6446,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6714,7 +6474,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6741,7 +6501,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6769,7 +6529,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
@@ -6796,7 +6556,7 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
@@ -6824,163 +6584,202 @@
       "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
     {
-      "id": "opencourt-4e28e9fa-aa05-46b1-afba-1ff84d711a22",
-      "date": "2026-12-03",
+      "id": "openplay-pickle-pit-stop-6a11587ea495cb9a",
+      "date": "2026-12-18",
+      "start": "08:00",
+      "end": "10:00",
+      "sport": "pickleball",
+      "title": "Open Play- Intermediate (Suggested DUPR 3.00-3.99)",
+      "venue": "Pickle Pit Stop",
+      "city": "Austin",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "3.00–3.99",
+      "price": "$18 / person (venue rate; confirm)",
+      "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
+      "scheduleBasis": "directory_listing",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "source": "https://openplaymap.com/open-play/austin",
+      "signup": {
+        "url": "https://app.courtreserve.com/Online/Events/Details/15273/YVQHVH31527358?resId=63839009",
+        "label": "Book with venue"
+      },
+      "sourceId": "austin-club-openplay",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-pickle-pit-stop",
+      "status": "scheduled"
+    },
+    {
+      "id": "openplay-pickle-pit-stop-43481fb29187e1fe",
+      "date": "2026-12-18",
+      "start": "10:00",
+      "end": "12:00",
+      "sport": "pickleball",
+      "title": "Open Play- Intermediate (Suggested DUPR 3.00-3.99)",
+      "venue": "Pickle Pit Stop",
+      "city": "Austin",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "3.00–3.99",
+      "price": "$18 / person (venue rate; confirm)",
+      "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
+      "scheduleBasis": "directory_listing",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "source": "https://openplaymap.com/open-play/austin",
+      "signup": {
+        "url": "https://app.courtreserve.com/Online/Events/Details/15273/KY6XV2L15273619?resId=63839974",
+        "label": "Book with venue"
+      },
+      "sourceId": "austin-club-openplay",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-pickle-pit-stop",
+      "status": "scheduled"
+    },
+    {
+      "id": "openplay-pickle-pit-stop-58cabeb7f50f51d6",
+      "date": "2026-12-18",
+      "start": "12:00",
+      "end": "14:00",
+      "sport": "pickleball",
+      "title": "GATED Open Play- Advanced (Targeted DUPR 4.00-5.00)",
+      "venue": "Pickle Pit Stop",
+      "city": "Austin",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "4.00–5.00",
+      "price": "$18 / person (venue rate; confirm)",
+      "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
+      "scheduleBasis": "directory_listing",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "source": "https://openplaymap.com/open-play/austin",
+      "signup": {
+        "url": "https://app.courtreserve.com/Online/Events/Details/15273/2PWDG6H15273229?resId=63838109",
+        "label": "Book with venue"
+      },
+      "sourceId": "austin-club-openplay",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-pickle-pit-stop",
+      "status": "scheduled"
+    },
+    {
+      "id": "openplay-pickle-pit-stop-45f24a678f4c0b23",
+      "date": "2026-12-18",
+      "start": "14:00",
+      "end": "17:00",
+      "sport": "pickleball",
+      "title": "Open Play- All Levels",
+      "venue": "Pickle Pit Stop",
+      "city": "Austin",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "Price not listed",
+      "scheduleBasis": "directory_listing",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "source": "https://openplaymap.com/open-play/austin",
+      "signup": {
+        "url": "https://app.courtreserve.com/Online/Events/Details/15273/7B8OUWJ15273539?resId=63838217",
+        "label": "Book with venue"
+      },
+      "sourceId": "austin-club-openplay",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-pickle-pit-stop",
+      "status": "scheduled"
+    },
+    {
+      "id": "openplay-pickle-pit-stop-4256c62db2e8ed7f",
+      "date": "2026-12-18",
+      "start": "17:00",
+      "end": "19:00",
+      "sport": "pickleball",
+      "title": "Open Play- Beginner (Suggested DUPR 2.00-2.99)",
+      "venue": "Pickle Pit Stop",
+      "city": "Austin",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "2.00–2.99",
+      "price": "$18 / person (venue rate; confirm)",
+      "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
+      "scheduleBasis": "directory_listing",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "source": "https://openplaymap.com/open-play/austin",
+      "signup": {
+        "url": "https://app.courtreserve.com/Online/Events/Details/15273/LZXWXMM15273866?resId=63839200",
+        "label": "Book with venue"
+      },
+      "sourceId": "austin-club-openplay",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-pickle-pit-stop",
+      "status": "scheduled"
+    },
+    {
+      "id": "openplay-pickle-pit-stop-03165165ef86338b",
+      "date": "2026-12-18",
       "start": "19:00",
       "end": "21:00",
       "sport": "pickleball",
-      "title": "Austin PickleHaus · Mixed Night · Gated 3.6+",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
+      "title": "Open Play- Advanced (Suggested DUPR 4.00-5.00)",
+      "venue": "Pickle Pit Stop",
+      "city": "Austin",
       "surface": "indoor",
       "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "3.6–6 required",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/4e28e9fa-aa05-46b1-afba-1ff84d711a22",
+      "level": "4.00–5.00",
+      "price": "$18 / person (venue rate; confirm)",
+      "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
+      "scheduleBasis": "directory_listing",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "source": "https://openplaymap.com/open-play/austin",
       "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/4e28e9fa-aa05-46b1-afba-1ff84d711a22",
-        "label": "View event & book"
+        "url": "https://app.courtreserve.com/Online/Events/Details/15273/EXH172U15273964?resId=63838893",
+        "label": "Book with venue"
       },
-      "sourceId": "austin-picklehaus",
+      "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
     {
-      "id": "opencourt-7e391f27-e836-4b72-8fd0-97058a75d4f4",
-      "date": "2026-12-03",
-      "start": "19:00",
-      "end": "21:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Gated 3.2+ Open Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "3.2–6 required",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/7e391f27-e836-4b72-8fd0-97058a75d4f4",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/7e391f27-e836-4b72-8fd0-97058a75d4f4",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-a0f6cc32-6991-4f6d-9ee1-fe63c787eb9f",
-      "date": "2026-12-03",
-      "start": "20:00",
-      "end": "22:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 2 · Intermediate",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "2.5–3.59 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/a0f6cc32-6991-4f6d-9ee1-fe63c787eb9f",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/a0f6cc32-6991-4f6d-9ee1-fe63c787eb9f",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-bbc49c3d-d997-416d-aec1-8f6a9ba0167a",
-      "date": "2026-12-03",
-      "start": "20:00",
-      "end": "22:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 1 · Beginner",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "0–2.49 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/bbc49c3d-d997-416d-aec1-8f6a9ba0167a",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/bbc49c3d-d997-416d-aec1-8f6a9ba0167a",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-287d5f4e-e162-42c7-9baa-7cd73d903967",
-      "date": "2026-12-03",
+      "id": "openplay-pickle-pit-stop-b99836aee6f0401b",
+      "date": "2026-12-18",
       "start": "21:00",
       "end": "23:00",
       "sport": "pickleball",
-      "title": "Austin PickleHaus · Gated 4.0+ Open Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
+      "title": "Open Play- Intermediate (Suggested DUPR 3.00-3.99)",
+      "venue": "Pickle Pit Stop",
+      "city": "Austin",
       "surface": "indoor",
       "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "4–6 required",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/287d5f4e-e162-42c7-9baa-7cd73d903967",
+      "level": "3.00–3.99",
+      "price": "$18 / person (venue rate; confirm)",
+      "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
+      "scheduleBasis": "directory_listing",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 3, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "source": "https://openplaymap.com/open-play/austin",
       "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/287d5f4e-e162-42c7-9baa-7cd73d903967",
-        "label": "View event & book"
+        "url": "https://app.courtreserve.com/Online/Events/Details/15273/WYSGVV415273106?resId=63839295",
+        "label": "Book with venue"
       },
-      "sourceId": "austin-picklehaus",
+      "sourceId": "austin-club-openplay",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-c001d48c-6c99-40f6-aa99-bdb42d870d3f",
-      "date": "2026-12-03",
-      "start": "22:00",
-      "end": "24:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Unrestricted Open Play (Late Night)",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$8 / person (nonmember)",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/c001d48c-6c99-40f6-aa99-bdb42d870d3f",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/c001d48c-6c99-40f6-aa99-bdb42d870d3f",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-pickle-pit-stop",
       "status": "scheduled"
     },
     {
@@ -7005,7 +6804,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7031,7 +6830,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7056,7 +6855,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7082,394 +6881,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-2b326942-ef39-4291-942b-abe1522141de",
-      "date": "2026-12-03",
-      "start": "07:00",
-      "end": "10:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Gated 3.6+ Open Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$8 / person (nonmember)",
-      "level": "3.6–6 required",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/2b326942-ef39-4291-942b-abe1522141de",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/2b326942-ef39-4291-942b-abe1522141de",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-961c5bd8-12fd-4b5b-b576-3091f4159383",
-      "date": "2026-12-03",
-      "start": "10:00",
-      "end": "12:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Gated 4.0+ Open Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$8 / person (nonmember)",
-      "level": "4–6 required",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/961c5bd8-12fd-4b5b-b576-3091f4159383",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/961c5bd8-12fd-4b5b-b576-3091f4159383",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-2ef9d8de-d23d-440b-9d91-57f0a18e5586",
-      "date": "2026-12-03",
-      "start": "13:00",
-      "end": "16:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · All Levels $5 Happy Hour Open Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$5 / person (nonmember)",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/2ef9d8de-d23d-440b-9d91-57f0a18e5586",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/2ef9d8de-d23d-440b-9d91-57f0a18e5586",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-ec501950-ca5b-4778-8e6b-4289aa54833a",
-      "date": "2026-12-03",
-      "start": "17:00",
-      "end": "19:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 3 · Advanced",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "3.6–6 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/ec501950-ca5b-4778-8e6b-4289aa54833a",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/ec501950-ca5b-4778-8e6b-4289aa54833a",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-fac9000c-b6b1-447d-84c4-1a6cdf489755",
-      "date": "2026-12-03",
-      "start": "10:00",
-      "end": "12:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 2 · Intermediate",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$8 / person (nonmember)",
-      "level": "2.5–3.59 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/fac9000c-b6b1-447d-84c4-1a6cdf489755",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/fac9000c-b6b1-447d-84c4-1a6cdf489755",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-fc234b30-3693-4c33-87e7-5e9b762cf3b9",
-      "date": "2026-12-03",
-      "start": "07:00",
-      "end": "09:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 2 · Intermediate",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$8 / person (nonmember)",
-      "level": "2.5–3.59 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/fc234b30-3693-4c33-87e7-5e9b762cf3b9",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/fc234b30-3693-4c33-87e7-5e9b762cf3b9",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-d6c23e94-e3c4-49ce-b4cb-d6fc8da05fb7",
-      "date": "2026-12-03",
-      "start": "11:00",
-      "end": "14:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 1 Neuling Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$8 / person (nonmember)",
-      "level": "0–2.49 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/d6c23e94-e3c4-49ce-b4cb-d6fc8da05fb7",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/d6c23e94-e3c4-49ce-b4cb-d6fc8da05fb7",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-e71c252e-dd1e-4ff0-8f9c-df9a9679a271",
-      "date": "2026-12-03",
-      "start": "16:00",
-      "end": "18:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 1 · Beginner",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "0–2.49 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e71c252e-dd1e-4ff0-8f9c-df9a9679a271",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e71c252e-dd1e-4ff0-8f9c-df9a9679a271",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-f48bc568-bf79-42a0-9189-69b31c1f2727",
-      "date": "2026-12-03",
-      "start": "17:00",
-      "end": "19:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 2 · Intermediate",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "2.5–3.59 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/f48bc568-bf79-42a0-9189-69b31c1f2727",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/f48bc568-bf79-42a0-9189-69b31c1f2727",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-dffdcffd-91fa-467a-914c-e886166261ae",
-      "date": "2026-12-03",
-      "start": "09:00",
-      "end": "11:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Prime Time 50+ Open Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$5 / person (nonmember)",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/dffdcffd-91fa-467a-914c-e886166261ae",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/dffdcffd-91fa-467a-914c-e886166261ae",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-29648e1f-f0df-4c0d-ad3f-227014e3ecd6",
-      "date": "2026-12-03",
-      "start": "09:00",
-      "end": "11:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 1 · Beginner",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$8 / person (nonmember)",
-      "level": "0–2.49 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/29648e1f-f0df-4c0d-ad3f-227014e3ecd6",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/29648e1f-f0df-4c0d-ad3f-227014e3ecd6",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-e4008647-90fa-4802-9a3a-8e7a69d8c15e",
-      "date": "2026-12-04",
-      "start": "20:00",
-      "end": "22:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Gated 3.2+ Open Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "3.2–6 required",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e4008647-90fa-4802-9a3a-8e7a69d8c15e",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e4008647-90fa-4802-9a3a-8e7a69d8c15e",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-04234700-35ce-4bd7-8975-e23f42199231",
-      "date": "2026-12-04",
-      "start": "22:00",
-      "end": "24:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Unrestricted Open Play (Late Night)",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$8 / person (nonmember)",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/04234700-35ce-4bd7-8975-e23f42199231",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/04234700-35ce-4bd7-8975-e23f42199231",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-e5fd71cf-7eef-453a-956b-563be9a62ed4",
-      "date": "2026-12-04",
-      "start": "16:00",
-      "end": "18:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Gated 3.6+ Open Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "3.6–6 required",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e5fd71cf-7eef-453a-956b-563be9a62ed4",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e5fd71cf-7eef-453a-956b-563be9a62ed4",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-c6c89a33-d247-4bb7-9d1d-d068623190a8",
-      "date": "2026-12-04",
-      "start": "19:00",
-      "end": "22:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · King of the Haus · Gated 4.0+",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "4–6 required",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/c6c89a33-d247-4bb7-9d1d-d068623190a8",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/c6c89a33-d247-4bb7-9d1d-d068623190a8",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7494,7 +6906,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7520,33 +6932,33 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
     {
-      "id": "opencourt-e1f195a4-d29f-4a60-81e8-8ea453acd78d",
+      "id": "opencourt-e5fd71cf-7eef-453a-956b-563be9a62ed4",
       "date": "2026-12-04",
-      "start": "18:00",
-      "end": "20:00",
+      "start": "16:00",
+      "end": "18:00",
       "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 1 · Beginner",
+      "title": "Austin PickleHaus · Gated 3.6+ Open Play",
       "venue": "Austin PickleHaus",
       "city": "Pflugerville",
       "surface": "indoor",
       "type": "Open play",
       "price": "$15 / person (nonmember)",
-      "level": "0–2.49 recommended",
+      "level": "3.6–6 required",
       "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e1f195a4-d29f-4a60-81e8-8ea453acd78d",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e5fd71cf-7eef-453a-956b-563be9a62ed4",
       "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e1f195a4-d29f-4a60-81e8-8ea453acd78d",
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e5fd71cf-7eef-453a-956b-563be9a62ed4",
         "label": "View event & book"
       },
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7572,7 +6984,110 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-e1f195a4-d29f-4a60-81e8-8ea453acd78d",
+      "date": "2026-12-04",
+      "start": "18:00",
+      "end": "20:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 1 · Beginner",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "0–2.49 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e1f195a4-d29f-4a60-81e8-8ea453acd78d",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e1f195a4-d29f-4a60-81e8-8ea453acd78d",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-c6c89a33-d247-4bb7-9d1d-d068623190a8",
+      "date": "2026-12-04",
+      "start": "19:00",
+      "end": "22:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · King of the Haus · Gated 4.0+",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "4–6 required",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/c6c89a33-d247-4bb7-9d1d-d068623190a8",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/c6c89a33-d247-4bb7-9d1d-d068623190a8",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-e4008647-90fa-4802-9a3a-8e7a69d8c15e",
+      "date": "2026-12-04",
+      "start": "20:00",
+      "end": "22:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Gated 3.2+ Open Play",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "3.2–6 required",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e4008647-90fa-4802-9a3a-8e7a69d8c15e",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e4008647-90fa-4802-9a3a-8e7a69d8c15e",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-04234700-35ce-4bd7-8975-e23f42199231",
+      "date": "2026-12-04",
+      "start": "22:00",
+      "end": "24:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Unrestricted Open Play (Late Night)",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$8 / person (nonmember)",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/04234700-35ce-4bd7-8975-e23f42199231",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/04234700-35ce-4bd7-8975-e23f42199231",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7598,7 +7113,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7624,7 +7139,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7650,7 +7165,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7676,7 +7191,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7702,7 +7217,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7728,7 +7243,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7754,7 +7269,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "rescheduled",
       "previousStart": "2026-12-06 17:00"
@@ -7781,7 +7296,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7806,7 +7321,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7832,7 +7347,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7858,7 +7373,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "rescheduled",
       "previousStart": "2026-12-06 17:00"
@@ -7884,7 +7399,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7910,7 +7425,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7936,7 +7451,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7962,7 +7477,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -7988,7 +7503,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8014,7 +7529,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8040,7 +7555,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8066,7 +7581,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8091,7 +7606,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8117,7 +7632,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8143,7 +7658,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8168,7 +7683,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8194,7 +7709,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8220,7 +7735,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8246,7 +7761,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8272,7 +7787,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8298,7 +7813,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8324,7 +7839,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8350,7 +7865,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8376,7 +7891,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8402,7 +7917,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8428,7 +7943,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8454,7 +7969,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8480,7 +7995,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8506,7 +8021,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8532,7 +8047,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8558,7 +8073,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8584,7 +8099,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8609,7 +8124,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8634,7 +8149,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8660,7 +8175,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8686,7 +8201,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8712,7 +8227,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8738,7 +8253,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8764,7 +8279,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8790,7 +8305,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8816,7 +8331,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8842,7 +8357,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8868,7 +8383,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8893,7 +8408,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8919,7 +8434,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8945,7 +8460,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8971,7 +8486,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -8996,7 +8511,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9022,7 +8537,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9048,7 +8563,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9074,7 +8589,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9100,7 +8615,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9126,7 +8641,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9152,7 +8667,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9177,7 +8692,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9203,7 +8718,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9229,7 +8744,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9255,7 +8770,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9281,7 +8796,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9307,7 +8822,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9333,7 +8848,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9359,7 +8874,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9385,7 +8900,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9411,7 +8926,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9437,7 +8952,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9462,7 +8977,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9487,7 +9002,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9513,7 +9028,7 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9539,7 +9054,394 @@
       "sourceId": "austin-picklehaus",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-fbb3f6c9-4d03-4502-822b-2b4f5dd72a0f",
+      "date": "2026-12-11",
+      "start": "07:00",
+      "end": "09:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Gated 3.6+ Open Play",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$8 / person (nonmember)",
+      "level": "3.6–6 required",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/fbb3f6c9-4d03-4502-822b-2b4f5dd72a0f",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/fbb3f6c9-4d03-4502-822b-2b4f5dd72a0f",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-f2a8eaf9-8f21-4486-94cd-65fc6b330826",
+      "date": "2026-12-11",
+      "start": "16:00",
+      "end": "18:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Gated 3.6+ Open Play",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "3.6–6 required",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/f2a8eaf9-8f21-4486-94cd-65fc6b330826",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/f2a8eaf9-8f21-4486-94cd-65fc6b330826",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-b3e9ea63-86e5-471c-ab4d-b39aa4880c66",
+      "date": "2026-12-11",
+      "start": "19:00",
+      "end": "22:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · King of the Haus · Gated 4.0+",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "4–6 required",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/b3e9ea63-86e5-471c-ab4d-b39aa4880c66",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/b3e9ea63-86e5-471c-ab4d-b39aa4880c66",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-828821b2-9e25-4b62-8f76-85709d502231",
+      "date": "2026-12-11",
+      "start": "12:00",
+      "end": "14:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 1 · Beginner",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$8 / person (nonmember)",
+      "level": "0–2.49 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/828821b2-9e25-4b62-8f76-85709d502231",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/828821b2-9e25-4b62-8f76-85709d502231",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-1276d50b-5281-4d9c-a551-8cc6df23c42c",
+      "date": "2026-12-11",
+      "start": "07:00",
+      "end": "09:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 2 · Intermediate",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$8 / person (nonmember)",
+      "level": "2.5–3.59 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/1276d50b-5281-4d9c-a551-8cc6df23c42c",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/1276d50b-5281-4d9c-a551-8cc6df23c42c",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-b86984d0-06b6-42be-abe7-f0b4918f8932",
+      "date": "2026-12-11",
+      "start": "09:00",
+      "end": "11:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 1 · Beginner",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$8 / person (nonmember)",
+      "level": "0–2.49 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/b86984d0-06b6-42be-abe7-f0b4918f8932",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/b86984d0-06b6-42be-abe7-f0b4918f8932",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-8241cd3a-d430-4aa7-9621-d61af606dc9e",
+      "date": "2026-12-11",
+      "start": "13:00",
+      "end": "15:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · All Levels $5 Happy Hour Open Play",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$5 / person (nonmember)",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/8241cd3a-d430-4aa7-9621-d61af606dc9e",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/8241cd3a-d430-4aa7-9621-d61af606dc9e",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-8039f010-0254-4065-8f36-e0075d1b7138",
+      "date": "2026-12-11",
+      "start": "16:00",
+      "end": "18:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 1 · Beginner",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "0–2.49 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/8039f010-0254-4065-8f36-e0075d1b7138",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/8039f010-0254-4065-8f36-e0075d1b7138",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-80fc3149-d240-4c4d-81fe-dba4a05a24a0",
+      "date": "2026-12-11",
+      "start": "18:00",
+      "end": "20:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 1 · Beginner",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "0–2.49 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/80fc3149-d240-4c4d-81fe-dba4a05a24a0",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/80fc3149-d240-4c4d-81fe-dba4a05a24a0",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-b6ffc345-2342-431d-b20e-83bcb2459730",
+      "date": "2026-12-11",
+      "start": "20:00",
+      "end": "22:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 2 · Intermediate",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "2.5–3.59 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/b6ffc345-2342-431d-b20e-83bcb2459730",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/b6ffc345-2342-431d-b20e-83bcb2459730",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-ac2e5301-7b9f-4adb-9aed-696f0a400ced",
+      "date": "2026-12-11",
+      "start": "22:00",
+      "end": "24:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Unrestricted Open Play (Late Night)",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$8 / person (nonmember)",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/ac2e5301-7b9f-4adb-9aed-696f0a400ced",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/ac2e5301-7b9f-4adb-9aed-696f0a400ced",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-69432917-94f3-481c-99c4-42dc6fc5a193",
+      "date": "2026-12-11",
+      "start": "10:00",
+      "end": "12:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 2 · Intermediate",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$8 / person (nonmember)",
+      "level": "2.5–3.59 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/69432917-94f3-481c-99c4-42dc6fc5a193",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/69432917-94f3-481c-99c4-42dc6fc5a193",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-582afa1b-b257-4044-b678-758253e7185f",
+      "date": "2026-12-11",
+      "start": "14:00",
+      "end": "16:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Prime Time 50+ Open Play",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$5 / person (nonmember)",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/582afa1b-b257-4044-b678-758253e7185f",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/582afa1b-b257-4044-b678-758253e7185f",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-1616aa25-6080-4e20-bf6d-be86ec871a99",
+      "date": "2026-12-11",
+      "start": "17:00",
+      "end": "19:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 2 · Intermediate",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "2.5–3.59 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/1616aa25-6080-4e20-bf6d-be86ec871a99",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/1616aa25-6080-4e20-bf6d-be86ec871a99",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-55fc4caf-7474-4ceb-b562-7e65a7c22bb5",
+      "date": "2026-12-11",
+      "start": "19:00",
+      "end": "21:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Gated 3.2+ Open Play",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "3.2–6 required",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/55fc4caf-7474-4ceb-b562-7e65a7c22bb5",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/55fc4caf-7474-4ceb-b562-7e65a7c22bb5",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-picklehaus",
       "status": "scheduled"
     },
@@ -9566,7 +9468,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-georgetown",
       "status": "scheduled"
     },
@@ -9593,7 +9495,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-pflugerville",
       "status": "scheduled"
     },
@@ -9620,7 +9522,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-pflugerville",
       "status": "scheduled"
     },
@@ -9647,7 +9549,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-pflugerville",
       "status": "scheduled"
     },
@@ -9674,7 +9576,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-georgetown",
       "status": "scheduled"
     },
@@ -9701,7 +9603,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-georgetown",
       "status": "scheduled"
     },
@@ -9728,7 +9630,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-georgetown",
       "status": "scheduled"
     },
@@ -9755,7 +9657,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-georgetown",
       "status": "scheduled"
     },
@@ -9782,7 +9684,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-pflugerville",
       "status": "scheduled"
     },
@@ -9809,7 +9711,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-georgetown",
       "status": "scheduled"
     },
@@ -9836,7 +9738,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-georgetown",
       "status": "scheduled"
     },
@@ -9863,7 +9765,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-pflugerville",
       "status": "scheduled"
     },
@@ -9890,7 +9792,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-pflugerville",
       "status": "scheduled"
     },
@@ -9917,7 +9819,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-pflugerville",
       "status": "scheduled"
     },
@@ -9944,7 +9846,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-georgetown",
       "status": "scheduled"
     },
@@ -9971,7 +9873,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-georgetown",
       "status": "scheduled"
     },
@@ -9998,7 +9900,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-georgetown",
       "status": "scheduled"
     },
@@ -10025,7 +9927,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-georgetown",
       "status": "scheduled"
     },
@@ -10052,7 +9954,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-georgetown",
       "status": "scheduled"
     },
@@ -10079,7 +9981,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-pflugerville",
       "status": "scheduled"
     },
@@ -10106,8 +10008,62 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-georgetown",
+      "status": "scheduled"
+    },
+    {
+      "id": "volleyworld-2026-12-18-20:30-georgetown",
+      "date": "2026-12-18",
+      "start": "20:30",
+      "end": "21:30",
+      "title": "Jesus - Adult Training including Open Gym",
+      "venue": "Volleyworld (Georgetown)",
+      "city": "Georgetown",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "Adults · Jesus",
+      "capacity": 12,
+      "spotsLeft": 12,
+      "classId": "BM2jcKWZskh7rxrvORw5",
+      "signup": {
+        "url": "https://app.arketa.co/volleyworld/checkout/BM2jcKWZskh7rxrvORw5",
+        "label": "Book on Volleyworld"
+      },
+      "source": "https://app.arketa.co/iframe/volleyworld/schedule",
+      "sourceId": "volleyworld",
+      "sport": "volleyball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "volleyworld-georgetown",
+      "status": "scheduled"
+    },
+    {
+      "id": "volleyworld-2026-12-18-20:30-pflugerville",
+      "date": "2026-12-18",
+      "start": "20:30",
+      "end": "23:30",
+      "title": "Adult Open Gym Pflugerville",
+      "venue": "Volleyworld (Pflugerville)",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "Adults",
+      "capacity": 48,
+      "spotsLeft": 48,
+      "classId": "IhAq1uqBgnOk0RELHIjR",
+      "signup": {
+        "url": "https://app.arketa.co/volleyworld/checkout/IhAq1uqBgnOk0RELHIjR",
+        "label": "Book on Volleyworld"
+      },
+      "source": "https://app.arketa.co/iframe/volleyworld/schedule",
+      "sourceId": "volleyworld",
+      "sport": "volleyball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "volleyworld-pflugerville",
       "status": "scheduled"
     },
     {
@@ -10139,7 +10095,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "atx-beach",
       "status": "scheduled"
     },
@@ -10167,7 +10123,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "atx-beach",
       "status": "scheduled"
     },
@@ -10226,33 +10182,6 @@
       "status": "scheduled"
     },
     {
-      "id": "reclub-TQDI2A",
-      "date": "2026-12-03",
-      "start": "20:30",
-      "end": "23:30",
-      "title": "Qilin B/BB Thursday Men’s Net Volleyball",
-      "venue": "Volleyworld (Pflugerville)",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "B/BB · men",
-      "price": "$12",
-      "note": "Hosted by Vex Volleyball, every Thursday.",
-      "capacity": 36,
-      "signup": {
-        "url": "https://reclub.co/m/TQDI2A",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/TQDI2A",
-      "sourceId": "reclub",
-      "sport": "volleyball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "volleyworld-pflugerville",
-      "status": "scheduled"
-    },
-    {
       "id": "reclub-EU1WXN",
       "date": "2026-12-04",
       "start": "19:00",
@@ -10275,7 +10204,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "src-st-francis-school",
       "status": "scheduled"
     },
@@ -10302,7 +10231,34 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
+      "venueId": "volleyworld-pflugerville",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-R7SPRY",
+      "date": "2026-12-10",
+      "start": "20:30",
+      "end": "23:30",
+      "title": "Qilin B/BB Thursday Men’s Net Volleyball",
+      "venue": "Volleyworld (Pflugerville)",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "B/BB · men",
+      "price": "$12",
+      "note": "Hosted by Vex Volleyball, every Thursday.",
+      "capacity": 36,
+      "signup": {
+        "url": "https://reclub.co/m/R7SPRY",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/R7SPRY",
+      "sourceId": "reclub",
+      "sport": "volleyball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-pflugerville",
       "status": "scheduled"
     },
@@ -10329,7 +10285,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "mueller-lake-park",
       "status": "scheduled"
     },
@@ -10356,7 +10312,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "volleyworld-pflugerville",
       "status": "scheduled"
     },
@@ -10382,7 +10338,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "atx-beach",
       "status": "scheduled"
     },
@@ -10408,7 +10364,33 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
+      "venueId": "atx-beach",
+      "status": "scheduled"
+    },
+    {
+      "id": "sweatpals-friday-lunch-open-play-2026-12-18-1100",
+      "date": "2026-12-18",
+      "start": "11:00",
+      "end": "14:00",
+      "title": "Friday Lunch Open Play 🏐",
+      "venue": "ATX Beach",
+      "city": "North Austin",
+      "surface": "sand",
+      "type": "Open play",
+      "level": null,
+      "price": "$10",
+      "note": "Hosted on Sweatpals, weekly.",
+      "signup": {
+        "url": "https://sweatpals.com/event/friday-lunch-open-play/2026-12-18",
+        "label": "RSVP on Sweatpals"
+      },
+      "source": "https://sweatpals.com/host/ATXBeach",
+      "sourceId": "sweatpals",
+      "sport": "volleyball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
       "venueId": "atx-beach",
       "status": "scheduled"
     },
@@ -10434,7 +10416,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "atx-beach",
       "status": "scheduled"
     },
@@ -10460,7 +10442,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-sports-center-central",
       "status": "scheduled"
     },
@@ -10486,7 +10468,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-sports-center-central",
       "status": "scheduled"
     },
@@ -10512,7 +10494,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-montopolis-rec",
       "status": "scheduled"
     },
@@ -10538,7 +10520,7 @@
       "sport": "pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickleland",
       "status": "scheduled"
     },
@@ -10564,7 +10546,7 @@
       "sport": "pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickleland",
       "status": "scheduled"
     },
@@ -10590,7 +10572,7 @@
       "sport": "pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickleland",
       "status": "scheduled"
     },
@@ -10616,7 +10598,7 @@
       "sport": "pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickleland",
       "status": "scheduled"
     },
@@ -10642,7 +10624,7 @@
       "sport": "pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickleland",
       "status": "scheduled"
     },
@@ -10668,7 +10650,7 @@
       "sport": "pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickleland",
       "status": "scheduled"
     },
@@ -10694,7 +10676,7 @@
       "sport": "pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickleland",
       "status": "scheduled"
     },
@@ -10720,7 +10702,7 @@
       "sport": "pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickleland",
       "status": "scheduled"
     },
@@ -10746,7 +10728,7 @@
       "sport": "pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickleland",
       "status": "scheduled"
     },
@@ -10772,62 +10754,8 @@
       "sport": "pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-pickleland",
-      "status": "scheduled"
-    },
-    {
-      "id": "daysmart-chaparralice-348219",
-      "date": "2026-12-03",
-      "start": "08:45",
-      "end": "10:45",
-      "title": "Public Skate",
-      "venue": "Chaparral Ice",
-      "city": "N. Austin (Northcross)",
-      "surface": "indoor",
-      "type": "Public skate",
-      "rink": "Northcross Rink",
-      "price": null,
-      "capacity": 200,
-      "note": "No reservation needed. Skate rental at the rink.",
-      "signup": {
-        "url": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start=2026-12-03&end=2026-12-03&event_type=6",
-        "label": "Rink calendar for this day"
-      },
-      "source": "https://apps.daysmartrecreation.com/dash/x/#/online/chaparralice/calendar?location=1",
-      "sourceId": "chaparral-ice",
-      "sport": "ice_skating",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "chaparral-northcross",
-      "status": "scheduled"
-    },
-    {
-      "id": "daysmart-chaparralice-348218",
-      "date": "2026-12-03",
-      "start": "14:45",
-      "end": "17:00",
-      "title": "Public Skate",
-      "venue": "Chaparral Ice",
-      "city": "N. Austin (Northcross)",
-      "surface": "indoor",
-      "type": "Public skate",
-      "rink": "Northcross Rink",
-      "price": null,
-      "capacity": 200,
-      "note": "No reservation needed. Skate rental at the rink.",
-      "signup": {
-        "url": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start=2026-12-03&end=2026-12-03&event_type=6",
-        "label": "Rink calendar for this day"
-      },
-      "source": "https://apps.daysmartrecreation.com/dash/x/#/online/chaparralice/calendar?location=1",
-      "sourceId": "chaparral-ice",
-      "sport": "ice_skating",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
     {
@@ -10853,7 +10781,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -10880,7 +10808,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -10907,7 +10835,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -10934,7 +10862,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -10961,7 +10889,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -10988,7 +10916,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11015,7 +10943,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11042,7 +10970,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11069,7 +10997,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11096,7 +11024,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11123,7 +11051,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11150,7 +11078,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11177,7 +11105,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11204,7 +11132,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11231,7 +11159,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11258,7 +11186,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11285,7 +11213,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11312,7 +11240,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11339,7 +11267,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11366,7 +11294,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11393,7 +11321,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11420,7 +11348,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11447,7 +11375,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11474,7 +11402,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "rescheduled",
       "previousStart": "2026-12-15 10:00"
@@ -11502,7 +11430,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11529,7 +11457,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11556,7 +11484,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11583,7 +11511,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11610,7 +11538,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11637,7 +11565,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
@@ -11664,35 +11592,89 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
     {
-      "id": "daysmart-iceandfield-10404",
-      "date": "2026-12-03",
-      "start": "12:30",
-      "end": "15:00",
-      "title": "Public Skating",
-      "venue": "Ice & Field at The Crossover",
-      "city": "Cedar Park",
+      "id": "daysmart-chaparralice-348288",
+      "date": "2026-12-18",
+      "start": "09:00",
+      "end": "10:00",
+      "title": "Adult Skate",
+      "venue": "Chaparral Ice",
+      "city": "N. Austin (Northcross)",
       "surface": "indoor",
-      "type": "Public skate",
-      "rink": "Silver Rink",
-      "price": "$14 · skates $6",
-      "capacity": 250,
-      "note": null,
+      "type": "Adult skate",
+      "rink": "Northcross Rink",
+      "price": null,
+      "capacity": 100,
+      "note": "No reservation needed. Skate rental at the rink.",
       "signup": {
-        "url": "https://iceandfield.com/public-skating/",
-        "label": "Public skating info"
+        "url": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start=2026-12-18&end=2026-12-18&event_type=13",
+        "label": "Rink calendar for this day"
       },
-      "source": "https://apps.daysmartrecreation.com/dash/x/#/online/iceandfield/calendar?location=1",
-      "sourceId": "ice-and-field",
+      "source": "https://apps.daysmartrecreation.com/dash/x/#/online/chaparralice/calendar?location=1",
+      "sourceId": "chaparral-ice",
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "crossover-ice",
+      "verifiedAt": "2026-12-04",
+      "venueId": "chaparral-northcross",
+      "status": "scheduled"
+    },
+    {
+      "id": "daysmart-chaparralice-348243",
+      "date": "2026-12-18",
+      "start": "10:00",
+      "end": "12:00",
+      "title": "Public Skate",
+      "venue": "Chaparral Ice",
+      "city": "N. Austin (Northcross)",
+      "surface": "indoor",
+      "type": "Public skate",
+      "rink": "Northcross Rink",
+      "price": null,
+      "capacity": 200,
+      "note": "No reservation needed. Skate rental at the rink.",
+      "signup": {
+        "url": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start=2026-12-18&end=2026-12-18&event_type=6",
+        "label": "Rink calendar for this day"
+      },
+      "source": "https://apps.daysmartrecreation.com/dash/x/#/online/chaparralice/calendar?location=1",
+      "sourceId": "chaparral-ice",
+      "sport": "ice_skating",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "chaparral-northcross",
+      "status": "scheduled"
+    },
+    {
+      "id": "daysmart-chaparralice-348244",
+      "date": "2026-12-18",
+      "start": "14:45",
+      "end": "17:00",
+      "title": "Public Skate",
+      "venue": "Chaparral Ice",
+      "city": "N. Austin (Northcross)",
+      "surface": "indoor",
+      "type": "Public skate",
+      "rink": "Northcross Rink",
+      "price": null,
+      "capacity": 200,
+      "note": "No reservation needed. Skate rental at the rink.",
+      "signup": {
+        "url": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start=2026-12-18&end=2026-12-18&event_type=6",
+        "label": "Rink calendar for this day"
+      },
+      "source": "https://apps.daysmartrecreation.com/dash/x/#/online/chaparralice/calendar?location=1",
+      "sourceId": "chaparral-ice",
+      "sport": "ice_skating",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "chaparral-northcross",
       "status": "scheduled"
     },
     {
@@ -11718,7 +11700,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover-ice",
       "status": "scheduled"
     },
@@ -11745,7 +11727,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover-ice",
       "status": "scheduled"
     },
@@ -11772,7 +11754,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover-ice",
       "status": "scheduled"
     },
@@ -11799,7 +11781,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover-ice",
       "status": "scheduled"
     },
@@ -11826,7 +11808,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover-ice",
       "status": "scheduled"
     },
@@ -11853,7 +11835,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover-ice",
       "status": "scheduled"
     },
@@ -11880,7 +11862,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover-ice",
       "status": "scheduled"
     },
@@ -11907,7 +11889,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover-ice",
       "status": "scheduled"
     },
@@ -11934,7 +11916,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover-ice",
       "status": "scheduled"
     },
@@ -11961,7 +11943,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover-ice",
       "status": "scheduled"
     },
@@ -11988,7 +11970,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover-ice",
       "status": "scheduled"
     },
@@ -12015,7 +11997,7 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover-ice",
       "status": "scheduled"
     },
@@ -12042,35 +12024,35 @@
       "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover-ice",
       "status": "scheduled"
     },
     {
-      "id": "pickleball-austin-dittmar-rec-0-2026-12-03",
-      "sport": "pickleball",
-      "date": "2026-12-03",
-      "start": "12:00",
+      "id": "daysmart-iceandfield-10414",
+      "date": "2026-12-18",
+      "start": "13:00",
       "end": "15:00",
-      "title": "Dittmar Recreation Center · Pickleball open play",
-      "venue": "Dittmar Recreation Center",
-      "city": "Austin",
+      "title": "Public Skating",
+      "venue": "Ice & Field at The Crossover",
+      "city": "Cedar Park",
       "surface": "indoor",
-      "type": "Open play",
-      "scheduleBasis": "published_recurring_hours",
-      "reviewBy": "2026-12-31",
-      "price": "Price not published — confirm with venue",
-      "note": "Four multi-purpose indoor courts. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
+      "type": "Public skate",
+      "rink": "Silver Rink",
+      "price": "$14 · skates $6",
+      "capacity": 250,
+      "note": null,
       "signup": {
-        "url": "https://www.austintexas.gov/parks/locations/dittmar-recreation-center",
-        "label": "Venue details"
+        "url": "https://iceandfield.com/public-skating/",
+        "label": "Public skating info"
       },
-      "source": "https://www.austintexas.gov/parks/programs/pickleball",
-      "sourceId": "austin-city-pickleball",
+      "source": "https://apps.daysmartrecreation.com/dash/x/#/online/iceandfield/calendar?location=1",
+      "sourceId": "ice-and-field",
+      "sport": "ice_skating",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-dittmar-rec",
+      "verifiedAt": "2026-12-04",
+      "venueId": "crossover-ice",
       "status": "scheduled"
     },
     {
@@ -12125,60 +12107,6 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-03",
       "venueId": "austin-dittmar-rec",
-      "status": "scheduled"
-    },
-    {
-      "id": "pickleball-austin-alamo-rec-0-2026-12-03",
-      "sport": "pickleball",
-      "date": "2026-12-03",
-      "start": "16:00",
-      "end": "20:00",
-      "title": "Alamo Recreation Center · Pickleball open play",
-      "venue": "Alamo Recreation Center",
-      "city": "Austin",
-      "surface": "outdoor",
-      "type": "Open play",
-      "scheduleBasis": "published_recurring_hours",
-      "reviewBy": "2026-12-31",
-      "price": "Price not published — confirm with venue",
-      "note": "Covered outdoor pavilion with temporary court markers. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
-      "signup": {
-        "url": "https://www.austintexas.gov/parks/alamo-recreation-center",
-        "label": "Venue details"
-      },
-      "source": "https://www.austintexas.gov/parks/programs/pickleball",
-      "sourceId": "austin-city-pickleball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-alamo-rec",
-      "status": "scheduled"
-    },
-    {
-      "id": "pickleball-austin-dottie-jordan-rec-0-2026-12-03",
-      "sport": "pickleball",
-      "date": "2026-12-03",
-      "start": "16:00",
-      "end": "19:00",
-      "title": "Dottie Jordan Recreation Center · Pickleball open play",
-      "venue": "Dottie Jordan Recreation Center",
-      "city": "Austin",
-      "surface": "outdoor",
-      "type": "Open play",
-      "scheduleBasis": "published_recurring_hours",
-      "reviewBy": "2026-12-31",
-      "price": "Price not published — confirm with venue",
-      "note": "Outdoor tennis courts. Equipment checkout ends at 6pm, before play ends. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
-      "signup": {
-        "url": "https://www.austintexas.gov/parks/dottie-jordan-recreation-center",
-        "label": "Venue details"
-      },
-      "source": "https://www.austintexas.gov/parks/programs/pickleball",
-      "sourceId": "austin-city-pickleball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-dottie-jordan-rec",
       "status": "scheduled"
     },
     {
@@ -12368,33 +12296,6 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-03",
       "venueId": "austin-dove-springs-rec",
-      "status": "scheduled"
-    },
-    {
-      "id": "pickleball-austin-gus-garcia-rec-1-2026-12-03",
-      "sport": "pickleball",
-      "date": "2026-12-03",
-      "start": "11:00",
-      "end": "13:00",
-      "title": "Gus Garcia Recreation Center · Pickleball open play",
-      "venue": "Gus Garcia Recreation Center",
-      "city": "Austin",
-      "surface": "indoor",
-      "type": "Open play",
-      "scheduleBasis": "published_recurring_hours",
-      "reviewBy": "2026-12-31",
-      "price": "Price not published — confirm with venue",
-      "note": "Three pickleball courts on one multi-purpose indoor court. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
-      "signup": {
-        "url": "https://www.austintexas.gov/parks/locations/gustavo-gus-l-garcia-recreation-center",
-        "label": "Venue details"
-      },
-      "source": "https://www.austintexas.gov/parks/programs/pickleball",
-      "sourceId": "austin-city-pickleball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
-      "venueId": "austin-gus-garcia-rec",
       "status": "scheduled"
     },
     {
