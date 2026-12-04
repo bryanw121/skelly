@@ -2402,7 +2402,7 @@ test('site: on a phone, scrolled, the controls take at most a quarter of the scr
     await scrollDown();
     const h = await chrome();
     assert.ok(h <= 812 * 0.25, `${view}: controls ${Math.round(h)}px of 812`);
-    assert.equal(await page.locator('#filtersSummary').isVisible(), true, view);
+    await page.locator('#filtersSummary').waitFor({ timeout: 3000 }); // the fold animates (.26 s, settles after 320 ms): wait, don't sample
   }
   // Tap the line: the whole head opens where you are.
   await page.locator('#filtersSummary').click();
@@ -2411,10 +2411,10 @@ test('site: on a phone, scrolled, the controls take at most a quarter of the scr
   // Scrolling down folds it again; scrolling up a little opens it.
   await page.waitForTimeout(400);
   await page.evaluate(() => scrollTo(0, 1300)); await page.waitForTimeout(400);
-  await page.evaluate(() => scrollTo(0, 1500)); await page.waitForTimeout(400);
-  assert.equal(await page.locator('#spWhen').isVisible(), false);
-  await page.evaluate(() => scrollTo(0, 1420)); await page.waitForTimeout(400);
-  assert.equal(await page.locator('#spWhen').isVisible(), true);
+  await page.evaluate(() => scrollTo(0, 1500));
+  await page.locator('#spWhen').waitFor({ state: 'hidden', timeout: 3000 });
+  await page.evaluate(() => scrollTo(0, 1420));
+  await page.locator('#spWhen').waitFor({ state: 'visible', timeout: 3000 });
   // Events, Saved: never more than a quarter either.
   for (const t of ['events', 'saved']) {
     await goTab(t); await scrollDown();
