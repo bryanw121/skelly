@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T17:17:02.559Z",
+  "generatedAt": "2026-12-04T18:19:13.903Z",
   "sources": [
     {
       "id": "austin-club-openplay",
@@ -12,7 +12,7 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-12-04T17:11:13.420Z",
+      "checkedAt": "2026-12-04T18:13:48.939Z",
       "count": 252
     },
     {
@@ -25,7 +25,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-12-04T17:11:13.421Z",
+      "checkedAt": "2026-12-04T18:13:48.939Z",
       "count": 101
     },
     {
@@ -38,7 +38,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-12-04T17:11:13.421Z",
+      "checkedAt": "2026-12-04T18:13:48.940Z",
       "count": 0
     },
     {
@@ -51,7 +51,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-12-04T17:11:13.421Z",
+      "checkedAt": "2026-12-04T18:13:48.940Z",
       "count": 23
     },
     {
@@ -104,7 +104,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-04T17:11:13.423Z",
+      "checkedAt": "2026-12-04T18:13:48.940Z",
       "count": 5
     },
     {
@@ -131,7 +131,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-04T17:11:13.743Z",
+      "checkedAt": "2026-12-04T18:13:48.941Z",
       "count": 4
     },
     {
@@ -201,8 +201,8 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-12-04T17:11:16.870Z",
-      "count": 34
+      "checkedAt": "2026-12-04T18:13:50.024Z",
+      "count": 32
     },
     {
       "id": "ice-and-field",
@@ -214,7 +214,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-12-04T17:11:17.226Z",
+      "checkedAt": "2026-12-04T18:13:50.596Z",
       "count": 14
     },
     {
@@ -240,7 +240,7 @@
       "kind": "City parks schedule",
       "site": "https://parks.georgetown.org/?p=18244",
       "ok": false,
-      "checkedAt": "2026-12-04T17:11:23.290Z",
+      "checkedAt": "2026-12-04T18:13:53.214Z",
       "failingSince": "2026-11-15T16:13:18.374Z",
       "error": "fetch failed",
       "kept": 0
@@ -265,7 +265,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-04T17:11:23.315Z",
+      "checkedAt": "2026-12-04T18:13:53.357Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -421,7 +421,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-04T17:11:32.056Z",
+      "checkedAt": "2026-12-04T18:14:01.029Z",
       "count": 23
     },
     {
@@ -447,7 +447,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-04T17:11:33.720Z",
+      "checkedAt": "2026-12-04T18:14:02.704Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -10089,7 +10089,7 @@
       "city": "Pflugerville",
       "surface": "indoor",
       "type": "Training",
-      "level": "Adults · Adan",
+      "level": "Adults",
       "capacity": 12,
       "spotsLeft": 12,
       "classId": "TSfna9sM0q9kduQsTpA0",
@@ -10161,9 +10161,9 @@
       "status": "scheduled"
     },
     {
-      "id": "volleyworld-2026-12-11-20:30-pflugerville",
+      "id": "volleyworld-2026-12-11-21:30-pflugerville",
       "date": "2026-12-11",
-      "start": "20:30",
+      "start": "21:30",
       "end": "23:30",
       "title": "Adult Open Gym Pflugerville",
       "venue": "Volleyworld (Pflugerville)",
@@ -11841,60 +11841,6 @@
       "note": "No reservation needed. Skate rental at the rink.",
       "signup": {
         "url": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start=2026-12-15&end=2026-12-15&event_type=6",
-        "label": "Rink calendar for this day"
-      },
-      "source": "https://apps.daysmartrecreation.com/dash/x/#/online/chaparralice/calendar?location=1",
-      "sourceId": "chaparral-ice",
-      "sport": "ice_skating",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
-      "venueId": "chaparral-northcross",
-      "status": "scheduled"
-    },
-    {
-      "id": "daysmart-chaparralice-348286",
-      "date": "2026-12-16",
-      "start": "09:00",
-      "end": "10:00",
-      "title": "Adult Skate",
-      "venue": "Chaparral Ice",
-      "city": "N. Austin (Northcross)",
-      "surface": "indoor",
-      "type": "Adult skate",
-      "rink": "Northcross Rink",
-      "price": null,
-      "capacity": 100,
-      "note": "No reservation needed. Skate rental at the rink.",
-      "signup": {
-        "url": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start=2026-12-16&end=2026-12-16&event_type=13",
-        "label": "Rink calendar for this day"
-      },
-      "source": "https://apps.daysmartrecreation.com/dash/x/#/online/chaparralice/calendar?location=1",
-      "sourceId": "chaparral-ice",
-      "sport": "ice_skating",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
-      "venueId": "chaparral-northcross",
-      "status": "scheduled"
-    },
-    {
-      "id": "daysmart-chaparralice-348239",
-      "date": "2026-12-16",
-      "start": "10:00",
-      "end": "12:00",
-      "title": "Public Skate",
-      "venue": "Chaparral Ice",
-      "city": "N. Austin (Northcross)",
-      "surface": "indoor",
-      "type": "Public skate",
-      "rink": "Northcross Rink",
-      "price": null,
-      "capacity": 200,
-      "note": "No reservation needed. Skate rental at the rink.",
-      "signup": {
-        "url": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start=2026-12-16&end=2026-12-16&event_type=6",
         "label": "Rink calendar for this day"
       },
       "source": "https://apps.daysmartrecreation.com/dash/x/#/online/chaparralice/calendar?location=1",
@@ -13700,7 +13646,7 @@
       "level": "All levels",
       "price": "$15",
       "note": "Hosted by T4 Late Nights, every Friday.",
-      "capacity": 30,
+      "capacity": 35,
       "signup": {
         "url": "https://reclub.co/m/HCF19K",
         "label": "Sign up on Reclub"
@@ -16036,15 +15982,6 @@
       "region": "austin"
     },
     {
-      "id": "src-usspt",
-      "name": "USSPT",
-      "city": "Lewisville",
-      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
-      "lat": 33.06454,
-      "lng": -97.005745,
-      "region": "dallas"
-    },
-    {
       "id": "src-absolute-volleyball-academy-and-absolute-beach",
       "name": "Absolute Volleyball Academy and Absolute Beach",
       "city": "Houston",
@@ -16160,6 +16097,15 @@
       "lat": 29.72073,
       "lng": -95.50309,
       "region": "houston"
+    },
+    {
+      "id": "src-usspt",
+      "name": "USSPT",
+      "city": "Lewisville",
+      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
+      "lat": 33.06454,
+      "lng": -97.005745,
+      "region": "dallas"
     },
     {
       "id": "src-greenbriar-community-center",

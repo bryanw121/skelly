@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-04T17:17:02.559Z",
+  "generatedAt": "2026-12-04T18:19:13.903Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -1785,7 +1785,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
-        "capacity": 30
+        "capacity": 35
       },
       "venue_id": "src-t4-court-rentals",
       "status": "scheduled",
@@ -9438,7 +9438,7 @@
       "title": "Adult Volleyball Training",
       "venue": "Volleyworld (Pflugerville)",
       "city": "Pflugerville",
-      "level": "Adults · Adan",
+      "level": "Adults",
       "price": null,
       "starts_at": "2026-12-10T03:30:00.000Z",
       "ends_at": "2026-12-10T05:00:00.000Z",
@@ -11757,36 +11757,6 @@
       "previous_starts_at": null
     },
     {
-      "id": "volleyworld-2026-12-11-20:30-pflugerville",
-      "session_id": "volleyworld-2026-12-11-20:30-pflugerville",
-      "source_id": "volleyworld",
-      "sport": "volleyball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "title": "Adult Open Gym Pflugerville",
-      "venue": "Volleyworld (Pflugerville)",
-      "city": "Pflugerville",
-      "level": "Adults",
-      "price": null,
-      "starts_at": "2026-12-12T02:30:00.000Z",
-      "ends_at": "2026-12-12T05:30:00.000Z",
-      "signup_url": "https://app.arketa.co/volleyworld/checkout/vEAfgv9UopRFqmRlmJpe",
-      "signup_label": "Book on Volleyworld",
-      "note": null,
-      "canceled": false,
-      "verified_at": "2026-12-04",
-      "attributes": {
-        "surface": "indoor",
-        "type": "Open play",
-        "capacity": 48,
-        "spotsLeft": 48,
-        "classId": "vEAfgv9UopRFqmRlmJpe"
-      },
-      "venue_id": "volleyworld-pflugerville",
-      "status": "scheduled",
-      "previous_starts_at": null
-    },
-    {
       "id": "openplay-pickle-pit-stop-f53858a8080dcb39",
       "session_id": "openplay-pickle-pit-stop-f53858a8080dcb39",
       "source_id": "austin-club-openplay",
@@ -11840,6 +11810,36 @@
         "capacity": 30
       },
       "venue_id": "src-t4-court-rentals",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "volleyworld-2026-12-11-21:30-pflugerville",
+      "session_id": "volleyworld-2026-12-11-21:30-pflugerville",
+      "source_id": "volleyworld",
+      "sport": "volleyball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "title": "Adult Open Gym Pflugerville",
+      "venue": "Volleyworld (Pflugerville)",
+      "city": "Pflugerville",
+      "level": "Adults",
+      "price": null,
+      "starts_at": "2026-12-12T03:30:00.000Z",
+      "ends_at": "2026-12-12T05:30:00.000Z",
+      "signup_url": "https://app.arketa.co/volleyworld/checkout/vEAfgv9UopRFqmRlmJpe",
+      "signup_label": "Book on Volleyworld",
+      "note": null,
+      "canceled": false,
+      "verified_at": "2026-12-04",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 48,
+        "spotsLeft": 48,
+        "classId": "vEAfgv9UopRFqmRlmJpe"
+      },
+      "venue_id": "volleyworld-pflugerville",
       "status": "scheduled",
       "previous_starts_at": null
     },
@@ -14076,64 +14076,6 @@
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
-      "status": "scheduled",
-      "previous_starts_at": null
-    },
-    {
-      "id": "daysmart-chaparralice-348286",
-      "session_id": "daysmart-chaparralice-348286",
-      "source_id": "chaparral-ice",
-      "sport": "ice_skating",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "title": "Adult Skate",
-      "venue": "Chaparral Ice",
-      "city": "N. Austin (Northcross)",
-      "level": null,
-      "price": null,
-      "starts_at": "2026-12-16T15:00:00.000Z",
-      "ends_at": "2026-12-16T16:00:00.000Z",
-      "signup_url": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start=2026-12-16&end=2026-12-16&event_type=13",
-      "signup_label": "Rink calendar for this day",
-      "note": "No reservation needed. Skate rental at the rink.",
-      "canceled": false,
-      "verified_at": "2026-12-04",
-      "attributes": {
-        "surface": "indoor",
-        "type": "Adult skate",
-        "rink": "Northcross Rink",
-        "capacity": 100
-      },
-      "venue_id": "chaparral-northcross",
-      "status": "scheduled",
-      "previous_starts_at": null
-    },
-    {
-      "id": "daysmart-chaparralice-348239",
-      "session_id": "daysmart-chaparralice-348239",
-      "source_id": "chaparral-ice",
-      "sport": "ice_skating",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "title": "Public Skate",
-      "venue": "Chaparral Ice",
-      "city": "N. Austin (Northcross)",
-      "level": null,
-      "price": null,
-      "starts_at": "2026-12-16T16:00:00.000Z",
-      "ends_at": "2026-12-16T18:00:00.000Z",
-      "signup_url": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start=2026-12-16&end=2026-12-16&event_type=6",
-      "signup_label": "Rink calendar for this day",
-      "note": "No reservation needed. Skate rental at the rink.",
-      "canceled": false,
-      "verified_at": "2026-12-04",
-      "attributes": {
-        "surface": "indoor",
-        "type": "Public skate",
-        "rink": "Northcross Rink",
-        "capacity": 200
-      },
-      "venue_id": "chaparral-northcross",
       "status": "scheduled",
       "previous_starts_at": null
     },
