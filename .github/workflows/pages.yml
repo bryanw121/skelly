@@ -23,14 +23,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Build, then deploy in a job of its own (the pattern actions/deploy-pages documents). From Dec 2,
+  # 2026 20:05Z every deploy failed with 'No artifacts named "github-pages" were found' right after
+  # the upload succeeded in the same job, so the site served 2-day-old data for 45 hours and nobody
+  # was told. The deploy now runs in its own job, tries again once, and the `alert` job opens an
+  # issue when a deploy fails and closes it when one succeeds.
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     outputs:
-      page_url: ${{ steps.deployment.outputs.page_url }}
+      base_url: ${{ steps.pages.outputs.base_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -78,8 +80,51 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.again.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url || steps.again.outputs.page_url }}
+    steps:
       - id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+      # A lookup that misses a just-uploaded artifact can be GitHub catching up: one more try after a minute.
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: again
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
+  # Tell the owner: a "Site deploy failed" issue while deploys fail, closed by the next good one.
+  alert:
+    needs: [build, deploy]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ needs.deploy.result }}
+          BUILD: ${{ needs.build.result }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Site deploy failed"
+          open=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "[.[] | select(.title | startswith(\"$title\"))][0].number // empty")
+          if [ "$RESULT" = success ]; then
+            [ -n "$open" ] && gh issue close "$open" --comment "The site deployed again: $RUN"
+            exit 0
+          fi
+          body="The site didn't publish (build: $BUILD, deploy: $RESULT), so skellyevents.com keeps serving the last data that did. Run: $RUN"
+          if [ -n "$open" ]; then gh issue comment "$open" --body "$body"; else gh issue create --title "$title $(date -u +%F)" --body "$body" --assignee "$GITHUB_REPOSITORY_OWNER"; fi
 
   # The published Map view, with the real map files and today's data (e2e/live-map.e2e.mjs): every
   # region has a map, its tiles load, it draws without errors, and venues get pins. A failure here
