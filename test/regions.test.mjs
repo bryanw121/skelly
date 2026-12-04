@@ -192,3 +192,11 @@ test('regions: towns (for the map, #239) pass through to the region and are chec
   write(join(dir, 'yy/region.json'), { id: 'yy', name: 'Y', timezone: 'America/Chicago', center: [30, -97] });
   assert.equal(regionInfo('yy', dir).towns, undefined, 'no towns: no key');
 });
+
+test('a region outside Texas reads its own state\'s OpenStreetMap extract and its own state', async () => {
+  const { extractOf } = await import('../lib/markets-osm.js');
+  const seattle = loadRegions().find((r) => r.info.id === 'seattle').info;
+  assert.equal(extractOf(seattle), 'north-america/us/washington', 'markets and venue discovery: Washington, not Texas');
+  assert.equal(seattle.state, 'WA');
+  assert.equal(extractOf(loadRegions().find((r) => r.info.id === 'austin').info), 'north-america/us/texas');
+});
