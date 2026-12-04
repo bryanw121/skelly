@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-04T18:19:17.308Z",
+  "generatedAt": "2026-12-04T22:04:44.128Z",
   "events": [
     {
       "id": "evt-4617dce3396c3beb",
@@ -34,7 +34,6 @@
       "venue": "Artisan Mercado Austin, Texas (1st and 3rd Saturday Aug.- Dec.), Congress Avenue, Austin, TX, USA, 506 N. Congress Ave.",
       "city": "Austin",
       "startDate": "2026-08-01",
-      "endDate": "2026-12-20",
       "endTime": "12:00",
       "price": "Free",
       "sourceUrl": "https://allevents.in/austin/day-of-the-dead-artisan-mercado-workshops-tickets/80002283396568",
@@ -45,7 +44,20 @@
       "lng": -97.74306,
       "located": "source",
       "sourceId": "allevents-austin",
-      "firstSeen": "2026-11-28"
+      "firstSeen": "2026-11-28",
+      "endDate": "2026-12-19",
+      "dates": [
+        "2026-08-01",
+        "2026-08-15",
+        "2026-09-05",
+        "2026-09-19",
+        "2026-10-03",
+        "2026-10-17",
+        "2026-11-07",
+        "2026-11-21",
+        "2026-12-05",
+        "2026-12-19"
+      ]
     },
     {
       "id": "evt-f6eeb6cbb6430b9e",
@@ -258,7 +270,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-02",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -303,7 +315,7 @@
       "located": "source",
       "sourceId": "allevents-dallas",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -457,7 +469,6 @@
       "venue": "Wingman Kitchens",
       "city": "Austin",
       "startDate": "2026-11-23",
-      "endDate": "2026-12-28",
       "sourceUrl": "https://www.instagram.com/p/DezoR3UG6E8/",
       "source": "Instagram @omotenashi_atx",
       "description": "Japanese pop-up kitchen with a new menu each month. Mon Nov 23, 6–8pm: curry with A4 wagyu. Also Mon Dec 28.",
@@ -466,7 +477,12 @@
       "located": "address",
       "account": "omotenashi_atx",
       "region": "austin",
-      "avatar": "avatars/omotenashi_atx.jpg"
+      "avatar": "avatars/omotenashi_atx.jpg",
+      "endDate": "2026-12-28",
+      "dates": [
+        "2026-11-23",
+        "2026-12-28"
+      ]
     },
     {
       "id": "evt-9444060f536b99ae",
@@ -575,7 +591,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-11-28",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -619,8 +635,32 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-11-21",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
+    },
+    {
+      "id": "evt-4d6848ba7f4a768f",
+      "category": "popup",
+      "kind": "popup",
+      "tags": [],
+      "title": "Tis the season",
+      "venue": "1145 Providence St, HTX 77002",
+      "city": "Houston",
+      "startDate": "2026-11-27",
+      "endDate": "2026-12-31",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "sourceUrl": "https://www.instagram.com/p/Df5oKGSIymF/",
+      "source": "Instagram @contracommon",
+      "account": "contracommon",
+      "description": "Posted by CONTRA/COMMON on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "lat": 29.76875,
+      "lng": -95.35559,
+      "located": "address",
+      "firstSeen": "2026-11-30",
+      "avatar": "avatars/contracommon.jpg"
     },
     {
       "id": "evt-75b5e7175bf16113",
@@ -657,13 +697,19 @@
       "account": "dfwcarandtoymuseum",
       "source": "Instagram @dfwcarandtoymuseum",
       "description": "Weekly Saturday holiday market with local vendors, free admission and free parking, every Saturday Nov 28 through Dec 19.",
-      "endDate": "2026-12-19",
       "startTime": "09:00",
       "endTime": "14:00",
       "price": "Free",
       "lat": 32.81998,
       "lng": -97.31092,
-      "avatar": "avatars/dfwcarandtoymuseum.jpg"
+      "avatar": "avatars/dfwcarandtoymuseum.jpg",
+      "endDate": "2026-12-19",
+      "dates": [
+        "2026-11-28",
+        "2026-12-05",
+        "2026-12-12",
+        "2026-12-19"
+      ]
     },
     {
       "id": "evt-e970af1cd7975161",
@@ -785,7 +831,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -925,14 +971,14 @@
       "region": "houston",
       "sourceId": "instagram",
       "firstSeen": "2026-12-04",
-      "avatar": "avatars/feelgoodgrp.jpg",
       "endDate": "2026-12-12",
       "dates": [
         "2026-12-02",
         "2026-12-05",
         "2026-12-09",
         "2026-12-12"
-      ]
+      ],
+      "avatar": "avatars/feelgoodgrp.jpg"
     },
     {
       "id": "evt-e8ec8dcd4e848579",
@@ -1091,7 +1137,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -1184,7 +1230,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-04",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -1388,7 +1434,7 @@
       "lat": 32.84807,
       "lng": -97.14882,
       "located": "source",
-      "sourceId": "allevents-north-dallas",
+      "sourceId": "allevents-dallas",
       "firstSeen": "2026-11-21"
     },
     {
@@ -1535,25 +1581,6 @@
       "firstSeen": "2026-11-28"
     },
     {
-      "id": "evt-a8f4789cae797994",
-      "category": "seasonal",
-      "kind": "seasonal",
-      "tags": [],
-      "title": "Christmas shopping in Dripping Springs just got a little more fun",
-      "venue": "Dripping Springs Ranch Park Event Center",
-      "city": "Dripping Springs",
-      "startDate": "2026-12-04",
-      "endDate": "2026-12-06",
-      "sourceUrl": "https://www.instagram.com/p/Ddtu36FCER6/",
-      "source": "Instagram @vintagemarketdaysofaustin",
-      "account": "vintagemarketdaysofaustin",
-      "description": "Posted by Vintage Market Days of Austin on Instagram. See the post for details.",
-      "region": "austin",
-      "sourceId": "instagram",
-      "firstSeen": "2026-11-27",
-      "avatar": "avatars/vintagemarketdaysofaustin.jpg"
-    },
-    {
       "id": "evt-bcd2e8224464fc57",
       "category": "seasonal",
       "kind": "seasonal",
@@ -1594,7 +1621,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -2641,6 +2668,27 @@
       "located": "address"
     },
     {
+      "id": "evt-8909193b3bd9227e",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Pearland Tree Lighting Event",
+      "venue": "Independence Park",
+      "city": "Pearland",
+      "startDate": "2026-12-04",
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "sourceUrl": "https://allevents.in/pearland/pearland-tree-lighting-event/200031209134249",
+      "source": "AllEvents",
+      "description": "Getting some holiday prints together for tomorrow’s Pearland Tree Lighting ceremony at Independence Park tomorrow evening. Look forward to seeing everyone there!",
+      "region": "houston",
+      "lat": 29.55304,
+      "lng": -95.37008,
+      "located": "source",
+      "sourceId": "allevents-houston",
+      "firstSeen": "2026-12-04"
+    },
+    {
       "id": "evt-a42dc07cd1cac887",
       "category": "seasonal",
       "kind": "seasonal",
@@ -3217,6 +3265,43 @@
       "located": "address"
     },
     {
+      "id": "evt-49a2e3dc93391ac0",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Tomorrow it begins",
+      "venue": "Bayou Bend",
+      "city": "Austin",
+      "startDate": "2026-12-04",
+      "sourceUrl": "https://www.instagram.com/p/DgfT4F-DU-E/",
+      "source": "Instagram @mfahouston",
+      "account": "mfahouston",
+      "description": "Posted by Museum of Fine Arts, Houston on Instagram. See the post for details.",
+      "region": "austin",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/mfahouston.jpg"
+    },
+    {
+      "id": "evt-fc9c30835650dc69",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Two sleeps until Christmas Village returns",
+      "venue": "Bayou Bend",
+      "city": "Austin",
+      "startDate": "2026-12-04",
+      "startTime": "17:00",
+      "sourceUrl": "https://www.instagram.com/p/Dgd1pMxjZ7Z/",
+      "source": "Instagram @mfahouston",
+      "account": "mfahouston",
+      "description": "Posted by Museum of Fine Arts, Houston on Instagram. See the post for details.",
+      "region": "austin",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/mfahouston.jpg"
+    },
+    {
       "id": "evt-651855487a767908",
       "category": "seasonal",
       "kind": "seasonal",
@@ -3396,6 +3481,24 @@
       "avatar": "avatars/yasha_tx.jpg"
     },
     {
+      "id": "evt-1d5b3480a1741647",
+      "category": "popup",
+      "kind": "popup",
+      "tags": [],
+      "title": "[FRESH AT BELL: December 5th] Happy first market of the month",
+      "venue": "the Market",
+      "city": "Austin",
+      "startDate": "2026-12-05",
+      "sourceUrl": "https://www.instagram.com/p/DgiA8qHFTgI/",
+      "source": "Instagram @texasfarmersmarket",
+      "account": "texasfarmersmarket",
+      "description": "Posted by TFM at Bell & Mueller on Instagram. See the post for details.",
+      "region": "austin",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/texasfarmersmarket.jpg"
+    },
+    {
       "id": "evt-ec1db781c015a58a",
       "category": "seasonal",
       "kind": "seasonal",
@@ -3516,7 +3619,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-01",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -3560,32 +3663,8 @@
       "located": "source",
       "sourceId": "allevents-fort-worth",
       "firstSeen": "2026-11-28",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
-    },
-    {
-      "id": "evt-3482ecd0cca77357",
-      "category": "seasonal",
-      "kind": "seasonal",
-      "tags": [
-        "asian-inspired"
-      ],
-      "title": "5th St. Holiday Market",
-      "venue": "103 E. Fifth Street (inside the atxvisitorcenter)",
-      "city": "Austin",
-      "startDate": "2026-12-05",
-      "startTime": "11:00",
-      "endTime": "15:00",
-      "sourceUrl": "https://www.instagram.com/p/DgYqGyXJKPP/",
-      "source": "Instagram @atxvisitorcenter",
-      "account": "atxvisitorcenter",
-      "description": "Small holiday market with jewelry, clothing, coffee and matcha, and baked goods.",
-      "region": "austin",
-      "sourceId": "instagram",
-      "lat": 30.26692,
-      "lng": -97.74298,
-      "located": "manual",
-      "avatar": "avatars/atxvisitorcenter.jpg"
     },
     {
       "id": "evt-f18f86f8cfec2fd6",
@@ -3710,7 +3789,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -3734,7 +3813,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-11-28",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -3799,6 +3878,29 @@
       "sourceId": "instagram",
       "firstSeen": "2026-12-02",
       "avatar": "avatars/sweetlikepandulce.jpg"
+    },
+    {
+      "id": "evt-2f5cf4beb5ff204a",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "All aboard, little dreamers and Christmas believers",
+      "venue": "3536 Navigation BLVD",
+      "city": "Houston",
+      "startDate": "2026-12-05",
+      "startTime": "23:00",
+      "endTime": "15:00",
+      "sourceUrl": "https://www.instagram.com/p/DgdwwghFxNy/",
+      "source": "Instagram @giftshack_markets",
+      "account": "giftshack_markets",
+      "description": "Posted by Gift Shack Markets on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/giftshack_markets.jpg",
+      "lat": 29.754755897383,
+      "lng": -95.334531456105,
+      "located": "address"
     },
     {
       "id": "evt-9437a94793fe84d2",
@@ -4066,7 +4168,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -4089,7 +4191,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-11-28",
-      "missedReads": 2,
+      "missedReads": 3,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -4135,7 +4237,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -4182,7 +4284,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -4292,7 +4394,7 @@
       "located": "source",
       "sourceId": "allevents-dallas",
       "firstSeen": "2026-11-29",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -4316,7 +4418,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -4359,6 +4461,29 @@
       "endTime": "18:00",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-03"
+    },
+    {
+      "id": "evt-8b2818ef9f1455a1",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Celebrate, shop, and drink",
+      "venue": "Contracommon",
+      "city": "Bee Cave",
+      "startDate": "2026-12-05",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "sourceUrl": "https://www.instagram.com/p/DggEr6NowY_/",
+      "source": "Instagram @contracommon",
+      "account": "contracommon",
+      "description": "Posted by CONTRA/COMMON on Instagram. See the post for details.",
+      "region": "austin",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/contracommon.jpg",
+      "lat": 30.31012,
+      "lng": -97.94229,
+      "located": "manual"
     },
     {
       "id": "evt-a387c5bdc4d5ba55",
@@ -4418,7 +4543,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -4543,7 +4668,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-11-28",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -4565,6 +4690,24 @@
       "sourceId": "instagram",
       "firstSeen": "2026-12-04",
       "avatar": "avatars/rugz2tuff.jpg"
+    },
+    {
+      "id": "evt-406ceb11cb6d3cb4",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Christmas shopping just got a little more magical",
+      "venue": "Latin Bakery Austin",
+      "city": "Austin",
+      "startDate": "2026-12-05",
+      "sourceUrl": "https://www.instagram.com/reel/DgdaClBha7Z/",
+      "source": "Instagram @latinbakeryaustin",
+      "account": "latinbakeryaustin",
+      "description": "Posted by Johana || Latin Bakery Austin on Instagram. See the post for details.",
+      "region": "austin",
+      "sourceId": "instagram",
+      "firstSeen": "2026-11-27",
+      "avatar": "avatars/latinbakeryaustin.jpg"
     },
     {
       "id": "evt-305d43499ac401f1",
@@ -5256,9 +5399,7 @@
       "lng": -96.82088,
       "located": "source",
       "sourceId": "allevents-north-dallas",
-      "firstSeen": "2026-12-02",
-      "missedReads": 2,
-      "unconfirmedSince": "2026-12-04"
+      "firstSeen": "2026-12-02"
     },
     {
       "id": "evt-5787f60a07f89e96",
@@ -5430,6 +5571,26 @@
       "sourceId": "instagram",
       "firstSeen": "2026-12-04",
       "avatar": "avatars/texasbonitamarket.jpg"
+    },
+    {
+      "id": "evt-ebe3693dc29148d6",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Happy Holidays, Austin",
+      "venue": "the Austin Visitor Center",
+      "city": "Austin",
+      "startDate": "2026-12-05",
+      "startTime": "11:00",
+      "endTime": "15:00",
+      "sourceUrl": "https://www.instagram.com/p/DgiVo-2KHcY/",
+      "source": "Instagram @atxvisitorcenter",
+      "account": "atxvisitorcenter",
+      "description": "Posted by Austin Visitor Center on Instagram. See the post for details.",
+      "region": "austin",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/atxvisitorcenter.jpg"
     },
     {
       "id": "evt-1d5c9780bac94626",
@@ -5667,6 +5828,28 @@
       "firstSeen": "2026-12-01"
     },
     {
+      "id": "evt-98932a71afa9db24",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Holiday Bake Sale at Sa-Tén",
+      "venue": "916 Springdale Rd Austin TX 78702",
+      "city": "Austin",
+      "startDate": "2026-12-05",
+      "startTime": "12:00",
+      "endTime": "15:00",
+      "sourceUrl": "https://www.instagram.com/p/DgHFWDTnJ5t/",
+      "source": "Instagram @satencoffee",
+      "account": "satencoffee",
+      "description": "Posted by 𝚂𝚊-𝚃é𝚗 𝙲𝚘𝚏𝚏𝚎𝚎 𝚊𝚗𝚍 𝙴𝚊𝚝𝚜 on Instagram. See the post for details.",
+      "region": "austin",
+      "sourceId": "instagram",
+      "lat": 30.26217,
+      "lng": -97.69781,
+      "located": "address",
+      "avatar": "avatars/satencoffee.jpg"
+    },
+    {
       "id": "evt-d6f24c0e6b9b9c9e",
       "category": "seasonal",
       "kind": "seasonal",
@@ -5886,7 +6069,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -6093,7 +6276,7 @@
       "located": "source",
       "sourceId": "allevents-fort-worth",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -6435,7 +6618,6 @@
       "category": "seasonal",
       "city": "Austin",
       "description": "Christmas pop-up market running three Saturdays in December.",
-      "endDate": "2026-12-19",
       "endTime": "20:00",
       "region": "austin",
       "source": "Instagram @23mafrid",
@@ -6448,7 +6630,13 @@
       "lat": 30.25269,
       "lng": -97.71172,
       "located": "address",
-      "avatar": "avatars/23mafrid.jpg"
+      "avatar": "avatars/23mafrid.jpg",
+      "endDate": "2026-12-19",
+      "dates": [
+        "2026-12-05",
+        "2026-12-12",
+        "2026-12-19"
+      ]
     },
     {
       "account": "katshandbaked",
@@ -6528,7 +6716,7 @@
       "endTime": "13:00",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-02",
-      "missedReads": 2,
+      "missedReads": 3,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -6589,6 +6777,30 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-11-28"
+    },
+    {
+      "id": "evt-3482ecd0cca77357",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [
+        "asian-inspired"
+      ],
+      "title": "Knock out your holiday shopping (and grab a treat while you’re at it!)",
+      "venue": "103 E. Fifth Street (inside the atxvisitorcenter)",
+      "city": "Austin",
+      "startDate": "2026-12-05",
+      "startTime": "11:00",
+      "endTime": "15:00",
+      "sourceUrl": "https://www.instagram.com/p/DgYqGyXJKPP/",
+      "source": "Instagram @atxvisitorcenter",
+      "account": "atxvisitorcenter",
+      "description": "Posted by Austin Visitor Center on Instagram. See the post for details.",
+      "region": "austin",
+      "sourceId": "instagram",
+      "lat": 30.26692,
+      "lng": -97.74298,
+      "located": "manual",
+      "avatar": "avatars/atxvisitorcenter.jpg"
     },
     {
       "title": "Latin Bakery Christmas Market",
@@ -7058,7 +7270,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-11-21",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -7394,14 +7606,14 @@
       "lng": -96.7042,
       "located": "address",
       "firstSeen": "2026-12-03",
-      "avatar": "avatars/goodlocalmarkets.jpg",
       "endDate": "2027-03-20",
       "dates": [
         "2026-12-05",
         "2026-12-06",
         "2026-12-13",
         "2027-03-20"
-      ]
+      ],
+      "avatar": "avatars/goodlocalmarkets.jpg"
     },
     {
       "id": "evt-a88c52aba0a38811",
@@ -7549,6 +7761,29 @@
       "avatar": "avatars/planofarmersmarket.jpg"
     },
     {
+      "id": "evt-0de38f16e43688f9",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Please share with your followers",
+      "venue": "5309 Martin Luther King Blvd., Houston, TX 77021",
+      "city": "Houston",
+      "startDate": "2026-12-05",
+      "startTime": "11:00",
+      "endTime": "16:00",
+      "sourceUrl": "https://www.instagram.com/reel/DgdtH7MxV4d/",
+      "source": "Instagram @shrinecenterhou",
+      "account": "shrinecenterhou",
+      "description": "Posted by Shrine Cultural & Event Center on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/shrinecenterhou.jpg",
+      "lat": 30.28646,
+      "lng": -97.67571,
+      "located": "address"
+    },
+    {
       "category": "popup",
       "title": "PlugHub ATX Night Market",
       "venue": "Texas State Capitol",
@@ -7647,7 +7882,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-11-25",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -7770,7 +8005,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -7872,7 +8107,7 @@
       "located": "source",
       "sourceId": "allevents-dallas",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -7959,6 +8194,31 @@
       "firstSeen": "2026-12-04"
     },
     {
+      "id": "evt-101a7aa0dd67e0c7",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [
+        "asian-inspired"
+      ],
+      "title": "SATURDAY, DESTINATION",
+      "venue": "3536 Navigation Blvd., Houston, TX 77003",
+      "city": "Houston",
+      "startDate": "2026-12-05",
+      "startTime": "11:00",
+      "endTime": "15:00",
+      "sourceUrl": "https://www.instagram.com/reel/DgfgoWoBX4N/",
+      "source": "Instagram @giftshack_markets",
+      "account": "giftshack_markets",
+      "description": "Posted by Gift Shack Markets on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/giftshack_markets.jpg",
+      "lat": 29.75476,
+      "lng": -95.33453,
+      "located": "address"
+    },
+    {
       "id": "evt-e352084d585a6fbe",
       "category": "seasonal",
       "kind": "seasonal",
@@ -7999,7 +8259,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -8058,7 +8318,9 @@
       "located": "source",
       "startTime": "10:00",
       "sourceId": "allevents-fort-worth",
-      "firstSeen": "2026-12-04"
+      "firstSeen": "2026-12-04",
+      "missedReads": 1,
+      "unconfirmedSince": "2026-12-04"
     },
     {
       "id": "evt-4a640995711a69c5",
@@ -8421,7 +8683,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-11-26",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -8483,28 +8745,6 @@
       "startTime": "09:00",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-03"
-    },
-    {
-      "id": "evt-301e99e43e216783",
-      "category": "seasonal",
-      "kind": "seasonal",
-      "tags": [],
-      "title": "This Saturday’s satencoffee Holiday Bake Sale is stacked",
-      "venue": "916 Springdale Rd Austin TX 78702",
-      "city": "Austin",
-      "startDate": "2026-12-05",
-      "startTime": "12:00",
-      "endTime": "15:00",
-      "sourceUrl": "https://www.instagram.com/p/Dgd6LmzRP03/",
-      "source": "Instagram @breadroyale",
-      "account": "breadroyale",
-      "description": "Posted by Bread Royale on Instagram. See the post for details.",
-      "region": "austin",
-      "sourceId": "instagram",
-      "lat": 30.26217,
-      "lng": -97.69781,
-      "located": "address",
-      "avatar": "avatars/breadroyale.jpg"
     },
     {
       "id": "evt-c904cb24484a8752",
@@ -8642,26 +8882,24 @@
       "avatar": "avatars/umami.matchahtx.jpg"
     },
     {
-      "id": "evt-0c2849c12a210746",
-      "category": "asian-inspired",
-      "kind": "popup",
-      "tags": [
-        "asian-inspired"
-      ],
-      "title": "Update: Pre-orders are closed",
-      "venue": "P Thai’s on December 5 on",
+      "id": "evt-0156bb7554259930",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "UPDATE———",
+      "venue": "Sa-Tén",
       "city": "Austin",
       "startDate": "2026-12-05",
       "startTime": "12:00",
-      "endTime": "14:00",
-      "sourceUrl": "https://www.instagram.com/p/DgQKqynEaP1/",
-      "source": "Instagram @katshandbaked",
-      "account": "katshandbaked",
-      "description": "Posted by Kat - Kat’s Hand-Baked on Instagram. See the post for details.",
+      "endTime": "15:00",
+      "sourceUrl": "https://www.instagram.com/p/DfiSwUTi4od/",
+      "source": "Instagram @satencoffee",
+      "account": "satencoffee",
+      "description": "Posted by 𝚂𝚊-𝚃é𝚗 𝙲𝚘𝚏𝚏𝚎𝚎 𝚊𝚗𝚍 𝙴𝚊𝚝𝚜 on Instagram. See the post for details.",
       "region": "austin",
       "sourceId": "instagram",
       "firstSeen": "2026-11-28",
-      "avatar": "avatars/katshandbaked.jpg"
+      "avatar": "avatars/satencoffee.jpg"
     },
     {
       "id": "mkt-a3caa26a00181226",
@@ -8963,26 +9201,26 @@
       "avatar": "avatars/thesocialclub.dfw.jpg"
     },
     {
-      "id": "evt-ddc94830dea06752",
+      "id": "evt-0c27820efaf5c4ef",
       "category": "seasonal",
       "kind": "seasonal",
       "tags": [],
-      "title": "We're popping up, Katy",
+      "title": "We’re popping up in Katy",
       "venue": "The Artisan Craft Boutique, 119 FM 1463, Katy",
       "city": "Katy",
       "startDate": "2026-12-05",
-      "startTime": "12:00",
-      "endTime": "16:00",
-      "sourceUrl": "https://www.instagram.com/p/Df_0BEak7gn/",
-      "source": "Instagram @birdiestreasuresco",
-      "account": "birdiestreasuresco",
-      "description": "Posted by Birdie's Treasures & More | Handmade Soy Candles on Instagram. See the post for details.",
+      "startTime": "14:00",
+      "endTime": "19:00",
+      "sourceUrl": "https://www.instagram.com/p/Dgdx2jygNGN/",
+      "source": "Instagram @dahladysweets",
+      "account": "dahladysweets",
+      "description": "Posted by DahLadySweets on Instagram. See the post for details.",
       "region": "houston",
       "sourceId": "instagram",
       "lat": 29.784780405918,
       "lng": -95.830425921522,
       "located": "address",
-      "avatar": "avatars/birdiestreasuresco.jpg"
+      "avatar": "avatars/dahladysweets.jpg"
     },
     {
       "id": "evt-174b6c6ef080429c",
@@ -9025,6 +9263,24 @@
       "lng": -96.7964,
       "located": "address",
       "avatar": "avatars/westvillage_dallas.jpg"
+    },
+    {
+      "id": "evt-0c72e8ae53d9d823",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "What would you put in one of these boxes",
+      "venue": "the Blaffer Winter Market",
+      "city": "Houston",
+      "startDate": "2026-12-05",
+      "sourceUrl": "https://www.instagram.com/reel/Dgf5_yoR_oX/",
+      "source": "Instagram @studio.moonyoonits",
+      "account": "studio.moonyoonits",
+      "description": "Posted by Norola Morgan | Multi-Passionate Maker on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/studio.moonyoonits.jpg"
     },
     {
       "id": "evt-03dfedac40cafda9",
@@ -9105,6 +9361,7 @@
       "startTime": "16:00",
       "endTime": "23:00",
       "sourceId": "allevents-dallas",
+      "description": "Posted by Trinity Groves on Instagram. See the post for details.",
       "firstSeen": "2026-12-03"
     },
     {
@@ -9149,6 +9406,24 @@
       "lng": -95.52108,
       "located": "address",
       "avatar": "avatars/pixiesintent.jpg"
+    },
+    {
+      "id": "evt-f6ea7d2ddde8b718",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "[FRESH AT MUELLER: December 6th] Come shop the market and get ahead on your Chri",
+      "venue": "the Market",
+      "city": "Austin",
+      "startDate": "2026-12-06",
+      "sourceUrl": "https://www.instagram.com/p/DgiBLnRlQkG/",
+      "source": "Instagram @texasfarmersmarket",
+      "account": "texasfarmersmarket",
+      "description": "Posted by TFM at Bell & Mueller on Instagram. See the post for details.",
+      "region": "austin",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/texasfarmersmarket.jpg"
     },
     {
       "id": "evt-15a3b12a5face071",
@@ -9210,6 +9485,26 @@
       "firstSeen": "2026-11-28"
     },
     {
+      "id": "evt-16b16c6441ebd25d",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [
+        "asian-inspired"
+      ],
+      "title": "A Season of Sips",
+      "venue": "Briscoe Manor - 5251 Farm to Market Rd 723",
+      "city": "Richmond",
+      "startDate": "2026-12-06",
+      "sourceUrl": "https://www.instagram.com/p/DgaYWicxTkg/",
+      "source": "Instagram @squeezelabhtx",
+      "account": "squeezelabhtx",
+      "description": "Posted by Squeeze Lab | HTX on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/squeezelabhtx.jpg"
+    },
+    {
       "id": "evt-af54b5acda347163",
       "category": "seasonal",
       "title": "A Very Merry Flutter Market",
@@ -9246,7 +9541,7 @@
       "located": "source",
       "sourceId": "allevents-dallas",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -9310,7 +9605,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -9682,7 +9977,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -9765,7 +10060,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -10135,6 +10430,28 @@
       "startTime": "11:00",
       "endTime": "17:00",
       "sourceId": "allevents-north-dallas"
+    },
+    {
+      "id": "evt-4208965dc3137fab",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Meet us under the mistletoe",
+      "venue": "Briscoe Manor, 5251 FM 723, Richmond",
+      "city": "Richmond",
+      "startDate": "2026-12-06",
+      "startTime": "15:00",
+      "endTime": "18:00",
+      "sourceUrl": "https://www.instagram.com/p/DgQ-8ITRE8q/",
+      "source": "Instagram @squeezelabhtx",
+      "account": "squeezelabhtx",
+      "description": "Posted by Squeeze Lab | HTX on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "lat": 29.64072,
+      "lng": -95.81197,
+      "located": "address",
+      "avatar": "avatars/squeezelabhtx.jpg"
     },
     {
       "id": "evt-b245e8ac4172ab1f",
@@ -10544,28 +10861,6 @@
       "firstSeen": "2026-11-24"
     },
     {
-      "id": "evt-4208965dc3137fab",
-      "category": "seasonal",
-      "kind": "seasonal",
-      "tags": [],
-      "title": "Squeeze Lab at Mistletoe at the Manor",
-      "venue": "Briscoe Manor, 5251 FM 723, Richmond",
-      "city": "Richmond",
-      "startDate": "2026-12-06",
-      "startTime": "15:00",
-      "endTime": "18:00",
-      "sourceUrl": "https://www.instagram.com/p/DgQ-8ITRE8q/",
-      "source": "Instagram @squeezelabhtx",
-      "account": "squeezelabhtx",
-      "description": "Holiday drink stand with refreshers, fruit teas and Vietnamese coffee at a Richmond manor Christmas market.",
-      "region": "houston",
-      "sourceId": "instagram",
-      "lat": 29.64072,
-      "lng": -95.81197,
-      "located": "address",
-      "avatar": "avatars/squeezelabhtx.jpg"
-    },
-    {
       "id": "evt-c724642183dc7e5c",
       "category": "seasonal",
       "kind": "seasonal",
@@ -10810,7 +11105,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-11-27",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -10901,14 +11196,23 @@
       "city": "Austin",
       "region": "austin",
       "startDate": "2026-12-06",
-      "endDate": "2026-12-27",
       "startTime": "10:30",
       "endTime": "15:00",
       "sourceUrl": "https://www.instagram.com/reel/DgVgYLbSihg/",
       "account": "your.yoyoya",
       "source": "Instagram @your.yoyoya",
       "description": "December matcha pop-ups on most Sundays (Dec 6, 13, 20, 27) and Tue–Thu Dec 22, 23, 24 at Refresh House.",
-      "avatar": "avatars/your.yoyoya.jpg"
+      "avatar": "avatars/your.yoyoya.jpg",
+      "endDate": "2026-12-27",
+      "dates": [
+        "2026-12-06",
+        "2026-12-13",
+        "2026-12-20",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-27"
+      ]
     },
     {
       "id": "evt-16c803ad898961a7",
@@ -11072,7 +11376,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-11-28",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -11117,20 +11421,22 @@
       "avatar": "avatars/muelleratx.jpg"
     },
     {
-      "id": "evt-90072e463ecf65a6",
+      "id": "evt-2b5971eb2c3d40fd",
       "category": "seasonal",
       "kind": "seasonal",
       "tags": [],
       "title": "Chanukah Festival in Downtown McKinney",
-      "venue": "Dr. Glenn Mitchell Memorial Park, Mckinney, Tx, 300 W. Louisiana St,McKinney,TX",
-      "city": "Mckinney",
+      "venue": "Dr. Glenn Mitchell Memorial Park, 300 West Louisiana Street",
+      "city": "McKinney",
       "startDate": "2026-12-09",
-      "sourceUrl": "https://allevents.in/mckinney/chanukah-festival-in-downtown-mckinney/200030957573516",
+      "sourceUrl": "https://allevents.in/mckinney/chanukah-festival-in-downtown-mckinney/100002003755777470",
       "source": "AllEvents",
       "region": "dallas",
-      "lat": 33.19746,
-      "lng": -96.61776,
+      "lat": 33.19762,
+      "lng": -96.61786,
       "located": "source",
+      "startTime": "17:00",
+      "endTime": "18:00",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-11-25"
     },
@@ -11338,14 +11644,14 @@
       "region": "dallas",
       "sourceId": "instagram",
       "firstSeen": "2026-12-04",
-      "avatar": "avatars/downtownplano.jpg",
       "endDate": "2026-12-13",
       "dates": [
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
         "2026-12-13"
-      ]
+      ],
+      "avatar": "avatars/downtownplano.jpg"
     },
     {
       "id": "evt-40966d68390b3fd4",
@@ -11529,7 +11835,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-03",
-      "missedReads": 2,
+      "missedReads": 3,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -11615,7 +11921,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-11-23",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -11883,6 +12189,8 @@
       "located": "source",
       "startTime": "10:00",
       "sourceId": "allevents-dallas",
+      "endTime": "22:00",
+      "description": "Posted by Melting Pot Community Events + Experiences ® on Instagram. See the post for details.",
       "firstSeen": "2026-11-21"
     },
     {
@@ -12046,7 +12354,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -12273,7 +12581,7 @@
       "located": "source",
       "sourceId": "allevents-dallas",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -12295,6 +12603,26 @@
       "sourceId": "instagram",
       "firstSeen": "2026-12-01",
       "avatar": "avatars/waterloorecords.jpg"
+    },
+    {
+      "id": "evt-f30b38c1015e44a7",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "The uglier the sweater, the better the party",
+      "venue": "Sign Bar",
+      "city": "Austin",
+      "startDate": "2026-12-11",
+      "startTime": "20:00",
+      "endTime": "23:00",
+      "sourceUrl": "https://www.instagram.com/p/DgdeTKODfB9/",
+      "source": "Instagram @signbaraustin",
+      "account": "signbaraustin",
+      "description": "Posted by SignBarAustin on Instagram. See the post for details.",
+      "region": "austin",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/signbaraustin.jpg"
     },
     {
       "title": "Tomball Weihnachtsmarkt",
@@ -12398,29 +12726,6 @@
       "kind": "popup",
       "tags": [],
       "title": "'Tis the season to shop vintage",
-      "venue": "1145 Providence St, HTX 77002",
-      "city": "Houston",
-      "startDate": "2026-12-12",
-      "startTime": "12:00",
-      "endTime": "18:00",
-      "sourceUrl": "https://www.instagram.com/p/DgXrZEwoxaX/",
-      "source": "Instagram @decadesinretro",
-      "account": "decadesinretro",
-      "description": "Posted by decadesinretro on Instagram. See the post for details.",
-      "region": "houston",
-      "sourceId": "instagram",
-      "lat": 29.76875,
-      "lng": -95.35559,
-      "located": "address",
-      "firstSeen": "2026-11-30",
-      "avatar": "avatars/decadesinretro.jpg"
-    },
-    {
-      "id": "evt-1c2390783460d583",
-      "category": "popup",
-      "kind": "popup",
-      "tags": [],
-      "title": "'Tis the season to shop vintage",
       "venue": "3501 E 7th St",
       "city": "Austin",
       "startDate": "2026-12-12",
@@ -12482,7 +12787,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -12615,7 +12920,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-11-28",
-      "missedReads": 2,
+      "missedReads": 3,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -13053,7 +13358,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -13076,7 +13381,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -13121,7 +13426,7 @@
       "located": "source",
       "sourceId": "allevents-dallas",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -13361,7 +13666,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -13523,11 +13828,11 @@
       "description": "Posted by Milwood Market - Austin on Instagram. See the post for details.",
       "region": "austin",
       "sourceId": "instagram",
+      "startTime": "10:00",
+      "endTime": "15:00",
       "lat": 30.42016,
       "lng": -97.71663,
       "located": "address",
-      "startTime": "10:00",
-      "endTime": "15:00",
       "avatar": "avatars/milwoodmarket.jpg"
     },
     {
@@ -13569,7 +13874,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -13592,7 +13897,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-03",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -13717,8 +14022,30 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-01",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
+    },
+    {
+      "id": "evt-c38eea364f06f56d",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Don’t miss Merry & Bright December 12-13 at Silver Street Studios",
+      "venue": "Silver Street Studios",
+      "city": "Houston",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-13",
+      "sourceUrl": "https://www.instagram.com/reel/DgiPg7JRaUQ/",
+      "source": "Instagram @sawyeryards",
+      "account": "sawyeryards",
+      "description": "Posted by Sawyer Yards Houston on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/sawyeryards.jpg",
+      "lat": 29.77088,
+      "lng": -95.37855,
+      "located": "manual"
     },
     {
       "id": "evt-feb076df5fd07c19",
@@ -13785,7 +14112,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -13849,7 +14176,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-11-28",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -13872,7 +14199,7 @@
       "located": "source",
       "sourceId": "allevents-fort-worth",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -14158,7 +14485,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -14305,7 +14632,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -14599,7 +14926,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-11-25",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -14640,12 +14967,12 @@
       "region": "houston",
       "sourceId": "instagram",
       "firstSeen": "2026-12-03",
-      "avatar": "avatars/sawyeryards.jpg",
       "endDate": "2026-12-13",
       "dates": [
         "2026-12-12",
         "2026-12-13"
-      ]
+      ],
+      "avatar": "avatars/sawyeryards.jpg"
     },
     {
       "id": "evt-fd0ece8637fc5301",
@@ -14689,7 +15016,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -14732,7 +15059,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -14775,7 +15102,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-04",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -14798,7 +15125,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-01",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -14939,6 +15266,29 @@
       "firstSeen": "2026-11-28"
     },
     {
+      "id": "evt-c90242696ca771d7",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Make your own holiday prints with help from kathubbs",
+      "venue": "Contracommon",
+      "city": "Bee Cave",
+      "startDate": "2026-12-12",
+      "startTime": "13:00",
+      "endTime": "16:00",
+      "sourceUrl": "https://www.instagram.com/p/DgatWffjAeK/",
+      "source": "Instagram @contracommon",
+      "account": "contracommon",
+      "description": "Posted by CONTRA/COMMON on Instagram. See the post for details.",
+      "region": "austin",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/contracommon.jpg",
+      "lat": 30.31012,
+      "lng": -97.94229,
+      "located": "manual"
+    },
+    {
       "title": "Marché de Noël",
       "category": "seasonal",
       "venue": "Butler Performance Center, 2406 Robert Dedman Dr",
@@ -14976,7 +15326,8 @@
       "located": "source",
       "startTime": "11:00",
       "sourceId": "allevents-austin",
-      "endTime": "15:00"
+      "endTime": "15:00",
+      "description": "Posted by Her Market | Houston ★ on Instagram. See the post for details."
     },
     {
       "id": "evt-38278e5b0440f4fb",
@@ -15158,7 +15509,8 @@
       "located": "source",
       "startTime": "18:00",
       "endTime": "22:00",
-      "sourceId": "allevents-fort-worth"
+      "sourceId": "allevents-fort-worth",
+      "description": "Posted by SOUTHSIDE MARKETS on Instagram. See the post for details."
     },
     {
       "id": "evt-75a42d8581f378e2",
@@ -15262,7 +15614,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-11-28",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -15472,7 +15824,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -15496,7 +15848,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-03",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -15600,7 +15952,48 @@
       "startTime": "08:00",
       "endTime": "14:00",
       "sourceId": "allevents-fort-worth",
+      "description": "Posted by Frisco Fresh Market on Instagram. See the post for details.",
       "firstSeen": "2026-11-25"
+    },
+    {
+      "id": "evt-596ff20ea5c78081",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Show up next Saturday and let's end 2026 with a bang",
+      "venue": "The Fork Yard 2529 Hemphill St Fort Worth Tx 76110",
+      "city": "Fort Worth",
+      "startDate": "2026-12-12",
+      "startTime": "19:00",
+      "endTime": "20:00",
+      "sourceUrl": "https://www.instagram.com/reel/DgfeqZAvZhQ/",
+      "source": "Instagram @southsidemarkets",
+      "account": "southsidemarkets",
+      "description": "Posted by SOUTHSIDE MARKETS on Instagram. See the post for details.",
+      "region": "dallas",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/southsidemarkets.jpg"
+    },
+    {
+      "id": "evt-ad7b8cc5aaf38fac",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "SIP-N-CRAFT WITH SANDY",
+      "venue": "Pixie's Intent",
+      "city": "Houston",
+      "startDate": "2026-12-12",
+      "startTime": "13:00",
+      "endTime": "17:00",
+      "sourceUrl": "https://www.instagram.com/p/DggQrm4kuJa/",
+      "source": "Instagram @pixiesintent",
+      "account": "pixiesintent",
+      "description": "Posted by PixiesIntent on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/pixiesintent.jpg"
     },
     {
       "id": "evt-1de82254377fe78d",
@@ -15783,7 +16176,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-11-28",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -15827,7 +16220,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-11-28",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -16089,7 +16482,7 @@
       "firstSeen": "2026-11-21"
     },
     {
-      "id": "evt-f334e0d4a1e2bb52",
+      "id": "evt-313f3aadbd722702",
       "category": "seasonal",
       "kind": "seasonal",
       "tags": [],
@@ -16099,7 +16492,7 @@
       "startDate": "2026-12-12",
       "startTime": "10:00",
       "endTime": "13:00",
-      "sourceUrl": "https://www.instagram.com/p/Dghps1RDiz4/",
+      "sourceUrl": "https://www.instagram.com/p/DgiTrE2jjIT/",
       "source": "Instagram @thehilldallas",
       "account": "thehilldallas",
       "description": "Posted by The Hill Marketplace on Instagram. See the post for details.",
@@ -16499,6 +16892,27 @@
       "avatar": "avatars/spacecity.market.jpg"
     },
     {
+      "id": "evt-40faa3091c5519e7",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Christmas Extravaganza",
+      "venue": "2200 Lake Woodlands Dr",
+      "city": "Spring",
+      "startDate": "2026-12-13",
+      "startTime": "17:00",
+      "endTime": "18:00",
+      "sourceUrl": "https://allevents.in/spring/christmas-extravaganza/200031208936159",
+      "source": "AllEvents",
+      "description": "Experience the wonder and joy of the season at our Christmas Extravaganza! It’s more than a concert — it’s a Christmas celebration.",
+      "region": "houston",
+      "lat": 30.16769,
+      "lng": -95.46865,
+      "located": "source",
+      "sourceId": "allevents-houston",
+      "firstSeen": "2026-12-04"
+    },
+    {
       "id": "evt-323d874f10581025",
       "category": "popup",
       "kind": "popup",
@@ -16835,7 +17249,7 @@
       "endTime": "14:00",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-11-29",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -16895,6 +17309,26 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-03"
+    },
+    {
+      "id": "evt-9377ad7022c7b431",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Houston, Choose your character",
+      "venue": "1125 Providence St, Houston TX",
+      "city": "Houston",
+      "startDate": "2026-12-13",
+      "startTime": "23:00",
+      "endTime": "16:00",
+      "sourceUrl": "https://www.instagram.com/p/DgiMsrVm0l0/",
+      "source": "Instagram @southernbellemarket",
+      "account": "southernbellemarket",
+      "description": "Posted by Southern Belle Market | Houston, TX on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/southernbellemarket.jpg"
     },
     {
       "id": "evt-628d4a552f950ac0",
@@ -16957,6 +17391,7 @@
       "startTime": "12:00",
       "endTime": "17:00",
       "sourceId": "allevents-dallas",
+      "description": "Posted by Fort Worth Community Market - Farmers + Growers + Makers on Instagram. See the post for details.",
       "firstSeen": "2026-11-25"
     },
     {
@@ -17002,7 +17437,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-01",
-      "missedReads": 2,
+      "missedReads": 3,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -17281,7 +17716,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-01",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -17384,7 +17819,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-11-28",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -17468,7 +17903,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -17492,7 +17927,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -17687,7 +18122,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -17771,7 +18206,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-01",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -17816,7 +18251,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -17841,7 +18276,7 @@
       "located": "source",
       "sourceId": "allevents-fort-worth",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -18032,7 +18467,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-03",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -18200,7 +18635,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-03",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -18368,7 +18803,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -18453,7 +18888,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-04",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -18681,7 +19116,7 @@
       "located": "source",
       "sourceId": "allevents-dallas",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -18744,7 +19179,9 @@
       "lng": -95.66986,
       "located": "source",
       "sourceId": "allevents-houston",
-      "firstSeen": "2026-11-30"
+      "firstSeen": "2026-11-30",
+      "missedReads": 1,
+      "unconfirmedSince": "2026-12-04"
     },
     {
       "id": "evt-03c7674ed3639208",
@@ -18787,7 +19224,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-01",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -18914,7 +19351,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -19040,34 +19477,12 @@
       "firstSeen": "2026-11-22"
     },
     {
-      "id": "evt-e1e8778f8859efcf",
-      "category": "seasonal",
-      "kind": "seasonal",
-      "tags": [],
-      "title": "Houston SantaCon Bar Crawl 2026",
-      "venue": "Cedar Creek, 1034 West 20th Street",
-      "city": "Houston",
-      "startDate": "2026-12-19",
-      "startTime": "13:00",
-      "endTime": "20:00",
-      "price": "$0–$30.65",
-      "sourceUrl": "https://allevents.in/houston/houston-santacon-bar-crawl-2026/100001988204022753",
-      "source": "AllEvents",
-      "description": "Houston SantaCon Bar Crawl 2026The Houston SantaCon Bar Crawl 2026 is the biggest holiday bar crawl in Houston.",
-      "region": "houston",
-      "lat": 29.80354,
-      "lng": -95.41765,
-      "located": "source",
-      "sourceId": "allevents-houston",
-      "firstSeen": "2026-11-28"
-    },
-    {
       "id": "evt-80582b7fcb152c18",
       "category": "seasonal",
       "kind": "seasonal",
       "tags": [],
       "title": "Houston Ugly Sweater Bar Crawl 2026",
-      "venue": "Koe Wetzel's Bar - Houston, 2416 Brazos Street",
+      "venue": "Cedar Creek, 1034 West 20th Street",
       "city": "Houston",
       "startDate": "2026-12-19",
       "startTime": "13:00",
@@ -19077,11 +19492,11 @@
       "source": "AllEvents",
       "description": "The Houston Ugly Sweater Bar Crawl 2026 is the biggest holiday bar crawl in Houston!",
       "region": "houston",
-      "lat": 29.7491,
-      "lng": -95.37851,
+      "lat": 29.80354,
+      "lng": -95.41765,
       "located": "source",
       "sourceId": "allevents-houston",
-      "firstSeen": "2026-11-24"
+      "firstSeen": "2026-11-28"
     },
     {
       "id": "evt-0d8bdecb040ed51d",
@@ -19258,13 +19673,13 @@
       "region": "dallas",
       "sourceId": "instagram",
       "firstSeen": "2026-12-01",
-      "avatar": "avatars/thestarinfrisco.jpg",
       "endDate": "2026-12-29",
       "dates": [
         "2026-12-19",
         "2026-12-24",
         "2026-12-29"
-      ]
+      ],
+      "avatar": "avatars/thestarinfrisco.jpg"
     },
     {
       "id": "evt-5224740c2ab035ff",
@@ -19485,29 +19900,6 @@
       "avatar": "avatars/switchbackcoffeebeer.jpg"
     },
     {
-      "id": "evt-8b37bcff286b2fba",
-      "category": "seasonal",
-      "kind": "seasonal",
-      "tags": [],
-      "title": "The Grinch Who Stole a Christmas Market",
-      "venue": "3711 Autry Park Dr, Houston TX",
-      "city": "Houston",
-      "startDate": "2026-12-19",
-      "startTime": "23:00",
-      "endTime": "16:00",
-      "sourceUrl": "https://www.instagram.com/p/DgQleMGhm2e/",
-      "source": "Instagram @southernbellemarket",
-      "account": "southernbellemarket",
-      "description": "Free Grinch-themed Christmas market with 35+ vendors, food, music, photo ops and an hourly camera giveaway.",
-      "region": "houston",
-      "sourceId": "instagram",
-      "lat": 29.75875,
-      "lng": -95.40557,
-      "located": "manual",
-      "avatar": "avatars/southernbellemarket.jpg",
-      "firstSeen": "2026-11-28"
-    },
-    {
       "id": "evt-c5e928b0007410db",
       "category": "seasonal",
       "kind": "seasonal",
@@ -19548,6 +19940,29 @@
       "located": "address",
       "firstSeen": "2026-11-30",
       "avatar": "avatars/darkhourhauntedhouse.jpg"
+    },
+    {
+      "id": "evt-8b37bcff286b2fba",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Vendor Applications Open in Bio",
+      "venue": "3711 Autry Park Dr, Houston TX",
+      "city": "Houston",
+      "startDate": "2026-12-19",
+      "startTime": "23:00",
+      "endTime": "16:00",
+      "sourceUrl": "https://www.instagram.com/p/DgQleMGhm2e/",
+      "source": "Instagram @southernbellemarket",
+      "account": "southernbellemarket",
+      "description": "Posted by Southern Belle Market | Houston, TX on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "lat": 29.75875,
+      "lng": -95.40557,
+      "located": "manual",
+      "firstSeen": "2026-11-28",
+      "avatar": "avatars/southernbellemarket.jpg"
     },
     {
       "account": "vettahausventures",
@@ -19650,9 +20065,7 @@
       "startTime": "09:00",
       "endTime": "12:00",
       "sourceId": "allevents-houston",
-      "firstSeen": "2026-12-04",
-      "missedReads": 2,
-      "unconfirmedSince": "2026-12-04"
+      "firstSeen": "2026-12-04"
     },
     {
       "id": "evt-af07f2029998ffe2",
@@ -19674,7 +20087,9 @@
       "lng": -96.78922,
       "located": "source",
       "sourceId": "allevents-dallas",
-      "firstSeen": "2026-12-03"
+      "firstSeen": "2026-12-03",
+      "missedReads": 1,
+      "unconfirmedSince": "2026-12-04"
     },
     {
       "id": "evt-e0bd420399c10cb4",
@@ -19857,7 +20272,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -19920,6 +20335,7 @@
       "startTime": "11:00",
       "endTime": "16:00",
       "sourceId": "allevents-houston",
+      "description": "Posted by Move Mountains Artisan Market on Instagram. See the post for details.",
       "firstSeen": "2026-11-28"
     },
     {
@@ -19984,7 +20400,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -20087,7 +20503,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -20170,7 +20586,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-01",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -20193,7 +20609,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-03",
-      "missedReads": 3,
+      "missedReads": 4,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -20338,7 +20754,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-02",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -20385,7 +20801,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-01",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -20529,7 +20945,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -20553,7 +20969,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-03",
-      "missedReads": 4,
+      "missedReads": 5,
       "unconfirmedSince": "2026-12-04"
     },
     {
@@ -20867,6 +21283,26 @@
       "avatar": "avatars/cherrywoodcheer.jpg"
     },
     {
+      "id": "evt-c4b4c059cdc5be97",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Two ways to have fun on Kinder Lake",
+      "venue": "Discovery Green",
+      "city": "Houston",
+      "startDate": "2027-01-04",
+      "startTime": "11:00",
+      "endTime": "23:00",
+      "sourceUrl": "https://www.instagram.com/p/DginvIbjSc9/",
+      "source": "Instagram @discoverygreen",
+      "account": "discoverygreen",
+      "description": "Posted by Discovery Green® on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-04",
+      "avatar": "avatars/discoverygreen.jpg"
+    },
+    {
       "id": "evt-6119ecf46a902ba5",
       "category": "seasonal",
       "kind": "seasonal",
@@ -21103,9 +21539,7 @@
       "located": "source",
       "startTime": "20:00",
       "sourceId": "allevents-dallas",
-      "firstSeen": "2026-12-02",
-      "missedReads": 2,
-      "unconfirmedSince": "2026-12-04"
+      "firstSeen": "2026-12-02"
     },
     {
       "id": "evt-5f720298433fe243",
@@ -21148,7 +21582,9 @@
       "located": "source",
       "startTime": "11:00",
       "sourceId": "allevents-north-dallas",
-      "firstSeen": "2026-12-03"
+      "firstSeen": "2026-12-03",
+      "missedReads": 1,
+      "unconfirmedSince": "2026-12-04"
     },
     {
       "id": "evt-037bedd365a5cba7",
@@ -21255,78 +21691,82 @@
       "firstSeen": "2026-11-29"
     }
   ],
-  "listingsAt": "2026-12-04T18:19:17.308Z",
+  "listingsAt": "2026-12-04T22:04:44.128Z",
   "sources": [
     {
       "id": "allevents-austin",
       "ok": true,
       "count": 112,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-04T18:19:17.308Z"
+      "lastNonEmptyAt": "2026-12-04T22:04:44.128Z"
     },
     {
       "id": "visit-austin",
       "ok": true,
       "count": 3,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-04T18:19:17.308Z"
+      "lastNonEmptyAt": "2026-12-04T22:04:44.128Z"
     },
     {
       "id": "added-allevents-in-austin",
       "ok": true,
       "count": 2,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-04T18:19:17.308Z"
+      "lastNonEmptyAt": "2026-12-04T22:04:44.128Z"
     },
     {
       "id": "allevents-dallas",
       "ok": true,
-      "count": 135,
+      "count": 136,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-04T18:19:17.308Z"
+      "lastNonEmptyAt": "2026-12-04T22:04:44.128Z"
     },
     {
       "id": "allevents-north-dallas",
       "ok": true,
       "count": 153,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-04T18:19:17.308Z"
+      "lastNonEmptyAt": "2026-12-04T22:04:44.128Z"
     },
     {
       "id": "allevents-fort-worth",
       "ok": true,
-      "count": 156,
+      "count": 154,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-04T18:19:17.308Z"
+      "lastNonEmptyAt": "2026-12-04T22:04:44.128Z"
     },
     {
       "id": "visit-dfw",
       "ok": true,
       "count": 14,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-04T18:19:17.308Z"
+      "lastNonEmptyAt": "2026-12-04T22:04:44.128Z"
     },
     {
       "id": "allevents-houston",
       "ok": true,
-      "count": 108,
+      "count": 110,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-04T18:19:17.308Z"
+      "lastNonEmptyAt": "2026-12-04T22:04:44.128Z"
     },
     {
       "id": "weekly-markets",
       "ok": true,
       "count": 7,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-04T18:19:17.308Z"
+      "lastNonEmptyAt": "2026-12-04T22:04:44.128Z"
     },
     {
       "id": "instagram",
       "ok": true,
-      "count": 6,
+      "count": 132,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-04T18:19:17.308Z",
-      "error": "Meta's hourly allowance is 70% used: stopped after 7 account(s); the rest are first next run"
+      "lastNonEmptyAt": "2026-12-04T22:04:44.128Z",
+      "skipped": [
+        "respectmyhustle17",
+        "amburke1204"
+      ],
+      "error": "Meta's hourly allowance is 71% used: stopped after 85 account(s); the rest are first next run"
     }
   ],
   "markets": [

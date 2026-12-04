@@ -3,7 +3,6 @@
     "austin-club-openplay": {
       "counts": [
         249,
-        249,
         250,
         247,
         245,
@@ -11,9 +10,10 @@
         242,
         256,
         252,
-        252
+        252,
+        249
       ],
-      "sessions": 252,
+      "sessions": 249,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -33,10 +33,10 @@
         106,
         106,
         106,
-        106,
         105,
         103,
         103,
+        101,
         101,
         101
       ],
@@ -76,14 +76,14 @@
         22,
         22,
         22,
-        22,
         21,
         23,
         23,
         23,
-        23
+        23,
+        22
       ],
-      "sessions": 23,
+      "sessions": 22,
       "coverage": {
         "end": 1,
         "price": 0,
@@ -214,7 +214,7 @@
       "counts": [
         4,
         4,
-        4,
+        5,
         5,
         5,
         5,
@@ -353,13 +353,13 @@
         3,
         3,
         3,
-        3,
         4,
         4,
         4,
-        4
+        4,
+        3
       ],
-      "sessions": 4,
+      "sessions": 3,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -763,10 +763,10 @@
         33,
         33,
         33,
-        33,
         34,
         34,
         34,
+        32,
         32
       ],
       "sessions": 32,
@@ -925,7 +925,7 @@
       "contentHash": "d629c9306111f449"
     },
     "georgetown-pickleball": {
-      "failStreak": 719
+      "failStreak": 720
     },
     "dallas-reclub": {
       "counts": [
@@ -1062,13 +1062,13 @@
     "houston-reclub": {
       "counts": [
         25,
-        25,
         26,
         26,
         27,
         29,
         24,
         24,
+        23,
         23,
         23
       ],
@@ -1117,6 +1117,14 @@
         "isPast",
         "keywordSearch",
         "matchConfig",
+        "matchConfig.limitRounds",
+        "matchConfig.participantIds[]",
+        "matchConfig.prioritizeLeastMatches",
+        "matchConfig.rankingCriteria",
+        "matchConfig.scheme",
+        "matchConfig.sublocations[]",
+        "matchConfig.teamIds[]",
+        "matchConfig.totalSetPoints",
         "maxSportLevelValue",
         "minSportLevelId",
         "minSportLevelValue",
