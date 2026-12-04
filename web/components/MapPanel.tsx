@@ -5,7 +5,7 @@
 // decides what each says; taps go through data-pin, data-cal, copy-address as before.
 import { mount } from './mount';
 import type { SkellyEvent } from '../types';
-import { EventCard, EventFacts, EventKicker, EventVisual, directionsHtml, hasFacts, type CardContext } from './EventCard';
+import { EventCard, EventFacts, EventKicker, EventVisual, Directions, hasFacts, type CardContext } from './EventCard';
 import { Location, type Place } from './SportsPanels';
 import type { Signup } from './SessionsList';
 
@@ -56,7 +56,7 @@ export function MapPanel(p: MapPanelProps) {
         <div class="map-place">
           <div class="g-venue"><span class="v-name">{p.name}<small>{p.sub}</small></span></div>
           <div class="ev-group map-cards">{p.events.map((ev) => <EventCard key={ev.id} ev={ev} ctx={p.ctx} />)}</div>
-          <div class="location"><div class="actions" dangerouslySetInnerHTML={{ __html: directionsHtml(p.events[0]) }} /></div>
+          <div class="location"><div class="actions"><Directions ev={p.events[0]} /></div></div>
         </div>
       );
     case 'sport-places':

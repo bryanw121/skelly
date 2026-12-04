@@ -2,7 +2,7 @@
 // Taps are handled by app.js through the data-* attributes. The pieces (visual, kicker, facts) are
 // exported for the map's place rows; eventVisualHtml is for the map pins, which MapLibre draws.
 import type { ComponentChildren } from 'preact';
-import { renderToString } from 'preact-render-to-string';
+import { mount } from './mount';
 import type { SkellyEvent } from '../types';
 import { eventCta, eventKind, eventPlaceParts, eventSummary, eventTags, eventWhen, isOn, kindLabel, lastChance, tagLabel, avatarPath } from '../events-ui.js';
 import { EVENT_ICONS, eventIcon as iconOfJs, eventTopics, highlightParts, searchTagLabel, searchTags } from '../search.js';
@@ -78,11 +78,10 @@ export const eventHours = (ev: Ev, fmtTime: (t: string) => string) => (ev.startT
 export const noHours = (ev: Ev) => (safeUrl(ev.sourceUrl) ? `Hours on the ${eventCta(ev) === 'See the post' ? 'post' : 'event page'}` : 'Hours not listed');
 
 /** Directions to the venue, as a free-text destination. */
-function Directions({ ev }: { ev: Ev }) {
+export function Directions({ ev }: { ev: Ev }) {
   const dest = encodeURIComponent(`${ev.venue}${ev.city && !String(ev.venue).toLowerCase().includes(String(ev.city).toLowerCase()) ? `, ${ev.city}` : ''}, TX`);
   return <><a class="src" href={`https://www.google.com/maps/dir/?api=1&destination=${dest}`} target="_blank" rel="noopener">Google Maps ↗</a><a class="src" href={`https://maps.apple.com/directions?destination=${dest}&mode=driving`} target="_blank" rel="noopener">Apple Maps ↗</a></>;
 }
-export function directionsHtml(ev: Ev) { return renderToString(<Directions ev={ev} />); }
 
 /** The card. */
 export function EventCard({ ev, ctx }: { ev: Ev; ctx: CardContext }) {
@@ -127,5 +126,9 @@ export function EventCard({ ev, ctx }: { ev: Ev; ctx: CardContext }) {
   );
 }
 
-/** The picture as HTML, for the map pins. */
-export const eventVisualHtml = (ev: Ev | null, size: number, holder: { avatar?: string } | null, dataBase: string) => renderToString(<EventVisual ev={ev} size={size} holder={holder ?? ev} dataBase={dataBase} />);
+/** The picture as HTML, for the map pins (rendered into a detached element: no string renderer in the first load, Dec 4, 2026). */
+export function eventVisualHtml(ev: Ev | null, size: number, holder: { avatar?: string } | null, dataBase: string) {
+  const box = document.createElement('div');
+  mount(<EventVisual ev={ev} size={size} holder={holder ?? ev} dataBase={dataBase} />, box);
+  return box.innerHTML;
+}

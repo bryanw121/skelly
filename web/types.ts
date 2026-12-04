@@ -37,6 +37,8 @@ export type SkellyEvent = {
   region?: string;
   startDate: string; // YYYY-MM-DD
   endDate?: string;
+  /** Only these days (YYYY-MM-DD, sorted) between startDate and endDate: a pop-up back once a month. */
+  dates?: string[];
   startTime?: string; // HH:MM
   endTime?: string;
   price?: string;

@@ -6,7 +6,7 @@ import { dayLabel, fmtSpan } from '../home.js';
 
 export type SavedItem = {
   kind: 'event' | 'session'; key: string; id: string; title: string; venue: string; city: string;
-  date: string; endDate: string; start: string | null; end: string | null; url: string; avatar?: string | null; sport?: string;
+  date: string; endDate: string; dates?: string[]; start: string | null; end: string | null; url: string; avatar?: string | null; sport?: string;
 };
 export type SavedProps = {
   days: { day: string; items: SavedItem[] }[];
@@ -22,11 +22,12 @@ const toMin = (t: string | null) => (t ? +t.slice(0, 2) * 60 + +t.slice(3, 5) : 
 /** What to know about it now: "On now", "Starts 4 PM", "Last day", or its day. */
 export function status(x: SavedItem, today: string, nowMin: number) {
   const a = toMin(x.start), b = toMin(x.end);
+  if (x.dates?.length && !x.dates.includes(today)) return a != null ? `Starts at ${fmtSpan(x.start)}` : 'All day'; // not on today: under its next day
   if (x.date <= today && x.endDate >= today) {
-    if (a == null) return x.endDate === today && x.date < today ? 'Last day' : 'On today';
+    if (a == null) return x.endDate === today && x.date < today && !x.dates ? 'Last day' : 'On today';
     if (nowMin < a) return `Starts at ${fmtSpan(x.start)}`;
     if (b == null || b <= a || nowMin < b) return 'On now';
-    return x.endDate > today ? 'Back tomorrow' : 'Ended';
+    return x.endDate > today && !x.dates ? 'Back tomorrow' : 'Ended';
   }
   return a != null ? `Starts at ${fmtSpan(x.start)}` : 'All day';
 }

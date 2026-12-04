@@ -13,7 +13,7 @@ import { startPings, track } from './usage.js';
 import { TIME_PRESETS, inWindow, parseWindow, presetOf, toHHMM, windowLabel, windowNote } from './when.js';
 import { googleCalendarUrl, icsFile, icsName, visitItem } from './calendar.js';
 import { SEARCH_TAGS, highlightParts, matchesText, searchTagLabel, sessionText } from './search.js';
-import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups } from './events-ui.js';
+import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups, nextOn } from './events-ui.js';
 import { isWhat, whatFromOld, normalWhen } from './home.js';
 import { createHome } from './events-tab.tsx';
 import { createShell, sportsDataWait } from './shell.ts';
@@ -411,9 +411,9 @@ function calButton(key, item) {
 }
 /** A session on the day it is listed under. */
 const sessionCalItem = (x) => ({ title: x.title, date: x.date || x.on || WEEK[state.di], start: x.start, end: x.end, tz: TZ, location: [x.venue, x.city].filter(Boolean).join(', '), url: x.signup?.url || x.sourceUrl || '', details: [x.level, x.price].filter(Boolean).join(' · ') });
-/** An event: its hours when it is a single day, otherwise the whole days it runs (hours go in the note). */
-const eventCalItem = (ev) => ({ title: ev.title, date: ev.startDate, endDate: ev.endDate, start: ev.startTime, end: ev.endTime, tz: TZ, location: ev.venue ?? '', url: ev.sourceUrl ?? '',
-  details: [ev.endDate && ev.endDate !== ev.startDate && ev.startTime ? `${fmtT(ev.startTime)}${ev.endTime ? `–${fmtT(ev.endTime)}` : ''} each day` : '', ev.price ?? ''].filter(Boolean).join(' · ') });
+/** An event: its hours when it is a single day (a listed-days pop-up: its next day), otherwise the whole days it runs. */
+const eventCalItem = (ev) => ({ title: ev.title, date: ev.dates?.length ? nextOn(ev, NOW.iso) ?? ev.startDate : ev.startDate, endDate: ev.dates?.length ? undefined : ev.endDate, start: ev.startTime, end: ev.endTime, tz: TZ, location: ev.venue ?? '', url: ev.sourceUrl ?? '',
+  details: [!ev.dates?.length && ev.endDate && ev.endDate !== ev.startDate && ev.startTime ? `${fmtT(ev.startTime)}${ev.endTime ? `–${fmtT(ev.endTime)}` : ''} each day` : '', ev.price ?? ''].filter(Boolean).join(' · ') });
 function openCalSheet(key, opener) {
   const item = calItems.get(key);
   if (!item) return;

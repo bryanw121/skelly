@@ -11,7 +11,7 @@ import { WHATS, homeView, narrow, normalWhen, whenLabel, countFor, addDays, dayN
 import { load, store, toggle, prune, byDay, savedEvent, savedSession } from './saved.js';
 import { icsAll, icsName } from './calendar.js';
 import { EVENT_ICONS, eventIcon, searchTagLabel } from './search.js';
-import { eventKind, avatarPath } from './events-ui.js';
+import { eventKind, avatarPath, isOnDay, lastDay } from './events-ui.js';
 import { milesBetween } from '../lib/near.js';
 import { track } from './usage.js';
 import { windowLabel } from './when.js';
@@ -58,7 +58,7 @@ export function createHome(ctx: HomeCtx) {
     const h = ctx.here();
     return h && Number.isFinite(ev.lat) && Number.isFinite(ev.lng) ? milesBetween([h.lat, h.lng], [ev.lat as number, ev.lng as number]) : null;
   };
-  const upcoming = () => (ctx.events() ?? []).filter((e) => (e.endDate ?? e.startDate) >= ctx.today());
+  const upcoming = () => (ctx.events() ?? []).filter((e) => lastDay(e) >= ctx.today());
   const when = () => normalWhen(st.evWhen, ctx.today());
   const narrowOpts = () => ({ whats: st.evWhat, far: ctx.here() ? st.evFar : null, free: st.evFree, window: st.win, q: st.evTopic ? '' : st.evQ.trim(), topic: st.evTopic });
   const narrowed = () => narrow(upcoming(), narrowOpts(), milesOf);
@@ -161,10 +161,10 @@ export function createHome(ctx: HomeCtx) {
   // ---------- 📅 Pick a day ----------
   function pickDay(opener: HTMLElement) {
     const list = narrowed(), today = ctx.today();
-    const last = list.reduce((m, e) => { const d = e.endDate ?? e.startDate; return d > m ? d : m; }, today);
+    const last = list.reduce((m, e) => { const d = lastDay(e); return d > m ? d : m; }, today);
     void import('./components/DayPicker').then(({ openDayPicker }) => openDayPicker({
       today, on: when(), last: last < addDays(today, 120) ? last : addDays(today, 120),
-      has: (iso) => list.some((e) => e.startDate <= iso && iso <= (e.endDate ?? e.startDate)),
+      has: (iso) => list.some((e) => isOnDay(e, iso)),
       quick: [{ id: 'weekend', label: 'This weekend' }, { id: 'all', label: 'Any day' }],
       pick: setWhen,
     }, opener));
@@ -217,7 +217,8 @@ export function createHome(ctx: HomeCtx) {
     });
   }
   function addAll(items: SavedItem[]) {
-    const ics = icsAll(items.map((x) => ({ uid: x.key, title: x.title, date: x.date, endDate: x.endDate, start: x.start ?? undefined, end: x.end ?? undefined, tz: ctx.tz(), location: [x.venue, x.city].filter(Boolean).join(', '), url: x.url })));
+    // A listed-days pop-up goes in once per day it's on, not as one block across the weeks between.
+    const ics = icsAll(items.flatMap((x) => (x.dates?.length ? x.dates.filter((d) => d >= ctx.today()).map((d) => ({ ...x, key: `${x.key}:${d}`, date: d, endDate: d })) : [x])).map((x) => ({ uid: x.key, title: x.title, date: x.date, endDate: x.endDate, start: x.start ?? undefined, end: x.end ?? undefined, tz: ctx.tz(), location: [x.venue, x.city].filter(Boolean).join(', '), url: x.url })));
     const a = document.createElement('a');
     a.href = ctx.ios ? `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}` : URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
     if (!ctx.ios) a.download = icsName('skelly-saved');
