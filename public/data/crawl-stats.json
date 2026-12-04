@@ -2,6 +2,30 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-04T18:29:55.322Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-04T18:29:55.140Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-04T18:29:53.919Z",
+   "hosts": {
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 99
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-04T18:20:52.737Z",
    "hosts": {}
   },
@@ -1807,71 +1831,6 @@
    "job": "events",
    "at": "2026-12-02T18:27:43.572Z",
    "hosts": {}
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-02T18:27:41.473Z",
-   "hosts": {
-    "parks.georgetown.org": {
-     "requests": 1,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 120
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-02T18:26:48.621Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-02T18:26:48.274Z",
-   "hosts": {
-    "allevents.in": {
-     "requests": 112,
-     "ok": 110,
-     "strikes": 0,
-     "failed": 2,
-     "skipped": 0,
-     "ms": 39968
-    },
-    "www.austintexas.org": {
-     "requests": 6,
-     "ok": 6,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 881
-    },
-    "events.visitplano.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 288
-    },
-    "www.fortworth.com": {
-     "requests": 3,
-     "ok": 3,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 623
-    },
-    "graph.facebook.com": {
-     "requests": 67,
-     "ok": 66,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 86836
-    }
-   }
   }
  ]
 }
