@@ -3,7 +3,10 @@ import { eventText, eventTopics, matchesText, searchTags } from './search.js';
 // The Events view's pure helpers (public/app.js imports these; node tests import them too,
 // so nothing here may touch the DOM or the network). The feed is public/data/events.json:
 // { feedVersion, generatedAt, events: [{ id, category, title, venue, area, city, startDate,
-// endDate, startTime, endTime, price, sourceUrl, source, description, lat, lng, located }] }.
+// endDate, dates, startTime, endTime, price, sourceUrl, source, description, lat, lng, located }] }.
+// `dates` (Dec 4, 2026): an event that is on only some days between its first and last (a monthly
+// pop-up "Mon Nov 23, also Mon Dec 28") lists them; without it, every day of the run counts.
+// Every "is it on that day?" goes through isOnDay / onAnyDay / nextOn below (test/event-days.test.mjs).
 
 /**
  * What kind of event it is (one) and its tags (any number). The feed's `category` is one of
@@ -51,6 +54,8 @@ const weekDay = (iso) => WEEKDAY[parseDay(iso).getUTCDay()];
 const fullDay = (iso) => `${weekDay(iso)}, ${shortDay(iso)}`;
 /** "Sat, Dec 5" for one day; "Thu, Nov 12 – Mon, Nov 23" for a range. */
 export function eventDateRange(ev) {
+  const days = eventDays(ev);
+  if (days) return days.length <= 3 ? days.map(fullDay).join(' · ') : `${days.slice(0, 2).map(fullDay).join(' · ')} + ${days.length - 2} more dates`;
   const a = ev?.startDate, b = ev?.endDate;
   return !b || b === a ? fullDay(a) : `${fullDay(a)} – ${fullDay(b)}`;
 }
@@ -100,13 +105,13 @@ export function eventPlaces(events, today) {
   return groups.map(({ list }) => {
     const first = list[0];
     const parts = eventPlaceParts(first);
-    const happeningList = list.filter((e) => e.startDate <= today && today <= (e.endDate ?? e.startDate));
+    const happeningList = list.filter((e) => isOn(e, today));
     const happening = happeningList.length > 0;
-    const next = [...list].sort((a, b) => a.startDate.localeCompare(b.startDate))[0];
+    const next = [...list].sort((a, b) => (nextOn(a, today) ?? a.startDate).localeCompare(nextOn(b, today) ?? b.startDate))[0];
     // The date shown is the full range of the soonest event (or, when something is on
     // now, of the happening event that ends soonest) — not just its start date.
     const shown = happening
-      ? [...happeningList].sort((a, b) => (a.endDate ?? a.startDate).localeCompare(b.endDate ?? b.startDate))[0]
+      ? [...happeningList].sort((a, b) => lastDay(a).localeCompare(lastDay(b)))[0]
       : next;
     const n = list.length;
     const status = happening ? `Happening now · ${eventDateRange(shown)}` : `${n} event${n === 1 ? '' : 's'} · ${eventDateRange(next)}`;
@@ -151,9 +156,18 @@ export function groupByMonth(items) {
 }
 
 const addDays = (iso, n) => { const d = parseDay(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-const lastDay = (ev) => ev.endDate ?? ev.startDate;
-/** On now: started and not over on `today`. */
-export const isOn = (ev, today) => ev.startDate <= today && today <= lastDay(ev);
+/** The days an event is on, when it lists them (sorted), else null (every day of its run). */
+export const eventDays = (ev) => (Array.isArray(ev?.dates) && ev.dates.length ? [...ev.dates].sort() : null);
+/** Its last day: the last of its days, else its end date, else its start. */
+export const lastDay = (ev) => { const d = eventDays(ev); return d ? d[d.length - 1] : ev.endDate ?? ev.startDate; };
+/** Whether it is on that day. */
+export const isOnDay = (ev, iso) => { const d = eventDays(ev); return d ? d.includes(iso) : ev.startDate <= iso && iso <= lastDay(ev); };
+/** Whether it is on any day from `from` to `to`. */
+export const onAnyDay = (ev, from, to) => { const d = eventDays(ev); return d ? d.some((x) => x >= from && x <= to) : ev.startDate <= to && lastDay(ev) >= from; };
+/** The first day it is on, on or after `from` (null once it's over). */
+export const nextOn = (ev, from) => { const d = eventDays(ev); if (d) return d.find((x) => x >= from) ?? null; return lastDay(ev) < from ? null : ev.startDate > from ? ev.startDate : from; };
+/** On now: on `today`. */
+export const isOn = (ev, today) => isOnDay(ev, today);
 
 /**
  * The Events list's headings, like the Sports days: On now (ending soonest first), This
@@ -170,14 +184,15 @@ export function eventGroups(events, today) {
   const later = sortEvents(live.filter((e) => !isOn(e, today)));
   const groups = [];
   if (on.length) groups.push({ key: 'now', label: 'On now', sub: `${on.length} event${on.length === 1 ? '' : 's'} · ending soonest first`, events: on });
-  const weekend = later.filter((e) => e.startDate <= sun);
+  const at = (e) => nextOn(e, today) ?? e.startDate; // a listed-days event sits under its next day
+  const weekend = later.filter((e) => at(e) <= sun);
   const wkFrom = today > fri ? today : fri;
   if (weekend.length) groups.push({ key: 'weekend', label: today >= fri || dow === 0 ? 'This weekend' : 'This week', sub: `${dayLabel(today < fri ? addDays(today, 1) : wkFrom)} – ${dayLabel(sun)} · ${weekend.length} event${weekend.length === 1 ? '' : 's'}`, events: weekend });
-  const next = later.filter((e) => e.startDate > sun && e.startDate <= nextSun);
+  const next = later.filter((e) => at(e) > sun && at(e) <= nextSun);
   if (next.length) groups.push({ key: 'next', label: 'Next week', sub: `${dayLabel(nextMon)} – ${dayLabel(nextSun)} · ${next.length} event${next.length === 1 ? '' : 's'}`, events: next });
   const months = new Map();
-  for (const e of later.filter((x) => x.startDate > nextSun)) {
-    const k = e.startDate.slice(0, 7);
+  for (const e of later.filter((x) => at(x) > nextSun)) {
+    const k = at(e).slice(0, 7);
     if (!months.has(k)) months.set(k, []);
     months.get(k).push(e);
   }
@@ -205,8 +220,8 @@ export function filterEvents(events, { kind = 'all', tags = [], weekend = false,
   const wk = weekend ? weekendRange(today) : null;
   return (events ?? []).filter((e) => (kind === 'all' || eventKind(e) === kind)
     && tags.every((g) => eventTags(e).includes(g))
-    && (!wk || (e.startDate <= wk.to && lastDay(e) >= wk.from))
-    && (!day || (e.startDate <= day && lastDay(e) >= day))
+    && (!wk || onAnyDay(e, wk.from, wk.to))
+    && (!day || isOnDay(e, day))
     && inWindow(e.startTime, e.endTime, window)
     && (!topic || searchTags(e).includes(topic))
     && (!q || matchesText(eventText(e, [kindLabel(eventKind(e)), ...eventTags(e).map(tagLabel)]), q)));
@@ -214,6 +229,7 @@ export function filterEvents(events, { kind = 'all', tags = [], weekend = false,
 
 /** The left column of an event card: "Thru / Nov 23" when on now, "Sat / Nov 21", or "Nov 19 / to Nov 22". */
 export function eventWhen(ev, today) {
+  if (eventDays(ev)) { const d = parseDay(nextOn(ev, today) ?? lastDay(ev)); return { top: WEEKDAY[d.getUTCDay()], main: `${MONTH[d.getUTCMonth()]} ${d.getUTCDate()}` }; } // its next day
   const end = lastDay(ev);
   if (isOn(ev, today) && end !== ev.startDate) return { top: `Thru ${weekDay(end)}`, main: shortDay(end) };
   if (end === ev.startDate) { const d = parseDay(ev.startDate); return { top: WEEKDAY[d.getUTCDay()], main: `${MONTH[d.getUTCMonth()]} ${d.getUTCDate()}` }; }
@@ -251,6 +267,7 @@ export const isEventSort = (s) => EVENT_SORTS.some((x) => x.id === s);
 const daysBetween = (a, b) => Math.round((parseDay(b) - parseDay(a)) / 864e5);
 /** A run (several days) that ends within two days: "Last day", "Ends tomorrow", "Ends Sun". Else null. */
 export function lastChance(ev, today) {
+  if (eventDays(ev)) return eventDays(ev).length > 1 && lastDay(ev) === today ? 'Last date' : null;
   const end = lastDay(ev);
   if (end === ev.startDate || ev.startDate > today) return null;
   const left = daysBetween(today, end);

@@ -1,7 +1,7 @@
 // The Events tab after the revamp (#249): pure helpers, no DOM, no network (node tests import them).
 // What a row says, what "on now" means, which day is picked, the Filters sheet's choices and how
 // the list is ordered: nearest first when the viewer shared a location, else soonest.
-import { eventKind, eventTags, eventPlaceParts, eventPinName, isOn, weekendRange } from './events-ui.js';
+import { eventKind, eventTags, eventPlaceParts, eventPinName, isOn, isOnDay, nextOn, eventDays, lastDay, weekendRange } from './events-ui.js';
 import { matchesText, eventText, searchTags, eventTopics, searchTagLabel } from './search.js';
 import { inWindow } from './when.js';
 
@@ -11,7 +11,6 @@ const parseDay = (iso) => { const [y, m, d] = (iso || '').split('-').map(Number)
 export const addDays = (iso, n) => { const d = parseDay(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 /** "Sat, Nov 28" */
 export const dayName = (iso) => { const d = parseDay(iso); return `${WEEKDAY[d.getUTCDay()]}, ${MONTH[d.getUTCMonth()]} ${d.getUTCDate()}`; };
-const lastDay = (ev) => ev.endDate ?? ev.startDate;
 const toMin = (t) => { if (!/^\d{1,2}:\d{2}$/.test(t ?? '')) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 
 // ---------- what (the Filters sheet's grid) ----------
@@ -124,7 +123,7 @@ export function kicker(ev) {
 export function tileWhen(ev, today) {
   const h = hoursOf(ev);
   const end = lastDay(ev);
-  if (end > today) {
+  if (end > today && !eventDays(ev)) {
     const left = Math.round((parseDay(end) - parseDay(today)) / 864e5);
     return left <= 6 ? 'all week' : `through ${dayName(end)}`;
   }
@@ -134,7 +133,12 @@ export function tileWhen(ev, today) {
 /** A row's second line: "7 PM · 2.4 mi · Eisemann Center", plus "through Sun, Dec 13" for a run. */
 export function rowMeta(ev, { day, miles }) {
   const parts = [fmtSpan(ev.startTime, ev.endTime), fmtMi(miles), placeName(ev)];
-  if (day && lastDay(ev) > day && lastDay(ev) !== ev.startDate) parts.push(`through ${dayName(lastDay(ev))}`);
+  const days = eventDays(ev);
+  if (days) { // a pop-up on listed days: the day shown, then when it's back ("also Mon, Dec 28")
+    const shown = day ?? days[0], rest = days.filter((x) => x > shown);
+    if (!day) parts.unshift(dayName(shown));
+    if (rest.length) parts.push(`also ${rest.length > 2 ? `${dayName(rest[0])} + ${rest.length - 1} more` : rest.map(dayName).join(', ')}`);
+  } else if (day && lastDay(ev) > day && lastDay(ev) !== ev.startDate) parts.push(`through ${dayName(lastDay(ev))}`);
   else if (!day) parts.unshift(ev.startDate === lastDay(ev) ? dayName(ev.startDate) : `${dayName(ev.startDate)} – ${dayName(lastDay(ev))}`);
   return parts.filter(Boolean).join(' · ');
 }
@@ -187,16 +191,16 @@ export function homeView(events, { when, today, nowMin, milesOf = () => null, ra
   else if (when === 'all') {
     // Everything coming up, a section per day (runs under the day they start, or today when on).
     const byDay = new Map();
-    for (const e of live) { const d = e.startDate < today ? today : e.startDate; if (!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(e); }
+    for (const e of live) { const d = nextOn(e, today) ?? today; if (!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(e); }
     sections = [...byDay].sort(([a], [b]) => a.localeCompare(b)).map(([d, list]) => ({ key: d, label: dayLabel(d, today), events: byNear(list, milesOf) }));
   } else {
     const { from, to } = whenDays(when, today);
     sections = [];
     for (let d = from; d <= to; d = addDays(d, 1)) {
-      let list = live.filter((e) => e.startDate <= d && lastDay(e) >= d);
+      let list = live.filter((e) => isOnDay(e, d));
       if (d === today) list = list.filter((e) => !shownInRail.has(e) && !doneToday(e, nowMin));
       // A weekend shows a run once, on its first day in the range.
-      if (d > from) list = list.filter((e) => e.startDate === d);
+      if (d > from) list = list.filter((e) => nextOn(e, from) === d);
       if (list.length) sections.push({ key: d, label: dayLabel(d, today), events: byNear(list, milesOf) });
     }
   }

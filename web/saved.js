@@ -7,7 +7,7 @@ const MAX = 200;
 /** The copy kept of an event. */
 export const savedEvent = (ev, region) => ({
   kind: 'event', key: `ev:${ev.id}`, id: ev.id, region, title: ev.title, venue: ev.venue ?? '', city: ev.city ?? '',
-  date: ev.startDate, endDate: ev.endDate ?? ev.startDate, start: ev.startTime ?? null, end: ev.endTime ?? null,
+  date: ev.startDate, endDate: ev.dates?.length ? [...ev.dates].sort().pop() : ev.endDate ?? ev.startDate, ...(ev.dates?.length ? { dates: [...ev.dates].sort() } : {}), start: ev.startTime ?? null, end: ev.endTime ?? null,
   url: ev.sourceUrl ?? '', avatar: ev.avatar ?? null, lat: ev.lat ?? null, lng: ev.lng ?? null,
 });
 /** The copy kept of a session on its day. */
@@ -39,7 +39,7 @@ export const prune = (list, today) => list.filter((x) => (x.endDate ?? x.date) >
 export function byDay(list, today) {
   const days = new Map();
   for (const x of [...list].sort((a, b) => a.date.localeCompare(b.date) || (a.start ?? '').localeCompare(b.start ?? ''))) {
-    const d = x.date < today ? today : x.date;
+    const d = x.dates?.length ? x.dates.find((y) => y >= today) ?? x.endDate : x.date < today ? today : x.date; // a listed-days pop-up: its next day
     if (!days.has(d)) days.set(d, []);
     days.get(d).push(x);
   }
