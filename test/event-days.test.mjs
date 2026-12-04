@@ -115,3 +115,29 @@ test('tidyDates edge cases and the feed check', async () => {
   const errors = checkFeeds(dir).filter((x) => x.includes('dates'));
   assert.equal(errors.length, 1, 'only the unsorted one');
 });
+
+test('config/event-days.json is well formed and applies by link', async () => {
+  const { readEventDays, applyEventDays } = await import('../lib/event-fixes.js');
+  const fixes = readEventDays();
+  assert.ok(fixes.length > 0);
+  for (const f of fixes) assert.deepEqual([...f.dates].sort(), f.dates, `${f.title}: days in order`);
+  const ev = { ...RUN, sourceUrl: fixes[0].sourceUrl };
+  const { events, applied } = applyEventDays([ev, POPUP], fixes);
+  assert.deepEqual(events[0].dates, fixes[0].dates);
+  assert.equal(events[0].startDate, fixes[0].dates[0]);
+  assert.equal(events[1], POPUP, 'others untouched');
+  assert.equal(applied.length, 1);
+});
+
+test('readEventDays refuses a malformed entry', async () => {
+  const { readEventDays, applyEventDays } = await import('../lib/event-fixes.js');
+  const { mkdtempSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const dir = mkdtempSync(join(tmpdir(), 'days-'));
+  const write = (events) => { const f = join(dir, `${Math.random()}.json`); writeFileSync(f, JSON.stringify({ events })); return f; };
+  assert.throws(() => readEventDays(write([{ sourceUrl: 'http://x.test', dates: ['2026-12-01', '2026-12-02'] }])), /https/);
+  assert.throws(() => readEventDays(write([{ sourceUrl: 'https://x.test', dates: ['2026-12-01'] }])), /2\+/);
+  assert.throws(() => readEventDays(write([{ sourceUrl: 'https://x.test', dates: ['Dec 1', 'Dec 2'] }])), /2\+/);
+  assert.deepEqual(readEventDays(write(undefined)), []);
+  assert.deepEqual(applyEventDays(undefined, undefined), { events: [], applied: [] });
+});
