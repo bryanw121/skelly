@@ -30,10 +30,24 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # OpenStreetMap from each region's state extract, not the public Overpass servers (they refuse
+      # GitHub's runners: every run found 0 venues for weeks). Only the tags discovery looks at.
+      - name: Install osmium
+        run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+      - name: Download the extracts and keep sports places
+        run: |
+          for ex in $(node -e "import('./lib/regions.js').then(async (r) => { const { extractOf } = await import('./lib/markets-osm.js'); console.log([...new Set(r.loadRegions().map((x) => extractOf(x.info)))].join(' ')); })"); do
+            f="/tmp/$(basename "$ex").osm.pbf"
+            curl -fsSL --retry 3 -A "Skelly/1.0 (+https://github.com/bryanw121/skelly)" -o "$f" "https://download.geofabrik.de/$ex-latest.osm.pbf"
+            osmium tags-filter "$f" nwr/sport nwr/leisure=ice_rink -o "/tmp/s-$(basename "$ex").osm.pbf" --overwrite
+          done
+          osmium merge /tmp/s-*.osm.pbf -o /tmp/sports.osm.pbf --overwrite
+          osmium export /tmp/sports.osm.pbf -f geojsonseq --add-unique-id=type_id -o /tmp/sports.geojsonseq --overwrite
       - name: Discover and commit
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
           ONLY: ${{ inputs.sport }}
+          DISCOVER_OSM_FILE: /tmp/sports.geojsonseq
         run: |
           git config user.name "volley-atx-bot"
           git config user.email "volley-atx-bot@users.noreply.github.com"
@@ -45,7 +59,7 @@ jobs:
             [ -f "config/regions/$region/region.json" ] || continue
             name=$(jq -r '.name // .id' "config/regions/$region/region.json")
             for sport in $sports; do
-              node scripts/discover.mjs "$sport" "$region" --apply || { echo "::warning::$region/$sport discovery failed"; continue; }
+              node scripts/discover.mjs "$sport" "$region" --apply || { echo "::error::$region/$sport discovery failed"; failed=1; continue; }
               if git diff --quiet -- config/regions; then
                 echo "$region/$sport: nothing new"
                 continue

@@ -73,6 +73,49 @@ export function parseOverpass(json) {
   return out.filter((v) => { const k = `${norm(v.name)}@${v.lat.toFixed(3)},${v.lng.toFixed(3)}`; if (seen.has(k) || seen.has(v.osm)) return false; seen.add(k); seen.add(v.osm); return true; });
 }
 
+/**
+ * One Overpass selector (`nwr["sport"~"(^|;)pickleball(;|$)"]["leisure"="pitch"]`) as a test on a
+ * feature's tags. Supports what config/discovery.json uses: ["k"="v"], ["k"~"regex"], ["k"].
+ */
+export function selectorTest(selector) {
+  const conds = [...String(selector).matchAll(/\["([^"]+)"(?:(=|~)"((?:[^"\\]|\\.)*)")?\]/g)].map(([, k, op, v]) => {
+    if (!op) return (t) => t[k] != null;
+    if (op === '=') return (t) => t[k] === v;
+    const re = new RegExp(v.replace(/\\(.)/g, '$1'));
+    return (t) => t[k] != null && re.test(String(t[k]));
+  });
+  return (tags) => conds.length > 0 && conds.every((c) => c(tags ?? {}));
+}
+
+/**
+ * Features from an OpenStreetMap extract (osmium export geojsonseq, --add-unique-id=type_id) as an
+ * Overpass answer, for the sport's selectors inside the box. Venue discovery read the public
+ * Overpass servers, which have refused GitHub's runners since late 2025 (the markets moved off
+ * them for the same reason, #223): every weekly run found 0 venues and only warned. The workflow
+ * now downloads each region's state extract and discovery reads it here (Dec 4, 2026).
+ */
+export function elementsFromExtract(features, selectors, center, radiusKm) {
+  const tests = selectors.map(selectorTest);
+  const [s, w, n, e] = bbox(center, radiusKm);
+  const out = [];
+  for (const f of features) {
+    const tags = f?.properties ?? {};
+    if (!tests.some((t) => t(tags))) continue;
+    const m = String(f.id ?? '').match(/^([nwra])(\d+)$/);
+    const pts = [];
+    const walk = (c) => { if (typeof c?.[0] === 'number') pts.push(c); else for (const x of c ?? []) walk(x); };
+    walk(f?.geometry?.coordinates);
+    if (!m || !pts.length) continue;
+    const lat = (Math.min(...pts.map((p) => p[1])) + Math.max(...pts.map((p) => p[1]))) / 2;
+    const lon = (Math.min(...pts.map((p) => p[0])) + Math.max(...pts.map((p) => p[0]))) / 2;
+    if (lat < s || lat > n || lon < w || lon > e) continue;
+    const k = m[1], num = Number(m[2]);
+    const ref = k === 'a' ? (num % 2 ? { type: 'relation', id: (num - 1) / 2 } : { type: 'way', id: num / 2 }) : { type: { n: 'node', w: 'way', r: 'relation' }[k], id: num };
+    out.push({ ...ref, tags, center: { lat, lon } });
+  }
+  return { elements: out };
+}
+
 /** Run an Overpass query (POSTed as a form), trying each public instance until one answers. */
 export async function overpass(query, { fetch: f = globalThis.fetch, endpoints = OVERPASS } = {}) {
   const errors = [];
@@ -212,7 +255,7 @@ export function enrichments(known, venues) {
 }
 
 /** The whole run for one sport and region. `google` is null without a key. */
-export async function discover({ sport, region, discovery, platforms, venues, fetch, google = null, classify = true, delayMs = 500 }) {
+export async function discover({ sport, region, discovery, platforms, venues, fetch, google = null, classify = true, delayMs = 500, extract = null }) {
   // The region's center and radius come from config/regions/<id>/region.json (or `discovery.regions` in tests).
   const reg = discovery.regions?.[region] ?? regionsById()[region];
   const sp = discovery.sports[sport];
@@ -221,8 +264,7 @@ export async function discover({ sport, region, discovery, platforms, venues, fe
   const warnings = [];
   let osm = [];
   try {
-    const q = overpassQuery(sp.osm, reg.center, reg.radiusKm);
-    osm = parseOverpass(await overpass(q, { fetch }));
+    osm = parseOverpass(extract ? elementsFromExtract(extract, sp.osm, reg.center, reg.radiusKm) : await overpass(overpassQuery(sp.osm, reg.center, reg.radiusKm), { fetch }));
   } catch (e) { warnings.push(`OpenStreetMap: ${e.message}`); }
   const googlePlaces = [];
   if (google && sp.google) {
@@ -283,17 +325,21 @@ export function applyToVenues(text, r) {
 }
 
 async function main([sport, region = 'austin', flag]) {
-  if (!sport) { console.error('usage: node scripts/discover.mjs <sport> [region] [--apply]'); process.exit(2); }
+  if (!sport) { console.error('usage: node scripts/discover.mjs <sport> [region] [--apply]  (DISCOVER_OSM_FILE=<geojsonseq> reads an extract)'); process.exit(2); }
   loadEnv();
   const key = process.env.GOOGLE_PLACES_API_KEY;
+  const file = process.env.DISCOVER_OSM_FILE;
+  const extract = file ? readFileSync(file, 'utf8').split('\n').map((l) => l.replace(/^\x1e/, '').trim()).filter(Boolean).map((l) => JSON.parse(l)) : null;
   const r = await discover({
     sport, region, discovery: loadDiscovery(), platforms: loadPlatforms(), venues: loadVenues(),
-    google: key ? (q, o) => googleSearch(q, { ...o, key }) : null,
+    google: key ? (q, o) => googleSearch(q, { ...o, key }) : null, extract,
   });
   writeFileSync(repoPath(`discovered-${sport}.json`), `${JSON.stringify(r, null, 2)}\n`);
   writeFileSync(repoPath(`discovered-${sport}.md`), `${reportMarkdown(r)}\n`);
   console.log(`${sport}/${region}: ${r.counts.osm} OSM, ${r.counts.google} Google, ${r.counts.known} known, ${r.counts.new} new, ${r.enrich.length} to fill in`);
   for (const w of r.warnings) console.log(`::warning::${w}`);
+  // Finding nothing because OpenStreetMap couldn't be read is a failure, not a quiet week (it went unseen for weeks).
+  if (r.warnings.some((w) => w.startsWith('OpenStreetMap')) && r.counts.osm === 0) { console.error(`${sport}/${region}: OpenStreetMap could not be read`); process.exitCode = 1; }
   console.log(`::notice::${sport}: ${r.counts.osm} OSM places, ${r.counts.new} new venues`);
   if (flag === '--apply') {
     const p = regionFile(region, 'venues.json');

@@ -257,3 +257,27 @@ test('discovery state is kept per region; state from before regions is Austin\'s
   const houston = regionStates(both).houston;
   assert.equal(Object.keys(houston.skipped ?? {}).includes('far_club'), false);
 });
+
+// Dec 4, 2026: the public Overpass servers refuse GitHub's runners, so venue discovery found 0
+// venues every week and only warned. It now reads the state extract (osmium geojsonseq).
+test('discovery reads an OpenStreetMap extract: the sport\'s selectors, inside the region', async () => {
+  const { selectorTest, elementsFromExtract, parseOverpass } = await import('../scripts/discover.mjs');
+  const rink = selectorTest('nwr["sport"~"(^|;)(ice_skating|ice_hockey)(;|$)"]["leisure"~"^(sports_centre|stadium|ice_rink)$"]');
+  assert.equal(rink({ sport: 'ice_hockey;ice_skating', leisure: 'sports_centre' }), true);
+  assert.equal(rink({ sport: 'ice_hockey', leisure: 'park' }), false);
+  assert.equal(selectorTest('nwr["leisure"="ice_rink"]')({ leisure: 'ice_rink' }), true);
+  assert.equal(selectorTest('nwr["sport"]')({}), false);
+  assert.equal(selectorTest('nwr')({ sport: 'x' }), false, 'no condition matches nothing');
+  const features = [
+    { id: 'w200', properties: { name: 'Kraken Community Iceplex', leisure: 'ice_rink', website: 'https://example.test' }, geometry: { type: 'Polygon', coordinates: [[[-122.33, 47.70], [-122.32, 47.70], [-122.32, 47.71], [-122.33, 47.70]]] } },
+    { id: 'n5', properties: { name: 'Far Rink', leisure: 'ice_rink' }, geometry: { type: 'Point', coordinates: [-97.74, 30.27] } },
+    { id: 'n6', properties: { name: 'Pickle Courts', sport: 'pickleball' }, geometry: { type: 'Point', coordinates: [-122.3, 47.6] } },
+    { id: 'a401', properties: { name: 'Big Arena', leisure: 'ice_rink' }, geometry: { type: 'Point', coordinates: [-122.2, 47.6] } },
+    { id: 'bad', properties: { leisure: 'ice_rink' }, geometry: null },
+  ];
+  const { elements } = elementsFromExtract(features, ['nwr["leisure"="ice_rink"]'], [47.61, -122.33], 60);
+  assert.deepEqual(elements.map((e) => [e.type, e.id, e.tags.name]), [['way', 200, 'Kraken Community Iceplex'], ['relation', 200, 'Big Arena']]);
+  const venues = parseOverpass({ elements });
+  assert.equal(venues[0].name, 'Kraken Community Iceplex');
+  assert.equal(venues[0].osm, 'way/200');
+});
