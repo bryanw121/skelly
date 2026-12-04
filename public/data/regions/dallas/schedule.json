@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T22:20:09.074Z",
+  "generatedAt": "2026-12-04T02:19:57.594Z",
   "region": {
     "id": "dallas",
     "name": "Dallas–Fort Worth, TX",
@@ -27,7 +27,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-03T22:14:20.868Z",
+      "checkedAt": "2026-12-04T02:13:48.915Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -43,7 +43,7 @@
       "kind": "Venue's open-play hours page",
       "site": "https://sportsgardendfw.com/open-play/",
       "ok": true,
-      "checkedAt": "2026-12-03T02:13:46.240Z",
+      "checkedAt": "2026-12-04T02:13:56.458Z",
       "count": 4
     },
     {
@@ -56,7 +56,7 @@
       "kind": "Venue's open-play hours page",
       "site": "https://www.forosportsclub.com/fridayopenplay",
       "ok": true,
-      "checkedAt": "2026-12-03T02:13:46.612Z",
+      "checkedAt": "2026-12-04T02:13:56.761Z",
       "count": 0,
       "warnings": [
         "FORO lists open play as \"coming soon\": no volleyball open play to show until it returns."
@@ -72,7 +72,7 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/fort-worth-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-12-03T02:13:47.750Z",
+      "checkedAt": "2026-12-04T02:13:57.193Z",
       "count": 5
     },
     {
@@ -85,7 +85,7 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/fort-worth-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-12-03T02:13:49.992Z",
+      "checkedAt": "2026-12-04T02:13:57.804Z",
       "count": 0
     },
     {
@@ -146,7 +146,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-02",
+      "verifiedAt": "2026-12-03",
       "venueId": "sports-garden",
       "status": "scheduled"
     },
@@ -175,7 +175,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-02",
+      "verifiedAt": "2026-12-03",
       "venueId": "sports-garden",
       "status": "scheduled"
     },
@@ -204,7 +204,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-02",
+      "verifiedAt": "2026-12-03",
       "venueId": "sports-garden",
       "status": "scheduled"
     },
@@ -237,38 +237,8 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-02",
+      "verifiedAt": "2026-12-03",
       "venueId": "sports-garden",
-      "status": "scheduled"
-    },
-    {
-      "id": "active-111280589",
-      "days": [
-        "Sat"
-      ],
-      "start": "18:00",
-      "end": "14:00",
-      "startsOn": "2027-02-01",
-      "validUntil": "2027-02-27",
-      "title": "Open Play: Volleyball",
-      "venue": "Greenbriar Community Center",
-      "city": "Fort Worth",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": null,
-      "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
-      "signup": {
-        "url": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-volleyball-2027-111280589",
-        "label": "Details on ACTIVE"
-      },
-      "source": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-volleyball-2027-111280589",
-      "sourceId": "dfw-city-active",
-      "sport": "volleyball",
-      "region": "dallas",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-02",
-      "venueId": "src-greenbriar-community-center",
       "status": "scheduled"
     },
     {
@@ -300,7 +270,37 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-02",
+      "verifiedAt": "2026-12-03",
+      "venueId": "src-greenbriar-community-center",
+      "status": "scheduled"
+    },
+    {
+      "id": "active-111280589",
+      "days": [
+        "Sat"
+      ],
+      "start": "18:00",
+      "end": "14:00",
+      "startsOn": "2027-02-01",
+      "validUntil": "2027-02-27",
+      "title": "Open Play: Volleyball",
+      "venue": "Greenbriar Community Center",
+      "city": "Fort Worth",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
+      "signup": {
+        "url": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-volleyball-2027-111280589",
+        "label": "Details on ACTIVE"
+      },
+      "source": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-volleyball-2027-111280589",
+      "sourceId": "dfw-city-active",
+      "sport": "volleyball",
+      "region": "dallas",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-03",
       "venueId": "src-greenbriar-community-center",
       "status": "scheduled"
     },
@@ -333,7 +333,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-02",
+      "verifiedAt": "2026-12-03",
       "venueId": "src-greenbriar-community-center",
       "status": "scheduled"
     },
@@ -363,7 +363,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-02",
+      "verifiedAt": "2026-12-03",
       "venueId": "src-southwest-community-center",
       "status": "scheduled"
     },
@@ -393,7 +393,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-02",
+      "verifiedAt": "2026-12-03",
       "venueId": "src-southwest-community-center",
       "status": "scheduled"
     },

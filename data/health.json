@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        256,
         252,
         244,
         241,
@@ -11,13 +10,14 @@
         249,
         250,
         247,
-        245
+        245,
+        244
       ],
-      "sessions": 245,
+      "sessions": 244,
       "coverage": {
         "end": 1,
         "price": 1,
-        "level": 0.67,
+        "level": 0.66,
         "venue": 1,
         "city": 1,
         "surface": 1,
@@ -31,16 +31,16 @@
       "counts": [
         117,
         117,
-        117,
         115,
         106,
         106,
         106,
         106,
         106,
-        106
+        106,
+        105
       ],
-      "sessions": 106,
+      "sessions": 105,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -58,8 +58,8 @@
       "counts": [
         0,
         0,
-        0,
         2,
+        0,
         0,
         0,
         0,
@@ -73,7 +73,6 @@
     "volleyworld": {
       "counts": [
         23,
-        23,
         24,
         24,
         22,
@@ -81,9 +80,10 @@
         22,
         22,
         22,
-        22
+        22,
+        21
       ],
-      "sessions": 22,
+      "sessions": 21,
       "coverage": {
         "end": 1,
         "price": 0,
@@ -189,7 +189,7 @@
         1,
         1,
         1,
-        1,
+        2,
         2,
         2,
         2,
@@ -215,11 +215,11 @@
         5,
         5,
         5,
+        4,
+        4,
+        4,
+        4,
         5,
-        4,
-        4,
-        4,
-        4,
         5,
         5
       ],
@@ -758,7 +758,7 @@
     },
     "chaparral-ice": {
       "counts": [
-        34,
+        33,
         33,
         33,
         33,
@@ -898,7 +898,6 @@
     },
     "austin-city-pickleball": {
       "counts": [
-        9,
         8,
         8,
         6,
@@ -907,6 +906,7 @@
         4,
         3,
         0,
+        16,
         16
       ],
       "sessions": 16,
@@ -925,7 +925,7 @@
       "contentHash": "d629c9306111f449"
     },
     "georgetown-pickleball": {
-      "failStreak": 713
+      "failStreak": 714
     },
     "dallas-reclub": {
       "counts": [
@@ -993,13 +993,13 @@
       "counts": [
         5,
         5,
-        5,
         4,
         4,
         3,
         2,
         2,
         0,
+        5,
         5
       ],
       "sessions": 5,
@@ -1020,12 +1020,12 @@
       "counts": [
         7,
         7,
-        7,
         6,
         4,
         4,
         3,
         1,
+        0,
         0,
         0
       ],
@@ -1063,19 +1063,19 @@
       "counts": [
         24,
         24,
-        24,
         27,
         25,
         25,
         25,
         26,
         26,
-        27
+        27,
+        29
       ],
-      "sessions": 27,
+      "sessions": 29,
       "coverage": {
         "end": 1,
-        "price": 0.63,
+        "price": 0.62,
         "level": 1,
         "venue": 1,
         "city": 1,
@@ -1117,6 +1117,14 @@
         "isPast",
         "keywordSearch",
         "matchConfig",
+        "matchConfig.limitRounds",
+        "matchConfig.participantIds[]",
+        "matchConfig.prioritizeLeastMatches",
+        "matchConfig.rankingCriteria",
+        "matchConfig.scheme",
+        "matchConfig.sublocations[]",
+        "matchConfig.teamIds[]",
+        "matchConfig.totalSetPoints",
         "maxSportLevelValue",
         "minSportLevelId",
         "minSportLevelValue",
