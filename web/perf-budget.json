@@ -1,6 +1,6 @@
 {
   "_note": "#258: what a phone opening Events costs, checked by e2e/site.e2e.mjs ('first-load budget'). firstLoadKB: the site's own HTML, JS and CSS (raw, before gzip) downloaded to draw Events. eventsFirstRowsMs: first rows on screen with the CPU slowed 4x (mocked data, so this is the site's own work). Lower these when a change makes them smaller; raising one needs a reason in the PR, like web/app-js-budget.json. longTaskMs: the longest the page may freeze in one go while Events draws (same 4x CPU).",
-  "firstLoadKB": 267,
+  "firstLoadKB": 266,
   "eventsFirstRowsMs": 2500,
   "longTaskMs": 250
 }

@@ -796,6 +796,10 @@ dialog.ev-sheet .sheet-in::before{display:none}
 .es-what{margin:0;font-size:15px;line-height:1.5;color:color-mix(in srgb,var(--ink) 82%,var(--panel))}
 .es-go{min-height:52px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font:800 20px var(--display);letter-spacing:.03em;text-transform:uppercase;text-decoration:none}
 .es-go:hover{filter:brightness(1.08)}
+.es-go.alt{background:none;color:var(--accent);border:1.5px solid var(--accent);min-height:48px;font-size:18px}
+.es-ig{display:grid;gap:6px}
+.es-ig-l{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.es-ig-f{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);display:block}
 .es-acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .es-act{min-height:64px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 12px var(--body);text-decoration:none;cursor:pointer;touch-action:manipulation}
 .es-act svg{color:var(--accent)}

@@ -4,7 +4,7 @@
 import type { ComponentChildren } from 'preact';
 import { mount } from './mount';
 import type { SkellyEvent } from '../types';
-import { eventCta, eventKind, eventPlaceParts, eventSummary, eventTags, eventWhen, isOn, kindLabel, lastChance, tagLabel, avatarPath } from '../events-ui.js';
+import { eventCta, eventKind, eventPlaceParts, eventSummary, eventTags, eventWhen, isOn, kindLabel, lastChance, tagLabel, avatarPath, igEmbedUrl } from '../events-ui.js';
 import { EVENT_ICONS, eventIcon as iconOfJs, eventTopics, highlightParts, searchTagLabel, searchTags } from '../search.js';
 
 const eventIcon = iconOfJs as (ev: unknown, kind?: string | null) => string;
@@ -111,7 +111,9 @@ export function EventCard({ ev, ctx }: { ev: Ev; ctx: CardContext }) {
       </div>
       <div class="ev-foot">
         <div class="actions">
-          {safeUrl(ev.sourceUrl) ? <a class="signup ev-go" href={ev.sourceUrl} target="_blank" rel="noopener">{eventCta(ev)} ↗</a> : null}
+          {safeUrl(ev.sourceUrl) ? (igEmbedUrl(ev.sourceUrl) && ev.id
+            ? <a class="signup ev-go" href={ev.sourceUrl} data-evopen={ev.id}>See the post</a>
+            : <a class="signup ev-go" href={ev.sourceUrl} target="_blank" rel="noopener">{eventCta(ev)} ↗</a>) : null}
           <button type="button" class="cal-add" data-cal={ctx.calKey(ev)} aria-haspopup="dialog" aria-label={`Add ${ev.title} to your calendar`}><span aria-hidden="true">＋</span> Calendar</button>
         </div>
         <details class="more" open={linked}>
