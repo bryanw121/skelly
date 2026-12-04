@@ -7,16 +7,19 @@ import { join } from 'node:path';
 import { repoPath } from '../lib/paths.js';
 import { splitEvents } from '../lib/events-split.js';
 import { placeEvents } from '../lib/event-region.js';
+import { applyEventDays, readEventDays } from '../lib/event-fixes.js';
 import { loadRegions } from '../lib/regions.js';
 
 const dir = process.argv[2] ?? repoPath('public/data');
 const src = join(dir, 'events.json');
 if (!existsSync(src)) { console.log('No events.json; nothing to split.'); process.exit(0); }
 const whole = JSON.parse(readFileSync(src, 'utf8'));
-const placed = placeEvents(whole.events, loadRegions().map((r) => r.info));
+const days = applyEventDays(whole.events, readEventDays());
+for (const t of days.applied) console.log(`listed days: ${t}`);
+const placed = placeEvents(days.events, loadRegions().map((r) => r.info));
 for (const c of placed.changes) console.log(`placed: ${c}`);
 const feed = { ...whole, events: placed.events };
-if (placed.changes.length) writeFileSync(src, JSON.stringify(feed)); // the whole feed (the site's fallback) says the same
+if (placed.changes.length || days.applied.length) writeFileSync(src, JSON.stringify(feed)); // the whole feed (the site's fallback) says the same
 const { files, summary } = splitEvents(feed);
 for (const [id, feed] of Object.entries(files)) {
   mkdirSync(join(dir, 'regions', id), { recursive: true });

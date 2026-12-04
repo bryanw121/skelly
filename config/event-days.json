@@ -1,0 +1,10 @@
+{
+  "_doc": "Events that are on only some days between their first and last (a monthly pop-up, Saturdays only). Each entry names the event by its link (sourceUrl) and lists its days. Applied to every published feed (lib/event-fixes.js: the events job and the deploy), so a refresh can't undo it. Hand edits to the data branch don't last: a refresh that started before them writes its own copy over them (Dec 4, 2026). Remove an entry once its last day has passed.",
+  "events": [
+    { "sourceUrl": "https://www.instagram.com/p/DezoR3UG6E8/", "title": "Omotenashi ATX", "dates": ["2026-11-23", "2026-12-28"] },
+    { "sourceUrl": "https://www.instagram.com/p/DgLH6mLiYym/", "title": "Christmas Market at DFW Car & Toy Museum", "dates": ["2026-11-28", "2026-12-05", "2026-12-12", "2026-12-19"] },
+    { "sourceUrl": "https://www.instagram.com/reel/DgC5R2vvINX/", "title": "Kafida Boutiques Christmas Pop-Up Market", "dates": ["2026-12-05", "2026-12-12", "2026-12-19"] },
+    { "sourceUrl": "https://www.instagram.com/reel/DgVgYLbSihg/", "title": "Yoyoya Matcha Pop-Ups at Refresh House", "dates": ["2026-12-06", "2026-12-13", "2026-12-20", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-27"] },
+    { "sourceUrl": "https://allevents.in/austin/day-of-the-dead-artisan-mercado-workshops-tickets/80002283396568", "title": "Day of the Dead Artisan Mercado Workshops", "dates": ["2026-08-01", "2026-08-15", "2026-09-05", "2026-09-19", "2026-10-03", "2026-10-17", "2026-11-07", "2026-11-21", "2026-12-05", "2026-12-19"] }
+  ]
+}
