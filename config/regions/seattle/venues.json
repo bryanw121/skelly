@@ -421,6 +421,208 @@
       "schedule": {
         "surface": "unknown"
       }
+    },
+    {
+      "id": "lakewood-ymca",
+      "name": "Lakewood YMCA",
+      "city": null,
+      "aliases": [],
+      "sports": [
+        "volleyball"
+      ],
+      "osm": "node/12312501652",
+      "googlePlaceId": null,
+      "lat": 47.169084,
+      "lng": -122.505017,
+      "website": null,
+      "schedule": {
+        "surface": "unknown"
+      }
+    },
+    {
+      "id": "4th-avenue-beach",
+      "name": "4th Avenue Beach",
+      "city": "Seattle",
+      "aliases": [],
+      "sports": [
+        "volleyball"
+      ],
+      "osm": "node/12357513392",
+      "googlePlaceId": null,
+      "lat": 47.549596,
+      "lng": -122.329066,
+      "website": "https://www.4thavebeach.com/",
+      "indoor": true,
+      "lit": true,
+      "access": "customers",
+      "schedule": {
+        "surface": "login_only",
+        "platform": "courtreserve",
+        "url": "https://app.courtreserve.com/Portal/4thAvenueBeach"
+      }
+    },
+    {
+      "id": "bmdc",
+      "name": "BMDC",
+      "city": "Seattle",
+      "aliases": [],
+      "sports": [
+        "volleyball"
+      ],
+      "osm": "way/188411287",
+      "googlePlaceId": null,
+      "lat": 47.549245,
+      "lng": -122.317793,
+      "website": null,
+      "indoor": true,
+      "schedule": {
+        "surface": "unknown"
+      }
+    },
+    {
+      "id": "volleyball-court",
+      "name": "Volleyball Court",
+      "city": null,
+      "aliases": [],
+      "sports": [
+        "volleyball"
+      ],
+      "osm": "way/291575059",
+      "googlePlaceId": null,
+      "lat": 47.110437,
+      "lng": -122.014219,
+      "website": null,
+      "indoor": false,
+      "schedule": {
+        "surface": "unknown"
+      }
+    },
+    {
+      "id": "beach-volleyball-court",
+      "name": "Beach Volleyball Court",
+      "city": null,
+      "aliases": [],
+      "sports": [
+        "volleyball"
+      ],
+      "osm": "way/414312178",
+      "googlePlaceId": null,
+      "lat": 47.345705,
+      "lng": -122.578983,
+      "website": null,
+      "indoor": false,
+      "schedule": {
+        "surface": "unknown"
+      }
+    },
+    {
+      "id": "puget-sound-memorial-fieldhouse",
+      "name": "Puget Sound Memorial Fieldhouse",
+      "city": "Tacoma",
+      "aliases": [],
+      "sports": [
+        "volleyball"
+      ],
+      "osm": "way/559285426",
+      "googlePlaceId": null,
+      "lat": 47.259419,
+      "lng": -122.481209,
+      "website": null,
+      "indoor": true,
+      "schedule": {
+        "surface": "unknown"
+      }
+    },
+    {
+      "id": "gordon-family-ymca",
+      "name": "Gordon Family YMCA",
+      "city": "Sumner",
+      "aliases": [],
+      "sports": [
+        "volleyball"
+      ],
+      "osm": "way/699923659",
+      "googlePlaceId": null,
+      "lat": 47.200241,
+      "lng": -122.215431,
+      "website": null,
+      "indoor": true,
+      "schedule": {
+        "surface": "unknown"
+      }
+    },
+    {
+      "id": "qhs-gymnasium",
+      "name": "QHS Gymnasium",
+      "city": null,
+      "aliases": [],
+      "sports": [
+        "volleyball"
+      ],
+      "osm": "way/700698683",
+      "googlePlaceId": null,
+      "lat": 47.823929,
+      "lng": -122.874466,
+      "website": null,
+      "indoor": true,
+      "schedule": {
+        "surface": "unknown"
+      }
+    },
+    {
+      "id": "the-cage",
+      "name": "The Cage",
+      "city": null,
+      "aliases": [],
+      "sports": [
+        "volleyball"
+      ],
+      "osm": "way/761829501",
+      "googlePlaceId": null,
+      "lat": 47.592255,
+      "lng": -122.140618,
+      "website": null,
+      "indoor": true,
+      "schedule": {
+        "surface": "unknown"
+      }
+    },
+    {
+      "id": "r-h-family-court",
+      "name": "R/H Family Court",
+      "city": null,
+      "aliases": [],
+      "sports": [
+        "volleyball"
+      ],
+      "osm": "way/796428055",
+      "googlePlaceId": null,
+      "lat": 47.736923,
+      "lng": -122.030295,
+      "website": null,
+      "indoor": false,
+      "lit": false,
+      "access": "private",
+      "schedule": {
+        "surface": "unknown"
+      }
+    },
+    {
+      "id": "mount-si-high-school-gymnasium",
+      "name": "Mount Si High School Gymnasium",
+      "city": null,
+      "aliases": [],
+      "sports": [
+        "volleyball"
+      ],
+      "osm": "way/1393431911",
+      "googlePlaceId": null,
+      "lat": 47.523055,
+      "lng": -121.816133,
+      "website": null,
+      "schedule": {
+        "surface": "unknown"
+      }
     }
   ]
 }
