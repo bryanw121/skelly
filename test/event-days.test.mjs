@@ -128,3 +128,16 @@ test('config/event-days.json is well formed and applies by link', async () => {
   assert.equal(events[1], POPUP, 'others untouched');
   assert.equal(applied.length, 1);
 });
+
+test('readEventDays refuses a malformed entry', async () => {
+  const { readEventDays, applyEventDays } = await import('../lib/event-fixes.js');
+  const { mkdtempSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const dir = mkdtempSync(join(tmpdir(), 'days-'));
+  const write = (events) => { const f = join(dir, `${Math.random()}.json`); writeFileSync(f, JSON.stringify({ events })); return f; };
+  assert.throws(() => readEventDays(write([{ sourceUrl: 'http://x.test', dates: ['2026-12-01', '2026-12-02'] }])), /https/);
+  assert.throws(() => readEventDays(write([{ sourceUrl: 'https://x.test', dates: ['2026-12-01'] }])), /2\+/);
+  assert.throws(() => readEventDays(write([{ sourceUrl: 'https://x.test', dates: ['Dec 1', 'Dec 2'] }])), /2\+/);
+  assert.deepEqual(readEventDays(write(undefined)), []);
+  assert.deepEqual(applyEventDays(undefined, undefined), { events: [], applied: [] });
+});
