@@ -25,7 +25,7 @@ const MAX_PAGES = 6;
 export function programLinks(html, include = DEFAULT_INCLUDE) {
   const want = new RegExp(include, 'i');
   const out = [];
-  for (const m of String(html).matchAll(/href="(\/[a-z-]+-tx\/volleyball\/[a-z-]+\/[a-z0-9-]+-\d{6,})"/g)) {
+  for (const m of String(html).matchAll(/href="(\/[a-z-]+-[a-z]{2}\/volleyball\/[a-z-]+\/[a-z0-9-]+-\d{6,})"/g)) {
     const slug = m[1].split('/').pop();
     if (!want.test(slug)) continue;
     const u = ORIGIN + m[1];

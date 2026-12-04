@@ -1142,7 +1142,7 @@ function renderSignups() {
   const section = (title, rows, cls = '') => ({ title, cls, cards: rows.map(programView) });
   const near = shown.filter((p) => !region || p.region === region.id);
   const away = shown.filter((p) => !near.includes(p)).sort((a, b) => (a.starts_on || '').localeCompare(b.starts_on || ''));
-  const elsewhere = `Elsewhere in ${regionState() === 'TX' ? 'Texas' : 'the state'}`;
+  const elsewhere = `Elsewhere in ${({ TX: 'Texas', WA: 'Washington' })[regionState() ?? ''] ?? 'the state'}`;
   let sections;
   if (kind === 'tournament') {
     // Tournaments by the month they happen, soonest first: you plan around the date. Each card

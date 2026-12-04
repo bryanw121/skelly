@@ -238,7 +238,7 @@ test('the Austin config lists Reclub community pages for discovery', () => {
 
 test('discovery runs for every region with a Reclub source, each judged by its own area', () => {
   const regions = discoveryRegions(loadSources().sources);
-  assert.deepEqual(regions.map((r) => [r.region, r.options.discover.community]), [['austin', 'Austin, TX, USA'], ['dallas', 'Dallas, TX, USA'], ['houston', 'Houston, TX, USA']]);
+  assert.deepEqual(regions.map((r) => [r.region, r.options.discover.community]), [['austin', 'Austin, TX, USA'], ['dallas', 'Dallas, TX, USA'], ['houston', 'Houston, TX, USA'], ['seattle', 'Seattle, WA, USA']]);
   // Every region knows every configured club, so none proposes a club another region follows.
   for (const r of regions) assert.ok(r.options.clubs.some((u) => /cinco-ranch/.test(u)) && r.options.clubs.some((u) => /vex_volleyball/.test(u)), r.region);
   assert.ok(regions.find((r) => r.region === 'dallas').options.discover.communities.includes('https://reclub.co/communities/us/texas/plano'));

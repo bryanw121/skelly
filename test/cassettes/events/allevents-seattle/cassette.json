@@ -1,0 +1,73 @@
+{
+ "recordedAt": "2026-12-04T23:03:17.128Z",
+ "meta": {
+  "unit": "events:allevents-seattle",
+  "now": "2026-12-04T23:03:17.128Z",
+  "count": 111
+ },
+ "requests": [
+  {
+   "method": "GET",
+   "url": "https://allevents.in/seattle/markets",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "b555eb5f4421.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://allevents.in/seattle/festivals",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "747e45940469.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://allevents.in/seattle/food-drinks",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "3d2c7ba36000.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://allevents.in/seattle/pop-up",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "c4c61192b5b3.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://allevents.in/seattle/christmas",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "a37dfceed96b.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://allevents.in/seattle/shopping",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "3b4693f7e70b.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://allevents.in/seattle/exhibitions",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "c780e416a300.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://allevents.in/seattle/night-market",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "677ffd3e756b.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://allevents.in/seattle/art",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "e4c0fa7f565f.html"
+  }
+ ]
+}
