@@ -53,10 +53,15 @@ test('live: each region\'s map loads its tiles, draws, and pins this week\'s ven
     assert.ok(tileStatus.length > 0, `${region.id}: the map never requested its .pmtiles file`);
     assert.ok(tileStatus.every((s) => s === 200 || s === 206), `${region.id}: .pmtiles answered ${[...new Set(tileStatus)].join(', ')}`);
 
-    let mostPins = 0;
-    for (let di = 0; di < 7; di++) {
-      await page.locator(`#days [data-di="${di}"]`).click();
-      await page.waitForTimeout(600);
+    // Each day of the week by its link (?day=YYYY-MM-DD): the day strip this used to tap became the
+    // 📅 Pick a day calendar (Dec 3, 2026), and the link is what both open.
+    let mostPins = await page.locator('#map .pin').count();
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: region.timezone }).format(new Date());
+    for (let di = 1; di < 7; di++) {
+      const day = new Date(Date.parse(`${today}T12:00:00Z`) + di * 864e5).toISOString().slice(0, 10);
+      await page.goto(new URL(`?region=${region.id}&layout=map&day=${day}`, SITE).href, { waitUntil: 'domcontentloaded' });
+      await page.locator('#map .maplibregl-canvas').waitFor({ timeout: 30000 });
+      await page.waitForTimeout(1500);
       mostPins = Math.max(mostPins, await page.locator('#map .pin').count());
     }
     const sessions = (schedule.sessions ?? []).length;

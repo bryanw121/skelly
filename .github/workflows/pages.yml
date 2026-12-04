@@ -101,9 +101,11 @@ jobs:
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
-  # Tell the owner: a "Site deploy failed" issue while deploys fail, closed by the next good one.
+  # Tell the owner: a "Site deploy failed" issue while deploys fail, and a "Live map check failed"
+  # one while the published map check fails (it runs only after a deploy, so it went stale unseen
+  # while deploys failed); each closed by the next good run.
   alert:
-    needs: [build, deploy]
+    needs: [build, deploy, verify-map]
     if: always() && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -113,18 +115,21 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          RESULT: ${{ needs.deploy.result }}
           BUILD: ${{ needs.build.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+          MAP: ${{ needs.verify-map.result }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          title="Site deploy failed"
-          open=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "[.[] | select(.title | startswith(\"$title\"))][0].number // empty")
-          if [ "$RESULT" = success ]; then
-            [ -n "$open" ] && gh issue close "$open" --comment "The site deployed again: $RUN"
-            exit 0
-          fi
-          body="The site didn't publish (build: $BUILD, deploy: $RESULT), so skellyevents.com keeps serving the last data that did. Run: $RUN"
-          if [ -n "$open" ]; then gh issue comment "$open" --body "$body"; else gh issue create --title "$title $(date -u +%F)" --body "$body" --assignee "$GITHUB_REPOSITORY_OWNER"; fi
+          report() { # title, ok (true/false/skip), body
+            open=$(gh issue list --state open --search "in:title \"$1\"" --json number,title --jq "[.[] | select(.title | startswith(\"$1\"))][0].number // empty")
+            if [ "$2" = true ]; then [ -n "$open" ] && gh issue close "$open" --comment "Fine again: $RUN"; return 0; fi
+            [ "$2" = skip ] && return 0
+            if [ -n "$open" ]; then gh issue comment "$open" --body "$3"; else gh issue create --title "$1 $(date -u +%F)" --body "$3" --assignee "$GITHUB_REPOSITORY_OWNER"; fi
+          }
+          deployed=false; [ "$DEPLOY" = success ] && deployed=true
+          report "Site deploy failed" $deployed "The site didn't publish (build: $BUILD, deploy: $DEPLOY), so skellyevents.com keeps serving the last data that did. Run: $RUN"
+          map=skip; [ "$MAP" = success ] && map=true; [ "$MAP" = failure ] && map=false
+          report "Live map check failed" $map "The published Map view failed its check (e2e/live-map.e2e.mjs). Run: $RUN"
 
   # The published Map view, with the real map files and today's data (e2e/live-map.e2e.mjs): every
   # region has a map, its tiles load, it draws without errors, and venues get pins. A failure here
