@@ -23,7 +23,7 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 
 ## Houston, TX
 
-14 venues with sessions: 0 read directly or bookable, 14 second-hand only.
+13 venues with sessions: 0 read directly or bookable, 13 second-hand only.
 
 | Venue | City | Sport | Sessions | Seen via | Pin |
 |---|---|---|---|---|---|
@@ -40,5 +40,4 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 | Tellepsen Family Downtown YMCA | Houston | volleyball | 1 | houston-reclub | yes |
 | The Zone | Houston | volleyball | 1 | houston-reclub | yes |
 | Third Coast Volleyball Club | Houston | volleyball | 1 | houston-reclub | yes |
-| Wakefield Crowbar | Houston | volleyball | 1 | houston-reclub | yes |
 
