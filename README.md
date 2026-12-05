@@ -311,6 +311,29 @@ directions. It's free and needs no key:
 and run `node scripts/build-maps.mjs --pmtiles <path to pmtiles> --maxzoom 14`. Map data © OpenStreetMap
 contributors (ODbL).
 
+## The API (/v1) and the gate
+
+Skelly's data is moving behind one gate (`api/v1.js`, `lib/gate.js`; design: the "Skelly data gate" doc, Dec 4
+2026). The public files below still work while the site and vteam move over; once they have, data is no longer
+published anywhere, and `/v1` is the only way to read it.
+
+- **Endpoints:** `GET /v1` (cities), `GET /v1/events?city=austin&from=&to=` (or `&day=`), `GET /v1/sessions?city=&sport=&from=&to=`,
+  each paged (`data`, `next`; pass `&cursor=<next>`), and `GET /v1/token` (a 15-minute visitor token for the site and app,
+  only from the site's own origins).
+- **Who is asking:** an API key (`authorization: Bearer sk_...`), a visitor token (`x-skelly-visitor`), or nobody.
+- **Limits** (`LIMITS`, `PLANS`): visitors 60 a minute and 600 an hour, per token and per network (IPv4 /24, IPv6 /48);
+  no token 10 a minute; keys by plan (free: 10 a minute, 1,000 a month, 7 days ahead; partner: more). Over a limit:
+  HTTP 429 with `retry-after`. 30 refused calls in an hour block that network or key for a day (`gate_blocks`).
+- **Same data for everyone:** plans differ in rate, volume and how far ahead, never in fields or sources; a test fails
+  if the answer depends on who asks.
+- **Counting:** one statement per call in Neon (`GATE_SQL`: key lookup, blocks, counters, `api_usage_daily`), through
+  the read-only role, which may write those tables only. Answers are `private, no-store` (every call is counted);
+  the function keeps a one-minute copy per query.
+- **Keys:** `node scripts/api-key.mjs create --label <who> --plan free|partner` with the owner `DATABASE_URL`, on a
+  trusted machine (the key prints once; only its hash is stored). Never in a workflow log: the repo is public.
+- **No database, no answers:** without `DATABASE_URL_READONLY` (or `GATE_SECRET`) `/v1` answers 503; it never
+  serves uncounted.
+
 ## Independence and the public feed
 
 Schelagg owns its data and knows nothing about the apps that use it. It has no credentials to any consumer's

@@ -32,6 +32,10 @@
     "api/usage.js": {
       "maxDuration": 10
     },
+    "api/v1.js": {
+      "maxDuration": 10,
+      "includeFiles": "config/regions/**"
+    },
     "api/where.js": {
       "maxDuration": 5,
       "includeFiles": "config/regions/**"
@@ -49,6 +53,14 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/v1",
+      "destination": "/api/v1"
+    },
+    {
+      "source": "/v1/:route*",
+      "destination": "/api/v1?route=:route*"
+    },
     {
       "source": "/data/:path*",
       "destination": "https://bryanw121.github.io/skelly/data/:path*"

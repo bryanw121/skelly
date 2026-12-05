@@ -21,6 +21,11 @@ Skelly will cover many cities. A new city is configuration and data, never code 
 - Per-city data is keyed by region; anything that grows with each city (the Pages site, repository history, Instagram reads) is called out in the PR with its limit.
 - A design that would need rework for a second city says so in its PR, with the extension path.
 
+## Data leaves only through the gate
+- Every read of Skelly's data goes through `/v1` (`api/v1.js`, `lib/gate.js`): counted, limited, paged, one city at a time. Don't add another way to download data (a new public JSON file, an uncounted endpoint, a bulk export).
+- Every caller gets the same fields from the same sources; plans differ only in rate, volume and window (tested). Paid access sells the service, never the data.
+- Keys are made on a trusted machine (`scripts/api-key.mjs`); never print one in a workflow log.
+
 ## Tests never reach the sources (docs/testing.md)
 - Unit and integration tests replay recordings (`test/support/cassette.mjs`); a network kill switch fails any real request. Never add a test that scrapes live.
 - Only the scheduled canary records new answers, inside its weekly request budget.

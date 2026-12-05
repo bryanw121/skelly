@@ -4,6 +4,7 @@
 import { loadEnv } from '../lib/paths.js';
 import { connect, migrate, redact } from '../lib/db.js';
 import { pruneUsage } from '../lib/usage.js';
+import { pruneGate } from '../lib/gate.js';
 
 loadEnv();
 
@@ -18,6 +19,8 @@ try {
   console.log(applied.length ? `Applied ${applied.length} migration(s): ${applied.join(', ')}` : 'Database schema is up to date.');
   // Usage metrics: roll finished days into usage_daily, drop raw rows past 180 days. Never fatal.
   await pruneUsage(db).catch((e) => console.log(`::warning::usage prune: ${redact(e?.message ?? e)}`));
+  // The gate's counters past their window, and blocks that ended a month ago.
+  await pruneGate(db).catch((e) => console.log(`::warning::gate prune: ${redact(e?.message ?? e)}`));
 } catch (e) {
   console.error(`Migration failed: ${redact(e?.message ?? e)}`);
   process.exitCode = 1;
