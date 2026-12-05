@@ -11,7 +11,10 @@ export const needsBrowser = false;
 export const SOURCE = 'https://www.austintexas.gov/parks/programs/pickleball';
 const DAYS = '(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)s?';
 const TIME = '(\\d{1,2})(?::(\\d{2}))?\\s*([ap])\\.?\\s*m\\.?';
-const SLOT = new RegExp(`(${DAYS}(?:\\s*(?:,|and|&)\\s*${DAYS})*)\\s*[:,]?\\s*${TIME}\\s*(?:to|[-–—])\\s*${TIME}`, 'gi');
+// The start's a.m./p.m. may be left to the end's ("Mondays, 6:00–8:30 p.m.", Parque Zaragoza), but
+// only for a venue whose reviewer set `sharedPeriod` (it is ambiguous in general: "4 to 8 p.m.").
+const START = '(\\d{1,2})(?::(\\d{2}))?\\s*(?:([ap])\\.?\\s*m\\.?)?';
+const SLOT = new RegExp(`(${DAYS}(?:\\s*(?:,|and|&)\\s*${DAYS})*)\\s*[:,]?\\s*${START}\\s*(?:to|[-–—])\\s*${TIME}`, 'gi');
 const dateValid = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d ?? '') && !Number.isNaN(Date.parse(d));
 
 function text(html) {
@@ -44,15 +47,23 @@ const clock = (hour, minute, period) => {
 };
 
 /** Strict schedule grammar. Unrecognized extra clauses invalidate the venue. */
-export function slots(block) {
+export function slots(block, until = [], sharedPeriod = false) {
   // Labels seen on the city page: "Open play:", "Open Play Schedule:" and a bare "Open Play"
   // heading over one line per day. Anything else after the label still fails the remainder check.
   const at = block.search(/\bOpen play\b/i);
   if (at < 0) throw new Error('No explicit open-play schedule');
-  const schedule = block.slice(at).replace(/^Open play(?:\s+schedule)?\s*:?\s*/i, '').split(/Equipment Rental/i)[0].trim();
+  // A venue's `until` cuts what follows its open play that isn't open play ("Beginner Classes…",
+  // "Varsity Generation Open Play…" for seniors), so the strict check below still holds.
+  let schedule = block.slice(at).replace(/^Open play(?:\s+schedule)?\s*:?\s*/i, '').split(/Equipment Rental/i)[0];
+  for (const u of until) { const i = schedule.indexOf(u); if (i >= 0) schedule = schedule.slice(0, i); }
+  schedule = schedule.trim();
   const result = [];
   for (const m of schedule.matchAll(SLOT)) {
-    const start = clock(m[2], m[3], m[4]), end = clock(m[5], m[6], m[7]);
+    const end = clock(m[5], m[6], m[7]);
+    if (!m[4] && !sharedPeriod) throw new Error('Start time without a.m./p.m.; review required');
+    let start = clock(m[2], m[3], m[4] ?? m[7]);
+    if (!m[4] && start >= end) start = clock(m[2], m[3], m[7] === 'p' || m[7] === 'P' ? 'a' : 'p'); // "11–1 p.m."
+
     if (end <= start) throw new Error('Invalid open-play time range');
     result.push({ days: [...m[1].matchAll(new RegExp(DAYS, 'gi'))].map((d) => d[0].slice(0, 3)), start, end });
   }
@@ -77,7 +88,7 @@ export function parse(html, ref, options) {
       continue;
     }
     let schedule;
-    try { schedule = slots(block); }
+    try { schedule = slots(block, v.until ?? [], v.sharedPeriod === true); }
     catch (e) { warnings.push(`${v.venue}: ${e.message}`); continue; }
     for (let n = 0; n < days; n++) {
       const date = addDays(ref, n);

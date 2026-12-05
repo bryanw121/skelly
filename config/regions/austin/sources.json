@@ -398,7 +398,7 @@
           "2026-12-24",
           "2026-12-25"
         ],
-        "_review": "Re-checked Dec 2, 2026: all six venue blocks unchanged on the city page, and Dittmar added (the city page and its own October 2026 gym schedule agree: Tue/Thu 12-3pm, Sat 10am-2pm; https://austin.widen.net/view/pdf/jnfqs1xi9i). Austin Recreation Center stays held back (city page Mon/Fri 9am-12pm vs its own gym schedule Mon 9:15-11:30am, Wed, Fri 9-11:30am). Holiday holds: Dec 24 and 25 (official city holidays). Checked Nov 2, 2026; Dove Springs and Gus Garcia added Nov 4, 2026 (their hashes come from blocks rebuilt from a text rendering of the page, so the first live run may report changed fingerprints to confirm). This is an editorial review deadline, not a season. Official city holidays withheld pending venue confirmation: https://www.austintexas.gov/human-resources/official-city-holidays . Hashes are of normalized venue blocks; re-review source and venue pages before updating.",
+        "_review": "Dec 4, 2026: Parque Zaragoza (Mon 6-8:30pm) and South Austin (all-ages Tue 7-9pm; its Varsity Generation senior hours left out) added from the city page as recorded Dec 2. Re-checked Dec 2, 2026: all six venue blocks unchanged on the city page, and Dittmar added (the city page and its own October 2026 gym schedule agree: Tue/Thu 12-3pm, Sat 10am-2pm; https://austin.widen.net/view/pdf/jnfqs1xi9i). Austin Recreation Center stays held back (city page Mon/Fri 9am-12pm vs its own gym schedule Mon 9:15-11:30am, Wed, Fri 9-11:30am). Holiday holds: Dec 24 and 25 (official city holidays). Checked Nov 2, 2026; Dove Springs and Gus Garcia added Nov 4, 2026 (their hashes come from blocks rebuilt from a text rendering of the page, so the first live run may report changed fingerprints to confirm). This is an editorial review deadline, not a season. Official city holidays withheld pending venue confirmation: https://www.austintexas.gov/human-resources/official-city-holidays . Hashes are of normalized venue blocks; re-review source and venue pages before updating.",
         "venues": [
           {
             "id": "austin-dittmar-rec",
@@ -455,6 +455,29 @@
             "url": "https://www.austintexas.gov/parks/locations/gustavo-gus-l-garcia-recreation-center",
             "reviewedHash": "05a25b8e5f067ef4",
             "note": "Three pickleball courts on one multi-purpose indoor court."
+          },
+          {
+            "id": "austin-parque-zaragoza-rec",
+            "venue": "Parque Zaragoza Recreation Center",
+            "surface": "indoor",
+            "url": "https://www.austintexas.gov/parks/programs/pickleball",
+            "reviewedHash": "efaae3c7530f0ec1",
+            "until": [
+              "Beginner Classes"
+            ],
+            "note": "Three indoor courts; nets, paddles and balls to check out at the front desk.",
+            "sharedPeriod": true
+          },
+          {
+            "id": "austin-south-austin-rec",
+            "venue": "South Austin Recreation Center",
+            "surface": "indoor",
+            "url": "https://www.austintexas.gov/parks/programs/pickleball",
+            "reviewedHash": "0830d76d02b508c2",
+            "until": [
+              "Varsity Generation"
+            ],
+            "note": "All-ages open play; one multi-purpose court striped for four pickleball courts."
           }
         ]
       }

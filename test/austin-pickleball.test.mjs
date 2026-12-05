@@ -7,7 +7,10 @@ import { loadSources } from '../lib/registry.js';
 const html = readFileSync(new URL('./fixtures/sources/austin-pickleball.html', import.meta.url), 'utf8');
 // The reviewed venues come from config; the review date is pinned here, so renewing it there (as
 // each re-review does) never breaks these tests.
-const options = { ...loadSources().sources.find((s) => s.id === 'austin-city-pickleball').options, reviewedThrough: '2026-11-30' };
+const all = loadSources().sources.find((s) => s.id === 'austin-city-pickleball').options;
+// The November fixture predates Parque Zaragoza and South Austin (Dec 4 review); they're tested on the December recording below.
+const LATER = ['austin-parque-zaragoza-rec', 'austin-south-austin-rec'];
+const options = { ...all, venues: all.venues.filter((v) => !LATER.includes(v.id)), reviewedThrough: '2026-11-30' };
 
 test('city pickleball: only reviewed program blocks become seven days of dated sessions', () => {
   const result = parse(html, '2026-11-02', options);
@@ -65,4 +68,14 @@ test('city pickleball: Dove Springs and Gus Garcia day-per-line schedules (Nov 4
   assert.deepEqual(slots('Open Play Sunday 1:00 p.m. to 2:30 p.m.'), [{ days: ['Sun'], start: '13:00', end: '14:30' }]);
   assert.throws(() => slots('Open Play is free for residents. Sunday 1:00 p.m. to 2:30 p.m.'), /review required/);
   assert.throws(() => slots('Varsity Generation only: Sunday 1:00 p.m. to 2:30 p.m.'), /No explicit/);
+});
+
+test('city pickleball: Parque Zaragoza and South Austin (Dec 4 review, December recording)', async () => {
+  const dec = readFileSync(new URL('./cassettes/schedule/austin-city-pickleball/2754a8561159.html', import.meta.url), 'utf8');
+  const result = parse(dec, '2026-12-07', { ...all, venues: all.venues.filter((v) => LATER.includes(v.id)), reviewedThrough: '2026-12-31' });
+  assert.deepEqual(result.warnings, []);
+  assert.deepEqual(result.sessions.map((s) => `${s.venue.split(' ')[0]} ${s.date} ${s.start}-${s.end}`), ['Parque 2026-12-07 18:00-20:30', 'South 2026-12-08 19:00-21:00']);
+  // The beginner classes and the seniors' Varsity Generation hours are not open play.
+  assert.throws(() => slots('Open Play: Mondays, 6:00–8:30 p.m.'), /a\.m\.\/p\.m\./);
+  assert.throws(() => slots('All Ages Open Play Tuesday, 7 p.m. to 9 p.m. Varsity Generation Open Play Tuesday and Friday 11 a.m. to 2 p.m. Yoga'), /review required/);
 });
