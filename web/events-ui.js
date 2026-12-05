@@ -319,3 +319,8 @@ export function eventSummary(ev) {
   return fold(d) === fold(ev?.title ?? '') ? null : d;
 }
 
+/**
+ * The day a feed was checked, in the city's time zone. A UTC timestamp's first ten characters are
+ * the UTC day: on Dec 4 at 11:57 PM in Seattle the footer said "checked Sat, Dec 5".
+ */
+export const checkedOn = (at, timeZone) => { const t = Date.parse(at ?? ''); return Number.isFinite(t) ? new Date(t).toLocaleDateString('en-CA', { timeZone }) : null; };
