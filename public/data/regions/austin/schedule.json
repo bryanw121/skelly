@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T02:05:01.577Z",
+  "generatedAt": "2026-12-05T02:13:41.720Z",
   "region": {
     "id": "austin",
     "name": "Austin, TX",
@@ -82,7 +82,7 @@
       "kind": "Venue's schedule page",
       "site": "https://www.austinvelocity.com",
       "ok": true,
-      "checkedAt": "2026-12-04T02:13:45.109Z",
+      "checkedAt": "2026-12-05T02:13:19.071Z",
       "count": 2
     },
     {
@@ -232,8 +232,12 @@
       "kind": "City parks schedule",
       "site": "https://www.austintexas.gov/parks/locations/dittmar-recreation-center",
       "ok": true,
-      "checkedAt": "2026-12-04T02:13:48.377Z",
-      "count": 16
+      "checkedAt": "2026-12-05T02:13:19.071Z",
+      "count": 18,
+      "warnings": [
+        "venue \"Parque Zaragoza Recreation Center\" isn't in its region's venues.json",
+        "venue \"South Austin Recreation Center\" isn't in its region's venues.json"
+      ]
     },
     {
       "id": "georgetown-pickleball",
@@ -245,7 +249,7 @@
       "kind": "City parks schedule",
       "site": "https://parks.georgetown.org/?p=18244",
       "ok": false,
-      "checkedAt": "2026-12-05T01:59:11.483Z",
+      "checkedAt": "2026-12-05T02:13:19.071Z",
       "failingSince": "2026-11-15T16:13:18.374Z",
       "error": "fetch failed",
       "kept": 0
@@ -9958,7 +9962,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover",
       "status": "scheduled"
     },
@@ -9985,7 +9989,7 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "crossover",
       "status": "scheduled"
     },
@@ -11806,7 +11810,7 @@
       "sourceId": "austin-city-pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-dittmar-rec",
       "status": "scheduled"
     },
@@ -11833,8 +11837,89 @@
       "sourceId": "austin-city-pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-dittmar-rec",
+      "status": "scheduled"
+    },
+    {
+      "id": "pickleball-austin-dittmar-rec-0-2026-12-10",
+      "sport": "pickleball",
+      "date": "2026-12-10",
+      "start": "12:00",
+      "end": "15:00",
+      "title": "Dittmar Recreation Center · Pickleball open play",
+      "venue": "Dittmar Recreation Center",
+      "city": "Austin",
+      "surface": "indoor",
+      "type": "Open play",
+      "scheduleBasis": "published_recurring_hours",
+      "reviewBy": "2026-12-31",
+      "price": "Price not published — confirm with venue",
+      "note": "Four multi-purpose indoor courts. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
+      "signup": {
+        "url": "https://www.austintexas.gov/parks/locations/dittmar-recreation-center",
+        "label": "Venue details"
+      },
+      "source": "https://www.austintexas.gov/parks/programs/pickleball",
+      "sourceId": "austin-city-pickleball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-dittmar-rec",
+      "status": "scheduled"
+    },
+    {
+      "id": "pickleball-austin-alamo-rec-0-2026-12-10",
+      "sport": "pickleball",
+      "date": "2026-12-10",
+      "start": "16:00",
+      "end": "20:00",
+      "title": "Alamo Recreation Center · Pickleball open play",
+      "venue": "Alamo Recreation Center",
+      "city": "Austin",
+      "surface": "outdoor",
+      "type": "Open play",
+      "scheduleBasis": "published_recurring_hours",
+      "reviewBy": "2026-12-31",
+      "price": "Price not published — confirm with venue",
+      "note": "Covered outdoor pavilion with temporary court markers. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
+      "signup": {
+        "url": "https://www.austintexas.gov/parks/alamo-recreation-center",
+        "label": "Venue details"
+      },
+      "source": "https://www.austintexas.gov/parks/programs/pickleball",
+      "sourceId": "austin-city-pickleball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-alamo-rec",
+      "status": "scheduled"
+    },
+    {
+      "id": "pickleball-austin-dottie-jordan-rec-0-2026-12-10",
+      "sport": "pickleball",
+      "date": "2026-12-10",
+      "start": "16:00",
+      "end": "19:00",
+      "title": "Dottie Jordan Recreation Center · Pickleball open play",
+      "venue": "Dottie Jordan Recreation Center",
+      "city": "Austin",
+      "surface": "outdoor",
+      "type": "Open play",
+      "scheduleBasis": "published_recurring_hours",
+      "reviewBy": "2026-12-31",
+      "price": "Price not published — confirm with venue",
+      "note": "Outdoor tennis courts. Equipment checkout ends at 6pm, before play ends. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
+      "signup": {
+        "url": "https://www.austintexas.gov/parks/dottie-jordan-recreation-center",
+        "label": "Venue details"
+      },
+      "source": "https://www.austintexas.gov/parks/programs/pickleball",
+      "sourceId": "austin-city-pickleball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-dottie-jordan-rec",
       "status": "scheduled"
     },
     {
@@ -11860,7 +11945,7 @@
       "sourceId": "austin-city-pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-montopolis-rec",
       "status": "scheduled"
     },
@@ -11887,7 +11972,7 @@
       "sourceId": "austin-city-pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-montopolis-rec",
       "status": "scheduled"
     },
@@ -11914,7 +11999,7 @@
       "sourceId": "austin-city-pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-northwest-rec",
       "status": "scheduled"
     },
@@ -11941,7 +12026,7 @@
       "sourceId": "austin-city-pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-northwest-rec",
       "status": "scheduled"
     },
@@ -11968,7 +12053,7 @@
       "sourceId": "austin-city-pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-dove-springs-rec",
       "status": "scheduled"
     },
@@ -11995,7 +12080,7 @@
       "sourceId": "austin-city-pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-dove-springs-rec",
       "status": "scheduled"
     },
@@ -12022,7 +12107,7 @@
       "sourceId": "austin-city-pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-dove-springs-rec",
       "status": "scheduled"
     },
@@ -12049,7 +12134,7 @@
       "sourceId": "austin-city-pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-gus-garcia-rec",
       "status": "scheduled"
     },
@@ -12076,7 +12161,7 @@
       "sourceId": "austin-city-pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-gus-garcia-rec",
       "status": "scheduled"
     },
@@ -12103,8 +12188,87 @@
       "sourceId": "austin-city-pickleball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-04",
       "venueId": "austin-gus-garcia-rec",
+      "status": "scheduled"
+    },
+    {
+      "id": "pickleball-austin-gus-garcia-rec-1-2026-12-10",
+      "sport": "pickleball",
+      "date": "2026-12-10",
+      "start": "11:00",
+      "end": "13:00",
+      "title": "Gus Garcia Recreation Center · Pickleball open play",
+      "venue": "Gus Garcia Recreation Center",
+      "city": "Austin",
+      "surface": "indoor",
+      "type": "Open play",
+      "scheduleBasis": "published_recurring_hours",
+      "reviewBy": "2026-12-31",
+      "price": "Price not published — confirm with venue",
+      "note": "Three pickleball courts on one multi-purpose indoor court. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
+      "signup": {
+        "url": "https://www.austintexas.gov/parks/locations/gustavo-gus-l-garcia-recreation-center",
+        "label": "Venue details"
+      },
+      "source": "https://www.austintexas.gov/parks/programs/pickleball",
+      "sourceId": "austin-city-pickleball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-gus-garcia-rec",
+      "status": "scheduled"
+    },
+    {
+      "id": "pickleball-austin-parque-zaragoza-rec-0-2026-12-07",
+      "sport": "pickleball",
+      "date": "2026-12-07",
+      "start": "18:00",
+      "end": "20:30",
+      "title": "Parque Zaragoza Recreation Center · Pickleball open play",
+      "venue": "Parque Zaragoza Recreation Center",
+      "city": "Austin",
+      "surface": "indoor",
+      "type": "Open play",
+      "scheduleBasis": "published_recurring_hours",
+      "reviewBy": "2026-12-31",
+      "price": "Price not published — confirm with venue",
+      "note": "Three indoor courts; nets, paddles and balls to check out at the front desk. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
+      "signup": {
+        "url": "https://www.austintexas.gov/parks/programs/pickleball",
+        "label": "Venue details"
+      },
+      "source": "https://www.austintexas.gov/parks/programs/pickleball",
+      "sourceId": "austin-city-pickleball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "status": "scheduled"
+    },
+    {
+      "id": "pickleball-austin-south-austin-rec-0-2026-12-08",
+      "sport": "pickleball",
+      "date": "2026-12-08",
+      "start": "19:00",
+      "end": "21:00",
+      "title": "South Austin Recreation Center · Pickleball open play",
+      "venue": "South Austin Recreation Center",
+      "city": "Austin",
+      "surface": "indoor",
+      "type": "Open play",
+      "scheduleBasis": "published_recurring_hours",
+      "reviewBy": "2026-12-31",
+      "price": "Price not published — confirm with venue",
+      "note": "All-ages open play; one multi-purpose court striped for four pickleball courts. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
+      "signup": {
+        "url": "https://www.austintexas.gov/parks/programs/pickleball",
+        "label": "Venue details"
+      },
+      "source": "https://www.austintexas.gov/parks/programs/pickleball",
+      "sourceId": "austin-city-pickleball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
       "status": "scheduled"
     },
     {
@@ -12385,6 +12549,7 @@
       "sourceId": "manual",
       "region": "austin",
       "timezone": "America/Chicago",
+      "sourceChanged": "2026-12-04",
       "venueId": "long-center",
       "status": "scheduled"
     },
@@ -12415,6 +12580,7 @@
       "sourceId": "manual",
       "region": "austin",
       "timezone": "America/Chicago",
+      "sourceChanged": "2026-12-04",
       "venueId": "long-center",
       "status": "scheduled"
     },

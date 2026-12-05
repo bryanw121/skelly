@@ -2,6 +2,78 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-05T02:13:44.102Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-05T02:13:43.907Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-05T02:13:42.200Z",
+   "hosts": {
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 106
+    },
+    "sportsgardendfw.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 301
+    },
+    "www.austintexas.gov": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 424
+    },
+    "www.active.com": {
+     "requests": 17,
+     "ok": 17,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 4018
+    },
+    "www.forosportsclub.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 751
+    },
+    "www.austinvelocity.com": {
+     "requests": 2,
+     "ok": 2,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1857
+    },
+    "geocoding.geo.census.gov": {
+     "requests": 2,
+     "ok": 2,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 345
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-05T02:12:14.094Z",
    "hosts": {
     "geocoding.geo.census.gov": {
@@ -1324,176 +1396,6 @@
      "failed": 2,
      "skipped": 0,
      "ms": 89136
-    }
-   }
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-04T02:19:58.076Z",
-   "hosts": {
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 149
-    },
-    "app.getopencourt.com": {
-     "requests": 298,
-     "ok": 298,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 62467
-    },
-    "sweatpals.com": {
-     "requests": 4,
-     "ok": 4,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1281
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 868
-    },
-    "www.austinvelocity.com": {
-     "requests": 2,
-     "ok": 2,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1430
-    },
-    "reclub.co": {
-     "requests": 53,
-     "ok": 53,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 74021
-    },
-    "apps.daysmartrecreation.com": {
-     "requests": 14,
-     "ok": 14,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 4725
-    },
-    "www.austintexas.gov": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 376
-    },
-    "parks.georgetown.org": {
-     "requests": 1,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 26
-    },
-    "sportsgardendfw.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 111
-    },
-    "www.forosportsclub.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 219
-    },
-    "www.active.com": {
-     "requests": 17,
-     "ok": 17,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 4160
-    },
-    "geocoding.geo.census.gov": {
-     "requests": 1,
-     "ok": 0,
-     "strikes": 1,
-     "failed": 0,
-     "skipped": 1,
-     "ms": 30001
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-03T22:29:27.313Z",
-   "hosts": {
-    "geocoding.geo.census.gov": {
-     "requests": 3,
-     "ok": 3,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 295
-    }
-   }
-  },
-  {
-   "job": "events",
-   "at": "2026-12-03T22:29:23.349Z",
-   "hosts": {
-    "allevents.in": {
-     "requests": 160,
-     "ok": 158,
-     "strikes": 0,
-     "failed": 2,
-     "skipped": 5,
-     "ms": 45425
-    },
-    "www.austintexas.org": {
-     "requests": 2,
-     "ok": 2,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 452
-    },
-    "events.visitplano.com": {
-     "requests": 3,
-     "ok": 3,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 3431
-    },
-    "www.fortworth.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 142
-    },
-    "graph.facebook.com": {
-     "requests": 78,
-     "ok": 77,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 86682
     }
    }
   }

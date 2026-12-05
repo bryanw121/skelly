@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-05T02:05:01.577Z",
+  "generatedAt": "2026-12-05T02:13:41.720Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -77,7 +77,7 @@
       "signup_label": "Venue details",
       "note": "Three indoor courts. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -519,7 +519,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -1332,7 +1332,7 @@
       "signup_label": "Venue details",
       "note": "Four multi-purpose indoor courts. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -1361,7 +1361,7 @@
       "signup_label": "Venue details",
       "note": "Three pickleball courts on one multi-purpose indoor court. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -1390,7 +1390,7 @@
       "signup_label": "Venue details",
       "note": "Two pickleball courts in the multi-purpose gym. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -3266,7 +3266,7 @@
       "signup_label": "Venue details",
       "note": "Three pickleball courts on one multi-purpose indoor court. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -3658,7 +3658,7 @@
       "signup_label": "Book a session",
       "note": "Self-called, no referees. Updates post on Instagram @austinvelocityadults.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -4378,7 +4378,7 @@
       "signup_label": "Venue details",
       "note": "Three indoor courts. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -4688,7 +4688,7 @@
       "signup_label": "Venue details",
       "note": "Three pickleball courts in the multi-purpose gym. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -5608,7 +5608,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -5719,7 +5719,7 @@
       "signup_label": "Venue details",
       "note": "Two pickleball courts in the multi-purpose gym. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -5727,6 +5727,35 @@
         "reviewBy": "2026-12-31"
       },
       "venue_id": "austin-montopolis-rec",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "pickleball-austin-parque-zaragoza-rec-0-2026-12-07",
+      "session_id": "pickleball-austin-parque-zaragoza-rec-0-2026-12-07",
+      "source_id": "austin-city-pickleball",
+      "sport": "pickleball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "title": "Parque Zaragoza Recreation Center · Pickleball open play",
+      "venue": "Parque Zaragoza Recreation Center",
+      "city": "Austin",
+      "level": null,
+      "price": "Price not published — confirm with venue",
+      "starts_at": "2026-12-08T00:00:00.000Z",
+      "ends_at": "2026-12-08T02:30:00.000Z",
+      "signup_url": "https://www.austintexas.gov/parks/programs/pickleball",
+      "signup_label": "Venue details",
+      "note": "Three indoor courts; nets, paddles and balls to check out at the front desk. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
+      "canceled": false,
+      "verified_at": "2026-12-04",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "scheduleBasis": "published_recurring_hours",
+        "reviewBy": "2026-12-31"
+      },
+      "venue_id": null,
       "status": "scheduled",
       "previous_starts_at": null
     },
@@ -5748,7 +5777,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -6743,7 +6772,7 @@
       "signup_label": "Venue details",
       "note": "Three pickleball courts on one multi-purpose indoor court. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -6829,7 +6858,7 @@
       "signup_label": "Venue details",
       "note": "Four multi-purpose indoor courts. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -7274,7 +7303,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -7301,7 +7330,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -7384,7 +7413,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -7526,6 +7555,35 @@
         "type": "Open play"
       },
       "venue_id": "austin-picklehaus",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "pickleball-austin-south-austin-rec-0-2026-12-08",
+      "session_id": "pickleball-austin-south-austin-rec-0-2026-12-08",
+      "source_id": "austin-city-pickleball",
+      "sport": "pickleball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "title": "South Austin Recreation Center · Pickleball open play",
+      "venue": "South Austin Recreation Center",
+      "city": "Austin",
+      "level": null,
+      "price": "Price not published — confirm with venue",
+      "starts_at": "2026-12-09T01:00:00.000Z",
+      "ends_at": "2026-12-09T03:00:00.000Z",
+      "signup_url": "https://www.austintexas.gov/parks/programs/pickleball",
+      "signup_label": "Venue details",
+      "note": "All-ages open play; one multi-purpose court striped for four pickleball courts. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
+      "canceled": false,
+      "verified_at": "2026-12-04",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "scheduleBasis": "published_recurring_hours",
+        "reviewBy": "2026-12-31"
+      },
+      "venue_id": null,
       "status": "scheduled",
       "previous_starts_at": null
     },
@@ -8023,7 +8081,7 @@
       "signup_label": "Venue details",
       "note": "Three pickleball courts in the multi-purpose gym. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -8496,7 +8554,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -8687,7 +8745,7 @@
       "signup_label": "Venue details",
       "note": "Three indoor courts. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -8716,7 +8774,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -9365,6 +9423,35 @@
       "previous_starts_at": null
     },
     {
+      "id": "pickleball-austin-gus-garcia-rec-1-2026-12-10",
+      "session_id": "pickleball-austin-gus-garcia-rec-1-2026-12-10",
+      "source_id": "austin-city-pickleball",
+      "sport": "pickleball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "title": "Gus Garcia Recreation Center · Pickleball open play",
+      "venue": "Gus Garcia Recreation Center",
+      "city": "Austin",
+      "level": null,
+      "price": "Price not published — confirm with venue",
+      "starts_at": "2026-12-10T17:00:00.000Z",
+      "ends_at": "2026-12-10T19:00:00.000Z",
+      "signup_url": "https://www.austintexas.gov/parks/locations/gustavo-gus-l-garcia-recreation-center",
+      "signup_label": "Venue details",
+      "note": "Three pickleball courts on one multi-purpose indoor court. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
+      "canceled": false,
+      "verified_at": "2026-12-04",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "scheduleBasis": "published_recurring_hours",
+        "reviewBy": "2026-12-31"
+      },
+      "venue_id": "austin-gus-garcia-rec",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
       "id": "openplay-eastside-paddle-club-01a23e43-7c34-7ff1-bc4f-af08c2873ca2",
       "session_id": "openplay-eastside-paddle-club-01a23e43-7c34-7ff1-bc4f-af08c2873ca2",
       "source_id": "austin-club-openplay",
@@ -9418,6 +9505,35 @@
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "pickleball-austin-dittmar-rec-0-2026-12-10",
+      "session_id": "pickleball-austin-dittmar-rec-0-2026-12-10",
+      "source_id": "austin-city-pickleball",
+      "sport": "pickleball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "title": "Dittmar Recreation Center · Pickleball open play",
+      "venue": "Dittmar Recreation Center",
+      "city": "Austin",
+      "level": null,
+      "price": "Price not published — confirm with venue",
+      "starts_at": "2026-12-10T18:00:00.000Z",
+      "ends_at": "2026-12-10T21:00:00.000Z",
+      "signup_url": "https://www.austintexas.gov/parks/locations/dittmar-recreation-center",
+      "signup_label": "Venue details",
+      "note": "Four multi-purpose indoor courts. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
+      "canceled": false,
+      "verified_at": "2026-12-04",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "scheduleBasis": "published_recurring_hours",
+        "reviewBy": "2026-12-31"
+      },
+      "venue_id": "austin-dittmar-rec",
       "status": "scheduled",
       "previous_starts_at": null
     },
@@ -9757,6 +9873,64 @@
       "previous_starts_at": null
     },
     {
+      "id": "pickleball-austin-alamo-rec-0-2026-12-10",
+      "session_id": "pickleball-austin-alamo-rec-0-2026-12-10",
+      "source_id": "austin-city-pickleball",
+      "sport": "pickleball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "title": "Alamo Recreation Center · Pickleball open play",
+      "venue": "Alamo Recreation Center",
+      "city": "Austin",
+      "level": null,
+      "price": "Price not published — confirm with venue",
+      "starts_at": "2026-12-10T22:00:00.000Z",
+      "ends_at": "2026-12-11T02:00:00.000Z",
+      "signup_url": "https://www.austintexas.gov/parks/alamo-recreation-center",
+      "signup_label": "Venue details",
+      "note": "Covered outdoor pavilion with temporary court markers. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
+      "canceled": false,
+      "verified_at": "2026-12-04",
+      "attributes": {
+        "surface": "outdoor",
+        "type": "Open play",
+        "scheduleBasis": "published_recurring_hours",
+        "reviewBy": "2026-12-31"
+      },
+      "venue_id": "austin-alamo-rec",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "pickleball-austin-dottie-jordan-rec-0-2026-12-10",
+      "session_id": "pickleball-austin-dottie-jordan-rec-0-2026-12-10",
+      "source_id": "austin-city-pickleball",
+      "sport": "pickleball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "title": "Dottie Jordan Recreation Center · Pickleball open play",
+      "venue": "Dottie Jordan Recreation Center",
+      "city": "Austin",
+      "level": null,
+      "price": "Price not published — confirm with venue",
+      "starts_at": "2026-12-10T22:00:00.000Z",
+      "ends_at": "2026-12-11T01:00:00.000Z",
+      "signup_url": "https://www.austintexas.gov/parks/dottie-jordan-recreation-center",
+      "signup_label": "Venue details",
+      "note": "Outdoor tennis courts. Equipment checkout ends at 6pm, before play ends. City-published recurring hours, not a live reservation. Confirm changes and access before going. Holiday dates are withheld pending venue confirmation.",
+      "canceled": false,
+      "verified_at": "2026-12-04",
+      "attributes": {
+        "surface": "outdoor",
+        "type": "Open play",
+        "scheduleBasis": "published_recurring_hours",
+        "reviewBy": "2026-12-31"
+      },
+      "venue_id": "austin-dottie-jordan-rec",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
       "id": "opencourt-09a3dce1-8019-4978-a347-8e9e8ab81248",
       "session_id": "opencourt-09a3dce1-8019-4978-a347-8e9e8ab81248",
       "source_id": "austin-picklehaus",
@@ -9828,7 +10002,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -9966,7 +10140,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -11184,7 +11358,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -12430,7 +12604,7 @@
       "signup_label": "Book a session",
       "note": "Self-called, no referees. Updates post on Instagram @austinvelocityadults.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
@@ -12996,7 +13170,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -13052,7 +13226,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -13475,7 +13649,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -13502,7 +13676,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -13529,7 +13703,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -13983,7 +14157,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -14037,7 +14211,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -14576,7 +14750,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -14603,7 +14777,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -15111,7 +15285,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -15472,7 +15646,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -15499,7 +15673,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -15607,7 +15781,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -15634,7 +15808,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -15661,7 +15835,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -15769,7 +15943,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -15823,7 +15997,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -15931,7 +16105,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -15958,7 +16132,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -16093,7 +16267,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -16336,7 +16510,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -16363,7 +16537,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -16471,7 +16645,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -16498,7 +16672,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -16606,7 +16780,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -16660,7 +16834,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -16768,7 +16942,7 @@
       "signup_label": "Details on ACTIVE",
       "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -16795,7 +16969,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"
@@ -16930,7 +17104,7 @@
       "signup_label": "Drop in · court calendar",
       "note": "First come, first served; courts not guaranteed. Check the court calendar before you go.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-04",
       "attributes": {
         "surface": "sand",
         "type": "Open play"

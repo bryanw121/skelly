@@ -188,7 +188,7 @@
         1,
         1,
         1,
-        1,
+        2,
         2,
         2,
         2,
@@ -899,7 +899,6 @@
     "austin-city-pickleball": {
       "counts": [
         8,
-        8,
         6,
         6,
         6,
@@ -907,9 +906,10 @@
         3,
         0,
         16,
-        16
+        16,
+        18
       ],
-      "sessions": 16,
+      "sessions": 18,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -922,10 +922,10 @@
         "spotsLeft": 0,
         "signup": 1
       },
-      "contentHash": "d629c9306111f449"
+      "contentHash": "9c5b633e32c4c461"
     },
     "georgetown-pickleball": {
-      "failStreak": 729
+      "failStreak": 730
     },
     "dallas-reclub": {
       "counts": [
@@ -992,13 +992,13 @@
     "dfw-city-active": {
       "counts": [
         5,
-        5,
         4,
         4,
         3,
         2,
         2,
         0,
+        5,
         5,
         5
       ],
@@ -1019,12 +1019,12 @@
     "dfw-city-active-pickleball": {
       "counts": [
         7,
-        7,
         6,
         4,
         4,
         3,
         1,
+        0,
         0,
         0,
         0
@@ -1278,6 +1278,9 @@
   },
   "manual": {},
   "reported": [
+    "austin-city-pickleball:content:9c5b633e32c4c461",
+    "austin-city-pickleball:warning:venue \"Parque Zaragoza Recreation Center\" isn't in its region's venues.json",
+    "austin-city-pickleball:warning:venue \"South Austin Recreation Center\" isn't in its region's venues.json",
     "dallas-reclub:warning:No upcoming Reclub meets on any club page",
     "dfw-city-active-pickleball:count",
     "foro:warning:FORO lists open play as \"coming soon\": no volleyball open play to show until it returns.",
@@ -1295,6 +1298,8 @@
     "manual:beecave-on-ice-tue:changed:2026-11-24",
     "manual:beecave-on-ice-tue:stale:2026-10-26",
     "manual:four-seasons-ice-rodeo:changed:2026-12-02",
+    "manual:long-center-ice-weekdays:changed:2026-12-04",
+    "manual:long-center-ice-weekends:changed:2026-12-04",
     "seattle-reclub:warning:No upcoming Reclub meets on any club page"
   ]
 }

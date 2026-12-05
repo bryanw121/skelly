@@ -4,7 +4,7 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 
 ## Austin, TX
 
-27 venues with sessions: 24 read directly or bookable, 3 second-hand only.
+31 venues with sessions: 28 read directly or bookable, 3 second-hand only.
 
 | Venue | City | Sport | Sessions | Seen via | Pin |
 |---|---|---|---|---|---|
