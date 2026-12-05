@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T02:13:44.360Z",
+ "generatedAt": "2026-12-05T10:50:12.843Z",
  "regions": [
   {
    "id": "austin",
@@ -30,22 +30,10 @@
      "lead": true
     },
     {
-     "venue": "St. Francis School",
-     "city": "Austin",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "reclub"
-     ],
-     "lead": true
-    },
-    {
      "venue": "Austin PickleHaus",
      "city": "Pflugerville",
      "sport": "pickleball",
-     "sessions": 101,
+     "sessions": 103,
      "pinned": true,
      "booking": true,
      "via": [
@@ -57,7 +45,7 @@
      "venue": "Pickle Pit Stop",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 80,
+     "sessions": 85,
      "pinned": true,
      "booking": true,
      "via": [
@@ -69,7 +57,7 @@
      "venue": "Austin Pickle Ranch",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 79,
+     "sessions": 84,
      "pinned": true,
      "booking": true,
      "via": [
@@ -93,11 +81,25 @@
      "venue": "Chaparral Ice",
      "city": "N. Austin (Northcross)",
      "sport": "ice_skating",
-     "sessions": 32,
+     "sessions": 31,
      "pinned": true,
      "booking": false,
      "via": [
       "chaparral-ice"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Volleyworld (Pflugerville)",
+     "city": "Pflugerville",
+     "sport": "volleyball",
+     "sessions": 15,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "manual",
+      "reclub",
+      "volleyworld"
      ],
      "lead": false
     },
@@ -117,24 +119,10 @@
      "venue": "Volleyworld (Georgetown)",
      "city": "Georgetown",
      "sport": "volleyball",
-     "sessions": 14,
+     "sessions": 13,
      "pinned": true,
      "booking": false,
      "via": [
-      "volleyworld"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Volleyworld (Pflugerville)",
-     "city": "Pflugerville",
-     "sport": "volleyball",
-     "sessions": 12,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "manual",
-      "reclub",
       "volleyworld"
      ],
      "lead": false
@@ -201,18 +189,6 @@
      "lead": false
     },
     {
-     "venue": "George Morales Dove Springs Recreation Center",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 3,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "austin-city-pickleball"
-     ],
-     "lead": false
-    },
-    {
      "venue": "Austin Sports Center - Central",
      "city": "Austin",
      "sport": "volleyball",
@@ -221,6 +197,18 @@
      "booking": false,
      "via": [
       "volleyball-austin"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "George Morales Dove Springs Recreation Center",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 2,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "austin-city-pickleball"
      ],
      "lead": false
     },
@@ -399,18 +387,6 @@
      "lead": true
     },
     {
-     "venue": "Sports Garden DFW",
-     "city": "Coppell",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "dallas-meetup"
-     ],
-     "lead": true
-    },
-    {
      "venue": "The Sports Garden",
      "city": "Coppell",
      "sport": "volleyball",
@@ -489,43 +465,7 @@
      "lead": true
     },
     {
-     "venue": "Emancipation Park",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 2,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
-     "venue": "Houston Stars",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 2,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
      "venue": "Katy Sports Center",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 2,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
-     "venue": "T4 Court Rentals",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 2,
@@ -549,19 +489,7 @@
      "lead": true
     },
     {
-     "venue": "Third Coast Volleyball Club",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 2,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
-     "venue": "Ark Sports Center",
+     "venue": "Blastros",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,
@@ -573,7 +501,19 @@
      "lead": true
     },
     {
-     "venue": "Blastros",
+     "venue": "Emancipation Park",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
+     "venue": "Houston Stars",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,
@@ -597,7 +537,31 @@
      "lead": true
     },
     {
+     "venue": "T4 Court Rentals",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
      "venue": "The Zone",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
+     "venue": "Third Coast Volleyball Club",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,

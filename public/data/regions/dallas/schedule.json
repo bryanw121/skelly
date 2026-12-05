@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T02:13:41.720Z",
+  "generatedAt": "2026-12-05T10:42:47.483Z",
   "region": {
     "id": "dallas",
     "name": "Dallas–Fort Worth, TX",
@@ -27,7 +27,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-05T01:59:11.506Z",
+      "checkedAt": "2026-12-05T10:37:45.125Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -112,8 +112,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-04T23:07:18.807Z",
-      "count": 11
+      "checkedAt": "2026-12-05T10:37:51.165Z",
+      "count": 10
     }
   ],
   "sessions": [
@@ -398,32 +398,6 @@
       "status": "scheduled"
     },
     {
-      "id": "meetup-dfwvb-event_316813552-2026-12-04",
-      "date": "2026-12-04",
-      "start": "18:30",
-      "end": "21:30",
-      "title": "Friday - Sand Volleyball (North Location)",
-      "venue": "Sports Garden DFW",
-      "city": "Coppell",
-      "surface": "sand",
-      "type": "Open play",
-      "level": "All levels",
-      "price": null,
-      "note": "Hosted by DFW Volleyball (Dallas Region).",
-      "signup": {
-        "url": "https://www.meetup.com/dfwvolleyballdallas/events/316813552/",
-        "label": "Details and RSVP"
-      },
-      "source": "https://www.meetup.com/dfwvolleyballdallas/events/316813552/",
-      "sourceId": "dallas-meetup",
-      "sport": "volleyball",
-      "region": "dallas",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
-      "venueId": "sports-garden",
-      "status": "scheduled"
-    },
-    {
       "id": "meetup-ntav-event_317476904-2026-12-07",
       "date": "2026-12-07",
       "start": "20:00",
@@ -445,7 +419,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
+      "verifiedAt": "2026-12-05",
       "venueId": "src-usspt",
       "status": "scheduled"
     },
@@ -471,7 +445,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
+      "verifiedAt": "2026-12-05",
       "venueId": "src-usspt",
       "status": "scheduled"
     },
@@ -497,7 +471,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
+      "verifiedAt": "2026-12-05",
       "venueId": "src-usspt",
       "status": "scheduled"
     },
@@ -523,7 +497,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
+      "verifiedAt": "2026-12-05",
       "venueId": "src-usspt",
       "status": "scheduled"
     },
@@ -549,7 +523,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
+      "verifiedAt": "2026-12-05",
       "venueId": "src-usspt",
       "status": "scheduled"
     },
@@ -575,7 +549,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
+      "verifiedAt": "2026-12-05",
       "venueId": "src-usspt",
       "status": "scheduled"
     },
@@ -601,7 +575,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
+      "verifiedAt": "2026-12-05",
       "venueId": "src-usspt",
       "status": "scheduled"
     },
@@ -627,7 +601,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
+      "verifiedAt": "2026-12-05",
       "venueId": "src-usspt",
       "status": "scheduled"
     },
@@ -653,7 +627,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
+      "verifiedAt": "2026-12-05",
       "venueId": "src-usspt",
       "status": "scheduled"
     },
@@ -679,7 +653,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
+      "verifiedAt": "2026-12-05",
       "venueId": "src-usspt",
       "status": "scheduled"
     }
@@ -1141,6 +1115,15 @@
       "region": "dallas"
     },
     {
+      "id": "src-usspt",
+      "name": "USSPT",
+      "city": "Lewisville",
+      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
+      "lat": 33.06454,
+      "lng": -97.005745,
+      "region": "dallas"
+    },
+    {
       "id": "src-greenbriar-community-center",
       "name": "Greenbriar Community Center",
       "city": "Fort Worth",
@@ -1156,15 +1139,6 @@
       "address": "6300 Welch Avenue, Fort Worth, TX, 76133",
       "lat": 32.6548,
       "lng": -97.38199,
-      "region": "dallas"
-    },
-    {
-      "id": "src-usspt",
-      "name": "USSPT",
-      "city": "Lewisville",
-      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
-      "lat": 33.06454,
-      "lng": -97.005745,
       "region": "dallas"
     }
   ]

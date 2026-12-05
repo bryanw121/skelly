@@ -5,11 +5,9 @@
   "outputDirectory": "dist",
   "git": {
     "deploymentEnabled": {
+      "**": false,
       "data": false,
-      "autofix/**": false,
-      "discover-state": false,
-      "probe/**": false,
-      "rm-*": false
+      "main": true
     }
   },
   "functions": {
