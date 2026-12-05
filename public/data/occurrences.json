@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-04T23:24:40.092Z",
+  "generatedAt": "2026-12-05T00:09:37.687Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -587,6 +587,34 @@
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "reclub-9HYZWS",
+      "session_id": "reclub-9HYZWS",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "Friday Open Play",
+      "venue": "Third Coast Volleyball Club",
+      "city": "Houston",
+      "level": "All levels",
+      "price": "$10",
+      "starts_at": "2026-12-04T23:00:00.000Z",
+      "ends_at": "2026-12-05T06:00:00.000Z",
+      "signup_url": "https://reclub.co/m/9HYZWS",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Third Coast, every Friday.",
+      "canceled": false,
+      "verified_at": "2026-12-04",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 10
+      },
+      "venue_id": "src-third-coast-volleyball-club",
       "status": "scheduled",
       "previous_starts_at": null
     },
@@ -10002,6 +10030,34 @@
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-eastside-paddle",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "reclub-5Z327P",
+      "session_id": "reclub-5Z327P",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "YMCA Open Gym-1 court",
+      "venue": "Tellepsen Family Downtown YMCA",
+      "city": "Houston",
+      "level": "All levels",
+      "price": null,
+      "starts_at": "2026-12-11T00:00:00.000Z",
+      "ends_at": "2026-12-11T02:30:00.000Z",
+      "signup_url": "https://reclub.co/m/5Z327P",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Houston Vball, every Thursday.",
+      "canceled": false,
+      "verified_at": "2026-12-04",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 10
+      },
+      "venue_id": "src-tellepsen-family-downtown-ymca",
       "status": "scheduled",
       "previous_starts_at": null
     },

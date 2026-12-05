@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T23:24:40.092Z",
+  "generatedAt": "2026-12-05T00:09:37.687Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -79,8 +79,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-04T23:07:27.088Z",
-      "count": 23
+      "checkedAt": "2026-12-05T00:03:53.113Z",
+      "count": 25
     },
     {
       "id": "houston-city-active",
@@ -105,7 +105,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-04T23:07:27.274Z",
+      "checkedAt": "2026-12-05T00:03:56.934Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -213,6 +213,33 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/WQ45RH",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "src-tellepsen-family-downtown-ymca",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-5Z327P",
+      "date": "2026-12-10",
+      "start": "18:00",
+      "end": "20:30",
+      "title": "YMCA Open Gym-1 court",
+      "venue": "Tellepsen Family Downtown YMCA",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by Houston Vball, every Thursday.",
+      "capacity": 10,
+      "signup": {
+        "url": "https://reclub.co/m/5Z327P",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/5Z327P",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
@@ -701,6 +728,33 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/8PSJSP",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "src-third-coast-volleyball-club",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-9HYZWS",
+      "date": "2026-12-04",
+      "start": "17:00",
+      "end": "24:00",
+      "title": "Friday Open Play",
+      "venue": "Third Coast Volleyball Club",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Third Coast, every Friday.",
+      "capacity": 10,
+      "signup": {
+        "url": "https://reclub.co/m/9HYZWS",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/9HYZWS",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",

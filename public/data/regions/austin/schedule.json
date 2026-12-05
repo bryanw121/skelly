@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T23:24:40.092Z",
+  "generatedAt": "2026-12-05T00:09:37.687Z",
   "region": {
     "id": "austin",
     "name": "Austin, TX",
@@ -17,7 +17,7 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-12-04T23:07:07.374Z",
+      "checkedAt": "2026-12-05T00:03:43.169Z",
       "count": 242
     },
     {
@@ -30,7 +30,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-12-04T23:07:07.376Z",
+      "checkedAt": "2026-12-05T00:03:43.170Z",
       "count": 101
     },
     {
@@ -43,7 +43,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-12-04T23:07:07.412Z",
+      "checkedAt": "2026-12-05T00:03:43.170Z",
       "count": 0
     },
     {
@@ -56,7 +56,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-12-04T23:07:07.412Z",
+      "checkedAt": "2026-12-05T00:03:43.170Z",
       "count": 22
     },
     {
@@ -109,7 +109,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-04T23:07:07.414Z",
+      "checkedAt": "2026-12-05T00:03:43.171Z",
       "count": 5
     },
     {
@@ -136,7 +136,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-04T23:07:08.424Z",
+      "checkedAt": "2026-12-05T00:03:43.171Z",
       "count": 3
     },
     {
@@ -206,7 +206,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-12-04T23:07:10.873Z",
+      "checkedAt": "2026-12-05T00:03:43.477Z",
       "count": 32
     },
     {
@@ -219,7 +219,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-12-04T23:07:14.093Z",
+      "checkedAt": "2026-12-05T00:03:45.993Z",
       "count": 14
     },
     {
@@ -245,7 +245,7 @@
       "kind": "City parks schedule",
       "site": "https://parks.georgetown.org/?p=18244",
       "ok": false,
-      "checkedAt": "2026-12-04T23:24:39.774Z",
+      "checkedAt": "2026-12-05T00:03:48.230Z",
       "failingSince": "2026-11-15T16:13:18.374Z",
       "error": "fetch failed",
       "kept": 0
@@ -6780,58 +6780,6 @@
       "status": "scheduled"
     },
     {
-      "id": "opencourt-71c4197c-fa93-4a4c-8756-5b6b98229e84",
-      "date": "2026-12-04",
-      "start": "16:00",
-      "end": "18:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 1 · Beginner",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "0–2.49 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/71c4197c-fa93-4a4c-8756-5b6b98229e84",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/71c4197c-fa93-4a4c-8756-5b6b98229e84",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-e5fd71cf-7eef-453a-956b-563be9a62ed4",
-      "date": "2026-12-04",
-      "start": "16:00",
-      "end": "18:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Gated 3.6+ Open Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "3.6–6 required",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e5fd71cf-7eef-453a-956b-563be9a62ed4",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e5fd71cf-7eef-453a-956b-563be9a62ed4",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
       "id": "opencourt-9cbda449-7cb4-4a4b-9a15-1aa9c47ebea3",
       "date": "2026-12-04",
       "start": "18:00",
@@ -7039,6 +6987,58 @@
       "status": "scheduled"
     },
     {
+      "id": "opencourt-5bcd2523-5df1-4010-9b75-042edf87d6b7",
+      "date": "2026-12-06",
+      "start": "12:00",
+      "end": "15:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · DUPR Trooper Round Robin – Intermediate (2.5–3.2)",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "2.8–3.5 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/5bcd2523-5df1-4010-9b75-042edf87d6b7",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/5bcd2523-5df1-4010-9b75-042edf87d6b7",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-e56aac62-5c44-4fc2-8578-7be1128fe0d2",
+      "date": "2026-12-06",
+      "start": "12:00",
+      "end": "15:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 2 · Intermediate",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$8 / person (nonmember)",
+      "level": "2.5–3.59 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e56aac62-5c44-4fc2-8578-7be1128fe0d2",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e56aac62-5c44-4fc2-8578-7be1128fe0d2",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
       "id": "opencourt-b7d8f138-64b5-4551-891a-8764b4857b16",
       "date": "2026-12-04",
       "start": "10:00",
@@ -7116,6 +7116,58 @@
       "status": "scheduled"
     },
     {
+      "id": "opencourt-71c4197c-fa93-4a4c-8756-5b6b98229e84",
+      "date": "2026-12-04",
+      "start": "16:00",
+      "end": "18:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 1 · Beginner",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "0–2.49 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/71c4197c-fa93-4a4c-8756-5b6b98229e84",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/71c4197c-fa93-4a4c-8756-5b6b98229e84",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-e5fd71cf-7eef-453a-956b-563be9a62ed4",
+      "date": "2026-12-04",
+      "start": "16:00",
+      "end": "18:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Gated 3.6+ Open Play",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "3.6–6 required",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e5fd71cf-7eef-453a-956b-563be9a62ed4",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e5fd71cf-7eef-453a-956b-563be9a62ed4",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
       "id": "opencourt-9dfb9056-be17-46a8-9c42-2f117589b548",
       "date": "2026-12-06",
       "start": "18:00",
@@ -7158,32 +7210,6 @@
       "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/06f61e35-8d52-43c0-9d0e-76a89b283190",
       "signup": {
         "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/06f61e35-8d52-43c0-9d0e-76a89b283190",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-5bcd2523-5df1-4010-9b75-042edf87d6b7",
-      "date": "2026-12-06",
-      "start": "12:00",
-      "end": "15:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · DUPR Trooper Round Robin – Intermediate (2.5–3.2)",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "2.8–3.5 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/5bcd2523-5df1-4010-9b75-042edf87d6b7",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/5bcd2523-5df1-4010-9b75-042edf87d6b7",
         "label": "View event & book"
       },
       "sourceId": "austin-picklehaus",
@@ -7262,32 +7288,6 @@
       "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/8e3ccf07-16f4-4e85-9eeb-2c3514213067",
       "signup": {
         "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/8e3ccf07-16f4-4e85-9eeb-2c3514213067",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-04",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-e56aac62-5c44-4fc2-8578-7be1128fe0d2",
-      "date": "2026-12-06",
-      "start": "12:00",
-      "end": "15:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 2 · Intermediate",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$8 / person (nonmember)",
-      "level": "2.5–3.59 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e56aac62-5c44-4fc2-8578-7be1128fe0d2",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e56aac62-5c44-4fc2-8578-7be1128fe0d2",
         "label": "View event & book"
       },
       "sourceId": "austin-picklehaus",
