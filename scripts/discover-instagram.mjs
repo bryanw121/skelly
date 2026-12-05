@@ -3,15 +3,16 @@
 // Instagram organizers" workflow runs it:
 //   node scripts/discover-instagram.mjs --plan                  write discover-ig-queries.json (one list per region)
 //   node scripts/discover-instagram.mjs --results <file.json>   { query: [urls] } -> read new handles, add the good ones
-// With BRAVE_SEARCH_API_KEY set, plain `node scripts/discover-instagram.mjs` searches itself.
+// With BRAVE_SEARCH_API_KEY set, plain `node scripts/discover-instagram.mjs` searches itself; with
+// neither, it still runs Instagram's own hashtag search (#seattlematcha...) when the token allows it.
 // State (handles tried, when) is discover-ig-state.json, kept on the discover-state branch.
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { get } from '../lib/http.js';
 import { repoPath } from '../lib/paths.js';
 import { loadRegions } from '../lib/regions.js';
 import { today as todayIn } from '../lib/time.js';
-import { readInstagram } from '../lib/instagram.js';
-import { regionQueries, runDiscovery } from '../lib/ig-discover.js';
+import { readInstagram, usagePct, USAGE_STOP_PCT } from '../lib/instagram.js';
+import { regionQueries, runDiscovery, pickHashtags, hashtagMentions } from '../lib/ig-discover.js';
 import { braveSearch } from './discover-reclub.mjs';
 
 const STATE = repoPath('discover-ig-state.json');
@@ -22,11 +23,22 @@ const plan = () => regions.map((r) => ({ region: r.id, queries: regionQueries(r)
 
 async function run(urlsByQuery) {
   const cfg = JSON.parse(readFileSync(CONFIG, 'utf8'));
+  const state = readJson(STATE, { tried: {} });
+  const today = todayIn(new Date());
+  const token = process.env.IG_ACCESS_TOKEN, igUserId = process.env.IG_USER_ID || cfg.igUserId;
+  // Instagram's own search first: the organizers mentioned in each tag's top posts.
+  const recheck = (state.hashtags?.checkedAt ?? '').slice(0, 7) < today.slice(0, 7);
+  const tags = token && (state.hashtags?.enabled !== false || recheck)
+    ? pickHashtags(regions, state.hashtags?.used ?? {}) : [];
+  const h = token && tags.length ? await hashtagMentions(tags, { get, igUserId, token, usagePct, stopPct: USAGE_STOP_PCT }) : { enabled: null, found: [], used: [], error: token ? null : 'no Instagram token: hashtag search skipped' };
   const out = await runDiscovery({
-    urlsByQuery, regions, text: readFileSync(CONFIG, 'utf8'), state: readJson(STATE, { tried: {} }), today: todayIn(new Date()),
-    read: (region, city, handles) => (!process.env.IG_ACCESS_TOKEN ? Promise.reject(new Error('IG_ACCESS_TOKEN is not set')) : readInstagram({ region, city, accounts: handles.map((handle) => ({ handle })) },
-      { get, today: todayIn(new Date()), igUserId: process.env.IG_USER_ID || cfg.igUserId, token: process.env.IG_ACCESS_TOKEN })),
+    urlsByQuery, regions, text: readFileSync(CONFIG, 'utf8'), state, today, hashtagFound: h.found,
+    read: (region, city, handles) => (!token ? Promise.reject(new Error('IG_ACCESS_TOKEN is not set')) : readInstagram({ region, city, accounts: handles.map((handle) => ({ handle })) },
+      { get, today, igUserId, token })),
   });
+  out.lines.splice(1, 0, `Hashtags: ${h.used.length} searched, ${h.found.reduce((n, f) => n + f.handles.length, 0)} accounts mentioned${h.error ? ` (${h.error})` : ''}.`);
+  // Not enabled for the app: asked again once a month, not every week.
+  out.state.hashtags = { enabled: h.enabled ?? state.hashtags?.enabled, checkedAt: today, used: { ...(state.hashtags?.used ?? {}), ...Object.fromEntries(h.used.map((t) => [t, today])) } };
   writeFileSync(CONFIG, out.text);
   writeFileSync(STATE, `${JSON.stringify(out.state, null, 1)}\n`);
   writeFileSync(repoPath('discover-ig-added.json'), `${JSON.stringify(out.adds)}\n`);
@@ -52,5 +64,6 @@ if (flag === '--plan') {
   for (const q of plan().flatMap((p) => p.queries)) urls[q] = await braveSearch(q, { key: process.env.BRAVE_SEARCH_API_KEY }).catch(() => []);
   await run(urls);
 } else {
-  console.log('::notice::No BRAVE_SEARCH_API_KEY and no --results file: nothing to search with.');
+  console.log('::notice::No BRAVE_SEARCH_API_KEY and no --results file: Instagram hashtags only.');
+  await run({});
 }

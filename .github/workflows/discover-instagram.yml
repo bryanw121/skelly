@@ -2,7 +2,8 @@ name: Discover Instagram organizers
 # Weekly: for every region, web searches built from its name and towns list instagram.com
 # links (from search results and the pages they lead to); each new handle is read once through Meta's Business Discovery, and accounts that
 # answer with upcoming events join config/instagram.json under that region (lib/ig-discover.js).
-# A new city needs nothing here. Search comes from BRAVE_SEARCH_API_KEY, else Claude (WebSearch
+# Instagram's own hashtag search (#seattlematcha, from Events' tags) runs too, when the app
+# has Public Content Access. A new city or a new Events tag needs nothing here. Search comes from BRAVE_SEARCH_API_KEY, else Claude (WebSearch
 # only, writing URLs to a file the script filters); the script decides what is added.
 on:
   schedule:
@@ -58,7 +59,7 @@ jobs:
             --max-turns 60
             --allowedTools "Read,Write,WebSearch,WebFetch"
       - name: Read the new accounts
-        if: steps.search.outputs.via != 'none'
+        # With no web search, Instagram's own hashtag search still runs.
         env:
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -71,7 +72,6 @@ jobs:
             node scripts/discover-instagram.mjs
           fi
       - name: Add them straight to main
-        if: steps.search.outputs.via != 'none'
         run: |
           git config user.name "volley-atx-bot"
           git config user.email "volley-atx-bot@users.noreply.github.com"
@@ -82,5 +82,4 @@ jobs:
           fi
       # After the push: a failed push fails this step, so the handles are tried again next time.
       - name: Save discovery state
-        if: steps.search.outputs.via != 'none'
         run: scripts/state-branch.sh push discover-state discover-ig-state.json "Instagram discovery state $(date -u +%F)"
