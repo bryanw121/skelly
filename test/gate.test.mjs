@@ -199,3 +199,19 @@ test('/v1 end to end: token, events by city and day in pages, sessions, limits, 
   assert.equal((await call(handler, '/v1/nope')).status, 404);
   assert.equal((await call(handler, '/v1/events?city=austin', { authorization: 'Bearer junk' })).status, 401);
 });
+
+test('the live check: passes on a working gate, names what fails', async () => {
+  const { checkGate } = await import('../lib/gate-check.js');
+  const db = await freshDb();
+  const handler = createHandler({ db, env: { GATE_SECRET: 'test-secret' }, now: () => new Date(NOW), regions: [{ id: 'austin', timezone: 'America/Chicago' }], log: () => {} });
+  const server = createServer((req, res) => { req.headers['x-real-ip'] ??= '192.0.2.10'; handler(req, res); });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const ok = await checkGate(base);
+    assert.deepEqual(ok.filter((r) => !r.ok), [], JSON.stringify(ok));
+  } finally { server.close(); }
+  const broken = await checkGate('https://x.test', { fetch: async () => new Response('nope', { status: 500 }), burst: 2 });
+  assert.ok(broken.every((r) => !r.ok));
+  assert.match(broken.at(-1).detail, /no 429 in 2 calls/);
+});

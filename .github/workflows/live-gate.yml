@@ -1,0 +1,28 @@
+name: Live API check
+# /v1 on skellyevents.com (scripts/live-gate-check.mjs): the gate answers, gives visitor tokens to
+# the site only, serves a city, never lets the CDN cache an answer, and makes a script wait. A
+# failure fails the run, which emails the owner. Read-only; the burst it sends stays under a block.
+on:
+  schedule:
+    - cron: '37 */6 * * *'
+  push:
+    branches: [main]
+    paths: ['api/v1.js', 'lib/gate.js', 'vercel.json', 'db/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # After a push, give Vercel time to deploy before checking.
+      - if: github.event_name == 'push'
+        run: sleep 240
+      - run: node scripts/live-gate-check.mjs https://skellyevents.com
