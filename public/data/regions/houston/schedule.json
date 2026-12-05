@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T15:48:38.397Z",
+  "generatedAt": "2026-12-05T18:19:46.468Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -79,8 +79,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-05T15:43:15.413Z",
-      "count": 21
+      "checkedAt": "2026-12-05T18:14:30.778Z",
+      "count": 22
     },
     {
       "id": "houston-city-active",
@@ -105,7 +105,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-05T15:43:23.956Z",
+      "checkedAt": "2026-12-05T18:14:33.537Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -647,6 +647,33 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/8PSJSP",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-05",
+      "venueId": "src-third-coast-volleyball-club",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-2M2T31",
+      "date": "2026-12-06",
+      "start": "10:00",
+      "end": "24:00",
+      "title": "Sunday Open Play",
+      "venue": "Third Coast Volleyball Club",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Third Coast, every Sunday.",
+      "capacity": 200,
+      "signup": {
+        "url": "https://reclub.co/m/2M2T31",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/2M2T31",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
