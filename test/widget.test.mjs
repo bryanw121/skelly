@@ -46,7 +46,7 @@ test('widgetFeed: sessions by sport, at venues with a place, not canceled, from 
   assert.deepEqual(Object.keys(f.sessions).sort(), ['pickleball', 'volleyball']);
   assert.deepEqual(f.sessions.volleyball.map((s) => s.id), ['started', 'a']);
   assert.deepEqual(f.sessions.volleyball[1], { id: 'a', title: 'Open play', starts: '2026-11-28T23:00:00.000Z', ends: '2026-11-29T02:00:00.000Z', venue: 'Gym', city: 'Coppell', lat: 32.95, lng: -96.94, level: 'All levels', price: '$5', url: 'https://example.test/s' });
-  assert.equal(f.sessions.pickleball[0].url, sessionLink('dallas', 'pickleball', '2026-11-30'), 'a non-https sign-up falls back to the site');
+  assert.equal(f.sessions.pickleball[0].url, sessionLink('dallas', 'pickleball', '2026-11-29'), 'a non-https sign-up falls back to the site, on its day in Dallas (6 PM Nov 29, not the UTC Nov 30)');
 });
 
 test('runWidgetFeeds: one file per city from the published feeds', () => {
