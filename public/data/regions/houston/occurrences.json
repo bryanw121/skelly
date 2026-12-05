@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-05T01:10:14.053Z",
+  "generatedAt": "2026-12-05T02:05:01.577Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -560,6 +560,34 @@
         "capacity": 20
       },
       "venue_id": "src-champion-forest-baptist-church-champions-campus",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "reclub-3IMJE4",
+      "session_id": "reclub-3IMJE4",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "Emancipation meet",
+      "venue": "Emancipation Park",
+      "city": "Houston",
+      "level": "All levels",
+      "price": null,
+      "starts_at": "2026-12-12T00:00:00.000Z",
+      "ends_at": "2026-12-12T03:00:00.000Z",
+      "signup_url": "https://reclub.co/m/3IMJE4",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Emancipation Park Indoor Volleyball, every Friday.",
+      "canceled": false,
+      "verified_at": "2026-12-04",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 18
+      },
+      "venue_id": "src-emancipation-park",
       "status": "scheduled",
       "previous_starts_at": null
     },

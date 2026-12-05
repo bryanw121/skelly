@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T01:10:14.053Z",
+  "generatedAt": "2026-12-05T02:05:01.577Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -79,8 +79,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-05T00:58:56.523Z",
-      "count": 25
+      "checkedAt": "2026-12-05T01:59:13.515Z",
+      "count": 26
     },
     {
       "id": "houston-city-active",
@@ -105,7 +105,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-05T00:58:59.534Z",
+      "checkedAt": "2026-12-05T01:59:22.003Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -348,6 +348,33 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/IGGNMX",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-04",
+      "venueId": "src-emancipation-park",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-3IMJE4",
+      "date": "2026-12-11",
+      "start": "18:00",
+      "end": "21:00",
+      "title": "Emancipation meet",
+      "venue": "Emancipation Park",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by Emancipation Park Indoor Volleyball, every Friday.",
+      "capacity": 18,
+      "signup": {
+        "url": "https://reclub.co/m/3IMJE4",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/3IMJE4",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
