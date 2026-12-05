@@ -11,8 +11,12 @@ test('every region gets its own queries, from its name and two biggest towns; a 
     assert.equal(q.length, QUERY_TEMPLATES.length + 4, r.id);
     assert.ok(q[0].includes(r.name.split(',')[0].split(' ')[0]), r.id);
   }
-  assert.deepEqual(regionQueries({ name: 'Fort Collins, CO', towns: [{ name: 'Fort Collins' }, { name: 'Loveland' }] }).slice(-2), ['site:instagram.com Loveland pop up market', 'site:instagram.com Loveland night market']);
+  assert.deepEqual(regionQueries({ name: 'Fort Collins, CO', towns: [{ name: 'Fort Collins' }, { name: 'Loveland' }] }).slice(-2), ['Loveland pop up market instagram', 'Loveland night market vendors instagram']);
   assert.match(regionQueries({ name: 'Fort Collins, CO' })[0], /"Fort Collins"/);
+});
+
+test('queries never rely on site: (search ignores it)', () => {
+  for (const t of QUERY_TEMPLATES) assert.doesNotMatch(t, /site:/);
 });
 
 test('handlesFromUrls: profiles only, not posts or pages', () => {
@@ -66,7 +70,7 @@ test('runDiscovery: search results to new config lines and state, stopping at th
   const { runDiscovery } = await import('../lib/ig-discover.js');
   const regions = [{ id: 'seattle', name: 'Seattle, WA', towns: [] }, { id: 'austin', name: 'Austin, TX', towns: [] }];
   const text = '{\n "accounts": [\n  { "handle": "old" }\n ]\n}\n';
-  const urlsByQuery = { 'site:instagram.com Seattle night market': ['https://www.instagram.com/goodmarket/', 'https://www.instagram.com/quietone/', 'https://www.instagram.com/old/'], 'site:instagram.com Austin night market': ['https://www.instagram.com/atxone/'] };
+  const urlsByQuery = { 'Seattle night market vendors instagram': ['https://www.instagram.com/goodmarket/', 'https://www.instagram.com/quietone/', 'https://www.instagram.com/old/'], 'Austin night market vendors instagram': ['https://www.instagram.com/atxone/'] };
   const asked = [];
   const read = async (region, city, handles) => {
     asked.push([region, city, handles]);
@@ -81,6 +85,8 @@ test('runDiscovery: search results to new config lines and state, stopping at th
   assert.ok(out.lines.some((l) => /96% used/.test(l)));
   const none = await runDiscovery({ urlsByQuery: {}, regions, text, state: { tried: {} }, today: '2026-12-04', read });
   assert.equal(none.text, text);
+  assert.equal(none.handlesFound, 0);
+  assert.equal(out.handlesFound, 4, 'every profile link found, listed ones included');
 });
 
 test('the script: --plan writes the queries; --results with nothing found changes nothing', async () => {
@@ -96,8 +102,10 @@ test('the script: --plan writes the queries; --results with nothing found change
     assert.ok(JSON.parse(readFileSync(files[0], 'utf8')).length >= 10);
     const results = join(mkdtempSync(join(tmpdir(), 'ig-')), 'urls.json');
     writeFileSync(results, JSON.stringify({ q: ['https://www.instagram.com/p/AbC/', 42] }));
-    const out = execFileSync(process.execPath, ['scripts/discover-instagram.mjs', '--results', results], { cwd: root, env: { ...process.env, IG_ACCESS_TOKEN: '', BRAVE_SEARCH_API_KEY: '', GITHUB_STEP_SUMMARY: '' } }).toString();
-    assert.match(out, /0 handles found, 0 new to ask/);
+    const run = (await import('node:child_process')).spawnSync(process.execPath, ['scripts/discover-instagram.mjs', '--results', results], { cwd: root, env: { ...process.env, IG_ACCESS_TOKEN: '', BRAVE_SEARCH_API_KEY: '', GITHUB_STEP_SUMMARY: '' } });
+    assert.match(run.stdout.toString(), /0 handles found, 0 new to ask/);
+    assert.match(run.stdout.toString(), /::error::No Instagram links/);
+    assert.equal(run.status, 1, 'finding no links at all fails the run');
     assert.equal(readFileSync(join(root, 'config/instagram.json'), 'utf8'), before);
     assert.match(execFileSync(process.execPath, ['scripts/discover-instagram.mjs'], { cwd: root, env: { ...process.env, BRAVE_SEARCH_API_KEY: '' } }).toString(), /nothing to search with/);
   } finally {
