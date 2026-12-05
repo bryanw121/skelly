@@ -88,7 +88,7 @@ test('the script: --plan writes the queries; --results with nothing found change
   const { existsSync, rmSync, writeFileSync, mkdtempSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
   const { join } = await import('node:path');
-  const root = new URL('..', import.meta.url).pathname;
+  const root = (await import('node:url')).fileURLToPath(new URL('..', import.meta.url));
   const files = ['discover-ig-queries.json', 'discover-ig-state.json', 'discover-ig-added.json'].map((f) => join(root, f));
   const before = readFileSync(join(root, 'config/instagram.json'), 'utf8');
   try {
