@@ -133,16 +133,16 @@ test('events job: discovered accounts are read in a rotation, placed where their
   assert.equal(Object.keys(reads).length, IG_ACCOUNTS_PER_RUN);
 });
 
-test('events job: in Muse\'s morning window it leaves Instagram alone', async () => {
+test('events job: reads Instagram in the morning too (Muse stopped sharing the app, Dec 4 2026)', async () => {
   const { dataDir, failuresDir } = dirs();
   const { get, fetch } = fakes();
   const asked = [], logs = [];
   const igGet = async (url, o) => { if (url.includes('graph.facebook.com')) asked.push(url); return get(url, o); };
   const nine = Date.parse('2026-11-28T15:00:00Z'); // 9:00 in Texas
   const { feed } = await runEventsJob({ ...quiet, log: (l) => logs.push(l), get: igGet, fetch, now: nine, dataDir, failuresDir, env: { IG_USER_ID: '1', IG_ACCESS_TOKEN: 't' }, igConfig: () => ({ accounts: [{ handle: 'someorg' }] }) });
-  assert.deepEqual(asked, []);
-  assert.ok(!feed.sources.some((s) => s.id === 'instagram'));
-  assert.ok(logs.some((l) => /Muse's morning window/.test(l)));
+  assert.equal(asked.length, 1);
+  assert.ok(feed.sources.some((s) => s.id === 'instagram'));
+  assert.ok(!logs.some((l) => /Muse/.test(l)));
 });
 
 test('events job: tracks consecutive emptyRuns and skipped Instagram handles in events-sources.json', async () => {

@@ -14,6 +14,13 @@
 - Say in the PR which check now catches it. An issue for a problem isn't done until its "Keeping it from coming back" part is.
 - UI changes: go through `docs/ui-checklist.md` (#259) and look at the live site on a phone after merging; the mocked tests don't see real data.
 
+## Tenet: scalable by design (cities first)
+Skelly will cover many cities. A new city is configuration and data, never code or an architecture change:
+- A city is a folder, `config/regions/<id>/` (`region.json`, `sources.json`, `venues.json`, `manual.json`). Nothing in `lib/`, `api/`, `scripts/` or `web/` names a city, state or time zone; they come from the region.
+- Sources are found per region, automatically: venues from OpenStreetMap (`discover-venues.yml`), Reclub communities (`discover-reclub`), Instagram organizers (`discover-instagram.yml`, weekly, queries built from the region's name and towns), and an AllEvents listing for every region without config (`withCityListings`). A new discovery source works for every region, not one city.
+- Per-city data is keyed by region; anything that grows with each city (the Pages site, repository history, Instagram reads) is called out in the PR with its limit.
+- A design that would need rework for a second city says so in its PR, with the extension path.
+
 ## Tests never reach the sources (docs/testing.md)
 - Unit and integration tests replay recordings (`test/support/cassette.mjs`); a network kill switch fails any real request. Never add a test that scrapes live.
 - Only the scheduled canary records new answers, inside its weekly request budget.
