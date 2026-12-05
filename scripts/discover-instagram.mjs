@@ -32,6 +32,9 @@ async function run(urlsByQuery) {
   writeFileSync(repoPath('discover-ig-added.json'), `${JSON.stringify(out.adds)}\n`);
   console.log(out.lines.join('\n'));
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Instagram organizer discovery\n\n${out.lines.map((l) => `- ${l}`).join('\n')}\n`);
+  // Every city's searches finding no Instagram link at all means the search step is broken
+  // (Dec 4 2026: site: searches returned none and the run passed): fail so it emails.
+  if (!out.handlesFound) { console.log('::error::No Instagram links in any search: the search step found nothing to check.'); process.exitCode = 1; }
 }
 
 const [flag, file] = process.argv.slice(2);
