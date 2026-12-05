@@ -83,6 +83,13 @@ test('runDiscovery: search results to new config lines and state, stopping at th
   assert.equal(JSON.parse(out.text).accounts.length, 2);
   assert.deepEqual(Object.keys(out.state.tried).sort(), ['goodmarket', 'quietone']);
   assert.ok(out.lines.some((l) => /96% used/.test(l)));
+  assert.deepEqual(out.state.pending, [{ handle: 'atxone', region: 'austin' }], 'Austin waits for the next run');
+  assert.ok(out.lines.some((l) => /1 waiting/.test(l)));
+  asked.length = 0;
+  const later = await runDiscovery({ urlsByQuery: {}, regions, text: out.text, state: out.state, today: '2026-12-05', read });
+  assert.deepEqual(asked, [['austin', 'Austin', ['atxone']]], 'a batch run checks what was waiting, with no new search');
+  assert.deepEqual(later.state.pending, []);
+  assert.equal(later.handlesFound, 0, 'waiting accounts are not search results');
   const none = await runDiscovery({ urlsByQuery: {}, regions, text, state: { tried: {} }, today: '2026-12-04', read });
   assert.equal(none.text, text);
   assert.equal(none.handlesFound, 0);
@@ -107,6 +114,8 @@ test('the script: --plan writes the queries; --results with nothing found change
     assert.match(run.stdout.toString(), /::error::No Instagram links/);
     assert.equal(run.status, 1, 'finding no links at all fails the run');
     assert.equal(readFileSync(join(root, 'config/instagram.json'), 'utf8'), before);
+    const pend = execFileSync(process.execPath, ['scripts/discover-instagram.mjs', '--pending'], { cwd: root, env: { ...process.env, IG_ACCESS_TOKEN: '' } }).toString();
+    assert.match(pend, /Nothing waiting|waiting|handles found/);
     const bare = (await import('node:child_process')).spawnSync(process.execPath, ['scripts/discover-instagram.mjs'], { cwd: root, env: { ...process.env, IG_ACCESS_TOKEN: '', BRAVE_SEARCH_API_KEY: '', GITHUB_STEP_SUMMARY: '' } });
     assert.match(bare.stdout.toString(), /Instagram hashtags only[\s\S]*hashtag search skipped/);
   } finally {
