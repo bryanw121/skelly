@@ -14,7 +14,7 @@ import { WHATS, homeView, narrow, normalWhen, whenLabel, countFor, addDays, dayN
 import { load, store, toggle, prune, byDay, savedEvent, savedSession } from './saved.js';
 import { icsAll, icsName } from './calendar.js';
 import { EVENT_ICONS, eventIcon, searchTagLabel } from './search.js';
-import { eventKind, avatarPath, isOnDay, lastDay } from './events-ui.js';
+import { eventKind, avatarPath, isOnDay, lastDay, checkedOn } from './events-ui.js';
 import { milesBetween } from '../lib/near.js';
 import { track } from './usage.js';
 import { windowLabel } from './when.js';
@@ -94,7 +94,10 @@ export function createHome(ctx: HomeCtx) {
     const t = ctx.today(), w = when();
     const n = (x: string) => countFor(list, { when: x, today: t, nowMin: ctx.nowMin(), milesOf });
     const out: { label: string; when: string }[] = [];
-    if (w === 'today') { const k = n('tomorrow'); if (k) out.push({ label: `Tomorrow · ${dayName(addDays(t, 1))} · ${k} event${k === 1 ? '' : 's'}`, when: 'tomorrow' }); }
+    // A late Today already lists tomorrow (homeView's rolled): offer the weekend instead.
+    const rolled = w === 'today' && homeView(list, { when: 'today', today: t, nowMin: ctx.nowMin(), milesOf }).rolled;
+    if (rolled) { const k = n('weekend'); if (k) out.push({ label: `This weekend · ${k} event${k === 1 ? '' : 's'}`, when: 'weekend' }); }
+    if (w === 'today' && !rolled) { const k = n('tomorrow'); if (k) out.push({ label: `Tomorrow · ${dayName(addDays(t, 1))} · ${k} event${k === 1 ? '' : 's'}`, when: 'tomorrow' }); }
     if (w === 'tomorrow') { const k = n('weekend'); if (k) out.push({ label: `This weekend · ${k} event${k === 1 ? '' : 's'}`, when: 'weekend' }); }
     if (w !== 'all') out.push({ label: 'Everything coming up', when: 'all' });
     return out;
@@ -107,7 +110,7 @@ export function createHome(ctx: HomeCtx) {
     if (!events.length) { drawEventsHome(el, { status: 'away', regionName: ctx.regionName() }); return; }
     const v = view();
     const props: HomeProps = {
-      status: 'list', today: ctx.today(), when: when(), whenLabel: whenLabel(when(), ctx.today()), near: !!ctx.here(), railTotal: v.rail.total, rail: v.rail.events, sections: v.sections,
+      status: 'list', today: ctx.today(), when: when(), whenLabel: whenLabel(when(), ctx.today()), near: !!ctx.here(), railTotal: v.rail.total, rail: v.rail.events, sections: v.sections, rolled: v.rolled,
       filtersOn: filtersOn(), narrowed: narrowedLine(), next: nextLinks(narrowed()),
       markets: st.evWhat.includes('markets') && !st.evQ.trim() && !st.evTopic ? [...ctx.markets()].sort((a, b) => (milesOf(a) ?? 0) - (milesOf(b) ?? 0) || a.name.localeCompare(b.name)) : [], dataBase: ctx.dataBase, milesOf, saved: isSaved, href,
       act: { open: (ev) => open(ev.id), save: saveEv, when: setWhen, pickDay, filters: openFilters, clear },
@@ -128,7 +131,8 @@ export function createHome(ctx: HomeCtx) {
     const ev = (ctx.events() ?? []).find((e) => e.id === openId);
     if (!ev) return drawEventSheet($('eventSheetIn'), null);
     const gen = ctx.generatedAt();
-    const checked = gen ? (gen.slice(0, 10) === ctx.today() ? 'today' : dayName(gen.slice(0, 10))) : 'recently';
+    const day = checkedOn(gen, ctx.tz());
+    const checked = day ? (day === ctx.today() ? 'today' : dayName(day)) : 'recently';
     return drawEventSheet($('eventSheetIn'), {
       ev, today: ctx.today(), nowMin: ctx.nowMin(), miles: milesOf(ev), dataBase: ctx.dataBase, saved: isSaved(ev), calKey: ctx.calKey(ev), checked,
       close, save: () => saveEv(ev), share: () => share(ev), shared,

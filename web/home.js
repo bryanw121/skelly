@@ -175,18 +175,19 @@ export function byNear(list, milesOf = () => null) {
 /**
  * The Events home: the On now tiles and the list under the chips, as day sections.
  * `events` are already narrowed; `when` is normalWhen's. Returns
- * { rail: { events, total }, sections: [{ key, label, events }], count }.
- * Today's list leaves out what the tiles show and what has finished for the day.
+ * { rail: { events, total }, sections: [{ key, label, events }], count, rolled }.
+ * Today's list leaves out what the tiles show and what has finished for the day; when nothing is
+ * left today it shows tomorrow instead (rolled).
  * @param {any[]} events
  * @param {{ when: string, today: string, nowMin: number, milesOf?: (e: any) => number|null, railMax?: number }} opts
- * @returns {{ rail: { events: any[], total: number }, sections: { key: string, label: string, events: any[] }[], count: number }}
+ * @returns {{ rail: { events: any[], total: number }, sections: { key: string, label: string, events: any[] }[], count: number, rolled: boolean }}
  */
 export function homeView(events, { when, today, nowMin, milesOf = () => null, railMax = 10 }) {
   const live = (events ?? []).filter((e) => lastDay(e) >= today);
   const now = byNear(live.filter((e) => onNow(e, today, nowMin)), milesOf);
   const rail = { events: now.slice(0, railMax), total: now.length };
   const shownInRail = new Set(when === 'today' ? rail.events : []);
-  let sections;
+  let sections, rolled = false;
   if (when === 'now') sections = [{ key: 'now', label: 'On now', events: now }];
   else if (when === 'all') {
     // Everything coming up, a section per day (runs under the day they start, or today when on).
@@ -203,9 +204,15 @@ export function homeView(events, { when, today, nowMin, milesOf = () => null, ra
       if (d > from) list = list.filter((e) => nextOn(e, from) === d);
       if (list.length) sections.push({ key: d, label: dayLabel(d, today), events: byNear(list, milesOf) });
     }
+    // Late in the day, with nothing left today, Today shows tomorrow (Dec 5 2026: at 11:57 PM in Seattle the
+    // list was empty while the city said 120 events). `rolled` lets the page say why.
+    if (when === 'today' && !sections.length) {
+      const d = addDays(today, 1), list = live.filter((e) => isOnDay(e, d) && !shownInRail.has(e));
+      if (list.length) { sections.push({ key: d, label: dayLabel(d, today), events: byNear(list, milesOf) }); rolled = true; }
+    }
   }
   const count = new Set(sections.flatMap((s) => s.events)).size;
-  return { rail, sections, count };
+  return { rail, sections, count, rolled };
 }
 export const dayLabel = (d, today) => (d === today ? `Today · ${dayName(d)}` : d === addDays(today, 1) ? `Tomorrow · ${dayName(d)}` : dayName(d));
 /**

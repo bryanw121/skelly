@@ -35,6 +35,8 @@ export type HomeProps =
     whenLabel: string; // "Sat, Dec 5", "This weekend": what the 📅 chip says once a day is picked
     rail: Ev[];
     sections: Section[];
+    /** Today had nothing left, so the list is tomorrow's (homeView). */
+    rolled?: boolean;
     filtersOn: number; // how many filters are set (the chip's count)
     narrowed: string; // "Results for “matcha”" / "Pop-ups · within 10 mi", or ''
     next: { label: string; when: string }[]; // what to look at after the list
@@ -170,6 +172,7 @@ export function EventsHome(p: HomeProps) {
         </button>
       </div>
       {p.narrowed ? <p class="hm-narrow" role="status">{p.narrowed} · <button type="button" class="linkish" onClick={p.act.clear}>Clear</button></p> : null}
+      {p.rolled ? <p class="hm-narrow" role="status">Nothing else on later today. Here's tomorrow.</p> : null}
       {p.sections.length
         ? p.sections.map((s) => <Rows key={`${p.when}|${s.key}`} s={s} p={p} />)
         : <div class="empty hm-empty"><b>Nothing {p.when === 'today' && p.rail.length ? 'else ' : ''}{p.when === 'today' ? 'on later today' : 'on then'}{p.filtersOn || p.narrowed ? ' that matches' : ''}.</b>{p.filtersOn || p.narrowed ? <> <button type="button" class="linkish" onClick={p.act.clear}>Clear filters</button></> : null}</div>}

@@ -13,7 +13,7 @@ import { startPings, track } from './usage.js';
 import { TIME_PRESETS, inWindow, parseWindow, presetOf, toHHMM, windowLabel, windowNote } from './when.js';
 import { googleCalendarUrl, icsFile, icsName, visitItem } from './calendar.js';
 import { SEARCH_TAGS, highlightParts, matchesText, searchTagLabel, sessionText } from './search.js';
-import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups, nextOn } from './events-ui.js';
+import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups, nextOn, checkedOn } from './events-ui.js';
 import { isWhat, whatFromOld, normalWhen } from './home.js';
 import { createHome } from './events-tab.tsx';
 import { createShell, sportsDataWait } from './shell.ts';
@@ -1032,7 +1032,7 @@ function renderEvents() {
   document.body.classList.remove('view-booking');
   $('sourcesLink').hidden = true; // the sources link is per sport
   const list = regionEvents();
-  $('asof').textContent = events ? `${list.length} events · checked ${fmtDate(events.generatedAt.slice(0, 10))}` : eventsError ? '' : 'Loading…';
+  $('asof').textContent = events ? `${list.length} events · checked ${fmtDate(checkedOn(events.generatedAt, TZ))}` : eventsError ? '' : 'Loading…';
   if (events) { $('asof').title = `Events checked ${clock(events.generatedAt)}`; drawFooter($('footer'), 'Each event links to its own page or post. Dates and prices change, so check it before you go.'); }
   search.render(list?.filter((e) => (e.endDate ?? e.startDate) >= NOW.iso) ?? null);
   home.render();
