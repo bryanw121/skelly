@@ -7,7 +7,10 @@ name: Discover Instagram organizers
 # only, writing URLs to a file the script filters); the script decides what is added.
 on:
   schedule:
-    - cron: '17 15 * * 4' # Thursdays, 9:17am CST
+    - cron: '17 15 * * 4' # Thursdays, 9:17am CST: search
+    # Meta's hourly allowance fits only a few new accounts per hour, so what the search found is
+    # checked in batches four times a day, between the events refreshes (scrape.yml, :13 of 2,8,14,20 UTC).
+    - cron: '43 4,10,16,22 * * *'
   workflow_dispatch:
 
 permissions:
@@ -32,10 +35,12 @@ jobs:
       - name: Which search is available
         id: search
         env:
+          BATCH: ${{ github.event.schedule == '43 4,10,16,22 * * *' }}
           BRAVE: ${{ secrets.BRAVE_SEARCH_API_KEY }}
           CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
-          if [ -n "$BRAVE" ]; then echo "via=brave" >> "$GITHUB_OUTPUT"
+          if [ "$BATCH" = "true" ]; then echo "via=pending" >> "$GITHUB_OUTPUT"
+          elif [ -n "$BRAVE" ]; then echo "via=brave" >> "$GITHUB_OUTPUT"
           elif [ -n "$CLAUDE" ]; then echo "via=claude" >> "$GITHUB_OUTPUT"
           else echo "via=none" >> "$GITHUB_OUTPUT"; fi
       - name: This run's queries
@@ -65,7 +70,9 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
-          if [ "${{ steps.search.outputs.via }}" = "claude" ]; then
+          if [ "${{ steps.search.outputs.via }}" = "pending" ]; then
+            node scripts/discover-instagram.mjs --pending
+          elif [ "${{ steps.search.outputs.via }}" = "claude" ]; then
             [ -s discover-ig-urls.json ] || echo '{}' > discover-ig-urls.json
             node scripts/discover-instagram.mjs --results discover-ig-urls.json
           else
