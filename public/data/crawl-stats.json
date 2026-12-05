@@ -1,6 +1,103 @@
 {
  "runs": [
   {
+   "job": "geocode",
+   "at": "2026-12-05T22:27:28.029Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-05T22:27:25.938Z",
+   "hosts": {
+    "allevents.in": {
+     "requests": 160,
+     "ok": 160,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 32,
+     "ms": 38217
+    },
+    "www.austintexas.org": {
+     "requests": 2,
+     "ok": 2,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 460
+    },
+    "events.visitplano.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 259
+    },
+    "www.fortworth.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 380
+    },
+    "graph.facebook.com": {
+     "requests": 24,
+     "ok": 24,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 31761
+    }
+   }
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-05T22:19:22.554Z",
+   "hosts": {
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 156
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 14,
+     "ok": 14,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 4101
+    },
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 194
+    },
+    "app.getopencourt.com": {
+     "requests": 283,
+     "ok": 283,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 46999
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1221
+    }
+   }
+  },
+  {
    "job": "scrape",
    "at": "2026-12-05T21:57:59.316Z",
    "hosts": {
@@ -1389,30 +1486,6 @@
   {
    "job": "geocode",
    "at": "2026-12-04T18:29:55.322Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-04T18:29:55.140Z",
-   "hosts": {}
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-04T18:29:53.919Z",
-   "hosts": {
-    "parks.georgetown.org": {
-     "requests": 1,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 99
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-04T18:20:52.737Z",
    "hosts": {}
   }
  ]
