@@ -107,9 +107,76 @@ test('the script: --plan writes the queries; --results with nothing found change
     assert.match(run.stdout.toString(), /::error::No Instagram links/);
     assert.equal(run.status, 1, 'finding no links at all fails the run');
     assert.equal(readFileSync(join(root, 'config/instagram.json'), 'utf8'), before);
-    assert.match(execFileSync(process.execPath, ['scripts/discover-instagram.mjs'], { cwd: root, env: { ...process.env, BRAVE_SEARCH_API_KEY: '' } }).toString(), /nothing to search with/);
+    const bare = (await import('node:child_process')).spawnSync(process.execPath, ['scripts/discover-instagram.mjs'], { cwd: root, env: { ...process.env, IG_ACCESS_TOKEN: '', BRAVE_SEARCH_API_KEY: '', GITHUB_STEP_SUMMARY: '' } });
+    assert.match(bare.stdout.toString(), /Instagram hashtags only[\s\S]*hashtag search skipped/);
   } finally {
     for (const f of files) if (existsSync(f)) rmSync(f);
     writeFileSync(join(root, 'config/instagram.json'), before);
   }
+});
+
+test('every Events tag is searched for, on the web and as a hashtag (a new tag needs an entry)', async () => {
+  const { SEARCH_TAGS } = await import('../web/search.js');
+  const { TAG_SEARCHES, NOT_SEARCHED } = await import('../lib/ig-discover.js');
+  for (const t of SEARCH_TAGS) assert.ok(TAG_SEARCHES[t.id] || NOT_SEARCHED.includes(t.id), `${t.id}: add it to TAG_SEARCHES or NOT_SEARCHED`);
+  for (const t of Object.values(TAG_SEARCHES)) assert.match(t.tag, /^[a-z]+$/);
+  assert.ok(QUERY_TEMPLATES.some((q) => /matcha/.test(q)) && QUERY_TEMPLATES.some((q) => /drink/.test(q)));
+});
+
+test('hashtags: city name and nicknames; a run picks unused ones first, across cities, capped', async () => {
+  const { regionHashtags, pickHashtags, HASHTAGS_PER_RUN } = await import('../lib/ig-discover.js');
+  const sea = { id: 'seattle', name: 'Seattle, WA', nicknames: ['SEA'] }, atx = { id: 'austin', name: 'Austin, TX' };
+  assert.ok(regionHashtags(sea).includes('seattlematcha') && regionHashtags(sea).includes('seanightmarket'));
+  assert.ok(regionHashtags(atx).includes('atxpopup'), 'built-in nicknames');
+  assert.ok(regionHashtags({ id: 'fc', name: 'Fort Collins, CO' }).includes('fortcollinsmatcha'));
+  const first = pickHashtags([sea, atx]);
+  assert.equal(first.length, HASHTAGS_PER_RUN);
+  assert.deepEqual(first.slice(0, 2).map((t) => t.region), ['seattle', 'austin'], 'alternates cities');
+  const used = Object.fromEntries(first.map((t) => [t.tag, '2026-12-04']));
+  const next = pickHashtags([sea, atx], used);
+  const unused = regionHashtags(sea).length + regionHashtags(atx).length - first.length;
+  assert.ok(next.slice(0, unused).every((t) => !used[t.tag]), 'never-used tags first');
+  assert.ok(next.slice(unused).every((t) => used[t.tag]), 'then the longest unused');
+});
+
+test('mentionsIn: @handles from captions, not emails', async () => {
+  const { mentionsIn } = await import('../lib/ig-discover.js');
+  assert.deepEqual(mentionsIn(['Pop-up with @Matcha.Mama. and @tea_house!', 'write a@b.com', null, '@x']), ['matcha.mama', 'tea_house']);
+});
+
+test('hashtagMentions: mentions per tag; stops at the allowance; off when the app lacks access', async () => {
+  const { hashtagMentions } = await import('../lib/ig-discover.js');
+  const answer = (body, headers = {}) => ({ ok: !body.error, text: JSON.stringify(body), headers });
+  const urls = [];
+  const get = async (url) => {
+    urls.push(url);
+    if (url.includes('ig_hashtag_search')) return answer(url.includes('q=empty') ? { data: [] } : { data: [{ id: '17843' }] });
+    return answer({ data: [{ caption: 'Saturday with @goodmarket' }, { caption: 'no tags' }] }, url.includes('17843') && urls.length > 4 ? { 'x-app-usage': '{"call_count":96}' } : {});
+  };
+  const usagePct = (h) => (h['x-app-usage'] ? 96 : null);
+  const tags = [{ tag: 'seattlematcha', region: 'seattle' }, { tag: 'empty', region: 'seattle' }, { tag: 'atxmatcha', region: 'austin' }, { tag: 'never', region: 'austin' }];
+  const r = await hashtagMentions(tags, { get, igUserId: '1', token: 't', usagePct, stopPct: 95 });
+  assert.equal(r.enabled, true);
+  assert.deepEqual(r.found, [{ region: 'seattle', query: '#seattlematcha', handles: ['goodmarket'] }, { region: 'austin', query: '#atxmatcha', handles: ['goodmarket'] }]);
+  assert.deepEqual(r.used, ['seattlematcha', 'empty', 'atxmatcha']);
+  assert.match(r.error, /96% used/);
+  assert.ok(urls.every((u) => !u.includes('access_token')), 'token only in the header');
+  const off = await hashtagMentions(tags, { get: async () => answer({ error: { code: 10, type: 'OAuthException' } }), igUserId: '1', token: 't' });
+  assert.equal(off.enabled, false); assert.match(off.error, /Public Content Access/);
+  const limited = await hashtagMentions(tags, { get: async () => answer({ error: { code: 4 } }), igUserId: '1', token: 't' });
+  assert.equal(limited.limited, true); assert.equal(limited.enabled, true);
+  const broken = await hashtagMentions(tags.slice(0, 1), { get: async () => { throw new Error('reset'); }, igUserId: '1', token: 't' });
+  assert.deepEqual(broken.found, []);
+});
+
+test('runDiscovery takes hashtag mentions as candidates for their city', async () => {
+  const { runDiscovery } = await import('../lib/ig-discover.js');
+  const regions = [{ id: 'seattle', name: 'Seattle, WA' }];
+  const text = '{\n "accounts": [\n  { "handle": "old" }\n ]\n}\n';
+  const asked = [];
+  const out = await runDiscovery({ urlsByQuery: {}, regions, text, state: {}, today: '2026-12-04', hashtagFound: [{ region: 'seattle', query: '#seattlematcha', handles: ['matchacart', 'old'] }],
+    read: async (region, city, handles) => { asked.push(handles); return { ok: true, read: handles, events: [{ source: 'Instagram @matchacart' }] }; } });
+  assert.deepEqual(asked, [['matchacart']]);
+  assert.equal(out.handlesFound, 2);
+  assert.deepEqual(JSON.parse(out.text).accounts.map((a) => a.handle), ['old', 'matchacart']);
 });
