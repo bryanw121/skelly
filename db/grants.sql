@@ -18,6 +18,12 @@ begin
       grant insert on usage_events to schelagg_reader;
       grant usage on sequence usage_events_id_seq to schelagg_reader;
     end if;
+    -- The gate (lib/gate.js): /v1 counts every call with this login. It may add to the counters,
+    -- blocks and usage, and read keys (hashes only); nothing else.
+    if exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'gate_counters') then
+      grant select, insert, update on gate_counters, gate_blocks, api_usage_daily to schelagg_reader;
+      grant select on api_keys to schelagg_reader;
+    end if;
   end if;
 end
 $$;
