@@ -11,15 +11,14 @@
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { get } from '../lib/http.js';
 import { repoPath } from '../lib/paths.js';
-import { loadRegions } from '../lib/regions.js';
-import { today as todayIn } from '../lib/time.js';
+import { loadRegions, feedToday } from '../lib/regions.js';
 import { jsonLdEvents, toFeedEvent } from '../lib/event-sources.js';
 import { robotsAllows } from '../lib/robots.js';
 
 const args = process.argv.slice(2).flatMap((a) => a.split(/\s+/)).filter(Boolean);
 const file = repoPath('config/event-candidates.json');
 const urls = args.length ? args : existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).urls : [];
-const today = todayIn(new Date());
+const today = feedToday(new Date());
 const austin = loadRegions().map((r) => r.info).find((r) => r.id === 'austin');
 const region = austin && { ...austin, city: austin.name.split(',')[0] };
 const robots = new Map();

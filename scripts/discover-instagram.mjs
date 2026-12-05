@@ -10,8 +10,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { get } from '../lib/http.js';
 import { repoPath } from '../lib/paths.js';
-import { loadRegions } from '../lib/regions.js';
-import { today as todayIn } from '../lib/time.js';
+import { loadRegions, feedToday, timeZoneOf } from '../lib/regions.js';
 import { readInstagram, usagePct, USAGE_STOP_PCT } from '../lib/instagram.js';
 import { regionQueries, runDiscovery, pickHashtags, hashtagMentions } from '../lib/ig-discover.js';
 import { braveSearch } from './discover-reclub.mjs';
@@ -25,7 +24,7 @@ const plan = () => regions.map((r) => ({ region: r.id, queries: regionQueries(r)
 async function run(urlsByQuery, { searched = true } = {}) {
   const cfg = JSON.parse(readFileSync(CONFIG, 'utf8'));
   const state = readJson(STATE, { tried: {} });
-  const today = todayIn(new Date());
+  const today = feedToday(new Date());
   const token = process.env.IG_ACCESS_TOKEN, igUserId = process.env.IG_USER_ID || cfg.igUserId;
   // Instagram's own search first: the organizers mentioned in each tag's top posts.
   const recheck = (state.hashtags?.checkedAt ?? '').slice(0, 7) < today.slice(0, 7);
@@ -35,7 +34,7 @@ async function run(urlsByQuery, { searched = true } = {}) {
   const out = await runDiscovery({
     urlsByQuery, regions, text: readFileSync(CONFIG, 'utf8'), state, today, hashtagFound: h.found,
     read: (region, city, handles) => (!token ? Promise.reject(new Error('IG_ACCESS_TOKEN is not set')) : readInstagram({ region, city, accounts: handles.map((handle) => ({ handle })) },
-      { get, today, igUserId, token })),
+      { get, today, tzOf: timeZoneOf, igUserId, token })),
   });
   out.lines.splice(1, 0, `Hashtags: ${h.used.length} searched, ${h.found.reduce((n, f) => n + f.handles.length, 0)} accounts mentioned${h.error ? ` (${h.error})` : ''}.`);
   // Not enabled for the app: asked again once a month, not every week.
