@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        249,
         242,
         242,
         245,
@@ -11,9 +10,10 @@
         248,
         248,
         248,
-        241
+        241,
+        237
       ],
-      "sessions": 241,
+      "sessions": 237,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -34,7 +34,7 @@
         101,
         101,
         101,
-        101,
+        103,
         103,
         103,
         103,
@@ -217,7 +217,7 @@
         5,
         5,
         5,
-        5,
+        6,
         6,
         6,
         6,
@@ -347,7 +347,7 @@
     },
     "sweatpals": {
       "counts": [
-        4,
+        3,
         3,
         3,
         3,
@@ -468,19 +468,10 @@
         "coHost.backgroundId",
         "coHost.clientMetadata",
         "coHost.clientMetadata.avatarDominantColor",
-        "coHost.clientMetadata.stripeKlarnaCapabilityCurrency",
-        "coHost.clientMetadata.stripeKlarnaCapabilityEnabled",
-        "coHost.clientMetadata.stripeLinkCapabilityEnabled",
         "coHost.createdAt",
         "coHost.deepLink",
         "coHost.emptyAvatarVariant",
         "coHost.featureFlags",
-        "coHost.featureFlags.isAppointmentAddOnsHostAvailable",
-        "coHost.featureFlags.isEventSuggestionsEnabled",
-        "coHost.featureFlags.isExperienceAddOnsHostAvailable",
-        "coHost.featureFlags.isHostCopilotChatEnabled",
-        "coHost.featureFlags.isHostCopilotQueryEnabled",
-        "coHost.featureFlags.isMobileNewExperienceCreationEnabled",
         "coHost.fullName",
         "coHost.generalChatRoomId",
         "coHost.id",
@@ -668,9 +659,6 @@
         "upcomingDays[].times[]",
         "updatedAt",
         "waitlistSettings",
-        "waitlistSettings.automationStopsBeforeUnit",
-        "waitlistSettings.automationStopsBeforeValue",
-        "waitlistSettings.spotOpenStrategy",
         "waiverUrl"
       ]
     },
@@ -762,7 +750,7 @@
         32,
         32,
         32,
-        32,
+        31,
         31,
         31,
         31,
@@ -924,7 +912,7 @@
       "contentHash": "9c5b633e32c4c461"
     },
     "georgetown-pickleball": {
-      "failStreak": 734
+      "failStreak": 735
     },
     "dallas-reclub": {
       "counts": [
@@ -1062,13 +1050,13 @@
       "counts": [
         23,
         23,
-        23,
         25,
         25,
         26,
         21,
         21,
         21,
+        22,
         22
       ],
       "sessions": 22,
@@ -1126,6 +1114,7 @@
         "participants[]",
         "participants[].createdAt",
         "participants[].externalReference",
+        "participants[].externalReference.level",
         "participants[].externalReference.name",
         "participants[].id",
         "participants[].isCoach",
@@ -1228,6 +1217,7 @@
     },
     "seattle-reclub": {
       "counts": [
+        0,
         0,
         0,
         0,

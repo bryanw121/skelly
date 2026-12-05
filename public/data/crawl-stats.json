@@ -1,6 +1,68 @@
 {
  "runs": [
   {
+   "job": "scrape",
+   "at": "2026-12-05T21:57:59.316Z",
+   "hosts": {
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 200
+    },
+    "app.getopencourt.com": {
+     "requests": 283,
+     "ok": 283,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 49443
+    },
+    "sweatpals.com": {
+     "requests": 4,
+     "ok": 4,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1763
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 14,
+     "ok": 14,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 5193
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1422
+    },
+    "reclub.co": {
+     "requests": 50,
+     "ok": 50,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 69818
+    },
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 255
+    }
+   }
+  },
+  {
    "job": "geocode",
    "at": "2026-12-05T18:28:23.333Z",
    "hosts": {
@@ -1352,56 +1414,6 @@
    "job": "geocode",
    "at": "2026-12-04T18:20:52.737Z",
    "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-04T18:20:50.646Z",
-   "hosts": {
-    "allevents.in": {
-     "requests": 36,
-     "ok": 36,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 5423,
-     "cached": 79
-    },
-    "www.austintexas.org": {
-     "requests": 0,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 0,
-     "cached": 2
-    },
-    "events.visitplano.com": {
-     "requests": 0,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 0,
-     "cached": 1
-    },
-    "www.fortworth.com": {
-     "requests": 0,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 0,
-     "cached": 1
-    },
-    "graph.facebook.com": {
-     "requests": 7,
-     "ok": 7,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 9245
-    }
-   }
   }
  ]
 }
