@@ -81,3 +81,13 @@ test('an account\'s city never beats an address with its state, a non-Instagram 
   assert.deepEqual(accountRegion(post('popupmarketdtx', 'Pop-Up Market'), REGIONS), { region: 'dallas', town: null }, 'a nickname at the end of a handle');
   assert.equal(accountRegion(post('matxacafe', 'Matxa'), REGIONS), null, 'a nickname inside a word is not one');
 });
+
+test('a nickname is a place only when it stands alone: "SEA LIFE Grapevine" is not Seattle (Dec 6, 2026)', () => {
+  const sealife = ev({ region: 'dallas', city: null, venue: 'SEA LIFE Grapevine, 3000 Grapevine Mills Pkwy', source: 'Visit Plano / Visit Fort Worth' });
+  assert.equal(placeEvent(sealife, REGIONS).region, 'dallas');
+  assert.equal(townNamed(ev({ venue: 'Sea Star Cafe, 100 Main St' }), REGIONS), null);
+  assert.equal(placeEvent(ev({ venue: '3711 Autry Park Dr, HTX' }), REGIONS).region, 'houston', 'still a place at the end');
+  assert.equal(placeEvent(ev({ venue: 'ATX | Zilker Park' }), REGIONS).region, 'austin');
+  assert.equal(accountRegion(post('seaworldsanantonio', 'SeaWorld San Antonio'), REGIONS), null, 'a handle that starts with a word, not a city');
+  assert.deepEqual(accountRegion(post('htx.markets', 'Markets'), REGIONS), { region: 'houston', town: null });
+});
