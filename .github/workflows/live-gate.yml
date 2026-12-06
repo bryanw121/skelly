@@ -15,7 +15,9 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # On Bryan's Windows laptop (the schelagg-home runner, like scrape-home.yml), so the check calls
+    # the site from a home connection, as a person would, not from a data-center address.
+    runs-on: [self-hosted, schelagg-home]
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -24,5 +26,5 @@ jobs:
           node-version: 22
       # After a push, give Vercel time to deploy before checking.
       - if: github.event_name == 'push'
-        run: sleep 240
+        run: node -e "setTimeout(() => {}, 240000)"
       - run: node scripts/live-gate-check.mjs https://skellyevents.com
