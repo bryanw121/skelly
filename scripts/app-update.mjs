@@ -9,10 +9,10 @@
 // same one. Only the latest update is published (the Pages site is rebuilt each time), so this adds
 // one zip (about 1.5 MB) to the site, not one per publish.
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { zipFolder } from './zip.mjs';
 
 export const SITE = 'https://skellyevents.com';
 export const PBXPROJ = 'ios/App/App.xcodeproj/project.pbxproj';
@@ -40,8 +40,9 @@ function main() {
   }
   mkdirSync(to, { recursive: true });
   const zip = join(to, `skelly-${version}.zip`);
-  execFileSync('zip', ['-qr', '-X', zip, '.'], { cwd: from });
-  const sha256 = createHash('sha256').update(readFileSync(zip)).digest('hex');
+  const bytes = zipFolder(from);
+  writeFileSync(zip, bytes);
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
   const native = marketingVersion(readFileSync(PBXPROJ, 'utf8'));
   const m = manifest({ version, native, sha256 });
   writeFileSync(join(to, 'update.json'), JSON.stringify(m, null, 2) + '\n');

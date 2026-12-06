@@ -128,3 +128,23 @@ test('native-fingerprint.mjs prints the recorded fingerprint', async () => {
   const out = execFileSync(process.execPath, ['scripts/native-fingerprint.mjs'], { encoding: 'utf8' }).trim();
   assert.equal(out, JSON.parse(readFileSync(RECORD, 'utf8')).fingerprint);
 });
+
+test('zip.mjs writes a zip unzip reads back exactly', async (t) => {
+  const { execFileSync } = await import('node:child_process');
+  const { mkdtempSync, mkdirSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { zipFolder, crc32 } = await import('../scripts/zip.mjs');
+  assert.equal(crc32(Buffer.from('123456789')), 0xcbf43926);
+  const dir = mkdtempSync(join(tmpdir(), 'zip-'));
+  mkdirSync(join(dir, 'in', 'assets'), { recursive: true });
+  writeFileSync(join(dir, 'in', 'index.html'), '<!doctype html><p>héllo</p>');
+  writeFileSync(join(dir, 'in', 'assets', 'a.js'), 'x'.repeat(5000));
+  const zip = zipFolder(join(dir, 'in'));
+  assert.deepEqual(zip, zipFolder(join(dir, 'in')), 'the same folder makes the same zip');
+  writeFileSync(join(dir, 'out.zip'), zip);
+  try { execFileSync('unzip', ['-v'], { stdio: 'ignore' }); } catch { t.skip('no unzip on this machine'); return; }
+  execFileSync('unzip', ['-q', join(dir, 'out.zip'), '-d', join(dir, 'out')]);
+  assert.equal(readFileSync(join(dir, 'out', 'index.html'), 'utf8'), '<!doctype html><p>héllo</p>');
+  assert.equal(readFileSync(join(dir, 'out', 'assets', 'a.js'), 'utf8'), 'x'.repeat(5000));
+});
