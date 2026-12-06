@@ -112,13 +112,19 @@ test('Swift checks compile as libraries with an @main entry point', () => {
   }
 });
 
-// Dec 5 2026: the first TestFlight archive was signed for development, which needs a registered
-// device; the team has none, so it failed. App Store builds are signed for distribution.
-test('the TestFlight archive is signed for distribution', () => {
+// Dec 5 2026: signing the archive failed twice: automatic signing means development signing
+// (needs a registered device; the team has none), and forcing "Apple Distribution" conflicts with
+// automatic signing. The archive is built unsigned and the App Store export signs it.
+test('the TestFlight archive is unsigned and the export signs it for the App Store', () => {
   const y = readFileSync(new URL('../.github/workflows/testflight.yml', import.meta.url), 'utf8');
-  const archive = y.slice(y.indexOf('xcodebuild -project'), y.indexOf(' archive', y.indexOf('xcodebuild -project')) + 8);
-  assert.match(archive, /CODE_SIGN_IDENTITY="Apple Distribution"/);
-  assert.match(archive, /-allowProvisioningUpdates|AUTH\[@\]/);
+  const a = y.indexOf('xcodebuild -project');
+  const archive = y.slice(a, y.indexOf(' archive', a) + 8);
+  assert.match(archive, /CODE_SIGNING_ALLOWED=NO/);
+  assert.doesNotMatch(archive, /CODE_SIGN_IDENTITY|allowProvisioningUpdates|AUTH\[@\]/, 'no signing settings on the archive');
+  const e = y.indexOf('xcodebuild -exportArchive');
+  assert.ok(e > a, 'there is an export step');
+  assert.match(y.slice(e, y.indexOf('\n', y.indexOf('AUTH[@]', e))), /AUTH\[@\]/, 'the export signs with the API key');
   const opts = readFileSync(new URL('../ios/ExportOptions.plist', import.meta.url), 'utf8');
   assert.match(opts, /<key>method<\/key>\s*<string>app-store-connect<\/string>/);
+  assert.match(opts, /<key>signingStyle<\/key>\s*<string>automatic<\/string>/);
 });

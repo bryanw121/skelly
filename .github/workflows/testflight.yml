@@ -39,9 +39,10 @@ jobs:
       - run: npm test
       - run: npm run build:app
       - run: npx cap sync ios
-      # Signed for distribution, not development: a development profile needs a registered iPhone,
-      # and the team has none (Dec 5 2026: "Your team has no devices"). Xcode makes the App Store
-      # certificate and profiles itself through the API key (-allowProvisioningUpdates).
+      # The archive is built unsigned; the export signs it for the App Store. Signing the archive
+      # automatically means development signing, which needs a registered iPhone (the team has none),
+      # and forcing "Apple Distribution" there conflicts with automatic signing (both failed Dec 5
+      # 2026). The export makes the App Store certificate and profiles through the API key.
       - name: Archive and upload
         env:
           KEY: ${{ secrets.ASC_KEY_P8 }}
@@ -56,8 +57,8 @@ jobs:
           AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEYFILE" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Skelly.xcarchive" \
-            DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY="Apple Distribution" \
-            CURRENT_PROJECT_VERSION="$BUILD" "${AUTH[@]}" archive | tail -n 40
+            DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CURRENT_PROJECT_VERSION="$BUILD" archive | tail -n 40
           test -d "$RUNNER_TEMP/Skelly.xcarchive/Products/Applications/App.app/PlugIns/SkellyWidget.appex"
           cp ios/ExportOptions.plist "$RUNNER_TEMP/ExportOptions.plist"
           /usr/libexec/PlistBuddy -c "Set :teamID $TEAM" "$RUNNER_TEMP/ExportOptions.plist"
