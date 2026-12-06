@@ -1,7 +1,7 @@
 // Events under the right city (Dec 4, 2026): a Richardson pop-up was listed under Austin.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { placeEvent, placeEvents, townNamed, stateNamed } from '../lib/event-region.js';
+import { placeEvent, placeEvents, townNamed, stateNamed, accountRegion } from '../lib/event-region.js';
 import { loadRegions } from '../lib/regions.js';
 
 const REGIONS = loadRegions().map((r) => r.info);
@@ -51,4 +51,33 @@ test('the rest: state names, nicknames, the city field, and a region of its own 
   assert.equal(placeEvent(ev({ venue: 'Pop-up · SEA' }), wa).region, 'seattle');
   assert.equal(placeEvent(ev({ venue: 'Uptown, NY' }), wa), null);
   assert.equal(placeEvent(ev({ venue: 'Market', lat: 47.61, lng: -122.3 }), wa).city, 'Seattle', 'a pin names its nearest town');
+});
+
+// Dec 6, 2026: 14 Instagram posts from Houston, Dallas, Fort Worth and Seattle accounts sat under
+// Austin, placed there by an address the reader filled in ("…, Austin") or a pin geocoded in Austin.
+const post = (handle, name, o = {}) => ev({ source: `Instagram @${handle}`, description: `Posted by ${name} on Instagram. See the post for details.`, ...o });
+test('an Instagram account that names its city places its posts there, over a filled-in address or an Austin pin', () => {
+  const cases = [
+    [post('seattlecenter', 'Seattle Center', { venue: 'HOPE Outdoor Gallery, 741 Dalton Ln, Austin' }), 'seattle', 'Seattle'],
+    [post('himoricafe.htx', 'Hīmori Cafe | Houston, Texas', { venue: 'Beauty Shop (MKT Heights)' }), 'houston', 'Houston'],
+    [post('theblossommarkethtx', 'The Blossom Market', { venue: 'POST Houston | X-Atrium' }), 'houston', null],
+    [post('houstonheritageholidaymarket', 'Houston Heritage Holiday Market', { venue: 'Sam Houston Park | 1100 Bagby St' }), 'houston', 'Houston'],
+    [post('marriottdallasuptown', 'Marriott Dallas Uptown', { venue: "Y'all Plaza" }), 'dallas', 'Dallas'],
+    [post('fortworthcommunitymarket', 'Fort Worth Community Market', { venue: 'MASS Gallery, 705 Gunter St', lat: 30.25776, lng: -97.70264 }), 'dallas', 'Fort Worth'],
+  ];
+  for (const [e, region, city] of cases) {
+    const p = placeEvent(e, REGIONS);
+    assert.equal(p.region, region, e.source);
+    if (city) assert.equal(p.city, city, e.source);
+    assert.equal(p.lat, undefined, `${e.source}: no Austin pin left`);
+  }
+});
+
+test('an account\'s city never beats an address with its state, a non-Instagram source, or a word that only looks like a town', () => {
+  assert.equal(placeEvent(post('houstonpopupqueen', 'Pop-up Queen', { venue: 'Waterloo Records, 600 N Lamar Blvd, Austin, TX' }), REGIONS).region, 'austin', 'touring: the address says Austin, TX');
+  assert.equal(placeEvent(ev({ source: 'AllEvents', description: 'Posted by Her Market | Houston ★ on Instagram.', venue: '1100 E 5th St', lat: 30.264, lng: -97.732 }), REGIONS).region, 'austin');
+  assert.equal(accountRegion(post('springfling.market', 'Spring Fling Market'), REGIONS), null, '"Spring" is a word');
+  assert.equal(accountRegion(post('austintodallasmarkets', 'Austin to Dallas Markets'), REGIONS), null, 'two cities: no answer');
+  assert.deepEqual(accountRegion(post('popupmarketdtx', 'Pop-Up Market'), REGIONS), { region: 'dallas', town: null }, 'a nickname at the end of a handle');
+  assert.equal(accountRegion(post('matxacafe', 'Matxa'), REGIONS), null, 'a nickname inside a word is not one');
 });
