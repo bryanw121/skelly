@@ -148,3 +148,14 @@ test('zip.mjs writes a zip unzip reads back exactly', async (t) => {
   assert.equal(readFileSync(join(dir, 'out', 'index.html'), 'utf8'), '<!doctype html><p>héllo</p>');
   assert.equal(readFileSync(join(dir, 'out', 'assets', 'a.js'), 'utf8'), 'x'.repeat(5000));
 });
+
+test('skellyevents.com serves the app update that Pages publishes (vercel.json)', () => {
+  // The site is Vercel; pages.yml publishes the update to GitHub Pages, like /data. Without the
+  // rewrite, update.json was a 404 on skellyevents.com and no app ever updated (Dec 6 2026).
+  const v = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  const path = new URL(UPDATE_URL).pathname;
+  const rule = v.rewrites.find((r) => path.startsWith(r.source.replace(':path*', '')));
+  assert.ok(rule, `vercel.json has no rewrite for ${path}`);
+  assert.match(rule.destination, /^https:\/\/bryanw121\.github\.io\/skelly\/app\//);
+  assert.equal(new URL(manifest({ version: 'bbbbbbbbbbbb', native: '1.0', sha256: SHA }).url).hostname, 'skellyevents.com');
+});
