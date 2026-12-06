@@ -19,7 +19,7 @@ jobs:
           node-version: 24 # Capacitor 9's CLI needs Node 24
           cache: npm
       - name: Widget order matches test/fixtures/widget-rank.json
-        run: swiftc ios/App/SkellyWidget/Feed.swift ios/checks/RankingCheck.swift -o /tmp/rankcheck && /tmp/rankcheck test/fixtures/widget-rank.json
+        run: swiftc -parse-as-library ios/App/SkellyWidget/Feed.swift ios/checks/RankingCheck.swift -o /tmp/rankcheck && /tmp/rankcheck test/fixtures/widget-rank.json
       - run: npm ci
       - run: npm run build:app
       - run: npx cap sync ios

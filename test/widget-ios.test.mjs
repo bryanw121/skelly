@@ -94,3 +94,20 @@ test('the app keeps to its App Store privacy answers', () => {
   for (const f of fetches) assert.doesNotMatch(f, /lat|lng|coordinate|here/i, `widget sends location in ${f}`);
   assert.doesNotMatch(widget, /URLQueryItem\(name: "(lat|lng|ll|near)"/, 'widget puts location in a link');
 });
+
+// Dec 5 2026: ios/checks/RankingCheck.swift had top-level statements, which swiftc refuses when it
+// compiles more than one file, and every Mac build failed on it. Each Swift check is an @main type
+// and every swiftc line compiles with -parse-as-library.
+test('Swift checks compile as libraries with an @main entry point', () => {
+  const dir = new URL('../ios/checks/', import.meta.url);
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.swift'))) {
+    const src = readFileSync(new URL(f, dir), 'utf8');
+    assert.match(src, /^@main\s*\nstruct /m, `${f} needs an @main struct`);
+    const top = src.split('\n').filter((l) => /^(let|var|for|if|print|exit|try)\b/.test(l));
+    assert.deepEqual(top, [], `${f} has top-level statements`);
+  }
+  for (const wf of ['ios-app.yml', 'test.yml']) {
+    const y = readFileSync(new URL(`../.github/workflows/${wf}`, import.meta.url), 'utf8');
+    for (const line of y.split('\n').filter((l) => l.includes('swiftc '))) assert.match(line, /-parse-as-library/, `${wf}: ${line.trim()}`);
+  }
+});
