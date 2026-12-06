@@ -14,6 +14,7 @@ import { TIME_PRESETS, inWindow, parseWindow, presetOf, toHHMM, windowLabel, win
 import { googleCalendarUrl, icsFile, icsName, visitItem } from './calendar.js';
 import { SEARCH_TAGS, highlightParts, matchesText, searchTagLabel, sessionText } from './search.js';
 import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups, nextOn, checkedOn } from './events-ui.js';
+import { applyLinkFilters, filtersToSave, keptFilters } from './link-filters.js';
 import { isWhat, whatFromOld, normalWhen } from './home.js';
 import { createHome } from './events-tab.tsx';
 import { createShell, sportsDataWait } from './shell.ts';
@@ -238,7 +239,7 @@ const PROGRAM_VIEWS = { leagues: 'league', tournaments: 'tournament' };
 const viewFrom = (v, kind) => (v === 'signups' ? (kind === 'tournament' || kind === 'nagva' ? 'tournaments' : 'leagues') : VIEWS.includes(v) ? v : null);
 // The top level: Events (the default) or Sports. The events list pages 10 at a time (?page=),
 // filtered by category (?cat=); both are remembered and shareable.
-let state = { region: null, sport: 'volleyball', tab: 'all', di: 0, wk: false, showAll: false, view: 'openplay', layout: 'list', host: 'all', section: 'events', evWhen: 'today', evWhat: [], evFar: null, evFree: false, win: null, evQ: '', evTopic: null, spQ: '' };
+let state = { region: null, sport: 'volleyball', tab: 'all', di: 0, wk: false, showAll: false, view: 'openplay', layout: 'list', host: 'all', section: 'events', evWhen: 'today', evWhat: [], evFar: null, evFree: false, win: null, evQ: '', evTopic: null, spQ: '', evLink: false };
 try {
   const s = JSON.parse(localStorage.getItem('vatx') || '{}');
   if (typeof s.region === 'string') state.region = s.region;
@@ -253,6 +254,7 @@ try {
   if ([5, 10, 15].includes(s.evFar)) state.evFar = s.evFar;
   state.evFree = s.evFree === true;
 } catch {}
+const kept = keptFilters(state); // a link's filters show for this visit only (web/link-filters.js)
 // A shared link (?region=austin&sport=ice_skating) wins over what was remembered.
 const params = new URLSearchParams(location.search);
 const urlRegion = params.get('region');
@@ -272,9 +274,7 @@ if (params.has('layout')) state.layout = params.get('layout') === 'map' ? 'map' 
 // Events (#249): ?when= (tomorrow, weekend, now, all) or ?on=YYYY-MM-DD, ?what= (repeatable), ?far=, ?free=1.
 // Old links' ?type=, ?tag=, ?cat= and ?weekend=1 read as their What and When.
 const urlWhat = [...params.getAll('what').filter(isWhat), ...[params.get('type'), params.get('cat'), ...params.getAll('tag')].map(whatFromOld).filter(Boolean)];
-if (urlWhat.length) state.evWhat = [...new Set(urlWhat)];
-if (params.has('far')) state.evFar = [5, 10, 15].includes(+params.get('far')) ? +params.get('far') : null;
-if (params.has('free')) state.evFree = params.get('free') === '1';
+applyLinkFilters(state, { what: urlWhat, far: params.has('far') ? params.get('far') : undefined, free: params.has('free') ? params.get('free') : undefined });
 state.evWhen = params.get('on') ?? params.get('when') ?? (params.get('weekend') === '1' ? 'weekend' : 'today');
 // ?from=HH:MM&to=HH:MM: a time window (open play; old Events links).
 state.win = parseWindow(params.get('from'), params.get('to'));
@@ -310,7 +310,7 @@ const map = createMap({
 const mapReady = map.ready;
 let urlPlace = params.get('layout') === 'map' ? params.get('place') : null;
 let urlEvent = state.section === 'events' ? params.get('event') : null;
-if (urlEvent && !urlWhat.length) state.evWhat = []; // remembered filters mustn't hide the linked event
+if (urlEvent && !urlWhat.length && state.evWhat.length) { state.evWhat = []; state.evLink = true; } // remembered filters mustn't hide the linked event, and stay remembered
 let home = null; // the Events tab, its sheets and Saved (web/events-tab.tsx), made once the data's address is known
 const search = createSearch({ st: state, hasSchedule: () => !!schedule, sportLabel: () => SPORTS[state.sport].label, region: () => usageRegion(), changed: () => { mapPick = null; render(); }, toEvents: () => shell.go('events') });
 const headFold = createHeadFold({ st: state, programView: () => !!PROGRAM_VIEWS[state.view], resizeMap: () => map.resize(), win: () => (state.win ? windowLabel(state.win) : ''),
@@ -321,7 +321,7 @@ const sportsWhen = createSportsWhen({ st: state, week: () => WEEK, count: (iso) 
   level: () => ({ off: !SPORTS[state.sport].by || !!(SPORTS[state.sport].filter && state.view === 'booking'), on: state.tab !== 'all' && !!tabsOf(state.sport)[state.tab] }) });
 const shell = createShell({ st: state, region: () => region, regions: () => index?.regions ?? [], here: () => here, saved: () => home?.savedCount() ?? 0, mapReady: () => mapReady(),
   pick: (id) => { userPickedRegion = true; notePickedByHand(true); chooseRegion(id); }, changed: () => { mapPick = null; save(); render(); } });
-const save = () => { try { localStorage.setItem('vatx', JSON.stringify({ region: state.region, sport: state.sport, tab: state.tab, showAll: state.showAll, view: state.view, host: state.host, section: state.section, evWhat: state.evWhat, evFar: state.evFar, evFree: state.evFree })); } catch {} };
+const save = () => { try { localStorage.setItem('vatx', JSON.stringify({ region: state.region, sport: state.sport, tab: state.tab, showAll: state.showAll, view: state.view, host: state.host, section: state.section, ...filtersToSave(state, kept) })); } catch {} };
 /** Keep ?region= and ?sport= in the address bar so the view can be shared (the defaults are left out). */
 function syncUrl() {
   const u = new URL(location.href);

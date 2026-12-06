@@ -1950,6 +1950,35 @@ test('site: What time on Sports: open play narrows to the window; leagues ignore
   assert.deepEqual(pageErrors, []);
 });
 
+test('site: a link\'s Events filters show for that visit only; the visitor\'s own stay saved (Dec 6 2026)', async () => {
+  // Bryan's Pop-ups kept vanishing: an ?event= link cleared the What filters (so they can't hide
+  // the event) and the next save stored that; a ?what= link replaced them with the sender's.
+  await open({ events: EVENTS, url: '/?view=events&when=all', waitFor: EV_WAIT });
+  await page.locator('#filtersBtn').click();
+  await page.locator('#filtersSheet [data-what="popups"]').click();
+  await page.keyboard.press('Escape');
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('vatx') || '{}'));
+  assert.deepEqual((await saved()).evWhat, ['popups']);
+  for (const link of ['/?view=events&event=evt-night', '/?view=events&what=food&free=1&far=5', '/?view=events&what=holiday']) {
+    await page.goto(`${origin}${link}`);
+    await page.locator(EV_WAIT).first().waitFor({ state: 'attached' });
+    await page.locator('#tabs [data-section="sports"], nav a[href*="sports"]').first().click().catch(() => {}); // a redraw and a save
+    const s = await saved();
+    assert.deepEqual([s.evWhat, s.evFree ?? false, s.evFar ?? null], [['popups'], false, null], `${link} kept the visitor's own filters`);
+  }
+  await page.goto(`${origin}/?view=events&when=all`);
+  await page.locator(EV_WAIT).first().waitFor({ state: 'attached' });
+  await page.locator('#filtersBtn').click();
+  assert.deepEqual(await page.locator('#filtersSheet [data-what][aria-pressed="true"]').evaluateAll((els) => els.map((e) => e.dataset.what)), ['popups']);
+  // Changing a filter on a linked page makes it the visitor's own.
+  await page.goto(`${origin}/?view=events&what=food`);
+  await page.locator(EV_WAIT).first().waitFor({ state: 'attached' });
+  await page.locator('#filtersBtn').click();
+  await page.locator('#filtersSheet [data-what="night"]').click();
+  assert.deepEqual((await saved()).evWhat, ['food', 'night']);
+  assert.deepEqual(pageErrors, []);
+});
+
 test('site: Events links never name a sport', async () => {
   await open({ events: EVENTS, url: '/?view=events&sport=pickleball', waitFor: EV_WAIT });
   assert.equal(new URL(page.url()).searchParams.has('sport'), false);
