@@ -24,6 +24,9 @@ begin
       grant select, insert, update on gate_counters, gate_blocks, api_usage_daily to schelagg_reader;
       grant select on api_keys to schelagg_reader;
     end if;
+    if exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'gate_awake') then
+      grant select, insert on gate_awake to schelagg_reader;
+    end if;
   end if;
 end
 $$;

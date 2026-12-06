@@ -71,15 +71,15 @@ test('migrations: apply cleanly, and a second run applies nothing', async () => 
   const db = wrapPglite(new PGlite());
   try {
     const logs = [];
-    assert.deepEqual(await migrate(db, { log: (l) => logs.push(l) }), { applied: ['0001_init', '0002_events', '0003_usage', '0004_usage_props_objects', '0005_gate'] });
-    assert.deepEqual(logs, ['applied 0001_init.sql', 'applied 0002_events.sql', 'applied 0003_usage.sql', 'applied 0004_usage_props_objects.sql', 'applied 0005_gate.sql']);
+    assert.deepEqual(await migrate(db, { log: (l) => logs.push(l) }), { applied: ['0001_init', '0002_events', '0003_usage', '0004_usage_props_objects', '0005_gate', '0006_gate_budget'] });
+    assert.deepEqual(logs, ['applied 0001_init.sql', 'applied 0002_events.sql', 'applied 0003_usage.sql', 'applied 0004_usage_props_objects.sql', 'applied 0005_gate.sql', 'applied 0006_gate_budget.sql']);
     assert.deepEqual(await migrate(db, { log: (l) => logs.push(l) }), { applied: [] });
-    assert.equal(logs.length, 5);
+    assert.equal(logs.length, 6);
     const versions = await db.query('select version, checksum from schema_migrations');
-    assert.deepEqual(versions.map((r) => r.version), ['0001_init', '0002_events', '0003_usage', '0004_usage_props_objects', '0005_gate']);
+    assert.deepEqual(versions.map((r) => r.version), ['0001_init', '0002_events', '0003_usage', '0004_usage_props_objects', '0005_gate', '0006_gate_budget']);
     assert.match(versions[0].checksum, /^[0-9a-f]{64}$/);
     const tables = (await db.query(`select table_name from information_schema.tables where table_schema = 'public' order by 1`)).map((r) => r.table_name);
-    assert.deepEqual(tables, ['api_keys', 'api_usage_daily', 'events', 'gate_blocks', 'gate_counters', 'occurrences', 'schema_migrations', 'scrape_runs', 'session_changes', 'sessions', 'sources', 'usage_daily', 'usage_events']);
+    assert.deepEqual(tables, ['api_keys', 'api_usage_daily', 'events', 'gate_awake', 'gate_blocks', 'gate_counters', 'occurrences', 'schema_migrations', 'scrape_runs', 'session_changes', 'sessions', 'sources', 'usage_daily', 'usage_events']);
     const idx = (await db.query(`select indexdef from pg_indexes where tablename = 'occurrences'`)).map((r) => r.indexdef);
     assert.ok(idx.some((d) => /\(sport, region, starts_at\)/.test(d)), 'occurrences indexed on (sport, region, starts_at)');
 

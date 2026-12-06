@@ -16,7 +16,7 @@ import { queryEvents } from '../lib/events.js';
 import { queryOccurrences } from '../lib/db.js';
 import { loadRegions } from '../lib/regions.js';
 import { today, addDays, daysBetween } from '../lib/time.js';
-import { gateSecret, identify, tokenCaller, runGate, issueToken, networkOf, clientIp, allowance } from '../lib/gate.js';
+import { gateSecret, identify, tokenCaller, runGate, issueToken, networkOf, clientIp, allowance, createLocalGate } from '../lib/gate.js';
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,39}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -58,11 +58,15 @@ export function page(rows, cursor, size) {
 
 export function createHandler({ db, env = process.env, now = () => new Date(), regions = null, log = console.warn } = {}) {
   const getDb = lazyDb(db);
+  const local = createLocalGate();
+  // Bytes this instance read from the database since its last gate call; added to the day's budget.
+  let unreported = 0;
   const memo = new Map();
   const remember = async (key, load) => {
     const hit = memo.get(key);
     if (hit && Date.now() - hit.at < MEMO_MS) return hit.value;
     const value = await load();
+    unreported += JSON.stringify(value).length;
     memo.set(key, { at: Date.now(), value });
     if (memo.size > 500) memo.delete(memo.keys().next().value);
     return value;
@@ -99,10 +103,7 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     if (!['token', 'events', 'sessions'].includes(route)) return send(404, { error: 'no such endpoint' });
 
     const secret = gateSecret(env);
-    let conn = null;
-    try { conn = secret ? await getDb() : null; } catch (e) { log(`v1: database connection failed: ${redact(e?.message ?? e)}`); }
-    if (!secret || !conn) { res.setHeader('retry-after', '30'); return send(503, { error: 'temporarily unavailable' }); }
-
+    if (!secret) { res.setHeader('retry-after', '30'); return send(503, { error: 'temporarily unavailable' }); }
     const at = now().getTime();
     let caller = identify(req.headers, { secret, now: at });
     if (caller.kind === 'bad-key') return send(401, { error: 'That is not a Skelly API key.' });
@@ -110,19 +111,30 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
       if (origin && !own) return send(403, { error: 'Visitor tokens are for the Skelly site and app. Get an API key at skellyevents.com/developers.' });
       caller = tokenCaller(caller);
     }
+    const refuse = (gate) => {
+      if (gate.retryAfter) res.setHeader('retry-after', String(gate.retryAfter));
+      return send(gate.status, { error: gate.message, retryAfter: gate.retryAfter ?? null });
+    };
+    // Someone this instance already turned away, or a spent day: answered without waking the database.
+    const early = local.check(caller, at);
+    if (early) return refuse(early);
+
+    let conn = null;
+    try { conn = await getDb(); } catch (e) { log(`v1: database connection failed: ${redact(e?.message ?? e)}`); }
+    if (!conn) { res.setHeader('retry-after', '30'); return send(503, { error: 'temporarily unavailable' }); }
 
     let gate;
-    try { gate = await runGate(conn, caller, at); } catch (e) {
+    const bytes = unreported;
+    try { gate = await runGate(conn, caller, at, { bytes }); } catch (e) {
       log(`v1: gate failed: ${redact(e?.message ?? e)}`);
       res.setHeader('retry-after', '30');
       return send(503, { error: 'temporarily unavailable' });
     }
+    unreported -= bytes;
+    local.note(caller, gate, at);
     if (gate.remaining != null && Number.isFinite(gate.remaining)) res.setHeader('ratelimit-remaining', String(gate.remaining));
     if (caller.refresh) res.setHeader('x-skelly-visitor', 'refresh');
-    if (!gate.ok) {
-      if (gate.retryAfter) res.setHeader('retry-after', String(gate.retryAfter));
-      return send(gate.status, { error: gate.message, retryAfter: gate.retryAfter ?? null });
-    }
+    if (!gate.ok) return refuse(gate);
 
     if (route === 'token') return send(200, issueToken(secret, networkOf(clientIp(req.headers)), at));
 
@@ -139,8 +151,9 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     try {
       ({ rows, generatedAt } = await remember(`${route}|${city.id}|${w.from}|${w.to}|${sport ?? ''}`, async () => {
         if (route === 'events') {
-          const r = await queryEvents(conn, { from: w.from, to: w.to });
-          return { generatedAt: r.generatedAt, rows: r.events.filter((e) => (e.region ?? 'austin') === city.id) };
+          // One city in the query (not filtered here), so a miss moves only that city's rows (#gate-budget).
+          const r = await queryEvents(conn, { region: city.id, from: w.from, to: w.to });
+          return { generatedAt: r.generatedAt, rows: r.events };
         }
         const r = await queryOccurrences(conn, { sport, region: city.id, from: w.from, to: w.to });
         return { generatedAt: r.generatedAt, rows: r.occurrences };

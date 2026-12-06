@@ -10,6 +10,7 @@ import { wrapPglite, migrate } from '../lib/db.js';
 import {
   LIMITS, PLANS, STRIKES, gateSecret, clientIp, networkOf, netId, issueToken, checkToken, newApiKey, keyHash,
   identify, windows, counters, decide, runGate, pruneGate, tokenCaller, allowance,
+  BUDGET, BUSY_MESSAGE, budgetSpent, createLocalGate,
 } from '../lib/gate.js';
 import { createHandler, parseWindow, page, cityOf, OWN_ORIGIN } from '../api/v1.js';
 
@@ -214,4 +215,101 @@ test('the live check: passes on a working gate, names what fails', async () => {
   const broken = await checkGate('https://x.test', { fetch: async () => new Response('nope', { status: 500 }), burst: 2 });
   assert.ok(broken.every((r) => !r.ok));
   assert.match(broken.at(-1).detail, /no 429 in 2 calls/);
+});
+
+
+// The whole site's daily budget (Dec 5 2026): Neon's free plan stops the database for the month once
+// its compute hours or transfer run out, so the gate counts the site as a whole and turns free
+// callers away for the day before that can happen, without waking the database to do it.
+test('budget: windows give the UTC day and 5-minute slot; spent when any part passes', () => {
+  const d = windows(NOW).day;
+  assert.deepEqual([d.date, d.slot], ['2026-12-05', Math.floor((18 * 60 + 30) / 5)]);
+  assert.equal(d.end, Date.parse('2026-12-06T00:00:00Z'));
+  assert.equal(budgetSpent({ calls: BUDGET.calls, bytes: BUDGET.bytes, awake: BUDGET.awakeSlots }), null, 'at the line is still fine');
+  assert.equal(budgetSpent({ calls: BUDGET.calls + 1, bytes: 0, awake: 0 }), 'calls');
+  assert.equal(budgetSpent({ calls: 0, bytes: BUDGET.bytes + 1, awake: 0 }), 'bytes');
+  assert.equal(budgetSpent({ calls: 0, bytes: 0, awake: BUDGET.awakeSlots + 1 }), 'awake');
+  const visitor = { kind: 'visitor', subject: 'tok:x', net: 'n' };
+  const busy = decide(visitor, { blocks: [], counts: [], system: { calls: BUDGET.calls + 1, bytes: 0, awake: 0 } }, NOW);
+  assert.deepEqual([busy.ok, busy.status, busy.system, busy.message], [false, 429, 'calls', BUSY_MESSAGE]);
+  assert.equal(busy.retryAfter, Math.ceil((Date.parse('2026-12-06T00:00:00Z') - NOW) / 1000), 'until the UTC day ends');
+  assert.equal(busy.strike, undefined, "a spent day isn't the caller's fault: no strike");
+  const partner = { kind: 'key', subject: 'key:p', net: 'n' };
+  assert.equal(decide(partner, { key: { plan: 'partner' }, blocks: [], counts: [], system: { calls: BUDGET.calls + 1, bytes: 0, awake: 0 } }, NOW).ok, true, 'vteam (partner) still gets through');
+  assert.equal(decide({ ...partner, subject: 'key:f' }, { key: { plan: 'free' }, blocks: [], counts: [], system: { calls: 0, bytes: 0, awake: BUDGET.awakeSlots + 1 } }, NOW).system, 'awake');
+});
+
+test('budget: the statement counts calls, adds bytes, and counts each awake slot once', async () => {
+  const db = await freshDb();
+  const v = identify({ 'x-real-ip': '203.0.113.5', 'x-skelly-visitor': issueToken(SECRET, networkOf('203.0.113.5'), NOW).token }, { secret: SECRET, now: NOW });
+  await runGate(db, v, NOW, { bytes: 1000 });
+  await runGate(db, v, NOW + 60_000, { bytes: 500 });                // same 5-minute slot
+  await runGate(db, v, NOW + 10 * 60_000);                           // a later slot
+  const rows = Object.fromEntries((await db.query("select subject, calls from api_usage_daily where subject like 'system:%'")).map((r) => [r.subject, r.calls]));
+  assert.deepEqual(rows, { 'system:calls': 3, 'system:bytes': 1500 });
+  assert.equal((await db.query('select count(*)::int n from gate_awake'))[0].n, 2);
+  await db.query("update api_usage_daily set calls = $1 where subject = 'system:calls'", [BUDGET.calls]);
+  const over = await runGate(db, v, NOW + 11 * 60_000);
+  assert.deepEqual([over.ok, over.system], [false, 'calls']);
+  await db.query("insert into gate_awake (day, slot) values ('2025-01-01', 1)");
+  await pruneGate(db);
+  assert.equal((await db.query("select count(*)::int n from gate_awake where day = '2025-01-01'"))[0].n, 0, 'old days are pruned');
+});
+
+test('budget: refused callers and a spent day are answered without the database', async () => {
+  const local = createLocalGate();
+  const visitor = { kind: 'visitor', subject: 'tok:a', net: 'n' };
+  const other = { kind: 'visitor', subject: 'tok:b', net: 'n' };
+  assert.equal(local.check(visitor, NOW), null);
+  local.note(visitor, { ok: false, status: 429, retryAfter: 30, message: 'Too many requests. Wait and try again.' }, NOW);
+  assert.equal(local.check(visitor, NOW + 1000).status, 429);
+  assert.equal(local.check(other, NOW + 1000), null, 'only the caller that was refused');
+  assert.equal(local.check(visitor, NOW + 31_000), null, 'the wait ends');
+  local.note(other, { ok: false, status: 429, retryAfter: 100, system: 'awake', message: BUSY_MESSAGE }, NOW);
+  assert.equal(local.check({ kind: 'anonymous', subject: 'anon:z' }, NOW + 1000).message, BUSY_MESSAGE, 'a spent day turns every free caller away');
+  assert.equal(local.check({ kind: 'key', subject: 'key:p' }, NOW + 1000), null, 'keys still reach the gate (partner keys pass)');
+
+  // End to end: once the day is spent, the second call never touches the database.
+  const db = await freshDb();
+  let queries = 0;
+  const counted = { ...db, query: (...a) => { queries++; return db.query(...a); }, exec: (...a) => db.exec(...a), begin: (...a) => db.begin(...a) };
+  await db.query("insert into api_usage_daily (day, subject, calls) values ('2026-12-05', 'system:calls', $1)", [BUDGET.calls]);
+  const regions = [{ id: 'austin', timezone: 'America/Chicago' }];
+  const handler = createHandler({ db: counted, env: { GATE_SECRET: 'test-secret' }, now: () => new Date(NOW), regions, log: () => {} });
+  const first = await call(handler, '/v1/events?city=austin', { 'x-real-ip': '198.51.100.9' });
+  assert.deepEqual([first.status, first.json.error], [429, BUSY_MESSAGE]);
+  const before = queries;
+  const second = await call(handler, '/v1/events?city=austin', { 'x-real-ip': '192.0.2.44' });
+  assert.equal(second.status, 429);
+  assert.equal(queries, before, 'answered from the instance, the database untouched');
+});
+
+test('budget: bytes read from the database are added to the day on the next call', async () => {
+  const db = await freshDb();
+  await db.query(`insert into events (id, category, title, start_date, source_url, data, first_seen_at, last_seen_at, updated_at)
+    values ('a1', 'popup', 'a1', '2026-12-05', 'https://example.test', $1::text::jsonb, now(), now(), now()),
+           ('s1', 'popup', 's1', '2026-12-05', 'https://example.test', $2::text::jsonb, now(), now(), now())`,
+  [JSON.stringify({ id: 'a1', region: 'austin', title: 'a1' }), JSON.stringify({ id: 's1', region: 'seattle', title: 's1'.repeat(500) })]);
+  const regions = [{ id: 'austin', timezone: 'America/Chicago' }];
+  const handler = createHandler({ db, env: { GATE_SECRET: 'test-secret' }, now: () => new Date(NOW), regions, log: () => {} });
+  const tok = await call(handler, '/v1/token', { origin: 'https://skellyevents.com' });
+  const v = { 'x-skelly-visitor': tok.json.token };
+  assert.deepEqual((await call(handler, '/v1/events?city=austin&day=2026-12-05', v)).json.data.map((e) => e.id), ['a1']);
+  await call(handler, '/v1/events?city=austin&day=2026-12-05', v);
+  const [b] = await db.query("select calls from api_usage_daily where subject = 'system:bytes'");
+  assert.ok(b.calls > 0 && b.calls < 500, `only Austin's rows were read (${b.calls} bytes): the city is filtered in the query`);
+});
+
+test('budget alert: fails at half of the day or the month, says what and how much', async () => {
+  const { judgeBudget, MONTH_BUDGET } = await import('../lib/gate-budget.js');
+  const quiet = judgeBudget({ days: [{ day: '2026-12-05', calls: 60, bytes: 3e6, awake: 10 }], month: { bytes: 2e7, awake: 50 } });
+  assert.deepEqual(quiet.problems, []);
+  assert.equal(quiet.rows.length, 5, 'three parts for the day, two for the month');
+  const busyDay = judgeBudget({ days: [{ day: '2026-12-05', calls: BUDGET.calls / 2, bytes: 0, awake: 0 }], month: { bytes: 0, awake: 0 } });
+  assert.match(busyDay.problems[0], /calls at 50%/);
+  const over = judgeBudget({ days: [{ day: '2026-12-05', calls: 0, bytes: 0, awake: BUDGET.awakeSlots + 1 }], month: { bytes: 0, awake: 0 } });
+  assert.match(over.problems[0], /turned away/);
+  const month = judgeBudget({ days: [], month: { bytes: MONTH_BUDGET.bytes * 0.6, awake: 0 } });
+  assert.match(month.problems[0], /this month: bytes read at 60%.*free plan/);
+  assert.ok(MONTH_BUDGET.bytes <= 3.5e9 && MONTH_BUDGET.awakeHours * 0.25 <= 70, "the month's budget fits Neon's free plan (5 GB, 100 CU-hours) with room for the scrapers");
 });
