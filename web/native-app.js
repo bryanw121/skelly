@@ -1,0 +1,18 @@
+// Inside the iOS app (Capacitor, Dec 5 2026) the page is served from capacitor://localhost, so the
+// site's relative addresses would ask the app itself. Requests for data, maps and the API go to
+// skellyevents.com instead; CapacitorHttp sends them natively (capacitor.config.json), so no CORS.
+const SITE = 'https://skellyevents.com';
+const REMOTE = /^\/(api|data|maps|v1)(\/|$)/;
+export const inApp = (loc = globalThis.location) => loc?.protocol === 'capacitor:';
+/** An address the app must fetch from the site, or null to leave it alone. */
+export function remoteUrl(input, loc = globalThis.location) {
+  let u;
+  try { u = new URL(String(input instanceof Request ? input.url : input), loc.href); } catch { return null; }
+  return u.origin === loc.origin && REMOTE.test(u.pathname) ? `${SITE}${u.pathname}${u.search}` : null;
+}
+if (inApp()) {
+  const f = globalThis.fetch.bind(globalThis);
+  globalThis.fetch = (input, init) => { const r = remoteUrl(input); return f(r ?? input, init); };
+  const beacon = navigator.sendBeacon?.bind(navigator);
+  if (beacon) navigator.sendBeacon = (url, data) => beacon(remoteUrl(url) ?? url, data);
+}

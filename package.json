@@ -21,11 +21,14 @@
     "coverage": "c8 node --test --import ./test/support/no-network.mjs && node scripts/coverage-floor.mjs"
   },
   "dependencies": {
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/ios": "^9.1.0",
     "postgres": "3.4.9",
     "preact": "10.29.8"
   },
   "devDependencies": {
     "@babel/core": "7.29.13",
+    "@capacitor/cli": "^9.1.0",
     "@electric-sql/pglite": "0.5.9",
     "@preact/preset-vite": "2.10.6",
     "c8": "12.0.0",
