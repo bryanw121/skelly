@@ -2501,6 +2501,21 @@ test('site: stacked control rows never touch: 8px or more between each (#256)', 
   }
 });
 
+test('site: on a phone, a flick back to the top while the head folds still opens it (Dec 6 2026)', async () => {
+  // Scrolls during the fold's slide were ignored; reaching the top inside it left the head folded there.
+  await open({ events: EVENTS, programs: PROGRAMS, index: AUSTIN_INDEX, regions: { austin: SCHEDULE }, touch: true });
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (let i = 0; i < 3; i++) {
+    await page.evaluate(() => { document.body.style.minHeight = '6000px'; scrollTo(0, 200); });
+    await page.waitForTimeout(200);
+    await page.evaluate(() => scrollTo(0, 900)); // folds
+    await page.waitForTimeout(60);
+    await page.evaluate(() => scrollTo(0, 0)); // back at the top before the fold has settled
+    await page.locator('#calendarModes [data-view="leagues"]').waitFor({ state: 'visible', timeout: 2000 });
+  }
+  assert.deepEqual(pageErrors, []);
+});
+
 test('site: on a phone, scrolled, the controls take at most a quarter of the screen; tap or scroll up opens them (#255)', async () => {
   await open({ events: EVENTS, programs: PROGRAMS, index: AUSTIN_INDEX, regions: { austin: SCHEDULE }, touch: true });
   await page.setViewportSize({ width: 375, height: 812 });
