@@ -111,3 +111,14 @@ test('Swift checks compile as libraries with an @main entry point', () => {
     for (const line of y.split('\n').filter((l) => l.includes('swiftc '))) assert.match(line, /-parse-as-library/, `${wf}: ${line.trim()}`);
   }
 });
+
+// Dec 5 2026: the first TestFlight archive was signed for development, which needs a registered
+// device; the team has none, so it failed. App Store builds are signed for distribution.
+test('the TestFlight archive is signed for distribution', () => {
+  const y = readFileSync(new URL('../.github/workflows/testflight.yml', import.meta.url), 'utf8');
+  const archive = y.slice(y.indexOf('xcodebuild -project'), y.indexOf(' archive', y.indexOf('xcodebuild -project')) + 8);
+  assert.match(archive, /CODE_SIGN_IDENTITY="Apple Distribution"/);
+  assert.match(archive, /-allowProvisioningUpdates|AUTH\[@\]/);
+  const opts = readFileSync(new URL('../ios/ExportOptions.plist', import.meta.url), 'utf8');
+  assert.match(opts, /<key>method<\/key>\s*<string>app-store-connect<\/string>/);
+});
