@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T20:04:52.119Z",
+  "generatedAt": "2026-12-06T20:08:01.753Z",
   "sources": [
     {
       "id": "austin-club-openplay",
@@ -104,7 +104,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T19:10:37.552Z",
+      "checkedAt": "2026-12-06T20:06:10.415Z",
       "count": 4
     },
     {
@@ -131,7 +131,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T19:10:38.408Z",
+      "checkedAt": "2026-12-06T20:06:10.416Z",
       "count": 3
     },
     {
@@ -244,7 +244,7 @@
       "kind": "City parks schedule",
       "site": "https://parks.georgetown.org/?p=18244",
       "ok": false,
-      "checkedAt": "2026-12-06T19:59:06.285Z",
+      "checkedAt": "2026-12-06T20:06:10.416Z",
       "failingSince": "2026-11-15T16:13:18.374Z",
       "error": "fetch failed",
       "kept": 0
@@ -269,7 +269,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T19:10:47.417Z",
+      "checkedAt": "2026-12-06T20:06:10.416Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -429,7 +429,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T19:10:59.114Z",
+      "checkedAt": "2026-12-06T20:06:10.416Z",
       "count": 20
     },
     {
@@ -455,7 +455,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-06T19:11:09.906Z",
+      "checkedAt": "2026-12-06T20:06:10.416Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -481,7 +481,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T19:11:11.114Z",
+      "checkedAt": "2026-12-06T20:06:10.534Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -16342,33 +16342,6 @@
       "region": "seattle"
     },
     {
-      "id": "src-greenbriar-community-center",
-      "name": "Greenbriar Community Center",
-      "city": "Fort Worth",
-      "address": "5200 Hemphill Street, Fort Worth, TX, 76115",
-      "lat": 32.66901,
-      "lng": -97.33189,
-      "region": "dallas"
-    },
-    {
-      "id": "src-southwest-community-center",
-      "name": "Southwest Community Center",
-      "city": "Fort Worth",
-      "address": "6300 Welch Avenue, Fort Worth, TX, 76133",
-      "lat": 32.6548,
-      "lng": -97.38199,
-      "region": "dallas"
-    },
-    {
-      "id": "src-usspt",
-      "name": "USSPT",
-      "city": "Lewisville",
-      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
-      "lat": 33.06454,
-      "lng": -97.005745,
-      "region": "dallas"
-    },
-    {
       "id": "src-absolute-volleyball-academy-and-absolute-beach",
       "name": "Absolute Volleyball Academy and Absolute Beach",
       "city": "Houston",
@@ -16466,6 +16439,33 @@
       "lat": 29.72073,
       "lng": -95.50309,
       "region": "houston"
+    },
+    {
+      "id": "src-greenbriar-community-center",
+      "name": "Greenbriar Community Center",
+      "city": "Fort Worth",
+      "address": "5200 Hemphill Street, Fort Worth, TX, 76115",
+      "lat": 32.66901,
+      "lng": -97.33189,
+      "region": "dallas"
+    },
+    {
+      "id": "src-southwest-community-center",
+      "name": "Southwest Community Center",
+      "city": "Fort Worth",
+      "address": "6300 Welch Avenue, Fort Worth, TX, 76133",
+      "lat": 32.6548,
+      "lng": -97.38199,
+      "region": "dallas"
+    },
+    {
+      "id": "src-usspt",
+      "name": "USSPT",
+      "city": "Lewisville",
+      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
+      "lat": 33.06454,
+      "lng": -97.005745,
+      "region": "dallas"
     }
   ]
 }

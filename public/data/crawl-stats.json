@@ -2,6 +2,46 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-06T20:08:04.797Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-06T20:08:04.643Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-06T20:08:02.075Z",
+   "hosts": {
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 91
+    },
+    "sweatpals.com": {
+     "requests": 4,
+     "ok": 4,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2204
+    },
+    "reclub.co": {
+     "requests": 46,
+     "ok": 46,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 65474
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-06T20:04:55.676Z",
    "hosts": {}
   },
@@ -1764,30 +1804,6 @@
   {
    "job": "events",
    "at": "2026-12-05T01:10:17.118Z",
-   "hosts": {}
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-05T01:10:14.327Z",
-   "hosts": {
-    "parks.georgetown.org": {
-     "requests": 1,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 250
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-05T01:04:38.230Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-05T01:04:38.067Z",
    "hosts": {}
   }
  ]
