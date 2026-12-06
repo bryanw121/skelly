@@ -5,7 +5,7 @@ name: iOS app
 # TestFlight workflow. Runs when the app's files change, and by hand from the Actions tab.
 on:
   pull_request:
-    paths: [ios/**, capacitor.config.json, web/native-app.js, vite.config.js, package.json, .github/workflows/ios-app.yml]
+    paths: [ios/**, test/fixtures/widget-rank.json, lib/widget.js, capacitor.config.json, web/native-app.js, vite.config.js, package.json, .github/workflows/ios-app.yml]
   workflow_dispatch:
 
 jobs:
@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: 24 # Capacitor 9's CLI needs Node 24
           cache: npm
+      - name: Widget order matches test/fixtures/widget-rank.json
+        run: swiftc ios/App/SkellyWidget/Feed.swift ios/checks/RankingCheck.swift -o /tmp/rankcheck && /tmp/rankcheck test/fixtures/widget-rank.json
       - run: npm ci
       - run: npm run build:app
       - run: npx cap sync ios
@@ -33,6 +35,7 @@ jobs:
           xcrun simctl boot "$DEVICE"
           xcrun simctl bootstatus "$DEVICE" -b
           APP=$(find build/Build/Products -name 'App.app' -maxdepth 3 | head -1)
+          test -d "$APP/PlugIns/SkellyWidget.appex" || { echo "the widget isn't in the app"; exit 1; }
           xcrun simctl install "$DEVICE" "$APP"
           xcrun simctl location "$DEVICE" set 30.2672,-97.7431 || true
           xcrun simctl launch "$DEVICE" com.skellyevents.skelly

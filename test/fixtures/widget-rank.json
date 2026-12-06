@@ -1,0 +1,31 @@
+{
+  "_doc": "Expected widget order (ios/App/SkellyWidget/Feed.swift, Ranking.picks): happening now first, then nearest (within a mile is a tie), then soonest. Checked on macOS by ios/checks/RankingCheck.swift (.github/workflows/ios-app.yml). All data invented.",
+  "cases": [
+    {
+      "name": "events: now first, then nearest, ties by day, past ones dropped",
+      "topic": "events", "now": "2026-12-06T18:00:00Z", "tz": "America/Chicago", "at": [30.27, -97.74],
+      "feed": { "v": 1, "generatedAt": "2026-12-06T12:00:00Z", "region": { "id": "x", "name": "X" }, "sessions": {},
+        "events": [
+          { "id": "far-today", "title": "Far", "kind": "market", "start": "2026-12-06", "time": "15:00", "lat": 30.40, "lng": -97.74, "url": "https://skellyevents.com/?event=far" },
+          { "id": "near-sun", "title": "Near Sun", "kind": "popup", "start": "2026-12-07", "time": "10:00", "lat": 30.275, "lng": -97.74, "url": "https://skellyevents.com/?event=ns" },
+          { "id": "near-mon", "title": "Near Mon", "kind": "popup", "start": "2026-12-08", "lat": 30.272, "lng": -97.74, "url": "https://skellyevents.com/?event=nm" },
+          { "id": "on-now", "title": "On now", "kind": "popup", "start": "2026-12-05", "end": "2026-12-10", "lat": 30.33, "lng": -97.74, "url": "https://skellyevents.com/?event=now" },
+          { "id": "gone", "title": "Over", "kind": "event", "start": "2026-12-01", "end": "2026-12-03", "lat": 30.27, "lng": -97.74, "url": "https://skellyevents.com/?event=gone" }
+        ] },
+      "expect": ["on-now", "near-sun", "near-mon", "far-today"]
+    },
+    {
+      "name": "sport: ended sessions dropped; in-progress first; nearest then soonest",
+      "topic": "volleyball", "now": "2026-12-06T18:00:00Z", "tz": "America/Chicago", "at": [30.27, -97.74],
+      "feed": { "v": 1, "generatedAt": "2026-12-06T12:00:00Z", "region": { "id": "x", "name": "X" }, "events": [],
+        "sessions": { "volleyball": [
+          { "id": "ended", "title": "Done", "starts": "2026-12-06T14:00:00Z", "ends": "2026-12-06T16:00:00Z", "lat": 30.27, "lng": -97.74, "url": "https://example.com/a" },
+          { "id": "later-near", "title": "Open play", "starts": "2026-12-07T00:00:00Z", "lat": 30.271, "lng": -97.74, "price": "$10 / person", "url": "https://example.com/b" },
+          { "id": "sooner-near", "title": "Open play", "starts": "2026-12-06T20:00:00Z", "lat": 30.272, "lng": -97.74, "url": "https://example.com/c" },
+          { "id": "playing", "title": "Sand doubles", "starts": "2026-12-06T17:00:00Z", "ends": "2026-12-06T19:00:00Z", "lat": 30.36, "lng": -97.74, "url": "https://example.com/d" },
+          { "id": "far", "title": "Open play", "starts": "2026-12-06T19:00:00Z", "lat": 30.45, "lng": -97.74, "url": "https://example.com/e" }
+        ] } },
+      "expect": ["playing", "sooner-near", "later-near", "far"]
+    }
+  ]
+}
