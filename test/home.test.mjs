@@ -161,3 +161,14 @@ test('Add all to calendar: one file, a reminder an hour before a timed start, th
   assert.match(ics, /TRIGGER:-PT15H/);
   assert.ok(ics.endsWith('END:VCALENDAR\r\n'));
 });
+
+test('when: a range of days (#350), in either order; clamped to today; one day reads as that day', () => {
+  assert.equal(normalWhen('2026-12-10..2026-12-14', TODAY), '2026-12-10..2026-12-14');
+  assert.equal(normalWhen('2026-12-14..2026-12-10', TODAY), '2026-12-10..2026-12-14');
+  assert.equal(normalWhen('2026-11-20..2026-12-02', TODAY), `${TODAY}..2026-12-02`, 'starts today when it began earlier');
+  assert.equal(normalWhen('2026-11-01..2026-11-05', TODAY), 'today', 'a range already over');
+  assert.equal(normalWhen('2026-12-05..2026-12-05', TODAY), '2026-12-05');
+  assert.equal(normalWhen('2026-11-29..2026-11-29', TODAY), 'tomorrow');
+  assert.deepEqual(whenDays('2026-12-10..2026-12-14', TODAY), { from: '2026-12-10', to: '2026-12-14' });
+  assert.equal(whenLabel('2026-12-10..2026-12-14', TODAY), 'Thu, Dec 10 – Mon, Dec 14');
+});

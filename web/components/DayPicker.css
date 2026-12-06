@@ -1,0 +1,26 @@
+/* The 📅 calendar (#350). Loaded with the calendar's own chunk, so it costs the first load nothing. */
+.dp-day:disabled::after{display:none}
+.dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.dp-head b{font:800 20px/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.dp-nav{width:44px;height:44px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.dp-nav:disabled{opacity:.35;cursor:default}
+.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;justify-items:center}
+.dp-dow{font:600 11px var(--mono);color:var(--muted);padding:4px 0}
+.dp-day{position:relative;width:100%;max-width:48px;aspect-ratio:1;min-height:44px;border:1px solid transparent;border-radius:999px;background:none;color:var(--ink);font:600 15px var(--body);cursor:pointer;touch-action:manipulation}
+.dp-day.today{border-color:var(--line)}
+.dp-day.has::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--accent)}
+.dp-day[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.dp-day[aria-pressed="true"].has::after{background:var(--bg)}
+.dp-day:disabled{opacity:.3;cursor:default}
+.dp-day:not(:disabled):not([aria-pressed="true"]):hover{background:var(--chip-bg)}
+.dp-note{margin:10px 0 0}
+.dp-sel{display:flex;gap:8px;margin:0 0 12px}
+.dp-box{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.dp-box small{display:block;font:600 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.dp-box b{display:block;font:600 15px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-box.act{border:2px solid var(--accent);padding:7px 11px}
+.dp-cell{display:flex;justify-content:center;width:100%}
+.dp-cell.band{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.dp-cell.bs{border-radius:999px 0 0 999px}.dp-cell.be{border-radius:0 999px 999px 0}.dp-cell.bs.be{border-radius:999px}
+.dp-go{width:100%;margin-top:12px}
+.dp-go:disabled{opacity:.5;cursor:default}

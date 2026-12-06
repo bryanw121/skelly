@@ -181,7 +181,7 @@ export function createHome(ctx: HomeCtx) {
     void import('./components/DayPicker').then(({ openDayPicker }) => openDayPicker({
       today, on: when(), last: last < addDays(today, 120) ? last : addDays(today, 120),
       has: (iso) => list.some((e) => isOnDay(e, iso)),
-      quick: [{ id: 'weekend', label: 'This weekend' }, { id: 'all', label: 'Any day' }],
+      count: (w) => countFor(list, { when: normalWhen(w, today), today, nowMin: ctx.nowMin(), milesOf }), noun: ['event', 'events'],
       pick: setWhen,
     }, opener));
   }
