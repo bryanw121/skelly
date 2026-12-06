@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T02:19:45.288Z",
+  "generatedAt": "2026-12-06T04:18:22.930Z",
   "region": {
     "id": "dallas",
     "name": "Dallas–Fort Worth, TX",
@@ -27,7 +27,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T02:14:24.879Z",
+      "checkedAt": "2026-12-06T04:13:06.254Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -55,11 +55,12 @@
       "adapter": "foro",
       "kind": "Venue's open-play hours page",
       "site": "https://www.forosportsclub.com/fridayopenplay",
-      "ok": false,
-      "checkedAt": "2026-12-06T02:14:28.686Z",
-      "failingSince": "2026-12-06T02:14:28.686Z",
-      "error": "The operation was aborted due to timeout",
-      "kept": 0
+      "ok": true,
+      "checkedAt": "2026-12-06T04:13:09.771Z",
+      "count": 0,
+      "warnings": [
+        "FORO lists open play as \"coming soon\": no volleyball open play to show until it returns."
+      ]
     },
     {
       "id": "dfw-city-active",

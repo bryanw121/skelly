@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T02:19:45.288Z",
+  "generatedAt": "2026-12-06T04:18:22.930Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -79,8 +79,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T02:14:48.263Z",
-      "count": 23
+      "checkedAt": "2026-12-06T04:13:10.283Z",
+      "count": 21
     },
     {
       "id": "houston-city-active",
@@ -105,7 +105,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-06T02:14:53.775Z",
+      "checkedAt": "2026-12-06T04:13:14.186Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -330,6 +330,33 @@
       "status": "scheduled"
     },
     {
+      "id": "reclub-BVGE8S",
+      "date": "2026-12-19",
+      "start": "16:00",
+      "end": "18:00",
+      "title": "Saturday Intermediate Level + Up INDOOR Volleyball (2 Courts) ($10) @ The Zone(4 pm - 6 pm)",
+      "venue": "The Zone",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Cultural Diversity Volleyball Social.",
+      "capacity": 40,
+      "signup": {
+        "url": "https://reclub.co/m/BVGE8S",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/BVGE8S",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-05",
+      "venueId": "src-the-zone",
+      "status": "scheduled"
+    },
+    {
       "id": "reclub-3IMJE4",
       "date": "2026-12-11",
       "start": "18:00",
@@ -490,88 +517,6 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-05",
       "venueId": "src-t4-court-rentals",
-      "status": "scheduled"
-    },
-    {
-      "id": "reclub-NXY3L4",
-      "date": "2026-12-05",
-      "start": "13:00",
-      "end": "21:00",
-      "title": "Saturday Open Play 4x4",
-      "venue": "Houston Stars",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": "$12",
-      "note": "Hosted by Blastros Sand Volleyball, every Saturday.",
-      "capacity": 100,
-      "signup": {
-        "url": "https://reclub.co/m/NXY3L4",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/NXY3L4",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-05",
-      "venueId": "src-houston-stars",
-      "status": "rescheduled",
-      "previousStart": "2026-12-05 16:00"
-    },
-    {
-      "id": "reclub-YEWZFV",
-      "date": "2026-12-05",
-      "start": "17:00",
-      "end": "21:00",
-      "title": "The Volleyball Hangout",
-      "venue": "Collins Park",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": null,
-      "note": "Hosted by The Volleyball Hangout, every Saturday.",
-      "capacity": 30,
-      "signup": {
-        "url": "https://reclub.co/m/YEWZFV",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/YEWZFV",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-05",
-      "venueId": "src-collins-park",
-      "status": "scheduled"
-    },
-    {
-      "id": "reclub-MBA5QX",
-      "date": "2026-12-05",
-      "start": "17:00",
-      "end": "21:00",
-      "title": "The Volleyball Hangout",
-      "venue": "Collins Park",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": null,
-      "note": "Hosted by The Volleyball Hangout, every Saturday.",
-      "capacity": 30,
-      "signup": {
-        "url": "https://reclub.co/m/MBA5QX",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/MBA5QX",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-05",
-      "venueId": "src-collins-park",
       "status": "scheduled"
     },
     {
@@ -1039,15 +984,6 @@
       "address": "1419 Vander Wilt Lane, Katy, Tx",
       "lat": 29.7893,
       "lng": -95.7427,
-      "region": "houston"
-    },
-    {
-      "id": "src-houston-stars",
-      "name": "Houston Stars",
-      "city": "Houston",
-      "address": "6942 Cotton Drive, Houston, Tx",
-      "lat": 29.836397,
-      "lng": -95.49456,
       "region": "houston"
     },
     {

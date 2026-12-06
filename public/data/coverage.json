@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T02:32:01.470Z",
+ "generatedAt": "2026-12-06T04:28:39.560Z",
  "regions": [
   {
    "id": "austin",
@@ -45,7 +45,7 @@
      "venue": "Austin Pickle Ranch",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 85,
+     "sessions": 82,
      "pinned": true,
      "booking": true,
      "via": [
@@ -57,7 +57,7 @@
      "venue": "Pickle Pit Stop",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 81,
+     "sessions": 80,
      "pinned": true,
      "booking": true,
      "via": [
@@ -90,20 +90,6 @@
      "lead": false
     },
     {
-     "venue": "Volleyworld (Pflugerville)",
-     "city": "Pflugerville",
-     "sport": "volleyball",
-     "sessions": 15,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "manual",
-      "reclub",
-      "volleyworld"
-     ],
-     "lead": false
-    },
-    {
      "venue": "Ice & Field at The Crossover",
      "city": "Cedar Park",
      "sport": "ice_skating",
@@ -112,6 +98,20 @@
      "booking": false,
      "via": [
       "ice-and-field"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Volleyworld (Pflugerville)",
+     "city": "Pflugerville",
+     "sport": "volleyball",
+     "sessions": 14,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "manual",
+      "reclub",
+      "volleyworld"
      ],
      "lead": false
     },
@@ -432,7 +432,7 @@
      "venue": "Collins Park",
      "city": "Houston",
      "sport": "volleyball",
-     "sessions": 6,
+     "sessions": 4,
      "pinned": true,
      "booking": false,
      "via": [
@@ -489,6 +489,18 @@
      "lead": true
     },
     {
+     "venue": "The Zone",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 2,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
      "venue": "Blastros",
      "city": "Houston",
      "sport": "volleyball",
@@ -513,18 +525,6 @@
      "lead": true
     },
     {
-     "venue": "Houston Stars",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
      "venue": "Skyline Volleyball Academy",
      "city": "Houston",
      "sport": "volleyball",
@@ -538,18 +538,6 @@
     },
     {
      "venue": "T4 Court Rentals",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
-     "venue": "The Zone",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,
