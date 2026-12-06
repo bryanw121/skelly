@@ -5,10 +5,10 @@
 import { mount } from './components/mount';
 import { Icon, ICON } from './components/Icons';
 import { DayChip } from './components/EventsHome';
-import { weekendOf } from './sport-days.js';
+import { setSportDays, sportDays, sportWhen } from './sport-days.js';
 
 export type SportsWhenCtx = {
-  st: { di: number; wk: boolean; view: string };
+  st: { di: number; to: number; view: string };
   week: () => string[];
   /** How many sessions the day has (0 for court bookings, which count none). */
   count: (iso: string) => number;
@@ -27,8 +27,7 @@ const $ = (id: string) => document.getElementById(id)!;
 export function createSportsWhen(ctx: SportsWhenCtx) {
   const st = ctx.st;
   function pick(v: string) {
-    const week = ctx.week();
-    if (v === 'weekend') { st.wk = true; st.di = weekendOf(week)[0] ?? 0; } else { st.wk = false; st.di = v === 'today' ? 0 : Math.max(0, week.indexOf(v)); }
+    setSportDays(st, v, ctx.week());
     ctx.changed();
   }
   function render() {
@@ -38,12 +37,12 @@ export function createSportsWhen(ctx: SportsWhenCtx) {
     const openplay = st.view === 'openplay';
     const lv = ctx.level();
     const filtersOn = (lv.off ? 0 : lv.on ? 1 : 0) + (openplay && ctx.timeOn() ? 1 : 0);
-    const label = st.wk ? 'This weekend' : st.di === 0 ? '' : st.di === 1 ? 'Tomorrow' : ctx.dayName(week[st.di]);
+    const label = st.to > st.di ? `${ctx.dayName(week[st.di])} – ${ctx.dayName(week[st.to])}` : st.di === 0 ? '' : st.di === 1 ? 'Tomorrow' : ctx.dayName(week[st.di]);
     mount(
       <>
         <DayChip label={label} onClick={(e) => { const at = e.currentTarget; void import('./components/DayPicker').then(({ openDayPicker }) => openDayPicker({
-          today: week[0], on: st.wk ? 'weekend' : st.di === 0 ? 'today' : week[st.di], last: week[week.length - 1],
-          has: (iso) => ctx.count(iso) > 0, quick: weekendOf(week).length ? [{ id: 'weekend', label: 'This weekend' }] : [],
+          today: week[0], on: sportWhen(st, week), last: week[week.length - 1], has: (iso) => ctx.count(iso) > 0,
+          count: st.view === 'booking' ? undefined : (w) => { const r = { di: 0, to: 0 }; setSportDays(r, w, week); return sportDays(r, week).reduce((n, iso) => n + ctx.count(iso), 0); }, noun: ['session', 'sessions'],
           note: 'Sports schedules go a week ahead.', pick,
         }, at)); }} clearAttr={{ 'data-di': '0' }} />
         {lv.off && !openplay ? null : (
@@ -56,5 +55,17 @@ export function createSportsWhen(ctx: SportsWhenCtx) {
     $('levelPart').hidden = lv.off;
     $('timePart').hidden = !openplay;
   }
-  return { render };
+  /** Containers for the picked days after the first (#350: a range lists each day under the first). */
+  function moreDays(n: number) {
+    const host = $('moreDays');
+    while (host.children.length > n) host.lastElementChild!.remove();
+    while (host.children.length < n) {
+      const d = document.createElement('div'); d.className = 'day-more';
+      const head = document.createElement('div'); head.className = 'dayhead'; head.append(document.createElement('h2'));
+      const list = document.createElement('div'); list.className = 'list';
+      d.append(head, list); host.append(d);
+    }
+    return [...host.children].map((c) => ({ title: c.querySelector('h2') as HTMLElement, list: c.querySelector('.list') as HTMLElement }));
+  }
+  return { render, moreDays };
 }
