@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import { repoPath } from '../lib/paths.js';
 import { loadRegions } from '../lib/regions.js';
-import { nextYield, quietReport, quietSources } from '../lib/quiet.js';
+import { nextYield, quietOnPurpose, quietReport, quietSources } from '../lib/quiet.js';
 
 const dir = process.argv[2] ?? repoPath('public/data');
 const now = Number(process.argv[3] ?? Date.now());
@@ -20,10 +20,11 @@ for (const id of existsSync(regionsDir) ? readdirSync(regionsDir) : []) add('sch
 add('programs', null, read('programs.json')?.sources?.map((s) => ({ ...s, region: s.regions?.join(', ') })));
 add('events', null, read('events-sources.json')?.sources);
 
-// Empty on purpose: paused, or `quietOk` in its config.
+// Empty on purpose: paused, or held by `quietUntil` in its config (until that day).
 const skip = new Set();
+const today = new Date(now).toISOString().slice(0, 10);
 const configs = [...loadRegions().map((r) => r.sources?.sources), ...['programs', 'events'].map((f) => { try { return JSON.parse(readFileSync(repoPath(`config/${f}.json`), 'utf8')).sources; } catch { return []; } })];
-for (const list of configs) for (const s of list ?? []) if (s.paused || s.quietOk || s.options?.quietOk) skip.add(s.id);
+for (const list of configs) for (const s of list ?? []) if (quietOnPurpose(s, today)) skip.add(s.id);
 
 const state = nextYield(read('source-yield.json')?.sources, rows, now);
 writeFileSync(join(dir, 'source-yield.json'), `${JSON.stringify({ updatedAt: new Date(now).toISOString(), sources: state }, null, 1)}\n`);

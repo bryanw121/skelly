@@ -7,6 +7,8 @@
   "sources": [
     {
       "id": "dallas-reclub",
+      "quietUntil": "2027-01-15",
+      "_quiet": "Neither club lists an upcoming meet on Reclub (checked in a browser, Dec 6, 2026); weekly discovery adds active DFW clubs when it finds them.",
       "name": "Reclub · DFW clubs",
       "adapter": "reclub",
       "cadence": "1h",
@@ -69,6 +71,8 @@
     },
     {
       "id": "foro",
+      "quietUntil": "2027-02-28",
+      "_quiet": "FORO lists open play as \"coming soon\" (Dec 6, 2026).",
       "name": "FORO Sports Club, North Dallas",
       "site": "https://www.forosportsclub.com/fridayopenplay",
       "adapter": "foro",
@@ -89,6 +93,8 @@
     },
     {
       "id": "dfw-city-active-pickleball",
+      "quietUntil": "2027-01-31",
+      "_quiet": "Fort Worth's fall pickleball open plays ended Nov 30, 2026; the 2027 programs aren't listed yet.",
       "name": "City of Fort Worth rec centers · pickleball",
       "adapter": "active",
       "sport": "pickleball",

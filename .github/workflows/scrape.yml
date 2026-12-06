@@ -164,8 +164,9 @@ jobs:
             open=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "[.[] | select(.title | startswith(\"$title\"))][0].number // empty")
             if [ -s "$f" ]; then
               if [ -n "$open" ]; then
-                last=$(gh issue view "$open" --json body,comments --jq '(.comments | last | .body) // .body')
-                if [ "$last" = "$(cat "$f")" ]; then
+                # Same failures apart from the date: no comment (lib/same-report.js; #53 got the
+                # same Georgetown failure every day for a month).
+                if gh issue view "$open" --json body,comments --jq '(.comments | last | .body) // .body' | node scripts/same-report.mjs "$f"; then
                   echo "$key: same failures as the last report on #$open; not commenting."
                 else
                   gh issue comment "$open" --body-file "$f"
