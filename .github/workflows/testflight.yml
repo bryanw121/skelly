@@ -1,0 +1,63 @@
+name: TestFlight
+
+# Builds the Skelly iPhone app (with its widget) and uploads it to TestFlight, signed automatically
+# with the App Store Connect API key. Nothing reaches the App Store until it's submitted by hand
+# after a TestFlight test (rule: test every release before the public sees it).
+# Needs: secret ASC_KEY_P8 (the .p8 file's text), variables ASC_KEY_ID and ASC_ISSUER_ID. Team 82WZPXAN6U (not secret; APPLE_TEAM_ID overrides).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [ios/**, web/**, capacitor.config.json]
+
+concurrency: { group: testflight, cancel-in-progress: false }
+
+jobs:
+  upload:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Everything it needs is set
+        env:
+          KEY: ${{ secrets.ASC_KEY_P8 }}
+          KEY_ID: ${{ vars.ASC_KEY_ID }}
+          ISSUER: ${{ vars.ASC_ISSUER_ID }}
+          TEAM: ${{ vars.APPLE_TEAM_ID || '82WZPXAN6U' }}
+        run: |
+          missing=""
+          [ -n "$KEY" ] || missing="$missing secret:ASC_KEY_P8"
+          [ -n "$KEY_ID" ] || missing="$missing var:ASC_KEY_ID"
+          [ -n "$ISSUER" ] || missing="$missing var:ASC_ISSUER_ID"
+          [ -n "$TEAM" ] || missing="$missing var:APPLE_TEAM_ID"
+          if [ -n "$missing" ]; then echo "::error::Not set:$missing (Settings › Secrets and variables › Actions)"; exit 1; fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:app
+      - run: npx cap sync ios
+      - name: Archive and upload
+        env:
+          KEY: ${{ secrets.ASC_KEY_P8 }}
+          KEY_ID: ${{ vars.ASC_KEY_ID }}
+          ISSUER: ${{ vars.ASC_ISSUER_ID }}
+          TEAM: ${{ vars.APPLE_TEAM_ID || '82WZPXAN6U' }}
+          BUILD: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          KEYFILE="$RUNNER_TEMP/AuthKey_$KEY_ID.p8"
+          printf '%s' "$KEY" > "$KEYFILE"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEYFILE" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Skelly.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$BUILD" "${AUTH[@]}" archive | tail -n 40
+          test -d "$RUNNER_TEMP/Skelly.xcarchive/Products/Applications/App.app/PlugIns/SkellyWidget.appex"
+          cp ios/ExportOptions.plist "$RUNNER_TEMP/ExportOptions.plist"
+          /usr/libexec/PlistBuddy -c "Set :teamID $TEAM" "$RUNNER_TEMP/ExportOptions.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Skelly.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" "${AUTH[@]}" | tail -n 40
+          rm -f "$KEYFILE"
+          echo "Build $BUILD uploaded; it shows in TestFlight after Apple's processing (about 10–30 min)." >> "$GITHUB_STEP_SUMMARY"

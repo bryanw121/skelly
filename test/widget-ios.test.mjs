@@ -63,3 +63,18 @@ test('widget colours outside the posters follow light and dark mode', () => {
   }
   assert.match(src, /containerBackground\(Palette\.panel/);
 });
+
+// App Store uploads are refused for an icon with transparency or the wrong size (Dec 5 2026).
+test('the app icon is a 1024×1024 PNG with no alpha channel', () => {
+  const dir = new URL('../ios/App/App/Assets.xcassets/AppIcon.appiconset/', import.meta.url);
+  const { images } = JSON.parse(readFileSync(new URL('Contents.json', dir), 'utf8'));
+  const files = images.map((i) => i.filename).filter(Boolean);
+  assert.ok(files.length >= 1, 'an icon file is listed');
+  for (const f of files) {
+    const png = readFileSync(new URL(f, dir));
+    assert.equal(png.toString('latin1', 1, 4), 'PNG', `${f} is a PNG`);
+    assert.equal(png.readUInt32BE(16), 1024, `${f} width`);
+    assert.equal(png.readUInt32BE(20), 1024, `${f} height`);
+    assert.ok([0, 2].includes(png[25]), `${f} has no alpha (colour type ${png[25]})`);
+  }
+});
