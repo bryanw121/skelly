@@ -1,0 +1,15 @@
+{
+  "appId": "com.skellyevents.skelly",
+  "appName": "Skelly",
+  "webDir": "dist",
+  "ios": {
+    "contentInset": "automatic",
+    "scheme": "Skelly",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

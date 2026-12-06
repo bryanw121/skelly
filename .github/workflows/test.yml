@@ -52,6 +52,12 @@ jobs:
       - name: Site e2e
         if: runner.os == 'Linux'
         run: npm run test:e2e
+      # The iPhone widget's ranking (Swift, Foundation only) against test/fixtures/widget-rank.json.
+      # Linux runners ship Swift and start in minutes; the Mac job (ios-app.yml) can queue for hours,
+      # which is how a compile error sat unseen for 3 hours on Dec 5 2026.
+      - name: Widget ranking (Swift)
+        if: runner.os == 'Linux'
+        run: swiftc -parse-as-library ios/App/SkellyWidget/Feed.swift ios/checks/RankingCheck.swift -o /tmp/rankcheck && /tmp/rankcheck test/fixtures/widget-rank.json
       # Every entry point must at least parse and resolve its imports on each OS.
       - name: Syntax-check scripts
         shell: bash

@@ -1,0 +1,113 @@
+// The iPhone widget (ios/App/SkellyWidget) reads data/widget/<region>.json and data/index.json and
+// draws art from its asset catalog. A field the Swift models require, or an art name the code asks
+// for, that goes missing would leave the widget blank, so these break the build first (Dec 5 2026).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { widgetFeed } from '../lib/widget.js';
+
+const swift = readFileSync(new URL('../ios/App/SkellyWidget/Feed.swift', import.meta.url), 'utf8');
+const assets = new URL('../ios/App/SkellyWidget/Assets.xcassets/', import.meta.url);
+
+/** The non-optional `let` fields of a Swift struct in Feed.swift. */
+const required = (name) => {
+  const start = swift.indexOf('{', swift.indexOf(`struct ${name}`));
+  let depth = 0, end = start;
+  for (; end < swift.length; end++) { if (swift[end] === '{') depth++; else if (swift[end] === '}' && --depth === 0) break; }
+  const body = swift.slice(start + 1, end);
+  return [...body.matchAll(/let (\w+): ([^;\n]+)/g)].filter((m) => !m[2].replace(/\/\/.*/, '').trim().endsWith('?')).map((m) => m[1]);
+};
+
+test('the widget feed has every field the iPhone widget requires', () => {
+  const region = { id: 'r', name: 'R', timezone: 'America/Chicago' };
+  const now = Date.parse('2026-12-06T18:00:00Z');
+  const feed = widgetFeed({
+    region, now,
+    events: [{ id: 'e', region: 'r', title: 'T', kind: 'popup', startDate: '2026-12-06', lat: 1, lng: 2 }],
+    occurrences: [{ id: 'o', region: 'r', session_id: 's', sport: 'volleyball', title: 'Open play', starts_at: '2026-12-06T20:00:00Z' }],
+    sessions: [{ id: 's', venueId: 'v' }], venues: [{ id: 'v', name: 'Gym', lat: 1, lng: 2 }],
+  });
+  for (const f of required('WidgetFeed')) assert.ok(f in feed, `feed.${f}`);
+  for (const f of required('RegionRef')) assert.ok(f in feed.region, `region.${f}`);
+  for (const f of required('FeedEvent')) assert.ok(f in feed.events[0], `event.${f}`);
+  for (const f of required('FeedSession')) assert.ok(f in feed.sessions.volleyball[0], `session.${f}`);
+  assert.ok(required('FeedEvent').includes('url') && required('FeedSession').includes('starts'), 'the Swift parse found the fields');
+});
+
+test('the city list has what the widget needs to find the nearest city', () => {
+  const pipeline = readFileSync(new URL('../lib/pipeline.js', import.meta.url), 'utf8');
+  const line = pipeline.split('\n').find((l) => l.includes('index.regions.push'));
+  assert.ok(line, 'lib/pipeline.js writes data/index.json regions');
+  for (const f of ['id', 'name', 'timezone', 'center']) assert.match(line, new RegExp(`\\b${f}:`), `index regions carry ${f}`);
+});
+
+test('every art name the widget asks for is in its asset catalog, and every asset is used', () => {
+  const asked = new Set([...swift.matchAll(/"(art-[a-z-]+)"/g)].map((m) => m[1]));
+  const have = new Set(readdirSync(assets).filter((d) => d.endsWith('.imageset')).map((d) => d.replace('.imageset', '')));
+  assert.ok(asked.size >= 8);
+  for (const a of asked) assert.ok(have.has(a), `${a} has no imageset`);
+  for (const h of have) assert.ok(asked.has(h), `${h} is in the catalog but nothing draws it`);
+  for (const h of have) assert.ok(existsSync(new URL(`${h}.imageset/${h}.svg`, assets)), `${h}.svg`);
+});
+
+// Dec 5 2026: the widget's background and empty state were hardcoded dark, unreadable in light
+// mode. Outside the posters (own art + dark fade, so white text is right there), colours come
+// from Palette, which has a light and a dark value.
+test('widget colours outside the posters follow light and dark mode', () => {
+  const src = readFileSync(new URL('../ios/App/SkellyWidget/SkellyWidget.swift', import.meta.url), 'utf8');
+  const cut = (s, from, to) => { const a = s.indexOf(from), b = s.indexOf(to, a); assert.ok(a >= 0 && b > a, from); return s.slice(0, a) + s.slice(b); };
+  let rest = cut(src, 'struct Poster: View', 'enum Palette');
+  rest = cut(rest, 'enum Palette', 'struct EmptyState');
+  for (const bad of [/\.white\b/, /\.black\b/, /Color\(red:/, /\.foregroundStyle\(\.(primary|secondary)\)/]) {
+    assert.doesNotMatch(rest, bad, `fixed colour outside the posters: ${bad}`);
+  }
+  assert.match(src, /containerBackground\(Palette\.panel/);
+});
+
+// App Store uploads are refused for an icon with transparency or the wrong size (Dec 5 2026).
+test('the app icon is a 1024×1024 PNG with no alpha channel', () => {
+  const dir = new URL('../ios/App/App/Assets.xcassets/AppIcon.appiconset/', import.meta.url);
+  const { images } = JSON.parse(readFileSync(new URL('Contents.json', dir), 'utf8'));
+  const files = images.map((i) => i.filename).filter(Boolean);
+  assert.ok(files.length >= 1, 'an icon file is listed');
+  for (const f of files) {
+    const png = readFileSync(new URL(f, dir));
+    assert.equal(png.toString('latin1', 1, 4), 'PNG', `${f} is a PNG`);
+    assert.equal(png.readUInt32BE(16), 1024, `${f} width`);
+    assert.equal(png.readUInt32BE(20), 1024, `${f} height`);
+    assert.ok([0, 2].includes(png[25]), `${f} has no alpha (colour type ${png[25]})`);
+  }
+});
+
+// App Store privacy answers (Dec 5 2026): the app collects only what people type into Send
+// feedback / Add a source. Usage counting must stay off inside the app (its page is served from
+// localhost), and the widget must never send the phone's location. If either changes, the App
+// Privacy answers in App Store Connect must change in the same PR.
+test('the app keeps to its App Store privacy answers', () => {
+  const usage = readFileSync(new URL('../web/usage.js', import.meta.url), 'utf8');
+  const hosts = new RegExp(usage.match(/const HOSTS = \/(.+)\/;/)[1]);
+  for (const appHost of ['localhost', '']) assert.ok(!hosts.test(appHost), `usage counting would run in the app (${appHost})`);
+  assert.ok(hosts.test('skellyevents.com'), 'the regex still matches the site');
+  const widget = readFileSync(new URL('../ios/App/SkellyWidget/SkellyWidget.swift', import.meta.url), 'utf8');
+  const fetches = [...widget.matchAll(/fetch\("([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(fetches.length >= 2);
+  for (const f of fetches) assert.doesNotMatch(f, /lat|lng|coordinate|here/i, `widget sends location in ${f}`);
+  assert.doesNotMatch(widget, /URLQueryItem\(name: "(lat|lng|ll|near)"/, 'widget puts location in a link');
+});
+
+// Dec 5 2026: ios/checks/RankingCheck.swift had top-level statements, which swiftc refuses when it
+// compiles more than one file, and every Mac build failed on it. Each Swift check is an @main type
+// and every swiftc line compiles with -parse-as-library.
+test('Swift checks compile as libraries with an @main entry point', () => {
+  const dir = new URL('../ios/checks/', import.meta.url);
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.swift'))) {
+    const src = readFileSync(new URL(f, dir), 'utf8');
+    assert.match(src, /^@main\s*\nstruct /m, `${f} needs an @main struct`);
+    const top = src.split('\n').filter((l) => /^(let|var|for|if|print|exit|try)\b/.test(l));
+    assert.deepEqual(top, [], `${f} has top-level statements`);
+  }
+  for (const wf of ['ios-app.yml', 'test.yml']) {
+    const y = readFileSync(new URL(`../.github/workflows/${wf}`, import.meta.url), 'utf8');
+    for (const line of y.split('\n').filter((l) => l.includes('swiftc '))) assert.match(line, /-parse-as-library/, `${wf}: ${line.trim()}`);
+  }
+});

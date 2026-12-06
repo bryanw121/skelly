@@ -1,0 +1,51 @@
+name: iOS app
+
+# Builds the Skelly iPhone app (Capacitor, ios/) for the simulator, opens it there and saves a
+# screenshot, so the app is checked without a Mac on hand. Unsigned: signing happens only in the
+# TestFlight workflow. Runs when the app's files change, and by hand from the Actions tab.
+on:
+  pull_request:
+    paths: [ios/**, test/fixtures/widget-rank.json, lib/widget.js, capacitor.config.json, web/native-app.js, vite.config.js, package.json, .github/workflows/ios-app.yml]
+  workflow_dispatch:
+
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # Capacitor 9's CLI needs Node 24
+          cache: npm
+      - name: Widget order matches test/fixtures/widget-rank.json
+        run: swiftc -parse-as-library ios/App/SkellyWidget/Feed.swift ios/checks/RankingCheck.swift -o /tmp/rankcheck && /tmp/rankcheck test/fixtures/widget-rank.json
+      - run: npm ci
+      - run: npm run build:app
+      - run: npx cap sync ios
+      - name: Build for the simulator
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 40
+      - name: Open the app in a simulator
+        run: |
+          set -euo pipefail
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for r in d if 'iOS' in r for x in d[r] if x['name'].startswith('iPhone')))")
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b
+          APP=$(find build/Build/Products -name 'App.app' -maxdepth 3 | head -1)
+          test -d "$APP/PlugIns/SkellyWidget.appex" || { echo "the widget isn't in the app"; exit 1; }
+          xcrun simctl install "$DEVICE" "$APP"
+          xcrun simctl location "$DEVICE" set 30.2672,-97.7431 || true
+          xcrun simctl launch "$DEVICE" com.skellyevents.skelly
+          sleep 25
+          mkdir -p shots
+          xcrun simctl io "$DEVICE" screenshot shots/launch.png
+          # Still running 25 s after launch: it didn't crash on start.
+          xcrun simctl spawn "$DEVICE" launchctl list | grep -q com.skellyevents.skelly
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator-screenshot
+          path: shots/
