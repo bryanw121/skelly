@@ -16,3 +16,10 @@ if (inApp()) {
   const beacon = navigator.sendBeacon?.bind(navigator);
   if (beacon) navigator.sendBeacon = (url, data) => beacon(remoteUrl(url) ?? url, data);
 }
+
+// Over-the-air updates (web/live-update.js): loaded only inside the app, after the page has started.
+if (inApp()) {
+  Promise.all([import('@capgo/capacitor-updater'), import('./live-update.js')])
+    .then(([{ CapacitorUpdater }, { checkForUpdate }]) => checkForUpdate({ updater: CapacitorUpdater }))
+    .catch(() => {});
+}

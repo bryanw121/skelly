@@ -77,6 +77,12 @@ jobs:
       # The crawler's kept copies of listing pages (#231) stay on the data branch; they aren't the site's to serve.
       - name: Leave the crawler's working files out of the site
         run: rm -f dist/data/page-cache.json dist/data/robots-delays.json
+      # The iOS app's over-the-air update (web/live-update.js): its web files for this commit, zipped,
+      # with update.json, at skellyevents.com/app/. Only the latest is published.
+      - name: App update
+        run: |
+          APP_BUILD=${{ github.sha }} npx vite build --mode app --outDir ../dist-app --emptyOutDir
+          node scripts/app-update.mjs --from dist-app --to dist/app --version ${{ github.sha }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
