@@ -47,8 +47,10 @@ jobs:
           sleep 25
           mkdir -p shots
           xcrun simctl io "$DEVICE" screenshot shots/launch.png
-          # Still running 25 s after launch: it didn't crash on start.
-          xcrun simctl spawn "$DEVICE" launchctl list | grep -q com.skellyevents.skelly
+          # Still running 25 s after launch: it didn't crash on start. Read the list into a file first:
+          # `| grep -q` under pipefail failed (exit 141) exactly when the app was running.
+          xcrun simctl spawn "$DEVICE" launchctl list > "$RUNNER_TEMP/launchd.txt"
+          grep -q com.skellyevents.skelly "$RUNNER_TEMP/launchd.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
