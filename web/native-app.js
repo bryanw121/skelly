@@ -10,11 +10,39 @@ export function remoteUrl(input, loc = globalThis.location) {
   try { u = new URL(String(input instanceof Request ? input.url : input), loc.href); } catch { return null; }
   return u.origin === loc.origin && REMOTE.test(u.pathname) ? `${SITE}${u.pathname}${u.search}` : null;
 }
+/**
+ * Whether a request should skip CapacitorHttp and use the web view's own fetch: the map's files on
+ * GitHub Pages (tiles, fonts, sprites). Tiles are byte ranges of one .pmtiles file; through
+ * CapacitorHttp's proxy some came back whole or failed, and the app drew its pins on a map with no
+ * streets (Dec 6 2026, Bryan). GitHub Pages allows any origin, so the web view fetches them as
+ * Safari does on the site.
+ */
+export function directFetch(input, loc = globalThis.location) {
+  let u;
+  try { u = new URL(String(input instanceof Request ? input.url : input), loc?.href); } catch { return false; }
+  return /(^|\.)github\.io$/.test(u.hostname) && /\/maps\//.test(u.pathname);
+}
 if (inApp()) {
+  // The app's page doesn't bounce past its top: dragging down pulled the header away from the status
+  // bar and showed an empty band above it (Dec 6 2026, Bryan). Only in the app: on the website the
+  // bounce is Safari's pull-to-refresh (styles.css, html.app).
+  document.documentElement.classList.add('app');
   const f = globalThis.fetch.bind(globalThis);
-  globalThis.fetch = (input, init) => { const r = remoteUrl(input); return f(r ?? input, init); };
+  const web = globalThis.CapacitorWebFetch?.bind(globalThis); // the web view's fetch, kept by Capacitor when it patches fetch
+  globalThis.fetch = (input, init) => { if (web && directFetch(input)) return web(input, init); const r = remoteUrl(input); return f(r ?? input, init); };
   const beacon = navigator.sendBeacon?.bind(navigator);
   if (beacon) navigator.sendBeacon = (url, data) => beacon(remoteUrl(url) ?? url, data);
+}
+
+// Coming back shows what was open (web/resume-view.js): a restart while away (an update switching
+// bundles, iOS dropping the web view) put the app back on its front page. Before app.js reads the address.
+import { resumeSearch, saveView } from './resume-view.js';
+if (inApp()) {
+  const back = resumeSearch(location, localStorage);
+  if (back) history.replaceState(history.state, '', `${location.pathname}${back}${location.hash}`);
+  const keep = () => saveView(location, localStorage);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keep(); });
+  addEventListener('pagehide', keep);
 }
 
 // Over-the-air updates (web/live-update.js): loaded only inside the app, after the page has started.

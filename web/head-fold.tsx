@@ -49,19 +49,25 @@ export function createHeadFold(ctx: HeadFoldCtx) {
   b.addEventListener('click', () => {
     if (listFold() && scroll.folded) { scroll = { folded: false, upFrom: null }; open = false; }
     else open = !open;
-    settleUntil = performance.now() + 320; // the fold slides for .26s (styles.css)
+    settle();
     render(); fit(); ctx.resizeMap();
   });
-  addEventListener('scroll', () => {
+  // Scrolls while the fold slides are ignored (it moves the page), so once it has settled the page
+  // is looked at again: a flick back to the top inside those 320 ms used to leave it folded at the
+  // top for good, with no scroll left to open it (Dec 6 2026; the #255 e2e timed out on it in CI).
+  let recheck: ReturnType<typeof setTimeout> | undefined;
+  const settle = () => { settleUntil = performance.now() + 320; clearTimeout(recheck); recheck = setTimeout(onScroll, 340); }; // the fold slides for .26s (styles.css)
+  function onScroll() {
     const y = scrollY;
     if (!listFold() || performance.now() < settleUntil) { lastY = y; return; }
     const next = nextFold(scroll, lastY, y);
     lastY = y;
     if (next.folded === scroll.folded) { scroll = next; return; }
     scroll = next; open = false;
-    settleUntil = performance.now() + 320; // the fold slides for .26s (styles.css)
+    settle();
     render(); fit();
-  }, { passive: true });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', fit);
   // The fold slides: keep --hdr (the map's layout) current as it moves, and once it has settled.
   header.addEventListener('transitionend', (e) => { if ((e.target as HTMLElement).matches('#filters, .sp-chips')) { fit(); ctx.resizeMap(); } });

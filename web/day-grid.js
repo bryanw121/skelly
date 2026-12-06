@@ -23,3 +23,29 @@ export function monthGrid(ym) {
   while (cells.length % 7) cells.push(null);
   return Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
 }
+
+// The calendar's range (#350), pure so node tests it (test/day-grid.test.mjs).
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+/**
+ * The start and end a value names (end null for one day).
+ * @param {string} on
+ * @param {string} today
+ * @returns {{ from: string, to: string | null }}
+ */
+export function pickedRange(on, today) {
+  const [a, b] = on.split('..');
+  if (ISO.test(a) && b && ISO.test(b)) return a <= b ? { from: a, to: b } : { from: b, to: a };
+  return { from: ISO.test(a) ? a : today, to: null };
+}
+/**
+ * The next range after a tap: a first tap starts it; a second ends it (swapped when earlier); a tap after a range starts over.
+ * @param {{ from: string | null, to: string | null }} r
+ * @param {string} iso
+ * @returns {{ from: string, to: string | null }}
+ */
+export function tapDay(r, iso) {
+  if (!r.from || r.to) return { from: iso, to: null };
+  if (iso === r.from) return { from: iso, to: null };
+  return iso < r.from ? { from: iso, to: r.from } : { from: r.from, to: iso };
+}
+

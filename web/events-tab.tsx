@@ -24,6 +24,7 @@ type Ev = SkellyEvent & { avatar?: string };
 export type HomeState = {
   section: string; layout: string; region: string | null;
   evWhen: string; evWhat: string[]; evFar: number | null; evFree: boolean;
+  evLink: boolean; // the filters on screen came from a link: saved only once changed here (web/link-filters.js)
   evQ: string; evTopic: string | null; win: { from: number; to: number } | null;
 };
 export type HomeCtx = {
@@ -74,7 +75,7 @@ export function createHome(ctx: HomeCtx) {
   function saveEv(ev: Ev) { setSaved(toggle(saved, savedEvent(ev, st.region)) as SavedItem[]); }
 
   function setWhen(w: string) { note('when', w); st.evWhen = normalWhen(w, ctx.today()); ctx.changed(); if ($('filtersSheet').hasAttribute('open')) drawFilters(); }
-  function clear() { st.evWhat = []; st.evFar = null; st.evFree = false; st.evQ = ''; st.evTopic = null; st.win = null; const s = document.getElementById('search') as HTMLInputElement | null; if (s) s.value = ''; ctx.changed(); if ($('filtersSheet').hasAttribute('open')) drawFilters(); }
+  function clear() { st.evLink = false; st.evWhat = []; st.evFar = null; st.evFree = false; st.evQ = ''; st.evTopic = null; st.win = null; const s = document.getElementById('search') as HTMLInputElement | null; if (s) s.value = ''; ctx.changed(); if ($('filtersSheet').hasAttribute('open')) drawFilters(); }
 
   /** What's narrowing the list, in words (shown over it with Clear), or ''. */
   function narrowedLine() {
@@ -180,7 +181,7 @@ export function createHome(ctx: HomeCtx) {
     void import('./components/DayPicker').then(({ openDayPicker }) => openDayPicker({
       today, on: when(), last: last < addDays(today, 120) ? last : addDays(today, 120),
       has: (iso) => list.some((e) => isOnDay(e, iso)),
-      quick: [{ id: 'weekend', label: 'This weekend' }, { id: 'all', label: 'Any day' }],
+      count: (w) => countFor(list, { when: normalWhen(w, today), today, nowMin: ctx.nowMin(), milesOf }), noun: ['event', 'events'],
       pick: setWhen,
     }, opener));
   }
@@ -193,10 +194,10 @@ export function createHome(ctx: HomeCtx) {
       when: when(), today: ctx.today(), far: st.evFar, free: st.evFree, near: !!ctx.here(), town: ctx.town() ?? 'you',
       count: countFor(list, { when: when(), today: ctx.today(), nowMin: ctx.nowMin(), milesOf }),
       act: {
-        what: (id) => { note('what', id); st.evWhat = st.evWhat.includes(id) ? st.evWhat.filter((x) => x !== id) : [...st.evWhat, id]; ctx.changed(); drawFilters(); },
+        what: (id) => { note('what', id); st.evLink = false; st.evWhat = st.evWhat.includes(id) ? st.evWhat.filter((x) => x !== id) : [...st.evWhat, id]; ctx.changed(); drawFilters(); },
         when: setWhen,
-        far: (mi) => { note('far', String(mi ?? 'any')); st.evFar = mi; ctx.changed(); drawFilters(); },
-        free: (on) => { note('free', String(on)); st.evFree = on; ctx.changed(); drawFilters(); },
+        far: (mi) => { note('far', String(mi ?? 'any')); st.evLink = false; st.evFar = mi; ctx.changed(); drawFilters(); },
+        free: (on) => { note('free', String(on)); st.evLink = false; st.evFree = on; ctx.changed(); drawFilters(); },
         clear,
         locate: () => { ($('filtersSheet') as HTMLDialogElement).close(); ctx.locate(); },
         close: () => ($('filtersSheet') as HTMLDialogElement).close(),

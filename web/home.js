@@ -46,6 +46,14 @@ export const isFree = (ev) => /^\s*free\b/i.test(ev?.price ?? '') || searchTags(
  */
 export function normalWhen(v, today) {
   if (['today', 'tomorrow', 'weekend', 'now', 'all'].includes(v)) return v;
+  // A range of days (#350): 'YYYY-MM-DD..YYYY-MM-DD', in either order; one ending in the past reads as today.
+  const r = /^(\d{4}-\d{2}-\d{2})\.\.(\d{4}-\d{2}-\d{2})$/.exec(v ?? '');
+  if (r) {
+    let [a, b] = r[1] <= r[2] ? [r[1], r[2]] : [r[2], r[1]];
+    if (b < today) return 'today';
+    if (a < today) a = today;
+    return a === b ? normalWhen(a, today) : `${a}..${b}`;
+  }
   if (/^\d{4}-\d{2}-\d{2}$/.test(v ?? '') && v >= today) return v === today ? 'today' : v === addDays(today, 1) ? 'tomorrow' : v;
   return 'today';
 }
@@ -55,6 +63,7 @@ export function whenDays(when, today) {
   if (when === 'today' || when === 'now') return { from: today, to: today };
   if (when === 'tomorrow') { const t = addDays(today, 1); return { from: t, to: t }; }
   if (when === 'weekend') return weekendRange(today);
+  if (when.includes('..')) { const [from, to] = when.split('..'); return { from, to }; }
   return { from: when, to: when };
 }
 export function whenLabel(when, today) {
@@ -63,6 +72,7 @@ export function whenLabel(when, today) {
   if (when === 'weekend') return 'This weekend';
   if (when === 'now') return 'On now';
   if (when === 'all') return 'Coming up';
+  if (when.includes('..')) return when.split('..').map(dayName).join(' – ');
   return dayName(when);
 }
 
