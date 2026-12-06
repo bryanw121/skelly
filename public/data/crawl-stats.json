@@ -2,6 +2,62 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-06T20:04:55.676Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-06T20:04:55.538Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-06T20:04:52.351Z",
+   "hosts": {
+    "app.getopencourt.com": {
+     "requests": 302,
+     "ok": 302,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 41606
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 12,
+     "ok": 12,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 4048
+    },
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 919
+    },
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 57
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1165
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-06T19:19:54.137Z",
    "hosts": {}
   },
@@ -1732,78 +1788,6 @@
   {
    "job": "events",
    "at": "2026-12-05T01:04:38.067Z",
-   "hosts": {}
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-05T01:04:35.418Z",
-   "hosts": {
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 299
-    },
-    "app.getopencourt.com": {
-     "requests": 288,
-     "ok": 288,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 54673
-    },
-    "apps.daysmartrecreation.com": {
-     "requests": 14,
-     "ok": 14,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 3808
-    },
-    "sweatpals.com": {
-     "requests": 4,
-     "ok": 4,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 3536
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1481
-    },
-    "reclub.co": {
-     "requests": 52,
-     "ok": 52,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 73776
-    },
-    "parks.georgetown.org": {
-     "requests": 1,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 40
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-05T00:50:05.689Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-05T00:50:05.542Z",
    "hosts": {}
   }
  ]
