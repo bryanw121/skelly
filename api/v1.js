@@ -7,6 +7,8 @@
 //   GET /v1/events?city=&from=&to=  events in a city over a window (or &day=)
 //   GET /v1/sessions?city=&sport=&from=&to=   sports sessions (dated occurrences)
 //   GET /v1/days?city=&from=&to=    per day: how many events and sessions (the day chips, calendar dots)
+//   GET /v1/programs?city=&sport=   leagues and tournaments open for sign-up in a city, and its
+//                                   state's statewide ones (no day window: they run for weeks)
 //   events also take &category=, &q= (title, venue, tags) and &near=lat,lng (nearest first)
 //   ...&cursor=<next>               the next page, from the last answer's `next`
 //
@@ -16,6 +18,7 @@
 import { lazyDb, redact } from '../lib/db.js';
 import { queryEvents } from '../lib/events.js';
 import { queryOccurrences } from '../lib/db.js';
+import { queryPrograms, stateOf } from '../lib/programs-db.js';
 import { loadRegions } from '../lib/regions.js';
 import { today, addDays, daysBetween } from '../lib/time.js';
 import { eventsView, viewParams, dayCounts } from '../lib/v1-views.js';
@@ -99,11 +102,11 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     if (route === '') {
       return send(200, {
         name: 'Skelly API', version: 1, docs: 'https://skellyevents.com/developers',
-        endpoints: ['/v1/events?city=&from=&to=&category=&q=&near=', '/v1/sessions?city=&sport=&from=&to=', '/v1/days?city=&from=&to=', '/v1/token'],
+        endpoints: ['/v1/events?city=&from=&to=&category=&q=&near=', '/v1/sessions?city=&sport=&from=&to=', '/v1/days?city=&from=&to=', '/v1/programs?city=&sport=', '/v1/token'],
         cities: allCities().map((c) => c.id),
       });
     }
-    if (!['token', 'events', 'sessions', 'days'].includes(route)) return send(404, { error: 'no such endpoint' });
+    if (!['token', 'events', 'sessions', 'days', 'programs'].includes(route)) return send(404, { error: 'no such endpoint' });
 
     const secret = gateSecret(env);
     if (!secret) { res.setHeader('retry-after', '30'); return send(503, { error: 'temporarily unavailable' }); }
@@ -144,6 +147,22 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     const city = cityOf(url.searchParams.get('city'), allCities());
     if (!city) return send(400, { error: 'city is required: one of the ids /v1 lists' });
     const allow = allowance(caller, gate.plan);
+    if (route === 'programs') {
+      const sp = url.searchParams.get('sport');
+      if (sp != null && !SLUG.test(sp)) return send(400, { error: 'sport is a slug like volleyball' });
+      let r;
+      try {
+        r = await remember(`programs|${city.id}|${sp ?? ''}`, () => queryPrograms(conn, { region: city.id, state: stateOf(city), sport: sp }));
+      } catch (e) {
+        log(`v1: programs read failed: ${redact(e?.message ?? e)}`);
+        res.setHeader('retry-after', '30');
+        return send(503, { error: 'temporarily unavailable' });
+      }
+      const size = Math.min(allow.rows, Math.max(1, Number(url.searchParams.get('limit')) || allow.rows));
+      const p = page(r.programs, url.searchParams.get('cursor'), size);
+      if (p.error) return send(400, { error: p.error });
+      return send(200, { city: city.id, generatedAt: r.generatedAt, total: r.programs.length, data: p.data, next: p.next });
+    }
     const w = parseWindow(url.searchParams, { timeZone: city.timezone ?? city.timeZone, days: allow.days, now: now() });
     if (w.error) return send(400, { error: w.error });
     const size = Math.min(allow.rows, Math.max(1, Number(url.searchParams.get('limit')) || allow.rows));

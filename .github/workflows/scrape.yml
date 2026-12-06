@@ -84,6 +84,8 @@ jobs:
         timeout-minutes: 7
         env:
           SCHELAGG_HOST_GAP_MS: 300
+          # Also written to the database for /v1/programs (lib/programs-db.js); skipped without it.
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         # (An empty string is false in a GitHub expression, so the always-build case needs a word of its own.)
         run: node scripts/programs.mjs ${{ inputs.all && '--now' || '--if-due' }}
       # Events from listing sites and organizers (config/events.json, into public/data/events.json),
