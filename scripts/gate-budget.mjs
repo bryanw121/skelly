@@ -12,7 +12,7 @@ const { default: postgres } = await import('postgres');
 const sql = postgres(url, { max: 1, prepare: false, connect_timeout: 15, onnotice: () => {} });
 let result;
 try {
-  result = judgeBudget(await readBudget(sql));
+  result = judgeBudget(await readBudget({ query: (text, params) => sql.unsafe(text, params) }));
 } finally {
   await sql.end({ timeout: 5 });
 }

@@ -313,3 +313,18 @@ test('budget alert: fails at half of the day or the month, says what and how muc
   assert.match(month.problems[0], /this month: bytes read at 60%.*free plan/);
   assert.ok(MONTH_BUDGET.bytes <= 3.5e9 && MONTH_BUDGET.awakeHours * 0.25 <= 70, "the month's budget fits Neon's free plan (5 GB, 100 CU-hours) with room for the scrapers");
 });
+
+test('budget alert: reads today, yesterday and the month from the gate tables', async () => {
+  const { readBudget } = await import('../lib/gate-budget.js');
+  const db = await freshDb();
+  await db.query(`insert into api_usage_daily (day, subject, calls) values
+    ('2026-12-05', 'system:calls', 40), ('2026-12-05', 'system:bytes', 9000), ('2026-12-04', 'system:bytes', 1000),
+    ('2026-11-30', 'system:bytes', 777777), ('2026-12-05', 'visitor', 40)`);
+  await db.query("insert into gate_awake (day, slot) values ('2026-12-05', 1), ('2026-12-05', 2), ('2026-12-01', 9), ('2026-11-30', 3)");
+  const r = await readBudget(db, new Date(NOW));
+  assert.deepEqual(r.days, [
+    { day: '2026-12-04', calls: 0, bytes: 1000, awake: 0 },
+    { day: '2026-12-05', calls: 40, bytes: 9000, awake: 2 },
+  ]);
+  assert.deepEqual(r.month, { bytes: 10000, awake: 3 }, 'November is left out of the month');
+});
