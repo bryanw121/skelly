@@ -109,7 +109,7 @@ let hits = []; // /api/hit batches the page sent (usage metrics)
 // The app defaults to Events; the sports tests open an explicit sports view (/?view=openplay
 // or a sport/region link, which the app also reads as sports). `waitFor` is what the page
 // shows when its data arrives (the events list in the Events view, the session list in Sports).
-async function open({ where = null, programs = null, schedule = SCHEDULE, courts = COURTS, events = null, apiCourts = { status: 500, body: '{"error":"down"}' }, index = null, regions = {}, occurrences = {}, maps = null, url = '/?view=openplay', timezoneId = 'America/Los_Angeles', clock = CLOCK, geolocation = null, touch = false, usage = false, locateOnOpen = false, split = false, waitFor = '#list .sx-row, #list .error, #list .empty' } = {}) {
+async function open({ where = null, programs = null, schedule = SCHEDULE, courts = COURTS, events = null, apiCourts = { status: 500, body: '{"error":"down"}' }, index = null, regions = {}, occurrences = {}, maps = null, url = '/?view=openplay', timezoneId = 'America/Los_Angeles', clock = CLOCK, geolocation = null, touch = false, usage = false, locateOnOpen = false, split = false, setup = null, waitFor = '#list .sx-row, #list .error, #list .empty' } = {}) {
   // The service worker would fetch around page.route's fixtures: off here, on in its own test (#258).
   context = await browser.newContext({ serviceWorkers: 'block', timezoneId, locale: 'en-US', ...(geolocation ? { geolocation, permissions: ['geolocation'] } : {}), ...(touch ? { hasTouch: true } : {}) }); // viewer elsewhere: the page still shows Austin time
   page = await context.newPage();
@@ -156,6 +156,7 @@ async function open({ where = null, programs = null, schedule = SCHEDULE, courts
     if (u.pathname.startsWith('/maps/')) return route.fulfill({ status: 404, body: 'Not found' });
     return route.continue(); // index.html, app.js, styles.css from server.js
   });
+  if (setup) await setup(page); // a test's own routes, over the ones above
   await page.goto(`${origin}${url}`);
   await page.locator(waitFor).first().waitFor({ state: 'attached' });
 }
@@ -889,6 +890,24 @@ test('site: late in the day, "Nothing else today" leads to tomorrow, and the end
   await page.keyboard.press('Enter');
   assert.match(await page.locator('#dayTitle').textContent(), /^Tomorrow/);
   assert.equal(await page.evaluate(() => !!document.activeElement.closest('#spWhen [data-daypick]')), true, 'focus lands on the 📅 chip, which says Tomorrow');
+});
+
+test('site: a map whose code failed to download tries again, and says how it went (Dec 6 2026)', async () => {
+  // A failed download was kept, so the map stayed broken until the page was reloaded.
+  let failOnce = true;
+  const INDEX = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }] };
+  const sched = structuredClone(SCHEDULE); sched.region = { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' };
+  await open({ index: INDEX, regions: { austin: sched }, maps: { maps: [{ region: 'austin', bbox: [-98.05, 30.1, -97.47, 30.78] }] }, url: '/?layout=map', usage: true,
+    setup: (p) => p.route('**/vendor/map/maplibre-gl.js', (r) => (failOnce ? (failOnce = false, r.abort()) : r.fallback())) });
+  await page.locator('#mapPanel .note', { hasText: 'could not load' }).waitFor();
+  await page.locator('[data-view="booking"]').click(); // anything that draws the map again
+  await page.waitForFunction(() => !!window.__schelaggMap, null, { timeout: 15000 });
+  await page.waitForTimeout(3300); // usage waits up to 3 s for the city list
+  await page.evaluate(() => window.__skellyFlush());
+  await page.waitForTimeout(200);
+  const maps = hits.flatMap((h) => h.e).filter((e) => e.n === 'map');
+  assert.deepEqual(maps.find((e) => e.p.stage === 'libs')?.p, { stage: 'libs', error: '', app: 'web', region: 'austin' }, 'the failed download is reported');
+  assert.deepEqual(pageErrors, []);
 });
 
 test('site: no Map button without a map for the region', async () => {
