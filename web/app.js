@@ -17,7 +17,7 @@ import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups, nextOn, che
 import { isWhat, whatFromOld, normalWhen } from './home.js';
 import { createHome } from './events-tab.tsx';
 import { createShell, sportsDataWait } from './shell.ts';
-import { createLocation } from './location.ts';
+import { createLocation, notePickedByHand } from './location.ts';
 import { createEventsData } from './events-data.ts';
 import { createHeadFold } from './head-fold.tsx';
 import { createSearch } from './search-box.ts';
@@ -320,7 +320,7 @@ const sportsWhen = createSportsWhen({ st: state, week: () => WEEK, count: (iso) 
   dayName: (iso) => fmtDate(iso, { weekday: 'short', month: 'short', day: 'numeric' }), timeOn: () => !!state.win,
   level: () => ({ off: !SPORTS[state.sport].by || !!(SPORTS[state.sport].filter && state.view === 'booking'), on: state.tab !== 'all' && !!tabsOf(state.sport)[state.tab] }) });
 const shell = createShell({ st: state, region: () => region, regions: () => index?.regions ?? [], here: () => here, saved: () => home?.savedCount() ?? 0, mapReady: () => mapReady(),
-  pick: (id) => { userPickedRegion = true; chooseRegion(id); }, changed: () => { mapPick = null; save(); render(); } });
+  pick: (id) => { userPickedRegion = true; notePickedByHand(true); chooseRegion(id); }, changed: () => { mapPick = null; save(); render(); } });
 const save = () => { try { localStorage.setItem('vatx', JSON.stringify({ region: state.region, sport: state.sport, tab: state.tab, showAll: state.showAll, view: state.view, host: state.host, section: state.section, evWhat: state.evWhat, evFar: state.evFar, evFree: state.evFree })); } catch {} };
 /** Keep ?region= and ?sport= in the address bar so the view can be shared (the defaults are left out). */
 function syncUrl() {
@@ -1390,7 +1390,7 @@ async function renderMap() {
 let userPickedRegion = false; // once someone picks a city, a late "nearest city" answer never overrides it
 const loc = createLocation({ regions: () => index?.regions ?? [], region: () => region, switchCity: (id) => chooseRegion(id), changed: (h) => { here = h; if (h && $('citySheet').open) $('citySheet').close(); render(); },
   busy: (on) => { document.body.classList.toggle('locating', on); for (const b of [$('nearest'), $('placeBtn')]) if (b) { if (on) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); } } });
-$('nearest').addEventListener('click', () => loc.toggle());
+$('nearest').addEventListener('click', () => { notePickedByHand(false); loc.toggle(); });
 
 // ---------- feedback ----------
 // The footer's "Send feedback": a few words to /api/feedback, which files them for the maintainer.
@@ -1655,25 +1655,7 @@ else {
   try { schedule = await getJson(`${DATA}schedule.json`); save(); render(); }
   catch (e) { drawSessionsList($('list'), { status: 'error', message: e.message }); unfold(); }
 }
-// A first visit opens on the nearest city when the browser already shares its location with this
-// site (no prompt is ever raised here; 📍 is how someone chooses to share it).
-// Otherwise the site asks its own server which covered city the visitor's network is nearest to
-// (api/where.js: approximate, nothing stored, only a city id comes back). The picker still changes it.
-const whereAmI = () => fetch('api/where', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((w) => {
-  if (w?.region && w.region !== region?.id && !userPickedRegion && index.regions.some((r) => r.id === w.region)) chooseRegion(w.region);
-}).catch(() => {});
-if (!knewRegion && (index?.regions?.length ?? 0) > 1 && !(navigator.permissions?.query && navigator.geolocation)) whereAmI();
-if (!knewRegion && (index?.regions?.length ?? 0) > 1 && navigator.permissions?.query && navigator.geolocation) {
-  navigator.permissions.query({ name: 'geolocation' }).then((p) => {
-    if (p.state !== 'granted') { whereAmI(); return; }
-    navigator.geolocation.getCurrentPosition((pos) => {
-      const at = [pos.coords.latitude, pos.coords.longitude];
-      const d = (c) => (c[0] - at[0]) ** 2 + ((c[1] - at[1]) * Math.cos((at[0] * Math.PI) / 180)) ** 2;
-      const best = index.regions.filter((r) => r.center).sort((a, b) => d(a.center) - d(b.center))[0];
-      if (best && best.id !== region?.id) chooseRegion(best.id);
-    }, () => {}, { maximumAge: 3600e3, timeout: 10e3 });
-  }, () => { whereAmI(); });
-}
+void import('./location-on-open.ts').then((m) => m.locateOnOpenNow({ regions: () => index?.regions ?? [], region: () => region, choose: (id) => chooseRegion(id), pickedNow: () => userPickedRegion, linked: !!urlRegion, knewRegion, loc })).catch(() => {});
 try { courts = await getJson(`${DATA}courts.json`); }
 catch { try { courts = await getJson('api/courts?days=7'); } catch (e) { courtsError = e.message; } }
 render();

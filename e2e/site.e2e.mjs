@@ -109,7 +109,7 @@ let hits = []; // /api/hit batches the page sent (usage metrics)
 // The app defaults to Events; the sports tests open an explicit sports view (/?view=openplay
 // or a sport/region link, which the app also reads as sports). `waitFor` is what the page
 // shows when its data arrives (the events list in the Events view, the session list in Sports).
-async function open({ where = null, programs = null, schedule = SCHEDULE, courts = COURTS, events = null, apiCourts = { status: 500, body: '{"error":"down"}' }, index = null, regions = {}, occurrences = {}, maps = null, url = '/?view=openplay', timezoneId = 'America/Los_Angeles', clock = CLOCK, geolocation = null, touch = false, usage = false, split = false, waitFor = '#list .sx-row, #list .error, #list .empty' } = {}) {
+async function open({ where = null, programs = null, schedule = SCHEDULE, courts = COURTS, events = null, apiCourts = { status: 500, body: '{"error":"down"}' }, index = null, regions = {}, occurrences = {}, maps = null, url = '/?view=openplay', timezoneId = 'America/Los_Angeles', clock = CLOCK, geolocation = null, touch = false, usage = false, locateOnOpen = false, split = false, waitFor = '#list .sx-row, #list .error, #list .empty' } = {}) {
   // The service worker would fetch around page.route's fixtures: off here, on in its own test (#258).
   context = await browser.newContext({ serviceWorkers: 'block', timezoneId, locale: 'en-US', ...(geolocation ? { geolocation, permissions: ['geolocation'] } : {}), ...(touch ? { hasTouch: true } : {}) }); // viewer elsewhere: the page still shows Austin time
   page = await context.newPage();
@@ -118,6 +118,7 @@ async function open({ where = null, programs = null, schedule = SCHEDULE, courts
   await page.clock.setFixedTime(clock);
   apiCalls = []; hits = []; dataCalls = [];
   if (usage) await page.addInitScript(() => localStorage.setItem('skelly.usage', 'on'));
+  if (locateOnOpen) await page.addInitScript(() => localStorage.setItem('skelly.locateOnOpen', 'on')); // test browsers skip it otherwise
   await page.route('**/*', (route) => {
     const u = new URL(route.request().url());
     if (u.origin !== origin) return route.abort(); // fonts, venues: never leave the machine
@@ -2283,6 +2284,33 @@ test('site: a first visit opens on the city nearest the visitor (asked of the si
   await open({ index: two, regions, events: EVENTS, url: '/', waitFor: '#cityOpts [data-city="dallas"]', where: null });
   await page.waitForTimeout(400);
   assert.equal(await cityOn(), 'austin');
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: opening Skelly checks where the phone is and shows that city (Dec 5 2026); a city picked by hand or 📍 turned off stays', async () => {
+  const two = { ...AUSTIN_ONLY, regions: [...AUSTIN_ONLY.regions, { ...AUSTIN_ONLY.regions[0], id: 'dallas', name: 'Dallas, TX', center: [32.78, -96.8] }] };
+  const regions = { austin: austinSched(), dallas: austinSched() };
+  const PLANO = { latitude: 33.02, longitude: -96.7 };
+  // The network says Austin, the phone is in Plano: the phone wins, without a tap, and 📍 is on.
+  await open({ index: two, regions, events: EVENTS, url: '/', waitFor: '#cityOpts [data-city="dallas"]', where: 'austin', geolocation: PLANO, locateOnOpen: true });
+  await page.waitForFunction(() => document.querySelector('#cityOpts [aria-pressed="true"]')?.dataset.city === 'dallas');
+  await page.waitForFunction(() => document.querySelector('#nearest').getAttribute('aria-pressed') === 'true');
+  // A city picked by hand stays on the next open.
+  await pickCity('austin');
+  await page.waitForURL(/region=austin|^(?!.*region=)/);
+  await page.goto(`${origin}/`); // a plain open (the city comes from this device, not the link)
+  await page.locator('#cityOpts [data-city="dallas"]').waitFor({ state: 'attached' });
+  await page.waitForTimeout(400);
+  assert.equal(await cityOn(), 'austin');
+  // 📍 was left on (it resumes without moving the city picked by hand); off by hand stays off.
+  await page.waitForFunction(() => document.querySelector('#nearest').getAttribute('aria-pressed') === 'true');
+  assert.equal(await cityOn(), 'austin');
+  await locate();
+  await page.waitForFunction(() => document.querySelector('#nearest').getAttribute('aria-pressed') === 'false');
+  await page.reload();
+  await page.locator('#cityOpts [data-city="dallas"]').waitFor({ state: 'attached' });
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator('#nearest').getAttribute('aria-pressed'), 'false');
   assert.deepEqual(pageErrors, []);
 });
 

@@ -2,7 +2,7 @@
 // "Using your location" went on saying where you'd been).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cityAfterFix, metersBetween, movedEnough, nearestRegion, MOVE_M } from '../web/location-rules.js';
+import { cityAfterFix, locateOnOpen, metersBetween, movedEnough, nearestRegion, MOVE_M } from '../web/location-rules.js';
 
 const R = [{ id: 'austin', center: [30.2672, -97.7431] }, { id: 'dallas', center: [32.7767, -96.797] }, { id: 'houston', center: [29.7604, -95.3698] }];
 const DOMAIN = { lat: 30.4021, lng: -97.7253 }, DALLAS = { lat: 32.78, lng: -96.8 }, TEMPLE = { lat: 31.098, lng: -97.343 };
@@ -29,4 +29,19 @@ test('cityAfterFix: the nearest city on the first fix; afterwards only when the 
   assert.deepEqual(cityAfterFix({ regions: R, current: 'austin', lastNearest: 'austin', at: DALLAS, first: false }), { switchTo: 'dallas', nearest: 'dallas' });
   // One city: never switches.
   assert.equal(cityAfterFix({ regions: [R[0]], current: 'austin', lastNearest: 'austin', at: DALLAS, first: false }).switchTo, null);
+});
+
+test('locateOnOpen: Skelly checks where the phone is when it opens (Dec 5 2026)', () => {
+  const base = { linked: false, pickedByHand: false, turnedOff: false, askedBefore: false, permission: 'prompt', automated: false };
+  assert.equal(locateOnOpen(base), 'ask', 'first open asks once');
+  assert.equal(locateOnOpen({ ...base, permission: 'unknown' }), 'ask', 'no permissions API');
+  assert.equal(locateOnOpen({ ...base, askedBefore: true }), 'network', 'never prompts again on open');
+  assert.equal(locateOnOpen({ ...base, permission: 'granted', askedBefore: true }), 'follow', 'allowed: follows the phone');
+  assert.equal(locateOnOpen({ ...base, permission: 'denied' }), 'network');
+  assert.equal(locateOnOpen({ ...base, linked: true, permission: 'granted' }), 'stay', "a shared link's city wins");
+  assert.equal(locateOnOpen({ ...base, pickedByHand: true, permission: 'granted' }), 'stay', 'a city picked by hand stays');
+  assert.equal(locateOnOpen({ ...base, turnedOff: true, permission: 'granted' }), 'nearest', '📍 turned off stays off');
+  assert.equal(locateOnOpen({ ...base, turnedOff: true }), 'network', 'and never prompts');
+  assert.equal(locateOnOpen({ ...base, automated: true }), 'network', 'test browsers keep the old first visit');
+  assert.equal(locateOnOpen({ ...base, automated: true, permission: 'granted' }), 'nearest');
 });

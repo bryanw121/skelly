@@ -26,3 +26,22 @@ export function cityAfterFix({ regions, current, lastNearest, at, first }) {
   const moved = first ? best.id !== current : lastNearest != null && best.id !== lastNearest;
   return { switchTo: moved && best.id !== current ? best.id : null, nearest: best.id };
 }
+
+/**
+ * What to do about the phone's location when Skelly opens (Bryan, Dec 5 2026: "check location on
+ * load to load the relevant games"; web/location-on-open.ts applies it):
+ * - 'stay': a shared link's city or one picked by hand is the viewer's choice.
+ * - 'follow': location is already allowed: turn "Use my location" on (no prompt), which opens the
+ *   nearest city and keeps distances true.
+ * - 'ask': the first open on this device: turn it on, which shows the browser's prompt once.
+ * - 'nearest': read one position without turning it on (📍 was turned off by hand, or a test browser).
+ * - 'network': guess the city from the network (api/where), as before.
+ * Automated browsers keep the old first-visit behaviour (their tests set the city) unless they opt in.
+ */
+export function locateOnOpen({ linked, pickedByHand, turnedOff, askedBefore, permission, automated }) {
+  if (linked || pickedByHand) return 'stay';
+  if (automated || turnedOff) return permission === 'granted' ? 'nearest' : 'network';
+  if (permission === 'granted') return 'follow';
+  if (permission !== 'denied' && !askedBefore) return 'ask';
+  return 'network';
+}
