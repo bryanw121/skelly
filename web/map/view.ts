@@ -8,6 +8,7 @@
 // events"), the viewer's town in blue; a tap zooms to the town.
 import { frameAround, inBox, nearestTown, townGroups } from '../../lib/near.js';
 import { drawMapNear, drawMapLocate } from '../components/MapNear';
+import { track } from '../usage.js';
 
 type Box = [number, number, number, number]; // west, south, east, north
 export type Town = { name: string; center: [number, number] };
@@ -282,7 +283,9 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     places = next;
     drawSize();
     busy(true); // the map's code, then its first tiles
-    try { await loadLibs(); } catch { busy(false); ctx.failed(); return; }
+    // A failed download is forgotten, so opening the map again tries again (Dec 6 2026: a rejected
+    // promise was kept, and the map stayed broken until the page reloaded).
+    try { await loadLibs(); } catch { libs = null; busy(false); report('libs'); ctx.failed(); return; }
     const gl = (window as any).maplibregl, region = ctx.region(), maps = ctx.maps();
     if (!region || !maps) return;
     if (!view) {
@@ -314,7 +317,11 @@ export function createMap(ctx: MapContext, pagesBase: string) {
       view.addControl(new gl.NavigationControl({ showCompass: false }), 'top-right');
       view.on('zoomend', declutter); view.on('moveend', declutter);
       // New tiles after a zoom or a pan: say so while they download ('idle' = everything asked for is drawn).
-      view.on('dataloading', () => busy(true)); view.on('idle', () => busy(false)); view.on('error', () => busy(false));
+      view.on('dataloading', () => busy(true)); view.on('idle', () => busy(false)); view.on('error', (e: any) => { busy(false); report('error', String(e?.error?.message ?? e?.error ?? '').slice(0, 60)); });
+      // How the map's first draw went (usage, no names): ok with its time, or slow past 12 s.
+      const t0 = performance.now();
+      const slow = setTimeout(() => report('slow'), 12_000);
+      view.once('idle', () => { clearTimeout(slow); report('ok', '', Math.round(performance.now() - t0)); });
       // While it zooms, a few times a second: a "+N more" pin opens up as soon as there is room.
       let lastFold = 0, lastTowns = false;
       view.on('zoom', () => {
@@ -371,6 +378,13 @@ export function createMap(ctx: MapContext, pagesBase: string) {
   }
 
   /** Close the place sheet (✕, Esc, a tap on the map, a swipe down). */
+  /** One usage event per kind of outcome per page (lib/usage.js 'map'): where maps fail, in the app or on the web. */
+  const reported = new Set<string>();
+  function report(stage: string, error = '', ms?: number) {
+    if (reported.has(stage)) return;
+    reported.add(stage);
+    track('map', { stage, error, ms, app: /^https?:$/.test(location.protocol) ? 'web' : 'ios', region: ctx.region()?.id ?? '' });
+  }
   function close() { if (ctx.pick()) { ctx.setPick(null); ctx.save(); if (!showPick()) ctx.drawPick(places); } }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ctx.pick() && !document.querySelector('dialog.sheet[open]')) close(); });
   // Swipe the sheet down by its handle or header to close it.
