@@ -79,11 +79,15 @@
         "_doc": "The City of Houston's volleyball programs on www.active.com (found by the venue coverage report: Houston had no source of its own, only Reclub groups). Their programs become weekly sessions for each season, like Fort Worth's.",
         "listings": [
           "https://www.active.com/houston-tx/volleyball"
-        ]
+        ],
+        "include": "^(?=.*volleyball)(?!.*(?:league|camp|clinic|lesson|youth|kids|tournament))",
+        "_include": "Houston names its rec-center drop-in volleyball after the center (fonde-volleyball, melrose-volleyball), not open-play, so the default filter matched none (Dec 6, 2026)."
       }
     },
     {
       "id": "houston-sweatpals",
+      "quietUntil": "2027-03-31",
+      "_quiet": "Houston Sand Volleyball has no upcoming events on Sweatpals (checked in a browser, Dec 6, 2026): sand's off season.",
       "name": "Sweatpals · Houston",
       "site": "https://sweatpals.com",
       "adapter": "sweatpals",

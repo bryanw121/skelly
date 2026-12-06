@@ -57,8 +57,7 @@ jobs:
           open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
           if [ -s "$f" ]; then
             if [ -n "$open" ]; then
-              last=$(gh issue view "$open" --json body,comments --jq '(.comments | last | .body) // .body')
-              if [ "$last" = "$(cat "$f")" ]; then
+              if gh issue view "$open" --json body,comments --jq '(.comments | last | .body) // .body' | node scripts/same-report.mjs "$f"; then
                 echo "same failures as the last report on #$open; not commenting."
               else
                 gh issue comment "$open" --body-file "$f"
