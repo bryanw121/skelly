@@ -19,6 +19,10 @@ jobs:
     # the site from a home connection, as a person would, not from a data-center address.
     runs-on: [self-hosted, schelagg-home]
     timeout-minutes: 10
+    # The laptop's PowerShell refuses GitHub's step scripts (execution policy), so steps run in cmd.
+    defaults:
+      run:
+        shell: cmd
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

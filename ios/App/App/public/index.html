@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The map files come from GitHub Pages (web/pages.js); the data is on this address (vercel.json, #258). -->
+<link rel="dns-prefetch" href="https://bryanw121.github.io">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skelly</title>
+<meta name="description" content="Where to play today: volleyball, pickleball open play and public ice skating, with schedules, venue directions and sign-up links, plus leagues and tournaments open for sign-up — and Austin pop-ups, seasonal events and Asian-inspired things.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+  <script type="module" crossorigin src="./assets/index-DvpgCwUa.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/styles-Caqt2LaV.js">
+  <link rel="modulepreload" crossorigin href="./assets/mount-CQz1lwDQ.js">
+  <link rel="modulepreload" crossorigin href="./assets/EventCard-CqBUF3Ww.js">
+  <link rel="modulepreload" crossorigin href="./assets/Icons-f_Vfg53E.js">
+  <link rel="modulepreload" crossorigin href="./assets/SessionSheet-8B6fp7iA.js">
+  <link rel="modulepreload" crossorigin href="./assets/hooks.module-6WeW3Uc2.js">
+  <link rel="modulepreload" crossorigin href="./assets/pages-H2hS-OTb.js">
+  <link rel="stylesheet" crossorigin href="./assets/styles-NhonnUoY.css">
+</head>
+<body>
+<header>
+  <!-- One line (#249): the name, the sections (on a computer), where (Near Plano ▾: the city or your location) and search. -->
+  <div class="wrap hdr">
+    <h1><a class="home-link" href="./">Skel<span>ly</span></a></h1>
+    <nav class="topnav" id="topNav" aria-label="Sections"></nav>
+    <button type="button" id="placeBtn" class="place-btn" aria-haspopup="dialog"></button>
+    <button type="button" id="searchBtn" class="search-btn" aria-expanded="false" aria-controls="searchWrap"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sb-l">Search events, places, hosts</span><span class="vh">Search</span></button>
+  </div>
+  <!-- Sports: the sport (icons), Open play · Court bookings · Leagues, then the When chips. -->
+  <div class="wrap sport-head" id="sportHead" hidden>
+    <div class="sp-chips" role="group" aria-label="Sport" id="sportsOpts"></div>
+    <!-- Phones, Sports map: the day and filters fold into this one line so the map gets the screen; a tap opens them. -->
+    <button type="button" id="filtersSummary" class="filters-summary" aria-expanded="false" aria-controls="filters" hidden></button>
+    <div id="filters" class="filters">
+      <div class="modes" role="group" aria-label="What to find" id="calendarModes"></div>
+      <!-- When, as on Events (#280): Today · 📅 · Filters (web/sports-when.tsx). -->
+      <div class="hm-chips sp-when" role="group" aria-label="When" id="spWhen"></div>
+    </div>
+  </div>
+</header>
+<!-- Phones: the sections at the bottom, one thumb tap each (Events, Sports, Map, Saved). -->
+<nav class="tabbar" id="tabBar" aria-label="Sections"></nav>
+
+<!-- Bottom sheets: tap an option and it applies at once (Esc, ✕ or a tap outside closes). -->
+<dialog class="sheet" id="citySheet" aria-labelledby="citySheetTitle">
+  <div class="sheet-in">
+    <div class="sheet-head"><h2 id="citySheetTitle">Where?</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
+    <button type="button" id="nearest" class="wh-loc" aria-pressed="false"></button>
+    <div class="opts" role="group" aria-label="City" id="cityOpts"></div>
+  </div>
+</dialog>
+<dialog class="sheet ev-sheet" id="eventSheet" aria-labelledby="eventSheetTitle"><div class="sheet-in" id="eventSheetIn"></div></dialog>
+<dialog class="sheet ev-sheet" id="sessionSheet" aria-labelledby="sessionSheetTitle"><div class="sheet-in" id="sessionSheetIn"></div></dialog>
+<dialog class="sheet" id="filtersSheet" aria-labelledby="filtersSheetTitle"><div class="sheet-in" id="filtersIn"></div></dialog>
+<dialog class="sheet" id="calSheet" aria-labelledby="calSheetTitle">
+  <div class="sheet-in">
+    <div class="sheet-head"><h2 id="calSheetTitle">Add to calendar</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
+    <p class="note" id="calSheetWhat" style="margin:0"></p>
+    <div class="opts" id="calPick" hidden></div>
+    <div class="opts" id="calOpts"></div>
+  </div>
+</dialog>
+<dialog class="sheet" id="addSheet" aria-labelledby="addTitle">
+  <form class="sheet-in" id="addForm" novalidate>
+    <div class="sheet-head"><h2 id="addTitle">Add a source</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
+    <label class="fb-field"><span class="opt-h" style="margin:0">Who or what is it?</span>
+      <input type="text" id="addInput" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="A name, or a link to its schedule">
+      <span class="note" style="margin:0">A gym, a group, a market, an organizer. Skelly checks it right away.</span></label>
+    <div class="fb-field"><span class="opt-h" style="margin:0" id="addForLabel">It's for</span><div class="add-seg" role="group" aria-labelledby="addForLabel" id="addFor"></div></div>
+    <label class="fb-field"><span class="opt-h" style="margin:0">City</span><select id="addRegion"></select></label>
+    <input type="text" id="addWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="fb-trap">
+    <div class="add-res" id="addRes" role="status" hidden></div>
+    <div class="opts" id="addActs"><button type="submit" class="go-btn" id="addSend">Check and add</button></div>
+  </form>
+</dialog>
+<dialog class="sheet" id="feedbackSheet" aria-labelledby="feedbackTitle">
+  <form class="sheet-in" id="feedbackForm" novalidate>
+    <div class="sheet-head"><h2 id="feedbackTitle">Send feedback</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
+    <label class="fb-field"><span class="note" style="margin:0">Something wrong, missing, or a place we should add? No account or email needed.</span>
+      <textarea id="feedbackText" rows="5" maxlength="2000" required placeholder="What should we know?"></textarea></label>
+    <input type="text" id="feedbackWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="fb-trap">
+    <p class="note" id="feedbackNote" role="status" style="margin:0"></p>
+    <div class="opts" id="feedbackActs"><button type="submit" class="go-btn" id="feedbackSend">Send</button></div>
+  </form>
+</dialog>
+<!-- Sports' Filters (#280): the level or court type, and on open play the time of day. -->
+<!-- 📅 Pick a day, on Events and Sports (components/DayPicker.tsx). -->
+<dialog class="sheet" id="dayPickSheet" aria-labelledby="dayPickTitle"><div class="sheet-in" id="dayPickIn"></div></dialog>
+<dialog class="sheet" id="spFiltersSheet" aria-labelledby="spFiltersTitle">
+  <div class="sheet-in">
+    <div class="sheet-head"><h2 id="spFiltersTitle">Filters</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
+    <section id="levelPart"><h3 class="opt-h" id="levelSheetTitle">Level</h3><p class="note" id="levelNote"></p><div class="opts" role="group" aria-labelledby="levelSheetTitle" id="tabs"></div></section>
+    <section id="timePart"><h3 class="opt-h">What time?</h3><div class="opts" id="whenOpts"></div></section>
+  </div>
+</dialog>
+
+<main>
+  <div class="wrap">
+    <!-- Search: narrows the Events list (with tags to tap once the box is open) or the day's open play. -->
+    <div class="search-wrap" id="searchWrap" hidden>
+      <div class="search-box"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="search" placeholder="Search events" aria-label="Search events" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="searchClear" class="search-x" aria-label="Clear search" hidden>✕</button></div>
+      <div class="chips-row kinds" role="group" aria-label="Tags" id="searchTags" hidden></div>
+    </div>
+    <section class="card map-card" id="mapCard" hidden>
+      <div class="dayhead"><h3 id="mapTitle">Map</h3></div>
+      <div class="map-wrap"><div class="map-box"><div id="mapSwitch" class="map-switch-host"></div><div id="map" class="map" role="region" aria-label="Map of the day's places"></div><div id="mapNear" class="map-near" hidden></div><div id="mapLocate" class="map-locate-host"></div><div id="mapLoading" class="map-loading" role="status" hidden><span class="spin" aria-hidden="true"></span>Loading map…</div><button type="button" id="mapSize" class="map-size" aria-pressed="false"></button><div id="placeSheet" class="place-sheet" role="dialog" tabindex="-1" hidden></div></div><div id="mapPanel" class="map-panel" aria-live="polite"></div></div>
+    </section>
+    <div id="sessionsPanel">
+      <div class="dayhead">
+        <h2 id="dayTitle">Today</h2>
+        <label class="toggle"><input type="checkbox" id="showAll"> Show ended &amp; unconfirmed</label>
+      </div>
+      <div class="list" id="list"><p class="loading">Loading schedules…</p></div>
+      <div id="day2" hidden><div class="dayhead"><h2 id="dayTitle2"></h2></div><div class="list" id="list2"></div></div>
+    </div>
+
+    <!-- Leagues / Tournaments: open for registration (data/programs.json, twice a day), filtered by host. -->
+    <div id="signupsPanel" hidden>
+      <div class="seg prog-kinds" role="group" aria-label="Leagues or tournaments" id="programKinds"></div>
+      <div class="chips-row kinds" role="group" aria-label="Host" id="hosts"></div>
+      <p class="vh" id="programsCount" role="status"></p>
+      <div class="programs" id="programs"><p class="loading">Loading leagues and tournaments…</p></div>
+      <p class="note" id="programsNote"></p>
+    </div>
+
+    <!-- Events (#249): On now near you, the day chips and Filters, then compact rows nearest first (web/events-tab.tsx). -->
+    <div id="eventsPanel" hidden>
+      <div id="events"><p class="loading">Loading events…</p></div>
+    </div>
+    <!-- Saved: what was ♡'d, by day, on this device only. -->
+    <div id="savedPanel" hidden></div>
+
+    <section class="card" id="glance">
+      <div class="dayhead"><h3 id="calTitle">Day at a glance</h3></div>
+      <div class="key">
+        <span><i style="background:color-mix(in srgb,var(--ok) 72%,var(--panel))"></i>All free</span>
+        <span><i style="background:color-mix(in srgb,var(--ok) 30%,var(--panel))"></i>Some free</span>
+        <span><i class="hatch"></i>Booked</span>
+        <span><i style="background:var(--accent)"></i>Open to join</span>
+        <span><i style="background:var(--closed)"></i>Closed</span>
+      </div>
+      <div class="gantt" id="cal"><p class="loading">Loading court calendars…</p></div>
+      <div id="calErrors"></div>
+      <p class="note" style="margin:0" id="calNote"></p>
+    </section>
+
+    <section class="card" id="bookingCalendarsCard" hidden>
+      <h3>Book a court</h3>
+      <p class="note" id="bookingIntro">Reserve a court for your own group on the venue's site, where you'll see open times and prices.</p>
+      <div id="bookingCalendars"></div>
+    </section>
+
+    <section class="card" id="venueCalendarsCard" hidden>
+      <h3>Venue hours, prices &amp; calendars</h3>
+      <p class="note">Opening hours describe the facility. Use the dated sessions above for open play, and confirm final prices and eligibility when booking.</p>
+      <div id="venueCalendars"></div>
+    </section>
+
+    <section class="card" id="courtsCard">
+      <h3 id="courtsTitle">Free public courts</h3>
+      <p class="note" style="margin:0" id="courtsNote"></p>
+      <div class="courts" id="courts"></div>
+    </section>
+
+    <section class="card" id="sessionFreshness">
+      <h3>How fresh is this?</h3>
+      <div class="legend">
+        <span><span class="pill fresh">Verified</span> checked within 7 days</span>
+        <span><span class="pill aging">Aging</span> 8–21 days</span>
+        <span><span class="pill stale">Stale</span> over 21 days</span>
+        <span><span class="pill changed">Recheck</span> source changed or couldn't be read</span>
+        <span><span class="pill unverified">Unconfirmed</span> no official time</span>
+        <span><span class="pill expired">Ended</span> season over</span>
+      </div>
+      <p class="note" style="margin:0" id="sourceStatus"></p>
+      <ul class="srcs" id="sourceList"></ul>
+      <p class="note" style="margin:0" id="subscribe"></p>
+    </section>
+
+    <p class="page-meta"><span class="asof" id="asof">Loading…</span> <a class="sources-link" id="sourcesLink" href="sources.html" hidden></a></p>
+    <footer id="footer"></footer>
+    <p class="foot-act"><span class="foot-q">Know a place we're missing?</span><button type="button" class="pill-btn" id="addSourceBtn" aria-haspopup="dialog">Add a source</button><button type="button" class="pill-btn" id="feedbackBtn" aria-haspopup="dialog">Send feedback</button></p>
+  </div>
+</main>
+</body>
+</html>
