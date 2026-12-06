@@ -48,6 +48,15 @@
           "value": "public, max-age=300, stale-while-revalidate=3600"
         }
       ]
+    },
+    {
+      "source": "/app/update.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=60"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -62,6 +71,14 @@
     {
       "source": "/data/:path*",
       "destination": "https://bryanw121.github.io/skelly/data/:path*"
+    },
+    {
+      "source": "/app/:path*",
+      "destination": "https://bryanw121.github.io/skelly/app/:path*"
+    },
+    {
+      "source": "/maps/:path*",
+      "destination": "https://bryanw121.github.io/skelly/maps/:path*"
     }
   ]
 }
