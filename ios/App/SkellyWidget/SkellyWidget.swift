@@ -78,6 +78,8 @@ struct Entry: TimelineEntry {
     let cityName: String?
     let cityId: String?
     let needsCity: Bool
+    /// Location is allowed but no fix came yet: say so, don't tell them to allow it.
+    var locating = false
 }
 
 struct Provider: AppIntentTimelineProvider {
@@ -87,20 +89,26 @@ struct Provider: AppIntentTimelineProvider {
     }
     func timeline(for configuration: ConfigIntent, in context: Context) async -> Timeline<Entry> {
         let e = await entry(configuration)
-        return Timeline(entries: [e], policy: .after(Date().addingTimeInterval(30 * 60)))
+        return Timeline(entries: [e], policy: .after(Date().addingTimeInterval(e.locating ? 5 * 60 : 30 * 60)))
     }
 
     func entry(_ c: ConfigIntent) async -> Entry {
         let topic = c.show.topic, now = Date()
         let index = try? await Store.cities()
-        let here = CLLocationManager().location?.coordinate
+        let wantsHere = c.place == nil || c.place?.id == PlaceEntity.nearMe.id
+        let located = wantsHere ? await WidgetLocation.current() : .unknown
+        var here: CLLocationCoordinate2D?
+        if case .here(let h) = located { here = h }
         var city: CityIndex.City?
         if let id = c.place?.id, id != PlaceEntity.nearMe.id { city = index?.regions.first { $0.id == id } }
         else if let here, let index { city = Ranking.nearestCity(index, at: (here.latitude, here.longitude)) }
         guard let city else {
-            return Entry(date: now, topic: topic, picks: [], cityName: nil, cityId: nil, needsCity: true)
+            if case .notAllowed = located {
+                return Entry(date: now, topic: topic, picks: [], cityName: nil, cityId: nil, needsCity: true)
+            }
+            return Entry(date: now, topic: topic, picks: [], cityName: nil, cityId: nil, needsCity: true, locating: true)
         }
-        let at = (c.place == nil || c.place?.id == PlaceEntity.nearMe.id) && here != nil
+        let at = wantsHere && here != nil
             ? (here!.latitude, here!.longitude) : (city.center[0], city.center[1])
         let tz = city.timezone.flatMap(TimeZone.init(identifier:)) ?? .current
         guard let feed = try? await Store.fetch("widget/\(city.id).json", as: WidgetFeed.self) else {
@@ -211,7 +219,7 @@ struct EmptyState: View {
                 .font(.system(size: 22, weight: .semibold)).foregroundStyle(Palette.accent)
             Text(entry.needsCity ? "Set your city" : "No \(entry.topic == .events ? "events" : entry.topic.rawValue.replacingOccurrences(of: "_", with: " ")) nearby this week")
                 .font(.system(size: 15, weight: .bold)).foregroundStyle(Palette.ink)
-            Text(entry.needsCity ? "Long-press › Edit Widget, or allow location in Skelly." : "Tap to see \(entry.cityName ?? "your city") in Skelly.")
+            Text(entry.locating ? "Finding where you are. Or long-press › Edit Widget to pick a city." : entry.needsCity ? "Allow location for Skelly in Settings, or long-press › Edit Widget to pick a city." : "Tap to see \(entry.cityName ?? "your city") in Skelly.")
                 .font(.system(size: 12)).foregroundStyle(Palette.muted)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -272,4 +280,91 @@ struct SkellyWidget: Widget {
 @main
 struct SkellyWidgets: WidgetBundle {
     var body: some Widget { SkellyWidget() }
+}
+
+// MARK: Location
+
+// Where the phone is, for "Near me". A widget has no cached location of its own, so
+// the cached fix (the location manager's .location) was nearly always nil and "Near me" said "Set your city" even with
+// location allowed (Dec 6 2026). Ask for a fresh fix (a few seconds at most), and keep the last one
+// so a slow or failed fix still shows the city the phone was last in.
+
+enum WidgetLocation {
+    enum Result { case here(CLLocationCoordinate2D), notAllowed, unknown }
+
+    private static let key = "skelly.widget.lastLocation"
+
+    static func current(timeout: TimeInterval = 6) async -> Result {
+        let manager = CLLocationManager()
+        switch manager.authorizationStatus {
+        case .denied, .restricted: return remembered().map(Result.here) ?? .notAllowed
+        case .notDetermined: return remembered().map(Result.here) ?? .notAllowed
+        default: break
+        }
+        if let fix = await fresh(timeout: timeout) ?? manager.location?.coordinate {
+            remember(fix)
+            return .here(fix)
+        }
+        return remembered().map(Result.here) ?? .unknown
+    }
+
+    /// One fix (CLLocationManager.requestLocation, what Apple documents for widgets), or nil after `timeout`.
+    private static func fresh(timeout: TimeInterval) async -> CLLocationCoordinate2D? {
+        await withTaskGroup(of: CLLocationCoordinate2D?.self) { group in
+            let finder = await OneFix()
+            group.addTask { await finder.find() }
+            group.addTask {
+                try? await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000))
+                return nil
+            }
+            let first = await group.next() ?? nil
+            group.cancelAll()
+            await finder.stop()
+            return first
+        }
+    }
+    /// Rounded to about a kilometre: enough to pick the city and sort by distance.
+    private static func remember(_ c: CLLocationCoordinate2D) {
+        let r = { (v: Double) in (v * 100).rounded() / 100 }
+        UserDefaults.standard.set([r(c.latitude), r(c.longitude)], forKey: key)
+    }
+
+    private static func remembered() -> CLLocationCoordinate2D? {
+        guard let v = UserDefaults.standard.array(forKey: key) as? [Double], v.count == 2 else { return nil }
+        return CLLocationCoordinate2D(latitude: v[0], longitude: v[1])
+    }
+}
+
+/// requestLocation with a delegate, as one async call. Main actor: CLLocationManager wants a run loop.
+@MainActor private final class OneFix: NSObject, CLLocationManagerDelegate {
+    private let manager = CLLocationManager()
+    private var waiting: CheckedContinuation<CLLocationCoordinate2D?, Never>?
+    /// Set once the time ran out, so a find that starts late returns at once (the group waits for it).
+    private var done = false
+
+    func find() async -> CLLocationCoordinate2D? {
+        if done { return nil }
+        return await withCheckedContinuation { cont in
+            waiting = cont
+            manager.delegate = self
+            manager.desiredAccuracy = kCLLocationAccuracyKilometer
+            manager.requestLocation()
+        }
+    }
+
+    func stop() { done = true; finish(nil) }
+
+    private func finish(_ c: CLLocationCoordinate2D?) {
+        waiting?.resume(returning: c)
+        waiting = nil
+    }
+
+    nonisolated func locationManager(_ m: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        let c = locations.last?.coordinate
+        Task { @MainActor in self.finish(c) }
+    }
+
+    nonisolated func locationManager(_ m: CLLocationManager, didFailWithError error: Error) {
+        Task { @MainActor in self.finish(nil) }
+    }
 }

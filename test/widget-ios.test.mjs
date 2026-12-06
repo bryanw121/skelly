@@ -128,3 +128,16 @@ test('the TestFlight archive is unsigned and the export signs it for the App Sto
   assert.match(opts, /<key>method<\/key>\s*<string>app-store-connect<\/string>/);
   assert.match(opts, /<key>signingStyle<\/key>\s*<string>automatic<\/string>/);
 });
+
+// "Near me" said "Set your city" with location allowed (Dec 6 2026): the widget only read
+// CLLocationManager().location, iOS's cached fix, which a widget process almost never has. It must
+// ask for a fix, keep the last one, and not tell someone who allowed location to allow it.
+test('the widget asks for a location fix instead of reading a cached one', () => {
+  const src = readFileSync(new URL('../ios/App/SkellyWidget/SkellyWidget.swift', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /CLLocationManager\(\)\.location/, 'a bare cached read: use WidgetLocation.current()');
+  assert.match(src, /requestLocation\(\)/, 'asks CoreLocation for a fix');
+  assert.match(src, /UserDefaults\.standard\.set\(/, 'keeps the last fix for when a new one is slow');
+  assert.match(src, /entry\.locating \?/, 'a widget that is still locating says so');
+  const plist = readFileSync(new URL('../ios/App/SkellyWidget/Info.plist', import.meta.url), 'utf8');
+  assert.match(plist, /NSWidgetWantsLocation<\/key>\s*<true\/>/, 'the widget declares it uses location');
+});
