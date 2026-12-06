@@ -6,6 +6,8 @@
 //   GET /v1/token                   a visitor token for the site and app (15 minutes)
 //   GET /v1/events?city=&from=&to=  events in a city over a window (or &day=)
 //   GET /v1/sessions?city=&sport=&from=&to=   sports sessions (dated occurrences)
+//   GET /v1/days?city=&from=&to=    per day: how many events and sessions (the day chips, calendar dots)
+//   events also take &category=, &q= (title, venue, tags) and &near=lat,lng (nearest first)
 //   ...&cursor=<next>               the next page, from the last answer's `next`
 //
 // Every caller gets the same fields from the same sources; plans differ in rate, volume and how
@@ -16,6 +18,7 @@ import { queryEvents } from '../lib/events.js';
 import { queryOccurrences } from '../lib/db.js';
 import { loadRegions } from '../lib/regions.js';
 import { today, addDays, daysBetween } from '../lib/time.js';
+import { eventsView, viewParams, dayCounts } from '../lib/v1-views.js';
 import { gateSecret, identify, tokenCaller, runGate, issueToken, networkOf, clientIp, allowance, createLocalGate } from '../lib/gate.js';
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,39}$/;
@@ -96,11 +99,11 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     if (route === '') {
       return send(200, {
         name: 'Skelly API', version: 1, docs: 'https://skellyevents.com/developers',
-        endpoints: ['/v1/events?city=&from=&to=', '/v1/sessions?city=&sport=&from=&to=', '/v1/token'],
+        endpoints: ['/v1/events?city=&from=&to=&category=&q=&near=', '/v1/sessions?city=&sport=&from=&to=', '/v1/days?city=&from=&to=', '/v1/token'],
         cities: allCities().map((c) => c.id),
       });
     }
-    if (!['token', 'events', 'sessions'].includes(route)) return send(404, { error: 'no such endpoint' });
+    if (!['token', 'events', 'sessions', 'days'].includes(route)) return send(404, { error: 'no such endpoint' });
 
     const secret = gateSecret(env);
     if (!secret) { res.setHeader('retry-after', '30'); return send(503, { error: 'temporarily unavailable' }); }
@@ -144,25 +147,34 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     const w = parseWindow(url.searchParams, { timeZone: city.timezone ?? city.timeZone, days: allow.days, now: now() });
     if (w.error) return send(400, { error: w.error });
     const size = Math.min(allow.rows, Math.max(1, Number(url.searchParams.get('limit')) || allow.rows));
-    const sport = route === 'sessions' ? url.searchParams.get('sport') : null;
+    const sport = route !== 'events' ? url.searchParams.get('sport') : null;
     if (sport != null && !SLUG.test(sport)) return send(400, { error: 'sport is a slug like volleyball' });
+
+    const view = viewParams(url.searchParams);
+    if (view.error) return send(400, { error: view.error });
+    const read = (what, sp = null) => remember(`${what}|${city.id}|${w.from}|${w.to}|${sp ?? ''}`, async () => {
+      if (what === 'events') {
+        // One city in the query (not filtered here), so a miss moves only that city's rows.
+        const r = await queryEvents(conn, { region: city.id, from: w.from, to: w.to });
+        return { generatedAt: r.generatedAt, rows: r.events };
+      }
+      const r = await queryOccurrences(conn, { sport: sp, region: city.id, from: w.from, to: w.to });
+      return { generatedAt: r.generatedAt, rows: r.occurrences };
+    });
 
     let rows, generatedAt;
     try {
-      ({ rows, generatedAt } = await remember(`${route}|${city.id}|${w.from}|${w.to}|${sport ?? ''}`, async () => {
-        if (route === 'events') {
-          // One city in the query (not filtered here), so a miss moves only that city's rows (#gate-budget).
-          const r = await queryEvents(conn, { region: city.id, from: w.from, to: w.to });
-          return { generatedAt: r.generatedAt, rows: r.events };
-        }
-        const r = await queryOccurrences(conn, { sport, region: city.id, from: w.from, to: w.to });
-        return { generatedAt: r.generatedAt, rows: r.occurrences };
-      }));
+      if (route === 'days') {
+        const [ev, se] = await Promise.all([read('events'), read('sessions', sport)]);
+        return send(200, { city: city.id, from: w.from, to: w.to, days: dayCounts({ events: ev.rows, sessions: se.rows, from: w.from, to: w.to }) });
+      }
+      ({ rows, generatedAt } = await read(route, sport));
     } catch (e) {
       log(`v1: ${route} read failed: ${redact(e?.message ?? e)}`);
       res.setHeader('retry-after', '30');
       return send(503, { error: 'temporarily unavailable' });
     }
+    if (route === 'events') rows = eventsView(rows, { from: w.from, to: w.to, ...view });
     const p = page(rows, url.searchParams.get('cursor'), size);
     if (p.error) return send(400, { error: p.error });
     return send(200, { city: city.id, from: w.from, to: w.to, generatedAt, total: rows.length, data: p.data, next: p.next });
