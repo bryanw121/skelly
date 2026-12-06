@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T22:19:22.245Z",
+  "generatedAt": "2026-12-06T02:19:45.288Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -79,8 +79,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-05T21:52:31.956Z",
-      "count": 22
+      "checkedAt": "2026-12-06T02:14:48.263Z",
+      "count": 23
     },
     {
       "id": "houston-city-active",
@@ -92,7 +92,7 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/houston-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-12-05T02:13:19.422Z",
+      "checkedAt": "2026-12-06T02:14:48.933Z",
       "count": 0
     },
     {
@@ -105,7 +105,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-05T21:52:32.788Z",
+      "checkedAt": "2026-12-06T02:14:53.775Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -249,33 +249,6 @@
       "status": "scheduled"
     },
     {
-      "id": "reclub-313KGA",
-      "date": "2026-12-05",
-      "start": "16:00",
-      "end": "18:00",
-      "title": "45 pm)",
-      "venue": "The Zone",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": "$10",
-      "note": "Hosted by Cultural Diversity Volleyball Social.",
-      "capacity": 40,
-      "signup": {
-        "url": "https://reclub.co/m/313KGA",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/313KGA",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-05",
-      "venueId": "src-the-zone",
-      "status": "scheduled"
-    },
-    {
       "id": "reclub-Y2CRUB",
       "date": "2026-12-07",
       "start": "19:00",
@@ -300,6 +273,33 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-05",
       "venueId": "src-katy-sports-center",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-XQMMPJ",
+      "date": "2026-12-12",
+      "start": "18:00",
+      "end": "20:00",
+      "title": "Saturday Intermediate Level + Up INDOOR Volleyball (2 Courts) ($10) @ The Zone(6 pm - 8 pm)",
+      "venue": "The Zone",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Cultural Diversity Volleyball Social.",
+      "capacity": 40,
+      "signup": {
+        "url": "https://reclub.co/m/XQMMPJ",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/XQMMPJ",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-05",
+      "venueId": "src-the-zone",
       "status": "scheduled"
     },
     {
@@ -440,8 +440,8 @@
     {
       "id": "reclub-J0LRZ1",
       "date": "2026-12-06",
-      "start": "17:30",
-      "end": "21:30",
+      "start": "14:30",
+      "end": "19:30",
       "title": "THE Blastros HTX VBALL",
       "venue": "Blastros",
       "city": "Houston",
@@ -629,30 +629,57 @@
       "status": "scheduled"
     },
     {
-      "id": "reclub-8PSJSP",
-      "date": "2026-12-05",
-      "start": "10:00",
-      "end": "18:00",
-      "title": "Winter Wunzee Tourney",
-      "venue": "Third Coast Volleyball Club",
+      "id": "reclub-IPYZVH",
+      "date": "2026-12-12",
+      "start": "17:00",
+      "end": "21:00",
+      "title": "The Volleyball Hangout",
+      "venue": "Collins Park",
       "city": "Houston",
       "surface": "indoor",
       "type": "Open play",
       "level": "All levels",
-      "price": "$35",
-      "note": "Hosted by HoH Sports.",
-      "capacity": 40,
+      "price": null,
+      "note": "Hosted by The Volleyball Hangout, every Saturday.",
+      "capacity": 30,
       "signup": {
-        "url": "https://reclub.co/m/8PSJSP",
+        "url": "https://reclub.co/m/IPYZVH",
         "label": "Sign up on Reclub"
       },
-      "source": "https://reclub.co/m/8PSJSP",
+      "source": "https://reclub.co/m/IPYZVH",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-05",
-      "venueId": "src-third-coast-volleyball-club",
+      "venueId": "src-collins-park",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-MMVARI",
+      "date": "2026-12-12",
+      "start": "17:00",
+      "end": "21:00",
+      "title": "The Volleyball Hangout",
+      "venue": "Collins Park",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by The Volleyball Hangout, every Saturday.",
+      "capacity": 30,
+      "signup": {
+        "url": "https://reclub.co/m/MMVARI",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/MMVARI",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-05",
+      "venueId": "src-collins-park",
       "status": "scheduled"
     },
     {
@@ -961,21 +988,21 @@
       "region": "houston"
     },
     {
-      "id": "src-the-zone",
-      "name": "The Zone",
-      "city": "Houston",
-      "address": "10371 Stella Link Road 2nd Floor, Houston, TX 77025",
-      "lat": 29.66943,
-      "lng": -95.43757,
-      "region": "houston"
-    },
-    {
       "id": "src-katy-sports-center",
       "name": "Katy Sports Center",
       "city": "Houston",
       "address": "535 Applewhite Drive, Katy, TX 77450, USA",
       "lat": 29.77552,
       "lng": -95.754074,
+      "region": "houston"
+    },
+    {
+      "id": "src-the-zone",
+      "name": "The Zone",
+      "city": "Houston",
+      "address": "10371 Stella Link Road 2nd Floor, Houston, TX 77025",
+      "lat": 29.66943,
+      "lng": -95.43757,
       "region": "houston"
     },
     {
