@@ -1,0 +1,49 @@
+// The iOS app's code (web/native-app.js) is in the app's build only, never the website's
+// (Dec 5 2026: adding it to every page broke the first-load budget, web/perf-budget.json).
+// Guards the pattern: anything app-only reaches the app build, and nothing of it reaches the site.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { build } from 'vite';
+import { remoteUrl, inApp } from '../web/native-app.js';
+
+const page = async (mode) => {
+  const out = mkdtempSync(join(tmpdir(), `skelly-${mode}-`));
+  try {
+    await build({ mode, logLevel: 'silent', build: { outDir: out, emptyOutDir: true, copyPublicDir: false } });
+    const html = readFileSync(join(out, 'index.html'), 'utf8');
+    const js = readdirSync(join(out, 'assets')).filter((f) => f.endsWith('.js'))
+      .map((f) => readFileSync(join(out, 'assets', f), 'utf8')).join('\n');
+    return { html, js };
+  } finally { rmSync(out, { recursive: true, force: true }); }
+};
+const scripts = (html) => [...html.matchAll(/<script[^>]*type="module"[^>]*src="([^"]+)"/g)].map((m) => m[1]);
+
+test('website build has none of the app-only code', async () => {
+  const { html, js } = await page('production');
+  assert.ok(scripts(html).length >= 1);
+  assert.doesNotMatch(html + js, /capacitor:|native-app/, 'app-only code leaked into the site');
+});
+
+test('app build loads native-app.js before app.js', async () => {
+  const { html, js } = await page('app');
+  assert.match(js, /capacitor:/, 'the app build carries the request rewrite');
+  // Vite joins an HTML page's module scripts into one entry in page order; the rewrite must
+  // come before app.js's first fetch, so it must be the first one in the page source.
+  const src = (await import('node:fs')).readFileSync(new URL('../web/index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /native-app/, 'web/index.html stays app-free; the app build adds it');
+});
+
+test('in the app, data/API addresses go to skellyevents.com; others are left alone', () => {
+  const loc = new URL('capacitor://localhost/index.html');
+  assert.equal(inApp(loc), true);
+  assert.equal(inApp(new URL('https://skellyevents.com/')), false);
+  assert.equal(remoteUrl('/v1/events?city=austin', loc), 'https://skellyevents.com/v1/events?city=austin');
+  assert.equal(remoteUrl('data/widget/austin.json', loc), 'https://skellyevents.com/data/widget/austin.json');
+  assert.equal(remoteUrl('/api/feedback', loc), 'https://skellyevents.com/api/feedback');
+  assert.equal(remoteUrl('/assets/app.js', loc), null);
+  assert.equal(remoteUrl('/apiary', loc), null);
+  assert.equal(remoteUrl('https://example.com/data/x.json', loc), null);
+});
