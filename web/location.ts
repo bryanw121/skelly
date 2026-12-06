@@ -5,8 +5,9 @@
 //
 // - On: the browser's watchPosition, only while the page is visible (stopped when hidden, resumed when
 //   shown). A new spot counts after 150 m; redraws at most every 10 s; a city switch at once.
-// - Remembered: only that it's on, on this device. A later visit resumes it only if the browser
-//   already allows location for this site (no prompt is ever raised without a tap); otherwise it's off.
+// - Remembered: only that it's on (or turned off by hand), on this device. Opening Skelly turns it on
+//   by itself (Dec 5 2026, web/location-on-open.ts): the first open asks once, later opens only when
+//   the browser already allows it.
 // - Never sent anywhere: distances are worked out here from the venues' coordinates.
 import { cityAfterFix, movedEnough, RENDER_EVERY_MS } from './location-rules.js';
 
@@ -26,6 +27,15 @@ const ON_KEY = 'skelly.locationOn';
 const OLD_KEY = 'schelagg.here'; // the one-off position kept for a day before; no longer used
 const store = (on: boolean) => { try { if (on) localStorage.setItem(ON_KEY, '1'); else localStorage.removeItem(ON_KEY); localStorage.removeItem(OLD_KEY); } catch { /* storage off: on for this visit */ } };
 const wasOn = () => { try { return localStorage.getItem(ON_KEY) === '1'; } catch { return false; } };
+// Dec 5 2026: Skelly checks location on open (web/location-on-open.ts). 📍 turned off by hand is
+// remembered so it stays off; turning it on by hand lets a later open follow the phone again.
+const OFF_KEY = 'skelly.locationOff';
+const markOff = (off: boolean) => { try { if (off) localStorage.setItem(OFF_KEY, '1'); else localStorage.removeItem(OFF_KEY); } catch { /* storage off */ } };
+/** A city picked from the sheet: kept on later opens until 📍 is turned on by hand. */
+const PICKED_KEY = 'skelly.cityPicked';
+export const notePickedByHand = (picked: boolean) => { try { if (picked) localStorage.setItem(PICKED_KEY, '1'); else localStorage.removeItem(PICKED_KEY); } catch { /* storage off */ } };
+export const pickedByHand = () => { try { return localStorage.getItem(PICKED_KEY) === '1'; } catch { return false; } };
+export const turnedOffByHand = () => { try { return localStorage.getItem(OFF_KEY) === '1'; } catch { return false; } };
 
 export function createLocation(ctx: LocationCtx) {
   const geo = typeof navigator !== 'undefined' ? navigator.geolocation : undefined;
@@ -54,9 +64,10 @@ export function createLocation(ctx: LocationCtx) {
     watch = geo.watchPosition(fix, fail, { maximumAge: 30e3, timeout: 30e3 });
   }
   function pauseWatch() { if (geo && watch != null) { geo.clearWatch(watch); watch = null; } }
-  function start() {
+  /** `jump`: switch to the phone's city on the first fix. Not when resuming over a city picked by hand. */
+  function start(jump = true) {
     if (!geo) return;
-    on = true; first = true; store(true);
+    on = true; first = jump; store(true);
     ctx.busy(true);
     startWatch();
   }
@@ -71,7 +82,7 @@ export function createLocation(ctx: LocationCtx) {
   // A visit after it was left on: resume only where the browser already allows it (no prompt).
   if (geo && wasOn()) {
     const q = navigator.permissions?.query?.({ name: 'geolocation' as PermissionName });
-    if (q) q.then((p) => { if (p.state === 'granted') start(); else store(false); }, () => store(false));
+    if (q) q.then((p) => { if (p.state === 'granted') start(!pickedByHand()); else store(false); }, () => store(false));
     else store(false);
   } else store(false);
 
@@ -79,6 +90,8 @@ export function createLocation(ctx: LocationCtx) {
     here: () => here,
     on: () => on,
     /** The 📍 button: on (asks the browser the first time) or off. */
-    toggle() { if (on) stop(); else start(); },
+    toggle() { if (on) { markOff(true); stop(); } else { markOff(false); start(); } },
+    /** On open (web/location-on-open.ts): turn it on unless it already is. May prompt when not yet allowed. */
+    startOnOpen() { if (!on) start(); },
   };
 }
