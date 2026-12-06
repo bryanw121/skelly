@@ -44,6 +44,6 @@ export default defineConfig(({ mode }) => ({
     outDir: '../dist',
     emptyOutDir: true,
     target: 'es2022', // app.js waits for the data at the top level
-    rollupOptions: { input: { index: web('index.html'), sources: web('sources.html'), usage: web('usage.html') } },
+    rollupOptions: { input: { index: web('index.html'), sources: web('sources.html'), usage: web('usage.html'), privacy: web('privacy.html'), support: web('support.html') } },
   },
 }));

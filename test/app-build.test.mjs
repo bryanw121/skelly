@@ -14,9 +14,10 @@ const page = async (mode) => {
   try {
     await build({ mode, logLevel: 'silent', build: { outDir: out, emptyOutDir: true, copyPublicDir: false } });
     const html = readFileSync(join(out, 'index.html'), 'utf8');
+    const pages = readdirSync(out).filter((f) => f.endsWith('.html'));
     const js = readdirSync(join(out, 'assets')).filter((f) => f.endsWith('.js'))
       .map((f) => readFileSync(join(out, 'assets', f), 'utf8')).join('\n');
-    return { html, js };
+    return { html, js, pages };
   } finally { rmSync(out, { recursive: true, force: true }); }
 };
 const scripts = (html) => [...html.matchAll(/<script[^>]*type="module"[^>]*src="([^"]+)"/g)].map((m) => m[1]);
@@ -46,4 +47,10 @@ test('in the app, data/API addresses go to skellyevents.com; others are left alo
   assert.equal(remoteUrl('/assets/app.js', loc), null);
   assert.equal(remoteUrl('/apiary', loc), null);
   assert.equal(remoteUrl('https://example.com/data/x.json', loc), null);
+});
+
+// The App Store listing links to these two pages (Dec 5 2026); a build without them breaks the listing.
+test('the site publishes the privacy and support pages the App Store links to', async () => {
+  const { pages } = await page('production');
+  for (const p of ['privacy.html', 'support.html']) assert.ok(pages.includes(p), `${p} missing from the build`);
 });
