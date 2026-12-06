@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-06T20:08:01.753Z",
+  "generatedAt": "2026-12-06T21:54:41.247Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -1461,7 +1461,7 @@
       "level": "2.5–3.59 recommended",
       "price": "$8 / person (nonmember)",
       "starts_at": "2026-12-07T16:00:00.000Z",
-      "ends_at": "2026-12-07T18:00:00.000Z",
+      "ends_at": "2026-12-07T19:00:00.000Z",
       "signup_url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/62f66341-4e7c-41c5-a453-11e311015fbe",
       "signup_label": "View event & book",
       "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
@@ -14647,6 +14647,34 @@
         "scheduleBasis": "directory_listing"
       },
       "venue_id": "austin-pickle-pit-stop",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "reclub-6SXRE6",
+      "session_id": "reclub-6SXRE6",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "Friday Competitive Sand Volleyball ($10/person) @WAKEFIELD CROWBAR",
+      "venue": "Wakefield Crowbar",
+      "city": "Houston",
+      "level": "All levels",
+      "price": "$10",
+      "starts_at": "2026-12-19T01:30:00.000Z",
+      "ends_at": "2026-12-19T05:00:00.000Z",
+      "signup_url": "https://reclub.co/m/6SXRE6",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Cultural Diversity Volleyball Social.",
+      "canceled": false,
+      "verified_at": "2026-12-06",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 40
+      },
+      "venue_id": "src-wakefield-crowbar",
       "status": "scheduled",
       "previous_starts_at": null
     },
