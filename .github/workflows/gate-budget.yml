@@ -1,0 +1,31 @@
+name: Gate budget
+# The gate's daily budget (lib/gate.js BUDGET) keeps Neon's free plan from running out mid-month by
+# turning free callers away for the day. This checks every 3 hours and fails at half of the day's or
+# the month's budget (scripts/gate-budget.mjs), which emails the owner before that happens. Read-only.
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-budget
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --omit=dev
+      - name: Check the budget
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: node scripts/gate-budget.mjs
