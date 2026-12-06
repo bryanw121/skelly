@@ -159,3 +159,12 @@ test('skellyevents.com serves the app update that Pages publishes (vercel.json)'
   assert.match(rule.destination, /^https:\/\/bryanw121\.github\.io\/skelly\/app\//);
   assert.equal(new URL(manifest({ version: 'bbbbbbbbbbbb', native: '1.0', sha256: SHA }).url).hostname, 'skellyevents.com');
 });
+
+test('the app icon and the site icons come from one drawing (design/skelly-icon.svg)', () => {
+  assert.equal(readFileSync('public/icon.svg', 'utf8'), readFileSync('design/skelly-icon.svg', 'utf8'), 'public/icon.svg is a copy of design/skelly-icon.svg');
+  for (const page of ['index', 'sources', 'usage', 'privacy', 'support']) {
+    const html = readFileSync(`web/${page}.html`, 'utf8');
+    assert.match(html, /<link rel="icon" href="icon\.svg"/, `web/${page}.html has the tab icon`);
+    assert.match(html, /<link rel="apple-touch-icon" href="apple-touch-icon\.png"/, `web/${page}.html has the home-screen icon`);
+  }
+});
