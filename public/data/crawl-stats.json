@@ -2,6 +2,30 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-06T10:18:55.578Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-06T10:18:55.379Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-06T10:18:53.880Z",
+   "hosts": {
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 226
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-06T10:15:55.945Z",
    "hosts": {}
   },
@@ -1583,94 +1607,6 @@
      "ms": 75711
     }
    }
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-04T23:12:36.359Z",
-   "hosts": {
-    "app.getopencourt.com": {
-     "requests": 286,
-     "ok": 286,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 39785
-    },
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 950
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1439
-    },
-    "sweatpals.com": {
-     "requests": 4,
-     "ok": 4,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 4663
-    },
-    "volleyballaustin.leagueapps.com": {
-     "requests": 8,
-     "ok": 8,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1407
-    },
-    "www.meetup.com": {
-     "requests": 9,
-     "ok": 9,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2950
-    },
-    "reclub.co": {
-     "requests": 49,
-     "ok": 49,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 73311
-    },
-    "apps.daysmartrecreation.com": {
-     "requests": 14,
-     "ok": 14,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 4561
-    },
-    "parks.georgetown.org": {
-     "requests": 1,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 176
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-04T22:13:55.995Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-04T22:13:55.842Z",
-   "hosts": {}
   }
  ]
 }
