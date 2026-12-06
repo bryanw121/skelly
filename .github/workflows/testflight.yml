@@ -3,7 +3,7 @@ name: TestFlight
 # Builds the Skelly iPhone app (with its widget) and uploads it to TestFlight, signed automatically
 # with the App Store Connect API key. Nothing reaches the App Store until it's submitted by hand
 # after a TestFlight test (rule: test every release before the public sees it).
-# Needs: secret ASC_KEY_P8 (the .p8 file's text), variables ASC_KEY_ID and ASC_ISSUER_ID. Team 82WZPXAN6U (not secret; APPLE_TEAM_ID overrides).
+# Needs: secret ASC_KEY_P8 (the text of AuthKey_MHUPWK7L63.p8). Key ID, issuer and team below aren't secret (useless without the .p8); the ASC_KEY_ID, ASC_ISSUER_ID and APPLE_TEAM_ID variables override them.
 on:
   workflow_dispatch:
   push:
@@ -20,8 +20,8 @@ jobs:
       - name: Everything it needs is set
         env:
           KEY: ${{ secrets.ASC_KEY_P8 }}
-          KEY_ID: ${{ vars.ASC_KEY_ID }}
-          ISSUER: ${{ vars.ASC_ISSUER_ID }}
+          KEY_ID: ${{ vars.ASC_KEY_ID || 'MHUPWK7L63' }}
+          ISSUER: ${{ vars.ASC_ISSUER_ID || 'ce18cdb4-44ac-491e-8173-370e39082a97' }}
           TEAM: ${{ vars.APPLE_TEAM_ID || '82WZPXAN6U' }}
         run: |
           missing=""
@@ -42,8 +42,8 @@ jobs:
       - name: Archive and upload
         env:
           KEY: ${{ secrets.ASC_KEY_P8 }}
-          KEY_ID: ${{ vars.ASC_KEY_ID }}
-          ISSUER: ${{ vars.ASC_ISSUER_ID }}
+          KEY_ID: ${{ vars.ASC_KEY_ID || 'MHUPWK7L63' }}
+          ISSUER: ${{ vars.ASC_ISSUER_ID || 'ce18cdb4-44ac-491e-8173-370e39082a97' }}
           TEAM: ${{ vars.APPLE_TEAM_ID || '82WZPXAN6U' }}
           BUILD: ${{ github.run_number }}
         run: |
