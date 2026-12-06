@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [ios/**, web/**, capacitor.config.json]
+    paths: [ios/**, web/**, capacitor.config.json, package.json, .github/workflows/testflight.yml]
 
 concurrency: { group: testflight, cancel-in-progress: false }
 
