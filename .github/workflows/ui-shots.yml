@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same pull request replaces the older screenshots run.
+concurrency:
+  group: ui-shots-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   shots:
     runs-on: ubuntu-latest
