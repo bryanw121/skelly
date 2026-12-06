@@ -8,6 +8,11 @@ on:
     paths: [ios/**, test/fixtures/widget-rank.json, lib/widget.js, capacitor.config.json, web/native-app.js, vite.config.js, package.json, .github/workflows/ios-app.yml]
   workflow_dispatch:
 
+# A newer push to the same PR cancels the older Mac build (Mac runners are scarce).
+concurrency:
+  group: ios-app-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   simulator:
     runs-on: macos-latest
