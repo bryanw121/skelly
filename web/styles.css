@@ -35,6 +35,7 @@ html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset
 body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);margin:0}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+html.app,html.app body{overscroll-behavior-y:none} /* the iOS app: no bounce past the top (web/native-app.js) */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
 header .wrap{padding-block:14px 10px;display:grid;gap:10px}
 .brand{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative}

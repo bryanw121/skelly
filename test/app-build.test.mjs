@@ -68,3 +68,12 @@ test('in the app, the map\'s files skip CapacitorHttp: tile byte ranges through 
   assert.match(src, /if \(web && directFetch\(input\)\) return web\(input, init\)/);
   assert.match(src, /CapacitorWebFetch/);
 });
+
+test('in the app the page does not bounce past its top; on the website it still does (Safari\'s pull-to-refresh) (Dec 6 2026)', async () => {
+  const fs = await import('node:fs');
+  const app = fs.readFileSync(new URL('../web/native-app.js', import.meta.url), 'utf8');
+  assert.match(app, /if \(inApp\(\)\) \{[\s\S]*?document\.documentElement\.classList\.add\('app'\)/);
+  const css = fs.readFileSync(new URL('../web/styles.css', import.meta.url), 'utf8');
+  assert.match(css, /html\.app,html\.app body\{overscroll-behavior-y:none\}/);
+  assert.doesNotMatch(css.replace(/html\.app[^{]*\{overscroll-behavior-y:none\}/g, ''), /(^|[},\s])(html|body)\s*\{[^}]*overscroll-behavior(-y)?:\s*none/, 'the website keeps its bounce');
+});
