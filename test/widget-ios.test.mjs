@@ -78,3 +78,19 @@ test('the app icon is a 1024×1024 PNG with no alpha channel', () => {
     assert.ok([0, 2].includes(png[25]), `${f} has no alpha (colour type ${png[25]})`);
   }
 });
+
+// App Store privacy answers (Dec 5 2026): the app collects only what people type into Send
+// feedback / Add a source. Usage counting must stay off inside the app (its page is served from
+// localhost), and the widget must never send the phone's location. If either changes, the App
+// Privacy answers in App Store Connect must change in the same PR.
+test('the app keeps to its App Store privacy answers', () => {
+  const usage = readFileSync(new URL('../web/usage.js', import.meta.url), 'utf8');
+  const hosts = new RegExp(usage.match(/const HOSTS = \/(.+)\/;/)[1]);
+  for (const appHost of ['localhost', '']) assert.ok(!hosts.test(appHost), `usage counting would run in the app (${appHost})`);
+  assert.ok(hosts.test('skellyevents.com'), 'the regex still matches the site');
+  const widget = readFileSync(new URL('../ios/App/SkellyWidget/SkellyWidget.swift', import.meta.url), 'utf8');
+  const fetches = [...widget.matchAll(/fetch\("([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(fetches.length >= 2);
+  for (const f of fetches) assert.doesNotMatch(f, /lat|lng|coordinate|here/i, `widget sends location in ${f}`);
+  assert.doesNotMatch(widget, /URLQueryItem\(name: "(lat|lng|ll|near)"/, 'widget puts location in a link');
+});
