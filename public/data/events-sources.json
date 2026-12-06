@@ -1,83 +1,101 @@
 {
- "generatedAt": "2026-12-06T10:06:54.591Z",
+ "generatedAt": "2026-12-06T14:21:43.864Z",
  "sources": [
   {
    "id": "allevents-austin",
    "ok": true,
-   "count": 117,
+   "count": 115,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-06T10:06:54.591Z"
+   "lastNonEmptyAt": "2026-12-06T14:21:43.864Z"
   },
   {
    "id": "visit-austin",
-   "ok": true,
-   "count": 3,
-   "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-06T10:06:54.591Z"
+   "ok": false,
+   "count": 0,
+   "emptyRuns": 1,
+   "lastNonEmptyAt": "2026-12-06T10:06:54.591Z",
+   "error": "https://www.austintexas.org/events/december-and-january/: 403"
   },
   {
    "id": "added-allevents-in-austin",
    "ok": true,
-   "count": 1,
+   "count": 2,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-06T10:06:54.591Z"
+   "lastNonEmptyAt": "2026-12-06T14:21:43.864Z"
   },
   {
    "id": "allevents-dallas",
    "ok": true,
    "count": 132,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-06T10:06:54.591Z"
+   "lastNonEmptyAt": "2026-12-06T14:21:43.864Z"
   },
   {
    "id": "allevents-north-dallas",
    "ok": true,
-   "count": 148,
+   "count": 149,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-06T10:06:54.591Z"
+   "lastNonEmptyAt": "2026-12-06T14:21:43.864Z"
   },
   {
    "id": "allevents-fort-worth",
    "ok": true,
-   "count": 140,
+   "count": 144,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-06T10:06:54.591Z"
+   "lastNonEmptyAt": "2026-12-06T14:21:43.864Z"
   },
   {
    "id": "visit-dfw",
    "ok": true,
-   "count": 11,
+   "count": 10,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-06T10:06:54.591Z"
+   "lastNonEmptyAt": "2026-12-06T14:21:43.864Z"
   },
   {
    "id": "allevents-houston",
    "ok": true,
    "count": 112,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-06T10:06:54.591Z"
+   "lastNonEmptyAt": "2026-12-06T14:21:43.864Z"
   },
   {
    "id": "allevents-seattle",
    "ok": true,
-   "count": 110,
+   "count": 109,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-06T10:06:54.591Z"
+   "lastNonEmptyAt": "2026-12-06T14:21:43.864Z"
   },
   {
    "id": "weekly-markets",
    "ok": true,
    "count": 14,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-06T10:06:54.591Z"
+   "lastNonEmptyAt": "2026-12-06T14:21:43.864Z"
   },
   {
    "id": "instagram",
    "ok": true,
-   "count": 104,
+   "count": 120,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-06T10:06:54.591Z",
-   "error": "Meta's hourly allowance is 95% used: stopped after 96 account(s); the rest are first next run"
+   "lastNonEmptyAt": "2026-12-06T14:21:43.864Z",
+   "skipped": [
+    "amburke1204",
+    "chipssourdough",
+    "overthatopfoodtruck",
+    "lacienditacafe",
+    "stir.coffeematchabar",
+    "evermarkedkeepsakes",
+    "rebeccafrazierjewelry",
+    "matcha.moutth",
+    "scrapsidekick",
+    "cakepopcorner26",
+    "heightsmercantilemarkets",
+    "littlehousemarket",
+    "bujimatcha",
+    "shygirlcafetx",
+    "porlamananamarketshtx"
+   ],
+   "error": "Meta's hourly allowance is 97% used: stopped after 112 account(s); the rest are first next run"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T10:18:53.373Z",
+  "generatedAt": "2026-12-06T14:19:48.556Z",
   "sources": [
     {
       "id": "austin-club-openplay",
@@ -12,8 +12,8 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-12-06T10:01:02.609Z",
-      "count": 237
+      "checkedAt": "2026-12-06T14:13:57.550Z",
+      "count": 238
     },
     {
       "id": "austin-picklehaus",
@@ -25,7 +25,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-12-06T10:01:02.610Z",
+      "checkedAt": "2026-12-06T14:13:57.605Z",
       "count": 116
     },
     {
@@ -38,7 +38,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-12-06T10:01:02.610Z",
+      "checkedAt": "2026-12-06T14:13:57.606Z",
       "count": 0
     },
     {
@@ -51,7 +51,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-12-06T10:01:02.610Z",
+      "checkedAt": "2026-12-06T14:13:57.606Z",
       "count": 22
     },
     {
@@ -104,7 +104,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T10:01:02.612Z",
+      "checkedAt": "2026-12-06T14:13:57.608Z",
       "count": 4
     },
     {
@@ -131,7 +131,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T10:01:04.039Z",
+      "checkedAt": "2026-12-06T14:13:57.610Z",
       "count": 3
     },
     {
@@ -201,7 +201,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-12-06T10:01:06.440Z",
+      "checkedAt": "2026-12-06T14:13:57.776Z",
       "count": 33
     },
     {
@@ -214,7 +214,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-12-06T10:01:07.374Z",
+      "checkedAt": "2026-12-06T14:13:59.610Z",
       "count": 15
     },
     {
@@ -244,7 +244,7 @@
       "kind": "City parks schedule",
       "site": "https://parks.georgetown.org/?p=18244",
       "ok": false,
-      "checkedAt": "2026-12-06T10:18:53.017Z",
+      "checkedAt": "2026-12-06T14:14:01.172Z",
       "failingSince": "2026-11-15T16:13:18.374Z",
       "error": "fetch failed",
       "kept": 0
@@ -269,7 +269,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T10:01:13.160Z",
+      "checkedAt": "2026-12-06T14:14:01.244Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -429,7 +429,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T10:01:22.281Z",
+      "checkedAt": "2026-12-06T14:14:04.710Z",
       "count": 20
     },
     {
@@ -455,7 +455,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-06T10:01:23.035Z",
+      "checkedAt": "2026-12-06T14:14:09.579Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -481,7 +481,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T10:01:23.976Z",
+      "checkedAt": "2026-12-06T14:14:10.065Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -503,7 +503,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a19dd4-c815-766c-8641-99399159f5c7",
@@ -514,6 +514,32 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-06",
       "venueId": "austin-eastside-paddle",
+      "status": "scheduled"
+    },
+    {
+      "id": "openplay-austin-pickle-ranch-01a17517-1643-7aad-a26d-e0004a6c61d1",
+      "date": "2026-12-06",
+      "start": "09:00",
+      "end": "11:00",
+      "sport": "pickleball",
+      "title": "Open Play: Level 2",
+      "venue": "Austin Pickle Ranch",
+      "city": "Austin",
+      "surface": "unspecified",
+      "type": "Open play",
+      "price": "$18 / person (listed)",
+      "scheduleBasis": "directory_listing",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "source": "https://openplaymap.com/open-play/austin",
+      "signup": {
+        "url": "https://austinpickleranch.podplay.app/community/events/01a17517-1643-7aad-a26d-e0004a6c61d1",
+        "label": "Book with venue"
+      },
+      "sourceId": "austin-club-openplay",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-06",
+      "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
     {
@@ -529,7 +555,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1750b-4b6d-7aad-a23e-c058556c2705",
@@ -555,7 +581,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1751a-d154-7bbd-9d97-bbbf5b4d871f",
@@ -582,7 +608,7 @@
       "level": "3.25+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1752e-f6d7-7aad-a316-6298b33ea790",
@@ -609,36 +635,10 @@
       "level": "4.0+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1752c-06ee-7aad-a2f1-071288d90744",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-06",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a17517-1643-7aad-a26d-e0004a6c61d1",
-      "date": "2026-12-06",
-      "start": "09:00",
-      "end": "11:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 2",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a17517-1643-7aad-a26d-e0004a6c61d1",
         "label": "Book with venue"
       },
       "sourceId": "austin-club-openplay",
@@ -663,7 +663,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/4FQFEZ715273521?resId=63836673",
@@ -690,7 +690,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a19dd5-3c29-766c-8646-e91750a99da0",
@@ -716,7 +716,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1750b-ce29-7aad-a244-f5f59fcf0eba",
@@ -742,7 +742,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17517-b734-7aad-a274-a22457e3a250",
@@ -768,7 +768,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1751b-4d53-7aad-a293-80557b662ded",
@@ -795,7 +795,7 @@
       "level": "3.25+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1752f-9b7f-7aad-a31d-12db8a5a2ffa",
@@ -822,7 +822,7 @@
       "level": "3.5–3.9",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a2262f-b14f-7ee9-aded-73072a87a7b4",
@@ -833,6 +833,33 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-06",
       "venueId": "austin-eastside-paddle",
+      "status": "scheduled"
+    },
+    {
+      "id": "openplay-austin-pickle-ranch-01a17530-11b0-7bbd-9e1a-51e929653aac",
+      "date": "2026-12-06",
+      "start": "13:00",
+      "end": "15:00",
+      "sport": "pickleball",
+      "title": "Open Play: 3.25+ DUPR",
+      "venue": "Austin Pickle Ranch",
+      "city": "Austin",
+      "surface": "unspecified",
+      "type": "Open play",
+      "level": "3.25+",
+      "price": "$18 / person (listed)",
+      "scheduleBasis": "directory_listing",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "source": "https://openplaymap.com/open-play/austin",
+      "signup": {
+        "url": "https://austinpickleranch.podplay.app/community/events/01a17530-11b0-7bbd-9e1a-51e929653aac",
+        "label": "Book with venue"
+      },
+      "sourceId": "austin-club-openplay",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-06",
+      "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
     {
@@ -848,7 +875,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17518-1e43-7bbd-9d85-9e8af4174741",
@@ -874,37 +901,10 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1751b-c885-7bbd-9d9f-c73709daa42a",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-06",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a17530-11b0-7bbd-9e1a-51e929653aac",
-      "date": "2026-12-06",
-      "start": "13:00",
-      "end": "15:00",
-      "sport": "pickleball",
-      "title": "Open Play: 3.25+ DUPR",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "3.25+",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a17530-11b0-7bbd-9e1a-51e929653aac",
         "label": "Book with venue"
       },
       "sourceId": "austin-club-openplay",
@@ -927,7 +927,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1750c-9877-7bbd-9d57-00b7fcdfcdb0",
@@ -954,7 +954,7 @@
       "level": "4.0+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a2262f-ea45-7ee9-adee-0ee43a450072",
@@ -965,32 +965,6 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-06",
       "venueId": "austin-eastside-paddle",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a1751c-3c4e-7aad-a29b-d76f05b490bb",
-      "date": "2026-12-06",
-      "start": "15:00",
-      "end": "17:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 3",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a1751c-3c4e-7aad-a29b-d76f05b490bb",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-06",
-      "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
     {
@@ -1007,7 +981,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/BR7DGT815273915?resId=63836864",
@@ -1022,6 +996,32 @@
       "previousStart": "2026-12-06 16:00"
     },
     {
+      "id": "openplay-austin-pickle-ranch-01a1751c-3c4e-7aad-a29b-d76f05b490bb",
+      "date": "2026-12-06",
+      "start": "15:00",
+      "end": "17:00",
+      "sport": "pickleball",
+      "title": "Open Play: Level 3",
+      "venue": "Austin Pickle Ranch",
+      "city": "Austin",
+      "surface": "unspecified",
+      "type": "Open play",
+      "price": "$18 / person (listed)",
+      "scheduleBasis": "directory_listing",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "source": "https://openplaymap.com/open-play/austin",
+      "signup": {
+        "url": "https://austinpickleranch.podplay.app/community/events/01a1751c-3c4e-7aad-a29b-d76f05b490bb",
+        "label": "Book with venue"
+      },
+      "sourceId": "austin-club-openplay",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-06",
+      "venueId": "austin-pickle-ranch",
+      "status": "scheduled"
+    },
+    {
       "id": "openplay-austin-pickle-ranch-01a17511-6d87-7bbd-9d65-474c7d2cd603",
       "date": "2026-12-06",
       "start": "15:00",
@@ -1034,7 +1034,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17511-6d87-7bbd-9d65-474c7d2cd603",
@@ -1061,7 +1061,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a19dd6-dc68-766c-864f-10835d57aea9",
@@ -1089,7 +1089,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/12HCDYR15273111?resId=63836960",
@@ -1115,7 +1115,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17521-2d46-7aad-a2a9-b043a2769e52",
@@ -1141,7 +1141,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17525-1ea3-7bbd-9de2-11202c791f80",
@@ -1167,7 +1167,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17528-727f-7aad-a2d8-186826e0f0b2",
@@ -1194,7 +1194,7 @@
       "level": "Beginner",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a22630-2042-7ee9-adee-a03227dcafe7",
@@ -1220,7 +1220,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17521-b221-7aad-a2b1-a822e776d1aa",
@@ -1246,7 +1246,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17525-9cf3-7aad-a2bf-f4c132cb7499",
@@ -1272,36 +1272,10 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17528-e6bc-7bbd-9dfe-e1213b15c362",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-06",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a17006-f8af-7bbd-970b-43b3d720b8ff",
-      "date": "2026-12-07",
-      "start": "08:00",
-      "end": "10:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 1 / Level 2",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$12 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a17006-f8af-7bbd-970b-43b3d720b8ff",
         "label": "Book with venue"
       },
       "sourceId": "austin-club-openplay",
@@ -1324,10 +1298,36 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1700b-6aa9-7bbd-971e-22cf9c7e3add",
+        "label": "Book with venue"
+      },
+      "sourceId": "austin-club-openplay",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-06",
+      "venueId": "austin-pickle-ranch",
+      "status": "scheduled"
+    },
+    {
+      "id": "openplay-austin-pickle-ranch-01a17006-f8af-7bbd-970b-43b3d720b8ff",
+      "date": "2026-12-07",
+      "start": "08:00",
+      "end": "10:00",
+      "sport": "pickleball",
+      "title": "Open Play: Level 1 / Level 2",
+      "venue": "Austin Pickle Ranch",
+      "city": "Austin",
+      "surface": "unspecified",
+      "type": "Open play",
+      "price": "$12 / person (listed)",
+      "scheduleBasis": "directory_listing",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "source": "https://openplaymap.com/open-play/austin",
+      "signup": {
+        "url": "https://austinpickleranch.podplay.app/community/events/01a17006-f8af-7bbd-970b-43b3d720b8ff",
         "label": "Book with venue"
       },
       "sourceId": "austin-club-openplay",
@@ -1351,7 +1351,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a18453-208a-7aae-b251-fa51b3128fea",
@@ -1379,7 +1379,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/YVYMKTZ15273566?resId=63837437",
@@ -1406,7 +1406,7 @@
       "level": "3.5+",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1703c-1378-7aad-9c7e-baddc11d58e3",
@@ -1432,7 +1432,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a174fe-9653-7bbd-9d2c-a8f6e49ed0f4",
@@ -1458,7 +1458,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1701c-9929-7aad-9bfc-fdd4be92bd77",
@@ -1484,7 +1484,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1700d-6cda-7bbd-9727-173057f28695",
@@ -1511,7 +1511,7 @@
       "level": "3.25+",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17042-6bf2-7bbd-97da-e0eac77c43d7",
@@ -1538,7 +1538,7 @@
       "level": "4.0+",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17025-8982-7aad-9c3e-c0aec95f3d2e",
@@ -1565,7 +1565,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a19dc8-dc59-766c-8617-288c856153c5",
@@ -1593,7 +1593,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/LBT2NC315273251?resId=63837535",
@@ -1619,7 +1619,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1704b-3007-7bbd-97fe-12905fc32f90",
@@ -1645,7 +1645,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1700d-dec3-7bbd-972e-87498a1998ea",
@@ -1672,7 +1672,7 @@
       "level": "Beginner",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a19dc9-aed4-766c-862a-c592b9e5b830",
@@ -1698,7 +1698,7 @@
       "type": "Open play",
       "price": "Price not listed",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/JJKEY7Z1527352?resId=63839390",
@@ -1724,7 +1724,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17055-44d0-7aad-9cd8-936071b20255",
@@ -1750,7 +1750,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17059-b0e2-7aad-9cf0-12d9aa885281",
@@ -1776,7 +1776,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170ff-ff0a-7bbd-99e6-9a8810e8d4af",
@@ -1803,7 +1803,7 @@
       "level": "2.75+",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17101-73fc-7aad-9ea3-b576f489e250",
@@ -1830,7 +1830,7 @@
       "level": "3.25+",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170aa-8faf-7bbd-98b7-090f90ac597b",
@@ -1857,7 +1857,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e60-6ba9-7338-8a8c-c9daf7a13d91",
@@ -1884,7 +1884,7 @@
       "level": "4.2+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e66-e44f-7338-8aa7-ff0ef2f3a7d9",
@@ -1911,7 +1911,7 @@
       "level": "3.0+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e61-47c2-7338-8a98-08af920eeb14",
@@ -1922,32 +1922,6 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-06",
       "venueId": "austin-eastside-paddle",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a170e6-d660-7bbd-999a-87b00bb0b969",
-      "date": "2026-12-07",
-      "start": "17:00",
-      "end": "19:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 1",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a170e6-d660-7bbd-999a-87b00bb0b969",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-06",
-      "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
     {
@@ -1964,10 +1938,36 @@
       "level": "3.5+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170b2-659f-7aad-9d79-150c3f765ea2",
+        "label": "Book with venue"
+      },
+      "sourceId": "austin-club-openplay",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-06",
+      "venueId": "austin-pickle-ranch",
+      "status": "scheduled"
+    },
+    {
+      "id": "openplay-austin-pickle-ranch-01a170e6-d660-7bbd-999a-87b00bb0b969",
+      "date": "2026-12-07",
+      "start": "17:00",
+      "end": "19:00",
+      "sport": "pickleball",
+      "title": "Open Play: Level 1",
+      "venue": "Austin Pickle Ranch",
+      "city": "Austin",
+      "surface": "unspecified",
+      "type": "Open play",
+      "price": "$18 / person (listed)",
+      "scheduleBasis": "directory_listing",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "source": "https://openplaymap.com/open-play/austin",
+      "signup": {
+        "url": "https://austinpickleranch.podplay.app/community/events/01a170e6-d660-7bbd-999a-87b00bb0b969",
         "label": "Book with venue"
       },
       "sourceId": "austin-club-openplay",
@@ -1990,7 +1990,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170b9-b4a7-7bbd-9900-ddbaab16e010",
@@ -2016,7 +2016,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170c1-a027-7aad-9dc9-251894dd263c",
@@ -2043,7 +2043,7 @@
       "level": "2.75+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170ee-67cd-7aad-9e83-e056ad71a70a",
@@ -2070,7 +2070,7 @@
       "level": "3.25+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170ca-a9b6-7bbd-9945-6006383896b2",
@@ -2097,7 +2097,7 @@
       "level": "3.5–3.9",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e67-7090-7338-8aac-ea5982fe0bf6",
@@ -2125,7 +2125,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/TCJE7V215273725?resId=63837625",
@@ -2152,7 +2152,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e66-113e-7338-8aa2-8aa22e9416ee",
@@ -2179,7 +2179,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/25URIX31527317?resId=63837726",
@@ -2207,7 +2207,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/TX2TXEE15273414?resId=63837824",
@@ -2234,7 +2234,7 @@
       "level": "4.0+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1b28d-5e10-744a-a24e-0b4c02938401",
@@ -2261,7 +2261,7 @@
       "level": "3.5+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170dd-5139-7aad-9e54-c19bbd26d60d",
@@ -2287,7 +2287,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170ba-2fcd-7aad-9d96-00279de0823c",
@@ -2313,7 +2313,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170c2-2391-7aad-9dd0-2de92f2ec267",
@@ -2340,7 +2340,7 @@
       "level": "4.0+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e67-ead3-7338-8ab1-aaa9730a02e0",
@@ -2367,7 +2367,7 @@
       "level": "Beginner",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a2263c-6170-7ee9-adf6-ffac91579f6c",
@@ -2393,7 +2393,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1704f-6763-7bbd-981d-356891d0775d",
@@ -2419,7 +2419,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1701d-6ca6-7aad-9c05-71a468d9f15e",
@@ -2445,7 +2445,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1700e-9b21-7aad-9bab-21983f1591e2",
@@ -2471,7 +2471,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17007-c7d9-7aad-9b84-f52562d2bbfa",
@@ -2497,7 +2497,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1700c-c19d-7aad-9ba1-2a847f4470e7",
@@ -2524,7 +2524,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a238ea-4a26-7ffa-b7b3-5c04654dfe7d",
@@ -2552,7 +2552,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/2E2N9ER15273437?resId=63838011",
@@ -2579,7 +2579,7 @@
       "level": "4.0+",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17026-486f-7aad-9c45-e471189c6968",
@@ -2606,7 +2606,7 @@
       "level": "3.25+",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17043-3261-7bbd-97e1-9c529ca48a6c",
@@ -2632,7 +2632,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1701e-0eed-7aad-9c0c-fe4410afa0c1",
@@ -2658,7 +2658,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1700f-320f-7bbd-9737-cd6f49247205",
@@ -2685,7 +2685,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a19dc8-dd25-766c-8617-eacc36cd392e",
@@ -2713,7 +2713,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/B2WENRG15273139?resId=63838106",
@@ -2739,7 +2739,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1700f-d785-7bbd-973f-66338e54c55b",
@@ -2766,7 +2766,7 @@
       "level": "Beginner",
       "price": "$15 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a23e29-e4fe-7ff1-bc3a-2f2f7b8e614f",
@@ -2793,7 +2793,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/RE9AM3V15273848?resId=64053670",
@@ -2819,7 +2819,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17055-e093-7aad-9ce2-1029c11fb845",
@@ -2846,7 +2846,7 @@
       "level": "3.25+",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170ab-494b-7aad-9d56-0e154140416e",
@@ -2872,7 +2872,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1705a-4c97-7aad-9cf9-7cc5c8b03507",
@@ -2898,7 +2898,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17503-648c-7bbd-9d3b-60b26da717e6",
@@ -2925,7 +2925,7 @@
       "level": "Intermediate",
       "price": "$15 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a23e2a-9a95-7ff1-bc3c-be091ffa2544",
@@ -2953,7 +2953,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/FU935BD15273553?resId=64053291",
@@ -2980,7 +2980,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e69-dd4c-7338-8ab9-02e3a1e01c13",
@@ -3007,7 +3007,7 @@
       "level": "4.0+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e73-249c-7338-8ad9-cc7f6d154248",
@@ -3033,7 +3033,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170e7-89d3-7bbd-999f-62a06e6662b6",
@@ -3059,7 +3059,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170c2-f8ff-7aad-9dd8-70dff53cb28d",
@@ -3086,7 +3086,7 @@
       "level": "3.25+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170cb-9c86-7aad-9e04-1146e7cccf97",
@@ -3113,7 +3113,7 @@
       "level": "3.5+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170b3-4335-7bbd-98ee-e630f999f328",
@@ -3139,7 +3139,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170ba-c4c1-7aad-9d9d-d65f961014bb",
@@ -3166,7 +3166,7 @@
       "level": "3.5–3.9",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e6a-97a4-7338-8ac0-5eecf7cb0a7e",
@@ -3192,7 +3192,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170f4-0d2e-7bbd-99c5-5ed2918d7040",
@@ -3218,7 +3218,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170bb-331a-7bbd-9909-e39883062054",
@@ -3244,7 +3244,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170c3-c970-7aad-9ddf-a12db05bb628",
@@ -3271,7 +3271,7 @@
       "level": "3.25+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a170cd-258e-7bbd-994f-92c7e878d9f1",
@@ -3298,7 +3298,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e72-21a9-7338-8acf-13ffa9cf5e8e",
@@ -3325,7 +3325,7 @@
       "level": "3.5–3.9",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e72-7b13-7338-8ad4-466220b51639",
@@ -3351,7 +3351,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1704f-edbe-7bbd-9825-569d5274acf8",
@@ -3377,7 +3377,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1701e-c877-7aad-9c14-929f7308f6a4",
@@ -3403,7 +3403,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17010-9ba9-7aad-9bb5-5382235ae1ed",
@@ -3431,7 +3431,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/YSPRCCK15273661?resId=63838379",
@@ -3457,7 +3457,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17009-6570-7aad-9b8e-4e6f8f74ac14",
@@ -3483,7 +3483,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17011-4eae-7aad-9bbd-3fb9b8024176",
@@ -3510,7 +3510,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a238ea-4aa4-7ffa-b7b4-1c774d1adfe9",
@@ -3538,7 +3538,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/UMYJRJH15273790?resId=63838488",
@@ -3565,7 +3565,7 @@
       "level": "3.5+",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1703f-2d8a-7aad-9c89-85dce19705b3",
@@ -3592,7 +3592,7 @@
       "level": "3.25+",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17044-5c09-7bbd-97e8-3ce09fc3159d",
@@ -3618,7 +3618,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a1701f-4d87-7bbd-9782-b0c3318ba15c",
@@ -3644,7 +3644,7 @@
       "type": "Open play",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17011-ff8e-7aad-9bc4-a1433884be67",
@@ -3671,7 +3671,7 @@
       "level": "4.0+",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://austinpickleranch.podplay.app/community/events/01a17027-36eb-7aad-9c4d-3fbb3b686f44",
@@ -3698,7 +3698,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a19dc8-dd9a-766c-8618-af0cbc3ae0b8",
@@ -3725,7 +3725,7 @@
       "level": "4.0+",
       "price": "$15 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a22e8f-6856-7aab-88e1-572bc8893c1d",
@@ -3753,7 +3753,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/OAT8LYL15273271?resId=63837536",
@@ -3764,6 +3764,33 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-06",
       "venueId": "austin-pickle-pit-stop",
+      "status": "scheduled"
+    },
+    {
+      "id": "openplay-austin-pickle-ranch-01a213d5-9917-7eeb-8e54-7ba3100db796",
+      "date": "2026-12-09",
+      "start": "12:00",
+      "end": "15:00",
+      "sport": "pickleball",
+      "title": "Open Play: 4.25+ DUPR",
+      "venue": "Austin Pickle Ranch",
+      "city": "Austin",
+      "surface": "unspecified",
+      "type": "Open play",
+      "level": "4.25+",
+      "price": "$12 / person (listed)",
+      "scheduleBasis": "directory_listing",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "source": "https://openplaymap.com/open-play/austin",
+      "signup": {
+        "url": "https://austinpickleranch.podplay.app/community/events/01a213d5-9917-7eeb-8e54-7ba3100db796",
+        "label": "Book with venue"
+      },
+      "sourceId": "austin-club-openplay",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-06",
+      "venueId": "austin-pickle-ranch",
       "status": "scheduled"
     },
     {
@@ -3780,7 +3807,7 @@
       "level": "Beginner",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e85-1546-7338-8b0b-93f0c246a19d",
@@ -3807,7 +3834,7 @@
       "type": "Open play",
       "price": "Price not listed",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/52FMMUA15273180?resId=63838212",
@@ -3834,7 +3861,7 @@
       "level": "3.7+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e75-cbf5-7338-8ae6-68728598fb65",
@@ -3861,7 +3888,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e75-1d03-7338-8ae0-af62c5009c25",
@@ -3889,7 +3916,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/YY2BKJ715273124?resId=63838295",
@@ -3916,7 +3943,7 @@
       "level": "3.0+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e7b-68ab-7338-8afc-4de1b62220bc",
@@ -3943,7 +3970,7 @@
       "level": "4.2+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e7a-32d6-7338-8af1-eb880e44999a",
@@ -3971,7 +3998,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/GWUX86115273524?resId=63838587",
@@ -3998,7 +4025,7 @@
       "level": "3.5+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e7a-b5bb-7338-8af7-18f6b25314fd",
@@ -4025,7 +4052,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e85-feee-7338-8b10-27aeb71e5e50",
@@ -4052,7 +4079,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a238ea-4b23-7ffa-b7b4-dbf874121a32",
@@ -4080,7 +4107,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/LT4BZ6615273461?resId=63838012",
@@ -4107,7 +4134,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a19dc8-de3e-766c-8619-6cb08f7934d7",
@@ -4134,7 +4161,7 @@
       "level": "4.0+",
       "price": "$15 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a23e66-b457-7ff1-bc75-ac7b0f96c17a",
@@ -4162,7 +4189,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/EL679XS15273839?resId=63838685",
@@ -4189,7 +4216,7 @@
       "level": "Beginner",
       "price": "$15 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a23e43-7c34-7ff1-bc4f-af08c2873ca2",
@@ -4216,7 +4243,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/6NPFUP615273800?resId=63838783",
@@ -4243,7 +4270,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a19dcb-717e-766c-8631-85a62583a226",
@@ -4271,7 +4298,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/7GX3LG215273303?resId=64053062",
@@ -4298,7 +4325,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e8c-d165-7338-8b20-6b9e4e20cb69",
@@ -4325,7 +4352,7 @@
       "level": "3.5–3.9",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e8e-1ae3-7338-8b2b-6965d7f099ee",
@@ -4352,7 +4379,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e8d-89a5-7338-8b26-7574fd801319",
@@ -4379,7 +4406,7 @@
       "level": "4.0+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e8e-6f91-7338-8b2f-e57ca2441304",
@@ -4407,7 +4434,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/Q51B3AX1527388?resId=64054081",
@@ -4435,7 +4462,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/B8523XI152730?resId=63839007",
@@ -4462,7 +4489,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a238ea-4b77-7ffa-b7b5-9c889cabc9b7",
@@ -4489,7 +4516,7 @@
       "level": "4.0+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a23e56-7518-7ff1-bc5f-c7eeb4cba9ec",
@@ -4517,7 +4544,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/GV5G7JH15273595?resId=63839973",
@@ -4545,7 +4572,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/A9DTV8K15273164?resId=63838107",
@@ -4572,7 +4599,7 @@
       "level": "3.5–3.9",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a24195-8453-7bb5-a43b-0bfde0804d6d",
@@ -4598,7 +4625,7 @@
       "type": "Open play",
       "price": "Price not listed",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/U5YWE3O15273260?resId=63838213",
@@ -4625,7 +4652,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e8f-2fed-7338-8b34-72587bce2599",
@@ -4652,10 +4679,37 @@
       "level": "3.7+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e8f-942c-7338-8b39-d4c6988e4380",
+        "label": "Book with venue"
+      },
+      "sourceId": "austin-club-openplay",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-06",
+      "venueId": "austin-eastside-paddle",
+      "status": "scheduled"
+    },
+    {
+      "id": "openplay-eastside-paddle-club-01a17e90-d74b-7338-8b44-4d2934db565d",
+      "date": "2026-12-11",
+      "start": "17:00",
+      "end": "19:00",
+      "sport": "pickleball",
+      "title": " Level 3 Session (Intermediate Open Play)",
+      "venue": "Eastside Paddle Club",
+      "city": "Austin",
+      "surface": "unspecified",
+      "type": "Open play",
+      "level": "Intermediate",
+      "price": "$18 / person (listed)",
+      "scheduleBasis": "directory_listing",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "source": "https://openplaymap.com/open-play/austin",
+      "signup": {
+        "url": "https://espc.podplay.app/community/events/01a17e90-d74b-7338-8b44-4d2934db565d",
         "label": "Book with venue"
       },
       "sourceId": "austin-club-openplay",
@@ -4680,7 +4734,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/P25JF1M15273821?resId=63839199",
@@ -4691,33 +4745,6 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-06",
       "venueId": "austin-pickle-pit-stop",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-eastside-paddle-club-01a17e90-d74b-7338-8b44-4d2934db565d",
-      "date": "2026-12-11",
-      "start": "17:00",
-      "end": "19:00",
-      "sport": "pickleball",
-      "title": " Level 3 Session (Intermediate Open Play)",
-      "venue": "Eastside Paddle Club",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "Intermediate",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://espc.podplay.app/community/events/01a17e90-d74b-7338-8b44-4d2934db565d",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-06",
-      "venueId": "austin-eastside-paddle",
       "status": "scheduled"
     },
     {
@@ -4734,7 +4761,7 @@
       "level": "4.2+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e90-49e9-7338-8b3f-133fdfd086f3",
@@ -4762,7 +4789,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/D79GPLT15273678?resId=63838889",
@@ -4788,7 +4815,7 @@
       "type": "Open play",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e93-69b4-7338-8b50-4b28a3de8238",
@@ -4816,7 +4843,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/NQUORH415273983?resId=63839294",
@@ -4843,7 +4870,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17ede-a09e-7338-8b93-e383f3b39f93",
@@ -4871,7 +4898,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/ORWRLOK15273797?resId=64039065",
@@ -4899,7 +4926,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/6KQBVRV15273918?resId=64038554",
@@ -4926,7 +4953,7 @@
       "level": "3.5+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17edf-32ad-7338-8b98-51f54b4da480",
@@ -4953,7 +4980,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/5AYMJ6R15273539?resId=63836769",
@@ -4980,7 +5007,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17ee0-7fc8-7338-8b9e-e74826526cbd",
@@ -5007,7 +5034,7 @@
       "level": "4.0+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17ee3-8c78-7338-8bb0-c01b029485d7",
@@ -5033,7 +5060,7 @@
       "type": "Open play",
       "price": "Price not listed",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/EYZ4AVN152738?resId=63836865",
@@ -5060,7 +5087,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17ee3-0dc9-7338-8bab-cdba38c2e429",
@@ -5087,7 +5114,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17ee2-78d6-7338-8ba7-1cf4e88ef4f0",
@@ -5115,7 +5142,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/PH14M3715273174?resId=63836961",
@@ -5143,7 +5170,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/88XU3R215273420?resId=63837109",
@@ -5170,7 +5197,7 @@
       "level": "Intermediate",
       "price": "$15 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a22445-b078-7ee9-acf9-221237ee1d76",
@@ -5198,7 +5225,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/9GZCMND15273458?resId=63837199",
@@ -5225,7 +5252,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a19dd4-c861-766c-8642-596feb534bcc",
@@ -5253,7 +5280,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/ZVRSDCI15273846?resId=63836675",
@@ -5280,7 +5307,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a19dd5-3ccc-766c-8647-ac57c2139751",
@@ -5307,7 +5334,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/6ERX84Z15273635?resId=63836770",
@@ -5334,7 +5361,7 @@
       "level": "3.5–3.9",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a23e8e-2d86-7ff1-bc90-c908a8b3d6ab",
@@ -5360,7 +5387,7 @@
       "type": "Open play",
       "price": "Price not listed",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/TVYNOAD15273111?resId=63836866",
@@ -5387,7 +5414,7 @@
       "level": "4.0+",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a23e8e-647a-7ff1-bc91-7c856b151743",
@@ -5414,7 +5441,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a19dd6-dce6-766c-864f-d2c219220202",
@@ -5442,7 +5469,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/KXLL9DD15273230?resId=63836962",
@@ -5469,7 +5496,7 @@
       "level": "Beginner",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a23e8e-9ad2-7ff1-bc92-13853726c53b",
@@ -5496,7 +5523,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a238ea-4f08-7ffa-b7b6-5b8d2c723bb7",
@@ -5524,7 +5551,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/TBGPAF715273603?resId=63837438",
@@ -5551,7 +5578,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a19dc8-decb-766c-861a-292c71be113b",
@@ -5579,7 +5606,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/AU3YX6G15273287?resId=63837537",
@@ -5605,7 +5632,7 @@
       "type": "Open play",
       "price": "Price not listed",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/O2JJWWL1527382?resId=63839391",
@@ -5632,7 +5659,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e60-6c01-7338-8a8d-8b24abe81547",
@@ -5660,7 +5687,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/HZQCTCT15273785?resId=63837626",
@@ -5687,7 +5714,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/BXF1ERS1527385?resId=63837727",
@@ -5715,7 +5742,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/LE4V8LH15273459?resId=63837825",
@@ -5742,7 +5769,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a238ea-4fa2-7ffa-b7b7-186b0d0795c1",
@@ -5770,7 +5797,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/ZHH927A15273477?resId=63838013",
@@ -5798,7 +5825,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/1I4R8MW15273197?resId=63838108",
@@ -5825,7 +5852,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/GXKTGFY15273877?resId=64053671",
@@ -5853,7 +5880,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/ELDENTQ15273558?resId=64053292",
@@ -5881,7 +5908,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/UCMMLC415273774?resId=63838891",
@@ -5909,7 +5936,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/RML5AV815273718?resId=63838380",
@@ -5936,7 +5963,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a238ea-58b4-7ffa-b7b7-d8392cd438de",
@@ -5964,7 +5991,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/7BB8XKX15273862?resId=63838489",
@@ -5992,7 +6019,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/JKX4ITY15273305?resId=63837538",
@@ -6018,7 +6045,7 @@
       "type": "Open play",
       "price": "Price not listed",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/8DM2HWN15273471?resId=63838216",
@@ -6046,7 +6073,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/KNK8DVO15273596?resId=63838298",
@@ -6074,7 +6101,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/QPG5R5615273645?resId=63838588",
@@ -6101,7 +6128,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a238ea-5921-7ffa-b7b8-9bdea0843afa",
@@ -6129,7 +6156,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/Z8OJPHY15273498?resId=63838014",
@@ -6157,7 +6184,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/243CCIR15273977?resId=63838687",
@@ -6184,7 +6211,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/J79U9WD15273823?resId=63838784",
@@ -6212,7 +6239,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/6V6EWVZ15273318?resId=64053063",
@@ -6239,7 +6266,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e8c-d1e7-7338-8b21-2b473c1e97ee",
@@ -6267,7 +6294,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/CI4XJK415273104?resId=64054083",
@@ -6295,7 +6322,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/YVQHVH31527358?resId=63839009",
@@ -6322,7 +6349,7 @@
       "level": "Intermediate",
       "price": "$12 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a238ea-596d-7ffa-b7b9-5e4e26029275",
@@ -6350,7 +6377,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/KY6XV2L15273619?resId=63839974",
@@ -6378,7 +6405,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/2PWDG6H15273229?resId=63838109",
@@ -6404,7 +6431,7 @@
       "type": "Open play",
       "price": "Price not listed",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/7B8OUWJ15273539?resId=63838217",
@@ -6431,7 +6458,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17e8f-3079-7338-8b35-317259e418cd",
@@ -6459,7 +6486,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/LZXWXMM15273866?resId=63839200",
@@ -6487,7 +6514,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/EXH172U15273964?resId=63838893",
@@ -6515,7 +6542,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/WYSGVV415273106?resId=63839295",
@@ -6543,7 +6570,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/8YK6AQI15273812?resId=64039066",
@@ -6571,7 +6598,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/6A1M3LK15273925?resId=64038555",
@@ -6598,7 +6625,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/CZ1K4LE15273743?resId=63836771",
@@ -6625,7 +6652,7 @@
       "level": "Intermediate",
       "price": "$18 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a17ee0-802b-7338-8b9f-a35f728517c8",
@@ -6651,7 +6678,7 @@
       "type": "Open play",
       "price": "Price not listed",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/YEVGPXZ15273205?resId=63836867",
@@ -6679,7 +6706,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/23TW2KH15273295?resId=63836963",
@@ -6707,7 +6734,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/7Z5J7M515273567?resId=63837111",
@@ -6734,7 +6761,7 @@
       "level": "Intermediate",
       "price": "$15 / person (listed)",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://espc.podplay.app/community/events/01a22445-b880-7ee9-acfa-20ba8da72b8e",
@@ -6762,7 +6789,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/TR6WDRW15273488?resId=63837200",
@@ -6790,7 +6817,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/AO1W8NY15273150?resId=63836677",
@@ -6817,7 +6844,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/JUNV1UZ15273960?resId=63836772",
@@ -6843,7 +6870,7 @@
       "type": "Open play",
       "price": "Price not listed",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/4EEFMMT15273298?resId=63836868",
@@ -6871,7 +6898,7 @@
       "price": "$18 / person (venue rate; confirm)",
       "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
       "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 12:01 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
+      "note": "Listed by OpenPlay, an independent directory, updated Dec 6, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
       "source": "https://openplaymap.com/open-play/austin",
       "signup": {
         "url": "https://app.courtreserve.com/Online/Events/Details/15273/RANJE4515273360?resId=63836964",
@@ -16210,15 +16237,6 @@
       "region": "seattle"
     },
     {
-      "id": "src-usspt",
-      "name": "USSPT",
-      "city": "Lewisville",
-      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
-      "lat": 33.06454,
-      "lng": -97.005745,
-      "region": "dallas"
-    },
-    {
       "id": "src-absolute-volleyball-academy-and-absolute-beach",
       "name": "Absolute Volleyball Academy and Absolute Beach",
       "city": "Houston",
@@ -16316,6 +16334,15 @@
       "lat": 29.72073,
       "lng": -95.50309,
       "region": "houston"
+    },
+    {
+      "id": "src-usspt",
+      "name": "USSPT",
+      "city": "Lewisville",
+      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
+      "lat": 33.06454,
+      "lng": -97.005745,
+      "region": "dallas"
     },
     {
       "id": "src-greenbriar-community-center",
