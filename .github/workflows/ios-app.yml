@@ -57,6 +57,17 @@ jobs:
           xcrun simctl io "$DEVICE" screenshot shots/launch.png
           # Still running 25 s after launch: it didn't crash on start.
           xcrun simctl spawn "$DEVICE" launchctl list | grep -q com.skellyevents.skelly
+      # The simulator build itself, to open on a Mac's Simulator (drag it onto the simulator window):
+      # Bryan, Dec 6 2026, to try app-only bugs such as the map without TestFlight.
+      - name: Zip the simulator app
+        run: |
+          APP=$(find build/Build/Products -name 'App.app' -maxdepth 3 | head -1)
+          mkdir -p sim && ditto -c -k --keepParent "$APP" sim/Skelly-simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-app
+          path: sim/Skelly-simulator.zip
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
         with:
