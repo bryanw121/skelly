@@ -1,7 +1,7 @@
 // The frame around every screen (#249), moved out of web/app.js (#191): "Near Plano ▾" and the
 // Where? sheet (your location, the cities), and the sections bar (Events, Sports, Map, Saved: at
 // the bottom on a phone, in the header on a computer). app.js keeps the data and does the loading.
-import { drawTabs, drawPlace, drawLocate, drawCities, type Tab } from './components/Shell';
+import { drawTabs, drawMapButton, drawPlace, drawLocate, drawCities, type Tab } from './components/Shell';
 import { nearestTown, inBox } from '../lib/near.js';
 import { watchFirstScreen } from './load-timing';
 import type { Region } from './types';
@@ -54,7 +54,7 @@ export function createShell(ctx: ShellCtx) {
     if (!h || !r?.towns?.length || (r.box && !inBox(r.box, [h.lat, h.lng]))) return null;
     return (nearestTown(r.towns, [h.lat, h.lng]) as Town | null)?.name ?? null;
   }
-  /** A tab in the sections bar: Events and Sports are lists, Map is the map of either, Saved is its own. */
+  /** A tab in the sections bar (Events, Sports, Saved), or 'map': the Map button, the map of the section you're in. */
   let pushed = false; // Map was opened from a list in this visit: Back (or ☰ List) returns to it (#253)
   function go(t: Tab) {
     if (t !== 'events') releaseSports?.();
@@ -83,8 +83,9 @@ export function createShell(ctx: ShellCtx) {
     const regions = ctx.regions();
     drawCities($('cityOpts'), (regions.length > 1 ? regions : []).map((r) => ({ id: r.id, name: r.name, on: r.id === ctx.region()?.id })), (id) => { ($('citySheet') as HTMLDialogElement).close(); ctx.pick(id); });
     let usage = false; try { usage = !!localStorage.getItem('skelly.owner'); } catch { /* storage off */ }
-    const tabs = { current: (st.section === 'saved' ? 'saved' : st.layout === 'map' && ctx.mapReady() ? 'map' : st.section) as Tab, saved: ctx.saved(), map: ctx.mapReady(), usage, go };
+    const tabs = { current: st.section as Tab, saved: ctx.saved(), usage, go };
     drawTabs($('tabBar'), { ...tabs, tip: true }); drawTabs($('topNav'), tabs);
+    drawMapButton($('mapFab'), { show: ctx.mapReady() && st.layout !== 'map' && st.section !== 'saved', go: () => go('map') });
     document.body.dataset.section = st.section;
   }
   return { render, go, town, toList };

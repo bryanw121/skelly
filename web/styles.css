@@ -1028,3 +1028,7 @@ body.locating .map-locate svg{animation:spin 1s linear infinite}
 .hm-daypick-w.on{background:var(--ink)}
 .hm-daypick-w.on .hm-chip{border-top-right-radius:0;border-bottom-right-radius:0;padding-right:6px}
 .hm-dayclear{width:40px;min-height:44px;border:0;border-radius:0 999px 999px 0;background:var(--ink);color:var(--bg);font:700 15px var(--body);cursor:pointer;touch-action:manipulation}
+/* Map floats over a phone's list, above the bottom bar (the map's ☰ List button, the other way). A computer has the map beside the list. */
+.map-fab{position:fixed;z-index:7;bottom:calc(var(--tb) + env(safe-area-inset-bottom,0px) + 16px)}
+html:has(dialog.sheet[open]) .map-fab{display:none}
+@media (min-width:1000px){.map-fab{display:none}}
