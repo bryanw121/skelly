@@ -7,7 +7,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build } from 'vite';
-import { remoteUrl, inApp } from '../web/native-app.js';
+import { remoteUrl, inApp, directFetch } from '../web/native-app.js';
 
 const page = async (mode) => {
   const out = mkdtempSync(join(tmpdir(), `skelly-${mode}-`));
@@ -53,4 +53,18 @@ test('in the app, data/API addresses go to skellyevents.com; others are left alo
 test('the site publishes the privacy and support pages the App Store links to', async () => {
   const { pages } = await page('production');
   for (const p of ['privacy.html', 'support.html']) assert.ok(pages.includes(p), `${p} missing from the build`);
+});
+
+test('in the app, the map\'s files skip CapacitorHttp: tile byte ranges through its proxy left the map without streets (Dec 6 2026)', async () => {
+  const loc = new URL('capacitor://localhost/index.html');
+  assert.equal(directFetch('https://bryanw121.github.io/skelly/maps/austin.pmtiles', loc), true);
+  assert.equal(directFetch('https://bryanw121.github.io/skelly/maps/fonts/Noto%20Sans%20Regular/0-255.pbf', loc), true);
+  assert.equal(directFetch('https://bryanw121.github.io/schelagg/maps/sprites/dark@2x.json', loc), true);
+  assert.equal(directFetch('https://bryanw121.github.io/skelly/data/index.json', loc), false, 'data keeps going through CapacitorHttp');
+  assert.equal(directFetch('/data/events.json', loc), false);
+  assert.equal(directFetch('https://skellyevents.com/maps/x', loc), false);
+  // The pattern: every place the map builds a file address uses the map base on GitHub Pages, which directFetch covers.
+  const src = (await import('node:fs')).readFileSync(new URL('../web/native-app.js', import.meta.url), 'utf8');
+  assert.match(src, /if \(web && directFetch\(input\)\) return web\(input, init\)/);
+  assert.match(src, /CapacitorWebFetch/);
 });
