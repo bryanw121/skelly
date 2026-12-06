@@ -49,3 +49,17 @@ test('every art name the widget asks for is in its asset catalog, and every asse
   for (const h of have) assert.ok(asked.has(h), `${h} is in the catalog but nothing draws it`);
   for (const h of have) assert.ok(existsSync(new URL(`${h}.imageset/${h}.svg`, assets)), `${h}.svg`);
 });
+
+// Dec 5 2026: the widget's background and empty state were hardcoded dark, unreadable in light
+// mode. Outside the posters (own art + dark fade, so white text is right there), colours come
+// from Palette, which has a light and a dark value.
+test('widget colours outside the posters follow light and dark mode', () => {
+  const src = readFileSync(new URL('../ios/App/SkellyWidget/SkellyWidget.swift', import.meta.url), 'utf8');
+  const cut = (s, from, to) => { const a = s.indexOf(from), b = s.indexOf(to, a); assert.ok(a >= 0 && b > a, from); return s.slice(0, a) + s.slice(b); };
+  let rest = cut(src, 'struct Poster: View', 'enum Palette');
+  rest = cut(rest, 'enum Palette', 'struct EmptyState');
+  for (const bad of [/\.white\b/, /\.black\b/, /Color\(red:/, /\.foregroundStyle\(\.(primary|secondary)\)/]) {
+    assert.doesNotMatch(rest, bad, `fixed colour outside the posters: ${bad}`);
+  }
+  assert.match(src, /containerBackground\(Palette\.panel/);
+});

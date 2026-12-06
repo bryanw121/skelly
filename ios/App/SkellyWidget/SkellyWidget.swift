@@ -149,10 +149,17 @@ func cityURL(_ id: String?, _ topic: Topic) -> URL? {
 struct Poster: View {
     let pick: Pick
     var big = false
-    var showChipFirst = true
+    /// Full colour even on a tinted (iOS 18) home screen, where images would otherwise be recoloured.
+    @ViewBuilder var art: some View {
+        if #available(iOS 18.0, *) {
+            Image(pick.art).resizable().widgetAccentedRenderingMode(.fullColor).scaledToFill()
+        } else {
+            Image(pick.art).resizable().scaledToFill()
+        }
+    }
     var body: some View {
         ZStack(alignment: .bottomLeading) {
-            Image(pick.art).resizable().scaledToFill()
+            art
             LinearGradient(colors: [.clear, .black.opacity(0.66)], startPoint: .center, endPoint: .bottom)
             VStack(alignment: .leading, spacing: 2) {
                 Text(pick.accent)
@@ -180,16 +187,32 @@ struct Poster: View {
     }
 }
 
+/// Widget colours, light and dark (the site's tokens: --panel, --ink, --muted, --accent).
+enum Palette {
+    static let panel = Color(light: (1, 1, 1), dark: (0.07, 0.09, 0.13))
+    static let ink = Color(light: (0.08, 0.13, 0.17), dark: (0.91, 0.93, 0.95))
+    static let muted = Color(light: (0.31, 0.36, 0.40), dark: (0.67, 0.71, 0.75))
+    static let accent = Color(light: (0.12, 0.31, 0.82), dark: (0.48, 0.64, 1))
+}
+extension Color {
+    init(light: (Double, Double, Double), dark: (Double, Double, Double)) {
+        self.init(uiColor: UIColor { t in
+            let c = t.userInterfaceStyle == .dark ? dark : light
+            return UIColor(red: c.0, green: c.1, blue: c.2, alpha: 1)
+        })
+    }
+}
+
 struct EmptyState: View {
     let entry: Entry
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Image(systemName: entry.needsCity ? "location" : "calendar")
-                .font(.system(size: 22, weight: .semibold)).foregroundStyle(Color(red: 0.48, green: 0.64, blue: 1))
+                .font(.system(size: 22, weight: .semibold)).foregroundStyle(Palette.accent)
             Text(entry.needsCity ? "Set your city" : "No \(entry.topic == .events ? "events" : entry.topic.rawValue.replacingOccurrences(of: "_", with: " ")) nearby this week")
-                .font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
+                .font(.system(size: 15, weight: .bold)).foregroundStyle(Palette.ink)
             Text(entry.needsCity ? "Long-press › Edit Widget, or allow location in Skelly." : "Tap to see \(entry.cityName ?? "your city") in Skelly.")
-                .font(.system(size: 12)).foregroundStyle(.white.opacity(0.75))
+                .font(.system(size: 12)).foregroundStyle(Palette.muted)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .padding(4)
@@ -227,7 +250,7 @@ struct SkellyWidgetView: View {
         }
         .padding(family == .systemSmall && !entry.picks.isEmpty ? 0 : 10)
         .widgetURL(family == .systemSmall ? entry.picks.first.flatMap { openURL($0.url) } : cityURL(entry.cityId, entry.topic))
-        .containerBackground(Color(red: 0.07, green: 0.09, blue: 0.13), for: .widget)
+        .containerBackground(Palette.panel, for: .widget)
     }
     @ViewBuilder func link<V: View>(_ p: Pick, @ViewBuilder _ v: () -> V) -> some View {
         if let u = openURL(p.url) { Link(destination: u) { v() } } else { v() }
