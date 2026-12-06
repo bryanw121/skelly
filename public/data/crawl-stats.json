@@ -2,6 +2,62 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-06T19:09:01.862Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-06T19:09:01.669Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-06T19:08:59.122Z",
+   "hosts": {
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 195
+    },
+    "app.getopencourt.com": {
+     "requests": 300,
+     "ok": 300,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 53014
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 12,
+     "ok": 12,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3854
+    },
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 219
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1752
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-06T18:29:08.082Z",
    "hosts": {}
   },
@@ -1643,62 +1699,6 @@
      "ms": 101989
     }
    }
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-05T00:39:02.899Z",
-   "hosts": {
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 302
-    },
-    "app.getopencourt.com": {
-     "requests": 288,
-     "ok": 288,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 56212
-    },
-    "apps.daysmartrecreation.com": {
-     "requests": 14,
-     "ok": 14,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 4264
-    },
-    "parks.georgetown.org": {
-     "requests": 1,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 203
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 3126
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-05T00:09:40.429Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-05T00:09:40.277Z",
-   "hosts": {}
   }
  ]
 }
