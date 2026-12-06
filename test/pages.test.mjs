@@ -31,3 +31,25 @@ test('vercel.json forwards /data/* to the GitHub Pages address the site reads, a
   const pages = readFileSync('web/pages.js', 'utf8');
   assert.match(pages, /'https:\/\/bryanw121\.github\.io\/skelly\/'/, 'the same address as the rewrite');
 });
+
+test('inside the iOS app, data and maps come from GitHub Pages, not the app (Dec 6 2026)', async () => {
+  const { offPages } = await import('../web/pages.js');
+  assert.equal(offPages(new URL('capacitor://localhost/index.html')), true, 'the app holds code only: no map, no pictures');
+  assert.equal(offPages(new URL('http://localhost:5173/')), false);
+  assert.equal(offPages(new URL('https://bryanw121.github.io/skelly/')), false);
+  assert.equal(offPages(new URL('https://skellyevents.com/')), true);
+});
+
+test('every address the app sends to skellyevents.com is served there (vercel.json or api/)', async () => {
+  const { readFileSync, existsSync } = await import('node:fs');
+  const { remoteUrl } = await import('../web/native-app.js');
+  const v = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  const loc = new URL('capacitor://localhost/index.html');
+  for (const prefix of ['api', 'data', 'maps', 'v1']) {
+    const sent = remoteUrl(`/${prefix}/x`, loc);
+    assert.ok(sent, `the app no longer sends /${prefix}: update this list`);
+    const rewritten = v.rewrites.some((r) => r.source === `/${prefix}/:path*` || r.source === `/${prefix}/:route*`);
+    const fn = prefix === 'api' && existsSync('api');
+    assert.ok(rewritten || fn, `skellyevents.com doesn't serve /${prefix}/ (the map was missing in the app for this)`);
+  }
+});

@@ -75,6 +75,10 @@
     {
       "source": "/app/:path*",
       "destination": "https://bryanw121.github.io/skelly/app/:path*"
+    },
+    {
+      "source": "/maps/:path*",
+      "destination": "https://bryanw121.github.io/skelly/maps/:path*"
     }
   ]
 }
