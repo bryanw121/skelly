@@ -9,7 +9,8 @@ data, and the Nov 29 feedback came from the live site.
 Each line names the automatic check that already guards it, where there is one.
 
 ## Getting around
-- [ ] From every screen, a first-time visitor can see how to reach each section (Events, Sports, Map, Saved). *(e2e: the bar is on screen and uncovered on every tab, #254)*
+- [ ] From every screen, a first-time visitor can see how to reach each section (Events, Sports, Saved), and the map from Events or Sports. *(e2e: the bar is on screen and uncovered on every tab, #254)*
+- [ ] Map is a way to see a section, never a section of its own: no bar lists it; a phone opens it from the floating Map button over the list, a computer shows it beside the list. *(e2e: Map view test checks both bars and the button)*
 - [ ] Every screen you can open has a visible way back on the screen itself, not only the bottom bar or the browser's Back. *(e2e: ☰ List and Back from Map, #253)*
 - [ ] The link in the address bar opens the same view (shareable).
 

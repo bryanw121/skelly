@@ -208,7 +208,16 @@ async function pickSport(k) {
   await page.locator(`#sportsOpts [data-sport="${k}"]`).click();
 }
 /** A section in the sections bar (the header's on a computer, the bottom bar on a phone): events, sports, map, saved. */
-const goTab = (t) => page.locator(`[data-tab-go="${t}"]:visible`).click();
+/** A section in the bar; 'map' is the floating Map button on a phone. A computer has no button (the map
+ *  is beside the list), so there the full map opens the way a shared ?layout=map link does. */
+async function goTab(t) {
+  if (t === 'map' && (page.viewportSize()?.width ?? 0) >= 1000) {
+    const u = new URL(page.url()); u.searchParams.set('layout', 'map');
+    await page.goto(u.href);
+    return page.locator('#mapCard').waitFor();
+  }
+  return page.locator(`[data-tab-go="${t}"]:visible`).click();
+}
 /** 📍: Near Plano ▾ opens Where?, and "Use my location" (#nearest) shares it (tapped again: stops). */
 async function locate() {
   if (!(await page.locator('#citySheet').isVisible())) await page.locator('#placeBtn').click();
@@ -704,8 +713,19 @@ test('site: Map view: one pin per place with the first session\'s time, tap for 
   const courts = { ...COURTS, venues: [{ id: 'gymcourts', sport: 'volleyball', region: 'austin', calendar: 'https://club.podplay.app/book/main', calendarDay: null, hours: Array(7).fill(['07:00', '23:00']),
     facilities: [{ id: 'gymcourts', venueId: 'gym', name: 'North Gym', city: 'Austin', surface: 'indoor', courts: [{ name: 'Court 1', days: { [TODAY]: [['17:00', '19:00']] } }, { name: 'Court 2', days: { [TODAY]: [['17:00', '23:00']] } }] }] }] };
   await open({ index: INDEX, regions: { austin: sched }, maps: MAPS, courts });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('#mapFab button').waitFor();
   assert.equal(await page.locator('[data-tab-go="map"]:visible').count(), 1);
+  // Map is a view of a section, not a section: no bar ever lists it, the button floats over the list (#MAPFAB).
+  const sections = (bar) => page.locator(`${bar} [data-tab-go]`).evaluateAll((els) => els.map((e) => e.dataset.tabGo));
+  for (const bar of ['#tabBar', '#topNav']) assert.deepEqual(await sections(bar), ['events', 'sports', 'saved'], bar);
+  assert.equal(await page.locator('#mapFab [data-tab-go="map"]').isVisible(), true);
+  await page.setViewportSize({ width: 1280, height: 800 }); // a computer: the map is beside the list, no button
+  assert.equal(await page.locator('#mapFab [data-tab-go="map"]').isVisible(), false);
+  const before = await tabOn();
   await goTab('map');
+  assert.equal(await page.locator('#mapFab button').count(), 0, 'no Map button on the map itself');
+  assert.equal(await tabOn(), before, 'the section stays lit on its map');
   assert.equal(new URL(page.url()).searchParams.get('layout'), 'map');
   assert.equal(await page.locator('#mapCard').isVisible(), true);
   assert.equal(await page.locator('#glance').isHidden(), true);
@@ -1868,8 +1888,9 @@ test('site: Events on a phone (#249): one-line header, the sections bar at the b
     const bar = await box('#tabBar');
     assert.ok(Math.abs(bar.bottom - 760) < 2 && bar.width === w, `${w}px: the sections bar is at the bottom`);
     assert.equal(await page.locator('#topNav').isVisible(), false);
-    await page.locator('#tabBar .tb', { hasText: 'Map' }).waitFor(); // Map joins once maps.json is in (it raced the check)
-    assert.deepEqual(await page.locator('#tabBar .tb').allTextContents(), ['Events', 'Sports', 'Map', 'Saved']);
+    await page.locator('#mapFab button').waitFor(); // Map floats over the list once maps.json is in (it raced the check)
+    assert.deepEqual(await page.locator('#tabBar .tb').allTextContents(), ['Events', 'Sports', 'Saved']);
+    assert.ok((await box('#mapFab button')).height >= 44, `${w}px: Map is 44px`);
     const heart = await box('#events .hm-row .hm-heart');
     assert.ok(heart.right <= w, `${w}px: ♡ is on screen`);
   }
@@ -1877,14 +1898,14 @@ test('site: Events on a phone (#249): one-line header, the sections bar at the b
   // Map: the map under the header, its places rising over its bottom edge; the bar stays.
   await goTab('map');
   await page.locator('#map .pin').first().waitFor();
-  assert.equal(await tabOn(), 'map');
+  assert.equal(await tabOn(), 'events', 'Events stays lit on its map');
   assert.deepEqual(await page.locator('#mapSwitch .map-switch button').allTextContents(), ['Events', 'Volleyball', 'Ice skating'], 'Events and every sport here');
   const map = await box('#map'), panel = await box('#mapPanel');
   assert.ok(map.height > 400, 'the map gets most of the screen');
   assert.ok(panel.top < map.bottom, 'the list rises over the map');
   await page.locator('#mapSwitch button', { hasText: 'Volleyball' }).click();
   assert.equal(new URL(page.url()).searchParams.get('view'), 'openplay');
-  assert.equal(await tabOn(), 'map');
+  assert.equal(await tabOn(), 'sports', 'picking a sport on the map lights Sports');
   assert.deepEqual(pageErrors, []);
 });
 
@@ -2456,18 +2477,21 @@ test('site: the sections bar is on screen and uncovered on every tab, the Map wi
   await open({ events: EVENTS, index: MAP_INDEX, regions: { austin: MAP_SCHED }, maps: MAP_MAPS, url: '/', waitFor: EV_WAIT });
   await page.setViewportSize({ width: 375, height: 812 });
   // First visit: one line says where the sections are; it goes once the bar is used.
-  assert.match(await page.locator('.tb-tip').textContent(), /Events, Sports, Map and Saved are down here/);
+  assert.match(await page.locator('.tb-tip').textContent(), /Events, Sports and Saved are down here/);
   const covered = () => page.evaluate(() => [...document.querySelectorAll('#tabBar .tb')].filter((a) => {
     const r = a.getBoundingClientRect();
     if (r.bottom > innerHeight + 1 || r.top < 0) return true;
     const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
     return !a.contains(at);
   }).map((a) => a.dataset.tabGo));
-  for (const t of ['events', 'sports', 'saved', 'map']) {
+  for (const t of ['events', 'sports', 'saved']) {
     await goTab(t);
     assert.deepEqual(await covered(), [], t);
     assert.equal(await tabOn(), t);
   }
+  await goTab('sports'); await goTab('map');
+  assert.deepEqual(await covered(), [], 'map');
+  assert.equal(await tabOn(), 'sports');
   assert.equal(await page.locator('.tb-tip').count(), 0);
   await page.locator('#map .pin').first().click();
   await page.locator('#placeSheet').waitFor();
@@ -2747,7 +2771,8 @@ test('site: the map\'s switch offers Events and every sport here, picked on the 
   await page.locator('#mapSwitch [data-mapsw="pickleball"]').click();
   await page.waitForFunction(() => new URL(location.href).searchParams.get('sport') === 'pickleball');
   assert.equal(await page.locator('#mapSwitch [data-mapsw="pickleball"]').getAttribute('aria-pressed'), 'true');
-  assert.equal(await tabOn(), 'map', 'still on the map');
+  assert.equal(new URL(page.url()).searchParams.get('layout'), 'map', 'still on the map');
+  assert.equal(await tabOn(), 'sports');
   await page.locator('#mapSwitch [data-mapsw="events"]').click();
   assert.equal(new URL(page.url()).searchParams.get('view'), 'events');
   // The Sports tab follows the sport picked on the map.
