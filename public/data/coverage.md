@@ -8,8 +8,8 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 
 | Venue | City | Sport | Sessions | Seen via | Pin |
 |---|---|---|---|---|---|
-| Mueller Lake Park | Austin | volleyball | 2 | reclub | yes |
 | Montopolis Recreation and Community Center | Austin | volleyball | 1 | austin-meetup | yes |
+| Mueller Lake Park | Austin | volleyball | 1 | reclub | yes |
 
 ## Dallas–Fort Worth, TX
 

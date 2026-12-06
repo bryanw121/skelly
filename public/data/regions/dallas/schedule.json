@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T19:08:58.657Z",
+  "generatedAt": "2026-12-06T19:16:31.929Z",
   "region": {
     "id": "dallas",
     "name": "Dallas–Fort Worth, TX",
@@ -27,7 +27,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T18:14:17.530Z",
+      "checkedAt": "2026-12-06T19:10:47.417Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -43,7 +43,7 @@
       "kind": "Venue's open-play hours page",
       "site": "https://sportsgardendfw.com/open-play/",
       "ok": true,
-      "checkedAt": "2026-12-06T02:14:28.178Z",
+      "checkedAt": "2026-12-06T19:10:50.696Z",
       "count": 4
     },
     {
@@ -56,7 +56,7 @@
       "kind": "Venue's open-play hours page",
       "site": "https://www.forosportsclub.com/fridayopenplay",
       "ok": true,
-      "checkedAt": "2026-12-06T04:13:09.771Z",
+      "checkedAt": "2026-12-06T19:10:51.305Z",
       "count": 0,
       "warnings": [
         "FORO lists open play as \"coming soon\": no volleyball open play to show until it returns."
@@ -72,7 +72,7 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/fort-worth-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-12-06T02:14:33.677Z",
+      "checkedAt": "2026-12-06T19:10:52.001Z",
       "count": 5
     },
     {
@@ -85,7 +85,7 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/fort-worth-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-12-06T02:14:35.754Z",
+      "checkedAt": "2026-12-06T19:10:56.744Z",
       "count": 0
     },
     {
@@ -112,7 +112,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T18:14:18.644Z",
+      "checkedAt": "2026-12-06T19:10:56.783Z",
       "count": 10
     }
   ],
@@ -146,7 +146,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-05",
+      "verifiedAt": "2026-12-06",
       "venueId": "sports-garden",
       "status": "scheduled"
     },
@@ -175,7 +175,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-05",
+      "verifiedAt": "2026-12-06",
       "venueId": "sports-garden",
       "status": "scheduled"
     },
@@ -204,7 +204,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-05",
+      "verifiedAt": "2026-12-06",
       "venueId": "sports-garden",
       "status": "scheduled"
     },
@@ -237,7 +237,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-05",
+      "verifiedAt": "2026-12-06",
       "venueId": "sports-garden",
       "status": "scheduled"
     },
@@ -270,7 +270,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-05",
+      "verifiedAt": "2026-12-06",
       "venueId": "src-greenbriar-community-center",
       "status": "scheduled"
     },
@@ -300,7 +300,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-05",
+      "verifiedAt": "2026-12-06",
       "venueId": "src-greenbriar-community-center",
       "status": "scheduled"
     },
@@ -333,7 +333,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-05",
+      "verifiedAt": "2026-12-06",
       "venueId": "src-greenbriar-community-center",
       "status": "scheduled"
     },
@@ -363,7 +363,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-05",
+      "verifiedAt": "2026-12-06",
       "venueId": "src-southwest-community-center",
       "status": "scheduled"
     },
@@ -393,7 +393,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-05",
+      "verifiedAt": "2026-12-06",
       "venueId": "src-southwest-community-center",
       "status": "scheduled"
     },
@@ -1115,15 +1115,6 @@
       "region": "dallas"
     },
     {
-      "id": "src-usspt",
-      "name": "USSPT",
-      "city": "Lewisville",
-      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
-      "lat": 33.06454,
-      "lng": -97.005745,
-      "region": "dallas"
-    },
-    {
       "id": "src-greenbriar-community-center",
       "name": "Greenbriar Community Center",
       "city": "Fort Worth",
@@ -1139,6 +1130,15 @@
       "address": "6300 Welch Avenue, Fort Worth, TX, 76133",
       "lat": 32.6548,
       "lng": -97.38199,
+      "region": "dallas"
+    },
+    {
+      "id": "src-usspt",
+      "name": "USSPT",
+      "city": "Lewisville",
+      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
+      "lat": 33.06454,
+      "lng": -97.005745,
       "region": "dallas"
     }
   ]
