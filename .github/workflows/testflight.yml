@@ -37,7 +37,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # Stamped with this commit, the same as the over-the-air update pages.yml publishes for it,
+      # so a fresh install doesn't download what it already has.
       - run: npm run build:app
+        env:
+          APP_BUILD: ${{ github.sha }}
       - run: npx cap sync ios
       # The archive is built unsigned; the export signs it for the App Store. Signing the archive
       # automatically means development signing, which needs a registered iPhone (the team has none),

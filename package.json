@@ -19,11 +19,13 @@
     "db:migrate": "node scripts/db-migrate.mjs",
     "load:events": "node scripts/load-events.mjs",
     "pretest:e2e": "vite build",
-    "coverage": "c8 node --test --import ./test/support/no-network.mjs && node scripts/coverage-floor.mjs"
+    "coverage": "c8 node --test --import ./test/support/no-network.mjs && node scripts/coverage-floor.mjs",
+    "native:version": "node scripts/native-fingerprint.mjs --write"
   },
   "dependencies": {
     "@capacitor/core": "^9.1.0",
     "@capacitor/ios": "^9.1.0",
+    "@capgo/capacitor-updater": "^9.0.6",
     "postgres": "3.4.9",
     "preact": "10.29.8"
   },

@@ -5,6 +5,8 @@
 import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { fileURLToPath } from 'node:url';
+import { rmSync } from 'node:fs';
+import { join } from 'node:path';
 
 const web = (f) => fileURLToPath(new URL(`./web/${f}`, import.meta.url));
 
@@ -26,8 +28,17 @@ const api = () => ({
 /** The iOS app's build (`vite build --mode app`, npm run build:app) loads web/native-app.js before
  *  app.js; the website's build never mentions it, so the site's first load stays inside
  *  web/perf-budget.json (test/app-build.test.mjs checks both). */
+/** Folders of public/ the app's build leaves out (it fetches them from the site). */
+export const APP_LEAVES_OUT = ['data', 'maps'];
+
 const appOnly = (mode) => ({
   name: 'skelly-app-only',
+  // The app fetches /data and /maps from skellyevents.com (web/native-app.js), so its build carries
+  // no copy: data leaves only through the gate, and an over-the-air update zip is code alone.
+  writeBundle(options) {
+    if (mode !== 'app' || !options.dir) return;
+    for (const d of APP_LEAVES_OUT) rmSync(join(options.dir, d), { recursive: true, force: true });
+  },
   transformIndexHtml: {
     order: 'pre',
     handler: (html) => mode !== 'app' ? html
@@ -40,6 +51,8 @@ export default defineConfig(({ mode }) => ({
   publicDir: '../public',
   base: './',
   plugins: [preact(), api(), appOnly(mode)],
+  // Which build a bundle is (web/live-update.js compares it with skellyevents.com/app/update.json).
+  define: { __APP_BUILD__: JSON.stringify((process.env.APP_BUILD || 'dev').slice(0, 12)) },
   build: {
     outDir: '../dist',
     emptyOutDir: true,
