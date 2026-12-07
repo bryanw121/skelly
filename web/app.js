@@ -28,7 +28,9 @@ import { drawPrograms } from './components/ProgramsList.tsx';
 import { drawMapPanel, drawPlaceSheet } from './components/MapPanel.tsx';
 import { createMap } from './map/view.ts';
 import { drawMapSwitch } from './components/MapNear.tsx';
-import { drawActs, drawAddFor, drawAddResult, drawCalErrors, drawCalOpts, drawCalPick, drawCityOptions, drawFooter, drawWhenSheet } from './components/Sheets.tsx';
+import { drawCalErrors, drawCalOpts, drawCalPick, drawFooter, drawWhenSheet } from './components/Sheets.tsx';
+import { closeSheets, initSheets, openSheet } from './sheets.ts';
+import { initFooterForms } from './footer-forms.ts';
 import { drawBookingRows, drawCourts, drawSourceList, drawSubscribe, drawVenueCalendars } from './components/SportsPanels.tsx';
 import { drawHosts, drawLevelOptions, drawModes, drawSportOptions } from './components/Controls.tsx';
 import { createSportsWhen } from './sports-when.tsx';
@@ -1392,113 +1394,14 @@ const loc = createLocation({ regions: () => index?.regions ?? [], region: () => 
   busy: (on) => { document.body.classList.toggle('locating', on); for (const b of [$('nearest'), $('placeBtn')]) if (b) { if (on) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); } } });
 $('nearest').addEventListener('click', () => { notePickedByHand(false); loc.toggle(); });
 
-// ---------- feedback ----------
-// The footer's "Send feedback": a few words to /api/feedback, which files them for the maintainer.
-// Where that isn't set up (or on the GitHub Pages copy, which has no API), the same words open as
-// a new issue on GitHub instead, and the sheet says that route is public and needs an account.
-const FEEDBACK_ISSUES = 'https://github.com/bryanw121/skelly/issues/new';
-$('feedbackBtn').addEventListener('click', (e) => {
-  $('feedbackNote').textContent = ''; drawActs($('feedbackActs'), [{ kind: 'submit', id: 'feedbackSend', label: 'Send', main: true }]);
-  $('feedbackText').disabled = false;
-  openSheet('feedbackSheet', e.currentTarget);
-  $('feedbackText').focus();
+// ---------- sheets and the footer's forms (web/sheets.ts, web/footer-forms.ts) ----------
+initSheets();
+initFooterForms({
+  target: () => (state.section === 'events' ? 'events' : (SPORTS[state.sport] ? state.sport : 'volleyball')),
+  sports: SPORTS,
+  cities: () => (index?.regions?.length ? index.regions : region?.id ? [region] : [{ id: 'austin', name: 'Austin, TX' }]).map((r) => ({ id: r.id, name: r.name })),
+  cityId: () => region?.id ?? null,
 });
-$('feedbackForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const message = $('feedbackText').value.trim();
-  if (!message) { $('feedbackNote').textContent = 'Write something first.'; $('feedbackText').focus(); return; }
-  drawActs($('feedbackActs'), [{ kind: 'submit', id: 'feedbackSend', label: 'Sending…', busy: true, main: true }]);
-  let r = null, out = null;
-  try { r = await fetch('api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message, page: location.href, website: $('feedbackWebsite').value }) }); out = await r.json(); } catch { /* no API here */ }
-  if (r?.ok && out?.ok) {
-    $('feedbackText').value = ''; $('feedbackText').disabled = true;
-    $('feedbackNote').textContent = 'Sent. Thank you!';
-    drawActs($('feedbackActs'), [{ kind: 'button', label: 'Done', close: true, main: true }]);
-    $('feedbackActs').querySelector('button').focus();
-    return;
-  }
-  if (r && r.status !== 501 && r.status !== 404 && out?.error) { // it answered, and said why not (too long, too many at once)
-    $('feedbackNote').textContent = out.error; drawActs($('feedbackActs'), [{ kind: 'submit', id: 'feedbackSend', label: 'Send', main: true }]); return;
-  }
-  $('feedbackNote').textContent = "Couldn't send it from here. You can post it on GitHub instead: that needs a GitHub account, and what you write is public.";
-  drawActs($('feedbackActs'), [{ kind: 'link', label: 'Post on GitHub ↗', href: `${FEEDBACK_ISSUES}?${new URLSearchParams({ title: 'Feedback', body: message, labels: 'feedback' })}`, main: true }, { kind: 'submit', id: 'feedbackSend', label: 'Try again', main: false }]);
-});
-
-// ---------- add a source ----------
-// The footer's "Add a source": a name or a link, what it is for and the city (both filled in from
-// the page). /api/add-source checks it while the person waits and answers one of three ways:
-// added (with how much it found), already there, or why not. See lib/add-source.js.
-let addFor = null; // 'events' or a sport id
-const addResult = (kind, title, detail) => { const el = $('addRes'); el.hidden = false; el.className = `add-res ${kind}`; drawAddResult(el, { busy: kind === 'busy', title, detail: detail || '' }); };
-function renderAddFor() {
-  const sport = SPORTS[state.sport] ? state.sport : 'volleyball';
-  const opts = [['events', 'Events'], [sport, `Sports · ${SPORTS[sport].label}`]];
-  drawAddFor($('addFor'), opts.map(([id, label]) => ({ id, label })), addFor);
-}
-$('addSourceBtn').addEventListener('click', (e) => {
-  addFor = state.section === 'events' ? 'events' : (SPORTS[state.sport] ? state.sport : 'volleyball');
-  renderAddFor();
-  const cities = index?.regions?.length ? index.regions : region?.id ? [region] : [{ id: 'austin', name: 'Austin, TX' }];
-  drawCityOptions($('addRegion'), cities.map((r) => ({ id: r.id, name: r.name })), region?.id ?? null);
-  $('addRes').hidden = true; $('addInput').value = '';
-  drawActs($('addActs'), [{ kind: 'submit', id: 'addSend', label: 'Check and add', main: true }]);
-  openSheet('addSheet', e.currentTarget);
-  $('addInput').focus();
-});
-$('addFor').addEventListener('click', (e) => { const b = e.target.closest('[data-addfor]'); if (!b) return; addFor = b.dataset.addfor; renderAddFor(); $('addFor').querySelector(`[data-addfor="${CSS.escape(addFor)}"]`)?.focus(); });
-$('addForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const input = $('addInput').value.trim();
-  if (!input) { addResult('no', 'Type a name or paste a link first.'); $('addInput').focus(); return; }
-  const btn = $('addSend');
-  btn.disabled = true;
-  addResult('busy', `Checking ${input.length > 40 ? `${input.slice(0, 40)}…` : input}…`, 'Finding its page and looking for a schedule. This can take up to 20 seconds.');
-  let r = null, out = null;
-  try { r = await fetch('api/add-source', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ input, target: addFor, region: $('addRegion').value, website: $('addWebsite').value }) }); out = await r.json(); } catch { /* no API here */ }
-  btn.disabled = false;
-  const viaFeedback = () => { drawActs($('addActs'), [{ kind: 'button', id: 'addToFeedback', label: 'Send it as feedback', main: true }, { kind: 'submit', id: 'addSend', label: 'Check again', main: false }]); };
-  if (!r || !out || (!out.status && !out.error)) { addResult('no', "Couldn't check it from here.", 'Send it as feedback instead and it will be looked at.'); viaFeedback(); return; }
-  if (out.error) { addResult('no', "Couldn't check it.", out.error); return; }
-  if (out.status === 'ok' && out.saved) {
-    addResult('ok', out.title, out.detail);
-    drawActs($('addActs'), [{ kind: 'button', label: 'Done', close: true, main: true }, { kind: 'button', id: 'addAnother', label: 'Add another', main: false }]);
-    $('addActs').querySelector('button').focus();
-    return;
-  }
-  if (out.status === 'ok') { addResult('have', out.title, out.detail); viaFeedback(); return; }
-  addResult(out.status === 'have' ? 'have' : 'no', out.title, out.detail);
-  if (out.needsLink) { $('addInput').focus(); $('addInput').select(); }
-});
-$('addActs').addEventListener('click', (e) => {
-  if (e.target.closest('#addAnother')) { $('addInput').value = ''; $('addRes').hidden = true; drawActs($('addActs'), [{ kind: 'submit', id: 'addSend', label: 'Check and add', main: true }]); $('addInput').focus(); return; }
-  if (e.target.closest('#addToFeedback')) {
-    const text = `Please add this source: ${$('addInput').value.trim()} (for ${addFor === 'events' ? 'Events' : SPORTS[addFor]?.label ?? addFor}, ${$('addRegion').selectedOptions[0]?.textContent ?? ''})`;
-    $('addSheet').close();
-    $('feedbackBtn').click();
-    $('feedbackText').value = text;
-  }
-});
-
-// ---------- sheets ----------
-const sheets = () => document.querySelectorAll('dialog.sheet');
-function openSheet(id, opener) {
-  const d = $(id);
-  if (!d || d.open) return;
-  d.returnTo = opener;
-  d.showModal();
-  // Focus the chosen option, so the keyboard and screen readers start where the choice is.
-  (d.querySelector('[aria-pressed="true"]') || d.querySelector('button'))?.focus();
-}
-function closeSheets() { for (const d of sheets()) if (d.open) d.close(); }
-for (const d of sheets()) {
-  d.addEventListener('close', () => { d.returnTo?.isConnected && d.returnTo.focus(); d.returnTo = null; });
-  // A tap on the dimmed backdrop lands on the dialog itself (the content is inside .sheet-in).
-  d.addEventListener('click', (e) => {
-    if (e.target !== d) return;
-    const r = d.getBoundingClientRect(); // the dialog's own box is the sheet; outside it is the backdrop
-    if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) d.close();
-  });
-}
 // Usage: filters picked and taps out to a source (book, event page, Instagram, map, calendar).
 document.addEventListener('click', (e) => {
   const reg = usageRegion();
