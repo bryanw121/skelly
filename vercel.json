@@ -65,6 +65,10 @@
       "destination": "/api/v1"
     },
     {
+      "source": "/v1/",
+      "destination": "/api/v1"
+    },
+    {
       "source": "/v1/:route*",
       "destination": "/api/v1?route=:route*"
     },
