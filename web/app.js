@@ -11,7 +11,7 @@
 // The Events view's pure helpers (pagination, date ranges, map places, the dropdown's state).
 import { startPings, track } from './usage.js';
 import { TIME_PRESETS, inWindow, parseWindow, presetOf, toHHMM, windowLabel, windowNote } from './when.js';
-import { googleCalendarUrl, icsFile, icsName, visitItem } from './calendar.js';
+import { createCalSheet, IOS } from './cal-sheet.ts';
 import { SEARCH_TAGS, highlightParts, matchesText, searchTagLabel, sessionText } from './search.js';
 import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups, nextOn, checkedOn } from './events-ui.js';
 import { applyLinkFilters, filtersToSave, keptFilters } from './link-filters.js';
@@ -28,7 +28,7 @@ import { drawPrograms } from './components/ProgramsList.tsx';
 import { drawMapPanel, drawPlaceSheet } from './components/MapPanel.tsx';
 import { createMap } from './map/view.ts';
 import { drawMapSwitch } from './components/MapNear.tsx';
-import { drawCalErrors, drawCalOpts, drawCalPick, drawFooter, drawWhenSheet } from './components/Sheets.tsx';
+import { drawCalErrors, drawFooter, drawWhenSheet } from './components/Sheets.tsx';
 import { closeSheets, initSheets, openSheet } from './sheets.ts';
 import { initFooterForms } from './footer-forms.ts';
 import { drawBookingRows, drawCourts, drawSourceList, drawSubscribe, drawVenueCalendars } from './components/SportsPanels.tsx';
@@ -401,58 +401,17 @@ function sessionsOn(iso, { ignoreTab = false, ignoreWindow = false } = {}) {
     .map((x) => ({ ...x, on: iso, f: freshness(x, iso) }));
 }
 
-// Add to calendar: each button names an item kept here (an event, or a session on its day); the
-// sheet it opens offers Google Calendar (a filled-in link) and Apple Calendar / other (an .ics file).
-const calItems = new Map();
-let calPick = null; // a run of days: the day and time someone plans to go ({ key, date, time })
-// An iPhone or iPad opens a calendar file straight into "Add to Calendar"; elsewhere it is saved as a file to open.
-const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-function calButton(key, item) {
-  calItems.set(key, item);
-  return `<button type="button" class="cal-add" data-cal="${esc(key)}" aria-haspopup="dialog" aria-label="Add ${esc(item.title)} to your calendar"><span aria-hidden="true">＋</span> Calendar</button>`;
-}
+// Add to calendar: web/cal-sheet.ts keeps the items and draws the sheet.
+const cal = createCalSheet({
+  today: () => NOW.iso,
+  pickedDay: () => { const w = home?.when() ?? 'today'; return /^\d/.test(w) ? w : w === 'tomorrow' ? addDays(NOW.iso, 1) : NOW.iso; },
+  fmtDate, fmtT,
+});
 /** A session on the day it is listed under. */
 const sessionCalItem = (x) => ({ title: x.title, date: x.date || x.on || WEEK[state.di], start: x.start, end: x.end, tz: TZ, location: [x.venue, x.city].filter(Boolean).join(', '), url: x.signup?.url || x.sourceUrl || '', details: [x.level, x.price].filter(Boolean).join(' · ') });
 /** An event: its hours when it is a single day (a listed-days pop-up: its next day), otherwise the whole days it runs. */
 const eventCalItem = (ev) => ({ title: ev.title, date: ev.dates?.length ? nextOn(ev, NOW.iso) ?? ev.startDate : ev.startDate, endDate: ev.dates?.length ? undefined : ev.endDate, start: ev.startTime, end: ev.endTime, tz: TZ, location: ev.venue ?? '', url: ev.sourceUrl ?? '',
   details: [!ev.dates?.length && ev.endDate && ev.endDate !== ev.startDate && ev.startTime ? `${fmtT(ev.startTime)}${ev.endTime ? `–${fmtT(ev.endTime)}` : ''} each day` : '', ev.price ?? ''].filter(Boolean).join(' · ') });
-function openCalSheet(key, opener) {
-  const item = calItems.get(key);
-  if (!item) return;
-  const file = `data:text/calendar;charset=utf-8,${encodeURIComponent(icsFile(item, { uid: key }))}`;
-  $('calSheetWhat').textContent = item.title;
-  // Something that runs for days: ask which day and what time they plan to go, so the calendar
-  // gets that visit and not a week-long block. Both fields start filled in; changing one only
-  // rewrites the two links.
-  const run = item.endDate && item.endDate !== item.date;
-  calPick = null;
-  if (run) {
-    const first = item.date > NOW.iso ? item.date : NOW.iso <= item.endDate ? NOW.iso : item.endDate;
-    const w = home?.when() ?? 'today', day = /^\d/.test(w) ? w : w === 'tomorrow' ? addDays(NOW.iso, 1) : NOW.iso; const date = day >= first && day <= item.endDate ? day : first;
-    calPick = { key, date, time: item.start ?? '', min: first, max: item.endDate };
-  }
-  $('calPick').hidden = !run;
-  drawCalPick($('calPick'), run ? { min: calPick.min, max: calPick.max, date: calPick.date, time: calPick.time, note: '' } : null);
-  drawCalOpts($('calOpts'), { google: googleCalendarUrl(item), file, download: IOS ? null : icsName(item.title) });
-  if (run) calLinks();
-  openSheet('calSheet', opener);
-}
-/** Point the two calendar links at the picked visit, and say what will be added. */
-function calLinks() {
-  const item = calItems.get(calPick?.key);
-  if (!item) return;
-  const it = visitItem(item, calPick.date, calPick.time);
-  const file = `data:text/calendar;charset=utf-8,${encodeURIComponent(icsFile(it, { uid: `${calPick.key}:${calPick.date}` }))}`;
-  drawCalOpts($('calOpts'), { google: googleCalendarUrl(it), file, download: IOS ? null : icsName(item.title) });
-  drawCalPick($('calPick'), { min: calPick.min, max: calPick.max, date: calPick.date, time: calPick.time,
-    note: `Adds ${fmtDate(calPick.date)}${it.start ? `, ${fmtT(it.start)}–${fmtT(it.end)}` : ', all day'}. It runs ${fmtDate(item.date)} to ${fmtDate(item.endDate)}.` });
-}
-$('calPick').addEventListener('input', (e) => {
-  if (!calPick) return;
-  if (e.target.id === 'calDay' && e.target.value >= calPick.min && e.target.value <= calPick.max) calPick.date = e.target.value;
-  if (e.target.id === 'calTime') calPick.time = e.target.value;
-  calLinks();
-});
 function signupHtml(x) {
   if (x.f.k === 'expired' || x.f.k === 'canceled') return '';
   const s = x.signup || {}, url = onDay(s.url, x.date || x.on); // a shared calendar link opens on this session's day
@@ -556,7 +515,7 @@ function sessionView(x, { isToday, ended }) {
   let moved = null;
   if (x.status === 'rescheduled' && x.previousStart) { const [d, t] = x.previousStart.split(' '); moved = d === x.date ? fmtT(t) : `${fmtDate(d)}, ${fmtT(t)}`; }
   const calKey = off ? null : `s:${x.id}:${x.date || x.on || WEEK[state.di]}`;
-  if (calKey) calItems.set(calKey, sessionCalItem(x));
+  if (calKey) cal.register(calKey, sessionCalItem(x));
   const details = detailsHtml(x);
   return {
     key: `${x.id}|${x.date || x.on || ''}`,
@@ -1017,7 +976,7 @@ const cardContext = () => ({
   today: NOW.iso, query: activeQuery() || '', dataBase: DATA, linkedId: null,
   milesTo: (ev) => (here && Number.isFinite(ev.lat) && Number.isFinite(ev.lng) ? milesToCoords(ev.lat, ev.lng) : null),
   fmtMiles, fmtTime: fmtT, fitNote: (start, end) => windowNote(start, end, activeWindow()) || '',
-  calKey: (ev) => { const key = `ev:${ev.id}`; calItems.set(key, eventCalItem(ev)); return key; },
+  calKey: (ev) => { const key = `ev:${ev.id}`; cal.register(key, eventCalItem(ev)); return key; },
 });
 /** The events this region has, or null when it has no feed yet. */
 const regionEvents = () => (events ? eventsForRegion(events, region?.id ?? 'austin') : null);
@@ -1333,7 +1292,7 @@ function mapPanel(places, iso, pickId) {
     const own = ownTitle(x) || x.title;
     const off = ended(x) || x.f?.k === 'canceled';
     const key = `s:${x.id}:${x.date || x.on || WEEK[state.di]}`;
-    if (!off) calItems.set(key, sessionCalItem(x));
+    if (!off) cal.register(key, sessionCalItem(x));
     const sg = x.signup || {}, url = onDay(sg.url, x.date || x.on);
     const signup = x.f?.k === 'expired' || x.f?.k === 'canceled' ? { kind: 'none' } : url && !sg.dropIn ? { kind: 'link', url, label: sg.label || 'Sign up' } : url ? { kind: 'dropin', label: sg.label || 'Drop in', url } : sg.label ? { kind: 'dropin', label: sg.label } : { kind: 'none' };
     return { key: `${x.id}|${x.date || x.on || ''}`, past: !!ended(x), time: x.start ? `${fmtT(x.start)}${x.end ? `–${fmtT(x.end)}` : ''}` : 'Any time',
@@ -1419,8 +1378,8 @@ document.addEventListener('click', (e) => {
   }
 }, true);
 document.addEventListener('click', async (e) => {
-  const cal = e.target.closest('[data-cal]');
-  if (cal) { openCalSheet(cal.dataset.cal, cal); return; }
+  const calBtn = e.target.closest('[data-cal]');
+  if (calBtn) { cal.open(calBtn.dataset.cal, calBtn); return; }
   const opener = e.target.closest('[data-sheet]');
   if (opener) { openSheet(opener.dataset.sheet, opener); return; }
   if (e.target.closest('[data-close]')) { e.target.closest('dialog')?.close(); return; }
@@ -1517,7 +1476,7 @@ const DATA = `${dataBase(PAGES)}data/`;
 home = createHome({
   st: state, events: regionEvents, markets: () => (events?.markets ?? []).filter((m) => m.region === (region?.id ?? 'austin')), error: () => eventsError, regionName: () => region?.name ?? 'this city', generatedAt: () => events?.generatedAt ?? null,
   today: () => NOW.iso, nowMin: () => regionNow().minutes, here: () => here, town: () => shell.town(), dataBase: DATA, tz: () => TZ, ios: IOS, usageRegion: () => usageRegion(),
-  calKey: (ev) => { const key = `ev:${ev.id}`; calItems.set(key, eventCalItem(ev)); return key; },
+  calKey: (ev) => { const key = `ev:${ev.id}`; cal.register(key, eventCalItem(ev)); return key; },
   changed: () => { mapPick = null; save(); render(); }, syncUrl: () => syncUrl(), locate: () => $('nearest').click(),
 });
 
