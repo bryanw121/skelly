@@ -1435,7 +1435,7 @@ $('showAll').addEventListener('change', (e) => { state.showAll = e.target.checke
 const DATA = `${dataBase(PAGES)}data/`;
 home = createHome({
   st: state, events: regionEvents, markets: () => (events?.markets ?? []).filter((m) => m.region === (region?.id ?? 'austin')), error: () => eventsError, regionName: () => region?.name ?? 'this city', generatedAt: () => events?.generatedAt ?? null,
-  today: () => NOW.iso, nowMin: () => regionNow().minutes, here: () => here, town: () => shell.town(), dataBase: DATA, tz: () => TZ, ios: IOS, usageRegion: () => usageRegion(),
+  today: () => NOW.iso, nowMin: () => regionNow().minutes, here: () => here, town: () => shell.town(), dataBase: DATA, tz: () => TZ, ios: IOS, inApp: document.documentElement.classList.contains('app'), usageRegion: () => usageRegion(),
   calKey: (ev) => { const key = `ev:${ev.id}`; cal.register(key, eventCalItem(ev)); return key; },
   changed: () => { mapPick = null; save(); render(); }, syncUrl: () => syncUrl(), locate: () => $('nearest').click(),
 });

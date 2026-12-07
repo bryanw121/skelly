@@ -20,6 +20,12 @@
       "autoDeletePrevious": true,
       "autoDeleteFailed": true,
       "resetWhenUpdate": true
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "alert",
+        "sound"
+      ]
     }
   }
 }

@@ -77,6 +77,12 @@ jobs:
             DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             CURRENT_PROJECT_VERSION="$BUILD" archive | tail -n 40
           test -d "$RUNNER_TEMP/Skelly.xcarchive/Products/Applications/App.app/PlugIns/SkellyWidget.appex"
+          # The archive is unsigned, so it carries no entitlements, and the export would sign it without
+          # them: no push (#376). An ad-hoc signature with App.entitlements puts them on the app; the
+          # export keeps them when it signs for the App Store.
+          codesign --force --sign - --entitlements ios/App/App/App.entitlements "$RUNNER_TEMP/Skelly.xcarchive/Products/Applications/App.app"
+          codesign -d --entitlements :- "$RUNNER_TEMP/Skelly.xcarchive/Products/Applications/App.app" > "$RUNNER_TEMP/ent.plist" 2>/dev/null || true
+          grep -q aps-environment "$RUNNER_TEMP/ent.plist" || { echo "::error::The app has no aps-environment entitlement: push notifications won't work."; exit 1; }
           cp ios/ExportOptions.plist "$RUNNER_TEMP/ExportOptions.plist"
           /usr/libexec/PlistBuddy -c "Set :teamID $TEAM" "$RUNNER_TEMP/ExportOptions.plist"
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Skelly.xcarchive" \
