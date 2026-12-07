@@ -11,7 +11,7 @@ on:
     # Native changes only (Dec 7 2026). Web code reaches the app over the air (pages.yml), so a
     # build for every web merge only made TestFlight change every hour with nothing to test. A
     # native change bumps ios/native-version.json (test/app-build.test.mjs), so it lands here.
-    paths: [ios/**, capacitor.config.json, .github/workflows/testflight.yml, scripts/testflight-notes.mjs, lib/release-notes.js]
+    paths: [ios/**, capacitor.config.json, .github/workflows/testflight.yml, scripts/testflight-notes.mjs, lib/release-notes.js, lib/asc-notes.js]
 
 concurrency: { group: testflight, cancel-in-progress: false }
 
