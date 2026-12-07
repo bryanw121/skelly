@@ -5,7 +5,7 @@ name: iOS app
 # TestFlight workflow. Runs when the app's files change, and by hand from the Actions tab.
 on:
   pull_request:
-    paths: [ios/**, test/fixtures/widget-rank.json, lib/widget.js, capacitor.config.json, web/native-app.js, vite.config.js, package.json, .github/workflows/ios-app.yml]
+    paths: [ios/**, test/fixtures/widget-rank.json, lib/widget.js, capacitor.config.json, web/native-app.js, vite.config.js, package.json, .github/workflows/ios-app.yml, scripts/ios-top-check.py]
   workflow_dispatch:
 
 # A newer push to the same PR cancels the older Mac build (Mac runners are scarce).
@@ -59,6 +59,12 @@ jobs:
           # `| grep -q` under pipefail failed (exit 141) exactly when the app was running.
           xcrun simctl spawn "$DEVICE" launchctl list > "$RUNNER_TEMP/launchd.txt"
           grep -q com.skellyevents.skelly "$RUNNER_TEMP/launchd.txt"
+      # The page draws behind the status bar (the header's colour there), never a black strip above
+      # it: Dec 7 2026, the web view and the page both inset by the status bar and left a band.
+      - name: Nothing empty above the header
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow
+          python3 scripts/ios-top-check.py shots/launch.png
       # The simulator build itself, to open on a Mac's Simulator (drag it onto the simulator window):
       # Bryan, Dec 6 2026, to try app-only bugs such as the map without TestFlight.
       - name: Zip the simulator app

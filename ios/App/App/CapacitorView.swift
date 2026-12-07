@@ -27,6 +27,10 @@ public final class SkellyBridgeViewController: CAPBridgeViewController {
         // No rubber band past the top or bottom (Dec 7 2026: dragging down left an empty band above
         // the header). CSS overscroll-behavior on the page (#361) doesn't stop the web view's own
         // scroll view from bouncing, so it's turned off here. Guard: test/app-build.test.mjs.
+        // The page draws under the status bar and pads itself with env(safe-area-inset-top)
+        // (styles.css). With the scroll view also insetting by the safe area, the gap was counted
+        // twice: a black status bar strip plus an empty band above the header (Dec 7 2026).
+        webView?.scrollView.contentInsetAdjustmentBehavior = .never
         webView?.scrollView.bounces = false
         webView?.scrollView.alwaysBounceVertical = false
         if location.authorizationStatus == .notDetermined { location.requestWhenInUseAuthorization() }

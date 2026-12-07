@@ -80,3 +80,15 @@ test('in the app the page does not bounce past its top; on the website it still 
   const swift = fs.readFileSync(new URL('../ios/App/App/CapacitorView.swift', import.meta.url), 'utf8');
   assert.match(swift, /webView\?\.scrollView\.bounces = false/, 'the iOS web view does not rubber-band');
 });
+
+test('the iOS app counts the status bar once: the page pads itself, so the web view does not inset (Dec 7 2026)', async () => {
+  const fs = await import('node:fs');
+  const css = fs.readFileSync(new URL('../web/styles.css', import.meta.url), 'utf8');
+  const pagePads = /padding-top:env\(safe-area-inset-top/.test(css);
+  const cfg = JSON.parse(fs.readFileSync(new URL('../capacitor.config.json', import.meta.url), 'utf8'));
+  const swift = fs.readFileSync(new URL('../ios/App/App/CapacitorView.swift', import.meta.url), 'utf8');
+  if (pagePads) {
+    assert.equal(cfg.ios.contentInset, 'never', 'the page already pads by env(safe-area-inset-top); an inset web view doubles the gap');
+    assert.match(swift, /contentInsetAdjustmentBehavior = \.never/);
+  }
+});
