@@ -13,6 +13,7 @@ import { startPings, track } from './usage.js';
 import { TIME_PRESETS, inWindow, parseWindow, presetOf, toHHMM, windowLabel, windowNote } from './when.js';
 import { createCalSheet, IOS } from './cal-sheet.ts';
 import { createDistance, feltMiles, fmtMiles } from './distance.ts';
+import { metaLine, listWords } from './meta-line.ts';
 import { SEARCH_TAGS, highlightParts, matchesText, searchTagLabel, sessionText } from './search.js';
 import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups, nextOn, checkedOn } from './events-ui.js';
 import { applyLinkFilters, filtersToSave, keptFilters } from './link-filters.js';
@@ -862,47 +863,24 @@ function renderGlance() {
 }
 
 /** "6 sources" next to the city: opens the sources page for this city and sport. */
-function renderSourcesLink() {
-  const n = (schedule?.sources ?? []).filter((s) => (s.sport ?? 'volleyball') === state.sport).length;
-  const link = $('sourcesLink');
-  link.hidden = !n;
-  if (!n) return;
-  const u = new URL('sources.html', location.href);
-  if (region?.id) u.searchParams.set('region', region.id);
-  if (state.sport !== 'volleyball') u.searchParams.set('sport', state.sport);
-  link.href = u.pathname.split('/').pop() + u.search;
-  link.textContent = `${n} source${n === 1 ? '' : 's'}`;
-}
-
 function renderMeta() {
   if (!schedule) return;
-  const courtAge = courts ? Math.round((Date.now() - Date.parse(courts.fetchedAt)) / 60000) : null;
-  // The older of the two refreshes, so "last updated" never overstates how fresh the page is.
-  const stamps = [schedule.generatedAt, courts?.fetchedAt].filter(Boolean);
-  const oldest = stamps.reduce((a, b) => (Date.parse(a) <= Date.parse(b) ? a : b));
-  $('asof').textContent = `Last updated ${ago(oldest)}`;
-  renderSourcesLink();
-  $('asof').title = `Sessions ${clock(schedule.generatedAt)}${courts ? ` · court calendars ${clock(courts.fetchedAt)}` : ''}`;
-  const places = regionCourts().flatMap((v) => v.facilities.map((f) => f.name));
-  const notes = regionCourts().map((v) => v.note).filter(Boolean);
-  $('calNote').textContent = places.length
-    ? `Blue is a public session on those courts: tap it to sign up. Booked time is rentals and the venue's own programs; only times are shown, never who booked.${notes.length ? ` ${notes.join(' ')}` : ''}${courts ? ` Checked ${courtAge < 2 ? 'just now' : `${courtAge} min ago`}.` : ''}`
-    : '';
-  const mine = schedule.sources.filter((s) => (s.sport || 'volleyball') === state.sport);
-  const bad = mine.filter((s) => !s.ok);
-  $('sourceStatus').textContent = bad.length
-    ? `Last check couldn't read: ${bad.map((s) => s.id).join(', ')}. Their sessions show "Couldn't recheck".`
-    : mine.length ? `Last check read all ${mine.length} scraped ${SPORTS[state.sport].label.toLowerCase()} source${mine.length === 1 ? '' : 's'}.`
-    : 'Schedules are hand-checked against published pages; live availability is not tracked.';
-  const names = mine.map((s) => s.name || s.id);
-  const handChecked = (schedule.sessions || []).some((x) => x.sourceId === 'manual' && sportOf(x) === state.sport);
-  drawFooter($('footer'), `${names.length || handChecked ? `Sources: ${list([...names, ...(handChecked ? ['hand-checked pages'] : [])])}. ` : ''}${SPORTS[state.sport].footer}`);
+  const sp = SPORTS[state.sport];
+  const m = metaLine({ schedule, courts, sport: state.sport, sportLabel: sp.label, sportFooter: sp.footer, regionId: region?.id ?? null,
+    regionCourts: regionCourts(), now: Date.now(), sourcesPage: 'sources.html', ago, clock });
+  $('asof').textContent = m.asof;
+  $('asof').title = m.asofTitle;
+  const link = $('sourcesLink');
+  link.hidden = !m.sourcesLink;
+  if (m.sourcesLink) { link.href = m.sourcesLink.href; link.textContent = m.sourcesLink.text; }
+  $('calNote').textContent = m.calNote;
+  $('sourceStatus').textContent = m.sourceStatus;
+  drawFooter($('footer'), m.footer);
   renderSourceList();
   if (PROGRAM_VIEWS[state.view]) signupsMeta();
 }
 
 /** "a, b and c" */
-function list(items) { return items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`; }
 /** This region's court calendars. With no region known (data from before regions) or a court with no region, show it. */
 /** Booking shows court lanes when the sport has calendars here (volleyball always: it waits for them to load). */
 const liveCourts = () => SPORTS[state.sport].courts || regionCourts().length > 0;
@@ -1116,10 +1094,9 @@ function signupsMeta() {
   const bad = (programs.sources || []).filter((x) => !x.ok);
   $('programsNote').textContent = `From each organizer's sign-up page, checked twice a day. Prices, caps and deadlines change: confirm on their page before you pay.${bad.length ? ` Last check couldn't read ${bad.map((x) => x.id).join(', ')}; their listings are from the check before.` : ''}`;
   $('asof').textContent = `Checked ${ago(programs.generatedAt)} · twice a day`;
-  renderSourcesLink();
   $('asof').title = `Leagues and tournaments checked ${clock(programs.generatedAt)}`;
   const orgs = [...new Set([...programsFor('league'), ...programsFor('tournament')].map((p) => p.org))];
-  drawFooter($('footer'), orgs.length ? `Sources: ${list(orgs)}. Sign up on the organizer's site; Skelly only links to it.` : '');
+  drawFooter($('footer'), orgs.length ? `Sources: ${listWords(orgs)}. Sign up on the organizer's site; Skelly only links to it.` : '');
 }
 /** Today, in open play: a league or tournament whose sign-up (or early-bird price) ends today. */
 function headsUp() {
