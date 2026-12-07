@@ -91,7 +91,7 @@ function Tile({ ev, p }: { ev: Ev; p: Extract<HomeProps, { status: 'list' }> }) 
   );
 }
 
-export function Row({ ev, day, p }: { ev: Ev; day: string | null; p: Pick<Extract<HomeProps, { status: 'list' }>, 'dataBase' | 'milesOf' | 'saved' | 'href' | 'act'> }) {
+export function Row({ ev, day, p }: { ev: Ev; day: string | null; p: Pick<Extract<HomeProps, { status: 'list' }>, 'dataBase' | 'milesOf' | 'saved' | 'href' | 'act' | 'today'> }) {
   const k = kicker(ev);
   return (
     <div class="hm-row" data-ev={ev.id}>
@@ -100,7 +100,7 @@ export function Row({ ev, day, p }: { ev: Ev; day: string | null; p: Pick<Extrac
         <span class="hm-txt">
           {k ? <span class={`hm-kick ic-${iconOf(ev)}`}>{k}</span> : null}
           <span class="hm-t">{ev.title}</span>
-          <span class="hm-m">{rowMeta(ev, { day, miles: p.milesOf(ev) })}</span>
+          <span class="hm-m">{rowMeta(ev, { day, miles: p.milesOf(ev), today: p.today })}</span>
         </span>
       </a>
       <Heart on={p.saved(ev)} title={ev.title} onClick={() => p.act.save(ev)} />

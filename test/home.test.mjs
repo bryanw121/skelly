@@ -1,7 +1,7 @@
 // The Events home after the revamp (#249): web/home.js, web/saved.js and the Saved calendar file.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { WHATS, matchesWhat, whatFromOld, isFree, normalWhen, whenDays, whenLabel, hoursOf, onNow, doneToday, fmtSpan, fmtMi, placeName, kicker, tileWhen, rowMeta, narrow, byNear, homeView, countFor, dayLabel, directionsUrl, foundOn, addDays, dayName } from '../web/home.js';
+import { WHATS, matchesWhat, whatFromOld, isFree, normalWhen, whenDays, whenLabel, hoursOf, onNow, maybeToday, todayPill, doneToday, fmtSpan, fmtMi, placeName, kicker, tileWhen, rowMeta, narrow, byNear, homeView, countFor, dayLabel, directionsUrl, foundOn, addDays, dayName } from '../web/home.js';
 import { savedEvent, savedSession, toggle, prune, byDay, load, store } from '../web/saved.js';
 import { icsAll } from '../web/calendar.js';
 
@@ -57,7 +57,11 @@ test('hours: on now inside its hours; a start alone counts three hours; done for
   assert.equal(onNow(pm, TODAY, 13 * 60), false);
   assert.equal(onNow(pm, TODAY, 15 * 60), true);
   assert.equal(onNow(pm, TODAY, 18 * 60), false);
-  assert.equal(onNow(ev({}), TODAY, 0), true);
+  assert.equal(onNow(ev({}), TODAY, 0), false, 'no hours listed: never "on now"');
+  assert.equal(maybeToday(ev({}), TODAY), true, 'it is "Maybe today" instead');
+  assert.equal(todayPill(ev({}), TODAY, 600), 'maybe');
+  assert.equal(todayPill(pm, TODAY, 15 * 60), 'now');
+  assert.equal(todayPill(pm, TODAY, 13 * 60), null);
   assert.equal(onNow(ev({ startDate: '2026-11-29' }), TODAY, 600), false);
   assert.equal(onNow(ev({ startTime: '19:00' }), TODAY, 21 * 60), true);
   assert.equal(doneToday(pm, 18 * 60), true);
@@ -96,7 +100,7 @@ test('words: compact hours, miles, place, kicker, tile and row lines', () => {
   assert.equal(foundOn(ev({ source: 'Visit Plano / Visit Fort Worth' })), 'Visit Plano');
 });
 
-test('the list: narrowed, nearest first; On now in tiles; today leaves out the tiles and what has finished', () => {
+test('the list: narrowed, nearest first; only timed events in On now tiles; today leaves out the tiles and what has finished', () => {
   const mi = { near: 1, mid: 3, far: 9, gone: 2, later: 5 };
   const milesOf = (e) => mi[e.id] ?? null;
   const events = [
@@ -108,15 +112,15 @@ test('the list: narrowed, nearest first; On now in tiles; today leaves out the t
     ev({ id: 'past', title: 'Over', startDate: '2026-11-20', endDate: '2026-11-21' }),
   ];
   const v = homeView(events, { when: 'today', today: TODAY, nowMin: 12 * 60, milesOf });
-  assert.deepEqual(v.rail.events.map((e) => e.id), ['near']);
+  assert.deepEqual(v.rail.events.map((e) => e.id), [], 'near has no hours: not On now');
   assert.deepEqual(v.sections.map((s) => s.key), [TODAY]);
-  assert.deepEqual(v.sections[0].events.map((e) => e.id), ['mid', 'far']);
+  assert.deepEqual(v.sections[0].events.map((e) => e.id), ['near', 'mid', 'far'], 'it is in today\'s list (Maybe today)');
   assert.equal(countFor(events, { when: 'today', today: TODAY, nowMin: 12 * 60, milesOf }), 3);
   const wk = homeView(events, { when: 'weekend', today: TODAY, nowMin: 12 * 60, milesOf });
   assert.deepEqual(wk.sections.map((s) => [s.key, s.events.map((e) => e.id)]), [[TODAY, ['near', 'mid', 'far']], ['2026-11-29', ['later']]]);
   const all = homeView(events, { when: 'all', today: TODAY, nowMin: 12 * 60, milesOf });
   assert.equal(all.count, 5);
-  assert.deepEqual(homeView(events, { when: 'now', today: TODAY, nowMin: 12 * 60, milesOf }).sections[0].events.map((e) => e.id), ['near']);
+  assert.deepEqual(homeView(events, { when: 'now', today: TODAY, nowMin: 19 * 60 + 30, milesOf }).sections[0].events.map((e) => e.id), ['mid', 'far']);
   assert.deepEqual(narrow(events, { whats: ['markets'] }).map((e) => e.id), ['mid']);
   assert.deepEqual(narrow(events, { free: true }).map((e) => e.id), ['mid']);
   assert.deepEqual(narrow(events, { far: 2 }, milesOf).map((e) => e.id).sort(), ['gone', 'near']);
@@ -171,4 +175,16 @@ test('when: a range of days (#350), in either order; clamped to today; one day r
   assert.equal(normalWhen('2026-11-29..2026-11-29', TODAY), 'tomorrow');
   assert.deepEqual(whenDays('2026-12-10..2026-12-14', TODAY), { from: '2026-12-10', to: '2026-12-14' });
   assert.equal(whenLabel('2026-12-10..2026-12-14', TODAY), 'Thu, Dec 10 – Mon, Dec 14');
+});
+
+// "On now" for an event whose hours aren't listed misled people (Dec 7 2026): no part of the page
+// may say a thing is on now from the day alone. Labels saying so come from onNow / todayPill.
+test('nothing says "on now" from the day alone', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const dir = new URL('../web/components/', import.meta.url);
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.tsx'))) {
+    const src = readFileSync(new URL(f, dir), 'utf8');
+    if (!/Happening now|>On now</.test(src)) continue;
+    assert.doesNotMatch(src, /\bisOn\(/, `${f} labels something "now" and calls isOn (day only); use onNow or todayPill`);
+  }
 });

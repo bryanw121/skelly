@@ -76,4 +76,7 @@ test('in the app the page does not bounce past its top; on the website it still 
   const css = fs.readFileSync(new URL('../web/styles.css', import.meta.url), 'utf8');
   assert.match(css, /html\.app,html\.app body\{overscroll-behavior-y:none\}/);
   assert.doesNotMatch(css.replace(/html\.app[^{]*\{overscroll-behavior-y:none\}/g, ''), /(^|[},\s])(html|body)\s*\{[^}]*overscroll-behavior(-y)?:\s*none/, 'the website keeps its bounce');
+  // Dec 7 2026: the CSS alone still let the app bounce; the web view's scroll view must not either.
+  const swift = fs.readFileSync(new URL('../ios/App/App/CapacitorView.swift', import.meta.url), 'utf8');
+  assert.match(swift, /webView\?\.scrollView\.bounces = false/, 'the iOS web view does not rubber-band');
 });

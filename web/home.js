@@ -84,16 +84,23 @@ export function hoursOf(ev) {
   return [a, b > a ? b : b + 1440];
 }
 /**
- * On right now: on today, and inside its hours when it lists them. An event that lists only a
- * start counts from then for three hours; one with no hours counts all day.
+ * On right now: on today and inside its hours. An event that lists only a start counts from then
+ * for three hours. One with no hours is never "on now" (Dec 7 2026, Bryan: "on now is misleading
+ * if the time is actually not at that time"): it is maybeToday instead.
  */
 export function onNow(ev, today, nowMin) {
   if (!isOn(ev, today)) return false;
   const h = hoursOf(ev);
-  if (!h) return true;
+  if (!h) return false;
   const end = h[1] ?? h[0] + 180;
   return nowMin >= h[0] && nowMin < end;
 }
+/** From 9 PM, a Today with only "Maybe today" events left rolls to tomorrow. */
+export const LATE_MIN = 21 * 60;
+/** On today, but its hours aren't listed: the page says "Maybe today", never "On now". */
+export const maybeToday = (ev, today) => isOn(ev, today) && !hoursOf(ev);
+/** The pill a card shows today: 'now' (inside its hours), 'maybe' (no hours listed) or null. */
+export const todayPill = (ev, today, nowMin) => (onNow(ev, today, nowMin) ? 'now' : maybeToday(ev, today) ? 'maybe' : null);
 /** Over for today: its hours (or its start plus three hours) are behind us. */
 export function doneToday(ev, nowMin) {
   const h = hoursOf(ev);
@@ -140,9 +147,14 @@ export function tileWhen(ev, today) {
   if (h?.[1] != null) return `until ${fmtSpan(ev.endTime)}`;
   return h ? `from ${fmtSpan(ev.startTime)}` : 'all day';
 }
-/** A row's second line: "7 PM · 2.4 mi · Eisemann Center", plus "through Sun, Dec 13" for a run. */
-export function rowMeta(ev, { day, miles }) {
-  const parts = [fmtSpan(ev.startTime, ev.endTime), fmtMi(miles), placeName(ev)];
+/**
+ * A row's second line: "7 PM · 2.4 mi · Eisemann Center", plus "through Sun, Dec 13" for a run.
+ * With no hours listed, a row under today says "Maybe today" (never a time it doesn't know).
+ * @param {any} ev
+ * @param {{ day: string|null, miles: number|null, today?: string|null }} opts
+ */
+export function rowMeta(ev, { day, miles, today = null }) {
+  const parts = [hoursOf(ev) ? fmtSpan(ev.startTime, ev.endTime) : today && day === today ? 'Maybe today' : '', fmtMi(miles), placeName(ev)];
   const days = eventDays(ev);
   if (days) { // a pop-up on listed days: the day shown, then when it's back ("also Mon, Dec 28")
     const shown = day ?? days[0], rest = days.filter((x) => x > shown);
@@ -210,6 +222,8 @@ export function homeView(events, { when, today, nowMin, milesOf = () => null, ra
     for (let d = from; d <= to; d = addDays(d, 1)) {
       let list = live.filter((e) => isOnDay(e, d));
       if (d === today) list = list.filter((e) => !shownInRail.has(e) && !doneToday(e, nowMin));
+      // Late at night, events with no hours listed ("Maybe today") don't keep Today from rolling over.
+      if (d === today && nowMin >= LATE_MIN && list.every((e) => maybeToday(e, today))) list = [];
       // A weekend shows a run once, on its first day in the range.
       if (d > from) list = list.filter((e) => nextOn(e, from) === d);
       if (list.length) sections.push({ key: d, label: dayLabel(d, today), events: byNear(list, milesOf) });

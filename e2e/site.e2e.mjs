@@ -1395,7 +1395,7 @@ test('sources page: opens from "N sources" on the schedule, lists each source wi
 // The clock is Sun Oct 25 2026, so the first three events below are happening now.
 const EVENTS = { feedVersion: 1, generatedAt: '2026-10-25T21:00:00.000Z', events: [
   { id: 'evt-autumn', category: 'seasonal', title: 'Autumn Market', venue: 'Zilker Park', area: 'Zilker', city: 'Austin', startDate: '2026-10-20', endDate: '2026-10-30', startTime: '10:00', endTime: '18:00', price: '$10', sourceUrl: 'https://example.test/autumn', source: 'Example', description: 'Local makers and food trucks under the oaks.', lat: 30.2672, lng: -97.7729, located: 'manual' },
-  { id: 'evt-matcha', category: 'asian-inspired', title: 'Matcha Cart', venue: 'South Congress Market', area: 'South Congress', city: 'Austin', startDate: '2026-10-25', endDate: '2026-11-01', price: '$8', sourceUrl: 'https://example.test/matcha', source: 'Example', description: 'Iced matcha and hojicha, poured to order.', lat: 30.25, lng: -97.76, located: 'manual' },
+  { id: 'evt-matcha', category: 'asian-inspired', title: 'Matcha Cart', venue: 'South Congress Market', area: 'South Congress', city: 'Austin', startDate: '2026-10-25', endDate: '2026-11-01', startTime: '12:00', endTime: '20:00', price: '$8', sourceUrl: 'https://example.test/matcha', source: 'Example', description: 'Iced matcha and hojicha, poured to order.', lat: 30.25, lng: -97.76, located: 'manual' },
   { id: 'evt-sunday', category: 'popup', title: 'Sunday Pop-up', venue: 'Radio Coffee', area: 'South Austin', city: 'Austin', startDate: '2026-10-25', sourceUrl: 'https://example.test/sunday', source: 'Example', description: 'Coffee, records and vintage clothes.', lat: 30.24, lng: -97.73, located: 'manual' },
   { id: 'evt-night', category: 'popup', title: 'Night Market', venue: 'Republic Square', area: 'Downtown', city: 'Austin', startDate: '2026-10-28', startTime: '17:00', endTime: '22:00', price: 'Free', sourceUrl: 'https://example.test/night', source: 'Example', description: 'Sixty vendors after dark.', lat: 30.271, lng: -97.747, located: 'manual' },
   { id: 'evt-muertos', category: 'seasonal', title: 'Dia de los Muertos', venue: 'Zilker Park', area: 'Zilker', city: 'Austin', startDate: '2026-11-01', price: '$5', sourceUrl: 'https://example.test/muertos', source: 'Example', description: 'Altars, marigolds and pan dulce.', lat: 30.2672, lng: -97.7729, located: 'manual' },
@@ -1410,7 +1410,7 @@ const EVENTS = { feedVersion: 1, generatedAt: '2026-10-25T21:00:00.000Z', events
 // The map test keeps its venues far apart (≥10km) so no two pins fold into each other.
 const EVENTS_MAP = { feedVersion: 1, generatedAt: '2026-10-25T21:00:00.000Z', events: [
   { ...EVENTS.events[0] },
-  { id: 'evt-matcha-north', category: 'asian-inspired', title: 'Matcha Cart', venue: 'Junbi, Cedar Park', area: 'Cedar Park', city: 'Cedar Park', startDate: '2026-10-25', endDate: '2026-11-01', price: '$8', sourceUrl: 'https://example.test/matcha', source: 'Example', description: 'Iced matcha up north.', lat: 30.505, lng: -97.82, located: 'manual' },
+  { id: 'evt-matcha-north', category: 'asian-inspired', title: 'Matcha Cart', venue: 'Junbi, Cedar Park', area: 'Cedar Park', city: 'Cedar Park', startDate: '2026-10-25', endDate: '2026-11-01', startTime: '12:00', endTime: '20:00', price: '$8', sourceUrl: 'https://example.test/matcha', source: 'Example', description: 'Iced matcha up north.', lat: 30.505, lng: -97.82, located: 'manual' },
   { id: 'evt-night-north', category: 'popup', title: 'Night Market', venue: 'Pflugerville Plaza', area: 'Pflugerville', city: 'Pflugerville', startDate: '2026-10-28', startTime: '17:00', endTime: '22:00', price: 'Free', sourceUrl: 'https://example.test/night', source: 'Example', description: 'Sixty vendors after dark.', lat: 30.44, lng: -97.62, located: 'manual' },
   { ...EVENTS.events[4] },
   { ...EVENTS.events[7] },
@@ -1483,15 +1483,16 @@ test('site: Every week: Markets lists the weekly markets, then the ones without 
 });
 
 test('site: Events is the front page (#249): On now in tiles, today\'s rows, then Tomorrow and everything coming up', async () => {
-  // Sun Oct 25, 5pm: Autumn Market (10–6), Matcha Cart and Sunday Pop-up (no hours) are on now; nothing else is today.
+  // Sun Oct 25, 5pm: Autumn Market (10–6) and Matcha Cart (12–8) are on now; Sunday Pop-up lists no
+  // hours, so it is "Maybe today" in today's rows, never On now (Dec 7 2026).
   await open({ events: EVENTS, url: '/', waitFor: EV_WAIT });
   assert.equal(await tabOn(), 'events');
   assert.equal(await page.locator('#hmNowH').textContent(), 'On now', 'no location: not "near you"');
-  assert.deepEqual(await tileTitles(), ['Autumn Market', 'Matcha Cart', 'Sunday Pop-up']);
-  assert.deepEqual(await page.locator('#events .hm-tile .hm-tile-m').allTextContents(), ['all week', 'through Sun, Nov 1', 'all day']);
+  assert.deepEqual(await tileTitles(), ['Autumn Market', 'Matcha Cart']);
+  assert.deepEqual(await page.locator('#events .hm-tile .hm-tile-m').allTextContents(), ['all week', 'through Sun, Nov 1']);
   assert.equal(await page.locator('#events [data-daypick]').textContent(), 'Pick a day', 'today until a day is picked');
-  assert.match(await page.locator('#events .hm-empty').textContent(), /^Nothing else on later today\./);
-  assert.deepEqual(await page.locator('#events .hm-next-btn').allTextContents(), ['Tomorrow · Mon, Oct 26 · 2 events →', 'Everything coming up →']);
+  assert.deepEqual(await rowTitles(), ['Sunday Pop-up']);
+  assert.match(await page.locator('#events .hm-row', { hasText: 'Sunday Pop-up' }).locator('.hm-m').textContent(), /^Maybe today · /);
   assert.equal(await page.locator('#asof').textContent(), '12 events · checked Sun, Oct 25');
   // Tomorrow: its rows, each with its hours, place and when a run ends.
   await pickWhen('#events', '2026-10-26');
@@ -1512,7 +1513,7 @@ test('site: Events is the front page (#249): On now in tiles, today\'s rows, the
   // See all (On now) lists what's on as rows.
   await pickWhen('#events', '2026-10-26');
   await page.locator('#events .hm-seeall').click();
-  assert.deepEqual(await rowTitles(), ['Autumn Market', 'Matcha Cart', 'Sunday Pop-up']);
+  assert.deepEqual(await rowTitles(), ['Autumn Market', 'Matcha Cart']);
   assert.deepEqual(pageErrors, []);
 });
 
@@ -2773,7 +2774,7 @@ test('site: left on, "Use my location" resumes on the next visit only where the 
 
 test('site: one way around (#280): Sports sits beside the map on a computer like Events; the On now row has ‹ › and a wheel', async () => {
   // Eight things on now, more than fit beside the map.
-  const many = { ...EVENTS, events: Array.from({ length: 8 }, (_, i) => ({ ...EVENTS.events[2], id: `evt-now-${i}`, title: `Pop-up ${i + 1}`, lat: 30.24 + i / 100 })) };
+  const many = { ...EVENTS, events: Array.from({ length: 8 }, (_, i) => ({ ...EVENTS.events[2], startTime: '12:00', endTime: '20:00', id: `evt-now-${i}`, title: `Pop-up ${i + 1}`, lat: 30.24 + i / 100 })) };
   await open({ events: many, maps: MAPS_AUSTIN, index: AUSTIN_ONLY, regions: { austin: austinSched() }, url: '/?view=events', waitFor: EV_WAIT });
   await page.waitForFunction(() => document.body.classList.contains('split'));
   const rail = page.locator('#events .hm-rail');

@@ -10,7 +10,7 @@ import { EventVisual } from './EventCard';
 import { Icon, ICON } from './Icons';
 import { eventCta, eventDateRange, eventPlaceParts, eventSummary, avatarPath, eventKind, igEmbedUrl } from '../events-ui.js';
 import { eventIcon } from '../search.js';
-import { kicker, fmtSpan, fmtMi, onNow, directionsUrl, foundOn, isFree } from '../home.js';
+import { kicker, fmtSpan, fmtMi, onNow, directionsUrl, foundOn, isFree, maybeToday } from '../home.js';
 
 type Ev = SkellyEvent & { avatar?: string };
 export type EventSheetProps = {
@@ -75,7 +75,7 @@ export function EventSheet(p: EventSheetProps) {
         <button type="button" class="es-x" aria-label="Close" onClick={p.close}><Icon d={ICON.close} size={18} sw={2.4} /></button>
       </div>
       <div class="es-facts">
-        <div class="es-fact"><Icon d={ICON.clock} size={20} /><div class="es-f1"><b>{eventDateRange(ev)}</b>{hours ? ` · ${hours}` : ''}</div>{now ? <span class="es-now">On now</span> : null}</div>
+        <div class="es-fact"><Icon d={ICON.clock} size={20} /><div class="es-f1"><b>{eventDateRange(ev)}</b>{hours ? ` · ${hours}` : ''}</div>{now ? <span class="es-now">On now</span> : maybeToday(ev, p.today) ? <span class="es-now maybe">Maybe today</span> : null}</div>
         <div class="es-fact"><Icon d={ICON.pin} size={20} /><div class="es-f1"><b>{parts[0] ?? ev.venue}</b>{parts.length > 1 || p.miles != null ? <><br /><span class="es-sub">{[...parts.slice(1), fmtMi(p.miles)].filter(Boolean).join(' · ')}</span></> : null}</div></div>
         {ev.price || isFree(ev) ? <div class="es-fact"><span class="es-cost" aria-hidden="true">$</span><div class="es-f1">{ev.price || 'Free'}</div></div> : null}
       </div>
