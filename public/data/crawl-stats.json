@@ -1,6 +1,84 @@
 {
  "runs": [
   {
+   "job": "scrape",
+   "at": "2026-12-07T02:19:44.919Z",
+   "hosts": {
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 342
+    },
+    "app.getopencourt.com": {
+     "requests": 308,
+     "ok": 308,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 43745
+    },
+    "sweatpals.com": {
+     "requests": 4,
+     "ok": 4,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3998
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1541
+    },
+    "reclub.co": {
+     "requests": 48,
+     "ok": 48,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 65570
+    },
+    "volleyballaustin.leagueapps.com": {
+     "requests": 8,
+     "ok": 8,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1218
+    },
+    "www.meetup.com": {
+     "requests": 8,
+     "ok": 8,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3471
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 12,
+     "ok": 12,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 4426
+    },
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 95
+    }
+   }
+  },
+  {
    "job": "geocode",
    "at": "2026-12-07T00:09:49.093Z",
    "hosts": {}
@@ -1657,52 +1735,6 @@
    "job": "geocode",
    "at": "2026-12-05T14:27:08.871Z",
    "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-05T14:27:06.786Z",
-   "hosts": {
-    "allevents.in": {
-     "requests": 104,
-     "ok": 103,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 36515
-    },
-    "www.austintexas.org": {
-     "requests": 2,
-     "ok": 2,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 274
-    },
-    "events.visitplano.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 237
-    },
-    "www.fortworth.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 245
-    },
-    "graph.facebook.com": {
-     "requests": 31,
-     "ok": 31,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 70163
-    }
-   }
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T00:09:46.576Z",
+  "generatedAt": "2026-12-07T02:19:44.587Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -79,7 +79,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-06T23:52:35.228Z",
+      "checkedAt": "2026-12-07T02:14:08.487Z",
       "count": 22
     },
     {
@@ -105,7 +105,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-06T23:52:43.787Z",
+      "checkedAt": "2026-12-07T02:14:09.048Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -219,6 +219,33 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-06",
       "venueId": "src-tellepsen-family-downtown-ymca",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-R5B2CR",
+      "date": "2026-12-12",
+      "start": "20:00",
+      "end": "23:00",
+      "title": "AVA Open Gym - 8 courts",
+      "venue": "Absolute Volleyball Academy and Absolute Beach",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Houston Vball, every Saturday.",
+      "capacity": 145,
+      "signup": {
+        "url": "https://reclub.co/m/R5B2CR",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/R5B2CR",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-06",
+      "venueId": "src-absolute-volleyball-academy-and-absolute-beach",
       "status": "scheduled"
     },
     {
@@ -490,34 +517,6 @@
       "verifiedAt": "2026-12-06",
       "venueId": "src-champion-forest-baptist-church-champions-campus",
       "status": "scheduled"
-    },
-    {
-      "id": "reclub-J0LRZ1",
-      "date": "2026-12-06",
-      "start": "14:30",
-      "end": "19:30",
-      "title": "THE Blastros HTX VBALL",
-      "venue": "Blastros",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": "$7",
-      "note": "Hosted by HTX Volleyball, every Sunday.",
-      "capacity": 32,
-      "signup": {
-        "url": "https://reclub.co/m/J0LRZ1",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/J0LRZ1",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-06",
-      "venueId": "src-blastros",
-      "status": "rescheduled",
-      "previousStart": "2026-12-06 18:30"
     },
     {
       "id": "reclub-HLESS5",
@@ -1002,15 +1001,6 @@
       "address": "15555 Stuebner Airline Road, Houston, Tx",
       "lat": 30.002792,
       "lng": -95.51335,
-      "region": "houston"
-    },
-    {
-      "id": "src-blastros",
-      "name": "Blastros",
-      "city": "Houston",
-      "address": "6922 Cotton Drive, Houston, TX 77092, USA",
-      "lat": 29.836542,
-      "lng": -95.49406,
       "region": "houston"
     },
     {
