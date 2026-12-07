@@ -45,6 +45,7 @@ export type HomeCtx = {
   syncUrl: () => void;
   locate: () => void; // the Where? sheet's "Use my location"
   ios: boolean;
+  inApp: boolean; // the iOS app (web/native-app.js): push notifications (#376)
   usageRegion: () => string; // the city usage events name
 };
 
@@ -71,7 +72,11 @@ export function createHome(ctx: HomeCtx) {
   const filtersOn = () => st.evWhat.length + (st.evFar && ctx.here() ? 1 : 0) + (st.evFree ? 1 : 0) + (st.win ? 1 : 0);
   const href = (ev: Ev) => { const u = new URL(location.href); u.search = ''; u.searchParams.set('view', 'events'); if (st.region) u.searchParams.set('region', st.region); u.searchParams.set('event', ev.id); return u.href; };
 
-  function setSaved(next: SavedItem[]) { saved = next; store(saved); ctx.changed(); }
+  function setSaved(next: SavedItem[]) {
+    const added = next.length > saved.length;
+    saved = next; store(saved); ctx.changed();
+    document.dispatchEvent(new CustomEvent('skelly:saved', { detail: { added } })); // web/push.ts (#376)
+  }
   function saveEv(ev: Ev) { setSaved(toggle(saved, savedEvent(ev, st.region)) as SavedItem[]); }
 
   function setWhen(w: string) { note('when', w); st.evWhen = normalWhen(w, ctx.today()); ctx.changed(); if ($('filtersSheet').hasAttribute('open')) drawFilters(); }
@@ -228,6 +233,7 @@ export function createHome(ctx: HomeCtx) {
       act: {
         open: (x) => { if (x.kind === 'event' && open(x.id)) return; if (/^https:\/\//.test(x.url)) window.open(x.url, '_blank', 'noopener'); },
         remove: (x) => setSaved(saved.filter((y) => y.key !== x.key)),
+        bell: ctx.inApp ? (from) => document.dispatchEvent(new CustomEvent('skelly:push-settings', { detail: { from } })) : null,
         addAll: () => addAll(items),
       },
     });

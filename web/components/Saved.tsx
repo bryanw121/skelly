@@ -15,7 +15,7 @@ export type SavedProps = {
   dataBase: string;
   miles: (x: SavedItem) => string; // "4.1 mi" or ''
   icon: (x: SavedItem) => { cls: string; path: string; raw: boolean }; // its picture when it has no photo
-  act: { open: (x: SavedItem) => void; remove: (x: SavedItem) => void; addAll: () => void };
+  act: { open: (x: SavedItem) => void; remove: (x: SavedItem) => void; addAll: () => void; bell?: ((from: Element) => void) | null }; // bell: only in the iOS app (#376)
 };
 const toMin = (t: string | null) => (t ? +t.slice(0, 2) * 60 + +t.slice(3, 5) : null);
 
@@ -39,6 +39,7 @@ export function Saved(p: SavedProps) {
       <div class="sv-head">
         <h2 class="sv-h">Saved</h2>
         {n ? <button type="button" class="sv-all" onClick={p.act.addAll}><Icon d={ICON.events} size={16} />Add all to calendar</button> : null}
+        {p.act.bell ? <button type="button" class="sv-bell" aria-label="Notifications" onClick={(e) => p.act.bell?.(e.currentTarget)}><Icon d={ICON.bell} size={20} /></button> : null}
       </div>
       {!n ? (
         <div class="empty sv-empty"><Icon d={ICON.heart} size={28} /><b>Nothing saved yet.</b><span>Tap ♡ on an event or a session and it waits here, by day.</span></div>

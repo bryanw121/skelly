@@ -44,6 +44,9 @@ if (inApp()) {
   addEventListener('pagehide', keep);
 }
 
+// Push notifications (#376, web/push.ts): only inside the app, in its own chunk.
+if (inApp()) import('./push.ts').then(({ initPush }) => initPush()).catch(() => {});
+
 // Over-the-air updates (web/live-update.js): loaded only inside the app, after the page has started.
 if (inApp()) {
   Promise.all([import('@capgo/capacitor-updater'), import('./live-update.js')])

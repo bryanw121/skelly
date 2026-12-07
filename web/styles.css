@@ -1017,3 +1017,4 @@ body.locating .map-locate svg{animation:spin 1s linear infinite}
 .map-fab{position:fixed;z-index:7;bottom:calc(var(--tb) + env(safe-area-inset-bottom,0px) + 16px)}
 html:has(dialog.sheet[open]) .map-fab{display:none}
 @media (min-width:1000px){.map-fab{display:none}}
+
