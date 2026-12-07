@@ -69,16 +69,16 @@ test('in the app, the map\'s files skip CapacitorHttp: tile byte ranges through 
   assert.match(src, /CapacitorWebFetch/);
 });
 
-test('in the app the page does not bounce past its top; on the website it still does (Safari\'s pull-to-refresh) (Dec 6 2026)', async () => {
+test('pulling down refreshes, in the app and on the website (Dec 7 2026)', async () => {
   const fs = await import('node:fs');
-  const app = fs.readFileSync(new URL('../web/native-app.js', import.meta.url), 'utf8');
-  assert.match(app, /if \(inApp\(\)\) \{[\s\S]*?document\.documentElement\.classList\.add\('app'\)/);
   const css = fs.readFileSync(new URL('../web/styles.css', import.meta.url), 'utf8');
-  assert.match(css, /html\.app,html\.app body\{overscroll-behavior-y:none\}/);
-  assert.doesNotMatch(css.replace(/html\.app[^{]*\{overscroll-behavior-y:none\}/g, ''), /(^|[},\s])(html|body)\s*\{[^}]*overscroll-behavior(-y)?:\s*none/, 'the website keeps its bounce');
-  // Dec 7 2026: the CSS alone still let the app bounce; the web view's scroll view must not either.
+  // Nothing turns the page's bounce off: the bounce is what pull-to-refresh pulls.
+  assert.doesNotMatch(css, /(^|[},\s])(html|body|html\.app)[^{]*\{[^}]*overscroll-behavior(-y)?:\s*none/, 'the page keeps its bounce');
   const swift = fs.readFileSync(new URL('../ios/App/App/CapacitorView.swift', import.meta.url), 'utf8');
-  assert.match(swift, /webView\?\.scrollView\.bounces = false/, 'the iOS web view does not rubber-band');
+  assert.doesNotMatch(swift, /bounces = false/, 'the web view must bounce for the refresh control');
+  assert.match(swift, /scrollView\.refreshControl = refresh/);
+  assert.match(swift, /web\.reload\(\)/);
+  assert.match(swift, /endRefreshing\(\)/);
 });
 
 test('the iOS app counts the status bar once: the page pads itself, so the web view does not inset (Dec 7 2026)', async () => {
