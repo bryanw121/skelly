@@ -12,6 +12,7 @@
 import { startPings, track } from './usage.js';
 import { TIME_PRESETS, inWindow, parseWindow, presetOf, toHHMM, windowLabel, windowNote } from './when.js';
 import { createCalSheet, IOS } from './cal-sheet.ts';
+import { createDistance, feltMiles, fmtMiles } from './distance.ts';
 import { SEARCH_TAGS, highlightParts, matchesText, searchTagLabel, sessionText } from './search.js';
 import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups, nextOn, checkedOn } from './events-ui.js';
 import { applyLinkFilters, filtersToSave, keptFilters } from './link-filters.js';
@@ -652,28 +653,10 @@ function axisRow() {
 // are worked out here in the browser from the venues' coordinates (config/regions/<id>/venues.json).
 let here = null; // where the phone is while "Use my location" is on (web/location.ts keeps it current)
 /** Straight-line miles from the viewer to a venue (its own coordinates, else its parent's), or null. */
-function milesTo(venueId) {
-  if (!here || !venueId) return null;
-  const all = schedule?.venues || [];
-  let v = all.find((x) => x.id === venueId) ?? (venueId.startsWith('court:') ? courtById(venueId) : null);
-  if (v && v.lat == null && v.parent) v = all.find((x) => x.id === v.parent);
-  if (v?.lat == null) return null;
-  return milesToCoords(v.lat, v.lng);
-}
-/** Straight-line miles from the viewer to a point (an event's coordinates), or null. */
-function milesToCoords(lat, lng) {
-  if (!here || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
-  const rad = Math.PI / 180, dLat = (lat - here.lat) * rad, dLng = (lng - here.lng) * rad;
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(here.lat * rad) * Math.cos(lat * rad) * Math.sin(dLng / 2) ** 2;
-  return 3958.8 * 2 * Math.asin(Math.sqrt(a));
-}
-/** A map place's distance from the viewer: an event place carries its own coordinates. */
-const placeMiles = (p) => (p.events ? milesToCoords(p.lat, p.lng) : milesTo(p.id));
-// How far a venue "feels" when ordering: its distance, plus a little when every listing there is
-// unconfirmed or couldn't be rechecked, so a sure thing nearby comes before a maybe slightly closer.
-const UNSURE_MILES = 2;
-const feltMiles = (list, mi) => mi + (list.every((x) => ['unverified', 'changed', 'recheck', 'stale'].includes(x.f?.k)) ? UNSURE_MILES : 0);
-const fmtMiles = (mi) => (mi < 0.95 ? '<1 mi' : `${mi < 9.95 ? mi.toFixed(1) : Math.round(mi)} mi`);
+const { milesTo, milesToCoords, placeMiles } = createDistance({
+  here: () => here,
+  venue: (id) => (schedule?.venues || []).find((x) => x.id === id) ?? (id.startsWith('court:') ? courtById(id) : null),
+});
 
 /**
  * Session rows for the glance chart: one row per place (venue + rink), every session there as a
