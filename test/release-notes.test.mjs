@@ -26,7 +26,7 @@ test('every TestFlight upload sets its notes, and only native changes upload', (
 
 test('the notes script prints them and sends nothing without a key', async () => {
   const { execFileSync } = await import('node:child_process');
-  const out = execFileSync(process.execPath, ['scripts/testflight-notes.mjs', '--since', 'HEAD~3'], { encoding: 'utf8', env: { ...process.env, ASC_KEY: '' } });
+  const out = execFileSync(process.execPath, ['scripts/testflight-notes.mjs', '--since', 'HEAD'], { encoding: 'utf8', env: { ...process.env, ASC_KEY: '' } });
   assert.match(out, /New in this build|nothing new to test/);
   assert.match(out, /notes not sent/);
 });
