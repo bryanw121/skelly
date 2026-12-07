@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T02:30:01.374Z",
+ "generatedAt": "2026-12-07T07:28:22.847Z",
  "regions": [
   {
    "id": "austin",
@@ -33,7 +33,7 @@
      "venue": "Austin PickleHaus",
      "city": "Pflugerville",
      "sport": "pickleball",
-     "sessions": 115,
+     "sessions": 122,
      "pinned": true,
      "booking": true,
      "via": [
@@ -42,10 +42,10 @@
      "lead": false
     },
     {
-     "venue": "Austin Pickle Ranch",
+     "venue": "Pickle Pit Stop",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 82,
+     "sessions": 85,
      "pinned": true,
      "booking": true,
      "via": [
@@ -54,7 +54,7 @@
      "lead": false
     },
     {
-     "venue": "Pickle Pit Stop",
+     "venue": "Austin Pickle Ranch",
      "city": "Austin",
      "sport": "pickleball",
      "sessions": 79,
@@ -69,7 +69,7 @@
      "venue": "Eastside Paddle Club",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 70,
+     "sessions": 72,
      "pinned": true,
      "booking": true,
      "via": [
@@ -81,7 +81,7 @@
      "venue": "Chaparral Ice",
      "city": "N. Austin (Northcross)",
      "sport": "ice_skating",
-     "sessions": 33,
+     "sessions": 36,
      "pinned": true,
      "booking": false,
      "via": [
@@ -93,7 +93,7 @@
      "venue": "Ice & Field at The Crossover",
      "city": "Cedar Park",
      "sport": "ice_skating",
-     "sessions": 15,
+     "sessions": 16,
      "pinned": true,
      "booking": false,
      "via": [
@@ -105,7 +105,7 @@
      "venue": "Volleyworld (Georgetown)",
      "city": "Georgetown",
      "sport": "volleyball",
-     "sessions": 14,
+     "sessions": 13,
      "pinned": true,
      "booking": false,
      "via": [
@@ -140,19 +140,6 @@
      "lead": false
     },
     {
-     "venue": "ATX Beach",
-     "city": "North Austin",
-     "sport": "volleyball",
-     "sessions": 5,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "atxbeach",
-      "sweatpals"
-     ],
-     "lead": false
-    },
-    {
      "venue": "Bee Cave on Ice",
      "city": "Bee Cave",
      "sport": "ice_skating",
@@ -165,14 +152,15 @@
      "lead": false
     },
     {
-     "venue": "Gus Garcia Recreation Center",
-     "city": "Austin",
-     "sport": "pickleball",
+     "venue": "ATX Beach",
+     "city": "North Austin",
+     "sport": "volleyball",
      "sessions": 4,
      "pinned": true,
      "booking": false,
      "via": [
-      "austin-city-pickleball"
+      "atxbeach",
+      "sweatpals"
      ],
      "lead": false
     },
@@ -201,26 +189,14 @@
      "lead": false
     },
     {
-     "venue": "The Crossover",
-     "city": "Cedar Park",
-     "sport": "volleyball",
+     "venue": "Gus Garcia Recreation Center",
+     "city": "Austin",
+     "sport": "pickleball",
      "sessions": 3,
      "pinned": true,
      "booking": false,
      "via": [
-      "velocity"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Austin Sports Center - Central",
-     "city": "Austin",
-     "sport": "volleyball",
-     "sessions": 2,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "volleyball-austin"
+      "austin-city-pickleball"
      ],
      "lead": false
     },
@@ -273,6 +249,18 @@
      "lead": false
     },
     {
+     "venue": "The Crossover",
+     "city": "Cedar Park",
+     "sport": "volleyball",
+     "sessions": 2,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "velocity"
+     ],
+     "lead": false
+    },
+    {
      "venue": "Alamo Recreation Center",
      "city": "Austin",
      "sport": "pickleball",
@@ -281,6 +269,18 @@
      "booking": false,
      "via": [
       "austin-city-pickleball"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Austin Sports Center - Central",
+     "city": "Austin",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "volleyball-austin"
      ],
      "lead": false
     },
@@ -429,7 +429,7 @@
    "name": "Houston, TX",
    "rows": [
     {
-     "venue": "Collins Park",
+     "venue": "Katy Sports Center",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 4,
@@ -453,22 +453,10 @@
      "lead": true
     },
     {
-     "venue": "Katy Sports Center",
+     "venue": "Collins Park",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 3,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
-     "venue": "Absolute Volleyball Academy and Absolute Beach",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 2,
      "pinned": true,
      "booking": false,
      "via": [
@@ -501,7 +489,43 @@
      "lead": true
     },
     {
+     "venue": "Absolute Volleyball Academy and Absolute Beach",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
      "venue": "Emancipation Park",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
+     "venue": "Harvest Time Church",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
+     "venue": "Houston Stars",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,
@@ -526,18 +550,6 @@
     },
     {
      "venue": "T4 Court Rentals",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
-     "venue": "Third Coast Volleyball Club",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,
