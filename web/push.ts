@@ -9,6 +9,28 @@
 import { PushNotifications } from '@capacitor/push-notifications';
 import { load } from './saved.js';
 import { openSheet } from './sheets';
+import './push.css';
+
+// The Notifications sheet and the ask card, added by the app only (the website's first load stays small).
+const MARKUP = `<dialog class="sheet" id="pushSheet" aria-labelledby="pushTitle">
+  <div class="sheet-in">
+    <div class="sheet-head"><h2 id="pushTitle">Notifications</h2><button type="button" class="sheet-x" data-close aria-label="Close">✕</button></div>
+    <button type="button" class="go-btn" id="pushOn" hidden>Turn on notifications</button>
+    <div id="pushOpts" class="push-opts" hidden>
+      <div class="push-group"><span class="push-cap">Your saved events</span>
+        <label class="push-row"><span><b>Before it starts</b><select id="pushMinutes" aria-label="How long before"><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="120">2 hours before</option><option value="1440">1 day before</option></select></span><input type="checkbox" id="pushRemind" role="switch"></label>
+        <label class="push-row"><span><b>If it's moved or cancelled</b><small>New time, new place, or called off</small></span><input type="checkbox" id="pushChanges" role="switch"></label>
+      </div>
+    </div>
+    <p class="note" id="pushNote" role="status"></p>
+  </div>
+</dialog>
+<div class="push-ask" id="pushAsk" hidden role="dialog" aria-labelledby="pushAskT">
+  <b id="pushAskT">Remind you before it starts?</b>
+  <span>We'll also tell you if it's moved or cancelled.</span>
+  <div class="push-acts"><button type="button" class="go-btn" id="pushAskYes">Remind me</button><button type="button" class="push-no" id="pushAskNo">Not now</button></div>
+</div>
+`;
 
 import { readState, writeState, shouldAsk, body, tapTarget, MINUTES, type PushState } from './push-rules';
 
@@ -54,6 +76,9 @@ function draw() {
 }
 
 export function initPush() {
+  document.body.insertAdjacentHTML('beforeend', MARKUP);
+  const d = document.getElementById('pushSheet') as HTMLDialogElement;
+  d.addEventListener('click', (e) => { if ((e.target as Element).closest('[data-close]') || e.target === d) d.close(); });
   void PushNotifications.addListener('registration', (t) => { save({ token: t.value }); draw(); void send(); });
   void PushNotifications.addListener('registrationError', () => { draw(); });
   void PushNotifications.addListener('pushNotificationActionPerformed', (a) => {
