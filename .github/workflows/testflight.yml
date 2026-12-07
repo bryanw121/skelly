@@ -8,7 +8,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [ios/**, web/**, capacitor.config.json, package.json, .github/workflows/testflight.yml]
+    # Native changes only (Dec 7 2026). Web code reaches the app over the air (pages.yml), so a
+    # build for every web merge only made TestFlight change every hour with nothing to test. A
+    # native change bumps ios/native-version.json (test/app-build.test.mjs), so it lands here.
+    paths: [ios/**, capacitor.config.json, .github/workflows/testflight.yml, scripts/testflight-notes.mjs, lib/release-notes.js]
 
 concurrency: { group: testflight, cancel-in-progress: false }
 
@@ -39,6 +42,8 @@ jobs:
           xcodebuild -version
           if [ -z "$SDK" ] || [ "$SDK" -lt "$MIN" ]; then echo "::error::iOS SDK $SDK is older than $MIN, which App Store Connect requires (ITMS-90725). Move runs-on to the newer xcode-NN image."; exit 1; fi
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the notes read the commits since the last build
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -78,3 +83,14 @@ jobs:
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" "${AUTH[@]}" | tail -n 40
           rm -f "$KEYFILE"
           echo "Build $BUILD uploaded; it shows in TestFlight after Apple's processing (about 10–30 min)." >> "$GITHUB_STEP_SUMMARY"
+      # "What to Test": what changed since the last uploaded build, in plain words
+      # (lib/release-notes.js; Dec 7 2026, nobody could tell what a new build changed).
+      - name: TestFlight notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASC_KEY: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ vars.ASC_KEY_ID || 'DZ8V52A9HY' }}
+          ASC_ISSUER: ${{ vars.ASC_ISSUER_ID || 'ce18cdb4-44ac-491e-8173-370e39082a97' }}
+        run: |
+          PREV=$(gh api "repos/${{ github.repository }}/actions/workflows/testflight.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
+          node scripts/testflight-notes.mjs --build "${{ github.run_number }}" ${PREV:+--since "$PREV"} --wait 1800 | tee -a "$GITHUB_STEP_SUMMARY"
