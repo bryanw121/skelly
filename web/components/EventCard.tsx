@@ -4,7 +4,8 @@
 import type { ComponentChildren } from 'preact';
 import { mount } from './mount';
 import type { SkellyEvent } from '../types';
-import { eventCta, eventKind, eventPlaceParts, eventSummary, eventTags, eventWhen, isOn, kindLabel, lastChance, tagLabel, avatarPath, igEmbedUrl } from '../events-ui.js';
+import { todayPill } from '../home.js';
+import { eventCta, eventKind, eventPlaceParts, eventSummary, eventTags, eventWhen, kindLabel, lastChance, tagLabel, avatarPath, igEmbedUrl } from '../events-ui.js';
 import { EVENT_ICONS, eventIcon as iconOfJs, eventTopics, highlightParts, searchTagLabel, searchTags } from '../search.js';
 
 const eventIcon = iconOfJs as (ev: unknown, kind?: string | null) => string;
@@ -19,6 +20,7 @@ export type CardContext = {
   fmtMiles: (mi: number) => string;
   fmtTime: (hhmm: string) => string;
   fitNote: (start?: string, end?: string) => string; // how it fits the time picked in When, or ''
+  nowMin: () => number; // minutes since midnight in the region's time zone
   calKey: (ev: SkellyEvent) => string; // registers the event for the Calendar sheet; returns its key
 };
 
@@ -86,7 +88,7 @@ export function Directions({ ev }: { ev: Ev }) {
 /** The card. */
 export function EventCard({ ev, ctx }: { ev: Ev; ctx: CardContext }) {
   const parts = eventPlaceParts(ev) as string[];
-  const on = isOn(ev, ctx.today);
+  const pill = todayPill(ev, ctx.today, ctx.nowMin());
   const mi = ctx.milesTo(ev);
   const w = eventWhen(ev, ctx.today) as { top: string; main: string; range?: boolean; dow?: string };
   const times = eventHours(ev, ctx.fmtTime);
@@ -102,7 +104,7 @@ export function EventCard({ ev, ctx }: { ev: Ev; ctx: CardContext }) {
       </div>
       <div class="body">
         <EventKicker ev={ev} />
-        <div class="t1"><span class="title"><Highlight text={ev.title} query={ctx.query} /></span>{on ? <span class="pill fresh">Happening now</span> : null}</div>
+        <div class="t1"><span class="title"><Highlight text={ev.title} query={ctx.query} /></span>{pill === 'now' ? <span class="pill fresh">Happening now</span> : pill === 'maybe' ? <span class="pill maybe">Maybe today</span> : null}</div>
         {avatarPath(ev) && ev.account ? <div class="ev-by"><span>{ev.sourceId === 'instagram' ? 'by' : 'via'} <b>@{ev.account}</b></span></div> : null}
         {summary ? <div class="ev-what"><Highlight text={summary} query={ctx.query} /></div> : null}
         <div class="venue"><b>{parts[0] ?? ev.venue}</b>{parts.slice(1).map((p) => ` · ${p}`).join('')}{mi != null ? ` · ${ctx.fmtMiles(mi)}` : ''}</div>

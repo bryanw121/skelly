@@ -20,12 +20,14 @@ test('Today is never empty when tomorrow has events, at any hour', () => {
     assert.ok(v.sections.length > 0, `${h}:57 shows something`);
     const showsToday = v.sections[0].key === TODAY;
     assert.equal(v.rolled, !showsToday, `${h}:57 rolls only when today has nothing left`);
-    if (v.rolled) assert.deepEqual(v.sections[0].events.map((e) => e.id).sort(), ['market', 'parade']);
+    if (v.rolled) assert.deepEqual(v.sections[0].events.map((e) => e.id).sort(), ['lights', 'market', 'parade']);
   }
   const late = homeView([EVENING, ...TOMORROW, RUN], { when: 'today', today: TODAY, nowMin: 23 * 60 + 57 });
   assert.equal(late.sections[0].label, 'Tomorrow · Sat, Dec 5');
-  assert.deepEqual(late.rail.events.map((e) => e.id), ['lights'], 'what is on now stays in the tiles, not twice');
+  assert.deepEqual(late.rail.events.map((e) => e.id), [], 'lights lists no hours: never "On now" (Dec 7 2026)');
   assert.equal(countFor([EVENING, ...TOMORROW, RUN], { when: 'today', today: TODAY, nowMin: 23 * 60 + 57 }), 3);
+  const noon = homeView([EVENING, ...TOMORROW, RUN], { when: 'today', today: TODAY, nowMin: 12 * 60 });
+  assert.deepEqual(noon.sections[0].events.map((e) => e.id).sort(), ['evening', 'lights'], 'by day, lights is in Today (Maybe today)');
   const empty = homeView([EVENING], { when: 'today', today: TODAY, nowMin: 23 * 60 });
   assert.deepEqual([empty.sections.length, empty.rolled], [0, false], 'nothing tomorrow either: the empty message as before');
   assert.equal(homeView([...TOMORROW], { when: 'weekend', today: TODAY, nowMin: 23 * 60 }).rolled, false, 'only Today rolls');

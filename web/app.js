@@ -936,7 +936,7 @@ const eventHours = (ev) => hoursOf(ev, fmtT);
 const cardContext = () => ({
   today: NOW.iso, query: activeQuery() || '', dataBase: DATA, linkedId: null,
   milesTo: (ev) => (here && Number.isFinite(ev.lat) && Number.isFinite(ev.lng) ? milesToCoords(ev.lat, ev.lng) : null),
-  fmtMiles, fmtTime: fmtT, fitNote: (start, end) => windowNote(start, end, activeWindow()) || '',
+  fmtMiles, fmtTime: fmtT, fitNote: (start, end) => windowNote(start, end, activeWindow()) || '', nowMin: () => regionNow().minutes,
   calKey: (ev) => { const key = `ev:${ev.id}`; cal.register(key, eventCalItem(ev)); return key; },
 });
 /** The events this region has, or null when it has no feed yet. */

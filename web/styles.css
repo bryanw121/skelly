@@ -73,7 +73,7 @@ h2{font:700 22px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03e
 .chip{border:1px solid var(--line);border-radius:4px;padding:1px 6px;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .chip.surf{border-color:transparent;color:var(--panel);background:var(--c)}
 .pill{white-space:nowrap;font:600 11px var(--mono);padding:2px 7px;border-radius:999px;border:1px solid currentColor}
-.fresh{color:var(--ok)}.aging{color:var(--warn)}.stale{color:var(--bad)}.changed{color:var(--changed)}.recheck{color:var(--warn)}.unverified,.expired{color:var(--dim)}
+.fresh{color:var(--ok)}.maybe{color:var(--warn)}.aging{color:var(--warn)}.stale{color:var(--bad)}.changed{color:var(--changed)}.recheck{color:var(--warn)}.unverified,.expired{color:var(--dim)}
 .pill.canceled{color:var(--bad);text-decoration:line-through}
 .note{font-size:12.5px;color:var(--muted);max-width:62ch}
 .src{font-size:12px;color:var(--accent);text-decoration:none}
@@ -794,6 +794,7 @@ dialog.ev-sheet .sheet-in::before{display:none}
 .es-sub{color:var(--muted)}
 .es-cost{flex:none;width:20px;text-align:center;font-weight:700;color:var(--accent)}
 .es-now{flex:none;font-size:12px;font-weight:700;color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--panel));border-radius:10px;padding:3px 8px}
+.es-now.maybe{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--panel))} /* hours not listed: never "On now" */
 .es-what{margin:0;font-size:15px;line-height:1.5;color:color-mix(in srgb,var(--ink) 82%,var(--panel))}
 .es-go{min-height:52px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font:800 20px var(--display);letter-spacing:.03em;text-transform:uppercase;text-decoration:none}
 .es-go:hover{filter:brightness(1.08)}

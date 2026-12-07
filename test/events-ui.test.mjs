@@ -106,10 +106,10 @@ const feed = [
   ev({ title: 'New Year', startDate: '2027-01-02' }),
 ];
 
-test('eventGroups: On now (ending soonest first), This week, Next week, then months; past events dropped', () => {
+test('eventGroups: Today (ending soonest first), This week, Next week, then months; past events dropped', () => {
   const g = eventGroups(feed, TODAY);
   assert.deepEqual(g.map((x) => [x.key, x.label, x.events.map((e) => e.title)]), [
-    ['now', 'On now', ['Creek Show', 'Flower Shop']],
+    ['now', 'Today', ['Creek Show', 'Flower Shop']],
     ['weekend', 'This week', ['Christmas Affair', 'Witches Market']],
     ['next', 'Next week', ['Vista Market']],
     ['2026-12', 'December', ['German Market']],
@@ -155,7 +155,7 @@ test('placeGroups: the map\'s places sit under the list\'s headings, by the even
     { id: 'd', title: 'December show', venue: 'D Club', startDate: '2026-12-05', lat: 30.3, lng: -97.3 },
   ];
   const groups = placeGroups(eventPlaces(feed, today), today);
-  assert.deepEqual(groups.map((g) => [g.label, g.places.map((p) => p.title)]), [['On now', ['On now fair']], ['This week', ['Saturday market']], ['December', ['December show']]]);
+  assert.deepEqual(groups.map((g) => [g.label, g.places.map((p) => p.title)]), [['Today', ['On now fair']], ['This week', ['Saturday market']], ['December', ['December show']]]);
   assert.match(groups[0].sub, /^1 place · /);
   assert.equal(groups.flatMap((g) => g.places).length, 3, 'each place once, under its soonest event');
 });

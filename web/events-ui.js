@@ -183,7 +183,7 @@ export function eventGroups(events, today) {
   const on = live.filter((e) => isOn(e, today)).sort((a, b) => lastDay(a).localeCompare(lastDay(b)) || a.title.localeCompare(b.title));
   const later = sortEvents(live.filter((e) => !isOn(e, today)));
   const groups = [];
-  if (on.length) groups.push({ key: 'now', label: 'On now', sub: `${on.length} event${on.length === 1 ? '' : 's'} · ending soonest first`, events: on });
+  if (on.length) groups.push({ key: 'now', label: 'Today', sub: `${on.length} event${on.length === 1 ? '' : 's'} · ending soonest first`, events: on });
   const at = (e) => nextOn(e, today) ?? e.startDate; // a listed-days event sits under its next day
   const weekend = later.filter((e) => at(e) <= sun);
   const wkFrom = today > fri ? today : fri;
