@@ -37,6 +37,9 @@
     "api/where.js": {
       "maxDuration": 5,
       "includeFiles": "config/regions/**"
+    },
+    "api/push.js": {
+      "maxDuration": 10
     }
   },
   "headers": [
