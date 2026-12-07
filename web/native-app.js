@@ -23,9 +23,8 @@ export function directFetch(input, loc = globalThis.location) {
   return /(^|\.)github\.io$/.test(u.hostname) && /\/maps\//.test(u.pathname);
 }
 if (inApp()) {
-  // The app's page doesn't bounce past its top: dragging down pulled the header away from the status
-  // bar and showed an empty band above it (Dec 6 2026, Bryan). Only in the app: on the website the
-  // bounce is Safari's pull-to-refresh (styles.css, html.app).
+  // html.app marks the iOS app. Pulling down there refreshes (a native refresh control,
+  // ios/App/App/CapacitorView.swift), like Safari's pull-to-refresh on the website.
   document.documentElement.classList.add('app');
   const f = globalThis.fetch.bind(globalThis);
   const web = globalThis.CapacitorWebFetch?.bind(globalThis); // the web view's fetch, kept by Capacitor when it patches fetch
