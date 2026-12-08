@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-08T18:20:02.754Z",
+  "generatedAt": "2026-12-08T20:27:08.132Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -109,7 +109,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
-        "capacity": 48
+        "capacity": 60
       },
       "venue_id": "src-houston-stars",
       "status": "scheduled",
@@ -348,7 +348,7 @@
       "city": "Houston",
       "level": "All levels",
       "price": "$12",
-      "starts_at": "2026-12-12T03:00:00.000Z",
+      "starts_at": "2026-12-12T04:00:00.000Z",
       "ends_at": "2026-12-12T06:00:00.000Z",
       "signup_url": "https://reclub.co/m/HLESS5",
       "signup_label": "Sign up on Reclub",
@@ -361,8 +361,8 @@
         "capacity": 21
       },
       "venue_id": "src-t4-court-rentals",
-      "status": "scheduled",
-      "previous_starts_at": null
+      "status": "rescheduled",
+      "previous_starts_at": "2026-12-12T03:00:00.000Z"
     },
     {
       "id": "reclub-IPYZVH",

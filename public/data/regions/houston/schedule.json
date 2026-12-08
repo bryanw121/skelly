@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T18:20:02.754Z",
+  "generatedAt": "2026-12-08T20:27:08.132Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -79,7 +79,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-08T18:13:59.569Z",
+      "checkedAt": "2026-12-08T20:20:57.607Z",
       "count": 22
     },
     {
@@ -108,7 +108,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-08T18:14:04.166Z",
+      "checkedAt": "2026-12-08T20:21:02.341Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -129,7 +129,7 @@
       "level": "All levels",
       "price": "$7",
       "note": "Hosted by Houston Stars (Adults), every Tuesday.",
-      "capacity": 48,
+      "capacity": 60,
       "signup": {
         "url": "https://reclub.co/m/XFGU0E",
         "label": "Sign up on Reclub"
@@ -551,7 +551,7 @@
     {
       "id": "reclub-HLESS5",
       "date": "2026-12-11",
-      "start": "21:00",
+      "start": "22:00",
       "end": "24:00",
       "title": "Friday Night Volleyball",
       "venue": "T4 Court Rentals",
@@ -573,7 +573,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-08",
       "venueId": "src-t4-court-rentals",
-      "status": "scheduled"
+      "status": "rescheduled",
+      "previousStart": "2026-12-11 21:00"
     },
     {
       "id": "reclub-LWJRX3",

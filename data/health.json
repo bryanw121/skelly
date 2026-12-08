@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        231,
         236,
         247,
         247,
@@ -11,13 +10,14 @@
         223,
         218,
         236,
-        233
+        233,
+        235
       ],
-      "sessions": 233,
+      "sessions": 235,
       "coverage": {
         "end": 1,
         "price": 1,
-        "level": 0.67,
+        "level": 0.66,
         "venue": 1,
         "city": 1,
         "surface": 1,
@@ -29,7 +29,6 @@
     },
     "austin-picklehaus": {
       "counts": [
-        115,
         122,
         122,
         121,
@@ -37,6 +36,7 @@
         122,
         122,
         121,
+        120,
         120,
         120
       ],
@@ -72,7 +72,6 @@
     },
     "volleyworld": {
       "counts": [
-        22,
         21,
         21,
         21,
@@ -81,9 +80,10 @@
         21,
         22,
         22,
-        22
+        22,
+        23
       ],
-      "sessions": 22,
+      "sessions": 23,
       "coverage": {
         "end": 1,
         "price": 0,
@@ -254,6 +254,7 @@
         "feeCurrency",
         "feeType",
         "flags",
+        "flags.GROUP_PROMOTED",
         "gender",
         "groupReference",
         "groups[]",
@@ -347,11 +348,11 @@
     },
     "sweatpals": {
       "counts": [
+        2,
+        2,
+        2,
+        2,
         3,
-        2,
-        2,
-        2,
-        2,
         3,
         3,
         3,
@@ -666,7 +667,7 @@
         "spotsLeft": 0,
         "signup": 1
       },
-      "failStreak": 8
+      "failStreak": 9
     },
     "austin-meetup": {
       "counts": [
@@ -724,7 +725,7 @@
     },
     "chaparral-ice": {
       "counts": [
-        33,
+        36,
         36,
         36,
         36,
@@ -791,13 +792,13 @@
     },
     "ice-and-field": {
       "counts": [
-        15,
         16,
         16,
         16,
         16,
         16,
         16,
+        17,
         17,
         17,
         17
@@ -891,7 +892,7 @@
       "contentHash": "9c5b633e32c4c461"
     },
     "georgetown-pickleball": {
-      "failStreak": 763
+      "failStreak": 764
     },
     "dallas-reclub": {
       "counts": [
@@ -1041,11 +1042,11 @@
         22,
         22,
         22,
-        22,
         21,
         26,
         26,
         23,
+        22,
         22,
         22
       ],
@@ -1102,6 +1103,7 @@
         "participants[]",
         "participants[].createdAt",
         "participants[].externalReference",
+        "participants[].externalReference.age",
         "participants[].externalReference.level",
         "participants[].externalReference.name",
         "participants[].id",
