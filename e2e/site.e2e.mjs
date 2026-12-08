@@ -1903,6 +1903,89 @@ test('site: on a phone the place sheet sits at the bottom of the screen and the 
   assert.deepEqual(pageErrors, []);
 });
 
+// Every control a person uses, screen by screen (Dec 8: Expand map had been gone from the phone's map for ten
+// days and no test noticed; "These are things that need to be caught in testing"). Each one must be on
+// screen, not covered by anything else, and big enough to tap. Taking a control away means taking it out of
+// this list in the same PR: a decision someone made, never a side effect.
+const CONTROLS = {
+  phone: {
+    'Events list': ['/?view=events&when=all', { Sections: '#tabBar', City: '#placeBtn', Search: '#searchBtn', 'Pick a day': '#eventsPanel [aria-label="When"] .hm-daypick', Filters: '#eventsPanel [aria-label="When"] .hm-filt', Map: '#mapFab button' }],
+    'Events map': ['/?view=events&when=all&layout=map', { Sections: '#tabBar', City: '#placeBtn', Search: '#searchBtn', 'Pick a day': '#mapWhen .hm-daypick', Filters: '#mapWhen .hm-filt', 'Events / sport switch': '.map-switch', Zoom: '.maplibregl-ctrl-zoom-in', 'My location': '.map-locate', 'Expand map': '#mapSize', List: '.map-list' }],
+    'Open play list': ['/?view=openplay', { Sections: '#tabBar', City: '#placeBtn', Search: '#searchBtn', Sport: '#sportsOpts button', 'Open play / Court bookings / Leagues': '#calendarModes', 'Pick a day': '#spWhen .hm-daypick', Filters: '#spWhen .hm-filt', Map: '#mapFab button' }],
+    'Open play map': ['/?view=openplay&layout=map', { Sections: '#tabBar', City: '#placeBtn', Search: '#searchBtn', 'Open play / Court bookings / Leagues': '#calendarModes', 'Pick a day': '#spWhen .hm-daypick', Filters: '#spWhen .hm-filt', 'Events / sport switch': '.map-switch', Zoom: '.maplibregl-ctrl-zoom-in', 'My location': '.map-locate', 'Expand map': '#mapSize', List: '.map-list' }],
+    'Court bookings map': ['/?view=booking&layout=map', { Sections: '#tabBar', 'Open play / Court bookings / Leagues': '#calendarModes', 'Pick a day': '#spWhen .hm-daypick', 'Events / sport switch': '.map-switch', 'My location': '.map-locate', 'Expand map': '#mapSize', List: '.map-list' }],
+    Saved: ['/?view=saved', { Sections: '#tabBar', City: '#placeBtn', Search: '#searchBtn' }],
+  },
+  computer: {
+    'Events list': ['/?view=events&when=all', { Sections: '#topNav', City: '#placeBtn', Search: '#searchBtn', 'Pick a day': '#eventsPanel [aria-label="When"] .hm-daypick', Filters: '#eventsPanel [aria-label="When"] .hm-filt', 'Map beside the list': '#map', 'My location': '.map-locate' }],
+    'Open play list': ['/?view=openplay', { Sections: '#topNav', City: '#placeBtn', Search: '#searchBtn', Sport: '#sportsOpts button', 'Open play / Court bookings / Leagues': '#calendarModes', 'Pick a day': '#spWhen .hm-daypick', Filters: '#spWhen .hm-filt', 'Map beside the list': '#map', 'My location': '.map-locate' }],
+  },
+};
+
+test('site: every control on every screen is there, uncovered and tappable, on a phone and a computer (Dec 8)', async () => {
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS, url: '/?view=events&when=all', waitFor: EV_WAIT, touch: true });
+  const sizes = { phone: { width: 390, height: 844 }, computer: { width: 1280, height: 800 } };
+  const missing = [];
+  for (const [device, screens] of Object.entries(CONTROLS)) {
+    await page.setViewportSize(sizes[device]);
+    for (const [screen, [url, controls]] of Object.entries(screens)) {
+      await page.goto(new URL(url, page.url()).href);
+      await page.locator('header').waitFor();
+      for (const sel of Object.values(controls)) await page.locator(sel).first().waitFor({ state: 'visible', timeout: 4000 }).catch(() => {});
+      await page.waitForTimeout(300);
+      const found = await page.evaluate((controls) => Object.entries(controls).map(([name, sel]) => {
+        const e = document.querySelector(sel);
+        if (!e) return `${name}: not on the page`;
+        const r = e.getBoundingClientRect();
+        if (!r.width || !r.height || getComputedStyle(e).visibility === 'hidden') return `${name}: hidden`;
+        if (r.bottom <= 0 || r.top >= innerHeight || r.right <= 0 || r.left >= innerWidth) return `${name}: off screen`;
+        const x = Math.min(Math.max(r.left + r.width / 2, 1), innerWidth - 1), y = Math.min(Math.max(r.top + Math.min(r.height / 2, 20), 1), innerHeight - 1);
+        const at = document.elementFromPoint(x, y);
+        if (at && !e.contains(at) && !at.contains(e)) return `${name}: covered by ${at.id ? '#' + at.id : at.className || at.tagName}`;
+        return null;
+      }).filter(Boolean), controls);
+      for (const f of found) missing.push(`${device} · ${screen} · ${f}`);
+    }
+  }
+  assert.deepEqual(missing, [], 'a control went missing; if that was meant, take it out of CONTROLS in the same PR');
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: on a phone the map can go full screen and back, and no map control covers another (Dec 8)', async () => {
+  // Dec 8: Expand map had been hidden on the Map tab since Nov 28 (#250), so the map couldn't fill the
+  // screen. On every section's map, normal and full screen: Expand/Collapse is there and 44px, and none
+  // of the map's buttons (switch, zoom, 📍, size, List) overlaps another.
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS, url: '/?view=events&when=all', waitFor: EV_WAIT, touch: true });
+  await page.setViewportSize({ width: 320, height: 640 });
+  const overlaps = () => page.evaluate(() => {
+    const box = (e) => e.getBoundingClientRect();
+    const els = [...document.querySelectorAll('.map-box .map-switch, .map-box .maplibregl-ctrl-group, .map-box .map-locate, #mapSize, .map-box .map-list')].filter((e) => e.offsetParent || getComputedStyle(e).position === 'fixed').map((e) => [e.id || e.className.split(' ')[0], box(e)]);
+    const hits = [];
+    for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) {
+      const [a, A] = els[i], [b, B] = els[j];
+      if (A.width && B.width && A.left < B.right - 1 && B.left < A.right - 1 && A.top < B.bottom - 1 && B.top < A.bottom - 1) hits.push(`${a} × ${b}`);
+    }
+    return hits;
+  });
+  for (const url of ['/?view=events&layout=map', '/?view=openplay&layout=map']) {
+    await page.goto(new URL(url, page.url()).href);
+    const size = page.locator('#mapSize');
+    await size.waitFor();
+    assert.equal(await size.getAttribute('aria-label'), 'Expand map', url);
+    assert.ok((await size.boundingBox()).height >= 44, `${url}: 44px`);
+    assert.deepEqual(await overlaps(), [], `${url}: nothing overlaps`);
+    await size.click();
+    assert.equal(await page.evaluate(() => document.body.classList.contains('map-big')), true, `${url}: full screen`);
+    const m = await page.locator('#map').boundingBox();
+    assert.ok(m.height >= 630 && m.width >= 318, `${url}: the map fills the screen (${Math.round(m.width)}×${Math.round(m.height)})`);
+    assert.equal(await size.getAttribute('aria-label'), 'Collapse map');
+    assert.deepEqual(await overlaps(), [], `${url} full screen: nothing overlaps`);
+    await size.click();
+    assert.equal(await page.evaluate(() => document.body.classList.contains('map-big')), false, `${url}: back`);
+  }
+  assert.deepEqual(pageErrors, []);
+});
+
 test('site: a map link keeps ?layout=map in the address while the map list loads, so a reload or share opens the map (Dec 7)', async () => {
   // Dec 7: the page rewrote its address before maps.json arrived and dropped layout=map, so reloading,
   // sharing or the phone reopening the tab showed the list. Every way into the map: Events and Sports links.
@@ -2174,7 +2257,7 @@ test('site: on a phone the Map tab is the map down to the sections bar, its plac
   const m = await page.evaluate(() => { const r = document.getElementById('map').getBoundingClientRect(); return { top: r.top, h: r.height }; });
   assert.ok(m.h >= 360, `the map gets most of the screen (${m.h}px)`);
   assert.ok(m.top < 160, `right under the header and its Pick a day row (${Math.round(m.top)}px)`);
-  assert.equal(await page.locator('#mapSize').isVisible(), false, 'no Expand map: it is already the screen');
+  assert.equal(await page.locator('#mapSize').isVisible(), true, 'Expand map is there: the header and day/filters take room (Dec 8)');
   assert.ok((await page.locator('#mapPanel .place-group .hm-day, #mapPanel .place-group .ev-day').count()) >= 1);
   assert.equal(await page.locator('#mapPanel .place-group .place-row').count(), await page.locator('#mapPanel .place-row').count(), 'every place is under a heading');
   assert.deepEqual(pageErrors, []);

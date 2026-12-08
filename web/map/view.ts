@@ -260,7 +260,8 @@ export function createMap(ctx: MapContext, pagesBase: string) {
 
   function drawSize() {
     const b = $('mapSize');
-    b.innerHTML = big ? '<span aria-hidden="true">⤡</span> Collapse map' : '<span aria-hidden="true">⤢</span> Expand map';
+    b.innerHTML = big ? '<span aria-hidden="true">⤡</span><span class="map-size-l">Collapse map</span>' : '<span aria-hidden="true">⤢</span><span class="map-size-l">Expand map</span>';
+    b.setAttribute('aria-label', big ? 'Collapse map' : 'Expand map');
     b.setAttribute('aria-pressed', String(big));
   }
   // Phones: the map opens on the top half of the screen with its places under it; one button makes

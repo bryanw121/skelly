@@ -32,6 +32,7 @@ Skelly will cover many cities. A new city is configuration and data, never code 
 - Coverage of `lib/`, `api/` and `scripts/` only goes up (`test/coverage-floor.json`, checked by `npm run coverage` in CI).
 
 ## UI changes (#259)
+- Every control people use is listed per screen, phone and computer, in `CONTROLS` in `e2e/site.e2e.mjs`; the test fails if one is missing, covered or off screen. A new control goes in that list in its PR; removing one means removing it from the list on purpose (Dec 8: Expand map vanished from the phone map for ten days unnoticed).
 - Review every UI pull request against `docs/ui-checklist.md`, with the phone and computer screenshots the **UI screenshots** job attaches (light and dark, real data).
 - After a UI merge, check the live site on a phone before calling it done.
 

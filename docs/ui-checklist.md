@@ -32,3 +32,4 @@ Each line names the automatic check that already guards it, where there is one.
 
 ## Dark mode
 - [ ] Readable in dark: map bubbles, chips, pills, sheets, the bottom bar, the tip. *(shots: `*-dark.png`)*
+- [ ] Every control on the screen is in `CONTROLS` (e2e): added if new, removed only on purpose. *(e2e: every control on every screen)*

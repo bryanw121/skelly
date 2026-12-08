@@ -865,7 +865,13 @@ dialog.ev-sheet .sheet-in::before{display:none}
 .map-switch button{min-height:40px;padding:0 16px;border:0;border-radius:20px;background:none;color:var(--ink);font:600 14px var(--body);cursor:pointer;white-space:nowrap}
 .map-switch button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 body.layout-map .map-switch-host:not(:empty)~.map-near{top:66px}
-body.layout-map .map-size{display:none!important}
+/* Expand map stays on the Map tab (hidden there Nov 28 by #250, Dec 8: put back): the day/filters row and the
+   header take room, and a full-screen map is one tap. */
+@media (max-width:699px){
+  /* A square button under 📍 (where maps put full screen), clear of the List button and the switch. */
+  body.layout-map .map-size,body.layout-map.map-big .map-size{left:auto;right:10px;top:148px;bottom:auto;width:44px;height:44px;padding:0;justify-content:center;border-radius:10px;font-size:20px;background:var(--panel);color:var(--ink);border-color:var(--line)}
+  body.layout-map .map-size .map-size-l{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
 @media (max-width:999px){
   body.layout-map #mapCard{margin:0 -16px;padding:0;border:0;border-radius:0;background:none}
   body.layout-map #mapCard .dayhead{display:none}
