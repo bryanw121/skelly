@@ -34,6 +34,7 @@ on:
 permissions:
   contents: write
   issues: write
+  pull-requests: write # a moved schedule's new address is proposed as a pull request (lib/moved.js)
   actions: write # start the site deploy after each refresh
 
 jobs:
@@ -132,6 +133,14 @@ jobs:
       - name: Check for sources that went quiet
         continue-on-error: true
         run: node scripts/check-quiet.mjs
+      # A source that failed with a "gone" kind of answer while it still had sessions coming up:
+      # did its schedule move to a new address? (lib/moved.js) Reads the source's own sign-up page,
+      # checks a new address lists the same sessions, and leaves the config change for the step
+      # after the commit to propose. At most once a day per source, 40 requests a run.
+      - name: Look for sources whose schedule moved
+        continue-on-error: true
+        timeout-minutes: 4
+        run: node scripts/find-moved.mjs
       # To the data branch, never main: a push to main is a Vercel deployment.
       - name: Commit updated data
         run: |
@@ -179,6 +188,43 @@ jobs:
             elif [ -n "$open" ]; then
               gh issue close "$open" --comment "Every source in $key scraped successfully on $(date -u +'%F %H:%MZ')."
             fi
+          done
+      # Each moved source: a pull request with the new address (never merged by itself) and an issue
+      # assigned to the owner, so GitHub's app pings his phone; a flag without a fix is the issue alone.
+      - name: Propose new addresses for moved sources
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s moved-report.json ] || exit 0
+          git config user.name "volley-atx-bot"
+          git config user.email "volley-atx-bot@users.noreply.github.com"
+          for id in $(jq -r '.[].id' moved-report.json); do
+            row=$(jq -c --arg id "$id" '.[] | select(.id == $id)' moved-report.json)
+            name=$(jq -r '.name' <<<"$row")
+            node -e 'const r=JSON.parse(process.argv[1]);process.stdout.write(r.body)' "$row" > "$RUNNER_TEMP/moved-body.md"
+            pr=""
+            if [ "$(jq -r '.hasFix' <<<"$row")" = "true" ] && [ -f "moved-fixes/$id.json" ]; then
+              branch="moved/$id"
+              if ! git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+                file=$(jq -r '.file' "moved-fixes/$id.json")
+                # In a worktree of main, so this run's data files never ride along.
+                wt="$(mktemp -d)/fix"
+                git fetch -q origin main && git worktree add -q -B "$branch" "$wt" origin/main
+                jq -r '.text' "moved-fixes/$id.json" > "$wt/$file"
+                jq empty "$wt/$file"
+                (cd "$wt" && git add "$file" && git commit -q -m "New address for $name (its schedule moved)" && git push -q origin "$branch")
+                git worktree remove --force "$wt"
+                pr=$(gh pr create --base main --head "$branch" --title "New address for $name" --body-file "$RUNNER_TEMP/moved-body.md" --assignee "$GITHUB_REPOSITORY_OWNER" || true)
+              fi
+            fi
+            title="Source moved: $id"
+            body="$RUNNER_TEMP/moved-body.md"
+            [ -n "$pr" ] && printf '\nA fix is waiting: %s\n' "$pr" >> "$body"
+            open=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+            if [ -n "$open" ]; then gh issue comment "$open" --body-file "$body"
+            else gh issue create --title "$title" --body-file "$body" --assignee "$GITHUB_REPOSITORY_OWNER"; fi
           done
       - name: Open an issue if a source changed what it sends
         id: changes

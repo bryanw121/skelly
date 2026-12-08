@@ -66,3 +66,18 @@ Every reader is a **unit** (`lib/canary-units.js`): `schedule:<source>`, `progra
   longer records"), commented on each week it still fails and closed when it records again; its
   last good recording stays, and units in `CANT_RECORD` (`lib/canary-units.js`) get none. Paused sources keep their last recording; browser
   sources (atxbeach) are recorded as HAR files in a later step.
+- A schedule unit that fails to record is also asked "did its schedule move?" (`lib/moved.js`, inside
+  the same run budget): its issue says whether a new address on the source's sign-up page lists the
+  same sessions as its last good recording.
+
+## A schedule that moved to a new address
+After each scrape, `scripts/find-moved.mjs` (`lib/moved-job.js`) looks at sources that failed with a
+"gone" kind of answer (404, 410, sent to another site or a front page) while their last good read
+still has sessions coming up; an empty but well-formed answer (cancellations) and outages (5xx,
+timeouts) are never suspects. It reads the source's own sign-up page (`site` in its config, robots.txt
+obeyed), tries at most four links that could be the new address (`candidates`), and accepts one only
+if at least `MATCH_SHARE` (60%) of what it lists, and at least `MIN_MATCHES`, are the last good read's
+sessions (same venue, date and start). One match: a pull request changing only that source's address
+in its region's `sources.json`, assigned to the owner, plus a "Source moved: <id>" issue. None, or
+two: the issue alone. Once a day per source, 40 requests a run. Tests replay `test/cassettes/moved/*`
+(a renamed group, two candidates, someone else's schedule, cancellations, a redirect home).

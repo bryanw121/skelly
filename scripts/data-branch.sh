@@ -15,6 +15,7 @@ data_files() {
     | { grep -v '/courts\.json$' || true; } | sort -u
   echo data/watch.json
   echo data/health.json
+  echo data/moved.json
 }
 # Vercel reads vercel.json from the commit it is about to build, so the data branch carries
 # main's copy: its git.deploymentEnabled turns the data branch off. Pushed, never pulled.

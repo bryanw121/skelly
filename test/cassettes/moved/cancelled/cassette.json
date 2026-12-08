@@ -1,0 +1,15 @@
+{
+ "recordedAt": "2026-12-05T18:57:47.726Z",
+ "meta": {
+  "note": "Every session was cancelled: the feed still answers, with an empty calendar. Not a move."
+ },
+ "requests": [
+  {
+   "method": "GET",
+   "url": "https://www.meetup.com/north-austin-pickleball-community-at-pickleland/events/ical/",
+   "status": 200,
+   "contentType": "text/calendar",
+   "body": "0-empty.ics"
+  }
+ ]
+}

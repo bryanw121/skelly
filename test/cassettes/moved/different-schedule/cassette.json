@@ -1,0 +1,36 @@
+{
+ "recordedAt": "2026-12-05T18:57:47.726Z",
+ "meta": {
+  "note": "The club page links a group whose feed is someone else's schedule (the recorded dallas-meetup feed): not the same sessions."
+ },
+ "requests": [
+  {
+   "method": "GET",
+   "url": "https://www.meetup.com/north-austin-pickleball-community-at-pickleland/events/ical/",
+   "status": 404,
+   "contentType": "text/html",
+   "body": "0-old.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://pickleland-club.example/robots.txt",
+   "status": 200,
+   "contentType": "text/plain",
+   "body": "1-robots.txt"
+  },
+  {
+   "method": "GET",
+   "url": "https://pickleland-club.example/open-play",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "2-site.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.meetup.com/pickleland-open-play/events/ical/",
+   "status": 200,
+   "contentType": "text/calendar",
+   "body": "3-new.ics"
+  }
+ ]
+}
