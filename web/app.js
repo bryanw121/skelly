@@ -357,7 +357,7 @@ function syncUrl() {
   if (state.section === 'events' && state.evTopic) u.searchParams.set('topic', state.evTopic); else u.searchParams.delete('topic');
   const win = activeWindow();
   if (win) { u.searchParams.set('from', toHHMM(win.from)); u.searchParams.set('to', toHHMM(win.to)); } else { u.searchParams.delete('from'); u.searchParams.delete('to'); }
-  if (state.layout === 'map' && mapReady()) u.searchParams.set('layout', 'map'); else u.searchParams.delete('layout');
+  if (state.layout === 'map' && (mapReady() || !maps)) u.searchParams.set('layout', 'map'); else u.searchParams.delete('layout'); // !maps: maps.json not in yet; keep a link's map (Dec 7)
   // The place open on the map (until the map's data has loaded, a link's own ?place= stays).
   const place = state.layout === 'map' ? (mapPick ?? urlPlace) : null;
   if (place) u.searchParams.set('place', place); else u.searchParams.delete('place');
@@ -1470,7 +1470,7 @@ const eventsData = createEventsData({ base: DATA, getJson, loaded: (d, e) => { e
 // file, or the live API when running locally. Without an index (data published before regions
 // existed) the combined data/schedule.json is the one region.
 try { index = await getJson(`${DATA}index.json`); } catch { index = null; }
-try { maps = await getJson(`${MAPS}maps.json`); } catch { maps = null; }
+try { maps = await getJson(`${MAPS}maps.json`); } catch { maps = { maps: [] }; } // failed: no maps (null means still loading, line 360)
 const knewRegion = !!state.region; // a saved or linked city
 if (index?.regions?.length) await chooseRegion(state.region);
 else {

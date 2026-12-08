@@ -1903,6 +1903,24 @@ test('site: on a phone the place sheet sits at the bottom of the screen and the 
   assert.deepEqual(pageErrors, []);
 });
 
+test('site: a map link keeps ?layout=map in the address while the map list loads, so a reload or share opens the map (Dec 7)', async () => {
+  // Dec 7: the page rewrote its address before maps.json arrived and dropped layout=map, so reloading,
+  // sharing or the phone reopening the tab showed the list. Every way into the map: Events and Sports links.
+  for (const url of ['/?view=events&layout=map', '/?view=openplay&layout=map']) {
+    let release; const held = new Promise((r) => { release = r; });
+    await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS, url, waitFor: 'header', touch: true,
+      setup: (p) => p.route('**/maps/maps.json', async (r) => { await held; await r.fallback(); }) });
+    await page.waitForTimeout(800); // the page draws and writes its address with maps.json still on its way
+    assert.equal(new URL(page.url()).searchParams.get('layout'), 'map', `${url}: the address still says map while maps.json loads`);
+    release();
+    await page.locator('#map').waitFor();
+    await page.reload();
+    await page.locator('#map').waitFor();
+    assert.equal(await page.evaluate(() => document.body.classList.contains('layout-map')), true, `${url}: a reload opens the map`);
+  }
+  assert.deepEqual(pageErrors, []);
+});
+
 test('site: on a phone the map keeps Pick a day and Filters at the top, as the list does (Dec 7)', async () => {
   // Dec 7: opening the map folded Sports' day and filters into a "Change" line and the Events map had
   // none at all. Every section's map: the day and filters show above the map, and they work there.
