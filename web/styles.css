@@ -1022,3 +1022,15 @@ body.locating .map-locate svg{animation:spin 1s linear infinite}
 html:has(dialog.sheet[open]) .map-fab{display:none}
 @media (min-width:1000px){.map-fab{display:none}}
 
+
+/* The map keeps the day and filters at the top, as the list does (Dec 7): Events draws them over the map
+   (#mapWhen), Sports keeps its tabs and day/filters open in the header. Only an enlarged map hides them. */
+.map-when{display:none}
+body.layout-map[data-section="events"]:not(.map-big) .map-when:not(:empty){display:block;padding:10px 0}
+.map-when .hm-chips{margin:0;padding:0}
+@media (max-width:699px){
+  body.layout-map[data-section="events"]:not(.map-big) .map-when:not(:empty){padding:10px 16px}
+  body.layout-map[data-section="events"]:not(.map-big) .map{height:calc(100dvh - var(--hdr,72px) - var(--tb) - env(safe-area-inset-bottom,0px) - 180px)}
+  body.layout-map:not(.map-big):not(.filters-open) header #filters{max-height:260px;opacity:1;overflow:visible;visibility:visible;pointer-events:auto}
+  body.layout-map:not(.map-big) .filters-summary{display:none!important}
+}

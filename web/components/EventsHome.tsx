@@ -142,6 +142,24 @@ export function DayChip({ label, onClick, clear, clearAttr }: { label: string; o
   );
 }
 
+type ListProps = Extract<HomeProps, { status: 'list' }>;
+
+/** Pick a day and Filters: at the top of the Events list, and at the top of the Events map, so the
+ *  day and filters are where you left them whichever way you look (Dec 7). */
+export function WhenChips({ p, id }: { p: Pick<ListProps, 'when' | 'whenLabel' | 'filtersOn' | 'act'>; id?: string }) {
+  return (
+    <div class="hm-chips" role="group" aria-label="When">
+      <DayChip label={p.when === 'today' ? '' : p.whenLabel} onClick={(e) => p.act.pickDay(e.currentTarget)} clear={() => p.act.when('today')} />
+      <button type="button" class={`hm-chip hm-filt${p.filtersOn ? ' on' : ''}`} aria-haspopup="dialog" id={id} onClick={(e) => p.act.filters(e.currentTarget)}>
+        <Icon d={ICON.filters} size={16} sw={2.2} /><span class="hm-filt-l">Filters</span>{p.filtersOn ? <span class="hm-n">{p.filtersOn}</span> : null}
+      </button>
+    </div>
+  );
+}
+
+/** The Events map's copy of the list's Pick a day and Filters (nothing while the list is loading). */
+export const drawMapWhen = (el: HTMLElement, p: ListProps | null) => mount(p ? <WhenChips p={p} /> : null, el);
+
 export function EventsHome(p: HomeProps) {
   if (p.status === 'loading') return <p class="loading">Loading events…</p>;
   if (p.status === 'error') return <div class="error">Couldn't load events: {p.message}</div>;
@@ -165,12 +183,7 @@ export function EventsHome(p: HomeProps) {
           <Rail label={p.near ? 'On now near you' : 'On now'}>{p.rail.map((ev) => <Tile key={ev.id} ev={ev} p={p} />)}</Rail>
         </section>
       ) : null}
-      <div class="hm-chips" role="group" aria-label="When">
-        <DayChip label={p.when === 'today' ? '' : p.whenLabel} onClick={(e) => p.act.pickDay(e.currentTarget)} clear={() => p.act.when('today')} />
-        <button type="button" class={`hm-chip hm-filt${p.filtersOn ? ' on' : ''}`} aria-haspopup="dialog" id="filtersBtn" onClick={(e) => p.act.filters(e.currentTarget)}>
-          <Icon d={ICON.filters} size={16} sw={2.2} /><span class="hm-filt-l">Filters</span>{p.filtersOn ? <span class="hm-n">{p.filtersOn}</span> : null}
-        </button>
-      </div>
+      <WhenChips p={p} id="filtersBtn" />
       {p.narrowed ? <p class="hm-narrow" role="status">{p.narrowed} · <button type="button" class="linkish" onClick={p.act.clear}>Clear</button></p> : null}
       {p.rolled ? <p class="hm-narrow" role="status">Nothing else on later today. Here's tomorrow.</p> : null}
       {p.sections.length

@@ -2,7 +2,7 @@
 // data, the city, the location and the URL; this decides what the Events home, the event sheet,
 // the Filters sheet and Saved show, and handles their taps.
 import type { Market, SkellyEvent } from './types';
-import { drawEventsHome, type HomeProps } from './components/EventsHome';
+import { drawEventsHome, drawMapWhen, type HomeProps } from './components/EventsHome';
 import type { EventSheetProps } from './components/EventSheet';
 // The event sheet (and the Instagram post in it, #300) loads with its first open, not with the page.
 const sheetMod = () => import('./components/EventSheet');
@@ -112,8 +112,8 @@ export function createHome(ctx: HomeCtx) {
   function render() {
     const el = $('events');
     const events = ctx.events();
-    if (!events) { drawEventsHome(el, ctx.error() ? { status: 'error', message: ctx.error()! } : { status: 'loading' }); return; }
-    if (!events.length) { drawEventsHome(el, { status: 'away', regionName: ctx.regionName() }); return; }
+    if (!events) { drawMapWhen($('mapWhen'), null); drawEventsHome(el, ctx.error() ? { status: 'error', message: ctx.error()! } : { status: 'loading' }); return; }
+    if (!events.length) { drawMapWhen($('mapWhen'), null); drawEventsHome(el, { status: 'away', regionName: ctx.regionName() }); return; }
     const v = view();
     const props: HomeProps = {
       status: 'list', today: ctx.today(), when: when(), whenLabel: whenLabel(when(), ctx.today()), near: !!ctx.here(), railTotal: v.rail.total, rail: v.rail.events, sections: v.sections, rolled: v.rolled,
@@ -122,6 +122,7 @@ export function createHome(ctx: HomeCtx) {
       act: { open: (ev) => open(ev.id), save: saveEv, when: setWhen, pickDay, filters: openFilters, clear },
     };
     drawEventsHome(el, props);
+    drawMapWhen($('mapWhen'), props);
     if (openId) void drawSheet();
     if ($('filtersSheet').hasAttribute('open')) drawFilters();
   }
