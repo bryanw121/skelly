@@ -901,7 +901,7 @@ test('site: a map whose code failed to download tries again, and says how it wen
   const sched = structuredClone(SCHEDULE); sched.region = { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' };
   await open({ index: INDEX, regions: { austin: sched }, maps: { maps: [{ region: 'austin', bbox: [-98.05, 30.1, -97.47, 30.78] }] }, url: '/?layout=map', usage: true,
     setup: (p) => p.route('**/vendor/map/maplibre-gl.js', (r) => (failing ? r.abort() : r.fallback())) });
-  await page.locator('#mapPanel .note', { hasText: 'could not load' }).waitFor();
+  await page.locator('#mapPanel .note', { hasText: 'could not load' }).first().waitFor(); // each failed try may add one
   failing = false;
   await page.locator('[data-view="booking"]').click(); // anything that draws the map again
   await page.waitForFunction(() => !!window.__schelaggMap, null, { timeout: 15000 });
