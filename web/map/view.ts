@@ -7,6 +7,7 @@
 // button. Zoomed out past the city's detail, its pins fold into one bubble per town ("Plano · 10
 // events"), the viewer's town in blue; a tap zooms to the town.
 import { frameAround, inBox, nearestTown, townGroups } from '../../lib/near.js';
+import { glyphUrls } from './glyphs';
 import { drawMapNear, drawMapLocate } from '../components/MapNear';
 import { track } from '../usage.js';
 
@@ -59,6 +60,12 @@ const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
 type Marker = { el: HTMLButtonElement; p: MapPlace; marker: any };
 
+/** The map's scripts, in the order they must run (pmtiles and basemaps use maplibre's globals). */
+export const MAP_SCRIPTS = ['vendor/map/maplibre-gl.js', 'vendor/map/pmtiles.js', 'vendor/map/basemaps.js'];
+
+/** A page not served over http(s) is the iPhone app, whose map scripts are part of the app. */
+const bundledLibs = () => !/^https?:$/.test(location.protocol);
+
 export function createMap(ctx: MapContext, pagesBase: string) {
   let view: any = null, libs: Promise<unknown> | null = null, markers: Marker[] = [], you: any = null;
   let key = '', onRegion: string | null = null, driven = false, shownPick: string | null = null;
@@ -89,9 +96,11 @@ export function createMap(ctx: MapContext, pagesBase: string) {
       el.onload = ok; el.onerror = () => fail(new Error(`${attrs.src || attrs.href} did not load`));
       document.head.append(el);
     });
+    // The three scripts download side by side and still run in this order (async = false): one after
+    // another they cost the sum of three downloads before the first tile (latency audit, Dec 7 2026).
     libs ??= Promise.all([
       add('link', { rel: 'stylesheet', href: 'vendor/map/maplibre-gl.css' }),
-      add('script', { src: 'vendor/map/maplibre-gl.js' }).then(() => add('script', { src: 'vendor/map/pmtiles.js' })).then(() => add('script', { src: 'vendor/map/basemaps.js' })),
+      ...MAP_SCRIPTS.map((src) => add('script', { src, async: false as unknown as string })),
     ]);
     return libs;
   }
@@ -101,7 +110,10 @@ export function createMap(ctx: MapContext, pagesBase: string) {
    * A phone loads them when Map is tapped ("Loading map…"), so a list visit doesn't pay for them. */
   function preload() {
     const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    if (!ready() || !matchMedia('(min-width: 1000px)').matches || c?.saveData || /(^|-)(2g|3g)$/.test(c?.effectiveType ?? '')) return;
+    if (!ready()) return;
+    // In the iPhone app the scripts are inside the app (no download), so warming them costs nothing
+    // and the first tap on Map no longer waits for them (Dec 7 2026). On the web, computers only.
+    if (!bundledLibs() && (!matchMedia('(min-width: 1000px)').matches || c?.saveData || /(^|-)(2g|3g)$/.test(c?.effectiveType ?? ''))) return;
     loadLibs().catch(() => { libs = null; });
   }
 
@@ -298,6 +310,9 @@ export function createMap(ctx: MapContext, pagesBase: string) {
       const ov = maps.overview ?? null, OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>';
       const bm = (window as any).basemaps;
       const layers = (source: string) => bm.layers(source, bm.namedFlavor(flavor), { lang: 'en' });
+      // The labels' first font range, asked for now: the map only asks once its first tiles are read,
+      // which put the fonts last, about 0.9 s after the tiles (latency audit, Dec 7 2026).
+      for (const url of glyphUrls(base, layers('osm'))) fetch(url).catch(() => {});
       view = new gl.Map({
         container: 'map',
         // One map for every city (when the build made the overview file): a light file of the whole
@@ -439,6 +454,10 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     }
     return false;
   }
+
+  // A link that opens on the map: its scripts start now, beside the event data, not after it
+  // (they waited 0.6 s for the data in the latency audit, Dec 7 2026).
+  if (new URLSearchParams(location.search).get('layout') === 'map') loadLibs().catch(() => { libs = null; });
 
   return {
     ready, preload, show, showPick, close, tap,

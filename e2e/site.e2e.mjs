@@ -894,12 +894,15 @@ test('site: late in the day, "Nothing else today" leads to tomorrow, and the end
 
 test('site: a map whose code failed to download tries again, and says how it went (Dec 6 2026)', async () => {
   // A failed download was kept, so the map stayed broken until the page was reloaded.
-  let failOnce = true;
+  // Fails until the note shows: a link that opens on the map starts the download early (latency
+  // audit, Dec 7 2026), so a single failure could be absorbed by that first try.
+  let failing = true;
   const INDEX = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }] };
   const sched = structuredClone(SCHEDULE); sched.region = { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' };
   await open({ index: INDEX, regions: { austin: sched }, maps: { maps: [{ region: 'austin', bbox: [-98.05, 30.1, -97.47, 30.78] }] }, url: '/?layout=map', usage: true,
-    setup: (p) => p.route('**/vendor/map/maplibre-gl.js', (r) => (failOnce ? (failOnce = false, r.abort()) : r.fallback())) });
+    setup: (p) => p.route('**/vendor/map/maplibre-gl.js', (r) => (failing ? r.abort() : r.fallback())) });
   await page.locator('#mapPanel .note', { hasText: 'could not load' }).waitFor();
+  failing = false;
   await page.locator('[data-view="booking"]').click(); // anything that draws the map again
   await page.waitForFunction(() => !!window.__schelaggMap, null, { timeout: 15000 });
   await page.waitForTimeout(3300); // usage waits up to 3 s for the city list
