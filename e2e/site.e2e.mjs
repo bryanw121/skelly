@@ -901,7 +901,7 @@ test('site: a map whose code failed to download tries again, and says how it wen
   const sched = structuredClone(SCHEDULE); sched.region = { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' };
   await open({ index: INDEX, regions: { austin: sched }, maps: { maps: [{ region: 'austin', bbox: [-98.05, 30.1, -97.47, 30.78] }] }, url: '/?layout=map', usage: true,
     setup: (p) => p.route('**/vendor/map/maplibre-gl.js', (r) => (failing ? r.abort() : r.fallback())) });
-  await page.locator('#mapPanel .note', { hasText: 'could not load' }).waitFor();
+  await page.locator('#mapPanel .note', { hasText: 'could not load' }).first().waitFor(); // each failed try may add one
   failing = false;
   await page.locator('[data-view="booking"]').click(); // anything that draws the map again
   await page.waitForFunction(() => !!window.__schelaggMap, null, { timeout: 15000 });
@@ -1903,6 +1903,29 @@ test('site: on a phone the place sheet sits at the bottom of the screen and the 
   assert.deepEqual(pageErrors, []);
 });
 
+test('site: on a phone the map keeps Pick a day and Filters at the top, as the list does (Dec 7)', async () => {
+  // Dec 7: opening the map folded Sports' day and filters into a "Change" line and the Events map had
+  // none at all. Every section's map: the day and filters show above the map, and they work there.
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS, url: '/?view=events&when=all', waitFor: EV_WAIT, touch: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [section, url] of [['events', '/?view=events&layout=map'], ['openplay', '/?view=openplay&layout=map'], ['booking', '/?view=booking&layout=map']]) {
+    await page.goto(new URL(url, page.url()).href);
+    await page.locator('#map').waitFor();
+    const day = page.getByRole('button', { name: 'Pick a day' }).filter({ visible: true });
+    const filt = page.locator('.hm-filt:visible, #spWhen button:visible').filter({ hasText: /Filters|^$/ }).last();
+    await day.waitFor();
+    assert.equal(await day.count(), 1, `${section}: one Pick a day`);
+    const [d, m] = await Promise.all([day.boundingBox(), page.locator('#map').boundingBox()]);
+    assert.ok(d.y + d.height <= m.y + 1, `${section}: Pick a day sits above the map (${Math.round(d.y)} vs ${Math.round(m.y)})`);
+    assert.ok(d.height >= 44 && (await filt.boundingBox()).height >= 44, `${section}: 44px targets`);
+    assert.equal(await page.locator('.filters-summary:visible').count(), 0, `${section}: not folded into a Change line`);
+    await day.click();
+    await page.locator('dialog[open]').first().waitFor({ timeout: 3000 });
+    await page.keyboard.press('Escape');
+  }
+  assert.deepEqual(pageErrors, []);
+});
+
 test('site: on a computer the Sports header fills its row, never half-empty or clipped (Dec 7)', async () => {
   // Dec 7: the sport chips, tabs and day/filters sat in the list's 480px column, so beside the map the
   // header was empty on its right half. Every Sports tab with the map, at every computer width: the controls reach the
@@ -2131,8 +2154,8 @@ test('site: on a phone the Map tab is the map down to the sections bar, its plac
   await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map', waitFor: '#map .pin', touch: true });
   await page.setViewportSize({ width: 390, height: 760 });
   const m = await page.evaluate(() => { const r = document.getElementById('map').getBoundingClientRect(); return { top: r.top, h: r.height }; });
-  assert.ok(m.h >= 400, `the map gets most of the screen (${m.h}px)`);
-  assert.ok(m.top < 90, 'right under the one-line header');
+  assert.ok(m.h >= 360, `the map gets most of the screen (${m.h}px)`);
+  assert.ok(m.top < 160, `right under the header and its Pick a day row (${Math.round(m.top)}px)`);
   assert.equal(await page.locator('#mapSize').isVisible(), false, 'no Expand map: it is already the screen');
   assert.ok((await page.locator('#mapPanel .place-group .hm-day, #mapPanel .place-group .ev-day').count()) >= 1);
   assert.equal(await page.locator('#mapPanel .place-group .place-row').count(), await page.locator('#mapPanel .place-row').count(), 'every place is under a heading');
@@ -2178,7 +2201,7 @@ test('site: links carry what is on screen: the view, the day, the open place and
   assert.deepEqual(pageErrors, []);
 });
 
-test('site: on a phone the Sports map folds the day and filters into one line; a tap opens them', async () => {
+test('site: on a phone the Sports map keeps its tabs, day and filters open at the top; picking a day there works', async () => {
   const INDEX = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }] };
   const sched = structuredClone(SCHEDULE);
   sched.region = { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' };
@@ -2186,27 +2209,17 @@ test('site: on a phone the Sports map folds the day and filters into one line; a
   sched.sessions = [];
   await open({ index: INDEX, regions: { austin: sched }, maps: { maps: [{ region: 'austin', bbox: [-98.05, 30.1, -97.47, 30.78] }] }, url: '/?view=booking&layout=map', waitFor: '#map .pin', touch: true });
   await page.setViewportSize({ width: 390, height: 700 });
-  const sum = page.locator('#filtersSummary');
-  assert.equal((await sum.locator('.fs-t').textContent()).trim(), 'Today · Court bookings');
-  assert.equal(await page.locator('#spWhen').isVisible(), false, 'the When chips are folded away');
-  const hdr = () => page.evaluate(() => document.querySelector('header').offsetHeight);
-  await page.waitForTimeout(350); // the one line grows in (.26s)
-  const folded = await hdr();
-  assert.ok(folded <= 170, `the header is short (${folded}px)`);
-  assert.ok((await page.evaluate(() => document.getElementById('map').getBoundingClientRect().top)) < 350, 'the map starts high on the screen');
-  await sum.click();
-  assert.equal(await sum.getAttribute('aria-expanded'), 'true');
+  await page.waitForTimeout(350);
+  assert.equal(await page.locator('#filtersSummary').isVisible(), false, 'no folded Change line');
+  assert.equal(await page.locator('#spWhen').isVisible(), true, 'Pick a day and Filters are in view');
+  assert.equal(await page.locator('#calendarModes').isVisible(), true, 'Open play · Court bookings · Leagues are in view');
+  assert.equal(await page.locator('#sportsOpts').isVisible(), false, 'the switch over the map names the sport');
+  const hdr = await page.evaluate(() => document.querySelector('header').offsetHeight);
+  assert.ok(hdr <= 240, `the header stays short (${hdr}px)`);
+  assert.ok((await page.evaluate(() => document.getElementById('map').getBoundingClientRect().top)) < 300, 'the map starts high on the screen');
   await pickDay(1);
-  assert.equal((await sum.locator('.fs-t').textContent()).trim(), 'Tomorrow · Court bookings');
-  await sum.click();
-  await page.waitForTimeout(350); // the fold slides shut (.26s)
-  assert.equal(await hdr(), folded);
-  // The list view and a computer keep the When chips in view.
-  await goTab('sports');
-  await page.locator('#spWhen').waitFor(); // it slides open
-  assert.equal(await sum.isVisible(), false);
-  // The fold slides rather than snapping (Dec 3), unless the phone asks for less motion.
-  assert.match(await page.evaluate(() => getComputedStyle(document.getElementById('filters')).transitionDuration), /0\.26s/);
+  assert.equal(new URL(page.url()).searchParams.get('layout'), 'map', 'picking a day stays on the map');
+  assert.equal(await page.locator('#spWhen').isVisible(), true);
   assert.deepEqual(pageErrors, []);
 });
 
