@@ -1,10 +1,22 @@
 {
- "generatedAt": "2026-12-07T18:32:05.997Z",
+ "generatedAt": "2026-12-08T02:42:52.532Z",
  "regions": [
   {
    "id": "austin",
    "name": "Austin, TX",
    "rows": [
+    {
+     "venue": "7025 Rialto Boulevard",
+     "city": "Austin",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "sweatpals"
+     ],
+     "lead": true
+    },
     {
      "venue": "Montopolis Recreation and Community Center",
      "city": "Austin",
@@ -33,7 +45,7 @@
      "venue": "Austin PickleHaus",
      "city": "Pflugerville",
      "sport": "pickleball",
-     "sessions": 121,
+     "sessions": 122,
      "pinned": true,
      "booking": true,
      "via": [
@@ -42,10 +54,10 @@
      "lead": false
     },
     {
-     "venue": "Austin Pickle Ranch",
+     "venue": "Pickle Pit Stop",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 85,
+     "sessions": 80,
      "pinned": true,
      "booking": true,
      "via": [
@@ -54,10 +66,10 @@
      "lead": false
     },
     {
-     "venue": "Pickle Pit Stop",
+     "venue": "Austin Pickle Ranch",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 84,
+     "sessions": 77,
      "pinned": true,
      "booking": true,
      "via": [
@@ -69,7 +81,7 @@
      "venue": "Eastside Paddle Club",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 71,
+     "sessions": 66,
      "pinned": true,
      "booking": true,
      "via": [
@@ -165,6 +177,18 @@
      "lead": false
     },
     {
+     "venue": "Gus Garcia Recreation Center",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 4,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "austin-city-pickleball"
+     ],
+     "lead": false
+    },
+    {
      "venue": "Dittmar Recreation Center",
      "city": "Austin",
      "sport": "pickleball",
@@ -178,18 +202,6 @@
     },
     {
      "venue": "George Morales Dove Springs Recreation Center",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 3,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "austin-city-pickleball"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Gus Garcia Recreation Center",
      "city": "Austin",
      "sport": "pickleball",
      "sessions": 3,
@@ -421,6 +433,18 @@
       "dfw-city-active"
      ],
      "lead": false
+    },
+    {
+     "venue": "Martin Luther King Community Center",
+     "city": "Fort Worth",
+     "sport": "pickleball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "dfw-city-active-pickleball"
+     ],
+     "lead": false
     }
    ]
   },
@@ -428,6 +452,30 @@
    "id": "houston",
    "name": "Houston, TX",
    "rows": [
+    {
+     "venue": "Champion Forest Baptist Church - Champions Campus",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 4,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
+     "venue": "Collins Park",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 4,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
     {
      "venue": "Katy Sports Center",
      "city": "Houston",
@@ -441,10 +489,10 @@
      "lead": true
     },
     {
-     "venue": "Champion Forest Baptist Church - Champions Campus",
+     "venue": "Absolute Volleyball Academy and Absolute Beach",
      "city": "Houston",
      "sport": "volleyball",
-     "sessions": 3,
+     "sessions": 2,
      "pinned": true,
      "booking": false,
      "via": [
@@ -453,10 +501,10 @@
      "lead": true
     },
     {
-     "venue": "Collins Park",
+     "venue": "Houston Stars",
      "city": "Houston",
      "sport": "volleyball",
-     "sessions": 3,
+     "sessions": 2,
      "pinned": true,
      "booking": false,
      "via": [
@@ -489,18 +537,6 @@
      "lead": true
     },
     {
-     "venue": "Absolute Volleyball Academy and Absolute Beach",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
      "venue": "Emancipation Park",
      "city": "Houston",
      "sport": "volleyball",
@@ -525,7 +561,7 @@
      "lead": true
     },
     {
-     "venue": "Houston Stars",
+     "venue": "Skyline Volleyball Academy",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,
@@ -537,7 +573,7 @@
      "lead": true
     },
     {
-     "venue": "Skyline Volleyball Academy",
+     "venue": "Spike Sport Club",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,
@@ -571,6 +607,30 @@
       "houston-reclub"
      ],
      "lead": true
+    },
+    {
+     "venue": "Fonde Community Center",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-city-active"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Melrose Community Center",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-city-active"
+     ],
+     "lead": false
     }
    ]
   },

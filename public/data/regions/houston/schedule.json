@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T18:32:03.333Z",
+  "generatedAt": "2026-12-08T02:37:38.299Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -79,8 +79,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-07T18:14:25.906Z",
-      "count": 21
+      "checkedAt": "2026-12-08T02:31:59.466Z",
+      "count": 26
     },
     {
       "id": "houston-city-active",
@@ -92,8 +92,11 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/houston-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-12-06T19:11:02.690Z",
-      "count": 0
+      "checkedAt": "2026-12-08T02:32:02.924Z",
+      "count": 2,
+      "warnings": [
+        "active-110579770: end 12:00 before start 18:00, end dropped"
+      ]
     },
     {
       "id": "houston-sweatpals",
@@ -105,7 +108,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-07T18:14:31.905Z",
+      "checkedAt": "2026-12-08T02:32:18.939Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -132,6 +135,33 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/A4NAO0",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-07",
+      "venueId": "src-houston-stars",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-XFGU0E",
+      "date": "2026-12-08",
+      "start": "20:00",
+      "end": "22:30",
+      "title": "00PM / $7)",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$7",
+      "note": "Hosted by Houston Stars (Adults), every Tuesday.",
+      "capacity": 48,
+      "signup": {
+        "url": "https://reclub.co/m/XFGU0E",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/XFGU0E",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
@@ -240,6 +270,33 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/R5B2CR",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-07",
+      "venueId": "src-absolute-volleyball-academy-and-absolute-beach",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-7O0ZYD",
+      "date": "2026-12-13",
+      "start": "20:00",
+      "end": "22:00",
+      "title": "AVA Open Gym - 8 courts",
+      "venue": "Absolute Volleyball Academy and Absolute Beach",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Houston Vball, every Sunday.",
+      "capacity": 145,
+      "signup": {
+        "url": "https://reclub.co/m/7O0ZYD",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/7O0ZYD",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
@@ -546,6 +603,33 @@
       "status": "scheduled"
     },
     {
+      "id": "reclub-A5ULF0",
+      "date": "2026-12-14",
+      "start": "18:45",
+      "end": "21:45",
+      "title": "Sand Volleyball 🏐 @Champions",
+      "venue": "Champion Forest Baptist Church - Champions Campus",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by HTX - Social, every Monday.",
+      "capacity": 20,
+      "signup": {
+        "url": "https://reclub.co/m/A5ULF0",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/A5ULF0",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-07",
+      "venueId": "src-champion-forest-baptist-church-champions-campus",
+      "status": "scheduled"
+    },
+    {
       "id": "reclub-HLESS5",
       "date": "2026-12-11",
       "start": "21:00",
@@ -558,7 +642,7 @@
       "level": "All levels",
       "price": "$15",
       "note": "Hosted by T4 Late Nights, every Friday.",
-      "capacity": 30,
+      "capacity": 21,
       "signup": {
         "url": "https://reclub.co/m/HLESS5",
         "label": "Sign up on Reclub"
@@ -679,6 +763,121 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-07",
       "venueId": "src-collins-park",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-FF80CH",
+      "date": "2026-12-14",
+      "start": "19:30",
+      "end": "22:00",
+      "title": "Volleyball Pickup with Kimberly",
+      "venue": "Collins Park",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by The Volleyball Hangout, every Monday.",
+      "capacity": 30,
+      "signup": {
+        "url": "https://reclub.co/m/FF80CH",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/FF80CH",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-07",
+      "venueId": "src-collins-park",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-TFHTSD",
+      "date": "2026-12-08",
+      "start": "19:30",
+      "end": "22:00",
+      "title": "30PM",
+      "venue": "Spike Sport Club",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Spike Sport, every Tuesday.",
+      "capacity": 105,
+      "signup": {
+        "url": "https://reclub.co/m/TFHTSD",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/TFHTSD",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-07",
+      "venueId": "src-spike-sport-club",
+      "status": "scheduled"
+    },
+    {
+      "id": "active-110579770",
+      "days": [
+        "Thu"
+      ],
+      "start": "18:00",
+      "end": null,
+      "startsOn": "2026-09-03",
+      "validUntil": "2027-05-29",
+      "title": "Fonde - Volleyball",
+      "venue": "Fonde Community Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Houston Parks and Recreation Department. Check the city page for fees and any skipped dates.",
+      "signup": {
+        "url": "https://www.active.com/houston-tx/volleyball/volleyball-classes/fonde-volleyball-2026-110579770",
+        "label": "Details on ACTIVE"
+      },
+      "source": "https://www.active.com/houston-tx/volleyball/volleyball-classes/fonde-volleyball-2026-110579770",
+      "sourceId": "houston-city-active",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-07",
+      "venueId": "src-fonde-community-center",
+      "status": "scheduled"
+    },
+    {
+      "id": "active-110590930",
+      "days": [
+        "Wed",
+        "Fri"
+      ],
+      "start": "18:00",
+      "end": "20:00",
+      "startsOn": "2026-09-02",
+      "validUntil": "2027-05-28",
+      "title": "Melrose - Volleyball",
+      "venue": "Melrose Community Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Houston Parks and Recreation Department. Check the city page for fees and any skipped dates.",
+      "signup": {
+        "url": "https://www.active.com/houston-tx/volleyball/volleyball-classes/melrose-volleyball-2026-110590930",
+        "label": "Details on ACTIVE"
+      },
+      "source": "https://www.active.com/houston-tx/volleyball/volleyball-classes/melrose-volleyball-2026-110590930",
+      "sourceId": "houston-city-active",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-07",
+      "venueId": "src-melrose-community-center",
       "status": "scheduled"
     }
   ],
@@ -1038,6 +1237,33 @@
       "address": "6727 Cypresswood Drive, Spring, TX",
       "lat": 30.011,
       "lng": -95.5077,
+      "region": "houston"
+    },
+    {
+      "id": "src-spike-sport-club",
+      "name": "Spike Sport Club",
+      "city": "Houston",
+      "address": "15250 Hillcroft Avenue, Missouri City, Tx",
+      "lat": 29.604898,
+      "lng": -95.50035,
+      "region": "houston"
+    },
+    {
+      "id": "src-fonde-community-center",
+      "name": "Fonde Community Center",
+      "city": "Houston",
+      "address": "110 Sabine, Houston, TX, 77007",
+      "lat": 29.76307,
+      "lng": -95.3755,
+      "region": "houston"
+    },
+    {
+      "id": "src-melrose-community-center",
+      "name": "Melrose Community Center",
+      "city": "Houston",
+      "address": "1001 Canino, Houston, TX, 77076",
+      "lat": 29.87577,
+      "lng": -95.36899,
       "region": "houston"
     }
   ]
