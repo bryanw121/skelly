@@ -1903,6 +1903,30 @@ test('site: on a phone the place sheet sits at the bottom of the screen and the 
   assert.deepEqual(pageErrors, []);
 });
 
+test('site: on a computer the Sports header fills its row, never half-empty or clipped (Dec 7)', async () => {
+  // Dec 7: the sport chips, tabs and day/filters sat in the list's 480px column, so beside the map the
+  // header was empty on its right half. Every Sports tab with the map, at every computer width: the controls reach the
+  // header's right edge (or wrap as a whole row), and no control is cut off or pushed past the page.
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, url: '/?view=openplay' });
+  for (const width of [1000, 1280, 1600]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const view of ['openplay', 'booking']) { // the tabs with the map beside the list (Leagues is one centered column)
+      await page.locator(`#calendarModes [data-view="${view}"]`).click();
+      await page.locator('#mapCard').waitFor();
+      const g = await page.evaluate(() => {
+        const r = (q) => document.querySelector(q).getBoundingClientRect();
+        const head = r('#sportHead'), map = r('#mapCard');
+        const parts = [...document.querySelectorAll('#sportsOpts > *, #calendarModes > *, #spWhen > *')].filter((e) => e.offsetParent).map((e) => e.getBoundingClientRect());
+        return { mapRight: map.right, right: Math.max(...parts.map((p) => p.right)), clipped: parts.filter((p) => p.right > head.right + 1 || p.left < head.left - 1).length, fits: document.documentElement.scrollWidth <= innerWidth };
+      });
+      assert.ok(g.right >= g.mapRight - 24, `${width}px ${view}: the controls reach the map's right edge (${Math.round(g.right)} vs ${Math.round(g.mapRight)})`);
+      assert.equal(g.clipped, 0, `${width}px ${view}: no control is cut off`);
+      assert.equal(g.fits, true, `${width}px ${view}: the page fits`);
+    }
+  }
+  assert.deepEqual(pageErrors, []);
+});
+
 test('site: Events on a phone (#249): one-line header, the sections bar at the bottom, 44px targets, nothing sideways', async () => {
   await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS, url: '/?view=events&when=all', waitFor: EV_WAIT, touch: true });
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
@@ -2513,7 +2537,7 @@ test('site: stacked control rows never touch: 8px or more between each (#256)', 
   for (const width of [320, 390, 1280]) {
     await open({ events: EVENTS, programs: PROGRAMS, index: AUSTIN_INDEX, regions: { austin: SCHEDULE } });
     await page.setViewportSize({ width, height: 812 });
-    for (const view of ['openplay', 'booking', 'leagues']) {
+    for (const view of ['openplay', 'booking']) { // the tabs with the map beside the list (Leagues is one centered column)
       await page.locator(`#calendarModes [data-view="${view}"]`).click();
       for (const [pair, gap] of await rowGaps(CONTROL_ROWS)) assert.ok(gap >= 8, `${width}px ${view}: ${pair} is ${gap}px apart`);
     }

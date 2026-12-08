@@ -887,9 +887,13 @@ body.layout-map .map-size{display:none!important}
   body.split .hm-sec{margin-inline:0}
   body.split .hm-rows{border:1px solid var(--line);border-radius:14px;overflow:hidden}
   body.split .hm-rail,body.split .hm-chips{margin-inline:0;padding-inline:0;scroll-padding-inline:0}
-  /* Sports beside the map: its controls line up over the list's column. */
-  body.split header .wrap.sport-head{max-width:1400px}
-  body.split header .wrap.sport-head>*{max-width:480px;width:100%}
+  /* Sports beside the map: sport, what to find and when share one row across the page, so the
+     header has no empty half beside the map (Dec 7). A narrower computer wraps the row, never clips. */
+  body.split header .wrap.sport-head{max-width:1400px;display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;row-gap:var(--gap-s)}
+  body.split header .wrap.sport-head>.sp-chips{flex:none;max-width:100%}
+  body.split header .wrap.sport-head>.filters{flex:1 1 640px;display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;row-gap:var(--gap-s)}
+  body.split header .wrap.sport-head .modes{flex:0 1 360px;min-width:300px}
+  body.split header .wrap.sport-head .sp-when{flex:none;margin-left:auto}
   body.split #sessionsPanel .dayhead{flex-wrap:wrap}
 }
 /* A computer: the sections sit in the header; no bar at the bottom. */
