@@ -1,9 +1,9 @@
 {
- "recordedAt": "2026-11-30T23:41:32.200Z",
+ "recordedAt": "2026-12-08T22:04:16.294Z",
  "meta": {
   "unit": "schedule:houston-city-active",
-  "now": "2026-11-30T23:41:32.200Z",
-  "count": 0
+  "now": "2026-12-08T22:04:16.294Z",
+  "count": 2
  },
  "requests": [
   {
@@ -19,6 +19,34 @@
    "status": 200,
    "contentType": "text/html",
    "body": "927c61fb3be9.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.active.com/houston-tx/volleyball/volleyball-classes/fonde-volleyball-2026-110579770",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "d7ecc67fc246.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.active.com/houston-tx/volleyball/volleyball-classes/melrose-volleyball-2026-110590930",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "a5049dc18f16.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=110+Sabine%2C+Houston%2C+TX%2C+77007&benchmark=Public_AR_Current&format=json",
+   "status": 200,
+   "contentType": "application/json",
+   "body": "59e8fa018e27.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1001+Canino%2C+Houston%2C+TX%2C+77076&benchmark=Public_AR_Current&format=json",
+   "status": 200,
+   "contentType": "application/json",
+   "body": "4c3cfac10128.json"
   }
  ]
 }
