@@ -12,7 +12,10 @@
 import { writeFileSync, appendFileSync, mkdirSync } from 'node:fs';
 import { loadEnv, repoPath } from '../lib/paths.js';
 import { CANT_RECORD, canaryUnits } from '../lib/canary-units.js';
-import { RUN_BUDGET, UNIT_BUDGET, failureReports, pickUnits, report, rotation, runCanary } from '../lib/canary.js';
+import { RUN_BUDGET, UNIT_BUDGET, cassetteName, failureReports, pickUnits, politeFetch, report, rotation, runCanary } from '../lib/canary.js';
+import { canaryMoved } from '../lib/moved-job.js';
+import { loadSources } from '../lib/registry.js';
+import { replay } from '../test/support/cassette.mjs';
 
 loadEnv();
 const args = process.argv.slice(2);
@@ -38,6 +41,20 @@ const { outcomes, budget, refused } = await runCanary(picked, {
   log: console.log,
   failedDir: repoPath('canary-failed'),
 });
+
+// A schedule source that no longer records: did its schedule move? (lib/moved.js, same budget.)
+const failed = outcomes.filter((o) => !o.ok && o.id.startsWith('schedule:') && !CANT_RECORD[o.id]);
+if (failed.length && budget.used < budget.max) {
+  const units = new Map(picked.map((u) => [u.id, u]));
+  const moved = await canaryMoved({
+    failedIds: failed.map((o) => o.id.slice('schedule:'.length)),
+    sources: loadSources().sources,
+    fetch: politeFetch(globalThis.fetch, { budget, log: refused }),
+    lastGoodFor: async (id) => (await units.get(`schedule:${id}`).run({ fetch: replay(cassetteName(`schedule:${id}`)), now })).sessions,
+    now,
+  });
+  for (const o of failed) o.moved = moved[o.id.slice('schedule:'.length)];
+}
 
 const md = report(outcomes, { budget, day: only.length || all ? null : day, refused });
 writeFileSync(repoPath('canary-report.md'), md);
