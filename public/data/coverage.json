@@ -1,22 +1,10 @@
 {
- "generatedAt": "2026-12-09T02:28:29.250Z",
+ "generatedAt": "2026-12-09T14:31:17.405Z",
  "regions": [
   {
    "id": "austin",
    "name": "Austin, TX",
    "rows": [
-    {
-     "venue": "7025 Rialto Boulevard",
-     "city": "Austin",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "sweatpals"
-     ],
-     "lead": true
-    },
     {
      "venue": "Montopolis Recreation and Community Center",
      "city": "Austin",
@@ -57,7 +45,7 @@
      "venue": "Austin Pickle Ranch",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 90,
+     "sessions": 89,
      "pinned": true,
      "booking": true,
      "via": [
@@ -69,7 +57,7 @@
      "venue": "Pickle Pit Stop",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 80,
+     "sessions": 86,
      "pinned": true,
      "booking": true,
      "via": [
@@ -81,7 +69,7 @@
      "venue": "Eastside Paddle Club",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 61,
+     "sessions": 60,
      "pinned": true,
      "booking": true,
      "via": [
@@ -93,7 +81,7 @@
      "venue": "Chaparral Ice",
      "city": "N. Austin (Northcross)",
      "sport": "ice_skating",
-     "sessions": 36,
+     "sessions": 38,
      "pinned": true,
      "booking": false,
      "via": [
@@ -105,7 +93,7 @@
      "venue": "Ice & Field at The Crossover",
      "city": "Cedar Park",
      "sport": "ice_skating",
-     "sessions": 17,
+     "sessions": 18,
      "pinned": true,
      "booking": false,
      "via": [
@@ -114,27 +102,27 @@
      "lead": false
     },
     {
-     "venue": "Volleyworld (Georgetown)",
-     "city": "Georgetown",
-     "sport": "volleyball",
-     "sessions": 15,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "volleyworld"
-     ],
-     "lead": false
-    },
-    {
      "venue": "Volleyworld (Pflugerville)",
      "city": "Pflugerville",
      "sport": "volleyball",
-     "sessions": 11,
+     "sessions": 18,
      "pinned": true,
      "booking": false,
      "via": [
       "manual",
       "reclub",
+      "volleyworld"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Volleyworld (Georgetown)",
+     "city": "Georgetown",
+     "sport": "volleyball",
+     "sessions": 13,
+     "pinned": true,
+     "booking": false,
+     "via": [
       "volleyworld"
      ],
      "lead": false
@@ -204,7 +192,7 @@
      "venue": "George Morales Dove Springs Recreation Center",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 2,
+     "sessions": 3,
      "pinned": true,
      "booking": false,
      "via": [
@@ -233,6 +221,30 @@
      "booking": false,
      "via": [
       "manual"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Montopolis Recreation and Community Center",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 2,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "austin-city-pickleball"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Northwest Recreation Center",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 2,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "austin-city-pickleball"
      ],
      "lead": false
     },
@@ -321,23 +333,11 @@
      "lead": false
     },
     {
-     "venue": "Montopolis Recreation and Community Center",
+     "venue": "Parque Zaragoza Recreation Center",
      "city": "Austin",
      "sport": "pickleball",
      "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "austin-city-pickleball"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Northwest Recreation Center",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 1,
-     "pinned": true,
+     "pinned": false,
      "booking": false,
      "via": [
       "austin-city-pickleball"
@@ -441,7 +441,7 @@
    "name": "Houston, TX",
    "rows": [
     {
-     "venue": "Champion Forest Baptist Church - Champions Campus",
+     "venue": "Collins Park",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 4,
@@ -453,10 +453,10 @@
      "lead": true
     },
     {
-     "venue": "Collins Park",
+     "venue": "Champion Forest Baptist Church - Champions Campus",
      "city": "Houston",
      "sport": "volleyball",
-     "sessions": 4,
+     "sessions": 3,
      "pinned": true,
      "booking": false,
      "via": [
@@ -490,18 +490,6 @@
     },
     {
      "venue": "Houston Stars",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 2,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
-     "venue": "Tellepsen Family Downtown YMCA",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 2,
@@ -561,7 +549,7 @@
      "lead": true
     },
     {
-     "venue": "Spike Sport Club",
+     "venue": "T4 Court Rentals",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,
@@ -573,7 +561,7 @@
      "lead": true
     },
     {
-     "venue": "T4 Court Rentals",
+     "venue": "Tellepsen Family Downtown YMCA",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,
