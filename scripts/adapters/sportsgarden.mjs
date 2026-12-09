@@ -16,7 +16,34 @@ const text = (html) => String(html).replace(/<(script|style)[\s\S]*?<\/\1>/gi, '
 const clock = (s) => (/midnight/i.test(s) ? '24:00' : to24(s.replace(/\s+/g, ' ').trim()));
 const CLOCK = '(\\d{1,2}(?::\\d{2})?\\s*[AP]M|Midnight)';
 
-export function parse(html, url = PAGE) {
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const iso = (y, m, d) => new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10);
+const addDays = (date, n) => { const d = new Date(`${date}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+/** "End of November" in year y → its date ("End" is the month's last day, anything else its first). */
+const edge = (when, month, y) => (/end/i.test(when) ? iso(y, month + 1, 0) : iso(y, month, 1));
+
+/**
+ * "CLOSED End of November - End of February" after a side's hours → the season its sessions keep
+ * around the closure nearest today: closed now → they start the day after it ends; a closure still
+ * ahead → they end the day before it starts (#388: the South Side kept showing all winter).
+ */
+export function closureSeason(after, today) {
+  const m = after.match(/^\s*CLOSED\s+(?:from\s+)?(?:(End|Start|Beginning|Mid(?:dle)?)\s+of\s+)?([A-Z][a-z]+)\s*[–—-]\s*(?:(End|Start|Beginning|Mid(?:dle)?)\s+of\s+)?([A-Z][a-z]+)/i);
+  if (!m) return null;
+  const a = MONTHS.indexOf(m[2].slice(0, 3).toLowerCase()), b = MONTHS.indexOf(m[4].slice(0, 3).toLowerCase());
+  if (a < 0 || b < 0) return null;
+  const y = +today.slice(0, 4);
+  for (const start of [y - 1, y]) {
+    const from = edge(m[1] ?? 'start', a, start), until = edge(m[3] ?? 'end', b, b < a ? start + 1 : start);
+    if (today < from) return { validUntil: addDays(from, -1), closed: `${m[0].trim().replace(/^CLOSED\s+/i, '')}` };
+    if (today <= until) return { startsOn: addDays(until, 1), closed: `${m[0].trim().replace(/^CLOSED\s+/i, '')}` };
+  }
+  return null;
+}
+
+const chicagoToday = (now) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(now);
+
+export function parse(html, url = PAGE, now = new Date()) {
   const t = text(html);
   const price = t.match(/\$(\d+)\s*before\s*(\d{1,2})\s*PM\s*and\s*\$(\d+)\s*after/i);
   const out = [];
@@ -45,6 +72,13 @@ export function parse(html, url = PAGE) {
     const i = DAYS.findIndex((d) => d.toLowerCase() === south[1].slice(0, 3).toLowerCase());
     const j = DAYS.findIndex((d) => d.toLowerCase() === south[2].slice(0, 3).toLowerCase());
     add('South', DAYS.slice(i, j + 1), south[3], south[4]);
+    const season = closureSeason(t.slice(south.index + south[0].length), chicagoToday(now));
+    const s = out.at(-1);
+    if (season && s?.title.includes('South')) {
+      if (season.startsOn) s.startsOn = season.startsOn;
+      if (season.validUntil) s.validUntil = season.validUntil;
+      s.note = `Closed ${season.closed.replace(/\s*[–—-]\s*/, ' to ').replace(/\b(End|Start|Beginning|Mid(?:dle)?)\b/g, (w) => w.toLowerCase())}. ${s.note}`;
+    }
   }
   if (!out.length) throw new Error('Sports Garden open-play hours not found — page may have changed');
   return out.map(({ _key, ...s }) => s);

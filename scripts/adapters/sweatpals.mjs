@@ -86,7 +86,7 @@ export function parseHost(html, host, { venues = [], fallback = {}, include = 'v
           id: `sweatpals-${short(e.alias)}-${date}-${start.replace(':', '')}`,
           date, start, end: endAt ? endAfter(start, Math.floor((endAt - at) / 60e3)) : null,
           title: name, venue: v.venue || address.split(',')[0] || null, city: v.city ?? null,
-          surface: v.surface ?? surfaceOf(e) ?? fallback.surface ?? null, facility: v.facility,
+          surface: v.surface ?? surfaceOf(e) ?? host.surface ?? fallback.surface ?? null, facility: v.facility,
           type: typeOf(name), level: null, price: priceOf(e),
           note: `Hosted on Sweatpals${e.rrule ? ', weekly' : ''}.`,
           ...(Number.isFinite(+e.addressLat) && Number.isFinite(+e.addressLng) && e.addressLat !== null ? { venueLat: +e.addressLat, venueLng: +e.addressLng, ...(address ? { venueAddress: address } : {}) } : {}),

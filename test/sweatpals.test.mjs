@@ -82,3 +82,14 @@ test('Sweatpals fixtures keep no people or free text', () => {
     assert.doesNotMatch(html, /"(author|eventLeaders|description|stripe\w*|fullName|login)"/);
   }
 });
+
+test("Sweatpals: a host's surface fills in when neither the venue nor the event names one (#388)", () => {
+  // ATX Sand Social posted a session at an address no venue rule knows: it came out with no surface.
+  const moved = fixture('sweatpals-host-atxsandsocial.html').replaceAll('11000 Middle Fiskville', '4242 Unknown Rd');
+  const hostCfg = O.hosts.find((h) => h.slug === 'atxsandsocial');
+  assert.equal(hostCfg.surface, 'sand');
+  const [s] = sp.parseHost(moved, hostCfg, CFG).sessions;
+  assert.equal(s.surface, 'sand');
+  const [none] = sp.parseHost(moved, { ...hostCfg, surface: undefined }, CFG).sessions;
+  assert.equal(none.surface, null, 'without it the session had no surface, as reported');
+});

@@ -113,3 +113,26 @@ test('FORO: "Open Play: Coming soon" is no sessions with a warning, not a failur
   assert.equal(foro.paused(fx('foro-open-play.html')), false);
   assert.throws(() => foro.parse('<html><body>Something else entirely</body></html>'), /page may have changed/);
 });
+
+test("ACTIVE program: a season end whose time is before the start leaves the end blank, with no warning (#388)", () => {
+  const url = 'https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-volleyball-2026-110117958';
+  const html = fx('active-program-openplay.html').replace('"endDate":"2026-11-30T20:00:00.000-0600"', '"endDate":"2026-11-30T14:00:00.000-0600"');
+  const s = active.parseProgram(html, url);
+  assert.deepEqual([s.start, s.end, s.validUntil], ['18:00', null, '2026-11-30']);
+  assert.equal(validateSessions([tagSession(s, SRC)]).warnings.length, 0);
+});
+
+test('Sports Garden: the South Side\'s winter closure moves its sessions past it; the North Side is untouched (#388)', () => {
+  const closed = fx('sportsgarden-open-play.html').replace('</b>6 PM &#8211; Midnight<br>', '</b>6 PM &#8211; Midnight<br>\n<b>CLOSED End of November - End of February</b><br>');
+  const south = (now) => sg.parse(closed, sg.PAGE, new Date(now)).find((s) => s.id.startsWith('sportsgarden-south'));
+  const winter = south('2026-12-09T18:00:00Z');
+  assert.deepEqual([winter.startsOn, winter.validUntil], ['2027-03-01', undefined]);
+  assert.match(winter.note, /^Closed end of November to end of February\. /);
+  const autumn = south('2026-10-01T18:00:00Z');
+  assert.deepEqual([autumn.startsOn, autumn.validUntil], [undefined, '2026-11-29']);
+  const north = sg.parse(closed, sg.PAGE, new Date('2026-12-09T18:00:00Z')).filter((s) => s.id.startsWith('sportsgarden-north'));
+  assert.ok(north.length && north.every((s) => !s.startsOn && !s.validUntil));
+  assert.equal(validateSessions(sg.parse(closed, sg.PAGE, new Date('2026-12-09T18:00:00Z')).map((x) => tagSession(x, SRC))).warnings.length, 0);
+  // Without the note nothing changes.
+  assert.equal(sg.parse(fx('sportsgarden-open-play.html')).find((s) => s.id.startsWith('sportsgarden-south')).startsOn, undefined);
+});

@@ -215,14 +215,16 @@
       "adapter": "sweatpals",
       "cadence": "1h",
       "options": {
-        "_doc": "Sweatpals hosts that post Austin volleyball (scripts/adapters/sweatpals.mjs). Each host page lists its upcoming events; an event is kept when its name or sport type matches `include` (a host's own `include` wins, e.g. \".\" for a host whose events are all volleyball). Venues are matched on the event's address.",
+        "_doc": "Sweatpals hosts that post Austin volleyball (scripts/adapters/sweatpals.mjs). Each host page lists its upcoming events; an event is kept when its name or sport type matches `include` (a host's own `include` wins, e.g. \".\" for a host whose events are all volleyball; a host's `surface` is used when neither the venue nor the event says one). Venues are matched on the event's address.",
         "hosts": [
           {
             "slug": "ATXBeach"
           },
           {
             "slug": "atxsandsocial",
-            "include": "."
+            "include": ".",
+            "surface": "sand",
+            "_surface": "ATX Sand Social is a sand volleyball group: its events are sand wherever they are (#388)"
           },
           {
             "slug": "letsvolleyatx"
