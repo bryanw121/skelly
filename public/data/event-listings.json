@@ -1,5 +1,5 @@
 {
- "listingsAt": "2026-12-09T15:55:00.021Z",
+ "listingsAt": "2026-12-09T18:20:15.787Z",
  "events": [
   {
    "id": "evt-b08715cc63748015",
@@ -184,7 +184,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -317,7 +317,9 @@
    "lng": -97.10762,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-073f636c878c7f8f",
@@ -426,7 +428,7 @@
    "lat": 32.78991,
    "lng": -96.79631,
    "located": "source",
-   "sourceId": "allevents-dallas",
+   "sourceId": "allevents-north-dallas",
    "description": "Join us for a magical retelling of \"A Christmas Carol\" this holiday season! Witness the timeless tale of Ebenezer Scrooge's transformation at [Event Name].",
    "firstSeen": "2026-12-05"
   },
@@ -1098,7 +1100,7 @@
    "located": "source",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-05",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -1143,9 +1145,7 @@
    "lng": -122.33971,
    "located": "source",
    "sourceId": "allevents-seattle",
-   "firstSeen": "2026-12-04",
-   "missedReads": 2,
-   "unconfirmedSince": "2026-12-09"
+   "firstSeen": "2026-12-04"
   },
   {
    "id": "evt-d7ec79931cead8f4",
@@ -1183,7 +1183,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-12-08",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -1283,7 +1283,9 @@
    "lng": -95.35812,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-12-09"
+   "firstSeen": "2026-12-09",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "mkt-02e4f4152e6e6ea6",
@@ -1346,9 +1348,7 @@
    "startTime": "05:30",
    "endTime": "08:00",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-11-28",
-   "missedReads": 2,
-   "unconfirmedSince": "2026-12-09"
+   "firstSeen": "2026-11-28"
   },
   {
    "id": "evt-4687fb59915005a9",
@@ -1387,7 +1387,9 @@
    "lng": -95.46892,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-12-09"
+   "firstSeen": "2026-12-09",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-e498835b1ea65baa",
@@ -1406,7 +1408,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-12-08",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -1565,7 +1567,6 @@
    "venue": "1321 Commerce St",
    "city": "Dallas",
    "startDate": "2026-12-09",
-   "endDate": "2026-12-12",
    "sourceUrl": "https://allevents.in/dallas/winter-village-at-the-adolphus/200031252715427",
    "source": "AllEvents",
    "region": "dallas",
@@ -1595,30 +1596,7 @@
    "lng": -122.29448,
    "located": "source",
    "sourceId": "allevents-seattle",
-   "firstSeen": "2026-12-04",
-   "missedReads": 2,
-   "unconfirmedSince": "2026-12-09"
-  },
-  {
-   "id": "evt-3b62e42d506205bc",
-   "category": "seasonal",
-   "kind": "seasonal",
-   "tags": [],
-   "title": "Christmas Classics at The Park",
-   "venue": "3011 Gulden Lane",
-   "city": "Dallas",
-   "startDate": "2026-12-10",
-   "sourceUrl": "https://allevents.in/dallas/christmas-classics-at-the-park/100002005597762898",
-   "source": "AllEvents",
-   "region": "dallas",
-   "lat": 32.77965,
-   "lng": -96.82852,
-   "located": "source",
-   "sourceId": "allevents-dallas",
-   "startTime": "18:00",
-   "endTime": "22:00",
-   "description": "Posted by Trinity Groves on Instagram. See the post for details.",
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-04"
   },
   {
    "id": "evt-83ba2e40c8db9d0a",
@@ -1639,9 +1617,7 @@
    "lng": -97.07782,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-11-22",
-   "missedReads": 2,
-   "unconfirmedSince": "2026-12-09"
+   "firstSeen": "2026-11-22"
   },
   {
    "id": "evt-903130c9020a590a",
@@ -1763,7 +1739,8 @@
    "located": "source",
    "startTime": "16:00",
    "endTime": "19:00",
-   "sourceId": "allevents-austin"
+   "sourceId": "allevents-austin",
+   "description": "Posted by Jennifer Childress on Instagram. See the post for details."
   },
   {
    "id": "evt-4fd0bafc4a7adcfc",
@@ -2277,7 +2254,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-12-07",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -2362,9 +2339,7 @@
    "lng": -97.84265,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-11-25",
-   "missedReads": 2,
-   "unconfirmedSince": "2026-12-09"
+   "firstSeen": "2026-11-25"
   },
   {
    "id": "evt-e5231153b0e2a54d",
@@ -2545,13 +2520,16 @@
    "venue": "Marriott Dallas Uptown, 3033 Fairmount St",
    "city": "Dallas",
    "startDate": "2026-12-11",
+   "startTime": "11:00",
+   "endTime": "19:00",
+   "price": "Free",
    "sourceUrl": "https://allevents.in/dallas/holiday-village-with-12-local-vendors-at-marriott-dallas-uptown-tickets/80001754514646",
    "source": "AllEvents",
+   "description": "Make festive memories this Winter season at Marriott Dallas Uptown’s Holiday Village!",
    "region": "dallas",
    "lat": 32.7989,
    "lng": -96.80716,
    "located": "source",
-   "startTime": "11:00",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-12-02"
   },
@@ -2782,7 +2760,9 @@
    "lng": -122.20184,
    "located": "source",
    "sourceId": "allevents-seattle",
-   "firstSeen": "2026-12-06"
+   "firstSeen": "2026-12-06",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-c55944bd1fa4ecfe",
@@ -3009,7 +2989,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-12-07",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -3031,7 +3011,7 @@
    "lat": 32.81054,
    "lng": -96.81107,
    "located": "source",
-   "sourceId": "allevents-north-dallas",
+   "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28"
   },
   {
@@ -3094,7 +3074,9 @@
    "lng": -122.32836,
    "located": "source",
    "sourceId": "allevents-seattle",
-   "firstSeen": "2026-12-05"
+   "firstSeen": "2026-12-05",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-053b979944408e3b",
@@ -3138,7 +3120,7 @@
    "located": "source",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-07",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -3290,7 +3272,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-12-06",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -3414,9 +3396,7 @@
    "startTime": "10:00",
    "endTime": "21:00",
    "sourceId": "allevents-north-dallas",
-   "firstSeen": "2026-11-30",
-   "missedReads": 2,
-   "unconfirmedSince": "2026-12-09"
+   "firstSeen": "2026-11-30"
   },
   {
    "id": "evt-f4f852d9124a83ba",
@@ -3541,7 +3521,9 @@
    "startTime": "12:00",
    "endTime": "20:00",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-11-24"
+   "firstSeen": "2026-11-24",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-435985f6360a2fa5",
@@ -3708,7 +3690,9 @@
    "lng": -122.01811,
    "located": "source",
    "sourceId": "allevents-seattle",
-   "firstSeen": "2026-12-09"
+   "firstSeen": "2026-12-09",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-fd9d83063258775a",
@@ -3750,7 +3734,7 @@
    "lat": 33.15067,
    "lng": -96.82361,
    "located": "source",
-   "sourceId": "allevents-dallas",
+   "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-12-05"
   },
   {
@@ -4170,6 +4154,7 @@
    "venue": "Market Center station",
    "city": "Dallas",
    "startDate": "2026-12-12",
+   "endDate": "2026-12-19",
    "sourceUrl": "https://allevents.in/dallas/dallas-holiday-adventour-w-lights-bbq-and-dessert/200031168891858",
    "source": "AllEvents",
    "region": "dallas",
@@ -4263,7 +4248,9 @@
    "lng": -97.74754,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-12-05"
+   "firstSeen": "2026-12-05",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-feb076df5fd07c19",
@@ -4351,7 +4338,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-12-07",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -4395,7 +4382,7 @@
    "lat": 32.78764,
    "lng": -96.78998,
    "located": "source",
-   "sourceId": "allevents-north-dallas",
+   "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-21"
   },
   {
@@ -4439,7 +4426,9 @@
    "lng": -122.09543,
    "located": "source",
    "sourceId": "allevents-seattle",
-   "firstSeen": "2026-12-07"
+   "firstSeen": "2026-12-07",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-16509f363a0c2b29",
@@ -4646,8 +4635,8 @@
    "source": "AllEvents",
    "description": "FREE FAMILY EVENT 🗓️ Saturday, December 12, 2026 📍Downtown Arlington Levitt Pavilion Parade Entertainment begins at 4 PM 4:00 PM – Miss Persis Elf Show 5:00 PM – Ava Plumlee…",
    "region": "dallas",
-   "lat": 32.73526,
-   "lng": -97.10777,
+   "lat": 32.73516,
+   "lng": -97.10756,
    "located": "source",
    "sourceId": "allevents-dallas",
    "price": "$108.55–$268.61",
@@ -4955,6 +4944,25 @@
    "firstSeen": "2026-12-08"
   },
   {
+   "id": "evt-7384598aeead34a7",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Hyde Park Holiday Art Market",
+   "venue": "Ave H and E 43rd St, Austin, TX 78751, United States, 401 E 43rd St",
+   "city": "Austin",
+   "startDate": "2026-12-12",
+   "sourceUrl": "https://allevents.in/austin/hyde-park-holiday-art-market/200031220774413",
+   "source": "AllEvents",
+   "region": "austin",
+   "lat": 30.30507,
+   "lng": -97.72701,
+   "located": "source",
+   "startTime": "10:00",
+   "sourceId": "allevents-austin",
+   "firstSeen": "2026-12-09"
+  },
+  {
    "id": "evt-ace2b150333902a2",
    "category": "seasonal",
    "kind": "seasonal",
@@ -5015,9 +5023,7 @@
    "lng": -97.70932,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-11-21",
-   "missedReads": 2,
-   "unconfirmedSince": "2026-12-09"
+   "firstSeen": "2026-11-21"
   },
   {
    "id": "evt-c5cda55cbf42612b",
@@ -5060,7 +5066,7 @@
    "lat": 33.07969,
    "lng": -96.82589,
    "located": "source",
-   "sourceId": "allevents-dallas",
+   "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-12-05"
   },
   {
@@ -5072,7 +5078,6 @@
    "venue": "4619 Cole Ave",
    "city": "Dallas",
    "startDate": "2026-12-12",
-   "endDate": "2026-12-13",
    "sourceUrl": "https://allevents.in/dallas/knox-streets-holiday-celebration/200031109809115",
    "source": "AllEvents",
    "region": "dallas",
@@ -5080,6 +5085,7 @@
    "lng": -96.78881,
    "located": "source",
    "startTime": "10:00",
+   "endTime": "18:00",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-12-01"
   },
@@ -5166,7 +5172,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-12-06",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -5208,7 +5214,9 @@
    "startTime": "11:00",
    "endTime": "14:00",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-12-08"
+   "firstSeen": "2026-12-08",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-0d509d1bd22278b2",
@@ -5417,7 +5425,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-12-08",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -5705,7 +5713,9 @@
    "lng": -97.54367,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-12-09"
+   "firstSeen": "2026-12-09",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-496517b7b3367df3",
@@ -5812,7 +5822,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-12-03",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -6110,9 +6120,7 @@
    "lng": -97.75699,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-12-05",
-   "missedReads": 2,
-   "unconfirmedSince": "2026-12-09"
+   "firstSeen": "2026-12-05"
   },
   {
    "id": "evt-08201c5f9d2d4196",
@@ -6237,7 +6245,9 @@
    "startTime": "14:00",
    "endTime": "18:00",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-12-04"
+   "firstSeen": "2026-12-04",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-59f7014c4168285b",
@@ -6342,6 +6352,7 @@
    "startTime": "10:00",
    "endTime": "15:00",
    "sourceId": "allevents-houston",
+   "description": "🎄❄️ **THE MAGIC OF CHRISTMAS IS COMING TO YMCA LANGHAM CREEK!** ☃️🎁 ✨ **HOLIDAY MARKET & WINTER FESTIVAL 2026!** ✨ Get ready, Houston!",
    "firstSeen": "2026-11-21"
   },
   {
@@ -6548,7 +6559,7 @@
    "lat": 32.86874,
    "lng": -96.77186,
    "located": "source",
-   "sourceId": "allevents-dallas",
+   "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-12-06"
   },
   {
@@ -6571,9 +6582,7 @@
    "lng": -122.29019,
    "located": "source",
    "sourceId": "allevents-seattle",
-   "firstSeen": "2026-12-04",
-   "missedReads": 2,
-   "unconfirmedSince": "2026-12-09"
+   "firstSeen": "2026-12-04"
   },
   {
    "id": "evt-ddc50b6cd29f7d2c",
@@ -6924,7 +6933,7 @@
    "lat": 33.15295,
    "lng": -96.83028,
    "located": "source",
-   "sourceId": "allevents-dallas",
+   "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-11-25"
   },
   {
@@ -6957,13 +6966,15 @@
    "venue": "The Dallas Arboretum and Botanical Garden",
    "city": "Dallas",
    "startDate": "2026-12-13",
+   "startTime": "18:30",
+   "endTime": "18:30",
    "sourceUrl": "https://allevents.in/dallas/holiday-celebration-at-the-dallas-arboretum/200031109810820",
    "source": "AllEvents",
+   "description": "Make merry memories at the Dallas Arboretum! Reconnect with fellow Frogs and enjoy an evening of delicious food, festive drinks, visits with Santa Frog, and a walk through the…",
    "region": "dallas",
    "lat": 32.82285,
-   "lng": -96.86948,
+   "lng": -96.86947,
    "located": "source",
-   "startTime": "18:30",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-27"
   },
@@ -7088,7 +7099,9 @@
    "lng": -97.32861,
    "located": "source",
    "sourceId": "allevents-fort-worth",
-   "firstSeen": "2026-12-09"
+   "firstSeen": "2026-12-09",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-1ff82e8a35441975",
@@ -7152,7 +7165,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-12-05",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -7174,9 +7187,7 @@
    "lng": -97.70932,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-11-30",
-   "missedReads": 2,
-   "unconfirmedSince": "2026-12-09"
+   "firstSeen": "2026-11-30"
   },
   {
    "id": "evt-cc3cb610ac1cd199",
@@ -7325,7 +7336,7 @@
    "located": "source",
    "sourceId": "allevents-fort-worth",
    "firstSeen": "2026-12-04",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -7387,7 +7398,9 @@
    "lng": -97.07869,
    "located": "source",
    "sourceId": "allevents-north-dallas",
-   "firstSeen": "2026-12-09"
+   "firstSeen": "2026-12-09",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-14c1acbcdcfb51e4",
@@ -7613,7 +7626,9 @@
    "lng": -122.45251,
    "located": "source",
    "sourceId": "allevents-seattle",
-   "firstSeen": "2026-12-06"
+   "firstSeen": "2026-12-06",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-f3f245e77e26a1bb",
@@ -7654,9 +7669,7 @@
    "lng": -97.67688,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-12-05",
-   "missedReads": 2,
-   "unconfirmedSince": "2026-12-09"
+   "firstSeen": "2026-12-05"
   },
   {
    "id": "evt-ab8cb950b1fbe858",
@@ -8039,7 +8052,9 @@
    "lng": -96.85918,
    "located": "source",
    "sourceId": "allevents-north-dallas",
-   "firstSeen": "2026-12-09"
+   "firstSeen": "2026-12-09",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-50d0957558f47e2c",
@@ -8062,7 +8077,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-30",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -8104,9 +8119,7 @@
    "lng": -97.74473,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-12-05",
-   "missedReads": 2,
-   "unconfirmedSince": "2026-12-09"
+   "firstSeen": "2026-12-05"
   },
   {
    "id": "evt-b8b4fd6e16689f46",
@@ -8169,7 +8182,7 @@
    "located": "source",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-12-07",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -8214,7 +8227,9 @@
    "lng": -96.81972,
    "located": "source",
    "sourceId": "allevents-north-dallas",
-   "firstSeen": "2026-12-05"
+   "firstSeen": "2026-12-05",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-9e0ecbc8e9d64a89",
@@ -8237,7 +8252,9 @@
    "lng": -97.3118,
    "located": "source",
    "sourceId": "allevents-fort-worth",
-   "firstSeen": "2026-12-05"
+   "firstSeen": "2026-12-05",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-f958b65236376a39",
@@ -8530,7 +8547,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-12-07",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -8717,21 +8734,21 @@
    "firstSeen": "2026-12-07"
   },
   {
-   "id": "evt-3be7098e30946319",
+   "id": "evt-51463fb6af9bdf2a",
    "category": "seasonal",
    "kind": "seasonal",
    "tags": [],
-   "title": "24th Annual Holiday Hootenanny and Sing-A-Long (8pm) Night 2",
+   "title": "24th Annual Holiday Hootenanny and Sing-A-Long (5pm) Night 2",
    "venue": "5000 Rainier Ave S, Seattle, WA 98118-1927",
    "city": "Seattle",
    "startDate": "2026-12-19",
-   "sourceUrl": "https://allevents.in/seattle/24th-annual-holiday-hootenanny-and-sing-a-long-8pm-night-2/200031031655653",
+   "sourceUrl": "https://allevents.in/seattle/24th-annual-holiday-hootenanny-and-sing-a-long-5pm-night-2/200031252756734",
    "source": "AllEvents",
    "region": "seattle",
    "lat": 47.55676,
    "lng": -122.28396,
    "located": "source",
-   "startTime": "20:00",
+   "startTime": "17:00",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-04"
   },
@@ -8776,7 +8793,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-11-28",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -9010,7 +9027,9 @@
    "lng": -97.7612,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-12-09"
+   "firstSeen": "2026-12-09",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-0b69bfdedf0fe771",
@@ -9411,7 +9430,6 @@
    "startTime": "10:00",
    "endTime": "15:00",
    "sourceId": "allevents-houston",
-   "description": "🎄❄️ **THE MAGIC OF CHRISTMAS IS COMING TO THE ENERGY CORRIDOR!** ☃️🎁 ✨ **ENERGY CORRIDOR HOLIDAY MARKET & WINTER FESTIVAL 2026!** ✨ Get ready, Houston!",
    "firstSeen": "2026-11-30"
   },
   {
@@ -9571,15 +9589,16 @@
    "venue": "Six Flags Over Texas, 415 E I-20 Hwy",
    "city": "Arlington",
    "startDate": "2026-12-19",
-   "sourceUrl": "https://allevents.in/arlington/holiday-in-the-park-at-six-flags/200031111359210",
-   "source": "AllEvents",
-   "region": "dallas",
-   "lat": 32.67887,
-   "lng": -97.10542,
-   "located": "source",
    "startTime": "18:00",
    "endTime": "21:00",
-   "sourceId": "allevents-north-dallas",
+   "sourceUrl": "https://allevents.in/arlington/holiday-in-the-park-at-six-flags/200031111359210",
+   "source": "AllEvents",
+   "description": "Senior Admission Free Visits to Holiday in the Park People ages 65+ get free admission to Holiday in the Park at Six Flags Over Texas with this Senior Admission.",
+   "region": "dallas",
+   "lat": 32.67888,
+   "lng": -97.10543,
+   "located": "source",
+   "sourceId": "allevents-dallas",
    "firstSeen": "2026-11-28"
   },
   {
@@ -9913,7 +9932,9 @@
    "lng": -97.82944,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-12-07"
+   "firstSeen": "2026-12-07",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-6aa09756998b10ac",
@@ -9973,8 +9994,6 @@
    "startTime": "10:00",
    "endTime": "16:00",
    "sourceId": "allevents-dallas",
-   "price": "Free",
-   "description": "Shop small & local this holiday season with The Boho Market at Preston Hollow Village! About this Event ’Tis the season to shop small & support local!",
    "firstSeen": "2026-11-29"
   },
   {
@@ -10038,7 +10057,7 @@
    "endTime": "16:00",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-12-08",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -10102,7 +10121,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-12-06",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -10554,7 +10573,9 @@
    "lng": -122.18458,
    "located": "source",
    "sourceId": "allevents-seattle",
-   "firstSeen": "2026-12-06"
+   "firstSeen": "2026-12-06",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-9cab834ae0246307",
@@ -10597,7 +10618,7 @@
    "lat": 33.03036,
    "lng": -96.83158,
    "located": "source",
-   "sourceId": "allevents-dallas",
+   "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-12-06"
   },
   {
@@ -10637,7 +10658,7 @@
    "lat": 33.06897,
    "lng": -96.69699,
    "located": "source",
-   "sourceId": "allevents-dallas",
+   "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-12-05"
   },
   {
@@ -10767,7 +10788,9 @@
    "lng": -97.8115,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-12-09"
+   "firstSeen": "2026-12-09",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-61b3b15459f4babb",
@@ -10850,7 +10873,7 @@
    "startTime": "09:00",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-12-08",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -11039,7 +11062,6 @@
    "startTime": "10:00",
    "endTime": "16:00",
    "sourceId": "allevents-fort-worth",
-   "description": "Posted by The EastEnd Sunday Market on Instagram. See the post for details.",
    "firstSeen": "2026-11-25"
   },
   {
@@ -11121,7 +11143,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-12-08",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -11184,9 +11206,7 @@
    "lng": -97.74664,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-12-05",
-   "missedReads": 2,
-   "unconfirmedSince": "2026-12-09"
+   "firstSeen": "2026-12-05"
   },
   {
    "id": "evt-55c73ffbacce7230",
@@ -11206,7 +11226,7 @@
    "lat": 32.79084,
    "lng": -96.79796,
    "located": "source",
-   "sourceId": "allevents-dallas",
+   "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-12-05"
   },
   {
@@ -11652,7 +11672,7 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-12-06",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -11696,7 +11716,9 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "price": "Free",
-   "firstSeen": "2026-12-09"
+   "firstSeen": "2026-12-09",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-09"
   },
   {
    "id": "evt-25c0b9b2fa39f6da",
@@ -12116,7 +12138,7 @@
    "startTime": "10:00",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-06",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -12136,7 +12158,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-12-08",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -12330,7 +12352,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-12-06",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -12352,7 +12374,7 @@
    "endTime": "20:00",
    "sourceId": "allevents-north-dallas",
    "firstSeen": "2026-12-07",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
@@ -12395,7 +12417,7 @@
    "startTime": "20:00",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-12-02",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-09"
   },
   {
