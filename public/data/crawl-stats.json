@@ -2,6 +2,70 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-09T14:50:15.054Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-09T14:50:14.864Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-09T14:50:12.249Z",
+   "hosts": {
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 213
+    },
+    "app.getopencourt.com": {
+     "requests": 304,
+     "ok": 304,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 55279
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 11,
+     "ok": 11,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3311
+    },
+    "volleyballaustin.leagueapps.com": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 1896
+    },
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 46
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3225
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-09T14:31:17.147Z",
    "hosts": {
     "geocoding.geo.census.gov": {
@@ -1879,30 +1943,6 @@
      "failed": 1,
      "skipped": 0,
      "ms": 95
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-07T00:09:49.093Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-07T00:09:48.955Z",
-   "hosts": {}
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-07T00:09:46.800Z",
-   "hosts": {
-    "parks.georgetown.org": {
-     "requests": 1,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 85
     }
    }
   }

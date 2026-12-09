@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T14:20:26.745Z",
+  "generatedAt": "2026-12-09T14:50:11.755Z",
   "region": {
     "id": "austin",
     "name": "Austin, TX",
@@ -17,7 +17,7 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-12-09T14:14:20.942Z",
+      "checkedAt": "2026-12-09T14:44:03.845Z",
       "count": 235
     },
     {
@@ -30,7 +30,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-12-09T14:14:20.943Z",
+      "checkedAt": "2026-12-09T14:44:03.845Z",
       "count": 119
     },
     {
@@ -43,7 +43,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-12-09T14:14:20.982Z",
+      "checkedAt": "2026-12-09T14:44:03.846Z",
       "count": 0
     },
     {
@@ -56,7 +56,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-12-09T14:14:20.983Z",
+      "checkedAt": "2026-12-09T14:44:03.846Z",
       "count": 23
     },
     {
@@ -155,7 +155,7 @@
         }
       ],
       "ok": false,
-      "checkedAt": "2026-12-09T14:14:23.083Z",
+      "checkedAt": "2026-12-09T14:44:03.847Z",
       "failingSince": "2026-12-07T18:14:15.924Z",
       "error": "fetch failed",
       "kept": 1
@@ -208,7 +208,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-12-09T14:14:24.793Z",
+      "checkedAt": "2026-12-09T14:44:03.847Z",
       "count": 38
     },
     {
@@ -221,7 +221,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-12-09T14:14:25.491Z",
+      "checkedAt": "2026-12-09T14:44:04.149Z",
       "count": 18
     },
     {
@@ -251,7 +251,7 @@
       "kind": "City parks schedule",
       "site": "https://parks.georgetown.org/?p=18244",
       "ok": false,
-      "checkedAt": "2026-12-09T14:14:26.397Z",
+      "checkedAt": "2026-12-09T14:44:05.816Z",
       "failingSince": "2026-11-15T16:13:18.374Z",
       "error": "fetch failed",
       "kept": 0
@@ -9729,23 +9729,7 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-09",
       "venueId": "volleyworld-pflugerville",
-      "status": "scheduled",
-      "alsoOn": [
-        {
-          "sourceId": "reclub",
-          "id": "reclub-EC0ITB",
-          "title": "Adult Training w/Adan",
-          "signup": {
-            "url": "https://reclub.co/m/EC0ITB",
-            "label": "Sign up on Reclub"
-          },
-          "source": "https://reclub.co/m/EC0ITB"
-        }
-      ],
-      "price": "$25",
-      "fieldSources": {
-        "price": "reclub"
-      }
+      "status": "scheduled"
     },
     {
       "id": "volleyworld-2026-12-10-20:30-georgetown",

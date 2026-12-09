@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-09T14:20:26.745Z",
+  "generatedAt": "2026-12-09T14:50:11.755Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -2024,7 +2024,7 @@
       "venue": "Volleyworld (Pflugerville)",
       "city": "Pflugerville",
       "level": "Adults · Adan",
-      "price": "$25",
+      "price": null,
       "starts_at": "2026-12-10T03:00:00.000Z",
       "ends_at": "2026-12-10T04:30:00.000Z",
       "signup_url": "https://app.arketa.co/volleyworld/checkout/wk0RBnF3mJaRrthUCU6I",
@@ -2037,22 +2037,7 @@
         "type": "Training",
         "capacity": 12,
         "spotsLeft": 12,
-        "classId": "wk0RBnF3mJaRrthUCU6I",
-        "alsoOn": [
-          {
-            "sourceId": "reclub",
-            "id": "reclub-EC0ITB",
-            "title": "Adult Training w/Adan",
-            "signup": {
-              "url": "https://reclub.co/m/EC0ITB",
-              "label": "Sign up on Reclub"
-            },
-            "source": "https://reclub.co/m/EC0ITB"
-          }
-        ],
-        "fieldSources": {
-          "price": "reclub"
-        }
+        "classId": "wk0RBnF3mJaRrthUCU6I"
       },
       "venue_id": "volleyworld-pflugerville",
       "status": "scheduled",
