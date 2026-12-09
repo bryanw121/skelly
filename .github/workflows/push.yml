@@ -1,6 +1,6 @@
 name: Push notifications
 
-# Every 15 minutes: reminders before saved events and alerts when one is moved or cancelled (#376).
+# Every 15 minutes, started by the scrape clock (GitHub drops most of this cron): reminders before saved events and alerts when one is moved or cancelled (#376).
 # Needs secrets DATABASE_URL and APNS_KEY_P8 (an APNs auth key from the Apple developer account,
 # Keys → Apple Push Notifications service), and the variable APNS_KEY_ID. Until the key is set the
 # run does nothing (a notice in the summary).
