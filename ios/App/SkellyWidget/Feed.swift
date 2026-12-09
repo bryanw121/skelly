@@ -209,3 +209,30 @@ enum Ranking {
         }
     }
 }
+
+/// Flipping through the picks with ‹ › (#377): widgets can't be swiped, so medium shows one pick at
+/// a time and large four. Pure, so ios/checks/RankingCheck.swift checks it without WidgetKit.
+enum Paging {
+    /// The most picks one refresh keeps to flip through.
+    static let maxPicks = 12
+    static func pageCount(_ count: Int, per: Int) -> Int {
+        max(1, (min(count, maxPicks) + per - 1) / per)
+    }
+    /// Any requested page, wrapped: › on the last goes back to the first, ‹ on the first to the last.
+    static func page(_ requested: Int, count: Int, per: Int) -> Int {
+        let n = pageCount(count, per: per)
+        return ((requested % n) + n) % n
+    }
+    static func slice<T>(_ items: [T], page: Int, per: Int) -> [T] {
+        let kept = Array(items.prefix(maxPicks))
+        let p = self.page(page, count: kept.count, per: per)
+        return Array(kept.dropFirst(p * per).prefix(per))
+    }
+    /// "2 of 8" for one at a time, "5–8 of 8" for four.
+    static func label(page: Int, count: Int, per: Int) -> String {
+        let total = min(count, maxPicks)
+        let p = self.page(page, count: count, per: per)
+        let first = p * per + 1, last = min(total, first + per - 1)
+        return per == 1 || first == last ? "\(first) of \(total)" : "\(first)–\(last) of \(total)"
+    }
+}

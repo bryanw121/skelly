@@ -1,6 +1,7 @@
 // Skelly's home screen widget (mock: "Chosen: Poster, by mode", Dec 5 2026). Each pick is a
 // poster: the kind's art, a top line (kind and dates, or level · price), the title, and a chip with
-// when and how far. Small shows 1, medium 2, large a big one and 2 more.
+// when and how far. Small shows 1; medium 1 and large 4 at a time, with ‹ › to flip through up to
+// 12 without opening the app (#377).
 import WidgetKit
 import SwiftUI
 import AppIntents
@@ -45,6 +46,47 @@ struct ConfigIntent: WidgetConfigurationIntent {
     @Parameter(title: "Where") var place: PlaceEntity?
 }
 
+// MARK: Flipping (#377)
+
+/// Where each widget is in its picks. Keyed by size and its Edit Widget choices, so a medium and a
+/// large widget flip on their own. A page older than half an hour is forgotten: the widget goes
+/// back to the nearest picks, as the next refresh would.
+enum PageStore {
+    static let maxAge: TimeInterval = 30 * 60
+    static func key(_ family: String, _ c: ConfigIntent) -> String {
+        "skelly.widget.page.\(family).\(c.show.rawValue).\(c.place?.id ?? PlaceEntity.nearMe.id)"
+    }
+    static func page(_ key: String, now: Date = Date()) -> Int {
+        guard let v = UserDefaults.standard.array(forKey: key) as? [Double], v.count == 2,
+              now.timeIntervalSince1970 - v[1] < maxAge else { return 0 }
+        return Int(v[0])
+    }
+    /// True for the redraw right after ‹ ›.
+    static func justFlipped(_ key: String, now: Date = Date()) -> Bool {
+        guard let v = UserDefaults.standard.array(forKey: key) as? [Double], v.count == 2 else { return false }
+        return now.timeIntervalSince1970 - v[1] < 60
+    }
+    static func set(_ key: String, _ page: Int, now: Date = Date()) {
+        UserDefaults.standard.set([Double(page), now.timeIntervalSince1970], forKey: key)
+    }
+}
+
+/// ‹ or ›: runs in the widget, which WidgetKit then redraws; the app doesn't open.
+struct FlipIntent: AppIntent {
+    static var title: LocalizedStringResource = "Flip through picks"
+    static var isDiscoverable = false
+    @Parameter(title: "Widget") var key: String
+    @Parameter(title: "Step") var step: Int
+    @Parameter(title: "Pages") var pages: Int
+    init() {}
+    init(key: String, step: Int, pages: Int) { self.key = key; self.step = step; self.pages = pages }
+    func perform() async throws -> some IntentResult {
+        let n = max(1, pages)
+        PageStore.set(key, ((PageStore.page(key) + step) % n + n) % n)
+        return .result()
+    }
+}
+
 // MARK: Data
 
 enum Store {
@@ -53,8 +95,15 @@ enum Store {
         FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("skelly-\(name)")
     }
     /// Fresh copy if the network answers, else the last one kept (offline still shows something).
-    static func fetch<T: Decodable>(_ path: String, as: T.Type) async throws -> T {
+    /// `fresh`: a kept copy younger than this is used without asking the network (a flip redraws
+    /// the widget, and shouldn't wait on the network to show the next pick).
+    static func fetch<T: Decodable>(_ path: String, as: T.Type, fresh: TimeInterval = 0) async throws -> T {
         let cache = cacheURL(path.replacingOccurrences(of: "/", with: "-"))
+        if fresh > 0, let at = (try? FileManager.default.attributesOfItem(atPath: cache.path))?[.modificationDate] as? Date,
+           Date().timeIntervalSince(at) < fresh, let data = try? Data(contentsOf: cache),
+           let value = try? JSONDecoder().decode(T.self, from: data) {
+            return value
+        }
         do {
             var req = URLRequest(url: site.appendingPathComponent(path)); req.timeoutInterval = 15
             let (data, resp) = try await URLSession.shared.data(for: req)
@@ -66,7 +115,7 @@ enum Store {
             return try JSONDecoder().decode(T.self, from: Data(contentsOf: cache))
         }
     }
-    static func cities() async throws -> CityIndex { try await fetch("index.json", as: CityIndex.self) }
+    static func cities(fresh: TimeInterval = 0) async throws -> CityIndex { try await fetch("index.json", as: CityIndex.self, fresh: fresh) }
 }
 
 // MARK: Timeline
@@ -80,23 +129,37 @@ struct Entry: TimelineEntry {
     let needsCity: Bool
     /// Location is allowed but no fix came yet: say so, don't tell them to allow it.
     var locating = false
+    /// Which page of picks this widget is on, and the key its ‹ › buttons flip (#377).
+    var page = 0
+    var pageKey = ""
 }
 
 struct Provider: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> Entry { Entry.sample }
     func snapshot(for configuration: ConfigIntent, in context: Context) async -> Entry {
-        context.isPreview ? Entry.sample : await entry(configuration)
+        context.isPreview ? Entry.sample : await entry(configuration, family: context.family)
     }
     func timeline(for configuration: ConfigIntent, in context: Context) async -> Timeline<Entry> {
-        let e = await entry(configuration)
+        let e = await entry(configuration, family: context.family)
         return Timeline(entries: [e], policy: .after(Date().addingTimeInterval(e.locating ? 5 * 60 : 30 * 60)))
     }
 
-    func entry(_ c: ConfigIntent) async -> Entry {
+    func entry(_ c: ConfigIntent, family: WidgetFamily) async -> Entry {
+        let key = PageStore.key("\(family)", c)
+        var e = await picks(c, flipping: PageStore.justFlipped(key))
+        e.pageKey = key
+        e.page = PageStore.page(e.pageKey)
+        return e
+    }
+
+    /// `flipping`: the redraw after ‹ ›, which uses the kept feed and the last place (a few
+    /// minutes old at most) rather than waiting on the network and a location fix.
+    func picks(_ c: ConfigIntent, flipping: Bool) async -> Entry {
         let topic = c.show.topic, now = Date()
-        let index = try? await Store.cities()
+        let fresh: TimeInterval = flipping ? 10 * 60 : 0
+        let index = try? await Store.cities(fresh: fresh)
         let wantsHere = c.place == nil || c.place?.id == PlaceEntity.nearMe.id
-        let located = wantsHere ? await WidgetLocation.current() : .unknown
+        let located = wantsHere ? await WidgetLocation.current(recent: flipping ? 10 * 60 : 0) : .unknown
         var here: CLLocationCoordinate2D?
         if case .here(let h) = located { here = h }
         var city: CityIndex.City?
@@ -111,10 +174,11 @@ struct Provider: AppIntentTimelineProvider {
         let at = wantsHere && here != nil
             ? (here!.latitude, here!.longitude) : (city.center[0], city.center[1])
         let tz = city.timezone.flatMap(TimeZone.init(identifier:)) ?? .current
-        guard let feed = try? await Store.fetch("widget/\(city.id).json", as: WidgetFeed.self) else {
+        guard let feed = try? await Store.fetch("widget/\(city.id).json", as: WidgetFeed.self, fresh: fresh) else {
             return Entry(date: now, topic: topic, picks: [], cityName: city.name, cityId: city.id, needsCity: false)
         }
-        return Entry(date: now, topic: topic, picks: Ranking.picks(feed, topic: topic, at: at, now: now, tz: tz),
+        let ranked = Array(Ranking.picks(feed, topic: topic, at: at, now: now, tz: tz).prefix(Paging.maxPicks))
+        return Entry(date: now, topic: topic, picks: ranked,
                      cityName: city.name, cityId: city.id, needsCity: false)
     }
 }
@@ -227,6 +291,37 @@ struct EmptyState: View {
     }
 }
 
+/// ‹ "2 of 8" ›. Each arrow is a 44-pt button running FlipIntent; the count says where you are.
+struct Flipper: View {
+    let entry: Entry
+    let per: Int
+    let vertical: Bool
+    var body: some View {
+        let pages = Paging.pageCount(entry.picks.count, per: per)
+        let label = Text(Paging.label(page: entry.page, count: entry.picks.count, per: per))
+            .font(.system(size: 12, weight: .bold)).foregroundStyle(Palette.muted)
+            .lineLimit(1).minimumScaleFactor(0.7)
+        let back = arrow("chevron.left", step: -1, pages: pages, name: "Previous")
+        let next = arrow("chevron.right", step: 1, pages: pages, name: "Next")
+        if vertical {
+            VStack(spacing: 2) { back; label; next }.frame(width: 44)
+        } else {
+            HStack(spacing: 8) { back; label; next }.frame(height: 30)
+        }
+    }
+    func arrow(_ symbol: String, step: Int, pages: Int, name: String) -> some View {
+        Button(intent: FlipIntent(key: entry.pageKey, step: step, pages: pages)) {
+            Image(systemName: symbol)
+                .font(.system(size: 15, weight: .bold)).foregroundStyle(Palette.accent)
+                .frame(width: 44, height: vertical ? 44 : 30)
+                .background(Palette.accent.opacity(0.12), in: Circle().inset(by: vertical ? 6 : 0))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(name)
+    }
+}
+
 struct SkellyWidgetView: View {
     @Environment(\.widgetFamily) var family
     let entry: Entry
@@ -239,19 +334,26 @@ struct SkellyWidgetView: View {
                 case .systemSmall:
                     Poster(pick: entry.picks[0])
                 case .systemLarge:
+                    // Four at a time, two by two, with ‹ 1–4 of 8 › under them.
+                    let shown = Paging.slice(entry.picks, page: entry.page, per: 4)
                     VStack(spacing: 8) {
-                        link(entry.picks[0]) { Poster(pick: entry.picks[0], big: true) }
-                        HStack(spacing: 8) {
-                            ForEach(Array(entry.picks.dropFirst().prefix(2).enumerated()), id: \.offset) { _, p in
-                                link(p) { Poster(pick: p) }
+                        ForEach(0..<2, id: \.self) { row in
+                            HStack(spacing: 8) {
+                                ForEach(0..<2, id: \.self) { col in
+                                    let i = row * 2 + col
+                                    if i < shown.count { link(shown[i]) { Poster(pick: shown[i]) } }
+                                    else { Color.clear }
+                                }
                             }
                         }
+                        if entry.picks.count > 4 { Flipper(entry: entry, per: 4, vertical: false) }
                     }
                 default:
-                    HStack(spacing: 8) {
-                        ForEach(Array(entry.picks.prefix(2).enumerated()), id: \.offset) { _, p in
-                            link(p) { Poster(pick: p) }
-                        }
+                    // One at a time, with ‹ 2 of 8 › beside it.
+                    let shown = Paging.slice(entry.picks, page: entry.page, per: 1)
+                    HStack(spacing: 6) {
+                        if let p = shown.first { link(p) { Poster(pick: p, big: true) } }
+                        if entry.picks.count > 1 { Flipper(entry: entry, per: 1, vertical: true) }
                     }
                 }
             }
@@ -271,7 +373,7 @@ struct SkellyWidget: Widget {
             SkellyWidgetView(entry: entry)
         }
         .configurationDisplayName("Near you")
-        .description("The nearest events or games this week.")
+        .description("The nearest events or games this week. Tap ‹ › to see more.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
         .contentMarginsDisabled()
     }
@@ -294,7 +396,12 @@ enum WidgetLocation {
 
     private static let key = "skelly.widget.lastLocation"
 
-    static func current(timeout: TimeInterval = 6) async -> Result {
+    /// `recent` > 0: a fix kept within that many seconds is used as is (a flip redraw).
+    static func current(timeout: TimeInterval = 6, recent: TimeInterval = 0) async -> Result {
+        if recent > 0, let v = UserDefaults.standard.array(forKey: key) as? [Double], v.count == 3,
+           Date().timeIntervalSince1970 - v[2] < recent {
+            return .here(CLLocationCoordinate2D(latitude: v[0], longitude: v[1]))
+        }
         let manager = CLLocationManager()
         switch manager.authorizationStatus {
         case .denied, .restricted: return remembered().map(Result.here) ?? .notAllowed
@@ -326,11 +433,11 @@ enum WidgetLocation {
     /// Rounded to about a kilometre: enough to pick the city and sort by distance.
     private static func remember(_ c: CLLocationCoordinate2D) {
         let r = { (v: Double) in (v * 100).rounded() / 100 }
-        UserDefaults.standard.set([r(c.latitude), r(c.longitude)], forKey: key)
+        UserDefaults.standard.set([r(c.latitude), r(c.longitude), Date().timeIntervalSince1970], forKey: key)
     }
 
     private static func remembered() -> CLLocationCoordinate2D? {
-        guard let v = UserDefaults.standard.array(forKey: key) as? [Double], v.count == 2 else { return nil }
+        guard let v = UserDefaults.standard.array(forKey: key) as? [Double], v.count >= 2 else { return nil }
         return CLLocationCoordinate2D(latitude: v[0], longitude: v[1])
     }
 }
