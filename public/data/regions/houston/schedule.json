@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T18:20:12.918Z",
+  "generatedAt": "2026-12-09T22:20:39.813Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -79,7 +79,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-09T18:14:05.266Z",
+      "checkedAt": "2026-12-09T22:14:41.408Z",
       "count": 22
     },
     {
@@ -108,7 +108,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-09T18:14:11.599Z",
+      "checkedAt": "2026-12-09T22:14:42.217Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -562,6 +562,7 @@
       "level": "All levels",
       "price": "$12",
       "note": "Hosted by Blastros Sand Volleyball, every Saturday.",
+      "canceled": true,
       "capacity": 100,
       "signup": {
         "url": "https://reclub.co/m/72MG0U",
@@ -574,7 +575,7 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-09",
       "venueId": "src-houston-stars",
-      "status": "scheduled"
+      "status": "cancelled"
     },
     {
       "id": "reclub-LWJRX3",
