@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T14:50:11.755Z",
+  "generatedAt": "2026-12-09T15:54:54.161Z",
   "region": {
     "id": "austin",
     "name": "Austin, TX",
@@ -17,7 +17,7 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-12-09T14:44:03.845Z",
+      "checkedAt": "2026-12-09T15:49:04.143Z",
       "count": 235
     },
     {
@@ -30,7 +30,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-12-09T14:44:03.845Z",
+      "checkedAt": "2026-12-09T15:49:04.143Z",
       "count": 119
     },
     {
@@ -43,7 +43,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-12-09T14:44:03.846Z",
+      "checkedAt": "2026-12-09T15:49:04.143Z",
       "count": 0
     },
     {
@@ -56,7 +56,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-12-09T14:44:03.846Z",
+      "checkedAt": "2026-12-09T15:49:04.144Z",
       "count": 23
     },
     {
@@ -109,7 +109,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-09T14:14:21.367Z",
+      "checkedAt": "2026-12-09T15:49:04.144Z",
       "count": 9
     },
     {
@@ -136,7 +136,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-09T14:14:22.707Z",
+      "checkedAt": "2026-12-09T15:49:04.144Z",
       "count": 2
     },
     {
@@ -154,11 +154,9 @@
           "url": "https://volleyballaustin.leagueapps.com/events/1647613-open-plays"
         }
       ],
-      "ok": false,
-      "checkedAt": "2026-12-09T14:44:03.847Z",
-      "failingSince": "2026-12-07T18:14:15.924Z",
-      "error": "fetch failed",
-      "kept": 1
+      "ok": true,
+      "checkedAt": "2026-12-09T15:49:05.118Z",
+      "count": 1
     },
     {
       "id": "austin-meetup",
@@ -208,7 +206,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-12-09T14:44:03.847Z",
+      "checkedAt": "2026-12-09T15:49:07.718Z",
       "count": 38
     },
     {
@@ -221,7 +219,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-12-09T14:44:04.149Z",
+      "checkedAt": "2026-12-09T15:49:08.894Z",
       "count": 18
     },
     {
@@ -251,7 +249,7 @@
       "kind": "City parks schedule",
       "site": "https://parks.georgetown.org/?p=18244",
       "ok": false,
-      "checkedAt": "2026-12-09T14:44:05.816Z",
+      "checkedAt": "2026-12-09T15:49:14.437Z",
       "failingSince": "2026-11-15T16:13:18.374Z",
       "error": "fetch failed",
       "kept": 0
@@ -6626,32 +6624,6 @@
       "status": "scheduled"
     },
     {
-      "id": "opencourt-e64255a1-2885-4891-9c1d-6e93ac9b7c93",
-      "date": "2026-12-09",
-      "start": "07:00",
-      "end": "09:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 2 · Intermediate",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$8 / person (nonmember)",
-      "level": "2.5–3.59 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e64255a1-2885-4891-9c1d-6e93ac9b7c93",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e64255a1-2885-4891-9c1d-6e93ac9b7c93",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-09",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
       "id": "opencourt-d2f26587-f518-4678-a974-89f9d5914312",
       "date": "2026-12-09",
       "start": "09:00",
@@ -6681,7 +6653,7 @@
       "id": "opencourt-9d5f88a1-0349-47e5-a992-a5f31295ee25",
       "date": "2026-12-09",
       "start": "10:00",
-      "end": "12:00",
+      "end": "13:00",
       "sport": "pickleball",
       "title": "Austin PickleHaus · Level 2 · Intermediate",
       "venue": "Austin PickleHaus",
@@ -6733,7 +6705,7 @@
       "id": "opencourt-ed220f42-c721-40e6-847e-f1dd5dfdaf22",
       "date": "2026-12-09",
       "start": "13:00",
-      "end": "15:00",
+      "end": "16:00",
       "sport": "pickleball",
       "title": "Austin PickleHaus · All Levels $5 Happy Hour Open Play",
       "venue": "Austin PickleHaus",
@@ -6833,6 +6805,32 @@
       "status": "scheduled"
     },
     {
+      "id": "opencourt-2f9aa186-3e31-4b3e-b4dc-4b8a6f2c133c",
+      "date": "2026-12-09",
+      "start": "18:00",
+      "end": "20:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 2 · Intermediate",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "2.5–3.59 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/2f9aa186-3e31-4b3e-b4dc-4b8a6f2c133c",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/2f9aa186-3e31-4b3e-b4dc-4b8a6f2c133c",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-09",
+      "venueId": "austin-picklehaus",
+      "status": "scheduled"
+    },
+    {
       "id": "opencourt-2ceb0ca4-661f-4950-8441-c81c723a898b",
       "date": "2026-12-09",
       "start": "19:00",
@@ -6859,22 +6857,22 @@
       "status": "scheduled"
     },
     {
-      "id": "opencourt-2f9aa186-3e31-4b3e-b4dc-4b8a6f2c133c",
+      "id": "opencourt-e64255a1-2885-4891-9c1d-6e93ac9b7c93",
       "date": "2026-12-09",
-      "start": "18:00",
-      "end": "20:00",
+      "start": "07:00",
+      "end": "09:00",
       "sport": "pickleball",
       "title": "Austin PickleHaus · Level 2 · Intermediate",
       "venue": "Austin PickleHaus",
       "city": "Pflugerville",
       "surface": "indoor",
       "type": "Open play",
-      "price": "$15 / person (nonmember)",
+      "price": "$8 / person (nonmember)",
       "level": "2.5–3.59 recommended",
       "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/2f9aa186-3e31-4b3e-b4dc-4b8a6f2c133c",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e64255a1-2885-4891-9c1d-6e93ac9b7c93",
       "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/2f9aa186-3e31-4b3e-b4dc-4b8a6f2c133c",
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/e64255a1-2885-4891-9c1d-6e93ac9b7c93",
         "label": "View event & book"
       },
       "sourceId": "austin-picklehaus",
@@ -9729,7 +9727,23 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-09",
       "venueId": "volleyworld-pflugerville",
-      "status": "scheduled"
+      "status": "scheduled",
+      "alsoOn": [
+        {
+          "sourceId": "reclub",
+          "id": "reclub-EC0ITB",
+          "title": "Adult Training w/Adan",
+          "signup": {
+            "url": "https://reclub.co/m/EC0ITB",
+            "label": "Sign up on Reclub"
+          },
+          "source": "https://reclub.co/m/EC0ITB"
+        }
+      ],
+      "price": "$25",
+      "fieldSources": {
+        "price": "reclub"
+      }
     },
     {
       "id": "volleyworld-2026-12-10-20:30-georgetown",
@@ -10703,9 +10717,8 @@
       "sport": "volleyball",
       "region": "austin",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-07",
+      "verifiedAt": "2026-12-09",
       "venueId": "austin-sports-center-central",
-      "checkFailed": "2026-12-09",
       "status": "scheduled"
     },
     {
@@ -13225,7 +13238,7 @@
       "price": "Timed tickets",
       "startsOn": "2026-11-20",
       "validUntil": "2027-01-03",
-      "verifiedAt": "2026-12-06",
+      "verifiedAt": "2026-12-09",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "signup": {
         "url": "https://fourseasonsaustin.ticketspice.com/ice-rodeo-26-27",
@@ -13235,7 +13248,6 @@
       "sourceId": "manual",
       "region": "austin",
       "timezone": "America/Chicago",
-      "sourceChanged": "2026-12-09",
       "venueId": "four-seasons-austin",
       "status": "scheduled"
     },
@@ -13265,11 +13277,10 @@
       "sport": "ice_skating",
       "surface": "outdoor",
       "type": "Public skate",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-09",
       "sourceId": "manual",
       "region": "austin",
       "timezone": "America/Chicago",
-      "sourceChanged": "2026-12-07",
       "venueId": "long-center",
       "status": "scheduled"
     },
@@ -13296,11 +13307,10 @@
       "sport": "ice_skating",
       "surface": "outdoor",
       "type": "Public skate",
-      "verifiedAt": "2026-12-03",
+      "verifiedAt": "2026-12-09",
       "sourceId": "manual",
       "region": "austin",
       "timezone": "America/Chicago",
-      "sourceChanged": "2026-12-07",
       "venueId": "long-center",
       "status": "scheduled"
     },

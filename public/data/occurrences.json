@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-09T14:50:11.755Z",
+  "generatedAt": "2026-12-09T15:54:54.161Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -295,7 +295,7 @@
       "level": "2.5–3.59 recommended",
       "price": "$8 / person (nonmember)",
       "starts_at": "2026-12-09T16:00:00.000Z",
-      "ends_at": "2026-12-09T18:00:00.000Z",
+      "ends_at": "2026-12-09T19:00:00.000Z",
       "signup_url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/9d5f88a1-0349-47e5-a992-a5f31295ee25",
       "signup_label": "View event & book",
       "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
@@ -800,7 +800,7 @@
       "level": null,
       "price": "$5 / person (nonmember)",
       "starts_at": "2026-12-09T19:00:00.000Z",
-      "ends_at": "2026-12-09T21:00:00.000Z",
+      "ends_at": "2026-12-09T22:00:00.000Z",
       "signup_url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/ed220f42-c721-40e6-847e-f1dd5dfdaf22",
       "signup_label": "View event & book",
       "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
@@ -1056,7 +1056,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -1083,7 +1083,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -2242,7 +2242,7 @@
       "venue": "Volleyworld (Pflugerville)",
       "city": "Pflugerville",
       "level": "Adults · Adan",
-      "price": null,
+      "price": "$25",
       "starts_at": "2026-12-10T03:00:00.000Z",
       "ends_at": "2026-12-10T04:30:00.000Z",
       "signup_url": "https://app.arketa.co/volleyworld/checkout/wk0RBnF3mJaRrthUCU6I",
@@ -2255,7 +2255,22 @@
         "type": "Training",
         "capacity": 12,
         "spotsLeft": 12,
-        "classId": "wk0RBnF3mJaRrthUCU6I"
+        "classId": "wk0RBnF3mJaRrthUCU6I",
+        "alsoOn": [
+          {
+            "sourceId": "reclub",
+            "id": "reclub-EC0ITB",
+            "title": "Adult Training w/Adan",
+            "signup": {
+              "url": "https://reclub.co/m/EC0ITB",
+              "label": "Sign up on Reclub"
+            },
+            "source": "https://reclub.co/m/EC0ITB"
+          }
+        ],
+        "fieldSources": {
+          "price": "reclub"
+        }
       },
       "venue_id": "volleyworld-pflugerville",
       "status": "scheduled",
@@ -3258,7 +3273,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -3285,7 +3300,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -5317,7 +5332,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -5428,7 +5443,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -7491,7 +7506,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -8606,7 +8621,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -8826,7 +8841,7 @@
       "signup_label": "Register on LeagueApps",
       "note": "Hosted by Volleyball Austin (NAGVA club; everyone welcome).",
       "canceled": false,
-      "verified_at": "2026-12-07",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "indoor",
         "type": "Open play"
@@ -9718,7 +9733,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -9745,7 +9760,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -10911,7 +10926,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -10938,7 +10953,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -11937,7 +11952,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -11964,7 +11979,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -12801,7 +12816,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -12828,7 +12843,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -13392,7 +13407,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -13447,7 +13462,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -14012,7 +14027,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -14501,7 +14516,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -15013,7 +15028,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -15040,7 +15055,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -15550,7 +15565,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -15577,7 +15592,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -16171,7 +16186,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -16198,7 +16213,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -16536,7 +16551,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -16563,7 +16578,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -16698,7 +16713,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -16725,7 +16740,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -16914,7 +16929,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -16941,7 +16956,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -17049,7 +17064,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -17076,7 +17091,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -17184,7 +17199,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -17211,7 +17226,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -17346,7 +17361,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -17373,7 +17388,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -17535,7 +17550,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -17562,7 +17577,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -17697,7 +17712,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -17724,7 +17739,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -17913,7 +17928,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -17940,7 +17955,7 @@
       "signup_label": "Timed tickets",
       "note": "Seasonal outdoor rink at the hotel. Tickets are one-hour timed sessions; prices are on the ticket page.",
       "canceled": false,
-      "verified_at": "2026-12-06",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
@@ -18075,7 +18090,7 @@
       "signup_label": "Tickets",
       "note": "Seasonal outdoor rink on the Long Center terrace. Holidays open 10am–10pm. Riverside Dr is closed for construction: park in the PEC garage off Barton Springs Rd.",
       "canceled": false,
-      "verified_at": "2026-12-03",
+      "verified_at": "2026-12-09",
       "attributes": {
         "surface": "outdoor",
         "type": "Public skate"
