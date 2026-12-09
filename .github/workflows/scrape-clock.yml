@@ -35,16 +35,18 @@ jobs:
     steps:
       - name: Start the scrape on schedule
         run: |
-          # Four times a day, at 8:13, 12:13, 16:13 and 20:13 Austin time. The loop still wakes
-          # every 30 minutes; only those ticks start a scrape. Austin's UTC offset is whole
-          # hours, so :13 UTC is :13 local.
+          # Every 15 minutes it starts the push sender (reminders and moved/cancelled alerts, which
+          # need a 15-minute cadence; GitHub's own cron ran it twice in 36 hours, Dec 8-9 2026).
+          # Four times a day, at 8:13, 12:13, 16:13 and 20:13 Austin time, it also starts the
+          # scrape. Austin's UTC offset is whole hours, so :13 UTC is :13 local.
           stop=$(( $(date +%s) + 5 * 3600 + 30 * 60 ))
           offset=$(( 13 * 60 ))
           while :; do
             now=$(date +%s)
-            next=$(( ( (now - offset) / 1800 + 1 ) * 1800 + offset ))
+            next=$(( ( (now - offset) / 900 + 1 ) * 900 + offset ))
             [ "$next" -ge "$stop" ] && break
             sleep $(( next - now ))
+            gh workflow run push.yml --ref main || echo "::warning::Couldn't start the push sender."
 
             hour=$(TZ=America/Chicago date +%-H); min=$(TZ=America/Chicago date +%-M)
             case "$hour:$min" in
