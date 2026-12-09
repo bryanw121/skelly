@@ -57,7 +57,9 @@ export function parseProgram(html, url) {
   const pid = url.match(/-(\d{6,})$/)?.[1];
   return {
     id: `active-${pid}`,
-    days: [...new Set(days)], start: from.time, end: until.time, startsOn: from.date, validUntil: until.date,
+    // The season's endDate carries a time of its own (Fort Worth: 14:00 on a program that starts at
+    // 18:00), so it is the session's end only when it comes after the start (#388).
+    days: [...new Set(days)], start: from.time, end: until.time > from.time ? until.time : null, startsOn: from.date, validUntil: until.date,
     title: name || 'Open play', venue: place.name ?? null, city: a.addressLocality ?? null,
     venueAddress: [a.streetAddress, a.addressLocality, a.addressRegion, a.postalCode].filter(Boolean).join(', ') || undefined,
     surface: 'indoor', type: 'Open play',
