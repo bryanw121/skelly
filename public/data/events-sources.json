@@ -1,83 +1,90 @@
 {
- "generatedAt": "2026-12-10T20:05:30.112Z",
+ "generatedAt": "2026-12-10T20:29:26.363Z",
  "sources": [
   {
    "id": "allevents-austin",
    "ok": true,
    "count": 121,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-10T20:05:30.112Z"
+   "lastNonEmptyAt": "2026-12-10T20:29:26.363Z"
   },
   {
    "id": "visit-austin",
    "ok": true,
    "count": 3,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-10T20:05:30.112Z"
+   "lastNonEmptyAt": "2026-12-10T20:29:26.363Z"
   },
   {
    "id": "added-allevents-in-austin",
    "ok": true,
    "count": 1,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-10T20:05:30.112Z"
+   "lastNonEmptyAt": "2026-12-10T20:29:26.363Z"
   },
   {
    "id": "allevents-dallas",
    "ok": true,
    "count": 133,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-10T20:05:30.112Z"
+   "lastNonEmptyAt": "2026-12-10T20:29:26.363Z"
   },
   {
    "id": "allevents-north-dallas",
    "ok": true,
    "count": 151,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-10T20:05:30.112Z"
+   "lastNonEmptyAt": "2026-12-10T20:29:26.363Z"
   },
   {
    "id": "allevents-fort-worth",
    "ok": true,
    "count": 139,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-10T20:05:30.112Z"
+   "lastNonEmptyAt": "2026-12-10T20:29:26.363Z"
   },
   {
    "id": "visit-dfw",
    "ok": true,
    "count": 9,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-10T20:05:30.112Z"
+   "lastNonEmptyAt": "2026-12-10T20:29:26.363Z"
   },
   {
    "id": "allevents-houston",
    "ok": true,
    "count": 109,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-10T20:05:30.112Z"
+   "lastNonEmptyAt": "2026-12-10T20:29:26.363Z"
   },
   {
    "id": "allevents-seattle",
    "ok": true,
    "count": 102,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-10T20:05:30.112Z"
+   "lastNonEmptyAt": "2026-12-10T20:29:26.363Z"
+  },
+  {
+   "id": "added-morimatchabar-com-austin",
+   "ok": true,
+   "count": 25,
+   "emptyRuns": 0,
+   "lastNonEmptyAt": "2026-12-10T20:29:26.363Z"
   },
   {
    "id": "weekly-markets",
    "ok": true,
    "count": 14,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-10T20:05:30.112Z"
+   "lastNonEmptyAt": "2026-12-10T20:29:26.363Z"
   },
   {
    "id": "instagram",
-   "ok": true,
+   "ok": false,
    "count": 0,
-   "emptyRuns": 1,
+   "emptyRuns": 2,
    "lastNonEmptyAt": "2026-12-10T08:56:38.117Z",
-   "error": "Meta's hourly allowance is 97% used: stopped after 1 account(s); the rest are first next run"
+   "error": "Instagram API: OAuthException 4 (rate limit)"
   }
  ]
 }
