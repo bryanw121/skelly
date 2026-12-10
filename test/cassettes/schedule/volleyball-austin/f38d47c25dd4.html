@@ -116,7 +116,7 @@
 
 
 			<!--
-			<link rel="image_src" href="https://svite-league-apps-static.s3.amazonaws.com/_i/favicon.ico" />
+			<link rel="image_src" href="https://leagueapps-com-can-static.s3.amazonaws.com/_i/favicon.ico" />
 			-->
 			
 				
@@ -135,10 +135,10 @@
 				
 			
 
-			<link rel="stylesheet" type="text/css" href="https://svite-league-apps-static.s3.amazonaws.com/_c/prod/vendor/reset.css?v=1795471023634" media="screen" />
+			<link rel="stylesheet" type="text/css" href="https://leagueapps-com-can-static.s3.amazonaws.com/_c/prod/vendor/reset.css?v=1796853237806" media="screen" />
 
       
-      <link href="https://svite-league-apps-static.s3.amazonaws.com/_c/prod/member-portal/index.css?v=1795471023634" rel="stylesheet" type="text/css" />
+      <link href="https://leagueapps-com-can-static.s3.amazonaws.com/_c/prod/member-portal/index.css?v=1796853237806" rel="stylesheet" type="text/css" />
 
 			<!-- this is the theme css to be injected if "use default css" is set to TRUE -->
 			
@@ -147,7 +147,7 @@
           <!--  #foundation3 flag - if using skin 6 and telsa turned on use the proper default.css to allow for proper theme creation  -->
 					
 					
-						<link rel="stylesheet" type="text/css" href="https://svite-league-apps-static.s3.amazonaws.com/_c/prod/member-portal-old/f3.css?v=1795471023634" media="screen" id="theme-css" />
+						<link rel="stylesheet" type="text/css" href="https://leagueapps-com-can-static.s3.amazonaws.com/_c/prod/member-portal-old/f3.css?v=1796853237806" media="screen" id="theme-css" />
 					
           <!-- end of foundation styles -->
           <!-- grouped default-newreg, library, shared, webfonts, gen-1-templates.csc -->
@@ -155,9 +155,9 @@
           
 						
 						
-							<script type="text/javascript" src="https://svite-league-apps-static.s3.amazonaws.com/_s/jquery-3.6.2.min.js?v=1795471023634"></script>
-							<script type="text/javascript" src="https://svite-league-apps-static.s3.amazonaws.com/_s/jquery-migrate-3.4.0.min.js?v=1795471023634"></script>
-							<script type="text/javascript" src="https://svite-league-apps-static.s3.amazonaws.com/_s/jquery-ui-1.13.2.min.js?v=1795471023634"></script>
+							<script type="text/javascript" src="https://leagueapps-com-can-static.s3.amazonaws.com/_s/jquery-3.6.2.min.js?v=1796853237806"></script>
+							<script type="text/javascript" src="https://leagueapps-com-can-static.s3.amazonaws.com/_s/jquery-migrate-3.4.0.min.js?v=1796853237806"></script>
+							<script type="text/javascript" src="https://leagueapps-com-can-static.s3.amazonaws.com/_s/jquery-ui-1.13.2.min.js?v=1796853237806"></script>
 						
 					
 
@@ -173,23 +173,24 @@
 
 					<!--  IE HANDLERS -->
 					<!--[if IE 9]>
-					<link rel="stylesheet" type="text/css" href="https://svite-league-apps-static.s3.amazonaws.com/_c/prod/member-portal-old/06_utilities/default-ie9.css?v=1795471023634" media="screen" />
+					<link rel="stylesheet" type="text/css" href="https://leagueapps-com-can-static.s3.amazonaws.com/_c/prod/member-portal-old/06_utilities/default-ie9.css?v=1796853237806" media="screen" />
 					<![endif]-->
 					<!--[if lte IE 8]>
-					<link rel="stylesheet" type="text/css" href="https://svite-league-apps-static.s3.amazonaws.com/_c/prod/member-portal-old/06_utilities/default-ie.css?v=1795471023634" media="screen" />
+					<link rel="stylesheet" type="text/css" href="https://leagueapps-com-can-static.s3.amazonaws.com/_c/prod/member-portal-old/06_utilities/default-ie.css?v=1796853237806" media="screen" />
 					<![endif]-->
 					<!--[if lt IE 8]>
-					<link rel="stylesheet" type="text/css" href="https://svite-league-apps-static.s3.amazonaws.com/_c/prod/member-portal-old/06_utilities/default-ie7.css?v=1795471023634" media="screen" />
+					<link rel="stylesheet" type="text/css" href="https://leagueapps-com-can-static.s3.amazonaws.com/_c/prod/member-portal-old/06_utilities/default-ie7.css?v=1796853237806" media="screen" />
 					<![endif]-->
 					<!--[if lte IE 8]>
-					<link rel="stylesheet" type="text/css" href="https://svite-league-apps-static.s3.amazonaws.com/_c/prod/member-portal-old/06_utilities/shared-ie8.css?v=1795471023634" media="screen" />
+					<link rel="stylesheet" type="text/css" href="https://leagueapps-com-can-static.s3.amazonaws.com/_c/prod/member-portal-old/06_utilities/shared-ie8.css?v=1796853237806" media="screen" />
 					<![endif]-->
 
-          <link rel="stylesheet" type="text/css" href="https://svite-league-apps-static.s3.amazonaws.com/_c/prod/member-portal/blur.css?v=1795471023634" media="screen" />
+          <link rel="stylesheet" type="text/css" href="https://leagueapps-com-can-static.s3.amazonaws.com/_c/prod/member-portal/blur.css?v=1796853237806" media="screen" />
 
 					<style type="text/css" id="wizard-css">
 						/*  ----------------------------------------------------------
 	T H E M E   E D I T O R   S T Y L E S - All Colors Must Be Separate for	multiple theme support
+	USE THIS FOR THEME EDITOR - JAVIE 3/31/2025 - We need to remove the old one
 -------------------------------------------------------------- */
 /* CSS variables for using theme colors outside of this file */
 :root {
@@ -245,12 +246,14 @@ p, dt, dd, li {
 /* Links */
 a { color: #c34e4b; }
 a:hover { color: #1d4483; }
-.btn {
+.btn, .add-to-cart-btn, .btn.cart-btn {
 	background-color: #ee5f5b;
 	color: #ffffff;
+	padding: 8px 20px;
+	border-radius: 4px;
 }
 
-.btn:hover {
+.btn:hover, .add-to-cart-btn:hover, .btn.cart-btn:hover  {
 	background-color: #1d4483;
 	color: #ffffff;
 }
@@ -366,48 +369,62 @@ h2 {
     color: #484848;
 }
 
-/* Dashboard Tabs :: EN-560 */
-.simple-tabs__sites li {
-    background-color: #ee5f5b;
+#prod-details header{
+	background-color: var(--account-nav-background-color);
 }
 
-.simple-tabs__sites li.current {
-    background-color: #1d4483;
+/* Member Dashboard */
+.nav-item.active .nav-link, .nav-item.active .nav-link-main {
+	background-color: #ee5f5b;
+	color: ${buttonTexColor};
 }
 
-.simple-tabs__sites li.current::before {
-    border-top-color: #1d4483;
+.nav-link-main:hover, .nav-section-header:hover {
+	background-color: #1d4483;
+	color: ${buttonTexColor};
 }
 
-.simple-tabs__sites li::before {
-    border-top-color: #ee5f5b;
+.edit-button, 
+.la-action-button {
+	background-color: #ee5f5b;
+	color: ${buttonColor};
 }
 
-.simple-tabs__sites li:hover {
-    background-color: #1d4483;
+.edit-button:hover, 
+.la-action-button:hover {
+	background-color: #1d4483;
+	color: ${buttonColorHoverColor};
 }
-
-.simple-tabs__sites li:hover::before {
-    border-top-color: #1d4483;
-}
-
-.simple-tabs__sites a {
-    color: #ffffff;
-}
-
-.simple-tabs__sites li:hover a {
-    color: #ffffff;
-}
-
 					</style>
 
 					<!-- BEGIN :: Site-Wide Custom CSS-->
 					<style type="text/css" id="custom-css">
-						 #account-nav a {
+						/* Account Navigation */
+#account-nav a {
     color: #000000;
     margin: 0 3px;
+}
+#account-nav a:hover {
+    color: #000000;
+}
+
+/* Desktop VBA Logo Size Adjustment */
+@media screen and (min-width: 992px) {
+    .la--header__banner .la__logo img {
+        max-width: 150px !important;
+        height: auto !important;
     }
-    #account-nav a:hover { color: #000000 }
+
+    .la__logo #the-logo {
+        padding: 8px 16px !important;
+    }
+}
+/* Desktop Member Dashboard Layout Adjustment */
+@media screen and (min-width: 992px) {
+    #content.flex-left-col:has(> nav.sidebar) {
+        padding-top: 120px !important;
+    }
+}
 					</style>
 					<!-- END :: Site-Wide Custom CSS -->
 
@@ -418,17 +435,17 @@ h2 {
 				
 			
 
-			<script type="text/javascript" src="https://svite-league-apps-static.s3.amazonaws.com/_s/jquery.tipsy.js?v=1795471023634"></script>
-      <script type="text/javascript" src="https://svite-league-apps-static.s3.amazonaws.com/_s/modernizr-prod.js?v=1795471023634"></script>
-			<script type="text/javascript" src="https://svite-league-apps-static.s3.amazonaws.com/_s/sv-core.js?v=1795471023634"></script>
-			<script type="text/javascript" src="https://svite-league-apps-static.s3.amazonaws.com/_s/_site2.0/site.js?v=1795471023634"></script>
-			<script type="text/javascript" src="https://svite-league-apps-static.s3.amazonaws.com/_s/shared.js?v=1795471023634"></script>
-			<script type="text/javascript" src="https://svite-league-apps-static.s3.amazonaws.com/_s/_site2.0/theme-default.js?v=1795471023634"></script>
-			<script type="text/javascript" src="https://svite-league-apps-static.s3.amazonaws.com/_s/generic.js?v=1795471023634"></script>
+			<script type="text/javascript" src="https://leagueapps-com-can-static.s3.amazonaws.com/_s/jquery.tipsy.js?v=1796853237806"></script>
+      <script type="text/javascript" src="https://leagueapps-com-can-static.s3.amazonaws.com/_s/modernizr-prod.js?v=1796853237806"></script>
+			<script type="text/javascript" src="https://leagueapps-com-can-static.s3.amazonaws.com/_s/sv-core.js?v=1796853237806"></script>
+			<script type="text/javascript" src="https://leagueapps-com-can-static.s3.amazonaws.com/_s/_site2.0/site.js?v=1796853237806"></script>
+			<script type="text/javascript" src="https://leagueapps-com-can-static.s3.amazonaws.com/_s/shared.js?v=1796853237806"></script>
+			<script type="text/javascript" src="https://leagueapps-com-can-static.s3.amazonaws.com/_s/_site2.0/theme-default.js?v=1796853237806"></script>
+			<script type="text/javascript" src="https://leagueapps-com-can-static.s3.amazonaws.com/_s/generic.js?v=1796853237806"></script>
         
       
         
-        <script src="https://svite-league-apps-static.s3.amazonaws.com/_s/skins/skin6.js?v=1795471023634"></script>
+        <script src="https://leagueapps-com-can-static.s3.amazonaws.com/_s/skins/skin6.js?v=1796853237806"></script>
       
 
 			<!--  Skin Header Meta Data, this adds alert('hi') for MP Calendar in svssc -->
@@ -551,6 +568,7 @@ h2 {
 
 
 	
+
 
 
 
@@ -850,16 +868,6 @@ $(function() {
 								<dl class="sub-nav">
 									
 										
-											<dt>Sports</dt>
-										
-										
-									
-										
-										
-											<dd><a href="/leagues/volleyball-(indoor)">Volleyball (Indoor)</a></dd>
-										
-									
-										
 										
 											<dd><a href="/pages/ratings">Ratings</a></dd>
 										
@@ -985,8 +993,6 @@ if(ngpUrl != 'undefined' && ngpUrl != '' && ngpUrl != 'null'){
 
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"Dec 6, 2026 (Sunday)","description":"Come play with Volleyball Austin at our Open Play! We will have 1 court for Lower (social) and 2 courts for Upper (skilled) level play. For the safety and…","url":"https://volleyballaustin.leagueapps.com/events/5185732-dec-6-2026-sunday","startDate":"2026-12-06","endDate":"2026-12-06","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Austin Sports Center - Central","address":{"@type":"PostalAddress","streetAddress":"425 Woodward St.","addressLocality":"Austin","addressRegion":"TX","postalCode":"78704"}},"organizer":{"@type":"SportsOrganization","name":"Volleyball Austin","url":"https://volleyballaustin.leagueapps.com"}}</script>
-
 
 <script type="text/javascript">
 <!--//--><![CDATA[//><!--
@@ -1056,79 +1062,8 @@ $(function(){
 					
 					
 					
-						
-						
-						
-							
-								
-								
-									
-										
-										
-											
-										
-									
-									<span id="staff-reg-roles" style="display:none"></span>
-                                    <script>
-                                        function program_5185732_RegButtonHandler() {
-                                            handleReg(
-                                                true,
-                                                null,
-                                                null,
-                                                null,
-                                                1647613,
-                                                null,
-                                                true,
-                                                false,
-                                                $('#staff-reg-roles').text(),
-                                                false,
-                                                false,
-                                                false,
-                                                false,
-                                                false,
-                                                true,
-                                                false,
-                                                false,
-                                                'OPEN',
-                                                true,
-                                                '0.0',
-                                                '0.0',
-                                                '12.0',
-                                                false,
-                                                'Transaction Fee',
-                                                false,
-                                                8.0,
-                                                '0.0',
-                                                '0.0',
-                                                false,
-                                                '0.0',
-                                                false,
-                                                '',
-                                                0,
-                                                'Group',
-                                                'Captain',
-                                                'Individual',
-                                                'Small Group',
-                                                'Processing Fee',
-                                                'Additional Team Fee',
-                                                false,
-                                                true,
-                                                false,
-                                                '',
-                                                '');
-                                        }
-                                        $(function(){
-                                            if (false) {
-                                                setTimeout(program_5185732_RegButtonHandler, 250);
-                                            }
-                                        });
-                                    </script>
-									<a id="programRegButton" onclick="program_5185732_RegButtonHandler(); return false;" href="#" class="btn large-btn right">Register</a>
-								
-								
-							
-						
 					
+						
 					
 				
 			
@@ -1421,11 +1356,11 @@ $(function(){
 		<strong>Nothing is open for registration here</strong>
 		<p style="font-size: 0.7em;">Registration may be closed, full, or by invitation only. Contact Volleyball Austin if you expected to register.</p>
 	</div>
-	<ul class="clr reg-types" id="reglist" data-scope="https://svite-league-apps-static.s3.amazonaws.com">
+	<ul class="clr reg-types" id="reglist" data-scope="https://leagueapps-com-can-static.s3.amazonaws.com">
 		
 			<li id="reg-fa">
 				<a id="reg-fa-url" href="#">
-					<img src="https://svite-league-apps-static.s3.amazonaws.com/_i/svg/player.png" alt="Free Agent image" />
+					<img src="https://leagueapps-com-can-static.s3.amazonaws.com/_i/svg/player.png" alt="Free Agent image" />
 					<span class="reg-details">
 						<strong>Free Agent</strong>
 					</span>
@@ -1435,7 +1370,7 @@ $(function(){
 
 			<li id="reg-sg">
 				<a id="reg-sg-url" href="#">
-					<img src="https://svite-league-apps-static.s3.amazonaws.com/_i/svg/team.png" alt="Small Group image" />
+					<img src="https://leagueapps-com-can-static.s3.amazonaws.com/_i/svg/team.png" alt="Small Group image" />
 					<span class="reg-details">
 						<strong>Small Group Member</strong>
 					</span>
@@ -1445,7 +1380,7 @@ $(function(){
 
 			<li id="reg-captain">
 				<a id="reg-captain-url" href="#">
-					<img src="https://svite-league-apps-static.s3.amazonaws.com/_i/svg/captain.png" alt="Team Captain image" />
+					<img src="https://leagueapps-com-can-static.s3.amazonaws.com/_i/svg/captain.png" alt="Team Captain image" />
 					<span class="reg-details">
 						<strong>Team Captain</strong>
 					</span>
@@ -1456,7 +1391,7 @@ $(function(){
 
 		<li id="reg-team">
 			<a id="reg-team-url" href="#">
-				<img src="https://svite-league-apps-static.s3.amazonaws.com/_i/svg/team.png" alt="Team Player image" />
+				<img src="https://leagueapps-com-can-static.s3.amazonaws.com/_i/svg/team.png" alt="Team Player image" />
 				<span class="reg-details">
 					<strong>Team Player</strong>
 				</span>
@@ -1491,7 +1426,7 @@ $(function(){
 			<input type="button" onclick="cOverlayClose('.post-registration')" value="Cancel" class="btn alt" style="cursor: pointer;" />
 		</div>
 		<div style="float: right; display: none;" id="progress">
-			<img src="https://svite-league-apps-static.s3.amazonaws.com/_i/ajax-loader.gif">
+			<img src="https://leagueapps-com-can-static.s3.amazonaws.com/_i/ajax-loader.gif">
 		</div>
 	</div>
 </div>
@@ -1700,16 +1635,6 @@ $(function(){
 								<dl class="sub-nav">
 									
 										
-											<dt>Sports</dt>
-										
-										
-									
-										
-										
-											<dd><a href="/leagues/volleyball-(indoor)">Volleyball (Indoor)</a></dd>
-										
-									
-										
 										
 											<dd><a href="/pages/ratings">Ratings</a></dd>
 										
@@ -1912,14 +1837,14 @@ $(function(){
 </footer>
 
 
-<script src="//svite-league-apps-static.s3.amazonaws.com/_s/slider.js"></script>
+<script src="//leagueapps-com-can-static.s3.amazonaws.com/_s/slider.js"></script>
 
 <script type='text/javascript'>
 /* <![CDATA[ */
 var FLEX = {"animation":"fade","pauseOnHover":"disable","controlNav":"enable","directionNav":"enable","animationDuration":"600","slideshowSpeed":"7000","pauseOnAction":"disable","controlsContainer":".flexslider"};
 /* ]]> */
 </script>
-<script type='text/javascript' src='//svite-league-apps-static.s3.amazonaws.com/_s/jquery-flex-slider.js'></script>
+<script type='text/javascript' src='//leagueapps-com-can-static.s3.amazonaws.com/_s/jquery-flex-slider.js'></script>
 
 				
 				
@@ -1994,7 +1919,7 @@ $('#feedback-link').hide();
 			
 
 
-			$.getScript("https://svite-league-apps-static.s3.amazonaws.com/_s/instafeed.min.js", function(){
+			$.getScript("https://leagueapps-com-can-static.s3.amazonaws.com/_s/instafeed.min.js", function(){
 				var splitToken = uToken.split(".");
 				var uId = splitToken[0];
 				var feed = new Instafeed({ 

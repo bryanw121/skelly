@@ -1,9 +1,9 @@
 {
- "recordedAt": "2026-12-02T08:15:49.904Z",
+ "recordedAt": "2026-12-10T01:06:54.035Z",
  "meta": {
   "unit": "schedule:dfw-city-active",
-  "now": "2026-12-02T08:15:49.904Z",
-  "count": 3
+  "now": "2026-12-10T01:06:54.035Z",
+  "count": 5
  },
  "requests": [
   {
@@ -19,6 +19,20 @@
    "status": 200,
    "contentType": "text/html",
    "body": "b99a390a6727.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.active.com/fort-worth-tx/volleyball?page=3",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "c7f31f0b83ff.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.active.com/fort-worth-tx/volleyball?page=4",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "d514f302e95b.html"
   },
   {
    "method": "GET",
@@ -43,6 +57,13 @@
   },
   {
    "method": "GET",
+   "url": "https://www.active.com/dallas-tx/volleyball?page=4",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "af9a29b1b8e4.html"
+  },
+  {
+   "method": "GET",
    "url": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-volleyball-2027-111280586",
    "status": 200,
    "contentType": "text/html",
@@ -64,10 +85,31 @@
   },
   {
    "method": "GET",
+   "url": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-basketball-volleyball-2027-110671208",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "c7017ca1e4e7.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-basketball-volleyball-2026-110671202",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "e6b5530e7796.html"
+  },
+  {
+   "method": "GET",
    "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=5200+Hemphill+Street%2C+Fort+Worth%2C+TX%2C+76115&benchmark=Public_AR_Current&format=json",
    "status": 200,
    "contentType": "application/json",
    "body": "9b79bb225c2c.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=6300+Welch+Avenue%2C+Fort+Worth%2C+TX%2C+76133&benchmark=Public_AR_Current&format=json",
+   "status": 200,
+   "contentType": "application/json",
+   "body": "7617d2646d62.json"
   }
  ]
 }
