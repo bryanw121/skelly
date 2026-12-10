@@ -1,6 +1,68 @@
 {
  "runs": [
   {
+   "job": "scrape",
+   "at": "2026-12-10T22:20:20.133Z",
+   "hosts": {
+    "sweatpals.com": {
+     "requests": 4,
+     "ok": 4,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1862
+    },
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 908
+    },
+    "app.getopencourt.com": {
+     "requests": 313,
+     "ok": 313,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 53973
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 12,
+     "ok": 12,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3568
+    },
+    "reclub.co": {
+     "requests": 63,
+     "ok": 63,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 87934
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2133
+    },
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 166
+    }
+   }
+  },
+  {
    "job": "geocode",
    "at": "2026-12-10T21:06:40.349Z",
    "hosts": {}
@@ -1833,52 +1895,6 @@
      "failed": 0,
      "skipped": 0,
      "ms": 260
-    }
-   }
-  },
-  {
-   "job": "events",
-   "at": "2026-12-08T18:30:30.119Z",
-   "hosts": {
-    "allevents.in": {
-     "requests": 103,
-     "ok": 103,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 45471
-    },
-    "www.austintexas.org": {
-     "requests": 5,
-     "ok": 5,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 758
-    },
-    "events.visitplano.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1462
-    },
-    "www.fortworth.com": {
-     "requests": 3,
-     "ok": 3,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 645
-    },
-    "graph.facebook.com": {
-     "requests": 127,
-     "ok": 117,
-     "strikes": 0,
-     "failed": 10,
-     "skipped": 0,
-     "ms": 104217
     }
    }
   }

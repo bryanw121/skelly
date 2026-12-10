@@ -1,8 +1,36 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-10T21:06:37.100Z",
+  "generatedAt": "2026-12-10T22:20:19.722Z",
   "horizonDays": 28,
   "occurrences": [
+    {
+      "id": "reclub-FIBA7A",
+      "session_id": "reclub-FIBA7A",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "FREE 99 — Open Play",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "level": "All levels",
+      "price": null,
+      "starts_at": "2026-12-10T23:00:00.000Z",
+      "ends_at": "2026-12-11T03:00:00.000Z",
+      "signup_url": "https://reclub.co/m/FIBA7A",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Blastros Sand Volleyball.",
+      "canceled": false,
+      "verified_at": "2026-12-10",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 48
+      },
+      "venue_id": "src-houston-stars",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
     {
       "id": "active-110579770-2026-12-10",
       "session_id": "active-110579770",
@@ -111,6 +139,34 @@
         "capacity": 120
       },
       "venue_id": "src-spike-sport-club",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "reclub-9JQC51",
+      "session_id": "reclub-9JQC51",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "Texas Tornadoes Volleyball Pickup",
+      "venue": "Texas Tornadoes",
+      "city": "Houston",
+      "level": "All levels",
+      "price": "$10",
+      "starts_at": "2026-12-11T02:00:00.000Z",
+      "ends_at": "2026-12-11T04:00:00.000Z",
+      "signup_url": "https://reclub.co/m/9JQC51",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Tornadoes Takeover.",
+      "canceled": false,
+      "verified_at": "2026-12-10",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 14
+      },
+      "venue_id": "src-texas-tornadoes",
       "status": "scheduled",
       "previous_starts_at": null
     },

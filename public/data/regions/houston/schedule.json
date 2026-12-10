@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T21:06:37.100Z",
+  "generatedAt": "2026-12-10T22:20:19.722Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,8 +87,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-10T21:00:12.460Z",
-      "count": 30
+      "checkedAt": "2026-12-10T22:14:11.765Z",
+      "count": 32
     },
     {
       "id": "houston-city-active",
@@ -113,7 +113,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-10T21:00:22.542Z",
+      "checkedAt": "2026-12-10T22:14:19.143Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -611,6 +611,33 @@
       "previousStart": "2026-12-11 21:00"
     },
     {
+      "id": "reclub-FIBA7A",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "21:00",
+      "title": "FREE 99 — Open Play",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by Blastros Sand Volleyball.",
+      "capacity": 48,
+      "signup": {
+        "url": "https://reclub.co/m/FIBA7A",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/FIBA7A",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-10",
+      "venueId": "src-houston-stars",
+      "status": "scheduled"
+    },
+    {
       "id": "reclub-72MG0U",
       "date": "2026-12-12",
       "start": "16:00",
@@ -828,6 +855,33 @@
       "verifiedAt": "2026-12-10",
       "venueId": "src-texas-tornadoes",
       "status": "cancelled"
+    },
+    {
+      "id": "reclub-9JQC51",
+      "date": "2026-12-10",
+      "start": "20:00",
+      "end": "22:00",
+      "title": "Texas Tornadoes Volleyball Pickup",
+      "venue": "Texas Tornadoes",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Tornadoes Takeover.",
+      "capacity": 14,
+      "signup": {
+        "url": "https://reclub.co/m/9JQC51",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/9JQC51",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-10",
+      "venueId": "src-texas-tornadoes",
+      "status": "scheduled"
     },
     {
       "id": "reclub-JKJ89L",
