@@ -232,10 +232,11 @@ Loading is always shown with the same spinner: beside "Loading…" in a list, in
 
 1. Already read (a club, host, group, page or venue in the config)? Says so.
 2. A Reclub club, Sweatpals host or Meetup group, by link or by trying the name as an account name, with this sport in this region? Added.
-3. For Events, a link whose page carries event data the listing reader keeps (robots.txt checked first)? Added.
-4. Any other link: follows it to a platform page from step 2, or says why not (sign-in only platform, nothing readable, site closed to automated reading).
+3. For Events, a link whose page carries event data the listing reader keeps (robots.txt checked first), or a schedule feed behind it (`lib/schedule-feeds.js`: a same-site JSON endpoint its scripts name, or an embedded Google Calendar / .ics)? Added. A feed is written as `feeds: [{ url, reader, page }]` on an events source.
+4. For Events, a name or @account: looked up on Instagram through Business Discovery (`lib/ig-lookup.js`, at most 8 usernames, kept only if it matches and its bio or captions place it in the region), then its website as in step 3. Added: the site's feed if it has one, and the account in `config/instagram.json`. The API has no Instagram token, so it answers `later` with the issue number as a ticket; the workflow does the lookup and comments a `<!-- skelly-result {...} -->` line, which `GET /api/add-source?ticket=` passes to the sheet (only from github-actions[bot]).
+5. Any other link: follows it to a platform page from step 2, or says why not (sign-in only platform, nothing readable, site closed to automated reading).
 
-"Added" means an issue labelled `add-source` was opened with `GITHUB_FEEDBACK_TOKEN`; the "Add a source" workflow (only for issues opened by the repository owner, which is who the token is) runs the same check again on GitHub's side, writes the change with `applyPlan` (`config/regions/<id>/sources.json` or `config/events.json`), runs the tests and pushes. Sources that would need a new reader are filed as `source-request`. Without the token nothing is saved and the sheet hands the request to feedback. By hand: `node scripts/add-source.mjs '<name or link>' <events|sport> <region> [--dry]`.
+"Added" means an issue labelled `add-source` was opened with `GITHUB_FEEDBACK_TOKEN`; the "Add a source" workflow (only for issues opened by the repository owner, which is who the token is) runs the same check again on GitHub's side, writes the change with `applyPlan` (`config/regions/<id>/sources.json`, `config/events.json` or `config/instagram.json`), runs the tests, pushes and starts "Refresh schedules" (a never-read events source makes the listings read due now). Sources that would need a new reader are filed as `source-request`. Without the token nothing is saved and the sheet hands the request to feedback. By hand: `node scripts/add-source.mjs '<name or link>' <events|sport> <region> [--dry]`.
 
 ## Which city a visitor sees
 
