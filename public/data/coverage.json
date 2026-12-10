@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T09:06:42.391Z",
+ "generatedAt": "2026-12-10T14:32:44.015Z",
  "regions": [
   {
    "id": "austin",
@@ -33,7 +33,7 @@
      "venue": "Austin Pickle Ranch",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 92,
+     "sessions": 93,
      "pinned": true,
      "booking": true,
      "via": [
@@ -180,7 +180,7 @@
      "venue": "George Morales Dove Springs Recreation Center",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 2,
+     "sessions": 3,
      "pinned": true,
      "booking": false,
      "via": [
@@ -214,6 +214,18 @@
     },
     {
      "venue": "Montopolis Recreation and Community Center",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 2,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "austin-city-pickleball"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Northwest Recreation Center",
      "city": "Austin",
      "sport": "pickleball",
      "sessions": 2,
@@ -305,18 +317,6 @@
      "booking": false,
      "via": [
       "manual"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Northwest Recreation Center",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "austin-city-pickleball"
      ],
      "lead": false
     },
