@@ -67,8 +67,12 @@ test('checkSource: Meetup by its calendar; a name nothing answers to asks for a 
   assert.equal(none.needsLink, true);
   assert.match(none.detail, /Paste a link to its schedule/);
   assert.equal(none.asked.length, 9, 'three spellings on three platforms, and no more');
-  assert.match((await run('@some.market', 'events')).detail, /Instagram accounts can't be read automatically/);
-  assert.equal((await run('Some Market', 'events')).needsLink, true);
+  // Events by name or @account need Instagram's API: without it the check hands over ('later'), asking nothing.
+  for (const input of ['@some.market', 'Some Market']) {
+    const later = await run(input, 'events');
+    assert.equal(later.status, 'later', input);
+    assert.deepEqual(later.asked, [], input);
+  }
 });
 
 test('checkSource: an events page is read only if robots.txt allows, and kept only if the reader keeps something', async () => {
@@ -145,6 +149,7 @@ test('api/add-source: answers the check, saves through one issue only when it pa
   const unsaved = await call(createHandler({ token: '', fetch, config: {}, check }), { input: 'good', target: 'volleyball', region: 'austin' });
   assert.equal(unsaved.json.saved, false);
   assert.match(unsaved.json.title, /^It checks out: 2 found\./);
-  assert.equal((await call(h, {}, 'GET')).status, 405);
+  assert.equal((await call(h, {}, 'GET')).status, 400);
+  assert.equal((await call(h, {}, 'PUT')).status, 405);
   assert.equal((await call(createHandler({ token: 't', fetch, config: {}, check: async () => { throw new Error('boom'); }, log() {} }), { input: 'x', target: 'events', region: 'austin' })).status, 502);
 });

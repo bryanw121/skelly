@@ -1,0 +1,186 @@
+// "Add a source" by name for Events: the Instagram lookup, the organizer's own schedule feed behind
+// its website, what gets written, and the site's wait for the answer (Dec 10 2026: Mori Matcha's
+// pop-ups were on its own calendar at morimatchabar.com/api/schedule, and typing "mori matcha"
+// answered "Skelly can't look an event organizer up by name yet").
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { applyPlan, checkSource } from '../lib/add-source.js';
+import { loadAddConfig, planFiles } from '../lib/add-source-config.js';
+import { handleGuesses, inRegion, lookupAccount, MAX_GUESSES } from '../lib/ig-lookup.js';
+import { apiPaths, findScheduleFeeds, icalLinks, jsonRecords, readScheduleFeed, recordsToEvents, timesOf } from '../lib/schedule-feeds.js';
+import { readEventSources } from '../lib/event-sources.js';
+import { createHandler, resultFromComments } from '../api/add-source.js';
+
+const config = loadAddConfig();
+const austin = config.regions.find((r) => r.info.id === 'austin').info;
+const NOW = new Date('2026-12-10T19:00:00Z');
+const SITE = 'https://morimatchabar.com/';
+const FEED = 'https://morimatchabar.com/api/schedule';
+const SCHEDULE = { months: [{ month: 'december 2026', events: [
+  { id: 'a1', title: 'solidcore domain', rawDate: '2026-12-10', date: 'thursday, december 10', time: '9:00 am – 2:00 pm', location: 'solidcore domain', description: '' },
+  { id: 'a0', title: 'old one', rawDate: '2026-12-01', time: '9:00 am – 2:00 pm', location: 'somewhere', description: '' },
+  { id: 'b1_20261214T143000Z', title: '1 hotel x mori', rawDate: '2026-12-14', time: '8:30 am – 1:30 pm', location: '96 red river st, austin, tx 78701', description: '' },
+  { id: 'c1', title: 'naya pilates - founder’s birthday!', rawDate: '2026-12-17', time: '7:00 am – 10:00 am', location: 'naya pilates studio, 7601 s congress ave suite 310, austin, tx 78745, usa', description: 'MUST book class directly with NAYA, not open to the public' },
+  { id: 'd1', title: 'tomi x cori + sage x mori', rawDate: '2027-02-20', time: '', location: 'cori and sage, 709 w 14th st, austin, tx 78701, usa', description: '' },
+] }] };
+const SPA = '<!doctype html><html><head><title>mori matcha</title><script type="module" src="/assets/index-abc.js"></script></head><body><div id="root"></div></body></html>';
+const BUNDLE = 'const a=()=>fetch("/api/schedule").then(r=>r.json());const b="/api/contact";';
+const profile = (username, name, biography, website = null) => JSON.stringify({ business_discovery: { username, name, biography, website, followers_count: 6842, media: { data: [] } } });
+const notFound = JSON.stringify({ error: { code: 110, message: 'Invalid user id' } });
+/** A `get` from a map of URL (or, for Instagram, username) -> text; records what was asked. */
+const web = (pages, ig = {}) => {
+  const asked = [];
+  const get = async (url) => {
+    asked.push(url);
+    const handle = /business_discovery\.username\(([^)]+)\)/.exec(decodeURIComponent(url))?.[1];
+    if (handle) return ig[handle] ? { ok: true, status: 200, text: ig[handle] } : { ok: false, status: 400, text: notFound };
+    const p = pages[url];
+    return p == null ? { ok: false, status: 404, text: '' } : { ok: true, status: 200, text: typeof p === 'string' ? p : JSON.stringify(p) };
+  };
+  get.asked = asked;
+  return get;
+};
+const MORI_WEB = { [SITE]: SPA, 'https://morimatchabar.com/assets/index-abc.js': BUNDLE, [FEED]: SCHEDULE };
+const MORI_IG = {
+  morimatcha: profile('morimatcha', 'Mōri Matcha', 'Amor y matcha. Abierto todos los días Tijuana, México.'),
+  morimatcha_: profile('morimatcha_', 'mori matcha bar', 'mori; forest | aapi owned 📍austin pop up only 🗓 calendar linked', 'https://morimatchabar.com/'),
+};
+const ig = { igUserId: '17841416933094467', token: 'test-token' };
+const check = (input, get, opts = {}) => checkSource({ input, target: 'events', region: 'austin' }, { get, config, now: NOW, ig, ...opts });
+
+test('schedule feeds: a JSON schedule becomes the organizer\'s events; past and private entries are dropped', () => {
+  assert.deepEqual(timesOf('9:00 am – 2:00 pm'), { start: '09:00', end: '14:00' });
+  assert.deepEqual(timesOf('7pm-10:30PM'), { start: '19:00', end: '22:30' });
+  assert.deepEqual(apiPaths(BUNDLE), ['/api/schedule']);
+  const records = jsonRecords(SCHEDULE);
+  assert.equal(records.length, 5);
+  const events = recordsToEvents(records, { organizer: 'Mori Matcha', pageUrl: SITE, feedUrl: FEED, region: { id: 'austin', city: 'Austin' }, today: '2026-12-10' });
+  assert.deepEqual(events.map((e) => [e.title, e.venue, e.startDate, e.startTime ?? null, e.endTime ?? null]), [
+    ['Mori Matcha at Solidcore Domain', 'Solidcore Domain', '2026-12-10', '09:00', '14:00'],
+    ['Mori Matcha at 1 Hotel', '1 Hotel, 96 Red River St', '2026-12-14', '08:30', '13:30'],
+    ['Mori Matcha at Tomi x Cori + Sage', 'Cori and Sage, 709 W 14th St', '2027-02-20', null, null],
+  ]);
+  for (const e of events) {
+    assert.equal(e.kind, 'popup');
+    assert.deepEqual(e.tags, ['asian-inspired'], 'matcha is Asian-inspired');
+    assert.equal(e.sourceUrl, SITE, 'links to the organizer\'s own page');
+    assert.match(e.id, /^evt-[0-9a-f]{16}$/);
+  }
+});
+
+test('schedule feeds: calendars a page embeds are found (Google Calendar, .ics, webcal)', () => {
+  const html = '<iframe src="https://calendar.google.com/calendar/embed?src=popups%40example.com&amp;ctz=America%2FChicago"></iframe><a href="webcal://x.example/cal.ics">Subscribe</a><a href="/files/pdf">x</a>';
+  assert.deepEqual(icalLinks(html, 'https://x.example/'), ['https://calendar.google.com/calendar/ical/popups%40example.com/public/basic.ics', 'https://x.example/cal.ics']);
+});
+
+test('schedule feeds: found behind a page through its own scripts, and read by the events job', async () => {
+  const get = web(MORI_WEB);
+  assert.deepEqual(await findScheduleFeeds(SITE, SPA, { get }), [{ url: FEED, reader: 'json' }]);
+  const r = await readScheduleFeed({ url: FEED, reader: 'json', page: SITE, organizer: 'Mori Matcha' }, { get, region: { id: 'austin', city: 'Austin' }, today: '2026-12-10' });
+  assert.equal(r.ok, true);
+  assert.equal(r.events.length, 3);
+  const results = await readEventSources({ sources: [{ id: 'added-morimatchabar-com-austin', name: 'Mori Matcha', region: 'austin', added: true, feeds: [{ url: FEED, reader: 'json', page: SITE }] }] }, { get, today: '2026-12-10', regions: [austin] });
+  assert.equal(results[0].ok, true);
+  assert.equal(results[0].events.length, 3);
+  const broken = await readEventSources({ sources: [{ id: 'x', name: 'X', region: 'austin', feeds: [{ url: 'https://gone.example/api/schedule', reader: 'json' }] }] }, { get, today: '2026-12-10', regions: [austin] });
+  assert.equal(broken[0].ok, false, 'a feed that stops answering is a failed read, so the quiet-source check sees it');
+});
+
+test('ig lookup: tries likely usernames, keeps the one in the city, never more than MAX_GUESSES calls', async () => {
+  assert.deepEqual(handleGuesses('Mori Matcha').slice(0, 4), ['morimatcha', 'morimatcha_', 'mori_matcha', 'mori.matcha']);
+  assert.ok(handleGuesses('A Very Long Organizer Name For A Market').length <= MAX_GUESSES);
+  assert.equal(inRegion({ biography: '📍austin pop up only' }, austin), true);
+  assert.equal(inRegion({ biography: 'Tijuana, México' }, austin), false);
+  assert.equal(inRegion({ biography: 'ATX matcha' }, austin), true);
+  const get = web({}, MORI_IG);
+  const found = await lookupAccount('mori matcha', { region: austin, get, ...ig });
+  assert.equal(found.account.handle, 'morimatcha_', 'not the Tijuana account with the closer name');
+  assert.equal(found.account.website, SITE);
+  const none = await lookupAccount('nobody here at all', { region: austin, get: web({}), ...ig });
+  assert.equal(none.reason, 'none');
+  assert.ok(none.tried.length <= MAX_GUESSES);
+  const elsewhere = await lookupAccount('mori matcha', { region: austin, get: web({}, { morimatcha: MORI_IG.morimatcha }), ...ig });
+  assert.deepEqual([elsewhere.reason, elsewhere.elsewhere], ['elsewhere', 'morimatcha']);
+});
+
+test('checkSource: "mori matcha" for Events finds the account, its website and the schedule behind it', async () => {
+  const get = web(MORI_WEB, MORI_IG);
+  const r = await check('mori matcha', get);
+  assert.equal(r.status, 'ok');
+  assert.equal(r.title, 'Added mori matcha bar. 3 coming up.');
+  assert.match(r.detail, /its own calendar on morimatchabar\.com, plus @morimatcha_ on Instagram/);
+  assert.deepEqual(r.upcoming.map((u) => [u.date, u.venue]), [['2026-12-10', 'Solidcore Domain'], ['2026-12-14', '1 Hotel, 96 Red River St'], ['2027-02-20', 'Cori and Sage, 709 W 14th St']]);
+  assert.deepEqual(r.plans, [
+    { type: 'events-feed', region: 'austin', organizer: 'mori matcha bar', page: SITE, feed: { url: FEED, reader: 'json' } },
+    { type: 'instagram', region: 'austin', handle: 'morimatcha_', city: 'Austin' },
+  ]);
+  // The same account typed as @handle, or its website pasted, gets there too.
+  assert.deepEqual((await check('@morimatcha_', web(MORI_WEB, MORI_IG))).plans, r.plans);
+  const bySite = await check(SITE, web({ ...MORI_WEB, 'https://morimatchabar.com/robots.txt': '' }));
+  assert.equal(bySite.status, 'ok');
+  assert.deepEqual(bySite.plan, { type: 'events-feed', region: 'austin', organizer: 'Mori Matcha', page: SITE, feed: { url: FEED, reader: 'json' } });
+});
+
+test('checkSource: a name with no account in the city says so and asks for a link; Instagram trouble says so', async () => {
+  const none = await check('sunny pop shop', web({}));
+  assert.equal(none.status, 'no');
+  assert.equal(none.needsLink, true);
+  assert.match(none.detail, /No Instagram account called sunny pop shop posts around Austin\. Paste its Instagram or website/);
+  const far = await check('mori matcha', web({}, { morimatcha: MORI_IG.morimatcha }));
+  assert.match(far.detail, /Found @morimatcha on Instagram, but it doesn't post about Austin/);
+  const expired = await check('mori matcha', async () => ({ ok: false, status: 400, text: JSON.stringify({ error: { code: 190 } }) }));
+  assert.match(expired.detail, /Instagram isn't answering Skelly right now/);
+  // An account with no site, or a site with nothing readable, is still added: its posts are read.
+  const igOnly = await check('mori matcha', web({}, { morimatcha_: profile('morimatcha_', 'mori matcha bar', 'austin pop up only') }));
+  assert.equal(igOnly.status, 'ok');
+  assert.deepEqual(igOnly.plans, [{ type: 'instagram', region: 'austin', handle: 'morimatcha_', city: 'Austin' }]);
+});
+
+test('applyPlan: an organizer\'s feed and its Instagram account are written once, and read back as known', async () => {
+  const { files } = planFiles('austin');
+  const f = applyPlan({ type: 'events-feed', region: 'austin', organizer: 'mori matcha bar', page: SITE, feed: { url: FEED, reader: 'json' } }, files);
+  assert.equal(f.file, 'events');
+  assert.deepEqual(JSON.parse(f.text).sources.at(-1), { id: 'added-morimatchabar-com-austin', name: 'mori matcha bar', region: 'austin', added: true, feeds: [{ url: FEED, reader: 'json', page: SITE }] });
+  assert.equal(applyPlan({ type: 'events-feed', region: 'austin', organizer: 'x', page: SITE, feed: { url: FEED, reader: 'json' } }, { ...files, events: f.text }).changed, false);
+  assert.throws(() => applyPlan({ type: 'events-feed', region: 'austin', organizer: 'x', page: SITE, feed: { url: FEED, reader: 'eval' } }, files), RangeError);
+  const i = applyPlan({ type: 'instagram', region: 'austin', handle: 'morimatcha_', city: 'Austin' }, files);
+  assert.equal(i.file, 'instagram');
+  assert.deepEqual(JSON.parse(i.text).accounts.at(-1), { handle: 'morimatcha_', added: true });
+  assert.equal(applyPlan({ type: 'instagram', region: 'austin', handle: 'morimatcha_' }, { ...files, instagram: i.text }).changed, false);
+  assert.throws(() => applyPlan({ type: 'instagram', region: 'austin', handle: '../x' }, files), RangeError);
+  // Once written, both count as already read.
+  const after = { ...config, events: JSON.parse(f.text), instagram: JSON.parse(i.text) };
+  const again = await checkSource({ input: 'mori matcha bar', target: 'events', region: 'austin' }, { get: web({}), config: after, now: NOW, ig });
+  assert.equal(again.status, 'have');
+});
+
+test('api/add-source: a lookup is filed as a ticket, and the site polls it until the bot answers', async () => {
+  const call = async (handler, req) => { const res = { setHeader() {}, end(t) { this.text = t; } }; await handler(req, res); return { status: res.statusCode, json: JSON.parse(res.text) }; };
+  const sent = [];
+  let comments = [];
+  const fetch = async (url, init = {}) => {
+    sent.push({ url, method: init.method ?? 'GET', body: init.body && JSON.parse(init.body) });
+    if (url.endsWith('/issues')) return new Response(JSON.stringify({ number: 4242 }), { status: 201 });
+    return new Response(JSON.stringify(comments), { status: 200 });
+  };
+  const later = async () => ({ status: 'later', title: 'Looking it up…', detail: 'Checking Instagram and its website. Usually under a minute.', steps: [], found: 0 });
+  const h = createHandler({ token: 't', fetch, config: {}, check: later });
+  const asked = await call(h, { method: 'POST', body: { input: 'mori matcha', target: 'events', region: 'austin' } });
+  assert.equal(asked.json.status, 'later');
+  assert.equal(asked.json.ticket, 4242);
+  assert.deepEqual(sent[0].body.labels, ['add-source']);
+  assert.match(sent[0].body.body, /```json\n\{"input":"mori matcha","target":"events","region":"austin"\}\n```/);
+  assert.deepEqual((await call(h, { method: 'GET', url: '/api/add-source?ticket=4242' })).json, { status: 'later' });
+  // Someone else's comment that looks like an answer is not one.
+  const answer = { status: 'ok', title: 'Added mori matcha bar. 3 coming up.', detail: 'From its own calendar.', found: 3, upcoming: [{ date: '2026-12-10', venue: 'Solidcore Domain' }], plans: [{ type: 'x' }] };
+  comments = [{ user: { login: 'someone' }, body: `<!-- skelly-result ${JSON.stringify({ ...answer, title: 'fake' })} -->` }];
+  assert.deepEqual((await call(h, { method: 'GET', url: '/api/add-source?ticket=4242' })).json, { status: 'later' });
+  comments.push({ user: { login: 'github-actions[bot]' }, body: `Added.\n\n<!-- skelly-result ${JSON.stringify(answer)} -->` });
+  const done = (await call(h, { method: 'GET', url: '/api/add-source?ticket=4242' })).json;
+  assert.deepEqual(done, { status: 'ok', title: answer.title, detail: answer.detail, found: 3, upcoming: answer.upcoming }, 'only the fields the sheet shows');
+  assert.equal((await call(h, { method: 'GET', url: '/api/add-source?ticket=abc' })).status, 400);
+  // No token: nothing can be filed, so it asks for a link.
+  const bare = await call(createHandler({ token: '', fetch, config: {}, check: later }), { method: 'POST', body: { input: 'x y z', target: 'events', region: 'austin' } });
+  assert.equal(bare.json.needsLink, true);
+  assert.equal(resultFromComments([]), null);
+});

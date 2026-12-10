@@ -7,12 +7,35 @@
 // owner (which is who that token is), runs the same check again on GitHub's side, and commits the
 // config change. Without the token nothing can be saved: the answer says so (saved: false).
 // A source that can't be read yet but looks worth a reader is filed as a "source-request" issue.
+//
+// Names and Instagram accounts for Events need Meta's API, whose token only the workflow has: the
+// check answers 'later', the request is filed as the same "add-source" issue, and the answer
+// carries its number as `ticket`. GET /api/add-source?ticket=<n> then answers 'later' until the
+// workflow has commented its result (a JSON line in an HTML comment, from github-actions[bot]
+// only), and then that result.
 import { get } from '../lib/http.js';
 import { checkSource, MAX_INPUT } from '../lib/add-source.js';
 import { loadAddConfig } from '../lib/add-source-config.js';
 
 const REPO = 'bryanw121/skelly';
 const PER_MINUTE = 6;
+const POLLS_PER_MINUTE = 120;
+const BOT = 'github-actions[bot]';
+const RESULT = /<!-- skelly-result (\{.*\}) -->/;
+/** The workflow's answer from an issue's comments, or null while there is none. */
+export function resultFromComments(comments) {
+  for (const c of [...(comments ?? [])].reverse()) {
+    if (c?.user?.login !== BOT) continue;
+    const m = RESULT.exec(c.body ?? '');
+    if (!m) continue;
+    try {
+      const r = JSON.parse(m[1]);
+      const pick = ({ status, title, detail, found, upcoming, needsLink }) => ({ status: ['ok', 'have', 'no'].includes(status) ? status : 'no', title: String(title ?? '').slice(0, 160), detail: String(detail ?? '').slice(0, 400), found: Number(found) || 0, ...(Array.isArray(upcoming) ? { upcoming: upcoming.slice(0, 3) } : {}), ...(needsLink ? { needsLink: true } : {}) });
+      return pick(r);
+    } catch { /* not ours */ }
+  }
+  return null;
+}
 const readBody = async (req) => {
   if (req.body !== undefined) return typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body;
   let raw = '';
@@ -21,7 +44,7 @@ const readBody = async (req) => {
 };
 
 export function createHandler({ token = process.env.GITHUB_FEEDBACK_TOKEN, fetch = globalThis.fetch, config, check = checkSource, now = Date.now, log = console.warn } = {}) {
-  let recent = [];
+  let recent = [], polls = [];
   let cfg = config ?? null;
   const issue = async (title, body, label) => {
     const r = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
@@ -33,7 +56,20 @@ export function createHandler({ token = process.env.GITHUB_FEEDBACK_TOKEN, fetch
   };
   return async function handler(req, res) {
     const send = (status, body) => { res.statusCode = status; res.setHeader('content-type', 'application/json; charset=utf-8'); res.setHeader('cache-control', 'no-store'); res.end(JSON.stringify(body)); };
-    if (req.method !== 'POST') { res.setHeader('allow', 'POST'); return send(405, { error: 'POST only' }); }
+    if (req.method === 'GET') {
+      const ticket = Number(new URL(req.url ?? '/', 'http://x').searchParams.get('ticket'));
+      if (!Number.isInteger(ticket) || ticket < 1) return send(400, { error: 'Ask with ?ticket=<number>.' });
+      const t = now();
+      polls = polls.filter((x) => t - x < 60e3);
+      if (polls.length >= POLLS_PER_MINUTE) return send(429, { error: 'Too many at once. Try again in a minute.' });
+      polls.push(t);
+      try {
+        const r = await fetch(`https://api.github.com/repos/${REPO}/issues/${ticket}/comments?per_page=20`, { headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), accept: 'application/vnd.github+json', 'user-agent': 'skelly-add-source' } });
+        if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
+        return send(200, resultFromComments(await r.json()) ?? { status: 'later' });
+      } catch (e) { log(`api/add-source: ${e.message}`); return send(200, { status: 'later' }); }
+    }
+    if (req.method !== 'POST') { res.setHeader('allow', 'GET, POST'); return send(405, { error: 'GET or POST only' }); }
     let body;
     try { body = await readBody(req); } catch { return send(400, { error: 'Send JSON: { "input": "...", "target": "events", "region": "austin" }' }); }
     const input = typeof body?.input === 'string' ? body.input.trim().slice(0, MAX_INPUT + 1) : '';
@@ -47,7 +83,20 @@ export function createHandler({ token = process.env.GITHUB_FEEDBACK_TOKEN, fetch
     let result;
     try { result = await check({ input, target, region }, { get: (url, o) => get(url, { ...o, fetch }), config: (cfg ??= loadAddConfig()) }); }
     catch (e) { log(`api/add-source: ${String(e?.message ?? e).slice(0, 160)}`); return send(502, { error: "Couldn't finish checking it just now. Try again in a minute." }); }
-    const { plan, wanted, ...answer } = result;
+    const { plan, plans, wanted, ...answer } = result;
+    if (result.status === 'later') {
+      if (!token) return send(200, { status: 'no', title: "Couldn't look it up from here.", detail: 'Paste a link to its Instagram or website instead.', found: 0, needsLink: true });
+      try {
+        const r = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
+          method: 'POST',
+          headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'skelly-add-source' },
+          body: JSON.stringify({ title: `Add source: ${input}`.slice(0, 120), body: `Look up from the site.\n\n\`\`\`json\n${JSON.stringify({ input, target, region })}\n\`\`\``, labels: ['add-source'] }),
+        });
+        if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
+        const made = await r.json();
+        return send(200, { ...answer, ticket: made.number });
+      } catch (e) { log(`api/add-source: ${e.message}`); return send(200, { status: 'no', title: "Couldn't look it up just now.", detail: 'Paste a link to its Instagram or website instead, or try again in a minute.', found: 0, needsLink: true }); }
+    }
     if (result.status === 'ok') {
       answer.saved = false;
       if (token) {
