@@ -94,7 +94,7 @@ test('schedule feeds: found behind a page through its own scripts, and read by t
 });
 
 test('ig lookup: tries likely usernames, keeps the one in the city, never more than MAX_GUESSES calls', async () => {
-  assert.deepEqual(handleGuesses('Mori Matcha').slice(0, 4), ['morimatcha', 'morimatcha_', 'mori_matcha', 'mori.matcha']);
+  assert.deepEqual(handleGuesses('Mori Matcha').slice(0, 6), ['morimatcha', 'morimatcha_', 'matchamori', 'matchamori_', 'mori_matcha', 'mori.matcha']);
   assert.ok(handleGuesses('A Very Long Organizer Name For A Market').length <= MAX_GUESSES);
   assert.equal(inRegion({ biography: '📍austin pop up only' }, austin), true);
   assert.equal(inRegion({ biography: 'Tijuana, México' }, austin), false);
@@ -179,8 +179,9 @@ test('api/add-source: a lookup is filed as a ticket, and the site polls it until
   const asked = await call(h, { method: 'POST', body: { input: 'mori matcha', target: 'events', region: 'austin' } });
   assert.equal(asked.json.status, 'later');
   assert.equal(asked.json.ticket, 4242);
-  assert.deepEqual(sent[0].body.labels, ['add-source']);
-  assert.match(sent[0].body.body, /```json\n\{"input":"mori matcha","target":"events","region":"austin"\}\n```/);
+  const filed = sent.find((x) => x.method === 'POST');
+  assert.deepEqual(filed.body.labels, ['add-source']);
+  assert.match(filed.body.body, /```json\n\{"input":"mori matcha","target":"events","region":"austin"\}\n```/);
   assert.deepEqual((await call(h, { method: 'GET', url: '/api/add-source?ticket=4242' })).json, { status: 'later' });
   // Someone else's comment that looks like an answer is not one.
   const answer = { status: 'ok', title: 'Added mori matcha bar. 3 coming up.', detail: 'From its own calendar.', found: 3, upcoming: [{ date: '2026-12-10', venue: 'Solidcore Domain' }], plans: [{ type: 'x' }] };
@@ -263,4 +264,67 @@ test('an organizer in another city Skelly covers goes under that city, and says 
   const { files } = planFiles('austin');
   const i = applyPlan(r.plans[0], files);
   assert.deepEqual(JSON.parse(i.text).accounts.at(-1), { handle: 'htxmatcha', region: 'houston', city: 'Houston' });
+});
+
+test('throttling: checks and lookups are limited per network and site-wide, shared through the database', async () => {
+  const { throttle, throttleRows, ADD_LIMITS } = await import('../lib/add-source-throttle.js');
+  // gate_counters in memory: the same upsert the SQL does.
+  const table = new Map();
+  const db = { query: async (_sql, [rows]) => JSON.parse(rows).map((r) => { const k = `${r.s}|${r.w}`; table.set(k, (table.get(k) ?? 0) + 1); return { subject: r.s, win: r.w, n: table.get(k) }; }) };
+  const t = Date.parse('2026-12-10T20:00:00Z');
+  for (let i = 0; i < ADD_LIMITS.lookup.network.hour; i++) assert.equal((await throttle(db, 'lookup', 'netA', t + i)).ok, true);
+  const over = await throttle(db, 'lookup', 'netA', t + 99);
+  assert.equal(over.ok, false);
+  assert.equal(over.scope, 'network');
+  assert.ok(over.retryAfter > 0 && over.retryAfter <= 3600);
+  assert.equal((await throttle(db, 'lookup', 'netB', t)).ok, true, 'another network is not held up');
+  // Site-wide: many networks together stop at the hourly lookup cap.
+  let refused = null;
+  for (let i = 0; i < ADD_LIMITS.lookup.all.hour + 2 && !refused; i++) { const r = await throttle(db, 'lookup', `n${i}`, t + 1000 + i); if (!r.ok) refused = r; }
+  assert.equal(refused?.scope, 'all');
+  assert.match(refused.message, /Paste a link/);
+  // Next hour, the hourly counters start over.
+  assert.equal((await throttle(db, 'lookup', 'netC', t + 3600e3)).ok, true);
+  // Subjects carry only the hashed network, never an address.
+  for (const r of throttleRows('check', 'netA', t)) assert.match(r.s, /^add:check:(netA|all)$/);
+
+  // The API: a lookup over the limit says why and asks for a link, without filing anything.
+  const sent = [];
+  const fetch = async (url, init = {}) => { sent.push({ url, method: init.method ?? 'GET' }); return url.endsWith('/issues') ? new Response(JSON.stringify({ number: 9 }), { status: 201 }) : new Response('[]', { status: 200 }); };
+  const later = async () => ({ status: 'later', title: 'Looking it up…', detail: '', steps: [], found: 0 });
+  const full = { query: async (_sql, [rows]) => JSON.parse(rows).map((r) => ({ subject: r.s, win: r.w, n: r.s.startsWith('add:lookup') ? 999 : 1 })) };
+  const h = createHandler({ token: 't', fetch, config: {}, check: later, db: full, env: { GATE_SECRET: 'x' } });
+  const res = { setHeader() {}, end(x) { this.text = x; } };
+  await h({ method: 'POST', headers: { 'x-real-ip': '203.0.113.9' }, body: { input: 'some market', target: 'events', region: 'austin' } }, res);
+  const out = JSON.parse(res.text);
+  assert.deepEqual([out.status, out.needsLink], ['no', true]);
+  assert.equal(sent.filter((x) => x.method === 'POST').length, 0, 'no issue filed');
+  // Too many checks: 429 with a wait.
+  const checks = { query: async (_sql, [rows]) => JSON.parse(rows).map((r) => ({ subject: r.s, win: r.w, n: 999 })) };
+  const res2 = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, end(x) { this.text = x; } };
+  await createHandler({ token: 't', fetch, config: {}, check: later, db: checks, env: { GATE_SECRET: 'x' } })({ method: 'POST', headers: {}, body: { input: 'x y z', target: 'events', region: 'austin' } }, res2);
+  assert.equal(res2.statusCode, 429);
+  assert.ok(Number(res2.headers['retry-after']) > 0);
+  // The same lookup asked again within the hour reuses its ticket instead of filing a second one.
+  const recentIssue = async (url, init = {}) => (init.method === 'POST' ? new Response('{}', { status: 500 }) : new Response(JSON.stringify([{ number: 77, title: 'Add source: some market', created_at: new Date().toISOString() }]), { status: 200 }));
+  const res3 = { setHeader() {}, end(x) { this.text = x; } };
+  await createHandler({ token: 't', fetch: recentIssue, config: {}, check: later })({ method: 'POST', headers: {}, body: { input: 'some market', target: 'events', region: 'austin' } }, res3);
+  assert.equal(JSON.parse(res3.text).ticket, 77);
+});
+
+test('words in another order: "matcha mori" finds @morimatcha_, and once added is already on Skelly (Dec 10)', async () => {
+  // Typing "matcha mori" found an unrelated @matchamori and stopped; the web search found nothing.
+  assert.deepEqual(handleGuesses('matcha mori', austin).slice(0, 4), ['matchamori', 'matchamori_', 'morimatcha', 'morimatcha_']);
+  assert.ok(handleGuesses('matcha mori', austin).length <= MAX_GUESSES);
+  const r = await check('matcha mori', web(MORI_WEB, { ...MORI_IG, matchamori: profile('matchamori', 'Matcha Mori', 'Matcha in Osaka') }));
+  assert.equal(r.status, 'ok');
+  assert.equal(r.plans.at(-1).handle, 'morimatcha_');
+  // Already added: the same words in any order say so, without looking anything up.
+  const added = { ...config, events: { ...config.events, sources: [...config.events.sources, { id: 'added-morimatchabar-com-austin', name: 'mori matcha bar', region: 'austin', feeds: [{ url: FEED, reader: 'json', page: SITE }] }] } };
+  const get = web({});
+  const again = await checkSource({ input: 'matcha mori', target: 'events', region: 'austin' }, { get, config: added, now: NOW, ig });
+  assert.equal(again.status, 'have');
+  assert.deepEqual(get.asked, []);
+  // One shared word is not enough.
+  assert.notEqual((await checkSource({ input: 'mori tea', target: 'events', region: 'austin' }, { get: web({}), config: added, now: NOW, ig })).status, 'have');
 });

@@ -16,6 +16,9 @@
 import { get } from '../lib/http.js';
 import { checkSource, MAX_INPUT } from '../lib/add-source.js';
 import { loadAddConfig } from '../lib/add-source-config.js';
+import { throttle } from '../lib/add-source-throttle.js';
+import { lazyDb } from '../lib/db.js';
+import { clientIp, gateSecret, netId, networkOf } from '../lib/gate.js';
 
 const REPO = 'bryanw121/skelly';
 const PER_MINUTE = 6;
@@ -43,8 +46,42 @@ const readBody = async (req) => {
   return JSON.parse(raw || '{}');
 };
 
-export function createHandler({ token = process.env.GITHUB_FEEDBACK_TOKEN, fetch = globalThis.fetch, config, check = checkSource, now = Date.now, log = console.warn } = {}) {
+export function createHandler({ token = process.env.GITHUB_FEEDBACK_TOKEN, fetch = globalThis.fetch, config, check = checkSource, now = Date.now, log = console.warn, db, env = process.env } = {}) {
   let recent = [], polls = [];
+  const getDb = lazyDb(db);
+  const secret = gateSecret(env);
+  /**
+   * Shared limits (lib/add-source-throttle.js) when the database is there; else this instance's
+   * own per-minute ones. A database error never blocks: it falls back the same way.
+   */
+  const limited = async (req, kind) => {
+    const t = now();
+    try {
+      const conn = await getDb();
+      if (conn && secret) {
+        const net = netId(secret, networkOf(clientIp(req.headers ?? {})) ?? 'unknown');
+        const r = await throttle(conn, kind, net, t);
+        return r.ok ? null : r;
+      }
+    } catch (e) { log(`api/add-source: throttle: ${String(e?.message ?? e).slice(0, 120)}`); }
+    const list = kind === 'poll' ? polls : recent;
+    const max = kind === 'poll' ? POLLS_PER_MINUTE : PER_MINUTE;
+    if (kind === 'lookup') return null; // counted as a check already
+    const kept = list.filter((x) => t - x < 60e3);
+    if (kind === 'poll') polls = kept; else recent = kept;
+    if (kept.length >= max) return { retryAfter: 60, message: 'Too many at once. Try again in a minute.' };
+    kept.push(t);
+    return null;
+  };
+  /** A lookup of the same thing asked in the last hour: its ticket, so it isn't looked up twice. */
+  const sameAsk = async (title) => {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/issues?labels=add-source&state=all&per_page=30&sort=created`, { headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'skelly-add-source' } });
+      if (!r.ok) return null;
+      const hit = (await r.json()).find((i) => i.title === title && now() - Date.parse(i.created_at) < 3600e3);
+      return hit?.number ?? null;
+    } catch { return null; }
+  };
   let cfg = config ?? null;
   const issue = async (title, body, label) => {
     const r = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
@@ -59,10 +96,8 @@ export function createHandler({ token = process.env.GITHUB_FEEDBACK_TOKEN, fetch
     if (req.method === 'GET') {
       const ticket = Number(new URL(req.url ?? '/', 'http://x').searchParams.get('ticket'));
       if (!Number.isInteger(ticket) || ticket < 1) return send(400, { error: 'Ask with ?ticket=<number>.' });
-      const t = now();
-      polls = polls.filter((x) => t - x < 60e3);
-      if (polls.length >= POLLS_PER_MINUTE) return send(429, { error: 'Too many at once. Try again in a minute.' });
-      polls.push(t);
+      const slow = await limited(req, 'poll');
+      if (slow) { res.setHeader('retry-after', String(slow.retryAfter)); return send(429, { error: slow.message }); }
       try {
         const r = await fetch(`https://api.github.com/repos/${REPO}/issues/${ticket}/comments?per_page=20`, { headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), accept: 'application/vnd.github+json', 'user-agent': 'skelly-add-source' } });
         if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
@@ -76,21 +111,24 @@ export function createHandler({ token = process.env.GITHUB_FEEDBACK_TOKEN, fetch
     const target = typeof body?.target === 'string' ? body.target : '';
     const region = typeof body?.region === 'string' ? body.region : '';
     if (body?.website) return send(200, { status: 'no', title: "Couldn't add it.", detail: 'Try again later.', found: 0 });
-    const t = now();
-    recent = recent.filter((x) => t - x < 60e3);
-    if (recent.length >= PER_MINUTE) return send(429, { error: 'Too many at once. Try again in a minute.' });
-    recent.push(t);
+    const slow = await limited(req, 'check');
+    if (slow) { res.setHeader('retry-after', String(slow.retryAfter)); return send(429, { error: slow.message }); }
     let result;
     try { result = await check({ input, target, region }, { get: (url, o) => get(url, { ...o, fetch }), config: (cfg ??= loadAddConfig()) }); }
     catch (e) { log(`api/add-source: ${String(e?.message ?? e).slice(0, 160)}`); return send(502, { error: "Couldn't finish checking it just now. Try again in a minute." }); }
     const { plan, plans, wanted, ...answer } = result;
     if (result.status === 'later') {
       if (!token) return send(200, { status: 'no', title: "Couldn't look it up from here.", detail: 'Paste a link to its Instagram or website instead.', found: 0, needsLink: true });
+      const title = `Add source: ${input}`.slice(0, 120);
+      const again = await sameAsk(title);
+      if (again) return send(200, { ...answer, ticket: again });
+      const busy = await limited(req, 'lookup');
+      if (busy) return send(200, { status: 'no', title: "Couldn't look it up right now.", detail: busy.message, found: 0, needsLink: true });
       try {
         const r = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
           method: 'POST',
           headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'skelly-add-source' },
-          body: JSON.stringify({ title: `Add source: ${input}`.slice(0, 120), body: `Look up from the site.\n\n\`\`\`json\n${JSON.stringify({ input, target, region })}\n\`\`\``, labels: ['add-source'] }),
+          body: JSON.stringify({ title, body: `Look up from the site.\n\n\`\`\`json\n${JSON.stringify({ input, target, region })}\n\`\`\``, labels: ['add-source'] }),
         });
         if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
         const made = await r.json();
