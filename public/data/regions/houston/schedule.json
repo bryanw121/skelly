@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T22:20:39.813Z",
+  "generatedAt": "2026-12-10T02:20:45.213Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -79,8 +79,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-09T22:14:41.408Z",
-      "count": 22
+      "checkedAt": "2026-12-10T02:14:16.416Z",
+      "count": 26
     },
     {
       "id": "houston-city-active",
@@ -108,7 +108,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-09T22:14:42.217Z",
+      "checkedAt": "2026-12-10T02:14:25.146Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -249,6 +249,33 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-09",
       "venueId": "src-skyline-volleyball-academy",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-0Z5Q2P",
+      "date": "2026-12-15",
+      "start": "18:00",
+      "end": "20:30",
+      "title": "YMCA Open Gym-1 court",
+      "venue": "Tellepsen Family Downtown YMCA",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by Houston Vball, every Tuesday.",
+      "capacity": 10,
+      "signup": {
+        "url": "https://reclub.co/m/0Z5Q2P",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/0Z5Q2P",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-09",
+      "venueId": "src-tellepsen-family-downtown-ymca",
       "status": "scheduled"
     },
     {
@@ -426,6 +453,7 @@
       "level": "All levels",
       "price": null,
       "note": "Hosted by Emancipation Park Indoor Volleyball, every Friday.",
+      "canceled": true,
       "capacity": 18,
       "signup": {
         "url": "https://reclub.co/m/3IMJE4",
@@ -438,7 +466,7 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-09",
       "venueId": "src-emancipation-park",
-      "status": "scheduled"
+      "status": "cancelled"
     },
     {
       "id": "reclub-C6SZ5T",
@@ -519,6 +547,33 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-09",
       "venueId": "src-champion-forest-baptist-church-champions-campus",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-BH8444",
+      "date": "2026-12-13",
+      "start": "18:30",
+      "end": "22:30",
+      "title": "THE Blastros HTX VBALL",
+      "venue": "Blastros",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$7",
+      "note": "Hosted by HTX Volleyball, every Sunday.",
+      "capacity": 32,
+      "signup": {
+        "url": "https://reclub.co/m/BH8444",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/BH8444",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-09",
+      "venueId": "src-blastros",
       "status": "scheduled"
     },
     {
@@ -710,6 +765,60 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-09",
       "venueId": "src-fitness-recreation-center",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-8OHG6H",
+      "date": "2026-12-11",
+      "start": "20:00",
+      "end": "24:00",
+      "title": "Timothy Project @ 6942 Cotton",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by HoH Sports, every Friday.",
+      "capacity": 120,
+      "signup": {
+        "url": "https://reclub.co/m/8OHG6H",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/8OHG6H",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-09",
+      "venueId": "src-houston-stars",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-XFQFQ4",
+      "date": "2026-12-10",
+      "start": "19:30",
+      "end": "22:00",
+      "title": "30PM",
+      "venue": "Spike Sport Club",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Spike Sport, every Thursday.",
+      "capacity": 120,
+      "signup": {
+        "url": "https://reclub.co/m/XFQFQ4",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/XFQFQ4",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-09",
+      "venueId": "src-spike-sport-club",
       "status": "scheduled"
     },
     {
@@ -1106,6 +1215,15 @@
       "region": "houston"
     },
     {
+      "id": "src-blastros",
+      "name": "Blastros",
+      "city": "Houston",
+      "address": "6922 Cotton Drive, Houston, TX 77092, USA",
+      "lat": 29.836542,
+      "lng": -95.49406,
+      "region": "houston"
+    },
+    {
       "id": "src-t4-court-rentals",
       "name": "T4 Court Rentals",
       "city": "Houston",
@@ -1130,6 +1248,15 @@
       "address": "Fitness & Recreation Center, 7401 Katy Fwy, Houston, Tx",
       "lat": 29.7822,
       "lng": -95.45915,
+      "region": "houston"
+    },
+    {
+      "id": "src-spike-sport-club",
+      "name": "Spike Sport Club",
+      "city": "Houston",
+      "address": "15250 Hillcroft Avenue, Missouri City, Tx",
+      "lat": 29.604898,
+      "lng": -95.50035,
       "region": "houston"
     },
     {
