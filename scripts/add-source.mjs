@@ -6,7 +6,7 @@
 //   ISSUE_BODY='…```json {"input":"…","target":"volleyball","region":"austin"} ```…' node scripts/add-source.mjs
 //   node scripts/add-source.mjs '<input>' <target> <region>        the same, by hand (add --dry to only check)
 //
-// Prints one line of JSON: { status, title, detail, label, found, upcoming, steps, changed, files }. Exit 0 when the config was
+// Prints one line of JSON: { status, title, detail, label, found, upcoming, steps, changed, files, units }. Exit 0 when the config was
 // changed or already had it; 1 when the source can't be added (the reason is in `detail`).
 import { get } from '../lib/http.js';
 import { applyPlan, checkSource } from '../lib/add-source.js';
@@ -33,9 +33,16 @@ if (result.status === 'later') say({ ...answer(result), status: 'no', title: "Co
 if (result.status !== 'ok') say(answer(result), 1);
 const reg = config.regions.find((r) => r.info.id === ask.region);
 const { files, write, paths } = planFiles(ask.region);
+const eventsBefore = files.events;
 const changed = [];
 for (const plan of result.plans ?? [result.plan]) {
   const done = applyPlan({ city: reg.info.name.split(',')[0], ...plan }, files);
   if (done.changed) { files[done.file] = done.text; changed.push(paths[done.file]); if (!dry) write(done.file, done.text); }
 }
-say({ ...answer(result), changed: changed.length > 0, files: changed }, 0);
+// New Events sources need a recording before the tests pass (test/replay.test.mjs, "every reader
+// has a recording"): the workflow records these units with the canary before it tests.
+const ids = (text) => new Set(JSON.parse(text).sources.map((x) => x.id));
+const after = ids(files.events);
+const before = ids(eventsBefore);
+const units = dry ? [] : [...after].filter((id) => !before.has(id)).map((id) => `events:${id}`);
+say({ ...answer(result), changed: changed.length > 0, files: changed, units }, 0);
