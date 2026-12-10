@@ -56,10 +56,14 @@ jobs:
         if: steps.add.outputs.code == '0'
         run: |
           if git diff --quiet; then echo "Nothing to change."; exit 0; fi
+          # A new Events source is read once by the canary first, so its recording exists:
+          # test/replay.test.mjs fails any reader without one (Dec 10: #405 couldn't be saved).
+          units=$(node -e 'try{console.log((JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).units??[]).join(","))}catch{}' "$RUNNER_TEMP/result.json")
+          if [ -n "$units" ]; then CANARY_RUN_BUDGET=200 node scripts/canary.mjs --only "$units"; fi
           npm test
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add config
+          git add config test/cassettes
           git commit -m "Add a source (#${{ github.event.issue.number }})"
           git push origin HEAD:main
           # A push made with this token starts no workflow, so start the refresh by hand.

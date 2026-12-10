@@ -145,7 +145,8 @@ test('checkSource: a name with no account in the city says so and asks for a lin
 
 test('applyPlan: an organizer\'s feed and its Instagram account are written once, and read back as known', async () => {
   const raw = planFiles('austin').files;
-  const files = { ...raw, events: `${JSON.stringify(config.events, null, 2)}\n`, instagram: `${JSON.stringify(config.instagram, null, 2)}\n` };
+  // The real files' text (their layout matters: instagram.json is one account per line), minus Mori Matcha.
+  const files = { ...raw, events: `${JSON.stringify(config.events, null, 2)}\n`, instagram: raw.instagram.split('\n').filter((l) => !/"handle":\s*"morimatcha/.test(l)).join('\n').replace(/,(\s*\]\s*\}\s*)$/, '$1') };
   const f = applyPlan({ type: 'events-feed', region: 'austin', organizer: 'mori matcha bar', page: SITE, feed: { url: FEED, reader: 'json' } }, files);
   assert.equal(f.file, 'events');
   assert.deepEqual(JSON.parse(f.text).sources.at(-1), { id: 'added-morimatchabar-com-austin', name: 'mori matcha bar', region: 'austin', added: true, feeds: [{ url: FEED, reader: 'json', page: SITE }] });
@@ -153,7 +154,8 @@ test('applyPlan: an organizer\'s feed and its Instagram account are written once
   assert.throws(() => applyPlan({ type: 'events-feed', region: 'austin', organizer: 'x', page: SITE, feed: { url: FEED, reader: 'eval' } }, files), RangeError);
   const i = applyPlan({ type: 'instagram', region: 'austin', handle: 'morimatcha_', city: 'Austin' }, files);
   assert.equal(i.file, 'instagram');
-  assert.deepEqual(JSON.parse(i.text).accounts.at(-1), { handle: 'morimatcha_', added: true });
+  assert.deepEqual(JSON.parse(i.text).accounts.at(-1), { handle: 'morimatcha_', region: 'austin', city: 'Austin' });
+  assert.match(i.text, /\n {4}\{ "handle": "morimatcha_", "region": "austin", "city": "Austin" \}\n/, 'one account per line, like the rest of the file');
   assert.equal(applyPlan({ type: 'instagram', region: 'austin', handle: 'morimatcha_' }, { ...files, instagram: i.text }).changed, false);
   assert.throws(() => applyPlan({ type: 'instagram', region: 'austin', handle: '../x' }, files), RangeError);
   // Once written, both count as already read.
@@ -202,6 +204,10 @@ test('the "Add a source" workflow tells the site "added" only after the change i
   assert.ok(at('Answer the site (not added)') < at('Test, commit and push'), 'a no goes out right away');
   const added = wf.slice(at('Answer the site (added)'), at('Say what happened and close'));
   assert.match(added, /if: success\(\)/, 'and only if the push succeeded');
+  // A new Events source is recorded before the tests, which fail any reader without a recording (#405).
+  const commit = wf.slice(at('Test, commit and push'), at('Answer the site (added)'));
+  assert.ok(commit.indexOf('scripts/canary.mjs --only') > 0 && commit.indexOf('scripts/canary.mjs --only') < commit.indexOf('npm test'), 'canary records new units before npm test');
+  assert.match(commit, /git add config test\/cassettes/);
   // Every answer the workflow posts carries the marker the API reads.
   assert.equal((wf.match(/skelly-result/g) ?? []).length >= 3, true);
 });
