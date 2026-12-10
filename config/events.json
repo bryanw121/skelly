@@ -159,6 +159,19 @@
         "https://allevents.in/seattle/night-market",
         "https://allevents.in/seattle/art"
       ]
+    },
+    {
+      "id": "added-morimatchabar-com-austin",
+      "name": "mori matcha bar",
+      "region": "austin",
+      "added": true,
+      "feeds": [
+        {
+          "url": "https://morimatchabar.com/api/schedule",
+          "reader": "json",
+          "page": "https://morimatchabar.com/"
+        }
+      ]
     }
   ]
 }
