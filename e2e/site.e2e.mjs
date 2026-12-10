@@ -2474,7 +2474,7 @@ test('site: Add a source in the footer: checks a name or link while you wait and
   let answer = null;
   await page.route('**/api/add-source', async (route) => { asks.push(JSON.parse(route.request().postData())); await new Promise((r) => setTimeout(r, 150)); await route.fulfill({ status: answer.http ?? 200, contentType: 'application/json', body: JSON.stringify(answer.body) }); });
   await page.locator('#addSourceBtn').click();
-  assert.equal(await page.locator('#addSheet').isVisible(), true);
+  await page.locator('#addSheet').waitFor(); // its code loads on this first tap
   assert.equal(await page.locator('#addFor [aria-pressed="true"]').textContent(), 'Events', 'filled in from the tab you were on');
   assert.equal(await page.locator('#addRegion').inputValue(), 'austin');
   await page.locator('#addSend').click();
@@ -2508,6 +2508,33 @@ test('site: Add a source in the footer: checks a name or link while you wait and
   await page.locator('#addToFeedback').click();
   assert.equal(await page.locator('#feedbackSheet').isVisible(), true);
   assert.equal(await page.locator('#feedbackText').inputValue(), 'Please add this source: Some Gym (for Volleyball, Austin, TX)');
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: Add a source by name waits for the lookup and shows the next dates it found (Dec 10: "mori matcha")', async () => {
+  await open({ events: EVENTS, url: '/', waitFor: EV_WAIT });
+  const polls = [];
+  let done = false;
+  await page.route('**/api/add-source**', async (route) => {
+    const req = route.request();
+    if (req.method() === 'POST') return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ status: 'later', title: 'Looking it up…', detail: 'Checking Instagram and its website. Usually under a minute.', found: 0, ticket: 77 }) });
+    polls.push(new URL(req.url()).searchParams.get('ticket'));
+    return route.fulfill({ contentType: 'application/json', body: JSON.stringify(done ? { status: 'ok', title: 'Added mori matcha bar. 3 coming up.', detail: 'From its own calendar on morimatchabar.com, plus @morimatcha_ on Instagram. On Skelly within the hour.', found: 3, upcoming: [{ date: '2026-12-10', venue: 'Solidcore Domain', startTime: '09:00', endTime: '14:00' }, { date: '2026-12-14', venue: '1 Hotel, 96 Red River St', startTime: '08:30', endTime: '13:30' }] } : { status: 'later' }) });
+  });
+  await page.locator('#addSourceBtn').click();
+  await page.locator('#addInput').fill('mori matcha');
+  await page.locator('#addSend').click();
+  await page.locator('#addRes.busy', { hasText: 'Looking for mori matcha…' }).waitFor();
+  await page.waitForTimeout(3300);
+  assert.deepEqual(polls, ['77'], 'asks by ticket while it looks');
+  assert.match(await page.locator('#addRes').textContent(), /Looking for mori matcha/);
+  done = true;
+  await page.locator('#addRes.ok').waitFor({ timeout: 8000 });
+  const text = await page.locator('#addRes').textContent();
+  assert.match(text, /Added mori matcha bar\. 3 coming up\./);
+  assert.match(text, /THU, DEC 10Solidcore Domain · 9 AM–2 PM/, 'every date with its day of the week');
+  assert.match(text, /MON, DEC 14/);
+  assert.equal(await page.locator('#addAnother').isVisible(), true);
   assert.deepEqual(pageErrors, []);
 });
 

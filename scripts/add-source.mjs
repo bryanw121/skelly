@@ -6,7 +6,7 @@
 //   ISSUE_BODY='…```json {"input":"…","target":"volleyball","region":"austin"} ```…' node scripts/add-source.mjs
 //   node scripts/add-source.mjs '<input>' <target> <region>        the same, by hand (add --dry to only check)
 //
-// Prints one line of JSON: { status, title, detail, changed, file }. Exit 0 when the config was
+// Prints one line of JSON: { status, title, detail, label, found, upcoming, steps, changed, files }. Exit 0 when the config was
 // changed or already had it; 1 when the source can't be added (the reason is in `detail`).
 import { get } from '../lib/http.js';
 import { applyPlan, checkSource } from '../lib/add-source.js';
@@ -24,11 +24,18 @@ const say = (o, code) => { console.log(JSON.stringify(o)); process.exit(code); }
 if (!ask || typeof ask.input !== 'string' || typeof ask.target !== 'string' || typeof ask.region !== 'string') say({ status: 'no', title: "Couldn't add it.", detail: 'The request had no { input, target, region } to read.' }, 1);
 
 const config = loadAddConfig();
-const result = await checkSource(ask, { get, config });
-if (result.status === 'have') say({ ...result, changed: false }, 0);
-if (result.status !== 'ok') say(result, 1);
+// Names and Instagram accounts are looked up through Meta's API: only here, where the token is.
+const ig = process.env.IG_ACCESS_TOKEN ? { token: process.env.IG_ACCESS_TOKEN, igUserId: process.env.IG_USER_ID || config.instagram.igUserId } : null;
+const result = await checkSource(ask, { get, config, ig });
+const answer = ({ status, title, detail, label, found, upcoming, steps, needsLink }) => ({ status, title, detail, label, found, upcoming, steps, needsLink });
+if (result.status === 'have') say({ ...answer(result), changed: false }, 0);
+if (result.status === 'later') say({ ...answer(result), status: 'no', title: "Couldn't add it.", detail: 'Instagram lookups need the IG_ACCESS_TOKEN secret, and it is not set here.' }, 1);
+if (result.status !== 'ok') say(answer(result), 1);
 const reg = config.regions.find((r) => r.info.id === ask.region);
 const { files, write, paths } = planFiles(ask.region);
-const done = applyPlan({ ...result.plan, city: reg.info.name.split(',')[0] }, files);
-if (done.changed && !dry) write(done.file, done.text);
-say({ status: 'ok', title: result.title, detail: result.detail, label: result.label, found: result.found, changed: done.changed, file: paths[done.file] }, 0);
+const changed = [];
+for (const plan of result.plans ?? [result.plan]) {
+  const done = applyPlan({ city: reg.info.name.split(',')[0], ...plan }, files);
+  if (done.changed) { files[done.file] = done.text; changed.push(paths[done.file]); if (!dry) write(done.file, done.text); }
+}
+say({ ...answer(result), changed: changed.length > 0, files: changed }, 0);
