@@ -8,7 +8,9 @@
 //
 // Prints one line of JSON: { status, title, detail, label, found, upcoming, steps, changed, files, units }. Exit 0 when the config was
 // changed or already had it; 1 when the source can't be added (the reason is in `detail`).
+import { existsSync, readFileSync } from 'node:fs';
 import { get } from '../lib/http.js';
+import { handlesFromUrls } from '../lib/ig-discover.js';
 import { applyPlan, checkSource } from '../lib/add-source.js';
 import { loadAddConfig, planFiles } from '../lib/add-source-config.js';
 
@@ -26,8 +28,17 @@ if (!ask || typeof ask.input !== 'string' || typeof ask.target !== 'string' || t
 const config = loadAddConfig();
 // Names and Instagram accounts are looked up through Meta's API: only here, where the token is.
 const ig = process.env.IG_ACCESS_TOKEN ? { token: process.env.IG_ACCESS_TOKEN, igUserId: process.env.IG_USER_ID || config.instagram.igUserId } : null;
-const result = await checkSource(ask, { get, config, ig });
-const answer = ({ status, title, detail, label, found, upcoming, steps, needsLink }) => ({ status, title, detail, label, found, upcoming, steps, needsLink });
+// What a web search found for a name (the workflow's search step): only its URLs are used.
+let search = null;
+if (process.env.ADD_SOURCE_SEARCH && existsSync(process.env.ADD_SOURCE_SEARCH)) {
+  let urls = [];
+  try { urls = JSON.parse(readFileSync(process.env.ADD_SOURCE_SEARCH, 'utf8')).urls ?? []; } catch { /* nothing usable */ }
+  urls = urls.filter((u) => typeof u === 'string' && /^https:\/\/[^\s]{4,300}$/.test(u)).slice(0, 30);
+  const social = /(^|\.)(instagram|facebook|tiktok|twitter|x|yelp|google|linktr|youtube|threads|pinterest|reddit)\.(com|ee)$/i;
+  search = { handles: handlesFromUrls(urls), sites: [...new Set(urls.filter((u) => { try { return !social.test(new URL(u).hostname); } catch { return false; } }).map((u) => `${new URL(u).origin}/`))].slice(0, 3) };
+}
+const result = await checkSource(ask, { get, config, ig, search });
+const answer = ({ status, title, detail, label, found, upcoming, steps, needsLink, searchable }) => ({ status, title, detail, label, found, upcoming, steps, needsLink, searchable });
 if (result.status === 'have') say({ ...answer(result), changed: false }, 0);
 if (result.status === 'later') say({ ...answer(result), status: 'no', title: "Couldn't add it.", detail: 'Instagram lookups need the IG_ACCESS_TOKEN secret, and it is not set here.' }, 1);
 if (result.status !== 'ok') say(answer(result), 1);
