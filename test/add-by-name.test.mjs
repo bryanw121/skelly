@@ -11,7 +11,14 @@ import { apiPaths, findScheduleFeeds, icalLinks, jsonRecords, readScheduleFeed, 
 import { readEventSources } from '../lib/event-sources.js';
 import { createHandler, resultFromComments } from '../api/add-source.js';
 
-const config = loadAddConfig();
+// The config as it is, minus Mori Matcha itself: once added (through this very flow), the
+// lookup would rightly answer 'have', and these tests are about finding it.
+const live = loadAddConfig();
+const config = {
+  ...live,
+  events: { ...live.events, sources: live.events.sources.filter((s) => !(s.feeds ?? []).some((f) => f.url.includes('morimatchabar.com'))) },
+  instagram: { ...live.instagram, accounts: live.instagram.accounts.filter((a) => !/^morimatcha/.test(a.handle)) },
+};
 const austin = config.regions.find((r) => r.info.id === 'austin').info;
 const NOW = new Date('2026-12-10T19:00:00Z');
 const SITE = 'https://morimatchabar.com/';
@@ -137,7 +144,8 @@ test('checkSource: a name with no account in the city says so and asks for a lin
 });
 
 test('applyPlan: an organizer\'s feed and its Instagram account are written once, and read back as known', async () => {
-  const { files } = planFiles('austin');
+  const raw = planFiles('austin').files;
+  const files = { ...raw, events: `${JSON.stringify(config.events, null, 2)}\n`, instagram: `${JSON.stringify(config.instagram, null, 2)}\n` };
   const f = applyPlan({ type: 'events-feed', region: 'austin', organizer: 'mori matcha bar', page: SITE, feed: { url: FEED, reader: 'json' } }, files);
   assert.equal(f.file, 'events');
   assert.deepEqual(JSON.parse(f.text).sources.at(-1), { id: 'added-morimatchabar-com-austin', name: 'mori matcha bar', region: 'austin', added: true, feeds: [{ url: FEED, reader: 'json', page: SITE }] });
@@ -163,7 +171,7 @@ test('api/add-source: a lookup is filed as a ticket, and the site polls it until
     if (url.endsWith('/issues')) return new Response(JSON.stringify({ number: 4242 }), { status: 201 });
     return new Response(JSON.stringify(comments), { status: 200 });
   };
-  const later = async () => ({ status: 'later', title: 'Looking it up…', detail: 'Checking Instagram and its website. Usually under a minute.', steps: [], found: 0 });
+  const later = async () => ({ status: 'later', title: 'Looking it up…', detail: 'Checking Instagram and its website. Usually a minute or two.', steps: [], found: 0 });
   const h = createHandler({ token: 't', fetch, config: {}, check: later });
   const asked = await call(h, { method: 'POST', body: { input: 'mori matcha', target: 'events', region: 'austin' } });
   assert.equal(asked.json.status, 'later');
@@ -183,4 +191,17 @@ test('api/add-source: a lookup is filed as a ticket, and the site polls it until
   const bare = await call(createHandler({ token: '', fetch, config: {}, check: later }), { method: 'POST', body: { input: 'x y z', target: 'events', region: 'austin' } });
   assert.equal(bare.json.needsLink, true);
   assert.equal(resultFromComments([]), null);
+});
+
+test('the "Add a source" workflow tells the site "added" only after the change is tested and pushed', async () => {
+  // Dec 10 2026: issue #403 answered "Added" before the tests ran; they failed and nothing was saved.
+  const { readFileSync } = await import('node:fs');
+  const wf = readFileSync(new URL('../.github/workflows/add-source.yml', import.meta.url), 'utf8');
+  const at = (name) => wf.indexOf(`- name: ${name}`);
+  assert.ok(at('Test, commit and push') > 0 && at('Answer the site (added)') > at('Test, commit and push'), 'the added answer comes after the push');
+  assert.ok(at('Answer the site (not added)') < at('Test, commit and push'), 'a no goes out right away');
+  const added = wf.slice(at('Answer the site (added)'), at('Say what happened and close'));
+  assert.match(added, /if: success\(\)/, 'and only if the push succeeded');
+  // Every answer the workflow posts carries the marker the API reads.
+  assert.equal((wf.match(/skelly-result/g) ?? []).length >= 3, true);
 });
