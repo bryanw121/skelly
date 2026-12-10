@@ -1,6 +1,71 @@
 {
  "runs": [
   {
+   "job": "geocode",
+   "at": "2026-12-10T20:12:15.570Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-10T20:12:13.453Z",
+   "hosts": {
+    "allevents.in": {
+     "requests": 160,
+     "ok": 160,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 22,
+     "ms": 31818
+    },
+    "www.austintexas.org": {
+     "requests": 2,
+     "ok": 2,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 760
+    },
+    "events.visitplano.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 291
+    },
+    "www.fortworth.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 193
+    },
+    "graph.facebook.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2693
+    }
+   }
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-10T20:05:28.665Z",
+   "hosts": {
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 110
+    }
+   }
+  },
+  {
    "job": "scrape",
    "at": "2026-12-10T19:52:46.573Z",
    "hosts": {
@@ -2006,79 +2071,6 @@
    "job": "events",
    "at": "2026-12-08T02:44:13.727Z",
    "hosts": {}
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-08T02:44:12.599Z",
-   "hosts": {
-    "parks.georgetown.org": {
-     "requests": 1,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 120
-    },
-    "volleyballaustin.leagueapps.com": {
-     "requests": 1,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 1327
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-08T02:42:52.299Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-08T02:42:50.198Z",
-   "hosts": {
-    "allevents.in": {
-     "requests": 134,
-     "ok": 133,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 34361
-    },
-    "www.austintexas.org": {
-     "requests": 2,
-     "ok": 2,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 476
-    },
-    "events.visitplano.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 445
-    },
-    "www.fortworth.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 304
-    },
-    "graph.facebook.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1731
-    }
-   }
   }
  ]
 }
