@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T14:20:31.617Z",
+  "generatedAt": "2026-12-10T18:20:40.744Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,8 +87,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-10T14:14:42.167Z",
-      "count": 27
+      "checkedAt": "2026-12-10T18:14:57.605Z",
+      "count": 30
     },
     {
       "id": "houston-city-active",
@@ -113,7 +113,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-10T14:15:02.962Z",
+      "checkedAt": "2026-12-10T18:14:57.776Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -557,8 +557,8 @@
     {
       "id": "reclub-BH8444",
       "date": "2026-12-13",
-      "start": "18:30",
-      "end": "22:30",
+      "start": "14:00",
+      "end": "18:00",
       "title": "THE Blastros HTX VBALL",
       "venue": "Blastros",
       "city": "Houston",
@@ -579,7 +579,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-10",
       "venueId": "src-blastros",
-      "status": "scheduled"
+      "status": "rescheduled",
+      "previousStart": "2026-12-13 18:30"
     },
     {
       "id": "reclub-HLESS5",
@@ -731,12 +732,40 @@
       "level": "All levels",
       "price": "$10",
       "note": "Hosted by HoH Sports, every Friday.",
+      "canceled": true,
       "capacity": 120,
       "signup": {
         "url": "https://reclub.co/m/8OHG6H",
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/8OHG6H",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-10",
+      "venueId": "src-houston-stars",
+      "status": "cancelled"
+    },
+    {
+      "id": "reclub-JZOOM3",
+      "date": "2026-12-18",
+      "start": "20:00",
+      "end": "24:00",
+      "title": "Timothy Project @ 6942 Cotton",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by HoH Sports, every Friday.",
+      "capacity": 120,
+      "signup": {
+        "url": "https://reclub.co/m/JZOOM3",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/JZOOM3",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
