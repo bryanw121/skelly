@@ -38,10 +38,13 @@ jobs:
           node scripts/add-source.mjs > "$RUNNER_TEMP/result.json"
           echo "code=$?" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/result.json"
-      # The site is waiting on this answer (GET /api/add-source?ticket=…): post it before the
-      # tests and the commit, as a JSON line only api/add-source.js reads (from this bot only).
-      - name: Answer the site
-        if: always()
+          echo "status=$(node -e 'try{console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).status)}catch{console.log("no")}' "$RUNNER_TEMP/result.json")" >> "$GITHUB_OUTPUT"
+      # The site is waiting on this answer (GET /api/add-source?ticket=…), as a JSON line only
+      # api/add-source.js reads (from this bot only). A "no" or "already there" goes out now; an
+      # "added" only once the change is tested and pushed, so the site never says added when it
+      # wasn't (Dec 10: #403 said added, then the tests failed and nothing was saved).
+      - name: Answer the site (not added)
+        if: always() && (steps.add.outputs.code != '0' || !contains(steps.add.outputs.status, 'ok'))
         env:
           GH_TOKEN: ${{ github.token }}
           NUM: ${{ github.event.issue.number }}
@@ -63,6 +66,15 @@ jobs:
           gh workflow run scrape.yml --repo "$GITHUB_REPOSITORY" --ref main
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Answer the site (added)
+        if: success() && steps.add.outputs.code == '0' && contains(steps.add.outputs.status, 'ok')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          f="$RUNNER_TEMP/result.json"
+          body=$(node -e 'let r;try{r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))}catch{r={status:"no",title:"Couldn'"'"'t add it.",detail:"The check did not finish. Try again in a minute."}}console.log(`${r.title} ${r.detail??""}\n\n<!-- skelly-result ${JSON.stringify(r).replace(/--/g,"- -")} -->`)' "$f")
+          gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "$body"
       - name: Say what happened and close
         if: always()
         env:

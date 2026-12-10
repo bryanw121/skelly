@@ -11,7 +11,7 @@ import { openSheet } from './sheets';
 import type { FooterFormsCtx } from './footer-forms';
 
 export const POLL_EVERY_MS = 3000;
-export const POLL_MS = 180_000;
+export const POLL_MS = 300_000;
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const post = async (url: string, body: unknown) => {
@@ -84,7 +84,7 @@ export function initAddSource(ctx: FooterFormsCtx) {
     const mine = ++asking;
     let { r, out } = await post('api/add-source', { input: what, target: addFor, region: $<HTMLSelectElement>('addRegion').value, website: $<HTMLInputElement>('addWebsite').value });
     if (out?.status === 'later' && out.ticket) {
-      addResult('busy', `Looking for ${what.length > 40 ? `${what.slice(0, 40)}…` : what}…`, out.detail || 'Checking Instagram and its website. Usually under a minute.');
+      addResult('busy', `Looking for ${what.length > 40 ? `${what.slice(0, 40)}…` : what}…`, out.detail || 'Checking Instagram and its website. Usually a minute or two.');
       out = await follow(out.ticket, what, () => mine === asking);
       if (!out) return; // the person moved on
       if (out.status === 'ok') out.saved = true; // the workflow saved it

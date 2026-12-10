@@ -2517,7 +2517,7 @@ test('site: Add a source by name waits for the lookup and shows the next dates i
   let done = false;
   await page.route('**/api/add-source**', async (route) => {
     const req = route.request();
-    if (req.method() === 'POST') return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ status: 'later', title: 'Looking it up…', detail: 'Checking Instagram and its website. Usually under a minute.', found: 0, ticket: 77 }) });
+    if (req.method() === 'POST') return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ status: 'later', title: 'Looking it up…', detail: 'Checking Instagram and its website. Usually a minute or two.', found: 0, ticket: 77 }) });
     polls.push(new URL(req.url()).searchParams.get('ticket'));
     return route.fulfill({ contentType: 'application/json', body: JSON.stringify(done ? { status: 'ok', title: 'Added mori matcha bar. 3 coming up.', detail: 'From its own calendar on morimatchabar.com, plus @morimatcha_ on Instagram. On Skelly within the hour.', found: 3, upcoming: [{ date: '2026-12-10', venue: 'Solidcore Domain', startTime: '09:00', endTime: '14:00' }, { date: '2026-12-14', venue: '1 Hotel, 96 Red River St', startTime: '08:30', endTime: '13:30' }] } : { status: 'later' }) });
   });
