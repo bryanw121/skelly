@@ -135,7 +135,7 @@ test('checkSource: a name with no account in the city says so and asks for a lin
   assert.equal(none.searchable, true, 'the workflow then searches the web for it');
   assert.match(none.detail, /Couldn't find sunny pop shop on Instagram or the web around Austin\. Paste its Instagram or website/);
   const far = await check('mori matcha', web({}, { morimatcha: MORI_IG.morimatcha }));
-  assert.match(far.detail, /Found @morimatcha on Instagram, but it doesn't post about Austin/);
+  assert.match(far.detail, /Found @morimatcha on Instagram, but it doesn't post about Austin or any other city Skelly covers \(Austin, .*Houston.*\)\. Skelly can't add places outside those yet\./);
   const expired = await check('mori matcha', async () => ({ ok: false, status: 400, text: JSON.stringify({ error: { code: 190 } }) }));
   assert.match(expired.detail, /Instagram isn't answering Skelly right now/);
   // An account with no site, or a site with nothing readable, is still added: its posts are read.
@@ -240,4 +240,27 @@ test('names that are not the handle: endings organizers add, words anywhere in t
   assert.equal(bySite.plan.type, 'events-feed');
   const closed = await check('mori', web({ ...MORI_WEB, 'https://morimatchabar.com/robots.txt': 'User-agent: *\nDisallow: /' }), { search: { handles: [], sites: [SITE] } });
   assert.equal(closed.status, 'no', 'robots.txt still decides');
+});
+
+test('an organizer in another city Skelly covers goes under that city, and says so', async () => {
+  // Picked Austin, but @htxmatcha posts about Houston: it's added to Houston, not refused and not put in Austin.
+  const houston = { htxmatcha: profile('htxmatcha', 'HTX Matcha', 'Houston matcha pop-ups 🍵 weekends in Chinatown') };
+  const r = await check('htx matcha', web({}, houston));
+  assert.equal(r.status, 'ok');
+  assert.equal(r.region, 'houston');
+  assert.equal(r.title, 'Added HTX Matcha to Houston.');
+  assert.match(r.detail, /^It's in Houston, not Austin, so it's under Houston\./);
+  assert.deepEqual(r.plans, [{ type: 'instagram', region: 'houston', handle: 'htxmatcha', city: 'Houston' }]);
+  // Its own site's schedule goes under that city too.
+  const withSite = { htxmatcha: profile('htxmatcha', 'HTX Matcha', 'Houston pop-ups', SITE) };
+  const s2 = await check('@htxmatcha', web({ ...MORI_WEB, 'https://morimatchabar.com/robots.txt': '' }, withSite));
+  assert.deepEqual(s2.plans.map((p) => [p.type, p.region]), [['events-feed', 'houston'], ['instagram', 'houston']]);
+  // The city picked still wins when the account is in both.
+  const both = await check('mori matcha', web(MORI_WEB, { morimatcha_: profile('morimatcha_', 'mori matcha bar', 'austin pop ups, sometimes houston', SITE) }));
+  assert.equal(both.region, undefined);
+  assert.equal(both.plans.at(-1).region, 'austin');
+  // Written under that city: instagram.json gets the account's region and city.
+  const { files } = planFiles('austin');
+  const i = applyPlan(r.plans[0], files);
+  assert.deepEqual(JSON.parse(i.text).accounts.at(-1), { handle: 'htxmatcha', region: 'houston', city: 'Houston' });
 });
