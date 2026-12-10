@@ -229,24 +229,32 @@ struct Poster: View {
             Image(pick.art).resizable().scaledToFill()
         }
     }
+    // The art is a background, never a layout child: a scaledToFill image as a ZStack child sizes the
+    // ZStack to the image, wider and taller than the slot, so the clip cut off the title, the place
+    // and the chip (Dec 10 2026, medium widget). test/widget-ios.test.mjs keeps every fill image in
+    // a .background.
     var body: some View {
         ZStack(alignment: .bottomLeading) {
-            art
             LinearGradient(colors: [.clear, .black.opacity(0.66)], startPoint: .center, endPoint: .bottom)
             VStack(alignment: .leading, spacing: 2) {
                 Text(pick.accent)
                     .font(.system(size: big ? 12 : 10, weight: .heavy)).foregroundStyle(.white.opacity(0.92))
                     .lineLimit(1).minimumScaleFactor(0.7)
                 Text(pick.title)
-                    .font(.system(size: big ? 26 : 16, weight: .black)).foregroundStyle(.white)
-                    .lineLimit(2).minimumScaleFactor(0.75)
+                    .font(.system(size: big ? 22 : 16, weight: .black)).foregroundStyle(.white)
+                    .lineLimit(2).minimumScaleFactor(0.7).truncationMode(.tail)
                 if !pick.place.isEmpty {
                     Text(pick.place).font(.system(size: big ? 13 : 11, weight: .semibold))
                         .foregroundStyle(.white.opacity(0.9)).lineLimit(1).minimumScaleFactor(0.8)
                 }
             }
-            .padding(big ? 16 : 11)
+            .padding(.horizontal, big ? 16 : 11).padding(.bottom, big ? 14 : 11)
+            // Below the chip: room for the chip at the top, so the text never runs under it.
+            .padding(.top, big ? 44 : 38)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+        .background { art }
+        .clipped()
         .overlay(alignment: .topLeading) {
             Text(pick.chip)
                 .font(.system(size: 11, weight: .heavy)).foregroundStyle(Color(red: 0.08, green: 0.13, blue: 0.17))
