@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { applyPlan, checkSource } from '../lib/add-source.js';
 import { loadAddConfig, planFiles } from '../lib/add-source-config.js';
-import { handleGuesses, inRegion, lookupAccount, MAX_GUESSES } from '../lib/ig-lookup.js';
+import { handleGuesses, inRegion, lookupAccount, matchesName, MAX_GUESSES } from '../lib/ig-lookup.js';
 import { apiPaths, findScheduleFeeds, icalLinks, jsonRecords, readScheduleFeed, recordsToEvents, timesOf } from '../lib/schedule-feeds.js';
 import { readEventSources } from '../lib/event-sources.js';
 import { createHandler, resultFromComments } from '../api/add-source.js';
@@ -132,7 +132,8 @@ test('checkSource: a name with no account in the city says so and asks for a lin
   const none = await check('sunny pop shop', web({}));
   assert.equal(none.status, 'no');
   assert.equal(none.needsLink, true);
-  assert.match(none.detail, /No Instagram account called sunny pop shop posts around Austin\. Paste its Instagram or website/);
+  assert.equal(none.searchable, true, 'the workflow then searches the web for it');
+  assert.match(none.detail, /Couldn't find sunny pop shop on Instagram or the web around Austin\. Paste its Instagram or website/);
   const far = await check('mori matcha', web({}, { morimatcha: MORI_IG.morimatcha }));
   assert.match(far.detail, /Found @morimatcha on Instagram, but it doesn't post about Austin/);
   const expired = await check('mori matcha', async () => ({ ok: false, status: 400, text: JSON.stringify({ error: { code: 190 } }) }));
@@ -210,4 +211,33 @@ test('the "Add a source" workflow tells the site "added" only after the change i
   assert.match(commit, /git add config test\/cassettes/);
   // Every answer the workflow posts carries the marker the API reads.
   assert.equal((wf.match(/skelly-result/g) ?? []).length >= 3, true);
+  // The web search for a name sees only the name, in a file, and writes only URLs.
+  const searchStep = wf.slice(at('Search the web for it'), at('Check with what the search found'));
+  assert.match(searchStep, /--allowedTools "Read,Write,WebSearch,WebFetch"/);
+  assert.doesNotMatch(searchStep, /IG_ACCESS_TOKEN|ISSUE_BODY/, 'no secrets or raw issue text in the search step');
+});
+
+test('names that are not the handle: endings organizers add, words anywhere in the profile, and a web search', async () => {
+  // "Sunny's Pop Shop" is @sunnyspopshop_atx: one of the endings tried.
+  assert.ok(handleGuesses("Sunny's Pop Shop", austin).includes('sunnyspopshop_atx'));
+  assert.ok(handleGuesses('Mori Matcha', austin).includes('morimatchabar'));
+  assert.equal(matchesName({ name: 'mori matcha bar', username: 'morimatcha_' }, 'mori'), true, 'a word of the name is enough when it is in the profile');
+  assert.equal(matchesName({ name: 'Sunny Pops', username: 'sp.atx', biography: "sunny's pop shop: popsicles at markets" }, "Sunny's Pop Shop"), true, 'words can be in the bio');
+  assert.equal(matchesName({ name: 'Moon Market', username: 'moonmkt' }, 'mori matcha'), false);
+  // A handle nothing would guess, found by the web search, is checked the same way (Instagram + city).
+  const ig2 = { pops_by_sunny: profile('pops_by_sunny', 'Pops by Sunny', 'Austin TX popsicles and pop-ups') };
+  const miss = await check('pops by sunny', web({}, {}));
+  assert.equal(miss.searchable, true);
+  const found = await check('pops by sunny', web({}, ig2), { search: { handles: ['pops_by_sunny'], sites: [] } });
+  assert.equal(found.status, 'ok');
+  assert.deepEqual(found.plans, [{ type: 'instagram', region: 'austin', handle: 'pops_by_sunny', city: 'Austin' }]);
+  const far = await check('pops by sunny', web({}, { pops_by_sunny: profile('pops_by_sunny', 'Pops by Sunny', 'Miami popsicles') }), { search: { handles: ['pops_by_sunny'], sites: [] } });
+  assert.equal(far.status, 'no', 'a search result outside the city is not added');
+  assert.equal(far.searchable, undefined, 'and is not searched again');
+  // A website the search found is read like a pasted link: its schedule feed, robots.txt first.
+  const bySite = await check('mori', web({ ...MORI_WEB, 'https://morimatchabar.com/robots.txt': '' }), { search: { handles: [], sites: [SITE] } });
+  assert.equal(bySite.status, 'ok');
+  assert.equal(bySite.plan.type, 'events-feed');
+  const closed = await check('mori', web({ ...MORI_WEB, 'https://morimatchabar.com/robots.txt': 'User-agent: *\nDisallow: /' }), { search: { handles: [], sites: [SITE] } });
+  assert.equal(closed.status, 'no', 'robots.txt still decides');
 });
