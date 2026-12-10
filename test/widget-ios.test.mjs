@@ -141,3 +141,48 @@ test('the widget asks for a location fix instead of reading a cached one', () =>
   const plist = readFileSync(new URL('../ios/App/SkellyWidget/Info.plist', import.meta.url), 'utf8');
   assert.match(plist, /NSWidgetWantsLocation<\/key>\s*<true\/>/, 'the widget declares it uses location');
 });
+
+// Dec 10 2026: the medium widget cut off the title ("…Milwood Market o") and hid the chip. The
+// poster's art was a scaledToFill Image placed as a ZStack child, which sizes the stack to the
+// image rather than the slot. Guard the pattern in every Swift view in the app and widget: an
+// image that fills (scaledToFill / aspectRatio .fill) is only ever drawn as a .background, and a
+// view built on one fills its slot with a frame first.
+test('fill images in the iPhone app and widget never size their view', () => {
+  const roots = ['../ios/App/SkellyWidget/', '../ios/App/App/'];
+  const files = roots.flatMap((r) => readdirSync(new URL(r, import.meta.url))
+    .filter((f) => f.endsWith('.swift')).map((f) => new URL(r + f, import.meta.url)));
+  let checked = 0;
+  for (const file of files) {
+    const src = readFileSync(file, 'utf8').replace(/\/\/.*$/gm, '');
+    const fills = /\.scaledToFill\(\)|aspectRatio\([^)]*contentMode:\s*\.fill/;
+    // Named views that hold a fill image (`var art: some View { … scaledToFill() … }`).
+    const ranges = [];
+    const named = [...src.matchAll(/(?:var|func) (\w+)[^{\n]*some View\s*\{/g)].filter((m) => {
+      let depth = 0, i = src.indexOf('{', m.index);
+      const start = i;
+      for (; i < src.length; i++) { if (src[i] === '{') depth++; else if (src[i] === '}' && --depth === 0) break; }
+      const hit = m[1] !== 'body' && fills.test(src.slice(start, i));
+      if (hit) ranges.push([start, i]);
+      return hit;
+    }).map((m) => m[1]);
+    for (const name of named) {
+      checked++;
+      // Standalone uses only: not `pick.art`, not an `art:` argument label, not its declaration.
+      const uses = [...src.matchAll(new RegExp(`^.*(?<![.\\w"-])${name}(?![\\w:("-]).*$`, 'gm'))].map((m) => m[0])
+        .filter((l) => !/(?:var|func) /.test(l));
+      assert.ok(uses.length > 0, `${name} is never drawn`);
+      for (const l of uses) assert.match(l, /\.background\s*[({]/, `${file.pathname.split('/').pop()}: ${name} (a fill image) is drawn outside a .background: ${l.trim()}`);
+    }
+    // A fill image anywhere else must sit on a .background line itself.
+    for (const m of src.matchAll(new RegExp(fills.source, 'g'))) {
+      if (ranges.some(([a, b]) => m.index > a && m.index < b)) continue;
+      const line = src.slice(src.lastIndexOf('\n', m.index) + 1, src.indexOf('\n', m.index));
+      assert.match(line, /\.background/, `${file.pathname.split('/').pop()}: fill image outside a .background: ${line.trim()}`);
+    }
+  }
+  assert.ok(checked >= 1, 'the poster art was found and checked');
+  const w = readFileSync(new URL('../ios/App/SkellyWidget/SkellyWidget.swift', import.meta.url), 'utf8');
+  const poster = w.slice(w.indexOf('struct Poster: View'), w.indexOf('enum Palette'));
+  assert.match(poster, /\.frame\(maxWidth: \.infinity, maxHeight: \.infinity[^)]*\)\s*\n\s*\.background \{ art \}/,
+    'the poster fills its slot before the art is laid behind it');
+});
