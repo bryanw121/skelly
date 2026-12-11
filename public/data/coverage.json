@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T07:22:32.929Z",
+ "generatedAt": "2026-12-11T18:32:09.740Z",
  "regions": [
   {
    "id": "austin",
@@ -21,7 +21,7 @@
      "venue": "Austin PickleHaus",
      "city": "Pflugerville",
      "sport": "pickleball",
-     "sessions": 128,
+     "sessions": 127,
      "pinned": true,
      "booking": true,
      "via": [
@@ -30,10 +30,22 @@
      "lead": false
     },
     {
+     "venue": "Eastside Paddle Club",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 99,
+     "pinned": true,
+     "booking": true,
+     "via": [
+      "austin-club-openplay"
+     ],
+     "lead": false
+    },
+    {
      "venue": "Pickle Pit Stop",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 88,
+     "sessions": 87,
      "pinned": true,
      "booking": true,
      "via": [
@@ -45,19 +57,7 @@
      "venue": "Austin Pickle Ranch",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 76,
-     "pinned": true,
-     "booking": true,
-     "via": [
-      "austin-club-openplay"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Eastside Paddle Club",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 69,
+     "sessions": 86,
      "pinned": true,
      "booking": true,
      "via": [
@@ -153,22 +153,10 @@
      "lead": false
     },
     {
-     "venue": "George Morales Dove Springs Recreation Center",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 3,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "austin-city-pickleball"
-     ],
-     "lead": false
-    },
-    {
      "venue": "Gus Garcia Recreation Center",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 3,
+     "sessions": 4,
      "pinned": true,
      "booking": false,
      "via": [
@@ -180,7 +168,19 @@
      "venue": "Dittmar Recreation Center",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 2,
+     "sessions": 3,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "austin-city-pickleball"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "George Morales Dove Springs Recreation Center",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 3,
      "pinned": true,
      "booking": false,
      "via": [
@@ -249,6 +249,18 @@
      "lead": false
     },
     {
+     "venue": "Alamo Recreation Center",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "austin-city-pickleball"
+     ],
+     "lead": false
+    },
+    {
      "venue": "Austin Sports Center - Central",
      "city": "Austin",
      "sport": "volleyball",
@@ -269,6 +281,18 @@
      "booking": false,
      "via": [
       "manual"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Dottie Jordan Recreation Center",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 1,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "austin-city-pickleball"
      ],
      "lead": false
     },
@@ -342,7 +366,7 @@
      "venue": "USSPT",
      "city": "Lewisville",
      "sport": "volleyball",
-     "sessions": 9,
+     "sessions": 10,
      "pinned": true,
      "booking": false,
      "via": [

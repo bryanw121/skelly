@@ -4,7 +4,7 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 
 ## Austin, TX
 
-27 venues with sessions: 26 read directly or bookable, 1 second-hand only.
+29 venues with sessions: 28 read directly or bookable, 1 second-hand only.
 
 | Venue | City | Sport | Sessions | Seen via | Pin |
 |---|---|---|---|---|---|
@@ -16,7 +16,7 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 
 | Venue | City | Sport | Sessions | Seen via | Pin |
 |---|---|---|---|---|---|
-| USSPT | Lewisville | volleyball | 9 | dallas-meetup | yes |
+| USSPT | Lewisville | volleyball | 10 | dallas-meetup | yes |
 | Intentional Sports | Dallas | volleyball | 1 | dallas-meetup | no |
 | Sports Garden DFW | Coppell | volleyball | 1 | dallas-meetup | yes |
 
