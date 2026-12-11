@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        232,
         241,
         242,
         239,
@@ -11,13 +10,14 @@
         242,
         242,
         236,
-        232
+        232,
+        233
       ],
-      "sessions": 232,
+      "sessions": 233,
       "coverage": {
         "end": 1,
         "price": 1,
-        "level": 0.65,
+        "level": 0.66,
         "venue": 1,
         "city": 1,
         "surface": 1,
@@ -29,7 +29,6 @@
     },
     "austin-picklehaus": {
       "counts": [
-        123,
         127,
         127,
         127,
@@ -38,13 +37,14 @@
         128,
         125,
         125,
-        124
+        124,
+        128
       ],
-      "sessions": 124,
+      "sessions": 128,
       "coverage": {
         "end": 1,
         "price": 1,
-        "level": 0.81,
+        "level": 0.8,
         "venue": 1,
         "city": 1,
         "surface": 1,
@@ -72,7 +72,6 @@
     },
     "volleyworld": {
       "counts": [
-        10,
         15,
         15,
         15,
@@ -81,9 +80,10 @@
         16,
         16,
         16,
-        16
+        16,
+        17
       ],
-      "sessions": 16,
+      "sessions": 17,
       "coverage": {
         "end": 1,
         "price": 0,
@@ -214,7 +214,7 @@
       "counts": [
         9,
         9,
-        9,
+        7,
         7,
         7,
         7,
@@ -276,9 +276,6 @@
         "participants[]",
         "participants[].createdAt",
         "participants[].externalReference",
-        "participants[].externalReference.gender",
-        "participants[].externalReference.level",
-        "participants[].externalReference.name",
         "participants[].id",
         "participants[].isCoach",
         "participants[].isHost",
@@ -356,9 +353,9 @@
         2,
         2,
         2,
-        2
+        3
       ],
-      "sessions": 2,
+      "sessions": 3,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -721,9 +718,9 @@
         38,
         38,
         38,
-        38
+        36
       ],
-      "sessions": 38,
+      "sessions": 36,
       "coverage": {
         "end": 1,
         "price": 0,
@@ -788,9 +785,9 @@
         18,
         18,
         18,
-        18
+        17
       ],
-      "sessions": 18,
+      "sessions": 17,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -879,7 +876,7 @@
       "contentHash": "9c5b633e32c4c461"
     },
     "georgetown-pickleball": {
-      "failStreak": 784
+      "failStreak": 785
     },
     "dallas-reclub": {
       "counts": [
@@ -1027,7 +1024,6 @@
     "houston-reclub": {
       "counts": [
         22,
-        22,
         26,
         27,
         27,
@@ -1035,12 +1031,13 @@
         30,
         30,
         32,
-        34
+        34,
+        27
       ],
-      "sessions": 34,
+      "sessions": 27,
       "coverage": {
         "end": 1,
-        "price": 0.68,
+        "price": 0.7,
         "level": 1,
         "venue": 1,
         "city": 1,
@@ -1082,14 +1079,6 @@
         "isPast",
         "keywordSearch",
         "matchConfig",
-        "matchConfig.limitRounds",
-        "matchConfig.participantIds[]",
-        "matchConfig.prioritizeLeastMatches",
-        "matchConfig.rankingCriteria",
-        "matchConfig.scheme",
-        "matchConfig.sublocations[]",
-        "matchConfig.teamIds[]",
-        "matchConfig.totalSetPoints",
         "maxSportLevelValue",
         "minSportLevelId",
         "minSportLevelValue",

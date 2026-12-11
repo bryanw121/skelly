@@ -1,62 +1,8 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-11T02:20:50.431Z",
+  "generatedAt": "2026-12-11T07:12:17.199Z",
   "horizonDays": 28,
   "occurrences": [
-    {
-      "id": "active-111280583-2026-12-10",
-      "session_id": "active-111280583",
-      "source_id": "dfw-city-active",
-      "sport": "volleyball",
-      "region": "dallas",
-      "timezone": "America/Chicago",
-      "title": "Open Play: Volleyball",
-      "venue": "Greenbriar Community Center",
-      "city": "Fort Worth",
-      "level": "All levels",
-      "price": null,
-      "starts_at": "2026-12-11T00:00:00.000Z",
-      "ends_at": "2026-12-11T02:00:00.000Z",
-      "signup_url": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-volleyball-2026-111280583",
-      "signup_label": "Details on ACTIVE",
-      "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
-      "canceled": false,
-      "verified_at": "2026-12-10",
-      "attributes": {
-        "surface": "indoor",
-        "type": "Open play"
-      },
-      "venue_id": "src-greenbriar-community-center",
-      "status": "scheduled",
-      "previous_starts_at": null
-    },
-    {
-      "id": "meetup-ntav-event_317522139-2026-12-10",
-      "session_id": "meetup-ntav-event_317522139-2026-12-10",
-      "source_id": "dallas-meetup",
-      "sport": "volleyball",
-      "region": "dallas",
-      "timezone": "America/Chicago",
-      "title": "Adult Open Gym Volleyball Lewisville",
-      "venue": "USSPT",
-      "city": "Lewisville",
-      "level": "All levels",
-      "price": null,
-      "starts_at": "2026-12-11T02:00:00.000Z",
-      "ends_at": "2026-12-11T04:00:00.000Z",
-      "signup_url": "https://www.meetup.com/north-texas-adult-volleyball/events/317522139/",
-      "signup_label": "Details and RSVP",
-      "note": "Hosted by North Texas Adult Volleyball. Register and pay in the group's own app (usspt.com); the Meetup RSVP alone doesn't get you in.",
-      "canceled": false,
-      "verified_at": "2026-12-10",
-      "attributes": {
-        "surface": "indoor",
-        "type": "Open play"
-      },
-      "venue_id": "src-usspt",
-      "status": "scheduled",
-      "previous_starts_at": null
-    },
     {
       "id": "active-111348134-2026-12-11",
       "session_id": "active-111348134",
@@ -1161,6 +1107,33 @@
         "type": "Open play"
       },
       "venue_id": "src-greenbriar-community-center",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "active-111348134-2027-01-08",
+      "session_id": "active-111348134",
+      "source_id": "dfw-city-active-pickleball",
+      "sport": "pickleball",
+      "region": "dallas",
+      "timezone": "America/Chicago",
+      "title": "Open Play: Pickle Ball",
+      "venue": "Martin Luther King Community Center",
+      "city": "Fort Worth",
+      "level": "All levels",
+      "price": null,
+      "starts_at": "2027-01-08T16:00:00.000Z",
+      "ends_at": "2027-01-08T18:00:00.000Z",
+      "signup_url": "https://www.active.com/fort-worth-tx/volleyball/volleyball-classes/open-play-pickle-ball-2026-111348134",
+      "signup_label": "Details on ACTIVE",
+      "note": "Run by the City of Fort Worth. Check the city page for fees and any skipped dates.",
+      "canceled": false,
+      "verified_at": "2026-12-10",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play"
+      },
+      "venue_id": "src-martin-luther-king-community-center",
       "status": "scheduled",
       "previous_starts_at": null
     }
