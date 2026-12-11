@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T23:06:58.982Z",
+  "generatedAt": "2026-12-11T02:20:50.431Z",
   "region": {
     "id": "dallas",
     "name": "Dallas–Fort Worth, TX",
@@ -27,7 +27,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-10T22:14:08.525Z",
+      "checkedAt": "2026-12-11T02:14:37.785Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -112,8 +112,11 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-10T18:14:49.927Z",
-      "count": 11
+      "checkedAt": "2026-12-11T02:14:37.922Z",
+      "count": 12,
+      "warnings": [
+        "venue \"Intentional Sports\" isn't in its region's venues.json"
+      ]
     }
   ],
   "sessions": [
@@ -714,6 +717,31 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-10",
       "venueId": "src-usspt",
+      "status": "scheduled"
+    },
+    {
+      "id": "meetup-program-event_317780682-2026-12-19",
+      "date": "2026-12-19",
+      "start": "12:00",
+      "end": "14:00",
+      "title": "Volleyball Christmas Classic Tournament",
+      "venue": "Intentional Sports",
+      "city": "Dallas",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by The Program.",
+      "signup": {
+        "url": "https://www.meetup.com/the-program-adult-volleyball-training/events/317780682/",
+        "label": "Details and RSVP"
+      },
+      "source": "https://www.meetup.com/the-program-adult-volleyball-training/events/317780682/",
+      "sourceId": "dallas-meetup",
+      "sport": "volleyball",
+      "region": "dallas",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-10",
       "status": "scheduled"
     }
   ],

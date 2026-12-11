@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T23:06:58.982Z",
+  "generatedAt": "2026-12-11T02:20:50.431Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,8 +87,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-10T22:14:11.765Z",
-      "count": 32
+      "checkedAt": "2026-12-11T02:14:46.784Z",
+      "count": 34
     },
     {
       "id": "houston-city-active",
@@ -113,7 +113,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-10T22:14:19.143Z",
+      "checkedAt": "2026-12-11T02:14:47.132Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -555,6 +555,33 @@
       "status": "scheduled"
     },
     {
+      "id": "reclub-06ELXT",
+      "date": "2026-12-17",
+      "start": "18:45",
+      "end": "21:45",
+      "title": "Sand Volleyball 🏐 @Champions",
+      "venue": "Champion Forest Baptist Church - Champions Campus",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by HTX - Social, every Thursday.",
+      "capacity": 20,
+      "signup": {
+        "url": "https://reclub.co/m/06ELXT",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/06ELXT",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-10",
+      "venueId": "src-champion-forest-baptist-church-champions-campus",
+      "status": "scheduled"
+    },
+    {
       "id": "reclub-BH8444",
       "date": "2026-12-13",
       "start": "14:00",
@@ -814,7 +841,7 @@
       "level": "All levels",
       "price": "$10",
       "note": "Hosted by Spike Sport, every Thursday.",
-      "capacity": 120,
+      "capacity": 54,
       "signup": {
         "url": "https://reclub.co/m/XFQFQ4",
         "label": "Sign up on Reclub"
@@ -826,6 +853,33 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-10",
       "venueId": "src-spike-sport-club",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-WYVIE6",
+      "date": "2026-12-11",
+      "start": "17:00",
+      "end": "24:00",
+      "title": "Friday Open Play",
+      "venue": "Third Coast Volleyball Club",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Third Coast, every Friday.",
+      "capacity": 10,
+      "signup": {
+        "url": "https://reclub.co/m/WYVIE6",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/WYVIE6",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-10",
+      "venueId": "src-third-coast-volleyball-club",
       "status": "scheduled"
     },
     {
@@ -896,7 +950,7 @@
       "level": "All levels",
       "price": "$10",
       "note": "Hosted by Katy Stars, every Thursday.",
-      "capacity": 30,
+      "capacity": 36,
       "signup": {
         "url": "https://reclub.co/m/JKJ89L",
         "label": "Sign up on Reclub"
@@ -1364,6 +1418,15 @@
       "address": "15250 Hillcroft Avenue, Missouri City, Tx",
       "lat": 29.604898,
       "lng": -95.50035,
+      "region": "houston"
+    },
+    {
+      "id": "src-third-coast-volleyball-club",
+      "name": "Third Coast Volleyball Club",
+      "city": "Houston",
+      "address": "5652 Forney Drive, Houston, Tx",
+      "lat": 29.72073,
+      "lng": -95.50309,
       "region": "houston"
     },
     {

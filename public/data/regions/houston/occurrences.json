@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-10T23:06:58.982Z",
+  "generatedAt": "2026-12-11T02:20:50.431Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -136,7 +136,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
-        "capacity": 120
+        "capacity": 54
       },
       "venue_id": "src-spike-sport-club",
       "status": "scheduled",
@@ -248,9 +248,37 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
-        "capacity": 30
+        "capacity": 36
       },
       "venue_id": "src-katy-sports-complex",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "reclub-WYVIE6",
+      "session_id": "reclub-WYVIE6",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "Friday Open Play",
+      "venue": "Third Coast Volleyball Club",
+      "city": "Houston",
+      "level": "All levels",
+      "price": "$10",
+      "starts_at": "2026-12-11T23:00:00.000Z",
+      "ends_at": "2026-12-12T06:00:00.000Z",
+      "signup_url": "https://reclub.co/m/WYVIE6",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Third Coast, every Friday.",
+      "canceled": false,
+      "verified_at": "2026-12-10",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 10
+      },
+      "venue_id": "src-third-coast-volleyball-club",
       "status": "scheduled",
       "previous_starts_at": null
     },
@@ -808,6 +836,34 @@
         "type": "Open play"
       },
       "venue_id": "src-fonde-community-center",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "reclub-06ELXT",
+      "session_id": "reclub-06ELXT",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "Sand Volleyball 🏐 @Champions",
+      "venue": "Champion Forest Baptist Church - Champions Campus",
+      "city": "Houston",
+      "level": "All levels",
+      "price": null,
+      "starts_at": "2026-12-18T00:45:00.000Z",
+      "ends_at": "2026-12-18T03:45:00.000Z",
+      "signup_url": "https://reclub.co/m/06ELXT",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by HTX - Social, every Thursday.",
+      "canceled": false,
+      "verified_at": "2026-12-10",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 20
+      },
+      "venue_id": "src-champion-forest-baptist-church-champions-campus",
       "status": "scheduled",
       "previous_starts_at": null
     },

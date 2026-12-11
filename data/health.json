@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        229,
         232,
         241,
         242,
@@ -11,9 +10,10 @@
         245,
         242,
         242,
-        236
+        236,
+        232
       ],
-      "sessions": 236,
+      "sessions": 232,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -29,7 +29,6 @@
     },
     "austin-picklehaus": {
       "counts": [
-        124,
         123,
         127,
         127,
@@ -38,9 +37,10 @@
         128,
         128,
         125,
-        125
+        125,
+        124
       ],
-      "sessions": 125,
+      "sessions": 124,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -73,10 +73,10 @@
     "volleyworld": {
       "counts": [
         10,
-        10,
         15,
         15,
         15,
+        16,
         16,
         16,
         16,
@@ -215,7 +215,7 @@
         9,
         9,
         9,
-        9,
+        7,
         7,
         7,
         7,
@@ -646,7 +646,7 @@
         2,
         2,
         2,
-        2,
+        1,
         1,
         1,
         1,
@@ -676,7 +676,7 @@
         1,
         1,
         1,
-        1,
+        0,
         0,
         0
       ],
@@ -879,7 +879,7 @@
       "contentHash": "9c5b633e32c4c461"
     },
     "georgetown-pickleball": {
-      "failStreak": 783
+      "failStreak": 784
     },
     "dallas-reclub": {
       "counts": [
@@ -1006,11 +1006,11 @@
         10,
         10,
         10,
-        10,
         11,
-        11
+        11,
+        12
       ],
-      "sessions": 11,
+      "sessions": 12,
       "coverage": {
         "end": 1,
         "price": 0,
@@ -1028,19 +1028,19 @@
       "counts": [
         22,
         22,
-        22,
         26,
         27,
         27,
         30,
         30,
         30,
-        32
+        32,
+        34
       ],
-      "sessions": 32,
+      "sessions": 34,
       "coverage": {
         "end": 1,
-        "price": 0.69,
+        "price": 0.68,
         "level": 1,
         "venue": 1,
         "city": 1,
@@ -1082,6 +1082,14 @@
         "isPast",
         "keywordSearch",
         "matchConfig",
+        "matchConfig.limitRounds",
+        "matchConfig.participantIds[]",
+        "matchConfig.prioritizeLeastMatches",
+        "matchConfig.rankingCriteria",
+        "matchConfig.scheme",
+        "matchConfig.sublocations[]",
+        "matchConfig.teamIds[]",
+        "matchConfig.totalSetPoints",
         "maxSportLevelValue",
         "minSportLevelId",
         "minSportLevelValue",
@@ -1254,6 +1262,7 @@
   "reported": [
     "austin-city-pickleball:warning:venue \"Parque Zaragoza Recreation Center\" isn't in its region's venues.json",
     "austin-city-pickleball:warning:venue \"South Austin Recreation Center\" isn't in its region's venues.json",
+    "dallas-meetup:warning:venue \"Intentional Sports\" isn't in its region's venues.json",
     "dallas-reclub:warning:No upcoming Reclub meets on any club page",
     "foro:warning:FORO lists open play as \"coming soon\": no volleyball open play to show until it returns.",
     "georgetown-pickleball:failing",
