@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        242,
         236,
         232,
         233,
@@ -11,13 +10,14 @@
         267,
         258,
         251,
-        256
+        256,
+        266
       ],
-      "sessions": 256,
+      "sessions": 266,
       "coverage": {
         "end": 1,
         "price": 1,
-        "level": 0.7,
+        "level": 0.68,
         "venue": 1,
         "city": 1,
         "surface": 1,
@@ -30,7 +30,6 @@
     "austin-picklehaus": {
       "counts": [
         125,
-        125,
         124,
         128,
         127,
@@ -38,6 +37,7 @@
         124,
         124,
         122,
+        121,
         121
       ],
       "sessions": 121,
@@ -74,7 +74,7 @@
       "counts": [
         16,
         16,
-        16,
+        17,
         17,
         17,
         17,
@@ -350,9 +350,9 @@
         2,
         2,
         2,
+        3,
+        3,
         2,
-        3,
-        3,
         2,
         2,
         2,
@@ -643,7 +643,7 @@
     },
     "volleyball-austin": {
       "counts": [
-        2,
+        1,
         1,
         1,
         1,
@@ -673,7 +673,7 @@
         1,
         1,
         1,
-        1,
+        0,
         0,
         0,
         0,
@@ -715,13 +715,13 @@
       "counts": [
         38,
         38,
-        38,
         36,
         36,
         36,
         36,
         36,
         36,
+        37,
         37
       ],
       "sessions": 37,
@@ -782,13 +782,13 @@
       "counts": [
         18,
         18,
-        18,
         17,
         17,
         17,
         17,
         17,
         17,
+        20,
         20
       ],
       "sessions": 20,
@@ -880,7 +880,7 @@
       "contentHash": "9c5b633e32c4c461"
     },
     "georgetown-pickleball": {
-      "failStreak": 791
+      "failStreak": 792
     },
     "dallas-reclub": {
       "counts": [
@@ -1003,12 +1003,12 @@
         10,
         10,
         10,
-        10,
         11,
         11,
         12,
         12,
         12,
+        11,
         11
       ],
       "sessions": 11,
@@ -1028,7 +1028,6 @@
     "houston-reclub": {
       "counts": [
         30,
-        30,
         32,
         34,
         27,
@@ -1036,12 +1035,13 @@
         27,
         30,
         30,
-        28
+        28,
+        27
       ],
-      "sessions": 28,
+      "sessions": 27,
       "coverage": {
         "end": 1,
-        "price": 0.68,
+        "price": 0.67,
         "level": 1,
         "venue": 1,
         "city": 1,
@@ -1092,7 +1092,6 @@
         "participants[]",
         "participants[].createdAt",
         "participants[].externalReference",
-        "participants[].externalReference.age",
         "participants[].externalReference.level",
         "participants[].externalReference.name",
         "participants[].id",
