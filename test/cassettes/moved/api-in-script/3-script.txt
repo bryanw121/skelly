@@ -1,0 +1,2 @@
+const API = "https://apps.daysmartrecreation.com/dash/jsonapi/api/beta/events";
+fetch(API + "?company=chaparralice");

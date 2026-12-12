@@ -16,6 +16,8 @@
 //                Events on other resources are skipped (and counted in a warning), so a company that
 //                also runs another building doesn't land under the wrong venue.
 //   venue, city, surface, price, signup { url, label }, source (calendar link), note
+//   api          the events endpoint, when DaySmart moves it (default API below). lib/moved.js finds a
+//                moved endpoint and proposes this option, so following it is a config change.
 import { endAfter } from '../../lib/time.js';
 import { get } from '../../lib/http.js';
 import { shapeUnion } from '../../lib/health.js';
@@ -36,7 +38,10 @@ const DATED = /\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/;
 const addDays = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
 const minutesBetween = (a, b) => (Date.parse(`${b}Z`) - Date.parse(`${a}Z`)) / 60000;
 
-export function eventsUrl(company, from, to, page = 1) {
+/** The endpoint, for lib/moved.js: which option overrides it, its default, and a request that shows whether it still answers. */
+export const api = { option: 'api', base: API, probe: (options, ref) => eventsUrl(options?.company, ref, ref, 1, options?.api) };
+
+export function eventsUrl(company, from, to, page = 1, base = API) {
   const q = new URLSearchParams({
     company,
     'filter[start__gte]': from,
@@ -44,7 +49,7 @@ export function eventsUrl(company, from, to, page = 1) {
     'page[size]': String(PAGE_SIZE),
     'page[number]': String(page),
   });
-  return `${API}?${q}`;
+  return `${base || API}?${q}`;
 }
 
 /** Fill {date} and {eventType} in a configured link, so it opens on that session's day. */
@@ -91,12 +96,12 @@ export function parseEvents(records, options = {}) {
 }
 
 /** Read every page of events from `ref` through `days` ahead. */
-export async function fetchEvents({ company, ref, days = DAYS, fetch, delayMs = 1000 }) {
+export async function fetchEvents({ company, ref, days = DAYS, fetch, delayMs = 1000, base }) {
   const to = addDays(ref, days);
   const records = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
     if (page > 1 && delayMs) await new Promise((r) => setTimeout(r, delayMs));
-    const res = await get(eventsUrl(company, ref, to, page), { fetch, headers: { accept: 'application/vnd.api+json' } });
+    const res = await get(eventsUrl(company, ref, to, page, base), { fetch, headers: { accept: 'application/vnd.api+json' } });
     if (!res.ok) throw new Error(`DaySmart ${company} HTTP ${res.status}`);
     let json;
     try { json = JSON.parse(res.text); } catch { throw new Error(`DaySmart ${company}: response isn't JSON`); }
@@ -109,7 +114,7 @@ export async function fetchEvents({ company, ref, days = DAYS, fetch, delayMs = 
 }
 
 export async function scrape({ ref, options, fetch, delayMs }) {
-  const records = await fetchEvents({ company: options?.company, ref, days: options?.days, fetch, delayMs });
+  const records = await fetchEvents({ company: options?.company, ref, days: options?.days, fetch, delayMs, base: options?.api });
   const { sessions, skipped } = parseEvents(records, options);
   if (!sessions.length) throw new Error(`DaySmart ${options?.company}: no matching public sessions in ${options?.days ?? DAYS} days`);
   const warnings = skipped ? [`${skipped} public session${skipped > 1 ? 's' : ''} on rinks not listed in options.resources`] : [];
@@ -143,7 +148,7 @@ export async function check({ sessionId, options, expected, now = new Date(), fe
   if (!parseId(sessionId)) throw new RangeError(`not a DaySmart session id: ${sessionId}`);
   // The id doesn't carry a date, so this needs the published session to know which day to read.
   if (!expected?.date) return { status: 'unknown', checkedAt: now.toISOString() };
-  const res = await get(eventsUrl(options.company, expected.date, expected.date), { fetch, signal, timeoutMs: 4000, headers: { accept: 'application/vnd.api+json' } });
+  const res = await get(eventsUrl(options.company, expected.date, expected.date, 1, options.api), { fetch, signal, timeoutMs: 4000, headers: { accept: 'application/vnd.api+json' } });
   if (!res.ok) throw new Error(`DaySmart HTTP ${res.status}`);
   const data = JSON.parse(res.text)?.data;
   if (!Array.isArray(data)) throw new Error('DaySmart: no data array');

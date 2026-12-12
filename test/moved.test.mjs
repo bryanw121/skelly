@@ -7,8 +7,8 @@ import { readFileSync } from 'node:fs';
 import * as ical from '../scripts/adapters/ical.mjs';
 import { replay } from './support/cassette.mjs';
 import {
-  MATCH_SHARE, MIN_MATCHES, applyFix, candidates, deadEndpoints, describe, endpointUrls, graft, looksMoved,
-  matchReport, pageLinks, recover, suspects, swapUrl, triedRecently, upcoming,
+  MATCH_SHARE, MIN_MATCHES, answerForm, apiCandidates, applyFix, applyOption, candidates, deadEndpoints, describe, diagnose, endpointUrls,
+  graft, looksMoved, matchReport, missingReads, pageLinks, recover, suspects, swapUrl, triedRecently, upcoming, versionBumps,
 } from '../lib/moved.js';
 import { MAX_REQUESTS, capped, runMoved } from '../lib/moved-job.js';
 
@@ -237,4 +237,124 @@ test('the canary asks the same question for a source that stopped recording, aga
   assert.match(md['schedule-pb-meetup.md'], /Did it move\? Probably: .* reads the same schedule/);
   assert.match(md['schedule-no-recording.md'], /Did it move\? Maybe: there is no earlier recording/);
   assert.match(md['schedule-fine.md'], /Did it move\? No/);
+});
+
+// ---- API endpoints and broken readers (test/cassettes/moved/api-*, reader-*: six public skates
+// from the recorded Chaparral Ice calendar, only the attributes the reader uses).
+const daysmart = await import('../scripts/adapters/daysmart.mjs');
+const RINK_REF = '2026-11-23';
+const rink = (extra = {}) => ({
+  id: 'rink', name: 'Rink', region: 'testville', timezone: 'America/Chicago', adapter: daysmart,
+  options: { company: 'chaparralice', eventTypes: { 6: { title: 'Public Skate', type: 'Public skate' }, 13: { title: 'Adult Skate', type: 'Adult skate' } }, resources: { 1: 'Northcross Rink' }, venue: 'Chaparral Ice', city: 'Austin' },
+  ...extra,
+});
+const rinkGood = async () => (await daysmart.scrape({ ref: RINK_REF, options: rink().options, fetch: replay('moved/api-last-good'), delayMs: 0 })).sessions.map((s) => ({ ...s, sourceId: 'rink' }));
+
+test('an API that moved from /v1 to /v2 is found by a version bump and proposed as the adapter option', async () => {
+  const lastGood = await rinkGood();
+  assert.ok(lastGood.length >= MIN_MATCHES);
+  const out = await recover(rink(), { fetch: replay('moved/api-moved'), lastGood, ref: RINK_REF });
+  assert.equal(out.status, 'fix', out.reason);
+  assert.equal(out.option, 'api');
+  assert.equal(out.url, 'https://apps.daysmartrecreation.com/dash/jsonapi/api/v2/events');
+  assert.equal(out.dead[0].url, daysmart.api.base);
+  assert.equal(out.report.matched, lastGood.length);
+  assert.match(describe(rink(), out), /Its API now answers at .*\/v2\/events.*sets `options\.api`/);
+  // The config change sets the option, and the reader then reads the new endpoint.
+  const text = `${JSON.stringify({ sources: [{ id: 'rink', adapter: 'daysmart', options: rink().options }] }, null, 2)}\n`;
+  const fixed = JSON.parse(applyOption(text, 'rink', 'api', out.url)).sources[0];
+  assert.equal(fixed.options.api, out.url);
+  assert.equal(fixed.options.company, 'chaparralice');
+  assert.throws(() => applyOption(text, 'rink', 'api', 'http://x.com/'), /https/);
+  assert.throws(() => applyOption(text, 'rink', 'a b', 'https://x.com/'), /option name/);
+});
+
+test("an API moved somewhere no version bump reaches is found in the organizer's own script (robots.txt obeyed)", async () => {
+  const fetch = replay('moved/api-in-script');
+  const out = await recover(rink({ site: 'https://chaparral-ice.example/skate' }), { fetch, lastGood: await rinkGood(), ref: RINK_REF });
+  assert.equal(out.status, 'fix', out.reason);
+  assert.equal(out.url, 'https://apps.daysmartrecreation.com/dash/jsonapi/api/beta/events');
+  // The script robots.txt disallows was never read.
+  assert.ok(!fetch.calls.some((c) => c.url.includes('/admin/')));
+  assert.ok(fetch.calls.some((c) => c.url.endsWith('/assets/calendar.js')));
+});
+
+test('a reader that broke on a new format is a "reader" suspect, with the answer kept for its cassette', async () => {
+  const lastGood = await rinkGood();
+  const out = await recover(rink(), { fetch: replay('moved/reader-broke'), lastGood, ref: RINK_REF });
+  assert.equal(out.status, 'reader');
+  assert.equal(out.form, 'content');
+  assert.deepEqual(out.missing, ['start', 'end']);
+  assert.match(out.error, /no matching public sessions/);
+  assert.ok(out.responses.length >= 1 && out.responses.every((r) => r.status === 200 && r.text));
+  assert.match(describe(rink(), out), /reader can't read the answer any more[\s\S]*`start`, `end`/);
+  // Malformed JSON is a reader break too.
+  const bad = await recover(rink(), { fetch: replay('moved/reader-malformed'), lastGood, ref: RINK_REF });
+  assert.equal(bad.status, 'reader');
+  assert.equal(bad.form, 'malformed');
+});
+
+test('an empty answer, a block and an outage are not reader breaks', async () => {
+  const lastGood = await rinkGood();
+  const empty = await recover(rink(), { fetch: replay('moved/reader-empty'), lastGood, ref: RINK_REF });
+  assert.equal(empty.status, 'fine');
+  assert.match(empty.reason, /empty schedule/);
+  const blocked = await recover(rink(), { fetch: replay('moved/reader-blocked'), lastGood, ref: RINK_REF });
+  assert.equal(blocked.status, 'fine');
+  assert.match(blocked.reason, /answered 403/);
+  const down = await diagnose(rink(), { fetch: async () => { throw new Error('fetch failed'); }, lastGood, ref: RINK_REF });
+  assert.equal(down.status, 'fine');
+  assert.match(down.reason, /outage/);
+  const back = await diagnose(rink(), { fetch: replay('moved/api-last-good'), lastGood, ref: RINK_REF });
+  assert.match(back.reason, /reads 6 sessions again/);
+});
+
+test('suspects: a source that answered but read nothing, while the run before had sessions coming up', () => {
+  const before = [{ sourceId: 'q', date: '2026-12-06' }, { sourceId: 'f', date: '2026-12-07' }];
+  const results = [{ id: 'q', ok: true, count: 0 }, { id: 'z', ok: true, count: 0 }, { id: 'f', ok: false, error: 'bad page' }, { id: 's', ok: true, count: 0, skipped: true }];
+  const got = suspects({ results, sessions: [], before, ref: REF });
+  assert.deepEqual(got.map((s) => [s.id, !!s.empty, s.lastGood.length]), [['q', true, 1], ['f', false, 1]]);
+});
+
+test('versionBumps and apiCandidates: nearest versions first, then known and on-page endpoints ending the same way', () => {
+  assert.deepEqual(versionBumps('https://a.com/api/v1/events'), ['https://a.com/api/v2/events', 'https://a.com/api/v3/events']);
+  assert.deepEqual(versionBumps('https://a.com/api/2/x?k=1'), ['https://a.com/api/3/x?k=1', 'https://a.com/api/4/x?k=1', 'https://a.com/api/1/x?k=1']);
+  assert.deepEqual(versionBumps('https://a.com/x?version=3'), ['https://a.com/x?version=4', 'https://a.com/x?version=5', 'https://a.com/x?version=2']);
+  assert.deepEqual(versionBumps('https://a.com/events'), []);
+  assert.deepEqual(versionBumps('not a url'), []);
+  const c = apiCandidates('https://a.com/api/v1/events', { known: ['https://b.com/events'], links: ['https://a.com/api/beta/events?x=1', 'https://a.com/app.js', 'https://a.com/about', 'https://a.com/api/beta/people', 'https://api.c.com/events'] });
+  assert.deepEqual(c, ['https://a.com/api/v2/events', 'https://a.com/api/v3/events', 'https://b.com/events', 'https://a.com/api/beta/events', 'https://api.c.com/events']);
+});
+
+test('answerForm and missingReads judge an answer without knowing the reader', () => {
+  const r = (text, contentType = 'application/json', status = 200) => ({ text, contentType, status });
+  assert.equal(answerForm([r('{"data":[]}')]), 'empty');
+  assert.equal(answerForm([r('{"data":[{"a":1}]}')]), 'content');
+  assert.equal(answerForm([r('{"data":')]), 'malformed');
+  assert.equal(answerForm([r('BEGIN:VCALENDAR\nEND:VCALENDAR', 'text/calendar')]), 'empty');
+  assert.equal(answerForm([r('BEGIN:VCALENDAR\nBEGIN:VEVENT\nEND:VEVENT', 'text/calendar')]), 'content');
+  assert.equal(answerForm([r('<html>hi</html>', 'text/html')]), 'page');
+  assert.equal(answerForm([r('', 'text/html')]), 'empty');
+  assert.equal(answerForm([r('{"data":[1]}', 'application/json', 500)]), 'none');
+  assert.deepEqual(missingReads(['a', 'b.c', 'd[]'], [r('{"x":[{"a":1,"b":{"c":2}}]}')]), ['d']);
+  assert.deepEqual(missingReads(['a'], [r('<html>', 'text/html')]), []);
+});
+
+test('the reader-break check runs for a source whose address is in its adapter, and flags it only when nothing broke', async () => {
+  const noUrls = { ...rink(), adapter: { ...daysmart, api: undefined } };
+  const out = await recover(noUrls, { fetch: replay('moved/reader-broke'), lastGood: await rinkGood(), ref: RINK_REF });
+  assert.equal(out.status, 'reader');
+});
+
+test('every adapter that exports `api` lets its option move the endpoint, and probes it in one request', async () => {
+  const { ADAPTERS } = await import('../lib/registry.js');
+  const withApi = Object.entries(ADAPTERS).filter(([, a]) => a.api);
+  assert.ok(withApi.length >= 2);
+  for (const [name, a] of withApi) {
+    assert.equal(a.api.option, 'api', name);
+    assert.match(a.api.base, /^https:\/\//, name);
+    const moved = a.api.probe({ company: 'x', api: 'https://moved.example/v9/events' }, RINK_REF, 'America/Chicago');
+    assert.ok(moved.startsWith('https://moved.example/v9/events?'), `${name}: ${moved}`);
+    assert.ok(a.api.probe({ company: 'x' }, RINK_REF, 'America/Chicago').startsWith(a.api.base), name);
+  }
 });

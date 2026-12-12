@@ -86,5 +86,26 @@ config and replay tests there (`GATE_TESTS`: a new address without a new recordi
 replay test red), opens a pull request and turns auto-merge on when they pass. The owner is told
 after: a "Source moved: <id> (fixed itself)" issue, assigned (GitHub's app pings his phone) and
 closed at once. Checks that fail leave the pull request for review and the issue open. None, or
-two: the open issue alone. Once a day per source, 40 requests a run. Tests replay `test/cassettes/moved/*`
+two: the open issue alone. Once a day per source, 40 requests a run.
+
+API sources (an adapter exporting `api`: DaySmart and Arketa today) are checked though their
+endpoint lives in the adapter: one probe request, and a moved endpoint is looked for among the
+versions either side of it (`/v1` -> `/v2`, `/v3`), the adapter's `api.known` endpoints, and
+API-looking addresses on the organizer's page and in its own same-origin scripts (robots.txt
+obeyed). The fix sets `options.api`, so following it stays a config change.
+
+## A reader that broke
+A source that still answers, but whose reader fails to parse the answer (or finds nothing in an
+answer that is well-formed and not empty), while its last good read had sessions coming up, is a
+**reader break** (`diagnose` in `lib/moved.js`). Outages (5xx, timeouts), blocks (4xx) and empty
+answers (empty lists, a calendar with no events) are not. A source that answered with no sessions
+is a suspect too: its last good sessions come from `moved-before.json`, the schedule from before the
+scrape. The answer is saved (cleaned the canary's way) with the last good sessions as
+`moved-fixes/readers/<id>/`, and the `moved` job opens a "Reader broke: <id>" issue labelled
+`reader-fix`. Its repair steps (`lib/reader-fix.js`) put the cassette in
+`test/cassettes/reader/<id>/`, where `test/reader-cassettes.test.mjs` replays it and fails until the
+reader finds the last good sessions again (`MATCH_SHARE`, `MIN_MATCHES`); Claude Code fixes the
+reader (`.github/reader-fix-prompt.md`); a finish step run from a clean copy of main merges the fix
+only if that match passes, `npm test` passes and only readers and their tests changed. The cassette
+stays as a test, so the same break can't come back unnoticed. Tests replay `test/cassettes/moved/*`
 (a renamed group, two candidates, someone else's schedule, cancellations, a redirect home).

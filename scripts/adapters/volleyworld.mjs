@@ -63,19 +63,28 @@ export function parse(json, timeZone = 'America/Chicago') {
   return [...out.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
-/** Fetch the schedule for local dates [from, from + days). */
-async function fetchRange(from, days, timeZone, http) {
-  const u = new URL(API);
+/** The schedule request for local dates [from, from + days), at `base` (options.api when the endpoint moved). */
+export function rangeUrl(from, days, timeZone, base = API) {
+  const u = new URL(base || API);
   u.searchParams.set('startDateTime', localToIso(from, '00:00', timeZone));
   u.searchParams.set('endDateTime', localToIso(addDays(from, days), '00:00', timeZone));
   u.searchParams.set('timezone', timeZone);
+  return u;
+}
+
+/** The endpoint, for lib/moved.js: which option overrides it, its default, and a request that shows whether it still answers. */
+export const api = { option: 'api', base: API, probe: (options, ref, timezone = 'America/Chicago') => rangeUrl(ref, 1, timezone, options?.api).href };
+
+/** Fetch the schedule for local dates [from, from + days). */
+async function fetchRange(from, days, timeZone, http, base) {
+  const u = rangeUrl(from, days, timeZone, base);
   const res = await get(u, { ...http, headers: HEADERS });
   if (!res.ok) throw new Error(`Arketa API HTTP ${res.status}`);
   try { return JSON.parse(res.text); } catch { throw new Error('Arketa API returned non-JSON'); }
 }
 
-export async function scrape({ ref, timezone = 'America/Chicago', fetch }) {
-  const json = await fetchRange(ref, HORIZON_DAYS + 1, timezone, { fetch });
+export async function scrape({ ref, timezone = 'America/Chicago', fetch, options }) {
+  const json = await fetchRange(ref, HORIZON_DAYS + 1, timezone, { fetch }, options?.api);
   const sessions = parse(json, timezone);
   if (!sessions.length) throw new Error('No adult sessions in the Arketa schedule — class names may have changed');
   return { sessions, shape: shapeUnion(json.data.classes) };
