@@ -19,6 +19,8 @@ third ever reaches a source:
   same day on every run.
 - **Recordings are made only by the canary** (`scripts/canary.mjs`, Tier 3), which respects
   robots.txt, queues requests per host, stays inside its weekly budget and removes personal data.
+  The one other recorder is the `moved` job, for a source whose address it is changing, and it
+  records through the canary's own `runCanary` (same rules, its own 250-request budget).
 - **Coverage only goes up.** On Linux CI, `npm run coverage` runs the unit tests under c8 (every file
   in `lib/`, `api/` and `scripts/` counts, tested or not) and compares with `test/coverage-floor.json`.
 
@@ -77,7 +79,12 @@ still has sessions coming up; an empty but well-formed answer (cancellations) an
 timeouts) are never suspects. It reads the source's own sign-up page (`site` in its config, robots.txt
 obeyed), tries at most four links that could be the new address (`candidates`), and accepts one only
 if at least `MATCH_SHARE` (60%) of what it lists, and at least `MIN_MATCHES`, are the last good read's
-sessions (same venue, date and start). One match: a pull request changing only that source's address
-in its region's `sources.json`, assigned to the owner, plus a "Source moved: <id>" issue. None, or
-two: the issue alone. Once a day per source, 40 requests a run. Tests replay `test/cassettes/moved/*`
+sessions (same venue, date and start). One match: the `moved` job (`scripts/moved-act.mjs`,
+`lib/moved-act.js`) records the source at its new address the canary's way (robots.txt, 1 s per
+host, 250 requests, cleaned), puts that recording and the config change on a branch, runs the
+config and replay tests there (`GATE_TESTS`: a new address without a new recording would turn the
+replay test red), opens a pull request and turns auto-merge on when they pass. The owner is told
+after: a "Source moved: <id> (fixed itself)" issue, assigned (GitHub's app pings his phone) and
+closed at once. Checks that fail leave the pull request for review and the issue open. None, or
+two: the open issue alone. Once a day per source, 40 requests a run. Tests replay `test/cassettes/moved/*`
 (a renamed group, two candidates, someone else's schedule, cancellations, a redirect home).
