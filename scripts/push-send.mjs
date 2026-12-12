@@ -4,7 +4,7 @@
 // APNS_KEY_ID, APPLE_TEAM_ID. Without the APNs key it does nothing and says so.
 import { connect } from '../lib/db.js';
 import { apnsSender } from '../lib/apns.js';
-import { runPush } from '../lib/push-job.js';
+import { runPush, runTest } from '../lib/push-job.js';
 import { timeZoneOf } from '../lib/regions.js';
 
 const { DATABASE_URL, APNS_KEY_P8, APNS_KEY_ID, APPLE_TEAM_ID } = process.env;
@@ -15,9 +15,16 @@ if (!DATABASE_URL || !APNS_KEY_P8 || !APNS_KEY_ID) {
 const db = await connect(DATABASE_URL);
 const sender = apnsSender({ key: APNS_KEY_P8, keyId: APNS_KEY_ID, teamId: APPLE_TEAM_ID || '82WZPXAN6U' });
 try {
+  if (process.env.PUSH_TEST === 'true') {
+    // Run workflow with "Send a test" ticked: one test alert to every registered phone.
+    const t = await runTest({ db, sender });
+    console.log(`push test: ${t.phones} phones, ${t.sent} sent, ${t.failed} failed, ${t.forgotten} forgotten; ${t.saves} saved items between them`);
+    if (t.phones && !t.sent) process.exitCode = 1;
+  } else {
   const out = await runPush({ db, sender, zoneOf: timeZoneOf });
   console.log(`push: ${out.reminders} reminders, ${out.changes} moved/cancelled, ${out.failed} failed, ${out.forgotten} phones forgotten`);
   if (out.failed && !out.reminders && !out.changes) process.exitCode = 1; // everything failed: the key or Apple is wrong
+  }
 } finally {
   sender.close();
   await db.end?.();

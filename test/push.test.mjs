@@ -8,7 +8,7 @@ import { generateKeyPairSync } from 'node:crypto';
 import { PGlite } from '@electric-sql/pglite';
 import { wrapPglite, migrate } from '../lib/db.js';
 import { pushRequest, zonedInstant, reminderFor, changeFor, openQuery, clock, registerDevice } from '../lib/push.js';
-import { runPush, GONE_AFTER_HOURS } from '../lib/push-job.js';
+import { runPush, runTest, TEST_MESSAGE, GONE_AFTER_HOURS } from '../lib/push-job.js';
 import { apnsSender, apnsToken } from '../lib/apns.js';
 import { createHandler } from '../api/push.js';
 
@@ -88,6 +88,20 @@ test('a run sends each due thing once, follows a move, and forgets a dead phone'
   got.length = 0;
   await runPush({ db, sender, now: now + 15 * 60_000, zoneOf: () => CT, log: () => {} });
   assert.deepEqual(got, [], 'nothing twice');
+});
+
+test('a test run sends one alert to every phone, forgets a dead one, and counts their saves', async () => {
+  const db = await freshDb();
+  const dead = 'cd'.repeat(32);
+  await registerDevice(db, pushRequest({ token: TOKEN, saved: [saved()] }));
+  await registerDevice(db, pushRequest({ token: dead, saved: [] }));
+  const got = [];
+  const sender = { send: async (t, m) => { got.push([t, m]); return t === dead ? { ok: false, gone: true, status: 410, reason: 'Unregistered' } : { ok: true }; } };
+  const out = await runTest({ db, sender, log: () => {} });
+  assert.deepEqual(out, { phones: 2, sent: 1, failed: 0, forgotten: 1, saves: 1 });
+  assert.deepEqual(got.map(([, m]) => m), [TEST_MESSAGE, TEST_MESSAGE]);
+  assert.match(TEST_MESSAGE.open, /^[\w=&%.:-]+$/, 'a tap opens a plain Skelly page (tapTarget)');
+  assert.equal((await db.query('select count(*)::int as n from push_devices'))[0].n, 1);
 });
 
 test('/api/push stores a phone, replaces its saved list, and forgets it on DELETE', async () => {
