@@ -70,7 +70,7 @@ export function whenLabel(when, today) {
   if (when === 'today') return 'Today';
   if (when === 'tomorrow') return 'Tomorrow';
   if (when === 'weekend') return 'This weekend';
-  if (when === 'now') return 'On now';
+  if (when === 'now') return 'Happening now';
   if (when === 'all') return 'Coming up';
   if (when.includes('..')) return when.split('..').map(dayName).join(' – ');
   return dayName(when);
@@ -210,7 +210,7 @@ export function homeView(events, { when, today, nowMin, milesOf = () => null, ra
   const rail = { events: now.slice(0, railMax), total: now.length };
   const shownInRail = new Set(when === 'today' ? rail.events : []);
   let sections, rolled = false;
-  if (when === 'now') sections = [{ key: 'now', label: 'On now', events: now }];
+  if (when === 'now') sections = [{ key: 'now', label: 'Happening now', events: now }];
   else if (when === 'all') {
     // Everything coming up, a section per day (runs under the day they start, or today when on).
     const byDay = new Map();

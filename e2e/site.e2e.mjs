@@ -1490,7 +1490,7 @@ test('site: Events is the front page (#249): On now in tiles, today\'s rows, the
   // hours, so it is "Maybe today" in today's rows, never On now (Dec 7 2026).
   await open({ events: EVENTS, url: '/', waitFor: EV_WAIT });
   assert.equal(await tabOn(), 'events');
-  assert.equal(await page.locator('#hmNowH').textContent(), 'On now', 'no location: not "near you"');
+  assert.equal(await page.locator('#hmNowH').textContent(), 'Happening now', 'no location: not "near you"');
   assert.deepEqual(await tileTitles(), ['Autumn Market', 'Matcha Cart']);
   assert.deepEqual(await page.locator('#events .hm-tile .hm-tile-m').allTextContents(), ['all week', 'through Sun, Nov 1']);
   assert.equal(await page.locator('#events [data-daypick]').textContent(), 'Pick a day', 'today until a day is picked');
@@ -1584,7 +1584,7 @@ test('site: Filters (#249): what, when, free only; how far once the location is 
   await open({ events: EVENTS, url: '/?view=events&when=all', waitFor: EV_WAIT, geolocation: { latitude: 30.2672, longitude: -97.7431 } });
   await locate();
   await page.locator('#citySheet').waitFor({ state: 'hidden' });
-  assert.equal(await page.locator('#hmNowH').textContent(), 'On now near you');
+  assert.equal(await page.locator('#hmNowH').textContent(), 'Happening now near you');
   await page.locator('#filtersBtn').click();
   await page.locator('#filtersSheet [data-far="5"]').click();
   await page.locator('#filtersSheet .fs-go').click();

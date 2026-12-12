@@ -22,7 +22,7 @@ export function Sheet({ x, sport, day }: { x: SessionView; sport: string; day: s
         <button type="button" class="es-x" aria-label="Close" onClick={close}><Icon d={ICON.close} size={18} sw={2.4} /></button>
       </div>
       <div class="es-facts">
-        <div class="es-fact"><Icon d={ICON.clock} size={20} /><div class="es-f1"><b>{day}</b> · {hoursOf(x)}</div>{x.live ? <span class="es-now">On now</span> : null}</div>
+        <div class="es-fact"><Icon d={ICON.clock} size={20} /><div class="es-f1"><b>{day}</b> · {hoursOf(x)}</div>{x.live ? <span class="es-now">Happening now</span> : null}</div>
         <div class="es-fact"><Icon d={ICON.pin} size={20} /><div class="es-f1"><b>{x.venue}</b><br /><span class="es-sub">{[x.city, x.miles].filter(Boolean).join(' · ')}</span></div></div>
         {x.extras.length || x.capacity ? <div class="es-fact"><span class="es-cost" aria-hidden="true">$</span><div class="es-f1 meta">{x.extras.map((t) => t.replace(/^· /, '')).join(' · ')}{x.capacity ? <span class={x.capacity.cls} title={x.capacity.title}> {x.capacity.text}</span> : null}</div></div> : null}
       </div>

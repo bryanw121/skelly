@@ -26,7 +26,7 @@ export function status(x: SavedItem, today: string, nowMin: number) {
   if (x.date <= today && x.endDate >= today) {
     if (a == null) return x.endDate === today && x.date < today && !x.dates ? 'Last day' : 'On today';
     if (nowMin < a) return `Starts at ${fmtSpan(x.start)}`;
-    if (b == null || b <= a || nowMin < b) return 'On now';
+    if (b == null || b <= a || nowMin < b) return 'Happening now';
     return x.endDate > today && !x.dates ? 'Back tomorrow' : 'Ended';
   }
   return a != null ? `Starts at ${fmtSpan(x.start)}` : 'All day';

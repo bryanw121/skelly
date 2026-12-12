@@ -91,8 +91,8 @@ function OnNow({ p }: { p: Extract<SessionsListProps, { status: 'list' }> }) {
   const near = now.some((x) => x.mi != null);
   return (
     <section class="hm-rail-sec sx-now" aria-labelledby="sxNowH">
-      <div class="hm-rail-head"><h2 id="sxNowH">{near ? 'On now near you' : 'On now'}</h2></div>
-      <Rail label={near ? 'On now near you' : 'On now'}>{now.map((x) => <SessionTile key={x.key} x={x} sport={p.sport} day={p.day} />)}</Rail>
+      <div class="hm-rail-head"><h2 id="sxNowH">{near ? 'Happening now near you' : 'Happening now'}</h2></div>
+      <Rail label={near ? 'Happening now near you' : 'Happening now'}>{now.map((x) => <SessionTile key={x.key} x={x} sport={p.sport} day={p.day} />)}</Rail>
     </section>
   );
 }
