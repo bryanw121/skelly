@@ -4,11 +4,12 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 
 ## Austin, TX
 
-29 venues with sessions: 28 read directly or bookable, 1 second-hand only.
+30 venues with sessions: 28 read directly or bookable, 2 second-hand only.
 
 | Venue | City | Sport | Sessions | Seen via | Pin |
 |---|---|---|---|---|---|
 | Mueller Lake Park | Austin | volleyball | 1 | reclub | yes |
+| St Francis Gym | Austin | volleyball | 1 | reclub | yes |
 
 ## Dallas–Fort Worth, TX
 
