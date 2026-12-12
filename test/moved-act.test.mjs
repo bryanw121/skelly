@@ -187,3 +187,15 @@ test('scrape.yml hands moved findings to their own job, which acts on them with 
   // The old in-scrape step that opened pull requests is gone: one place acts on a move.
   assert.doesNotMatch(y, /gh pr create --base main --head "\$branch" --title "New address/);
 });
+
+test('scrape.yml repairs a broken reader with Claude and judges the fix from a clean copy of main', () => {
+  const y = readFileSync('.github/workflows/scrape.yml', 'utf8');
+  const job = y.slice(y.indexOf('\n  moved:\n'), y.indexOf('\n  autofix:\n'));
+  assert.match(y, /cp public\/data\/schedule\.json moved-before\.json/);
+  assert.match(job, /node scripts\/reader-fix\.mjs prepare/);
+  assert.match(job, /anthropics\/claude-code-action@v1[\s\S]*reader-fix-prompt\.md/);
+  // The gate runs main's committed code against the edited work tree, never the edited copy.
+  assert.match(job, /git worktree add -q "\$RUNNER_TEMP\/gate" HEAD\n[\s\S]*node "\$RUNNER_TEMP\/gate\/scripts\/reader-fix\.mjs" finish "\$GITHUB_WORKSPACE"/);
+  assert.match(job, /id-token: write/);
+  assert.ok(existsSync('.github/reader-fix-prompt.md'));
+});

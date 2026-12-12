@@ -55,8 +55,12 @@ jobs:
       - run: npm ci
       # The last run's data (keep-last-good, change detection, and when each source last ran)
       # is on the data branch. Tests run on pushes (test.yml), not on every refresh.
+      # moved-before.json: the schedule before this scrape, so a source that answers but reads nothing
+      # still has its last good sessions to compare with (lib/moved.js suspects).
       - name: Load the latest data
-        run: scripts/data-branch.sh pull
+        run: |
+          scripts/data-branch.sh pull
+          cp public/data/schedule.json moved-before.json 2>/dev/null || true
       # Which sources are due (each has a cadence in its region's sources.json), and whether any
       # of them needs Chromium, so a tick of API-only sources skips the browser install.
       - name: Plan this run
@@ -134,10 +138,11 @@ jobs:
       - name: Check for sources that went quiet
         continue-on-error: true
         run: node scripts/check-quiet.mjs
-      # A source that failed with a "gone" kind of answer while it still had sessions coming up:
-      # did its schedule move to a new address? (lib/moved.js) Reads the source's own sign-up page,
-      # checks a new address lists the same sessions, and leaves the config change for the step
-      # after the commit to propose. At most once a day per source, 40 requests a run.
+      # A source that failed, or read nothing, while it still had sessions coming up: did its
+      # schedule move to a new address or API endpoint, or did its reader break? (lib/moved.js)
+      # Reads the source's own sign-up page, checks a new address lists the same sessions, and
+      # saves a broken reader's answer as a cassette; the `moved` job acts on it. At most once a
+      # day per source, 40 requests a run.
       - name: Look for sources whose schedule moved
         continue-on-error: true
         timeout-minutes: 4
@@ -252,6 +257,7 @@ jobs:
       issues: write
       pull-requests: write
       actions: write # start a fresh scrape after a fix merges (a merge by this token starts none)
+      id-token: write # claude-code-action (the reader repair)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -271,6 +277,41 @@ jobs:
           git config user.name "volley-atx-bot"
           git config user.email "volley-atx-bot@users.noreply.github.com"
           node scripts/moved-act.mjs
+      # A reader that broke (same address, new format): its answer is saved as a cassette with the
+      # last good sessions (test/cassettes/reader/<id>/), Claude Code fixes the reader from it
+      # (.github/reader-fix-prompt.md), and the finish step, run from a clean copy of main, merges
+      # the fix only if the fixed reader finds the last good sessions again in that answer (the same
+      # rule as a moved address), `npm test` passes, and only readers and their tests changed
+      # (lib/reader-fix.js). One a run. Needs CLAUDE_CODE_OAUTH_TOKEN; without it the issue waits.
+      - name: Is there a broken reader to repair?
+        id: repair
+        env:
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::notice::CLAUDE_CODE_OAUTH_TOKEN isn't set; a broken reader waits on its issue."; exit 0; fi
+          node scripts/reader-fix.mjs prepare
+      - name: Claude fixes the reader
+        id: claude
+        if: steps.repair.outputs.id != ''
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          allowed_bots: 'github-actions[bot]'
+          prompt: Read .github/reader-fix-prompt.md and follow it. The broken source is "${{ steps.repair.outputs.id }}"; its answer is in test/cassettes/reader/${{ steps.repair.outputs.id }}/.
+          claude_args: |
+            --max-turns 40
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm test),Bash(node --test:*)"
+      - name: Merge the reader fix if every gate passes, otherwise open a pull request
+        if: steps.repair.outputs.id != '' && steps.claude.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # From a clean copy of main, never the working tree Claude edited.
+        run: |
+          git worktree add -q "$RUNNER_TEMP/gate" HEAD
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/gate/node_modules"
+          node "$RUNNER_TEMP/gate/scripts/reader-fix.mjs" finish "$GITHUB_WORKSPACE" "${{ steps.repair.outputs.id }}"
 
   # Right after a scrape that noticed something new in a source, Claude Code tries to adapt to
   # it (instructions: .github/autofix-prompt.md). .github/autofix-finish.sh then merges the fix

@@ -1,0 +1,43 @@
+{
+ "recordedAt": "2026-11-24T03:01:17.648Z",
+ "meta": {
+  "note": "The API moved to an address no version bump reaches (/api/beta/events); the rink's own page loads a script that calls it."
+ },
+ "requests": [
+  {
+   "method": "GET",
+   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=chaparralice&filter%5Bstart__gte%5D=2026-11-23&filter%5Bstart__lte%5D=2026-11-23T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=1",
+   "status": 404,
+   "contentType": "text/html",
+   "body": "0-v1-probe.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://chaparral-ice.example/robots.txt",
+   "status": 200,
+   "contentType": "text/plain",
+   "body": "1-robots.txt"
+  },
+  {
+   "method": "GET",
+   "url": "https://chaparral-ice.example/skate",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "2-site.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://chaparral-ice.example/assets/calendar.js",
+   "status": 200,
+   "contentType": "application/javascript",
+   "body": "3-script.txt"
+  },
+  {
+   "method": "GET",
+   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/beta/events?company=chaparralice&filter%5Bstart__gte%5D=2026-11-23&filter%5Bstart__lte%5D=2026-12-07T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=1",
+   "status": 200,
+   "contentType": "application/vnd.api+json",
+   "body": "4-beta.json"
+  }
+ ]
+}

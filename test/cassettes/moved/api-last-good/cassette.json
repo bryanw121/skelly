@@ -1,0 +1,15 @@
+{
+ "recordedAt": "2026-11-24T03:01:17.648Z",
+ "meta": {
+  "note": "Six public skates from the recorded Chaparral Ice calendar (only the attributes the reader uses), at the v1 endpoint as the last good read saw them."
+ },
+ "requests": [
+  {
+   "method": "GET",
+   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=chaparralice&filter%5Bstart__gte%5D=2026-11-23&filter%5Bstart__lte%5D=2026-12-07T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=1",
+   "status": 200,
+   "contentType": "application/vnd.api+json",
+   "body": "0-v1.json"
+  }
+ ]
+}
