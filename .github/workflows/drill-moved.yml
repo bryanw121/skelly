@@ -1,0 +1,35 @@
+name: Moved-source drill
+
+# By hand (or a push to a drill/* branch): the live drill of "Skelly fixes its own sources"
+# (scripts/drill-moved.mjs, lib/drill-moved.js). Copies real sources into temporary configs that are
+# wrong on purpose (a renamed Meetup address, a DaySmart API at /v0, a broken reader, a Reclub club
+# filed as a closed Meetup group) and checks each finds its way back with a passing match report.
+# Real network, politely (robots.txt, 1 s per host, 400 requests at most); nothing is committed and
+# the real config files are checked unchanged. The table is in the run summary.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['drill/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drill-moved
+  cancel-in-progress: false
+
+jobs:
+  drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run the drill
+        env:
+          SCHELAGG_HOST_GAP_MS: 1000
+        run: node scripts/drill-moved.mjs

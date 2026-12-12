@@ -10,11 +10,12 @@ import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { repoPath } from '../lib/paths.js';
 import { ADAPTERS, loadSources } from '../lib/registry.js';
-import { prepareRepair, runFinish } from '../lib/reader-fix.js';
+import { fixBranch, prepareRepair, runFinish } from '../lib/reader-fix.js';
 
 const [step, work, id] = process.argv.slice(2);
 if (step === 'prepare') {
-  const got = prepareRepair({ work: repoPath('.'), readers: repoPath('moved-fixes/readers') });
+  const waiting = (id) => spawnSync('git', ['ls-remote', '--exit-code', '--heads', 'origin', fixBranch(id)], { cwd: repoPath('.') }).status === 0;
+  const got = prepareRepair({ work: repoPath('.'), readers: repoPath('moved-fixes/readers'), waiting });
   console.log(got ? `id=${got.id}` : 'no broken reader to repair');
   if (got && process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `id=${got.id}\n`);
 } else if (step === 'finish' && work && id) {
