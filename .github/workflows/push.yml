@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+    inputs:
+      test:
+        description: 'Send a test alert to every registered phone (instead of the normal run)'
+        type: boolean
+        default: false
 
 concurrency: { group: push, cancel-in-progress: false }
 
@@ -31,3 +36,4 @@ jobs:
           APNS_KEY_P8: ${{ secrets.APNS_KEY_P8 }}
           APNS_KEY_ID: ${{ vars.APNS_KEY_ID }}
           APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID || '82WZPXAN6U' }}
+          PUSH_TEST: ${{ inputs.test }}
