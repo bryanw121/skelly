@@ -94,6 +94,19 @@ versions either side of it (`/v1` -> `/v2`, `/v3`), the adapter's `api.known` en
 API-looking addresses on the organizer's page and in its own same-origin scripts (robots.txt
 obeyed). The fix sets `options.api`, so following it stays a config change.
 
+## Moved to another platform
+When nothing on the organizer's own page reads the same schedule, `lib/moved-platform.js` looks for
+its new home on every platform Skelly reads (Reclub, Meetup, Sweatpals), with the "Add a source"
+lookup: platform links on its page, on its Instagram account's website (Business Discovery, when
+`IG_ACCESS_TOKEN` is set), and its names as account names (`slugGuesses`), at most `MAX_HOMES` reader
+runs. Each home is read the way the region already reads that platform and must pass the same
+session match. One match is a fix like any other (part A's branch, recording, tests, auto-merge):
+the old entry is swapped (same platform) or removed (its source too, if it was the last) and the
+home added the way "Add a source" adds one. Still nothing: the `moved` job asks Claude to search the
+web for the organizer (`moved-fixes/search/`), and `scripts/moved-search.mjs` asks again with the
+URLs it found before anything is acted on. Tests replay `test/cassettes/moved/platform-*` with the
+recorded Reclub pages.
+
 ## A reader that broke
 A source that still answers, but whose reader fails to parse the answer (or finds nothing in an
 answer that is well-formed and not empty), while its last good read had sessions coming up, is a
