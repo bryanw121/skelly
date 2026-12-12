@@ -82,6 +82,8 @@ test('the fixed reader passes the session-match rule on the broken-day answer; t
   const work = temp();
   assert.equal(prepareRepair({ work, readers }).id, 'rink');
   assert.equal(prepareRepair({ work, readers: join(work, 'none') }), null);
+  // A fix already waiting on its branch isn't asked for again.
+  assert.equal(prepareRepair({ work: temp(), readers, waiting: (id) => id === 'rink' }), null);
   const dir = join(work, READER_CASSETTES);
   const broken = await checkReaderFix({ dir, id: 'rink', source: rink });
   assert.equal(broken.ok, false);
@@ -101,13 +103,13 @@ test('finishRepair: in scope, tests pass and the sessions match -> merged, recor
   prepareRepair({ work, readers });
   const check = await checkReaderFix({ dir: join(work, READER_CASSETTES), id: 'rink', source: { ...rink, adapter: fixed } });
   const sh = fakeSh(github(['scripts/adapters/daysmart.mjs', 'test/cassettes/reader/rink/cassette.json', 'test/cassettes/schedule/rink/cassette.json']));
-  const out = finishRepair({ sh, work, id: 'rink', check, summary: 'Renamed fields.', stamp: 'x' });
+  const out = finishRepair({ sh, work, id: 'rink', check, summary: 'Renamed fields.' });
   assert.equal(out.result, 'merged');
   assert.ok(out.gates.every((g) => g.startsWith('- ✅')));
   // The source's own recording now holds the new format, at the fixed reader's count.
   const rec = JSON.parse(readFileSync(join(work, 'test/cassettes/schedule/rink/cassette.json'), 'utf8'));
   assert.deepEqual(rec.meta, { unit: 'schedule:rink', now: NOW.toISOString(), count: 6 });
-  assert.ok(sh.ran('git checkout -q -b reader-fix/rink-x').length);
+  assert.ok(sh.ran('git checkout -q -b reader-fix/rink').length);
   assert.ok(sh.ran('gh pr merge https://github.com/o/r/pull/9 --auto').length);
   assert.ok(sh.ran('gh workflow run scrape.yml').length);
   assert.ok(sh.ran('gh issue comment 5').length && sh.ran('gh issue close 5').length);
@@ -127,7 +129,7 @@ test('finishRepair never merges a fix that misses the sessions, fails tests or r
   ];
   for (const [check, answers] of cases) {
     const sh = fakeSh(answers);
-    const out = finishRepair({ sh, work, id: 'rink', check, stamp: 'y' });
+    const out = finishRepair({ sh, work, id: 'rink', check });
     assert.equal(out.result, 'review', out.gates.join('\n'));
     assert.equal(sh.ran('gh pr merge').length, 0);
     assert.equal(sh.ran('gh issue close').length, 0);
@@ -140,7 +142,7 @@ test('finishRepair never merges a fix that misses the sessions, fails tests or r
   assert.ok(sh.ran('gh issue comment 5').length);
   // A pull request that can't be opened leaves the branch and says so.
   const noPr = fakeSh(github(['scripts/adapters/daysmart.mjs'], { 'gh pr create': { code: 1, out: 'not permitted' } }));
-  assert.equal(finishRepair({ sh: noPr, work, id: 'rink', check: good, stamp: 'z' }).result, 'review');
+  assert.equal(finishRepair({ sh: noPr, work, id: 'rink', check: good }).result, 'review');
 });
 
 test('AUTO_SCOPE: readers, their tests and recordings only', () => {
