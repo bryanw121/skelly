@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T02:20:02.299Z",
+  "generatedAt": "2026-12-12T05:35:14.233Z",
   "region": {
     "id": "austin",
     "name": "Austin, TX",
@@ -17,8 +17,8 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-12-12T02:14:12.822Z",
-      "count": 258
+      "checkedAt": "2026-12-12T05:29:31.923Z",
+      "count": 251
     },
     {
       "id": "austin-picklehaus",
@@ -30,8 +30,8 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-12-12T02:14:12.823Z",
-      "count": 124
+      "checkedAt": "2026-12-12T05:29:31.923Z",
+      "count": 122
     },
     {
       "id": "holy-pickle",
@@ -43,7 +43,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-12-12T02:14:12.823Z",
+      "checkedAt": "2026-12-12T05:29:31.924Z",
       "count": 0
     },
     {
@@ -56,7 +56,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-12-12T02:14:12.823Z",
+      "checkedAt": "2026-12-12T05:29:31.924Z",
       "count": 17
     },
     {
@@ -109,7 +109,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-12T01:28:30.898Z",
+      "checkedAt": "2026-12-12T05:29:31.925Z",
       "count": 7
     },
     {
@@ -136,7 +136,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-12T01:28:31.381Z",
+      "checkedAt": "2026-12-12T05:29:31.925Z",
       "count": 2
     },
     {
@@ -206,7 +206,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-12-12T02:14:12.824Z",
+      "checkedAt": "2026-12-12T05:29:32.271Z",
       "count": 36
     },
     {
@@ -219,7 +219,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-12-12T02:14:12.824Z",
+      "checkedAt": "2026-12-12T05:29:35.121Z",
       "count": 17
     },
     {
@@ -249,199 +249,13 @@
       "kind": "City parks schedule",
       "site": "https://parks.georgetown.org/?p=18244",
       "ok": false,
-      "checkedAt": "2026-12-12T02:14:13.921Z",
+      "checkedAt": "2026-12-12T05:29:35.373Z",
       "failingSince": "2026-11-15T16:13:18.374Z",
       "error": "fetch failed",
       "kept": 0
     }
   ],
   "sessions": [
-    {
-      "id": "openplay-austin-pickle-ranch-01a170e4-aa00-7bbd-9994-86eed2a4cba9",
-      "date": "2026-12-11",
-      "start": "19:00",
-      "end": "21:00",
-      "sport": "pickleball",
-      "title": "Open Play: 3.5+ DUPR",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "3.5+",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 11, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a170e4-aa00-7bbd-9994-86eed2a4cba9",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-11",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a170d2-b2de-7aad-9e2a-9e7de5b7c3ec",
-      "date": "2026-12-11",
-      "start": "19:00",
-      "end": "21:00",
-      "sport": "pickleball",
-      "title": "Open Play: 3.25+ DUPR",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "3.25+",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 11, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a170d2-b2de-7aad-9e2a-9e7de5b7c3ec",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-11",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-pickle-pit-stop-380c705ddc9bb987",
-      "date": "2026-12-11",
-      "start": "19:00",
-      "end": "21:00",
-      "sport": "pickleball",
-      "title": "Open Play- Advanced (Suggested DUPR 4.00-5.00)",
-      "venue": "Pickle Pit Stop",
-      "city": "Austin",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "4.00–5.00",
-      "price": "$18 / person (venue rate; confirm)",
-      "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 11, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://app.courtreserve.com/Online/Events/Details/15273/D79GPLT15273678?resId=63838889",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-11",
-      "venueId": "austin-pickle-pit-stop",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a170f9-680c-7bbd-99db-7c4c3ef2036a",
-      "date": "2026-12-11",
-      "start": "19:00",
-      "end": "21:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 1",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 11, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a170f9-680c-7bbd-99db-7c4c3ef2036a",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-11",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a170bf-b4ef-7bbd-9925-7b80e2859c09",
-      "date": "2026-12-11",
-      "start": "19:00",
-      "end": "21:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 2",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 11, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a170bf-b4ef-7bbd-9925-7b80e2859c09",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-11",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a170d8-9ed0-7aad-9e4a-e66ebd250b07",
-      "date": "2026-12-11",
-      "start": "19:00",
-      "end": "21:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 3",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 11, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a170d8-9ed0-7aad-9e4a-e66ebd250b07",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-11",
-      "venueId": "austin-pickle-ranch",
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-eastside-paddle-club-01a17e93-69b4-7338-8b50-4b28a3de8238",
-      "date": "2026-12-11",
-      "start": "19:00",
-      "end": "22:00",
-      "sport": "pickleball",
-      "title": "Friday Night Lights Open Play (Happy Hour Priced Drinks)",
-      "venue": "Eastside Paddle Club",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 11, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://espc.podplay.app/community/events/01a17e93-69b4-7338-8b50-4b28a3de8238",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-11",
-      "venueId": "austin-eastside-paddle",
-      "status": "scheduled"
-    },
     {
       "id": "openplay-pickle-pit-stop-f53858a8080dcb39",
       "date": "2026-12-11",
@@ -468,6 +282,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -494,6 +310,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -520,6 +338,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -547,6 +367,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -575,6 +397,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -602,6 +426,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -628,6 +454,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -654,6 +482,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -680,6 +510,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -707,6 +539,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -735,6 +569,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -762,6 +598,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -788,6 +626,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -814,6 +654,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -840,6 +682,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -867,6 +711,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -894,6 +740,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -921,6 +769,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -948,6 +798,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -974,6 +826,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1000,6 +854,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1026,6 +882,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1052,6 +910,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -1079,6 +939,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -1106,6 +968,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1132,6 +996,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1158,6 +1024,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1185,6 +1053,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -1213,6 +1083,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -1239,6 +1111,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1265,6 +1139,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1291,6 +1167,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1318,6 +1196,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -1344,6 +1224,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1372,6 +1254,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -1398,6 +1282,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1424,6 +1310,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1452,6 +1340,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -1478,6 +1368,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1504,6 +1396,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1531,6 +1425,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -1558,6 +1454,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1584,6 +1482,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1610,6 +1510,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1636,6 +1538,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1663,6 +1567,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1691,6 +1597,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -1718,6 +1626,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -1744,6 +1654,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1770,6 +1682,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1796,6 +1710,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1823,6 +1739,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1850,6 +1768,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -1877,6 +1797,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -1903,6 +1825,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1929,6 +1853,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1955,6 +1881,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -1981,6 +1909,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2007,6 +1937,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -2034,6 +1966,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -2060,6 +1994,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2086,6 +2022,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2113,6 +2051,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -2141,6 +2081,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -2167,6 +2109,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2193,6 +2137,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2219,6 +2165,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2246,6 +2194,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -2272,6 +2222,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2298,6 +2250,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2325,6 +2279,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -2352,6 +2308,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -2378,6 +2336,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2404,6 +2364,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2431,6 +2393,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -2459,6 +2423,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -2486,6 +2452,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2512,6 +2480,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2538,6 +2508,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2564,6 +2536,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2591,6 +2565,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2618,6 +2594,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2645,6 +2623,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -2672,6 +2652,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -2700,6 +2682,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -2726,6 +2710,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2752,6 +2738,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2779,6 +2767,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -2805,6 +2795,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -2831,6 +2823,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2857,6 +2851,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2883,6 +2879,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2910,6 +2908,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2937,6 +2937,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -2964,6 +2966,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -2991,6 +2995,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -3018,6 +3024,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -3045,6 +3053,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3071,6 +3081,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3097,6 +3109,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3123,6 +3137,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3150,6 +3166,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3177,6 +3195,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3204,6 +3224,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -3232,6 +3254,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -3259,6 +3283,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -3286,6 +3312,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -3314,6 +3342,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -3341,6 +3371,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3368,6 +3400,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3394,6 +3428,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3420,6 +3456,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3447,6 +3485,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -3474,6 +3514,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -3500,6 +3542,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3526,6 +3570,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3552,6 +3598,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3579,6 +3627,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -3605,6 +3655,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3631,6 +3683,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-ranch",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -3658,6 +3712,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -3686,6 +3742,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -3713,6 +3771,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -3741,6 +3801,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -3768,6 +3830,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -3795,6 +3859,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -3823,6 +3889,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -3850,6 +3918,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -3877,6 +3947,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -3905,6 +3977,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -3932,6 +4006,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -3960,6 +4036,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -3987,6 +4065,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4014,6 +4094,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4042,6 +4124,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4069,6 +4153,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4097,6 +4183,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4124,6 +4212,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4151,6 +4241,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4179,6 +4271,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4206,6 +4300,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4232,6 +4328,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4259,6 +4357,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4286,6 +4386,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4314,6 +4416,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4341,6 +4445,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4368,6 +4474,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4396,6 +4504,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4423,6 +4533,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4450,6 +4562,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4477,6 +4591,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4505,6 +4621,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4532,6 +4650,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4559,6 +4679,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4587,6 +4709,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4614,6 +4738,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4642,6 +4768,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4669,6 +4797,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4696,6 +4826,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4723,6 +4855,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4750,6 +4884,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4778,6 +4914,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4806,6 +4944,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4833,6 +4973,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4861,6 +5003,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4889,6 +5033,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4916,6 +5062,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4942,6 +5090,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -4969,6 +5119,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -4996,6 +5148,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5024,6 +5178,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -5051,6 +5207,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5078,6 +5236,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5106,6 +5266,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -5133,6 +5295,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5160,6 +5324,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5188,6 +5354,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -5216,6 +5384,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -5243,6 +5413,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5271,6 +5443,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -5298,6 +5472,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5325,6 +5501,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -5352,6 +5530,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5379,6 +5559,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5405,6 +5587,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -5432,6 +5616,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5459,6 +5645,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5487,6 +5675,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -5515,6 +5705,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -5542,6 +5734,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5570,6 +5764,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -5597,6 +5793,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5625,6 +5823,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -5652,6 +5852,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5679,6 +5881,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5706,6 +5910,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -5733,6 +5939,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5759,6 +5967,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -5786,6 +5996,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5814,6 +6026,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -5841,6 +6055,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5868,6 +6084,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5895,6 +6113,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5922,6 +6142,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5949,6 +6171,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -5976,6 +6200,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6003,6 +6229,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6031,6 +6259,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6058,6 +6288,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6086,6 +6318,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6113,6 +6347,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6139,6 +6375,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6166,6 +6404,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6193,6 +6433,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6220,6 +6462,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6248,6 +6492,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6275,6 +6521,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6302,6 +6550,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6329,6 +6579,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6357,6 +6609,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6384,6 +6638,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6411,6 +6667,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6438,6 +6696,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6465,6 +6725,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6493,6 +6755,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6521,6 +6785,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6548,6 +6814,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6575,6 +6843,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6603,6 +6873,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6631,6 +6903,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6658,6 +6932,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6686,6 +6962,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6714,6 +6992,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6742,6 +7022,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6768,6 +7050,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6796,6 +7080,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6824,6 +7110,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6851,6 +7139,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -6879,6 +7169,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6907,6 +7199,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6933,6 +7227,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -6961,6 +7257,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "rescheduled",
       "previousStart": "2026-12-24 16:00"
     },
@@ -6990,6 +7288,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -7017,6 +7317,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-eastside-paddle",
+      "lat": 30.26137,
+      "lng": -97.69818,
       "status": "scheduled"
     },
     {
@@ -7045,6 +7347,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -7073,6 +7377,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -7101,6 +7407,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -7127,6 +7435,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -7155,6 +7465,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -7183,6 +7495,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -7211,58 +7525,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickle-pit-stop",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-0900a090-b4cb-4183-90ba-899603ccae73",
-      "date": "2026-12-11",
-      "start": "20:00",
-      "end": "23:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 3 · Advanced",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "3.6–6 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/0900a090-b4cb-4183-90ba-899603ccae73",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/0900a090-b4cb-4183-90ba-899603ccae73",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-11",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-b6ffc345-2342-431d-b20e-83bcb2459730",
-      "date": "2026-12-11",
-      "start": "20:00",
-      "end": "22:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 2 · Intermediate",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "2.5–3.59 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/b6ffc345-2342-431d-b20e-83bcb2459730",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/b6ffc345-2342-431d-b20e-83bcb2459730",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-11",
-      "venueId": "austin-picklehaus",
+      "lat": 30.19321,
+      "lng": -97.97165,
       "status": "scheduled"
     },
     {
@@ -7288,6 +7552,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7314,6 +7580,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7340,6 +7608,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7366,6 +7636,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7392,6 +7664,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7418,6 +7692,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7444,13 +7720,43 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
-      "id": "opencourt-ea8be87b-4dcc-4aa9-8e4a-68ec9e092816",
+      "id": "opencourt-2d5194e4-f20d-4bc9-8346-e8769cebb8e0",
       "date": "2026-12-12",
-      "start": "14:00",
-      "end": "17:00",
+      "start": "16:00",
+      "end": "18:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 3 · Advanced",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "3.6–6 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/2d5194e4-f20d-4bc9-8346-e8769cebb8e0",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/2d5194e4-f20d-4bc9-8346-e8769cebb8e0",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-11",
+      "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-824d7ffb-c849-4c1f-911f-6fcd52e97ea4",
+      "date": "2026-12-12",
+      "start": "17:00",
+      "end": "19:00",
       "sport": "pickleball",
       "title": "Austin PickleHaus · Level 2 · Intermediate",
       "venue": "Austin PickleHaus",
@@ -7460,9 +7766,9 @@
       "price": "$15 / person (nonmember)",
       "level": "2.5–3.59 recommended",
       "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/ea8be87b-4dcc-4aa9-8e4a-68ec9e092816",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/824d7ffb-c849-4c1f-911f-6fcd52e97ea4",
       "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/ea8be87b-4dcc-4aa9-8e4a-68ec9e092816",
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/824d7ffb-c849-4c1f-911f-6fcd52e97ea4",
         "label": "View event & book"
       },
       "sourceId": "austin-picklehaus",
@@ -7470,8 +7776,37 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
-      "status": "rescheduled",
-      "previousStart": "2026-12-12 15:00"
+      "lat": 30.44797,
+      "lng": -97.56099,
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-8838d177-190e-41f5-9047-f8ded1724782",
+      "date": "2026-12-12",
+      "start": "17:00",
+      "end": "19:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 1 · Beginner",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "0–2.49 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/8838d177-190e-41f5-9047-f8ded1724782",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/8838d177-190e-41f5-9047-f8ded1724782",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-11",
+      "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
+      "status": "scheduled"
     },
     {
       "id": "opencourt-facc1d71-baa4-4b7e-8a56-f5362d172a90",
@@ -7497,6 +7832,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7523,6 +7860,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7549,6 +7888,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "rescheduled",
       "previousStart": "2026-12-11 16:00"
     },
@@ -7576,6 +7917,36 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-0900a090-b4cb-4183-90ba-899603ccae73",
+      "date": "2026-12-11",
+      "start": "20:00",
+      "end": "23:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 3 · Advanced",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "3.6–6 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/0900a090-b4cb-4183-90ba-899603ccae73",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/0900a090-b4cb-4183-90ba-899603ccae73",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-11",
+      "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7602,6 +7973,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7628,6 +8001,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7653,6 +8028,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7679,6 +8056,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7705,6 +8084,36 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-b6ffc345-2342-431d-b20e-83bcb2459730",
+      "date": "2026-12-11",
+      "start": "20:00",
+      "end": "22:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 2 · Intermediate",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "2.5–3.59 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/b6ffc345-2342-431d-b20e-83bcb2459730",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/b6ffc345-2342-431d-b20e-83bcb2459730",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-11",
+      "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7731,6 +8140,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7757,6 +8168,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7783,58 +8196,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-2d5194e4-f20d-4bc9-8346-e8769cebb8e0",
-      "date": "2026-12-12",
-      "start": "16:00",
-      "end": "18:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 3 · Advanced",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "3.6–6 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/2d5194e4-f20d-4bc9-8346-e8769cebb8e0",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/2d5194e4-f20d-4bc9-8346-e8769cebb8e0",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-11",
-      "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-8838d177-190e-41f5-9047-f8ded1724782",
-      "date": "2026-12-12",
-      "start": "17:00",
-      "end": "19:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 1 · Beginner",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "0–2.49 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/8838d177-190e-41f5-9047-f8ded1724782",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/8838d177-190e-41f5-9047-f8ded1724782",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-11",
-      "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7861,6 +8224,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7886,32 +8251,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-824d7ffb-c849-4c1f-911f-6fcd52e97ea4",
-      "date": "2026-12-12",
-      "start": "17:00",
-      "end": "19:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 2 · Intermediate",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "2.5–3.59 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/824d7ffb-c849-4c1f-911f-6fcd52e97ea4",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/824d7ffb-c849-4c1f-911f-6fcd52e97ea4",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-11",
-      "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7938,6 +8279,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7964,6 +8307,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -7990,6 +8335,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8016,6 +8363,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8042,6 +8391,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8068,6 +8419,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8094,6 +8447,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8120,6 +8475,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8146,6 +8503,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8171,6 +8530,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8197,32 +8558,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-c4cc7ebb-be67-41af-b3d3-118183213de4",
-      "date": "2026-12-13",
-      "start": "15:00",
-      "end": "18:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 2 · Intermediate",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "2.5–3.59 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/c4cc7ebb-be67-41af-b3d3-118183213de4",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/c4cc7ebb-be67-41af-b3d3-118183213de4",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-11",
-      "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8249,6 +8586,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8274,6 +8613,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8300,6 +8641,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8326,6 +8669,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8352,6 +8697,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8378,6 +8725,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8404,6 +8753,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8430,6 +8781,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8455,6 +8808,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8481,6 +8836,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8507,6 +8864,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8532,6 +8891,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8558,6 +8919,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8583,6 +8946,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8609,6 +8974,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8635,6 +9002,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8661,6 +9030,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8687,6 +9058,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8713,6 +9086,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8739,6 +9114,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8765,6 +9142,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8791,6 +9170,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8817,6 +9198,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8843,6 +9226,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8869,6 +9254,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8895,6 +9282,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8921,6 +9310,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8946,6 +9337,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8972,6 +9365,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -8998,6 +9393,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9023,6 +9420,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9048,6 +9447,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9074,6 +9475,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9100,6 +9503,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9126,6 +9531,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9151,6 +9558,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9177,6 +9586,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9203,6 +9614,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9229,6 +9642,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9255,6 +9670,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9281,6 +9698,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9307,6 +9726,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9332,6 +9753,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9358,6 +9781,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9384,6 +9809,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9410,6 +9837,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9435,6 +9864,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9461,6 +9892,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9486,6 +9919,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9512,6 +9947,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9538,6 +9975,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9564,6 +10003,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9590,6 +10031,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9616,6 +10059,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9642,6 +10087,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9668,6 +10115,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9694,6 +10143,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9720,6 +10171,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9746,6 +10199,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9772,6 +10227,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9797,6 +10254,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9823,6 +10282,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9849,6 +10310,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9875,6 +10338,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9900,6 +10365,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9925,6 +10392,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9950,6 +10419,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -9976,6 +10447,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10002,6 +10475,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10028,6 +10503,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10054,6 +10531,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10080,6 +10559,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10106,6 +10587,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10132,6 +10615,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10158,6 +10643,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10183,6 +10670,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10209,6 +10698,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10235,6 +10726,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10261,6 +10754,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10286,6 +10781,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10312,6 +10809,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10337,6 +10836,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10363,6 +10864,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10389,6 +10892,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10414,6 +10919,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
       "status": "scheduled"
     },
     {
@@ -10442,6 +10949,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-georgetown",
+      "lat": 30.70273,
+      "lng": -97.83485,
       "status": "scheduled"
     },
     {
@@ -10455,6 +10964,7 @@
       "surface": "indoor",
       "type": "Open play",
       "level": "Adults · Jesus",
+      "full": true,
       "capacity": 24,
       "spotsLeft": 18,
       "classId": "i9K4INo4l5Wf13Eb5pcZ",
@@ -10469,6 +10979,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-georgetown",
+      "lat": 30.70273,
+      "lng": -97.83485,
       "status": "scheduled"
     },
     {
@@ -10496,6 +11008,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -10523,6 +11037,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -10550,6 +11066,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-georgetown",
+      "lat": 30.70273,
+      "lng": -97.83485,
       "status": "scheduled"
     },
     {
@@ -10577,6 +11095,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-georgetown",
+      "lat": 30.70273,
+      "lng": -97.83485,
       "status": "scheduled"
     },
     {
@@ -10604,6 +11124,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -10631,6 +11153,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -10658,6 +11182,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-georgetown",
+      "lat": 30.70273,
+      "lng": -97.83485,
       "status": "scheduled"
     },
     {
@@ -10685,6 +11211,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-georgetown",
+      "lat": 30.70273,
+      "lng": -97.83485,
       "status": "scheduled"
     },
     {
@@ -10712,6 +11240,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -10739,6 +11269,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -10766,6 +11298,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-georgetown",
+      "lat": 30.70273,
+      "lng": -97.83485,
       "status": "scheduled"
     },
     {
@@ -10793,6 +11327,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -10820,6 +11356,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -10847,6 +11385,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-georgetown",
+      "lat": 30.70273,
+      "lng": -97.83485,
       "status": "scheduled"
     },
     {
@@ -10874,6 +11414,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-georgetown",
+      "lat": 30.70273,
+      "lng": -97.83485,
       "status": "scheduled"
     },
     {
@@ -10907,6 +11449,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "atx-beach",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -10935,6 +11479,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "atx-beach",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -10962,6 +11508,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -10989,6 +11537,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -11016,6 +11566,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11043,6 +11595,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11070,6 +11624,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "mueller-lake-park",
+      "lat": 30.30074,
+      "lng": -97.70275,
       "status": "scheduled"
     },
     {
@@ -11097,6 +11653,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11124,6 +11682,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11151,6 +11711,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11178,6 +11740,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11204,6 +11768,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "atx-beach",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -11230,6 +11796,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "atx-beach",
+      "lat": 30.37374,
+      "lng": -97.67913,
       "status": "scheduled"
     },
     {
@@ -11256,6 +11824,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-sports-center-central",
+      "lat": 30.22755,
+      "lng": -97.75593,
       "status": "scheduled"
     },
     {
@@ -11282,6 +11852,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickleland",
+      "lat": 30.48954,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11308,6 +11880,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickleland",
+      "lat": 30.48954,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11334,6 +11908,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickleland",
+      "lat": 30.48954,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11360,6 +11936,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickleland",
+      "lat": 30.48954,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11386,6 +11964,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickleland",
+      "lat": 30.48954,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11412,6 +11992,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickleland",
+      "lat": 30.48954,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11438,6 +12020,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickleland",
+      "lat": 30.48954,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11464,6 +12048,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickleland",
+      "lat": 30.48954,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11490,6 +12076,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickleland",
+      "lat": 30.48954,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11516,6 +12104,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-pickleland",
+      "lat": 30.48954,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -11543,6 +12133,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11570,6 +12162,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11597,6 +12191,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11624,6 +12220,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11651,6 +12249,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11678,6 +12278,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11705,6 +12307,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11732,6 +12336,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11759,6 +12365,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "rescheduled",
       "previousStart": "2026-12-15 10:00"
     },
@@ -11787,6 +12395,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11814,6 +12424,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11841,6 +12453,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11868,6 +12482,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11895,6 +12511,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11922,6 +12540,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11949,6 +12569,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -11976,6 +12598,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12003,6 +12627,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12030,6 +12656,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12057,6 +12685,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12084,6 +12714,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12111,6 +12743,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12138,6 +12772,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12165,6 +12801,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12192,6 +12830,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12219,6 +12859,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12246,6 +12888,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12273,6 +12917,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12300,6 +12946,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12327,6 +12975,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12354,6 +13004,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12381,6 +13033,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12408,6 +13062,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12435,6 +13091,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12462,6 +13120,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12489,6 +13149,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "chaparral-northcross",
+      "lat": 30.35739,
+      "lng": -97.73384,
       "status": "scheduled"
     },
     {
@@ -12516,6 +13178,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12543,6 +13207,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12570,6 +13236,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12597,6 +13265,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12624,6 +13294,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12651,6 +13323,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12678,6 +13352,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12705,6 +13381,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12732,6 +13410,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12759,6 +13439,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12786,6 +13468,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12813,6 +13497,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12840,6 +13526,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12867,6 +13555,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12894,6 +13584,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12921,6 +13613,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12948,6 +13642,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "crossover-ice",
+      "lat": 30.55084,
+      "lng": -97.81646,
       "status": "scheduled"
     },
     {
@@ -12975,6 +13671,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-dittmar-rec",
+      "lat": 30.18665,
+      "lng": -97.80094,
       "status": "scheduled"
     },
     {
@@ -13002,6 +13700,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-dittmar-rec",
+      "lat": 30.18665,
+      "lng": -97.80094,
       "status": "scheduled"
     },
     {
@@ -13029,6 +13729,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-dittmar-rec",
+      "lat": 30.18665,
+      "lng": -97.80094,
       "status": "scheduled"
     },
     {
@@ -13056,6 +13758,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-alamo-rec",
+      "lat": 30.2822,
+      "lng": -97.71979,
       "status": "scheduled"
     },
     {
@@ -13083,6 +13787,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-dottie-jordan-rec",
+      "lat": 30.31487,
+      "lng": -97.67401,
       "status": "scheduled"
     },
     {
@@ -13110,6 +13816,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-montopolis-rec",
+      "lat": 30.23232,
+      "lng": -97.6989,
       "status": "scheduled"
     },
     {
@@ -13137,6 +13845,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-montopolis-rec",
+      "lat": 30.23232,
+      "lng": -97.6989,
       "status": "scheduled"
     },
     {
@@ -13164,6 +13874,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-northwest-rec",
+      "lat": 30.33458,
+      "lng": -97.75173,
       "status": "scheduled"
     },
     {
@@ -13191,6 +13903,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-northwest-rec",
+      "lat": 30.33458,
+      "lng": -97.75173,
       "status": "scheduled"
     },
     {
@@ -13218,6 +13932,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-dove-springs-rec",
+      "lat": 30.18754,
+      "lng": -97.73957,
       "status": "scheduled"
     },
     {
@@ -13245,6 +13961,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-dove-springs-rec",
+      "lat": 30.18754,
+      "lng": -97.73957,
       "status": "scheduled"
     },
     {
@@ -13272,6 +13990,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-dove-springs-rec",
+      "lat": 30.18754,
+      "lng": -97.73957,
       "status": "scheduled"
     },
     {
@@ -13299,6 +14019,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-gus-garcia-rec",
+      "lat": 30.35443,
+      "lng": -97.68222,
       "status": "scheduled"
     },
     {
@@ -13326,6 +14048,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-gus-garcia-rec",
+      "lat": 30.35443,
+      "lng": -97.68222,
       "status": "scheduled"
     },
     {
@@ -13353,6 +14077,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-gus-garcia-rec",
+      "lat": 30.35443,
+      "lng": -97.68222,
       "status": "scheduled"
     },
     {
@@ -13380,6 +14106,8 @@
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-11",
       "venueId": "austin-gus-garcia-rec",
+      "lat": 30.35443,
+      "lng": -97.68222,
       "status": "scheduled"
     },
     {
@@ -13462,6 +14190,8 @@
       "timezone": "America/Chicago",
       "watchError": "HTTP 403",
       "venueId": "volleyworld-pflugerville",
+      "lat": 30.48951,
+      "lng": -97.55618,
       "status": "scheduled"
     },
     {
@@ -13492,6 +14222,8 @@
       "region": "austin",
       "timezone": "America/Chicago",
       "venueId": "hanovers",
+      "lat": 30.44075,
+      "lng": -97.62029,
       "status": "scheduled"
     },
     {
@@ -13524,6 +14256,8 @@
       "timezone": "America/Chicago",
       "sourceChanged": "2026-11-24",
       "venueId": "bee-cave-on-ice",
+      "lat": 30.30789,
+      "lng": -97.94026,
       "status": "scheduled"
     },
     {
@@ -13554,6 +14288,8 @@
       "timezone": "America/Chicago",
       "sourceChanged": "2026-11-24",
       "venueId": "bee-cave-on-ice",
+      "lat": 30.30789,
+      "lng": -97.94026,
       "status": "scheduled"
     },
     {
@@ -13584,6 +14320,8 @@
       "timezone": "America/Chicago",
       "sourceChanged": "2026-11-24",
       "venueId": "bee-cave-on-ice",
+      "lat": 30.30789,
+      "lng": -97.94026,
       "status": "scheduled"
     },
     {
@@ -13614,6 +14352,8 @@
       "timezone": "America/Chicago",
       "sourceChanged": "2026-11-24",
       "venueId": "bee-cave-on-ice",
+      "lat": 30.30789,
+      "lng": -97.94026,
       "status": "scheduled"
     },
     {
@@ -13644,6 +14384,8 @@
       "timezone": "America/Chicago",
       "sourceChanged": "2026-11-24",
       "venueId": "bee-cave-on-ice",
+      "lat": 30.30789,
+      "lng": -97.94026,
       "status": "scheduled"
     },
     {
@@ -13680,6 +14422,8 @@
       "timezone": "America/Chicago",
       "sourceChanged": "2026-12-10",
       "venueId": "four-seasons-austin",
+      "lat": 30.26265,
+      "lng": -97.74219,
       "status": "scheduled"
     },
     {
@@ -13713,6 +14457,8 @@
       "region": "austin",
       "timezone": "America/Chicago",
       "venueId": "long-center",
+      "lat": 30.2609,
+      "lng": -97.75025,
       "status": "scheduled"
     },
     {
@@ -13743,6 +14489,8 @@
       "region": "austin",
       "timezone": "America/Chicago",
       "venueId": "long-center",
+      "lat": 30.2609,
+      "lng": -97.75025,
       "status": "scheduled"
     },
     {
@@ -13778,6 +14526,8 @@
       "region": "austin",
       "timezone": "America/Chicago",
       "venueId": "dripping-springs-ranch-park",
+      "lat": 30.21889,
+      "lng": -98.08786,
       "status": "scheduled"
     },
     {
@@ -13807,6 +14557,8 @@
       "region": "austin",
       "timezone": "America/Chicago",
       "venueId": "austin-dittmar-rec",
+      "lat": 30.18665,
+      "lng": -97.80094,
       "status": "scheduled"
     },
     {
@@ -13836,6 +14588,8 @@
       "region": "austin",
       "timezone": "America/Chicago",
       "venueId": "austin-gus-garcia-rec",
+      "lat": 30.35443,
+      "lng": -97.68222,
       "status": "scheduled"
     },
     {
@@ -13865,6 +14619,8 @@
       "region": "austin",
       "timezone": "America/Chicago",
       "venueId": "austin-gus-garcia-rec",
+      "lat": 30.35443,
+      "lng": -97.68222,
       "status": "scheduled"
     }
   ],
