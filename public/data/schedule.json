@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T21:42:04.999Z",
+  "generatedAt": "2026-12-12T22:00:53.360Z",
   "sources": [
     {
       "id": "austin-club-openplay",
@@ -12,8 +12,8 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-12-12T21:24:43.358Z",
-      "count": 256
+      "checkedAt": "2026-12-12T21:54:54.580Z",
+      "count": 253
     },
     {
       "id": "austin-picklehaus",
@@ -25,7 +25,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-12-12T21:24:43.359Z",
+      "checkedAt": "2026-12-12T21:54:54.581Z",
       "count": 120
     },
     {
@@ -38,7 +38,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-12-12T21:24:43.361Z",
+      "checkedAt": "2026-12-12T21:54:54.581Z",
       "count": 0
     },
     {
@@ -51,7 +51,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-12-12T21:24:43.361Z",
+      "checkedAt": "2026-12-12T21:54:54.581Z",
       "count": 17
     },
     {
@@ -201,7 +201,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-12-12T21:24:46.856Z",
+      "checkedAt": "2026-12-12T21:54:54.582Z",
       "count": 37
     },
     {
@@ -214,7 +214,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-12-12T21:24:47.951Z",
+      "checkedAt": "2026-12-12T21:54:54.583Z",
       "count": 20
     },
     {
@@ -244,7 +244,7 @@
       "kind": "City parks schedule",
       "site": "https://parks.georgetown.org/?p=18244",
       "ok": false,
-      "checkedAt": "2026-12-12T21:42:04.517Z",
+      "checkedAt": "2026-12-12T21:54:54.956Z",
       "failingSince": "2026-11-15T16:13:18.374Z",
       "error": "fetch failed",
       "kept": 0
@@ -500,90 +500,6 @@
     }
   ],
   "sessions": [
-    {
-      "id": "openplay-austin-pickle-ranch-01a1750a-b61b-7aad-a238-4ad321f41dca",
-      "date": "2026-12-12",
-      "start": "13:00",
-      "end": "15:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 1",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 12, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a1750a-b61b-7aad-a238-4ad321f41dca",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-12",
-      "venueId": "austin-pickle-ranch",
-      "lat": 30.37374,
-      "lng": -97.67913,
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a17516-86aa-7aad-a265-c2bc80ad2748",
-      "date": "2026-12-12",
-      "start": "13:00",
-      "end": "15:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 2",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 12, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a17516-86aa-7aad-a265-c2bc80ad2748",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-12",
-      "venueId": "austin-pickle-ranch",
-      "lat": 30.37374,
-      "lng": -97.67913,
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a17519-f33d-7aad-a286-d4ef1a5d2b13",
-      "date": "2026-12-12",
-      "start": "13:00",
-      "end": "15:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 3",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 12, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a17519-f33d-7aad-a286-d4ef1a5d2b13",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-12",
-      "venueId": "austin-pickle-ranch",
-      "lat": 30.37374,
-      "lng": -97.67913,
-      "status": "scheduled"
-    },
     {
       "id": "openplay-pickle-pit-stop-1f3e6f86fd566acf",
       "date": "2026-12-12",
@@ -11266,7 +11182,7 @@
       "city": "Pflugerville",
       "surface": "indoor",
       "type": "Training",
-      "level": "Adults · . Any Volleyworld Coach",
+      "level": "Adults · Adan",
       "capacity": 12,
       "spotsLeft": 10,
       "classId": "0ipRHWPY1DBv4REgIkPQ",
