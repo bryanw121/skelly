@@ -358,3 +358,11 @@ test('every adapter that exports `api` lets its option move the endpoint, and pr
     assert.ok(a.api.probe({ company: 'x' }, RINK_REF, 'America/Chicago').startsWith(a.api.base), name);
   }
 });
+
+test('no configured source has its display links probed as if a reader read them', async () => {
+  const { loadSources } = await import('../lib/registry.js');
+  for (const s of loadSources().sources) {
+    for (const u of endpointUrls(s.options)) assert.doesNotMatch(u, /\{[a-z]+\}/i, `${s.id}: ${u} is a link template, not an address the reader reads`);
+  }
+  assert.deepEqual(endpointUrls({ signup: { url: 'https://a.com/x' }, source: 'https://a.com/y', feeds: [{ url: 'https://a.com/z' }] }), ['https://a.com/z']);
+});

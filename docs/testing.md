@@ -122,3 +122,21 @@ reader (`.github/reader-fix-prompt.md`); a finish step run from a clean copy of 
 only if that match passes, `npm test` passes and only readers and their tests changed. The cassette
 stays as a test, so the same break can't come back unnoticed. Tests replay `test/cassettes/moved/*`
 (a renamed group, two candidates, someone else's schedule, cancellations, a redirect home).
+
+## The moved-source drill (live, by hand)
+`scripts/drill-moved.mjs` (`lib/drill-moved.js`, run by **Moved-source drill**, `drill-moved.yml`, by
+hand or on a push to a `drill/*` branch) proves the whole path on real sources with nothing in the
+repository changed. Each scenario copies a live source into a temporary config that is wrong on
+purpose and runs the scrape's own code against the real network (`politeFetch`: robots.txt, 1 s per
+host, 400 requests):
+
+| Scenario | Made wrong | Must find |
+| --- | --- | --- |
+| address | a Meetup feed at a renamed group's address (404), the group page as `site` | the real feed, matched, and recorded the canary's way |
+| api | a DaySmart source with `options.api` at `/v0` (404) | `/v1`, by a version bump |
+| reader | the same source read by a reader that misreads `start` | a reader break, saved as a cassette the broken reader fails and the real reader passes |
+| platform | a Reclub club filed as a closed Meetup group, left out of the region's Reclub source | the club on Reclub through the organizer lookup, and a config change that puts it back |
+
+It exits 1 if a scenario fails or a real `sources.json` changed. `test/drill-moved.test.mjs` runs the
+same scenarios on recordings, so the drill's code is tested like everything else.
+
