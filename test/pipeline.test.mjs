@@ -245,7 +245,7 @@ test('scrape pipeline: occurrences.json is the documented feed', async () => {
   assert.deepEqual(ids, sorted.map((o) => o.id), 'sorted by start');
   const KEYS = ['id', 'session_id', 'source_id', 'sport', 'region', 'timezone', 'title', 'venue', 'city', 'level', 'price',
     'starts_at', 'ends_at', 'signup_url', 'signup_label', 'note', 'canceled', 'verified_at', 'attributes',
-    'venue_id', 'status', 'previous_starts_at'];
+    'venue_id', 'status', 'previous_starts_at', 'lat', 'lng'];
   const until = new Date(NOW.getTime() + (FEED_HORIZON_DAYS + 1) * 864e5).toISOString();
   for (const o of feed.occurrences) {
     assert.deepEqual(Object.keys(o), KEYS, o.id);
