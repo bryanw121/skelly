@@ -199,3 +199,13 @@ test('scrape.yml repairs a broken reader with Claude and judges the fix from a c
   assert.match(job, /id-token: write/);
   assert.ok(existsSync('.github/reader-fix-prompt.md'));
 });
+
+test('scrape.yml searches the web for an organizer that moved platforms, then asks again before acting', () => {
+  const y = readFileSync('.github/workflows/scrape.yml', 'utf8');
+  const job = y.slice(y.indexOf('\n  moved:\n'), y.indexOf('\n  autofix:\n'));
+  const at = (s) => job.indexOf(s);
+  assert.ok(at('moved-fixes/search/') > 0);
+  assert.ok(at('node scripts/moved-search.mjs') > at('Search the web for organizers that moved'));
+  assert.ok(at('node scripts/moved-act.mjs') > at('node scripts/moved-search.mjs'));
+  assert.match(job, /--allowedTools "Read,Write,Glob,WebSearch,WebFetch"/);
+});
