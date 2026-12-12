@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-11T22:19:59.249Z",
+  "generatedAt": "2026-12-12T01:34:38.621Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -589,6 +589,34 @@
       "previous_starts_at": null
     },
     {
+      "id": "reclub-IX3SO8",
+      "session_id": "reclub-IX3SO8",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "YMCA Open Gym-1 court",
+      "venue": "Tellepsen Family Downtown YMCA",
+      "city": "Houston",
+      "level": "All levels",
+      "price": null,
+      "starts_at": "2026-12-18T00:00:00.000Z",
+      "ends_at": "2026-12-18T02:30:00.000Z",
+      "signup_url": "https://reclub.co/m/IX3SO8",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Houston Vball, every Thursday.",
+      "canceled": false,
+      "verified_at": "2026-12-11",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 10
+      },
+      "venue_id": "src-tellepsen-family-downtown-ymca",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
       "id": "reclub-06ELXT",
       "session_id": "reclub-06ELXT",
       "source_id": "houston-reclub",
@@ -668,6 +696,34 @@
         "type": "Open play"
       },
       "venue_id": "src-melrose-community-center",
+      "status": "scheduled",
+      "previous_starts_at": null
+    },
+    {
+      "id": "reclub-KKLHS6",
+      "session_id": "reclub-KKLHS6",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "Emancipation meet",
+      "venue": "Emancipation Park",
+      "city": "Houston",
+      "level": "All levels",
+      "price": null,
+      "starts_at": "2026-12-19T00:00:00.000Z",
+      "ends_at": "2026-12-19T03:00:00.000Z",
+      "signup_url": "https://reclub.co/m/KKLHS6",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Emancipation Park Indoor Volleyball, every Friday.",
+      "canceled": false,
+      "verified_at": "2026-12-11",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 18
+      },
+      "venue_id": "src-emancipation-park",
       "status": "scheduled",
       "previous_starts_at": null
     },

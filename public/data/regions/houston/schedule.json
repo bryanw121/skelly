@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T22:19:59.249Z",
+  "generatedAt": "2026-12-12T01:34:38.621Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,8 +87,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-11T22:14:25.655Z",
-      "count": 27
+      "checkedAt": "2026-12-12T01:28:49.105Z",
+      "count": 30
     },
     {
       "id": "houston-city-active",
@@ -113,7 +113,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-11T22:14:31.243Z",
+      "checkedAt": "2026-12-12T01:28:49.860Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -221,6 +221,33 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/0Z5Q2P",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-11",
+      "venueId": "src-tellepsen-family-downtown-ymca",
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-IX3SO8",
+      "date": "2026-12-17",
+      "start": "18:00",
+      "end": "20:30",
+      "title": "YMCA Open Gym-1 court",
+      "venue": "Tellepsen Family Downtown YMCA",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by Houston Vball, every Thursday.",
+      "capacity": 10,
+      "signup": {
+        "url": "https://reclub.co/m/IX3SO8",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/IX3SO8",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
@@ -418,6 +445,33 @@
       "verifiedAt": "2026-12-11",
       "venueId": "src-emancipation-park",
       "status": "cancelled"
+    },
+    {
+      "id": "reclub-KKLHS6",
+      "date": "2026-12-18",
+      "start": "18:00",
+      "end": "21:00",
+      "title": "Emancipation meet",
+      "venue": "Emancipation Park",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by Emancipation Park Indoor Volleyball, every Friday.",
+      "capacity": 18,
+      "signup": {
+        "url": "https://reclub.co/m/KKLHS6",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/KKLHS6",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-11",
+      "venueId": "src-emancipation-park",
+      "status": "scheduled"
     },
     {
       "id": "reclub-A5ULF0",
