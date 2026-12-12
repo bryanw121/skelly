@@ -42,7 +42,7 @@ test('when: today by default; tomorrow, weekend, now, all and a future date; pas
   assert.deepEqual(whenDays('tomorrow', TODAY), { from: '2026-11-29', to: '2026-11-29' });
   assert.deepEqual(whenDays('weekend', TODAY), { from: TODAY, to: '2026-11-29' });
   assert.equal(whenLabel('2026-12-05', TODAY), 'Sat, Dec 5');
-  assert.equal(whenLabel('now', TODAY), 'On now');
+  assert.equal(whenLabel('now', TODAY), 'Happening now');
   assert.equal(whenLabel('all', TODAY), 'Coming up');
   assert.equal(dayLabel(TODAY, TODAY), 'Today · Sat, Nov 28');
   assert.equal(dayLabel('2026-11-29', TODAY), 'Tomorrow · Sun, Nov 29');
@@ -184,7 +184,25 @@ test('nothing says "on now" from the day alone', async () => {
   const dir = new URL('../web/components/', import.meta.url);
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.tsx'))) {
     const src = readFileSync(new URL(f, dir), 'utf8');
-    if (!/Happening now|>On now</.test(src)) continue;
+    if (!/Happening now/.test(src)) continue;
     assert.doesNotMatch(src, /\bisOn\(/, `${f} labels something "now" and calls isOn (day only); use onNow or todayPill`);
+  }
+});
+
+// Bryan (Dec 12 2026): the label is "Happening now", not "On now". No page code may show "On now"
+// as text again: in a string ('On now', "On now", `On now`) or between JSX tags (>On now<).
+test('the page says "Happening now", never "On now"', async () => {
+  const { readdirSync, readFileSync, statSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const root = fileURLToPath(new URL('../web/', import.meta.url));
+  const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
+  const shown = /['"`>]\s*On now\b/;
+  for (const f of walk(root).filter((x) => /\.(tsx?|jsx?|html)$/.test(x))) {
+    const lines = readFileSync(f, 'utf8').split('\n');
+    lines.forEach((l, i) => {
+      if (/^\s*(\/\/|\/?\*|<!--)/.test(l)) return;
+      assert.doesNotMatch(l, shown, `${f}:${i + 1} shows "On now"; say "Happening now"`);
+    });
   }
 });

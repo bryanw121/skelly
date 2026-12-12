@@ -177,10 +177,10 @@ export function EventsHome(p: HomeProps) {
       {p.rail.length && p.when !== 'now' ? (
         <section class="hm-rail-sec" aria-labelledby="hmNowH">
           <div class="hm-rail-head">
-            <h2 id="hmNowH">{p.near ? 'On now near you' : 'On now'}</h2>
+            <h2 id="hmNowH">{p.near ? 'Happening now near you' : 'Happening now'}</h2>
             {p.railTotal > p.rail.length || p.when !== 'today' ? <button type="button" class="linkish hm-seeall" onClick={() => p.act.when('now')}>See all {p.railTotal}</button> : null}
           </div>
-          <Rail label={p.near ? 'On now near you' : 'On now'}>{p.rail.map((ev) => <Tile key={ev.id} ev={ev} p={p} />)}</Rail>
+          <Rail label={p.near ? 'Happening now near you' : 'Happening now'}>{p.rail.map((ev) => <Tile key={ev.id} ev={ev} p={p} />)}</Rail>
         </section>
       ) : null}
       <WhenChips p={p} id="filtersBtn" />
