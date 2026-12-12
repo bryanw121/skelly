@@ -140,3 +140,9 @@ host, 400 requests):
 It exits 1 if a scenario fails or a real `sources.json` changed. `test/drill-moved.test.mjs` runs the
 same scenarios on recordings, so the drill's code is tested like everything else.
 
+First live run, Dec 12 2026: 4 of 4 passed in 47 requests. austin-pickleball-meetup's feed was found
+again (10 of 10 sessions) and recorded; chaparral-ice's /v0 led back to /v1 and its broken reader was
+caught (37 of 37); Reclub @vex_volleyball was found from "Meetup · Vex Volleyball" after 9 tries (3 of 3).
+The first try picked Volleyworld for the API scenarios, whose endpoint has no version in it, so the
+drill now picks an API source with a versioned endpoint.
+
