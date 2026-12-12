@@ -194,7 +194,8 @@ test('nothing says "on now" from the day alone', async () => {
 test('the page says "Happening now", never "On now"', async () => {
   const { readdirSync, readFileSync, statSync } = await import('node:fs');
   const { join } = await import('node:path');
-  const root = new URL('../web/', import.meta.url).pathname;
+  const { fileURLToPath } = await import('node:url');
+  const root = fileURLToPath(new URL('../web/', import.meta.url));
   const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
   const shown = /['"`>]\s*On now\b/;
   for (const f of walk(root).filter((x) => /\.(tsx?|jsx?|html)$/.test(x))) {
