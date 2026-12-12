@@ -45,6 +45,7 @@ jobs:
     concurrency: scrape
     outputs:
       fixable: ${{ steps.changes.outputs.fixable }}
+      moved: ${{ steps.moved.outputs.found }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -189,43 +190,22 @@ jobs:
               gh issue close "$open" --comment "Every source in $key scraped successfully on $(date -u +'%F %H:%MZ')."
             fi
           done
-      # Each moved source: a pull request with the new address (never merged by itself) and an issue
-      # assigned to the owner, so GitHub's app pings his phone; a flag without a fix is the issue alone.
-      - name: Propose new addresses for moved sources
+      # Each moved source goes to the `moved` job below (lib/moved-act.js), so recording and testing
+      # a fix never holds up this refresh.
+      - name: Hand moved sources to the moved job
+        id: moved
         if: always()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          [ -s moved-report.json ] || exit 0
-          git config user.name "volley-atx-bot"
-          git config user.email "volley-atx-bot@users.noreply.github.com"
-          for id in $(jq -r '.[].id' moved-report.json); do
-            row=$(jq -c --arg id "$id" '.[] | select(.id == $id)' moved-report.json)
-            name=$(jq -r '.name' <<<"$row")
-            node -e 'const r=JSON.parse(process.argv[1]);process.stdout.write(r.body)' "$row" > "$RUNNER_TEMP/moved-body.md"
-            pr=""
-            if [ "$(jq -r '.hasFix' <<<"$row")" = "true" ] && [ -f "moved-fixes/$id.json" ]; then
-              branch="moved/$id"
-              if ! git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
-                file=$(jq -r '.file' "moved-fixes/$id.json")
-                # In a worktree of main, so this run's data files never ride along.
-                wt="$(mktemp -d)/fix"
-                git fetch -q origin main && git worktree add -q -B "$branch" "$wt" origin/main
-                jq -r '.text' "moved-fixes/$id.json" > "$wt/$file"
-                jq empty "$wt/$file"
-                (cd "$wt" && git add "$file" && git commit -q -m "New address for $name (its schedule moved)" && git push -q origin "$branch")
-                git worktree remove --force "$wt"
-                pr=$(gh pr create --base main --head "$branch" --title "New address for $name" --body-file "$RUNNER_TEMP/moved-body.md" --assignee "$GITHUB_REPOSITORY_OWNER" || true)
-              fi
-            fi
-            title="Source moved: $id"
-            body="$RUNNER_TEMP/moved-body.md"
-            [ -n "$pr" ] && printf '\nA fix is waiting: %s\n' "$pr" >> "$body"
-            open=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")
-            if [ -n "$open" ]; then gh issue comment "$open" --body-file "$body"
-            else gh issue create --title "$title" --body-file "$body" --assignee "$GITHUB_REPOSITORY_OWNER"; fi
-          done
+          if [ -s moved-report.json ] && [ "$(jq length moved-report.json)" -gt 0 ]; then echo "found=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Upload the moved findings
+        if: always() && steps.moved.outputs.found == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: moved
+          path: |
+            moved-report.json
+            moved-fixes/
+          retention-days: 7
       - name: Open an issue if a source changed what it sends
         id: changes
         env:
@@ -254,6 +234,43 @@ jobs:
             scrape-changes.md
             scrape-changes.json
           retention-days: 7
+
+  # A source whose schedule moved (lib/moved.js found it, lib/moved-act.js acts on it). One new
+  # address that reads the same sessions: a branch with the config change and a fresh recording of
+  # the source there (the canary's way: robots.txt, 1 s per host, 250 requests at most), the config
+  # and replay tests on it, a pull request, and auto-merge on when they pass; the owner gets a
+  # "Source moved: <id> (fixed itself)" issue, assigned (his phone is pinged) and already closed.
+  # None or several: an open issue for him. A fix whose checks fail waits as a pull request.
+  moved:
+    needs: scrape
+    if: always() && needs.scrape.outputs.moved == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: moved
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      actions: write # start a fresh scrape after a fix merges (a merge by this token starts none)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: moved
+      - name: Propose, test and merge new addresses
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "volley-atx-bot"
+          git config user.email "volley-atx-bot@users.noreply.github.com"
+          node scripts/moved-act.mjs
 
   # Right after a scrape that noticed something new in a source, Claude Code tries to adapt to
   # it (instructions: .github/autofix-prompt.md). .github/autofix-finish.sh then merges the fix
