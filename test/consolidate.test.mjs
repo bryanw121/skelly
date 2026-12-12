@@ -85,6 +85,18 @@ test('feed: venue_id, status and previous_starts_at (rescheduled across the DST 
   assert.equal(o.attributes.previousStart, undefined);
 });
 
+test('feed: lat/lng from the canonical venue (vteam #660), null when the venue is unknown or has none', () => {
+  const venues = [{ id: 'atx-beach', name: 'ATX Beach', aliases: [], lat: 30.4, lng: -97.7 }, { id: 'no-geo', name: 'Somewhere', aliases: [], lat: null, lng: null }];
+  const { sessions } = resolveVenues([
+    { ...base, id: 'a', sourceId: 'x', title: 'T', venue: 'ATX Beach', date: '2026-11-02', start: '19:00' },
+    { ...base, id: 'b', sourceId: 'x', title: 'T', venue: 'Somewhere', date: '2026-11-02', start: '19:00' },
+    { ...base, id: 'c', sourceId: 'x', title: 'T', venue: 'Unknown Gym', date: '2026-11-02', start: '19:00' },
+  ], venues);
+  const occ = toOccurrences(sessions, { now: new Date('2026-10-27T12:00:00Z') })
+  assert.deepEqual(occ.map((o) => [o.session_id, o.lat, o.lng]), [['a', 30.4, -97.7], ['b', null, null], ['c', null, null]]);
+  assert.equal(occ[0].attributes.lat, undefined, 'not an attribute');
+});
+
 test('ics: one calendar per sport, cancellations kept as CANCELLED, text escaped and lines folded', () => {
   const occ = toOccurrences([
     { ...base, id: 'a', sourceId: 's', title: 'Open Play; B/BB, all welcome', venue: 'ATX Beach', city: 'North Austin', date: '2026-10-28', start: '19:00', end: '21:00', price: '$10', signup: { url: 'https://example.test/a', label: 'Drop in' } },

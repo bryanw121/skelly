@@ -348,7 +348,8 @@ database and never writes into one. Instead it publishes a feed, and consumers p
   says, also `capacity`, `spotsLeft`, `full`, `waitlist`). `feedVersion` changes only for breaking changes.
 - Also on each occurrence (added without a version bump, new keys only): `venue_id` (canonical venue from
   the region's `venues.json`, or null), `status` (`scheduled` / `cancelled` / `rescheduled`, OpenActive's vocabulary) and
-  `previous_starts_at` (where a rescheduled session was). `canceled` stays for existing consumers.
+  `previous_starts_at` (where a rescheduled session was), and `lat` / `lng` (the canonical venue's coordinates, null when
+  unknown; vteam's map, #660). `canceled` stays for existing consumers.
 - **`public/data/<sport>.ics`** (`volleyball.ics`, `ice_skating.ics`): the same occurrences as calendar subscriptions.
   Cancelled sessions stay in with `STATUS:CANCELLED` and every occurrence keeps its UID, so a move shows as a move.
 - **`public/data/programs.json`** (`https://bryanw121.github.io/skelly/data/programs.json`): leagues and
