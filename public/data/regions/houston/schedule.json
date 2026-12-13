@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T22:14:20.028Z",
+  "generatedAt": "2026-12-13T02:20:02.834Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,8 +87,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-12T21:25:00.413Z",
-      "count": 28
+      "checkedAt": "2026-12-13T02:14:09.578Z",
+      "count": 31
     },
     {
       "id": "houston-city-active",
@@ -113,7 +113,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-12T21:25:00.494Z",
+      "checkedAt": "2026-12-13T02:14:16.571Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -733,6 +733,64 @@
       "status": "scheduled"
     },
     {
+      "id": "reclub-XCKK68",
+      "date": "2026-12-19",
+      "start": "17:00",
+      "end": "21:00",
+      "title": "The Volleyball Hangout",
+      "venue": "Collins Park",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by The Volleyball Hangout, every Saturday.",
+      "capacity": 30,
+      "signup": {
+        "url": "https://reclub.co/m/XCKK68",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/XCKK68",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-12",
+      "venueId": "src-collins-park",
+      "lat": 30.011,
+      "lng": -95.5077,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-IU9MSP",
+      "date": "2026-12-19",
+      "start": "17:00",
+      "end": "21:00",
+      "title": "The Volleyball Hangout",
+      "venue": "Collins Park",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by The Volleyball Hangout, every Saturday.",
+      "capacity": 30,
+      "signup": {
+        "url": "https://reclub.co/m/IU9MSP",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/IU9MSP",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-12",
+      "venueId": "src-collins-park",
+      "lat": 30.011,
+      "lng": -95.5077,
+      "status": "scheduled"
+    },
+    {
       "id": "reclub-JZOOM3",
       "date": "2026-12-18",
       "start": "20:00",
@@ -817,6 +875,35 @@
       "venueId": "src-third-coast-volleyball-club",
       "lat": 29.72073,
       "lng": -95.50309,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-J72ZAG",
+      "date": "2026-12-12",
+      "start": "22:00",
+      "end": "24:00",
+      "title": "T4 Late Vb",
+      "venue": "T4 Court Rentals",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$8",
+      "note": "Hosted by Tornadoes Takeover.",
+      "capacity": 18,
+      "signup": {
+        "url": "https://reclub.co/m/J72ZAG",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/J72ZAG",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-12",
+      "venueId": "src-t4-court-rentals",
+      "lat": 29.7893,
+      "lng": -95.7427,
       "status": "scheduled"
     },
     {
