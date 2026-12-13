@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        258,
         251,
         256,
         266,
@@ -11,6 +10,7 @@
         256,
         253,
         257,
+        258,
         258
       ],
       "sessions": 258,
@@ -29,7 +29,6 @@
     },
     "austin-picklehaus": {
       "counts": [
-        124,
         122,
         121,
         121,
@@ -38,6 +37,7 @@
         120,
         120,
         120,
+        125,
         125
       ],
       "sessions": 125,
@@ -80,7 +80,7 @@
         17,
         17,
         17,
-        17,
+        16,
         16
       ],
       "sessions": 16,
@@ -217,10 +217,10 @@
         7,
         7,
         7,
+        8,
+        8,
+        8,
         7,
-        8,
-        8,
-        8,
         7
       ],
       "sessions": 7,
@@ -714,7 +714,6 @@
     "chaparral-ice": {
       "counts": [
         36,
-        36,
         37,
         37,
         37,
@@ -722,6 +721,7 @@
         37,
         37,
         37,
+        38,
         38
       ],
       "sessions": 38,
@@ -781,7 +781,6 @@
     "ice-and-field": {
       "counts": [
         17,
-        17,
         20,
         20,
         20,
@@ -789,6 +788,7 @@
         20,
         20,
         20,
+        22,
         22
       ],
       "sessions": 22,
@@ -880,7 +880,7 @@
       "contentHash": "9c5b633e32c4c461"
     },
     "georgetown-pickleball": {
-      "failStreak": 800
+      "failStreak": 801
     },
     "dallas-reclub": {
       "counts": [
@@ -1027,7 +1027,6 @@
     },
     "houston-reclub": {
       "counts": [
-        27,
         30,
         30,
         28,
@@ -1036,6 +1035,7 @@
         28,
         28,
         31,
+        26,
         26
       ],
       "sessions": 26,
@@ -1127,19 +1127,6 @@
         "sport.name",
         "sport.setsTerm",
         "sport.slug",
-        "sport.stats[]",
-        "sport.stats[].category",
-        "sport.stats[].formula",
-        "sport.stats[].id",
-        "sport.stats[].key",
-        "sport.stats[].measurementUnit",
-        "sport.stats[].order",
-        "sport.stats[].pointValue",
-        "sport.stats[].rankValue",
-        "sport.stats[].scope",
-        "sport.stats[].sportId",
-        "sport.stats[].type",
-        "sport.stats[].unit",
         "sport.sublocationType",
         "sport.validTeamSizes[]",
         "sportConfig",
