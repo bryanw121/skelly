@@ -2,6 +2,191 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-13T18:28:29.138Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-13T18:28:28.938Z",
+   "hosts": {
+    "allevents.in": {
+     "requests": 109,
+     "ok": 109,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 44848
+    },
+    "www.austintexas.org": {
+     "requests": 2,
+     "ok": 2,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 498
+    },
+    "events.visitplano.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 292
+    },
+    "www.fortworth.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 247
+    },
+    "morimatchabar.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 615
+    },
+    "graph.facebook.com": {
+     "requests": 128,
+     "ok": 118,
+     "strikes": 0,
+     "failed": 10,
+     "skipped": 0,
+     "ms": 91617
+    }
+   }
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-13T18:20:14.900Z",
+   "hosts": {
+    "app.getopencourt.com": {
+     "requests": 298,
+     "ok": 298,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 41126
+    },
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1066
+    },
+    "www.austinvelocity.com": {
+     "requests": 2,
+     "ok": 2,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1405
+    },
+    "sweatpals.com": {
+     "requests": 4,
+     "ok": 4,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2711
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2894
+    },
+    "reclub.co": {
+     "requests": 58,
+     "ok": 58,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 81191
+    },
+    "www.meetup.com": {
+     "requests": 9,
+     "ok": 9,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3216
+    },
+    "volleyballaustin.leagueapps.com": {
+     "requests": 7,
+     "ok": 7,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2084
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 10,
+     "ok": 10,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2449
+    },
+    "www.austintexas.gov": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 228
+    },
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 33
+    },
+    "sportsgardendfw.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 132
+    },
+    "www.forosportsclub.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 447
+    },
+    "www.active.com": {
+     "requests": 26,
+     "ok": 26,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 8011
+    },
+    "geocoding.geo.census.gov": {
+     "requests": 5,
+     "ok": 5,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 845
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-13T14:27:40.107Z",
    "hosts": {}
   },
@@ -1969,39 +2154,6 @@
    "job": "geocode",
    "at": "2026-12-10T20:35:45.101Z",
    "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-10T20:35:44.909Z",
-   "hosts": {}
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-10T20:35:41.280Z",
-   "hosts": {
-    "parks.georgetown.org": {
-     "requests": 1,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 217
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-10T20:32:42.276Z",
-   "hosts": {
-    "geocoding.geo.census.gov": {
-     "requests": 5,
-     "ok": 5,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 814
-    }
-   }
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T14:20:17.389Z",
+  "generatedAt": "2026-12-13T18:20:14.558Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,7 +87,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-13T14:14:17.821Z",
+      "checkedAt": "2026-12-13T18:14:54.384Z",
       "count": 26
     },
     {
@@ -100,7 +100,7 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/houston-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-12-12T18:14:45.792Z",
+      "checkedAt": "2026-12-13T18:15:05.297Z",
       "count": 2
     },
     {
@@ -113,7 +113,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-13T14:14:24.430Z",
+      "checkedAt": "2026-12-13T18:15:08.596Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -512,6 +512,7 @@
       "level": "All levels",
       "price": "$7",
       "note": "Hosted by HTX Volleyball, every Sunday.",
+      "canceled": true,
       "capacity": 32,
       "signup": {
         "url": "https://reclub.co/m/BH8444",
@@ -526,7 +527,7 @@
       "venueId": "src-blastros",
       "lat": 29.836542,
       "lng": -95.49406,
-      "status": "rescheduled",
+      "status": "cancelled",
       "previousStart": "2026-12-13 18:30"
     },
     {
@@ -845,7 +846,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-12",
+      "verifiedAt": "2026-12-13",
       "venueId": "src-fonde-community-center",
       "lat": 29.76307,
       "lng": -95.3755,
@@ -878,7 +879,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-12",
+      "verifiedAt": "2026-12-13",
       "venueId": "src-melrose-community-center",
       "lat": 29.87577,
       "lng": -95.36899,

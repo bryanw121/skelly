@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T14:27:40.347Z",
+ "generatedAt": "2026-12-13T18:28:29.344Z",
  "regions": [
   {
    "id": "austin",
@@ -9,7 +9,7 @@
      "venue": "Mueller Lake Park",
      "city": "Austin",
      "sport": "volleyball",
-     "sessions": 1,
+     "sessions": 2,
      "pinned": true,
      "booking": false,
      "via": [
@@ -33,7 +33,7 @@
      "venue": "Austin PickleHaus",
      "city": "Pflugerville",
      "sport": "pickleball",
-     "sessions": 125,
+     "sessions": 124,
      "pinned": true,
      "booking": true,
      "via": [
@@ -45,7 +45,7 @@
      "venue": "Eastside Paddle Club",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 91,
+     "sessions": 90,
      "pinned": true,
      "booking": true,
      "via": [
@@ -69,7 +69,7 @@
      "venue": "Austin Pickle Ranch",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 82,
+     "sessions": 83,
      "pinned": true,
      "booking": true,
      "via": [
@@ -165,6 +165,30 @@
      "lead": false
     },
     {
+     "venue": "Gus Garcia Recreation Center",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 4,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "austin-city-pickleball"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Dittmar Recreation Center",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 3,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "austin-city-pickleball"
+     ],
+     "lead": false
+    },
+    {
      "venue": "George Morales Dove Springs Recreation Center",
      "city": "Austin",
      "sport": "pickleball",
@@ -177,26 +201,14 @@
      "lead": false
     },
     {
-     "venue": "Gus Garcia Recreation Center",
-     "city": "Austin",
-     "sport": "pickleball",
+     "venue": "The Crossover",
+     "city": "Cedar Park",
+     "sport": "volleyball",
      "sessions": 3,
      "pinned": true,
      "booking": false,
      "via": [
-      "austin-city-pickleball"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Dittmar Recreation Center",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 2,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "austin-city-pickleball"
+      "velocity"
      ],
      "lead": false
     },
@@ -225,7 +237,7 @@
      "lead": false
     },
     {
-     "venue": "Northwest Recreation Center",
+     "venue": "Montopolis Recreation and Community Center",
      "city": "Austin",
      "sport": "pickleball",
      "sessions": 2,
@@ -237,14 +249,14 @@
      "lead": false
     },
     {
-     "venue": "The Crossover",
-     "city": "Cedar Park",
-     "sport": "volleyball",
+     "venue": "Northwest Recreation Center",
+     "city": "Austin",
+     "sport": "pickleball",
      "sessions": 2,
      "pinned": true,
      "booking": false,
      "via": [
-      "velocity"
+      "austin-city-pickleball"
      ],
      "lead": false
     },
@@ -317,18 +329,6 @@
      "booking": false,
      "via": [
       "manual"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Montopolis Recreation and Community Center",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "austin-city-pickleball"
      ],
      "lead": false
     },
