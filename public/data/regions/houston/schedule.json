@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T18:20:14.558Z",
+  "generatedAt": "2026-12-13T22:20:13.494Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,8 +87,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-13T18:14:54.384Z",
-      "count": 26
+      "checkedAt": "2026-12-13T22:14:17.902Z",
+      "count": 28
     },
     {
       "id": "houston-city-active",
@@ -113,7 +113,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-13T18:15:08.596Z",
+      "checkedAt": "2026-12-13T22:14:24.128Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -267,35 +267,6 @@
       "status": "scheduled"
     },
     {
-      "id": "reclub-PV1K5J",
-      "date": "2026-12-18",
-      "start": "20:00",
-      "end": "23:00",
-      "title": "Friday Intermediate Level + Up INDOOR Volleyball (2 Courts) ($10) @ Katy Sports (8 pm - 11 pm)",
-      "venue": "Katy Sports Center",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": "$10",
-      "note": "Hosted by Cultural Diversity Volleyball Social.",
-      "capacity": 40,
-      "signup": {
-        "url": "https://reclub.co/m/PV1K5J",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/PV1K5J",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-13",
-      "venueId": "src-katy-sports-center",
-      "lat": 29.77552,
-      "lng": -95.754074,
-      "status": "scheduled"
-    },
-    {
       "id": "reclub-6SXRE6",
       "date": "2026-12-18",
       "start": "19:30",
@@ -324,6 +295,35 @@
       "lat": 29.821991,
       "lng": -95.42305,
       "status": "cancelled"
+    },
+    {
+      "id": "reclub-PV1K5J",
+      "date": "2026-12-18",
+      "start": "20:00",
+      "end": "23:00",
+      "title": "Friday Intermediate Level + Up INDOOR Volleyball (2 Courts) ($10) @ Katy Sports (8 pm - 11 pm)",
+      "venue": "Katy Sports Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Cultural Diversity Volleyball Social.",
+      "capacity": 40,
+      "signup": {
+        "url": "https://reclub.co/m/PV1K5J",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/PV1K5J",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-13",
+      "venueId": "src-katy-sports-center",
+      "lat": 29.77552,
+      "lng": -95.754074,
+      "status": "scheduled"
     },
     {
       "id": "reclub-BVGE8S",
@@ -381,6 +381,64 @@
       "venueId": "src-katy-sports-center",
       "lat": 29.77552,
       "lng": -95.754074,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-M6CSBZ",
+      "date": "2026-12-23",
+      "start": "21:00",
+      "end": "24:00",
+      "title": "Wednesday Intermediate Level + Up INDOOR Volleyball (2 Courts) ($10) @ Katy Sports (9 pm - midnight)",
+      "venue": "Katy Sports Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Cultural Diversity Volleyball Social.",
+      "capacity": 40,
+      "signup": {
+        "url": "https://reclub.co/m/M6CSBZ",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/M6CSBZ",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-13",
+      "venueId": "src-katy-sports-center",
+      "lat": 29.77552,
+      "lng": -95.754074,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-I6RYAJ",
+      "date": "2026-12-26",
+      "start": "16:00",
+      "end": "18:00",
+      "title": "Saturday Intermediate Level + Up INDOOR Volleyball (2 Courts) ($10) @ The Zone(4 pm - 6 pm)",
+      "venue": "The Zone",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Cultural Diversity Volleyball Social.",
+      "capacity": 40,
+      "signup": {
+        "url": "https://reclub.co/m/I6RYAJ",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/I6RYAJ",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-13",
+      "venueId": "src-the-zone",
+      "lat": 29.66943,
+      "lng": -95.43757,
       "status": "scheduled"
     },
     {
