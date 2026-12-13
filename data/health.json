@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        267,
         258,
         251,
         256,
@@ -11,9 +10,10 @@
         264,
         256,
         253,
-        257
+        257,
+        258
       ],
-      "sessions": 257,
+      "sessions": 258,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -30,7 +30,6 @@
     "austin-picklehaus": {
       "counts": [
         124,
-        124,
         122,
         121,
         121,
@@ -38,9 +37,10 @@
         120,
         120,
         120,
-        120
+        120,
+        125
       ],
-      "sessions": 120,
+      "sessions": 125,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -81,9 +81,9 @@
         17,
         17,
         17,
-        17
+        16
       ],
-      "sessions": 17,
+      "sessions": 16,
       "coverage": {
         "end": 1,
         "price": 0,
@@ -218,12 +218,12 @@
         7,
         7,
         7,
-        7,
         8,
         8,
-        8
+        8,
+        7
       ],
-      "sessions": 8,
+      "sessions": 7,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -312,19 +312,6 @@
         "sport.name",
         "sport.setsTerm",
         "sport.slug",
-        "sport.stats[]",
-        "sport.stats[].category",
-        "sport.stats[].formula",
-        "sport.stats[].id",
-        "sport.stats[].key",
-        "sport.stats[].measurementUnit",
-        "sport.stats[].order",
-        "sport.stats[].pointValue",
-        "sport.stats[].rankValue",
-        "sport.stats[].scope",
-        "sport.stats[].sportId",
-        "sport.stats[].type",
-        "sport.stats[].unit",
         "sport.sublocationType",
         "sport.validTeamSizes[]",
         "sportConfig",
@@ -360,7 +347,7 @@
     },
     "sweatpals": {
       "counts": [
-        3,
+        2,
         2,
         2,
         2,
@@ -684,7 +671,7 @@
     "austin-meetup": {
       "counts": [
         1,
-        1,
+        0,
         0,
         0,
         0,
@@ -728,16 +715,16 @@
       "counts": [
         36,
         36,
-        36,
         37,
         37,
         37,
         37,
         37,
         37,
-        37
+        37,
+        38
       ],
-      "sessions": 37,
+      "sessions": 38,
       "coverage": {
         "end": 1,
         "price": 0,
@@ -795,16 +782,16 @@
       "counts": [
         17,
         17,
-        17,
         20,
         20,
         20,
         20,
         20,
         20,
-        20
+        20,
+        22
       ],
-      "sessions": 20,
+      "sessions": 22,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -893,7 +880,7 @@
       "contentHash": "9c5b633e32c4c461"
     },
     "georgetown-pickleball": {
-      "failStreak": 799
+      "failStreak": 800
     },
     "dallas-reclub": {
       "counts": [
@@ -1014,12 +1001,12 @@
     "dallas-meetup": {
       "counts": [
         10,
-        10,
         11,
         11,
         12,
         12,
         12,
+        11,
         11,
         11,
         11
@@ -1041,7 +1028,6 @@
     "houston-reclub": {
       "counts": [
         27,
-        27,
         30,
         30,
         28,
@@ -1049,9 +1035,10 @@
         28,
         28,
         28,
-        31
+        31,
+        26
       ],
-      "sessions": 31,
+      "sessions": 26,
       "coverage": {
         "end": 1,
         "price": 0.65,
@@ -1082,8 +1069,6 @@
         "feeCurrency",
         "feeType",
         "flags",
-        "flags.GROUP_PROMOTED",
-        "flags.PROXIMITY_PROMOTED",
         "gender",
         "groupReference",
         "groups[]",
@@ -1106,7 +1091,6 @@
         "participants[]",
         "participants[].createdAt",
         "participants[].externalReference",
-        "participants[].externalReference.age",
         "participants[].externalReference.level",
         "participants[].externalReference.name",
         "participants[].id",
