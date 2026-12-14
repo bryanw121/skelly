@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T02:20:27.488Z",
+  "generatedAt": "2026-12-14T05:06:45.532Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,8 +87,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-14T02:14:31.824Z",
-      "count": 29
+      "checkedAt": "2026-12-14T05:00:27.680Z",
+      "count": 28
     },
     {
       "id": "houston-city-active",
@@ -113,7 +113,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-14T02:14:33.608Z",
+      "checkedAt": "2026-12-14T05:00:34.590Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -122,32 +122,32 @@
   ],
   "sessions": [
     {
-      "id": "reclub-7O0ZYD",
-      "date": "2026-12-13",
-      "start": "20:00",
-      "end": "22:00",
-      "title": "AVA Open Gym - 8 courts",
-      "venue": "Absolute Volleyball Academy and Absolute Beach",
+      "id": "reclub-75LFCP",
+      "date": "2026-12-14",
+      "start": "21:00",
+      "end": "24:00",
+      "title": "Men’s/Coed Open Gym 9PM (prepay to play)",
+      "venue": "Houston Stars",
       "city": "Houston",
       "surface": "indoor",
       "type": "Open play",
       "level": "All levels",
       "price": "$10",
-      "note": "Hosted by Houston Vball, every Sunday.",
-      "capacity": 145,
+      "note": "Hosted by Houston Stars (Adults), every Monday.",
+      "capacity": 120,
       "signup": {
-        "url": "https://reclub.co/m/7O0ZYD",
+        "url": "https://reclub.co/m/75LFCP",
         "label": "Sign up on Reclub"
       },
-      "source": "https://reclub.co/m/7O0ZYD",
+      "source": "https://reclub.co/m/75LFCP",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-13",
-      "venueId": "src-absolute-volleyball-academy-and-absolute-beach",
-      "lat": 29.536505,
-      "lng": -95.1123,
+      "venueId": "src-houston-stars",
+      "lat": 29.836397,
+      "lng": -95.49456,
       "status": "scheduled"
     },
     {
@@ -819,35 +819,6 @@
       "status": "scheduled"
     },
     {
-      "id": "reclub-OP49SB",
-      "date": "2026-12-13",
-      "start": "19:00",
-      "end": "21:30",
-      "title": "✨KATY STARS OPEN GYM✨",
-      "venue": "Katy Sports Complex",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": "$10",
-      "note": "Hosted by Katy Stars, every Sunday.",
-      "capacity": 18,
-      "signup": {
-        "url": "https://reclub.co/m/OP49SB",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/OP49SB",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-13",
-      "venueId": "src-katy-sports-complex",
-      "lat": 29.802666,
-      "lng": -95.762695,
-      "status": "scheduled"
-    },
-    {
       "id": "reclub-AMM0IK",
       "date": "2026-12-17",
       "start": "21:40",
@@ -1222,12 +1193,12 @@
       "region": "houston"
     },
     {
-      "id": "src-absolute-volleyball-academy-and-absolute-beach",
-      "name": "Absolute Volleyball Academy and Absolute Beach",
+      "id": "src-houston-stars",
+      "name": "Houston Stars",
       "city": "Houston",
-      "address": "380 Green Wing St, Webster, Tx",
-      "lat": 29.536505,
-      "lng": -95.1123,
+      "address": "6942 Cotton Drive, Houston, Tx",
+      "lat": 29.836397,
+      "lng": -95.49456,
       "region": "houston"
     },
     {
@@ -1246,6 +1217,15 @@
       "address": "808 Pease St, Houston, TX",
       "lat": 29.7521,
       "lng": -95.3703,
+      "region": "houston"
+    },
+    {
+      "id": "src-absolute-volleyball-academy-and-absolute-beach",
+      "name": "Absolute Volleyball Academy and Absolute Beach",
+      "city": "Houston",
+      "address": "380 Green Wing St, Webster, Tx",
+      "lat": 29.536505,
+      "lng": -95.1123,
       "region": "houston"
     },
     {
@@ -1309,15 +1289,6 @@
       "address": "6727 Cypresswood Drive, Spring, TX",
       "lat": 30.011,
       "lng": -95.5077,
-      "region": "houston"
-    },
-    {
-      "id": "src-houston-stars",
-      "name": "Houston Stars",
-      "city": "Houston",
-      "address": "6942 Cotton Drive, Houston, Tx",
-      "lat": 29.836397,
-      "lng": -95.49456,
       "region": "houston"
     },
     {
