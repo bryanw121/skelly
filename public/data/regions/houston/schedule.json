@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T22:20:13.494Z",
+  "generatedAt": "2026-12-14T02:20:27.488Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,8 +87,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-13T22:14:17.902Z",
-      "count": 28
+      "checkedAt": "2026-12-14T02:14:31.824Z",
+      "count": 29
     },
     {
       "id": "houston-city-active",
@@ -113,7 +113,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-13T22:14:24.128Z",
+      "checkedAt": "2026-12-14T02:14:33.608Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -235,6 +235,35 @@
       "venueId": "src-tellepsen-family-downtown-ymca",
       "lat": 29.7521,
       "lng": -95.3703,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-DICRM0",
+      "date": "2026-12-19",
+      "start": "20:00",
+      "end": "23:00",
+      "title": "AVA Open Gym - 8 courts",
+      "venue": "Absolute Volleyball Academy and Absolute Beach",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Houston Vball, every Saturday.",
+      "capacity": 145,
+      "signup": {
+        "url": "https://reclub.co/m/DICRM0",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/DICRM0",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-13",
+      "venueId": "src-absolute-volleyball-academy-and-absolute-beach",
+      "lat": 29.536505,
+      "lng": -95.1123,
       "status": "scheduled"
     },
     {
@@ -558,37 +587,6 @@
       "status": "scheduled"
     },
     {
-      "id": "reclub-BH8444",
-      "date": "2026-12-13",
-      "start": "14:00",
-      "end": "18:00",
-      "title": "THE Blastros HTX VBALL",
-      "venue": "Blastros",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": "$7",
-      "note": "Hosted by HTX Volleyball, every Sunday.",
-      "canceled": true,
-      "capacity": 32,
-      "signup": {
-        "url": "https://reclub.co/m/BH8444",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/BH8444",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-13",
-      "venueId": "src-blastros",
-      "lat": 29.836542,
-      "lng": -95.49406,
-      "status": "cancelled",
-      "previousStart": "2026-12-13 18:30"
-    },
-    {
       "id": "reclub-W8BJ6U",
       "date": "2026-12-18",
       "start": "21:00",
@@ -868,6 +866,35 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/AMM0IK",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-13",
+      "venueId": "src-katy-sports-complex",
+      "lat": 29.802666,
+      "lng": -95.762695,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-W1O7JH",
+      "date": "2026-12-20",
+      "start": "19:00",
+      "end": "21:30",
+      "title": "✨KATY STARS OPEN GYM✨",
+      "venue": "Katy Sports Complex",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Katy Stars, every Sunday.",
+      "capacity": 18,
+      "signup": {
+        "url": "https://reclub.co/m/W1O7JH",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/W1O7JH",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
@@ -1264,15 +1291,6 @@
       "address": "15555 Stuebner Airline Road, Houston, Tx",
       "lat": 30.002792,
       "lng": -95.51335,
-      "region": "houston"
-    },
-    {
-      "id": "src-blastros",
-      "name": "Blastros",
-      "city": "Houston",
-      "address": "6922 Cotton Drive, Houston, TX 77092, USA",
-      "lat": 29.836542,
-      "lng": -95.49406,
       "region": "houston"
     },
     {

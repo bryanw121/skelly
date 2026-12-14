@@ -1,6 +1,84 @@
 {
  "runs": [
   {
+   "job": "scrape",
+   "at": "2026-12-14T02:20:27.770Z",
+   "hosts": {
+    "app.getopencourt.com": {
+     "requests": 310,
+     "ok": 310,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 54409
+    },
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 287
+    },
+    "sweatpals.com": {
+     "requests": 4,
+     "ok": 4,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1998
+    },
+    "reclub.co": {
+     "requests": 60,
+     "ok": 60,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 85613
+    },
+    "volleyballaustin.leagueapps.com": {
+     "requests": 7,
+     "ok": 7,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1873
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1925
+    },
+    "www.meetup.com": {
+     "requests": 9,
+     "ok": 9,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2315
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 10,
+     "ok": 10,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2744
+    },
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 32
+    }
+   }
+  },
+  {
    "job": "geocode",
    "at": "2026-12-13T22:30:47.991Z",
    "hosts": {
@@ -2208,11 +2286,6 @@
      "ms": 166
     }
    }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-10T21:06:40.349Z",
-   "hosts": {}
   }
  ]
 }
