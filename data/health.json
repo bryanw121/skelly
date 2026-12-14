@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        264,
         256,
         253,
         257,
@@ -11,9 +10,10 @@
         258,
         248,
         253,
-        250
+        250,
+        282
       ],
-      "sessions": 250,
+      "sessions": 282,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -32,19 +32,19 @@
         120,
         120,
         120,
-        120,
         125,
         125,
         124,
         124,
         124,
-        124
+        124,
+        128
       ],
-      "sessions": 124,
+      "sessions": 128,
       "coverage": {
         "end": 1,
         "price": 1,
-        "level": 0.82,
+        "level": 0.8,
         "venue": 1,
         "city": 1,
         "surface": 1,
@@ -75,15 +75,15 @@
         17,
         17,
         17,
-        17,
         16,
         16,
         16,
         16,
         16,
-        16
+        16,
+        15
       ],
-      "sessions": 16,
+      "sessions": 15,
       "coverage": {
         "end": 1,
         "price": 0,
@@ -212,13 +212,13 @@
     },
     "reclub": {
       "counts": [
-        7,
         8,
         8,
         8,
         7,
         7,
         8,
+        7,
         7,
         7,
         7
@@ -639,7 +639,8 @@
         "updatedAt",
         "waitlistSettings",
         "waiverUrl"
-      ]
+      ],
+      "failStreak": 1
     },
     "volleyball-austin": {
       "counts": [
@@ -652,21 +653,10 @@
         1,
         1,
         1,
-        1
+        0
       ],
-      "sessions": 1,
-      "coverage": {
-        "end": 1,
-        "price": 1,
-        "level": 1,
-        "venue": 1,
-        "city": 1,
-        "surface": 1,
-        "type": 1,
-        "capacity": 0,
-        "spotsLeft": 0,
-        "signup": 1
-      }
+      "sessions": 0,
+      "coverage": {}
     },
     "austin-meetup": {
       "counts": [
@@ -716,15 +706,15 @@
         37,
         37,
         37,
-        37,
         38,
         38,
         38,
         38,
         38,
-        38
+        38,
+        41
       ],
-      "sessions": 38,
+      "sessions": 41,
       "coverage": {
         "end": 1,
         "price": 0,
@@ -783,15 +773,15 @@
         20,
         20,
         20,
-        20,
         22,
         22,
         22,
         22,
         22,
-        22
+        22,
+        23
       ],
-      "sessions": 22,
+      "sessions": 23,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -880,7 +870,7 @@
       "contentHash": "9c5b633e32c4c461"
     },
     "georgetown-pickleball": {
-      "failStreak": 805
+      "failStreak": 806
     },
     "dallas-reclub": {
       "counts": [
@@ -1000,10 +990,10 @@
     },
     "dallas-meetup": {
       "counts": [
+        12,
+        12,
+        12,
         11,
-        12,
-        12,
-        12,
         11,
         11,
         11,
@@ -1029,13 +1019,13 @@
       "counts": [
         28,
         28,
-        28,
         31,
         26,
         26,
         26,
         28,
         29,
+        28,
         28
       ],
       "sessions": 28,
@@ -1201,7 +1191,8 @@
         0
       ],
       "sessions": 0,
-      "coverage": {}
+      "coverage": {},
+      "failStreak": 1
     },
     "seattle-reclub": {
       "counts": [

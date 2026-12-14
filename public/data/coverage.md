@@ -4,7 +4,7 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 
 ## Austin, TX
 
-30 venues with sessions: 28 read directly or bookable, 2 second-hand only.
+29 venues with sessions: 27 read directly or bookable, 2 second-hand only.
 
 | Venue | City | Sport | Sessions | Seen via | Pin |
 |---|---|---|---|---|---|
@@ -22,7 +22,7 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 
 ## Houston, TX
 
-15 venues with sessions: 2 read directly or bookable, 13 second-hand only.
+14 venues with sessions: 2 read directly or bookable, 12 second-hand only.
 
 | Venue | City | Sport | Sessions | Seen via | Pin |
 |---|---|---|---|---|---|
@@ -37,7 +37,6 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 | Absolute Volleyball Academy and Absolute Beach | Houston | volleyball | 1 | houston-reclub | yes |
 | Emancipation Park | Houston | volleyball | 1 | houston-reclub | yes |
 | Skyline Volleyball Academy | Houston | volleyball | 1 | houston-reclub | yes |
-| Third Coast Volleyball Club | Houston | volleyball | 1 | houston-reclub | yes |
 | Wakefield Crowbar | Houston | volleyball | 1 | houston-reclub | yes |
 
 ## Seattle, WA
