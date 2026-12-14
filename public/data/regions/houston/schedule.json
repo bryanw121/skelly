@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T14:20:45.347Z",
+  "generatedAt": "2026-12-14T18:20:15.075Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,8 +87,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-14T14:14:58.020Z",
-      "count": 28
+      "checkedAt": "2026-12-14T18:14:29.953Z",
+      "count": 27
     },
     {
       "id": "houston-city-active",
@@ -100,7 +100,7 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/houston-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-12-13T18:15:05.297Z",
+      "checkedAt": "2026-12-14T18:14:48.995Z",
       "count": 2
     },
     {
@@ -112,11 +112,12 @@
       "adapter": "sweatpals",
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
-      "ok": false,
-      "checkedAt": "2026-12-14T14:15:01.397Z",
-      "failingSince": "2026-12-14T14:15:01.397Z",
-      "error": "https://sweatpals.com/host/HoustonSandVolleyball: host page has no event lists",
-      "kept": 0
+      "ok": true,
+      "checkedAt": "2026-12-14T18:14:51.388Z",
+      "count": 0,
+      "warnings": [
+        "no upcoming events matched on any host"
+      ]
     }
   ],
   "sessions": [
@@ -295,6 +296,35 @@
       "status": "scheduled"
     },
     {
+      "id": "reclub-PV1K5J",
+      "date": "2026-12-18",
+      "start": "20:00",
+      "end": "23:00",
+      "title": "Friday Intermediate Level + Up INDOOR Volleyball (2 Courts) ($10) @ Katy Sports (8 pm - 11 pm)",
+      "venue": "Katy Sports Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Cultural Diversity Volleyball Social.",
+      "capacity": 40,
+      "signup": {
+        "url": "https://reclub.co/m/PV1K5J",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/PV1K5J",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-14",
+      "venueId": "src-katy-sports-center",
+      "lat": 29.77552,
+      "lng": -95.754074,
+      "status": "scheduled"
+    },
+    {
       "id": "reclub-6SXRE6",
       "date": "2026-12-18",
       "start": "19:30",
@@ -325,40 +355,11 @@
       "status": "cancelled"
     },
     {
-      "id": "reclub-PV1K5J",
-      "date": "2026-12-18",
-      "start": "20:00",
-      "end": "23:00",
-      "title": "Friday Intermediate Level + Up INDOOR Volleyball (2 Courts) ($10) @ Katy Sports (8 pm - 11 pm)",
-      "venue": "Katy Sports Center",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": "$10",
-      "note": "Hosted by Cultural Diversity Volleyball Social.",
-      "capacity": 40,
-      "signup": {
-        "url": "https://reclub.co/m/PV1K5J",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/PV1K5J",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-14",
-      "venueId": "src-katy-sports-center",
-      "lat": 29.77552,
-      "lng": -95.754074,
-      "status": "scheduled"
-    },
-    {
       "id": "reclub-BVGE8S",
       "date": "2026-12-19",
       "start": "16:00",
-      "end": "18:00",
-      "title": "Saturday Intermediate Level + Up INDOOR Volleyball (2 Courts) ($10) @ The Zone(4 pm - 6 pm)",
+      "end": "19:00",
+      "title": "Saturday Intermediate Level + Up INDOOR Volleyball (2 Courts) ($10) @ The Zone(4 pm - 7 pm)",
       "venue": "The Zone",
       "city": "Houston",
       "surface": "indoor",
@@ -872,7 +873,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-13",
+      "verifiedAt": "2026-12-14",
       "venueId": "src-fonde-community-center",
       "lat": 29.76307,
       "lng": -95.3755,
@@ -905,7 +906,7 @@
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-13",
+      "verifiedAt": "2026-12-14",
       "venueId": "src-melrose-community-center",
       "lat": 29.87577,
       "lng": -95.36899,

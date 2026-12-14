@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        256,
         253,
         257,
         258,
@@ -11,9 +10,10 @@
         248,
         253,
         250,
-        282
+        282,
+        277
       ],
-      "sessions": 282,
+      "sessions": 277,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -31,16 +31,16 @@
       "counts": [
         120,
         120,
-        120,
         125,
         125,
         124,
         124,
         124,
         124,
-        128
+        128,
+        126
       ],
-      "sessions": 128,
+      "sessions": 126,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -74,13 +74,13 @@
       "counts": [
         17,
         17,
-        17,
         16,
         16,
         16,
         16,
         16,
         16,
+        15,
         15
       ],
       "sessions": 15,
@@ -186,16 +186,16 @@
       "counts": [
         2,
         2,
-        2,
         3,
         2,
         2,
         2,
         2,
         2,
-        3
+        3,
+        2
       ],
-      "sessions": 3,
+      "sessions": 2,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -214,10 +214,10 @@
       "counts": [
         8,
         8,
-        8,
         7,
         7,
         8,
+        7,
         7,
         7,
         7,
@@ -639,8 +639,7 @@
         "updatedAt",
         "waitlistSettings",
         "waiverUrl"
-      ],
-      "failStreak": 1
+      ]
     },
     "volleyball-austin": {
       "counts": [
@@ -705,13 +704,13 @@
       "counts": [
         37,
         37,
-        37,
         38,
         38,
         38,
         38,
         38,
         38,
+        41,
         41
       ],
       "sessions": 41,
@@ -772,13 +771,13 @@
       "counts": [
         20,
         20,
-        20,
         22,
         22,
         22,
         22,
         22,
         22,
+        23,
         23
       ],
       "sessions": 23,
@@ -843,7 +842,7 @@
     },
     "austin-city-pickleball": {
       "counts": [
-        16,
+        18,
         18,
         18,
         18,
@@ -870,7 +869,7 @@
       "contentHash": "9c5b633e32c4c461"
     },
     "georgetown-pickleball": {
-      "failStreak": 806
+      "failStreak": 807
     },
     "dallas-reclub": {
       "counts": [
@@ -966,7 +965,7 @@
         0,
         0,
         0,
-        0,
+        1,
         1,
         1,
         1,
@@ -1018,7 +1017,6 @@
     "houston-reclub": {
       "counts": [
         28,
-        28,
         31,
         26,
         26,
@@ -1026,12 +1024,13 @@
         28,
         29,
         28,
-        28
+        28,
+        27
       ],
-      "sessions": 28,
+      "sessions": 27,
       "coverage": {
         "end": 1,
-        "price": 0.68,
+        "price": 0.67,
         "level": 1,
         "venue": 1,
         "city": 1,
@@ -1155,7 +1154,7 @@
         0,
         0,
         0,
-        0,
+        2,
         2,
         2,
         2,
@@ -1191,8 +1190,7 @@
         0
       ],
       "sessions": 0,
-      "coverage": {},
-      "failStreak": 1
+      "coverage": {}
     },
     "seattle-reclub": {
       "counts": [
@@ -1259,7 +1257,7 @@
     "manual:beecave-on-ice-sun:stale:2026-10-26",
     "manual:beecave-on-ice-tue:changed:2026-11-24",
     "manual:beecave-on-ice-tue:stale:2026-10-26",
-    "manual:four-seasons-ice-rodeo:changed:2026-12-10",
+    "manual:four-seasons-ice-rodeo:changed:2026-12-14",
     "seattle-reclub:warning:No upcoming Reclub meets on any club page"
   ]
 }
