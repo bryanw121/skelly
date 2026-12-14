@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        253,
         257,
         258,
         258,
@@ -11,9 +10,10 @@
         253,
         250,
         282,
-        277
+        277,
+        264
       ],
-      "sessions": 277,
+      "sessions": 264,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -30,7 +30,6 @@
     "austin-picklehaus": {
       "counts": [
         120,
-        120,
         125,
         125,
         124,
@@ -38,6 +37,7 @@
         124,
         124,
         128,
+        126,
         126
       ],
       "sessions": 126,
@@ -73,7 +73,6 @@
     "volleyworld": {
       "counts": [
         17,
-        17,
         16,
         16,
         16,
@@ -81,9 +80,10 @@
         16,
         16,
         15,
-        15
+        15,
+        16
       ],
-      "sessions": 15,
+      "sessions": 16,
       "coverage": {
         "end": 1,
         "price": 0,
@@ -213,10 +213,10 @@
     "reclub": {
       "counts": [
         8,
-        8,
         7,
         7,
         8,
+        7,
         7,
         7,
         7,
@@ -651,7 +651,7 @@
         1,
         1,
         1,
-        1,
+        0,
         0
       ],
       "sessions": 0,
@@ -703,13 +703,13 @@
     "chaparral-ice": {
       "counts": [
         37,
-        37,
         38,
         38,
         38,
         38,
         38,
         38,
+        41,
         41,
         41
       ],
@@ -770,13 +770,13 @@
     "ice-and-field": {
       "counts": [
         20,
-        20,
         22,
         22,
         22,
         22,
         22,
         22,
+        23,
         23,
         23
       ],
@@ -869,7 +869,7 @@
       "contentHash": "9c5b633e32c4c461"
     },
     "georgetown-pickleball": {
-      "failStreak": 807
+      "failStreak": 808
     },
     "dallas-reclub": {
       "counts": [
@@ -991,7 +991,7 @@
       "counts": [
         12,
         12,
-        12,
+        11,
         11,
         11,
         11,
@@ -1016,7 +1016,6 @@
     },
     "houston-reclub": {
       "counts": [
-        28,
         31,
         26,
         26,
@@ -1025,6 +1024,7 @@
         29,
         28,
         28,
+        27,
         27
       ],
       "sessions": 27,
@@ -1058,6 +1058,8 @@
         "feeCurrency",
         "feeType",
         "flags",
+        "flags.GROUP_PROMOTED",
+        "flags.PROXIMITY_PROMOTED",
         "gender",
         "groupReference",
         "groups[]",
@@ -1070,6 +1072,14 @@
         "isPast",
         "keywordSearch",
         "matchConfig",
+        "matchConfig.limitRounds",
+        "matchConfig.participantIds[]",
+        "matchConfig.prioritizeLeastMatches",
+        "matchConfig.rankingCriteria",
+        "matchConfig.scheme",
+        "matchConfig.sublocations[]",
+        "matchConfig.teamIds[]",
+        "matchConfig.totalSetPoints",
         "maxSportLevelValue",
         "minSportLevelId",
         "minSportLevelValue",

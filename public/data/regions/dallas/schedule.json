@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T18:20:15.075Z",
+  "generatedAt": "2026-12-14T22:20:08.302Z",
   "region": {
     "id": "dallas",
     "name": "Dallas–Fort Worth, TX",
@@ -27,7 +27,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-14T18:14:19.852Z",
+      "checkedAt": "2026-12-14T22:14:42.149Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -112,7 +112,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-14T14:14:53.846Z",
+      "checkedAt": "2026-12-14T22:14:44.749Z",
       "count": 11,
       "warnings": [
         "venue \"Intentional Sports\" isn't in its region's venues.json"
@@ -1216,6 +1216,15 @@
       "region": "dallas"
     },
     {
+      "id": "src-usspt",
+      "name": "USSPT",
+      "city": "Lewisville",
+      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
+      "lat": 33.06454,
+      "lng": -97.005745,
+      "region": "dallas"
+    },
+    {
       "id": "src-greenbriar-community-center",
       "name": "Greenbriar Community Center",
       "city": "Fort Worth",
@@ -1240,15 +1249,6 @@
       "address": "5565 Truman Drive, Fort Worth, TX, 76112",
       "lat": 32.72472,
       "lng": -97.23534,
-      "region": "dallas"
-    },
-    {
-      "id": "src-usspt",
-      "name": "USSPT",
-      "city": "Lewisville",
-      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
-      "lat": 33.06454,
-      "lng": -97.005745,
       "region": "dallas"
     }
   ]

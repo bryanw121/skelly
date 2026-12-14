@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-14T18:20:17.913Z",
+  "generatedAt": "2026-12-14T22:20:14.467Z",
   "events": [
     {
       "id": "evt-4617dce3396c3beb",
@@ -504,7 +504,9 @@
       "lng": -122.18062,
       "located": "source",
       "sourceId": "allevents-seattle",
-      "firstSeen": "2026-12-05"
+      "firstSeen": "2026-12-05",
+      "missedReads": 1,
+      "unconfirmedSince": "2026-12-14"
     },
     {
       "id": "evt-74f50c9af8a80745",
@@ -1353,7 +1355,7 @@
       "startTime": "11:00",
       "endTime": "17:00",
       "sourceId": "allevents-dallas",
-      "description": "Posted by Cherrywood Cheer on Instagram. See the post for details.",
+      "description": "Posted by Flipstone Vintage and Thrift on Instagram. See the post for details.",
       "firstSeen": "2026-12-14",
       "endDate": "2027-01-02",
       "dates": [
@@ -1551,6 +1553,34 @@
       "located": "source",
       "sourceId": "allevents-seattle",
       "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "evt-e008613f58ca17d4",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "STITCH & SIP HOLIDAY MARKET",
+      "venue": "Amenity Center Complex: 368 Stephen F. Austin Blvd",
+      "city": "Dallas",
+      "startDate": "2026-12-05",
+      "startTime": "16:00",
+      "endTime": "19:00",
+      "sourceUrl": "https://www.instagram.com/p/Dgk5U9WH5ES/",
+      "source": "Instagram @movemountainsmarket",
+      "account": "movemountainsmarket",
+      "description": "Posted by Move Mountains Artisan Market on Instagram. See the post for details.",
+      "region": "dallas",
+      "sourceId": "instagram",
+      "lat": 32.7497,
+      "lng": -96.83314,
+      "located": "source",
+      "firstSeen": "2026-12-14",
+      "endDate": "2027-01-02",
+      "dates": [
+        "2026-12-05",
+        "2027-01-02"
+      ],
+      "avatar": "avatars/movemountainsmarket.jpg"
     },
     {
       "id": "evt-508cc5f815ca31c8",
@@ -1814,29 +1844,9 @@
       "lng": -96.83457,
       "located": "source",
       "sourceId": "allevents-dallas",
-      "firstSeen": "2026-12-13"
-    },
-    {
-      "id": "evt-4b82bda6a330ea25",
-      "category": "seasonal",
-      "kind": "seasonal",
-      "tags": [],
-      "title": "Dallas Symphony Orchestra: Christmas Pops",
-      "venue": "Meyerson Symphony Center, 2301 Flora St. Ste. 100",
-      "city": "Dallas",
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-14",
-      "startTime": "19:30",
-      "endTime": "16:00",
-      "sourceUrl": "https://allevents.in/dallas/dallas-symphony-orchestra-christmas-pops/2300028754767402",
-      "source": "AllEvents",
-      "region": "dallas",
-      "lat": 32.77666,
-      "lng": -96.79699,
-      "located": "source",
-      "sourceId": "allevents-dallas",
-      "description": "📍 Venue: Morton Meyerson Symphony Center 🏠 Address: 2301 Flora Street, Dallas, TX 75201 🌆 City: Dallas 📍 Location: 32.7767, -96.797✨ Experience the magic of Christmas Pops -…",
-      "firstSeen": "2026-12-06"
+      "firstSeen": "2026-12-13",
+      "missedReads": 1,
+      "unconfirmedSince": "2026-12-14"
     },
     {
       "id": "evt-feb076df5fd07c19",
@@ -2106,7 +2116,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-14",
-      "missedReads": 1,
+      "missedReads": 2,
       "unconfirmedSince": "2026-12-14"
     },
     {
@@ -2166,6 +2176,27 @@
       "located": "source",
       "sourceId": "visit-dfw",
       "firstSeen": "2026-12-14"
+    },
+    {
+      "id": "evt-783b5f754ca236e5",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Christmas Pops",
+      "venue": "Morton Meyerson Symphony Center, 2301 Flora Street, Dallas, TX 75201, US",
+      "city": "Dallas",
+      "startDate": "2026-12-14",
+      "startTime": "14:00",
+      "endTime": "22:00",
+      "sourceUrl": "https://allevents.in/dallas/christmas-pops-dallas/3200030003191612",
+      "source": "AllEvents",
+      "description": "📍 Venue: Morton Meyerson Symphony Center 🏠 Address: 2301 Flora Street, Dallas, TX 75201 🌆 City: Dallas 📍 Location: 32.7767, -96.797✨ Experience the magic of Christmas Pops -…",
+      "region": "dallas",
+      "lat": 32.7767,
+      "lng": -96.797,
+      "located": "source",
+      "sourceId": "allevents-dallas",
+      "firstSeen": "2026-12-06"
     },
     {
       "id": "evt-a31a8c28a2f8266b",
@@ -3393,8 +3424,6 @@
       "located": "source",
       "startTime": "10:00",
       "sourceId": "allevents-dallas",
-      "price": "Free",
-      "description": "The Ugly Christmas Sweater Shop is back with hundreds of vintage sweaters—the ugliest, coziest holiday threads around! About this Event It’s baaaaaaaaaaack!",
       "firstSeen": "2026-12-06"
     },
     {
@@ -4449,7 +4478,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-14",
-      "missedReads": 1,
+      "missedReads": 2,
       "unconfirmedSince": "2026-12-14"
     },
     {
@@ -4637,7 +4666,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-12",
-      "missedReads": 1,
+      "missedReads": 2,
       "unconfirmedSince": "2026-12-14"
     },
     {
@@ -4762,7 +4791,7 @@
       "startTime": "10:00",
       "sourceId": "allevents-seattle",
       "firstSeen": "2026-12-04",
-      "missedReads": 2,
+      "missedReads": 3,
       "unconfirmedSince": "2026-12-14"
     },
     {
@@ -4971,7 +5000,7 @@
       "firstSeen": "2026-12-13"
     },
     {
-      "id": "evt-270f6e13f6eaf0c1",
+      "id": "evt-f261ad3a0730cdba",
       "category": "seasonal",
       "kind": "seasonal",
       "tags": [],
@@ -4981,17 +5010,17 @@
       "startDate": "2026-12-18",
       "startTime": "18:30",
       "endTime": "19:30",
-      "sourceUrl": "https://www.instagram.com/p/DgwF0Y0oCXP/",
+      "sourceUrl": "https://www.instagram.com/p/Dg8N3YhKP85/",
       "source": "Instagram @spacecity.market",
       "account": "spacecity.market",
       "description": "Posted by Space City Market ✨ on Instagram. See the post for details.",
       "region": "houston",
       "sourceId": "instagram",
-      "firstSeen": "2026-12-12",
-      "avatar": "avatars/spacecity.market.jpg",
       "lat": 29.75682,
       "lng": -95.3419,
-      "located": "address"
+      "located": "address",
+      "firstSeen": "2026-12-12",
+      "avatar": "avatars/spacecity.market.jpg"
     },
     {
       "id": "evt-0a5c8ffbeb0ac895",
@@ -6154,7 +6183,7 @@
       "located": "source",
       "sourceId": "allevents-austin",
       "firstSeen": "2026-12-14",
-      "missedReads": 1,
+      "missedReads": 2,
       "unconfirmedSince": "2026-12-14"
     },
     {
@@ -6242,24 +6271,24 @@
     },
     {
       "id": "evt-f81f5efa3a7c0386",
-      "category": "seasonal",
-      "kind": "seasonal",
+      "category": "popup",
+      "kind": "popup",
       "tags": [],
       "title": "DALLAS LAND THEME MARKET",
-      "venue": "Harwood Park, 408 S Harwood St",
+      "venue": "Main Street Garden Park, 1902 Main St",
       "city": "Dallas",
       "startDate": "2026-12-19",
-      "startTime": "12:00",
-      "endTime": "17:00",
-      "price": "$0–$20",
       "sourceUrl": "https://allevents.in/dallas/dallas-land-theme-market-tickets/80003542973690",
       "source": "AllEvents",
-      "description": "🎀✨ A little holiday magic is coming to Dallas! Join us for the Dallas Land Holiday Market filled with festive fun and holiday shopping!",
       "region": "dallas",
-      "lat": 32.77993,
-      "lng": -96.79222,
+      "lat": 32.78117,
+      "lng": -96.79485,
       "located": "source",
+      "startTime": "12:00",
+      "endTime": "17:00",
       "sourceId": "allevents-dallas",
+      "price": "Free",
+      "description": "The Ugly Christmas Sweater Shop is back with hundreds of vintage sweaters—the ugliest, coziest holiday threads around! About this Event It’s baaaaaaaaaaack!",
       "firstSeen": "2026-12-13"
     },
     {
@@ -6637,7 +6666,10 @@
       "region": "dallas",
       "sourceId": "instagram",
       "firstSeen": "2026-12-11",
-      "avatar": "avatars/themeltingpotmarket.jpg"
+      "avatar": "avatars/themeltingpotmarket.jpg",
+      "lat": 33.00833,
+      "lng": -96.70523,
+      "located": "address"
     },
     {
       "id": "evt-121b6c27664fa3b3",
@@ -6657,7 +6689,10 @@
       "region": "dallas",
       "sourceId": "instagram",
       "firstSeen": "2026-12-01",
-      "avatar": "avatars/themeltingpotmarket.jpg"
+      "avatar": "avatars/themeltingpotmarket.jpg",
+      "lat": 33.00833,
+      "lng": -96.70523,
+      "located": "address"
     },
     {
       "id": "evt-c4eff05a53a8d931",
@@ -7230,6 +7265,29 @@
       "firstSeen": "2026-12-05"
     },
     {
+      "id": "evt-4e5fd9720f0a644e",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "HOUSTON, WE HAVE A NEW DATE",
+      "venue": "saintarnoldbrewing 2000 Lyons Ave, Houston, TX",
+      "city": "Houston",
+      "startDate": "2026-12-19",
+      "startTime": "11:00",
+      "endTime": "15:00",
+      "sourceUrl": "https://www.instagram.com/p/Dg7_OuZKPLK/",
+      "source": "Instagram @spacecity.market",
+      "account": "spacecity.market",
+      "description": "Posted by Space City Market ✨ on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-14",
+      "avatar": "avatars/spacecity.market.jpg",
+      "lat": 29.77109,
+      "lng": -95.34841,
+      "located": "manual"
+    },
+    {
       "id": "evt-0d8bdecb040ed51d",
       "category": "seasonal",
       "kind": "seasonal",
@@ -7435,6 +7493,26 @@
       "startTime": "10:00",
       "sourceId": "allevents-seattle",
       "firstSeen": "2026-12-04"
+    },
+    {
+      "id": "evt-0496985c82d29711",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Last Flea by Night of the season",
+      "venue": "Discovery Green. Flea",
+      "city": "Houston",
+      "startDate": "2026-12-19",
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "sourceUrl": "https://www.instagram.com/p/Dg8erGcFzZU/",
+      "source": "Instagram @discoverygreen",
+      "account": "discoverygreen",
+      "description": "Posted by Discovery Green® on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-14",
+      "avatar": "avatars/discoverygreen.jpg"
     },
     {
       "id": "evt-23e4b6ba0fb4d18b",
@@ -8054,6 +8132,29 @@
       "firstSeen": "2026-12-06"
     },
     {
+      "id": "evt-60b51374323ae3ac",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "RESCHEDULED DUE TO WEATHER",
+      "venue": "saintarnoldbrewing 2000 Lyons Ave, Houston, TX",
+      "city": "Houston",
+      "startDate": "2026-12-19",
+      "startTime": "11:00",
+      "endTime": "15:00",
+      "sourceUrl": "https://www.instagram.com/p/Dg3tQg4qc_H/",
+      "source": "Instagram @spacecity.market",
+      "account": "spacecity.market",
+      "description": "Posted by Space City Market ✨ on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-14",
+      "avatar": "avatars/spacecity.market.jpg",
+      "lat": 29.77109,
+      "lng": -95.34841,
+      "located": "manual"
+    },
+    {
       "id": "evt-e5b62384069a8adb",
       "category": "seasonal",
       "kind": "seasonal",
@@ -8422,6 +8523,29 @@
       "firstSeen": "2026-12-09"
     },
     {
+      "id": "evt-791dbf92248014b6",
+      "category": "seasonal",
+      "kind": "seasonal",
+      "tags": [],
+      "title": "Sorry, Bella",
+      "venue": "saintarnoldbrewing 2000 Lyons Ave, Houston, TX",
+      "city": "Houston",
+      "startDate": "2026-12-19",
+      "startTime": "11:00",
+      "endTime": "15:00",
+      "sourceUrl": "https://www.instagram.com/p/Dg8KzJIKgiG/",
+      "source": "Instagram @spacecity.market",
+      "account": "spacecity.market",
+      "description": "Posted by Space City Market ✨ on Instagram. See the post for details.",
+      "region": "houston",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-14",
+      "avatar": "avatars/spacecity.market.jpg",
+      "lat": 29.77109,
+      "lng": -95.34841,
+      "located": "manual"
+    },
+    {
       "id": "evt-097214c812f9420f",
       "category": "seasonal",
       "kind": "seasonal",
@@ -8441,26 +8565,6 @@
       "located": "source",
       "sourceId": "allevents-seattle",
       "firstSeen": "2026-12-14"
-    },
-    {
-      "id": "evt-e008613f58ca17d4",
-      "category": "seasonal",
-      "kind": "seasonal",
-      "tags": [],
-      "title": "STITCH & SIP HOLIDAY MARKET",
-      "venue": "Amenity Center Complex: 368 Stephen F. Austin Blvd",
-      "city": "Austin",
-      "startDate": "2026-12-19",
-      "startTime": "16:00",
-      "endTime": "19:00",
-      "sourceUrl": "https://www.instagram.com/p/Dgk5U9WH5ES/",
-      "source": "Instagram @movemountainsmarket",
-      "account": "movemountainsmarket",
-      "description": "Posted by Move Mountains Artisan Market on Instagram. See the post for details.",
-      "region": "austin",
-      "sourceId": "instagram",
-      "firstSeen": "2026-12-05",
-      "avatar": "avatars/movemountainsmarket.jpg"
     },
     {
       "id": "mkt-19e37991f07183eb",
@@ -8582,11 +8686,11 @@
       "description": "Posted by The Boho Market ® on Instagram. See the post for details.",
       "region": "houston",
       "sourceId": "instagram",
-      "firstSeen": "2026-12-14",
-      "avatar": "avatars/thebohomarket.jpg",
       "lat": 30.14377,
       "lng": -95.55033,
-      "located": "address"
+      "located": "address",
+      "firstSeen": "2026-12-14",
+      "avatar": "avatars/thebohomarket.jpg"
     },
     {
       "id": "evt-c5e928b0007410db",
@@ -8708,7 +8812,9 @@
       "startTime": "14:00",
       "endTime": "19:00",
       "sourceId": "allevents-austin",
-      "firstSeen": "2026-12-14"
+      "firstSeen": "2026-12-14",
+      "missedReads": 1,
+      "unconfirmedSince": "2026-12-14"
     },
     {
       "id": "mkt-4c921e186dcd4385",
@@ -9799,7 +9905,9 @@
       "startTime": "11:00",
       "endTime": "17:00",
       "sourceId": "allevents-fort-worth",
-      "firstSeen": "2026-12-12"
+      "firstSeen": "2026-12-12",
+      "missedReads": 1,
+      "unconfirmedSince": "2026-12-14"
     },
     {
       "id": "evt-61b3b15459f4babb",
@@ -11196,7 +11304,7 @@
       "located": "source",
       "sourceId": "allevents-seattle",
       "firstSeen": "2026-12-14",
-      "missedReads": 1,
+      "missedReads": 2,
       "unconfirmedSince": "2026-12-14"
     },
     {
@@ -11283,7 +11391,7 @@
       "located": "source",
       "sourceId": "allevents-seattle",
       "firstSeen": "2026-12-14",
-      "missedReads": 1,
+      "missedReads": 2,
       "unconfirmedSince": "2026-12-14"
     },
     {
@@ -11456,7 +11564,7 @@
       "located": "source",
       "sourceId": "allevents-north-dallas",
       "firstSeen": "2026-12-13",
-      "missedReads": 1,
+      "missedReads": 2,
       "unconfirmedSince": "2026-12-14"
     },
     {
@@ -11904,7 +12012,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-09",
-      "missedReads": 1,
+      "missedReads": 2,
       "unconfirmedSince": "2026-12-14"
     },
     {
@@ -12037,7 +12145,7 @@
       "located": "source",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-10",
-      "missedReads": 1,
+      "missedReads": 2,
       "unconfirmedSince": "2026-12-14"
     },
     {
@@ -12160,7 +12268,7 @@
       "price": "$14.82–$43.75",
       "sourceUrl": "https://allevents.in/houston/9am-in-houston-the-christmas-hangover/100002006068426666",
       "source": "AllEvents",
-      "description": "The Ultimate Morning Party Experience About this Event https://cdn-az.allevents.in/events10/banners/e36f8220-f274-11f1-9571-170395c86791-rimg-w740-h740-dc080808-gmir.jpg 9AM IN…",
+      "description": "The Ultimate Morning Party Experience About this Event https://cdn-az.allevents.in/events10/banners/63028000-f801-11f1-94c2-1735034e98cf-rimg-w740-h740-dc080808-gmir.jpg 9AM IN…",
       "region": "houston",
       "lat": 29.7284,
       "lng": -95.37713,
@@ -12359,7 +12467,7 @@
       "endTime": "15:00",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-13",
-      "missedReads": 2,
+      "missedReads": 3,
       "unconfirmedSince": "2026-12-14"
     },
     {
@@ -13225,6 +13333,25 @@
       "avatar": "avatars/discoverygreen.jpg"
     },
     {
+      "id": "evt-41e80e7608512568",
+      "category": "popup",
+      "kind": "popup",
+      "tags": [],
+      "title": "Find us at Free Week Catch us on Red River from January 7–9 for three days of fr",
+      "venue": "Free Week",
+      "city": "Austin",
+      "startDate": "2027-01-07",
+      "endDate": "2027-01-09",
+      "sourceUrl": "https://www.instagram.com/p/Dg8PMbNEvlJ/",
+      "source": "Instagram @waterloorecords",
+      "account": "waterloorecords",
+      "description": "Posted by Waterloo Records on Instagram. See the post for details.",
+      "region": "austin",
+      "sourceId": "instagram",
+      "firstSeen": "2026-12-14",
+      "avatar": "avatars/waterloorecords.jpg"
+    },
+    {
       "id": "evt-eefbe41d93ee74e0",
       "category": "popup",
       "kind": "popup",
@@ -13499,7 +13626,7 @@
       "endTime": "20:30",
       "sourceId": "allevents-houston",
       "firstSeen": "2026-12-13",
-      "missedReads": 2,
+      "missedReads": 3,
       "unconfirmedSince": "2026-12-14"
     },
     {
@@ -14652,92 +14779,97 @@
       "firstSeen": "2026-12-13"
     }
   ],
-  "listingsAt": "2026-12-14T18:20:17.913Z",
+  "listingsAt": "2026-12-14T22:20:14.467Z",
   "sources": [
     {
       "id": "allevents-austin",
       "ok": true,
-      "count": 100,
+      "count": 99,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-14T18:20:17.913Z"
+      "lastNonEmptyAt": "2026-12-14T22:20:14.467Z"
     },
     {
       "id": "visit-austin",
       "ok": true,
       "count": 3,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-14T18:20:17.913Z"
+      "lastNonEmptyAt": "2026-12-14T22:20:14.467Z"
     },
     {
       "id": "added-allevents-in-austin",
       "ok": true,
       "count": 2,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-14T18:20:17.913Z"
+      "lastNonEmptyAt": "2026-12-14T22:20:14.467Z"
     },
     {
       "id": "allevents-dallas",
       "ok": true,
-      "count": 131,
+      "count": 129,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-14T18:20:17.913Z"
+      "lastNonEmptyAt": "2026-12-14T22:20:14.467Z"
     },
     {
       "id": "allevents-north-dallas",
       "ok": true,
-      "count": 121,
+      "count": 119,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-14T18:20:17.913Z"
+      "lastNonEmptyAt": "2026-12-14T22:20:14.467Z"
     },
     {
       "id": "allevents-fort-worth",
       "ok": true,
-      "count": 125,
+      "count": 122,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-14T18:20:17.913Z"
+      "lastNonEmptyAt": "2026-12-14T22:20:14.467Z"
     },
     {
       "id": "visit-dfw",
       "ok": true,
       "count": 13,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-14T18:20:17.913Z"
+      "lastNonEmptyAt": "2026-12-14T22:20:14.467Z"
     },
     {
       "id": "allevents-houston",
       "ok": true,
       "count": 117,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-14T18:20:17.913Z"
+      "lastNonEmptyAt": "2026-12-14T22:20:14.467Z"
     },
     {
       "id": "allevents-seattle",
       "ok": true,
-      "count": 93,
+      "count": 92,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-14T18:20:17.913Z"
+      "lastNonEmptyAt": "2026-12-14T22:20:14.467Z"
     },
     {
       "id": "added-morimatchabar-com-austin",
       "ok": true,
       "count": 23,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-14T18:20:17.913Z"
+      "lastNonEmptyAt": "2026-12-14T22:20:14.467Z"
     },
     {
       "id": "weekly-markets",
       "ok": true,
       "count": 14,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-14T18:20:17.913Z"
+      "lastNonEmptyAt": "2026-12-14T22:20:14.467Z"
     },
     {
       "id": "instagram",
       "ok": true,
-      "count": 49,
+      "count": 63,
       "emptyRuns": 0,
-      "lastNonEmptyAt": "2026-12-14T18:20:17.913Z",
+      "lastNonEmptyAt": "2026-12-14T22:20:14.467Z",
       "skipped": [
+        "littledannys_tacoparty",
+        "littledreamydelights",
+        "littlehousemarket",
+        "loveenchantedbakery",
+        "bread.boxbakery",
         "chipssourdough",
         "matcha.moutth",
         "porlamananamarketshtx",
