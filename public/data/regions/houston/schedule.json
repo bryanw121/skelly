@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T02:20:28.867Z",
+  "generatedAt": "2026-12-15T05:06:12.992Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,8 +87,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-15T02:14:20.311Z",
-      "count": 33
+      "checkedAt": "2026-12-15T05:00:20.608Z",
+      "count": 30
     },
     {
       "id": "houston-city-active",
@@ -113,7 +113,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-15T02:14:25.234Z",
+      "checkedAt": "2026-12-15T05:00:22.330Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -177,35 +177,6 @@
       "venueId": "src-houston-stars",
       "lat": 29.836397,
       "lng": -95.49456,
-      "status": "scheduled"
-    },
-    {
-      "id": "reclub-6FHZIF",
-      "date": "2026-12-14",
-      "start": "21:00",
-      "end": "23:00",
-      "title": "Skyline Academy Open Gym",
-      "venue": "Skyline Volleyball Academy",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": "$10",
-      "note": "Hosted by Houston Vball, every Monday.",
-      "capacity": 10,
-      "signup": {
-        "url": "https://reclub.co/m/6FHZIF",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/6FHZIF",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-14",
-      "venueId": "src-skyline-volleyball-academy",
-      "lat": 29.82756,
-      "lng": -95.77629,
       "status": "scheduled"
     },
     {
@@ -325,32 +296,32 @@
       "status": "scheduled"
     },
     {
-      "id": "reclub-2QEDOS",
-      "date": "2026-12-14",
-      "start": "19:00",
-      "end": "22:00",
-      "title": "50 pm)",
-      "venue": "Katy Sports Center",
+      "id": "reclub-4C0KWD",
+      "date": "2026-12-21",
+      "start": "21:00",
+      "end": "23:00",
+      "title": "Skyline Academy Open Gym",
+      "venue": "Skyline Volleyball Academy",
       "city": "Houston",
       "surface": "indoor",
       "type": "Open play",
       "level": "All levels",
       "price": "$10",
-      "note": "Hosted by Cultural Diversity Volleyball Social.",
-      "capacity": 40,
+      "note": "Hosted by Houston Vball, every Monday.",
+      "capacity": 10,
       "signup": {
-        "url": "https://reclub.co/m/2QEDOS",
+        "url": "https://reclub.co/m/4C0KWD",
         "label": "Sign up on Reclub"
       },
-      "source": "https://reclub.co/m/2QEDOS",
+      "source": "https://reclub.co/m/4C0KWD",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-14",
-      "venueId": "src-katy-sports-center",
-      "lat": 29.77552,
-      "lng": -95.754074,
+      "venueId": "src-skyline-volleyball-academy",
+      "lat": 29.82756,
+      "lng": -95.77629,
       "status": "scheduled"
     },
     {
@@ -558,36 +529,6 @@
       "status": "scheduled"
     },
     {
-      "id": "reclub-A5ULF0",
-      "date": "2026-12-14",
-      "start": "18:55",
-      "end": "21:55",
-      "title": "Sand Volleyball 🏐 @Champions",
-      "venue": "Champion Forest Baptist Church - Champions Campus",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": null,
-      "note": "Hosted by HTX - Social, every Monday.",
-      "capacity": 20,
-      "signup": {
-        "url": "https://reclub.co/m/A5ULF0",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/A5ULF0",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-14",
-      "venueId": "src-champion-forest-baptist-church-champions-campus",
-      "lat": 30.002792,
-      "lng": -95.51335,
-      "status": "rescheduled",
-      "previousStart": "2026-12-14 18:45"
-    },
-    {
       "id": "reclub-ME9CED",
       "date": "2026-12-15",
       "start": "18:45",
@@ -730,35 +671,6 @@
       "venueId": "src-t4-court-rentals",
       "lat": 29.7893,
       "lng": -95.7427,
-      "status": "scheduled"
-    },
-    {
-      "id": "reclub-FF80CH",
-      "date": "2026-12-14",
-      "start": "19:30",
-      "end": "22:00",
-      "title": "Volleyball Pickup with Kimberly",
-      "venue": "Collins Park",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": null,
-      "note": "Hosted by The Volleyball Hangout, every Monday.",
-      "capacity": 30,
-      "signup": {
-        "url": "https://reclub.co/m/FF80CH",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/FF80CH",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-14",
-      "venueId": "src-collins-park",
-      "lat": 30.011,
-      "lng": -95.5077,
       "status": "scheduled"
     },
     {
@@ -1348,15 +1260,6 @@
       "region": "houston"
     },
     {
-      "id": "src-skyline-volleyball-academy",
-      "name": "Skyline Volleyball Academy",
-      "city": "Houston",
-      "address": "23363 Clay Road, Katy, Tx",
-      "lat": 29.82756,
-      "lng": -95.77629,
-      "region": "houston"
-    },
-    {
       "id": "src-tellepsen-family-downtown-ymca",
       "name": "Tellepsen Family Downtown YMCA",
       "city": "Houston",
@@ -1372,6 +1275,15 @@
       "address": "380 Green Wing St, Webster, Tx",
       "lat": 29.536505,
       "lng": -95.1123,
+      "region": "houston"
+    },
+    {
+      "id": "src-skyline-volleyball-academy",
+      "name": "Skyline Volleyball Academy",
+      "city": "Houston",
+      "address": "23363 Clay Road, Katy, Tx",
+      "lat": 29.82756,
+      "lng": -95.77629,
       "region": "houston"
     },
     {
