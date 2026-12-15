@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T22:20:08.302Z",
+  "generatedAt": "2026-12-15T02:20:28.867Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,8 +87,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-14T22:14:48.793Z",
-      "count": 27
+      "checkedAt": "2026-12-15T02:14:20.311Z",
+      "count": 33
     },
     {
       "id": "houston-city-active",
@@ -113,7 +113,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": true,
-      "checkedAt": "2026-12-14T22:14:50.542Z",
+      "checkedAt": "2026-12-15T02:14:25.234Z",
       "count": 0,
       "warnings": [
         "no upcoming events matched on any host"
@@ -140,6 +140,35 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/75LFCP",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-14",
+      "venueId": "src-houston-stars",
+      "lat": 29.836397,
+      "lng": -95.49456,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-U0P4PD",
+      "date": "2026-12-15",
+      "start": "20:00",
+      "end": "22:30",
+      "title": "00PM / $7)",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$7",
+      "note": "Hosted by Houston Stars (Adults), every Tuesday.",
+      "capacity": 48,
+      "signup": {
+        "url": "https://reclub.co/m/U0P4PD",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/U0P4PD",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
@@ -256,6 +285,35 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/DICRM0",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-14",
+      "venueId": "src-absolute-volleyball-academy-and-absolute-beach",
+      "lat": 29.536505,
+      "lng": -95.1123,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-BWIBIW",
+      "date": "2026-12-20",
+      "start": "20:00",
+      "end": "22:00",
+      "title": "AVA Open Gym - 8 courts",
+      "venue": "Absolute Volleyball Academy and Absolute Beach",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Houston Vball, every Sunday.",
+      "capacity": 145,
+      "signup": {
+        "url": "https://reclub.co/m/BWIBIW",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/BWIBIW",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
@@ -502,8 +560,8 @@
     {
       "id": "reclub-A5ULF0",
       "date": "2026-12-14",
-      "start": "18:45",
-      "end": "21:45",
+      "start": "18:55",
+      "end": "21:55",
       "title": "Sand Volleyball 🏐 @Champions",
       "venue": "Champion Forest Baptist Church - Champions Campus",
       "city": "Houston",
@@ -526,7 +584,8 @@
       "venueId": "src-champion-forest-baptist-church-champions-campus",
       "lat": 30.002792,
       "lng": -95.51335,
-      "status": "scheduled"
+      "status": "rescheduled",
+      "previousStart": "2026-12-14 18:45"
     },
     {
       "id": "reclub-ME9CED",
@@ -576,6 +635,35 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/06ELXT",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-14",
+      "venueId": "src-champion-forest-baptist-church-champions-campus",
+      "lat": 30.002792,
+      "lng": -95.51335,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-OH6YQ5",
+      "date": "2026-12-21",
+      "start": "18:45",
+      "end": "21:45",
+      "title": "Sand Volleyball 🏐 @Champions",
+      "venue": "Champion Forest Baptist Church - Champions Campus",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by HTX - Social, every Monday.",
+      "capacity": 20,
+      "signup": {
+        "url": "https://reclub.co/m/OH6YQ5",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/OH6YQ5",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
@@ -732,6 +820,35 @@
       "status": "scheduled"
     },
     {
+      "id": "reclub-GN31LQ",
+      "date": "2026-12-21",
+      "start": "19:30",
+      "end": "22:00",
+      "title": "Volleyball Pickup with Kimberly",
+      "venue": "Collins Park",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by The Volleyball Hangout, every Monday.",
+      "capacity": 30,
+      "signup": {
+        "url": "https://reclub.co/m/GN31LQ",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/GN31LQ",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-14",
+      "venueId": "src-collins-park",
+      "lat": 30.011,
+      "lng": -95.5077,
+      "status": "scheduled"
+    },
+    {
       "id": "reclub-JZOOM3",
       "date": "2026-12-18",
       "start": "20:00",
@@ -787,6 +904,64 @@
       "venueId": "src-houston-stars",
       "lat": 29.836397,
       "lng": -95.49456,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-JZLK5O",
+      "date": "2026-12-15",
+      "start": "19:30",
+      "end": "22:00",
+      "title": "30PM",
+      "venue": "Spike Sport Club",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Spike Sport, every Tuesday.",
+      "capacity": 105,
+      "signup": {
+        "url": "https://reclub.co/m/JZLK5O",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/JZLK5O",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-14",
+      "venueId": "src-spike-sport-club",
+      "lat": 29.604898,
+      "lng": -95.50035,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-Z5IZT1",
+      "date": "2026-12-15",
+      "start": "20:00",
+      "end": "22:00",
+      "title": "Texas Tornadoes Pickup",
+      "venue": "Texas Tornadoes",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Tornadoes Takeover, every Tuesday.",
+      "capacity": 18,
+      "signup": {
+        "url": "https://reclub.co/m/Z5IZT1",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/Z5IZT1",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-14",
+      "venueId": "src-texas-tornadoes",
+      "lat": 29.90871,
+      "lng": -95.68113,
       "status": "scheduled"
     },
     {
@@ -1260,6 +1435,24 @@
       "address": "6727 Cypresswood Drive, Spring, TX",
       "lat": 30.011,
       "lng": -95.5077,
+      "region": "houston"
+    },
+    {
+      "id": "src-spike-sport-club",
+      "name": "Spike Sport Club",
+      "city": "Houston",
+      "address": "15250 Hillcroft Avenue, Missouri City, Tx",
+      "lat": 29.604898,
+      "lng": -95.50035,
+      "region": "houston"
+    },
+    {
+      "id": "src-texas-tornadoes",
+      "name": "Texas Tornadoes",
+      "city": "Houston",
+      "address": "8835 Wheat Cross Drive, Houston, TX 77095, USA",
+      "lat": 29.90871,
+      "lng": -95.68113,
       "region": "houston"
     },
     {
