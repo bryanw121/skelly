@@ -17,7 +17,8 @@ import { metaLine, listWords } from './meta-line.ts';
 import { SEARCH_TAGS, highlightParts, matchesText, searchTagLabel, sessionText } from './search.js';
 import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups, nextOn, checkedOn } from './events-ui.js';
 import { applyLinkFilters, filtersToSave, keptFilters } from './link-filters.js';
-import { isWhat, whatFromOld, normalWhen } from './home.js';
+import { isWhat, whatFromOld, normalWhen, stillOn } from './home.js';
+import { regionNow, watchClock } from './clock.ts';
 import { createHome } from './events-tab.tsx';
 import { createShell, sportsDataWait } from './shell.ts';
 import { createLocation, notePickedByHand } from './location.ts';
@@ -164,12 +165,6 @@ const courtPrice = (bl) => (bl?.price && !(bl.reviewBy && NOW.iso > bl.reviewBy)
 
 // The region's time zone (set from data/index.json); everything date- and time-like uses it.
 let TZ = 'America/Chicago';
-// "Now" in the region, regardless of the viewer's own time zone.
-function regionNow() {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-    .formatToParts(new Date()).map((p) => [p.type, p.value]));
-  return { iso: `${parts.year}-${parts.month}-${parts.day}`, minutes: +parts.hour * 60 + +parts.minute };
-}
 const addDays = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
 const dowOf = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); };
 const dateObj = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -229,10 +224,10 @@ function ago(iso) {
   return `on ${new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: TZ })}`;
 }
 
-let NOW = regionNow();
+let NOW = regionNow(TZ);
 let WEEK = [];
-const setClock = () => { NOW = regionNow(); WEEK = Array.from({ length: 7 }, (_, i) => addDays(NOW.iso, i)); };
-setClock();
+const setClock = () => { NOW = regionNow(TZ); WEEK = Array.from({ length: 7 }, (_, i) => addDays(NOW.iso, i)); };
+setClock(); watchClock(() => regionNow(TZ), () => { setClock(); render(); }); // lists drop what has ended as time passes (web/clock.ts)
 
 let index = null, region = null, schedule = null, courts = null, courtsError = null, programs = null, programsError = null;
 let events = null, eventsError = null; // data/events.json: the Austin pop-ups and seasonal events
@@ -936,7 +931,7 @@ const eventHours = (ev) => hoursOf(ev, fmtT);
 const cardContext = () => ({
   today: NOW.iso, query: activeQuery() || '', dataBase: DATA, linkedId: null,
   milesTo: (ev) => (here && Number.isFinite(ev.lat) && Number.isFinite(ev.lng) ? milesToCoords(ev.lat, ev.lng) : null),
-  fmtMiles, fmtTime: fmtT, fitNote: (start, end) => windowNote(start, end, activeWindow()) || '', nowMin: () => regionNow().minutes,
+  fmtMiles, fmtTime: fmtT, fitNote: (start, end) => windowNote(start, end, activeWindow()) || '', nowMin: () => regionNow(TZ).minutes,
   calKey: (ev) => { const key = `ev:${ev.id}`; cal.register(key, eventCalItem(ev)); return key; },
 });
 /** The events this region has, or null when it has no feed yet. */
@@ -956,7 +951,7 @@ function renderEvents() {
   const list = regionEvents();
   $('asof').textContent = events ? `${list.length} events · checked ${fmtDate(checkedOn(events.generatedAt, TZ))}` : eventsError ? '' : 'Loading…';
   if (events) { $('asof').title = `Events checked ${clock(events.generatedAt)}`; drawFooter($('footer'), 'Each event links to its own page or post. Dates and prices change, so check it before you go.'); }
-  search.render(list?.filter((e) => (e.endDate ?? e.startDate) >= NOW.iso) ?? null);
+  search.render(list?.filter((e) => stillOn(e, NOW.iso, NOW.minutes)) ?? null);
   home.render();
   // A link to one event opens its sheet once the feed is here.
   if (urlEvent && events) { home.open(urlEvent); urlEvent = null; }
@@ -1435,7 +1430,7 @@ $('showAll').addEventListener('change', (e) => { state.showAll = e.target.checke
 const DATA = `${dataBase(PAGES)}data/`;
 home = createHome({
   st: state, events: regionEvents, markets: () => (events?.markets ?? []).filter((m) => m.region === (region?.id ?? 'austin')), error: () => eventsError, regionName: () => region?.name ?? 'this city', generatedAt: () => events?.generatedAt ?? null,
-  today: () => NOW.iso, nowMin: () => regionNow().minutes, here: () => here, town: () => shell.town(), dataBase: DATA, tz: () => TZ, ios: IOS, inApp: document.documentElement.classList.contains('app'), usageRegion: () => usageRegion(),
+  today: () => NOW.iso, nowMin: () => regionNow(TZ).minutes, here: () => here, town: () => shell.town(), dataBase: DATA, tz: () => TZ, ios: IOS, inApp: document.documentElement.classList.contains('app'), usageRegion: () => usageRegion(),
   calKey: (ev) => { const key = `ev:${ev.id}`; cal.register(key, eventCalItem(ev)); return key; },
   changed: () => { mapPick = null; save(); render(); }, syncUrl: () => syncUrl(), locate: () => $('nearest').click(),
 });

@@ -121,9 +121,9 @@ enum Store {
 // MARK: Timeline
 
 struct Entry: TimelineEntry {
-    let date: Date
+    var date: Date
     let topic: Topic
-    let picks: [Pick]
+    var picks: [Pick]
     let cityName: String?
     let cityId: String?
     let needsCity: Bool
@@ -137,24 +137,43 @@ struct Entry: TimelineEntry {
 struct Provider: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> Entry { Entry.sample }
     func snapshot(for configuration: ConfigIntent, in context: Context) async -> Entry {
-        context.isPreview ? Entry.sample : await entry(configuration, family: context.family)
+        context.isPreview ? Entry.sample : await entry(configuration, family: context.family).0
     }
+    /// One entry per redraw moment (Ranking.redrawDates), each ranked for its own time, so "Now",
+    /// "In 40 min" and what's listed stay true between reloads (Dec 15 2026: a single entry kept
+    /// saying "Now" after things ended). Reloads for fresh data every 30 minutes as before; the
+    /// entries run on for 6 hours in case iOS reloads later than asked.
     func timeline(for configuration: ConfigIntent, in context: Context) async -> Timeline<Entry> {
-        let e = await entry(configuration, family: context.family)
-        return Timeline(entries: [e], policy: .after(Date().addingTimeInterval(e.locating ? 5 * 60 : 30 * 60)))
+        let (e, rank) = await entry(configuration, family: context.family)
+        let reload = Date().addingTimeInterval(e.locating ? 5 * 60 : 30 * 60)
+        guard let rank else { return Timeline(entries: [e], policy: .after(reload)) }
+        let entries = Ranking.redrawDates(from: e.date, picks: e.picks, hours: 6, rank.tz).map { d -> Entry in
+            var x = e
+            x.date = d
+            x.picks = d == e.date ? e.picks : rank.at(d)
+            return x
+        }
+        return Timeline(entries: entries, policy: .after(reload))
     }
 
-    func entry(_ c: ConfigIntent, family: WidgetFamily) async -> Entry {
+    func entry(_ c: ConfigIntent, family: WidgetFamily) async -> (Entry, Ranker?) {
         let key = PageStore.key("\(family)", c)
-        var e = await picks(c, flipping: PageStore.justFlipped(key))
+        let got = await picks(c, flipping: PageStore.justFlipped(key))
+        var e = got.0
         e.pageKey = key
         e.page = PageStore.page(e.pageKey)
-        return e
+        return (e, got.1)
+    }
+
+    /// Ranks the same feed for another moment.
+    struct Ranker {
+        let tz: TimeZone
+        let at: (Date) -> [Pick]
     }
 
     /// `flipping`: the redraw after ‹ ›, which uses the kept feed and the last place (a few
     /// minutes old at most) rather than waiting on the network and a location fix.
-    func picks(_ c: ConfigIntent, flipping: Bool) async -> Entry {
+    func picks(_ c: ConfigIntent, flipping: Bool) async -> (Entry, Ranker?) {
         let topic = c.show.topic, now = Date()
         let fresh: TimeInterval = flipping ? 10 * 60 : 0
         let index = try? await Store.cities(fresh: fresh)
@@ -167,19 +186,19 @@ struct Provider: AppIntentTimelineProvider {
         else if let here, let index { city = Ranking.nearestCity(index, at: (here.latitude, here.longitude)) }
         guard let city else {
             if case .notAllowed = located {
-                return Entry(date: now, topic: topic, picks: [], cityName: nil, cityId: nil, needsCity: true)
+                return (Entry(date: now, topic: topic, picks: [], cityName: nil, cityId: nil, needsCity: true), nil)
             }
-            return Entry(date: now, topic: topic, picks: [], cityName: nil, cityId: nil, needsCity: true, locating: true)
+            return (Entry(date: now, topic: topic, picks: [], cityName: nil, cityId: nil, needsCity: true, locating: true), nil)
         }
         let at = wantsHere && here != nil
             ? (here!.latitude, here!.longitude) : (city.center[0], city.center[1])
         let tz = city.timezone.flatMap(TimeZone.init(identifier:)) ?? .current
         guard let feed = try? await Store.fetch("widget/\(city.id).json", as: WidgetFeed.self, fresh: fresh) else {
-            return Entry(date: now, topic: topic, picks: [], cityName: city.name, cityId: city.id, needsCity: false)
+            return (Entry(date: now, topic: topic, picks: [], cityName: city.name, cityId: city.id, needsCity: false), nil)
         }
-        let ranked = Array(Ranking.picks(feed, topic: topic, at: at, now: now, tz: tz).prefix(Paging.maxPicks))
-        return Entry(date: now, topic: topic, picks: ranked,
-                     cityName: city.name, cityId: city.id, needsCity: false)
+        let rank = Ranker(tz: tz) { d in Array(Ranking.picks(feed, topic: topic, at: at, now: d, tz: tz).prefix(Paging.maxPicks)) }
+        return (Entry(date: now, topic: topic, picks: rank.at(now),
+                      cityName: city.name, cityId: city.id, needsCity: false), rank)
     }
 }
 

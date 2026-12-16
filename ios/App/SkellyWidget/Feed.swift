@@ -65,6 +65,8 @@ struct Pick: Equatable {
     let starts: Date
     let isNow: Bool
     let url: String
+    /// When it's over (nil: its hours aren't listed). The widget redraws at each start and end.
+    var ends: Date? = nil
 }
 
 enum Ranking {
@@ -108,7 +110,9 @@ enum Ranking {
     static let months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     static func weekday(_ d: Date, _ tz: TimeZone) -> String { weekdays[cal(tz).component(.weekday, from: d) - 1] }
 
-    /// "Now", "In 40 min", "6 PM" (today), "Sun 8 AM".
+    /// "Now", "In 40 min", "6 PM" (today), "Sun 8 AM"; with no time listed, just the day: "Today", "Sun".
+    /// "Now" only for something inside its listed hours (Dec 7 / Dec 15 2026, Bryan: "if unsure it
+    /// should say today rather than now").
     static func when(_ start: Date, isNow: Bool, now: Date, _ tz: TimeZone, hasTime: Bool = true) -> String {
         if isNow { return "Now" }
         let mins = Int(start.timeIntervalSince(now) / 60)
@@ -154,36 +158,81 @@ enum Ranking {
         }
     }
 
+    /// From 9 PM, a last day with no hours listed stops showing (the site's LATE_MIN, web/home.js).
+    static let lateMinute = 21 * 60
+
+    /// When a timed event ends on `day`: its end time (after midnight when it's earlier than the
+    /// start), else three hours after it starts, like the site (web/home.js doneToday).
+    static func endOf(day: String, start: Date, endTime: String?, _ tz: TimeZone) -> Date {
+        guard let et = endTime, var e = dayDate(day, time: et, tz), e != start else { return start.addingTimeInterval(3 * 3600) }
+        if e < start { e = cal(tz).date(byAdding: .day, value: 1, to: e) ?? e }
+        return e
+    }
+    static func nextDay(_ key: String, _ tz: TimeZone) -> String? {
+        guard let d = dayDate(key, time: nil, tz), let n = cal(tz).date(byAdding: .day, value: 1, to: d) else { return nil }
+        return dayKey(n, tz)
+    }
+
+    /// When the widget should redraw itself, without a reload (Dec 15 2026: one entry per half hour
+    /// meant "Now" stayed up long after things ended, and iOS often reloads less often than asked):
+    /// every 5 minutes for `hours`, plus the exact minute anything shown starts or ends, plus the
+    /// city's midnight. Each date gets the ranking recomputed for that moment.
+    static let redrawEvery: TimeInterval = 5 * 60
+    static func redrawDates(from now: Date, picks: [Pick], hours: Double, _ tz: TimeZone) -> [Date] {
+        let until = now.addingTimeInterval(hours * 3600)
+        var out: Set<Date> = [now]
+        var t = now.addingTimeInterval(redrawEvery)
+        while t < until { out.insert(t); t = t.addingTimeInterval(redrawEvery) }
+        for p in picks {
+            for d in [p.starts, p.ends].compactMap({ $0 }) where d > now && d < until { out.insert(d) }
+        }
+        if let next = nextDay(dayKey(now, tz), tz), let midnight = dayDate(next, time: "00:00", tz), midnight < until { out.insert(midnight) }
+        if let late = dayDate(dayKey(now, tz), time: "21:00", tz), late > now, late < until { out.insert(late) }
+        return out.sorted()
+    }
+
     /// The tiles to show, best first: happening now, then nearest (within a mile counts as a tie),
     /// then soonest. Same order as the Scriptable widget, plus "now" first (Dec 5 2026 mock).
     static func picks(_ feed: WidgetFeed, topic: Topic, at: (Double, Double), now: Date, tz: TimeZone) -> [Pick] {
         let today = dayKey(now, tz)
         var out: [Pick] = []
         if topic == .events {
+            let minuteNow = cal(tz).dateComponents([.hour, .minute], from: now)
+            let lateNight = (minuteNow.hour ?? 0) * 60 + (minuteNow.minute ?? 0) >= lateMinute
             for e in feed.events {
                 let last = e.end ?? e.start
                 guard last >= today else { continue }
                 let on = e.start <= today
-                let dayKey = on ? today : e.start
-                guard let start = dayDate(dayKey, time: e.time, tz) else { continue }
-                var isNow = on && e.time == nil
+                var day = on ? today : e.start
+                var isNow = false
+                var ends: Date? = nil
                 if on, let t = e.time, let s = dayDate(today, time: t, tz) {
-                    let endT = e.endTime.flatMap { dayDate(today, time: $0, tz) } ?? s.addingTimeInterval(3 * 3600)
-                    if endT < now && e.end == nil { continue }
-                    isNow = s <= now && now < endT
+                    let endT = endOf(day: today, start: s, endTime: e.endTime, tz)
+                    if now >= endT {
+                        // Over for today: gone if today was its last day, else it's on again tomorrow.
+                        guard last > today, let next = nextDay(today, tz) else { continue }
+                        day = next
+                    } else {
+                        isNow = s <= now
+                        ends = endT
+                    }
+                } else if on && e.time == nil && last == today && lateNight {
+                    continue // late at night, a last day with no hours listed is as good as over (the site's rule too)
                 }
+                guard let start = dayDate(day, time: e.time, tz) else { continue }
+                if ends == nil, e.time != nil { ends = endOf(day: day, start: start, endTime: e.endTime, tz) }
                 let mi = miles(at, (e.lat, e.lng))
                 var accent = eventLabel(e.kind)
                 if let end = e.end, end != e.start, let ed = dayDate(end, time: nil, tz) {
                     let c = cal(tz).dateComponents([.month, .day], from: ed)
                     accent += on ? " · TILL \(months[c.month! - 1].uppercased()) \(c.day!)" : ""
-                } else if isNow, let et = e.endTime, let d = dayDate(today, time: et, tz) {
-                    accent += " · TILL \(clock(d, tz))"
+                } else if isNow, e.endTime != nil, let ends {
+                    accent += " · TILL \(clock(ends, tz))"
                 }
-                let when = Self.when(start, isNow: isNow, now: now, tz, hasTime: e.time != nil || !on)
+                let when = Self.when(start, isNow: isNow, now: now, tz, hasTime: e.time != nil)
                 out.append(Pick(id: e.id, title: e.title, art: eventArt(e.kind), accent: accent,
                                 chip: "\(when) · \(distance(mi))", place: e.venue ?? e.city ?? "",
-                                miles: mi, starts: start, isNow: isNow, url: e.url))
+                                miles: mi, starts: start, isNow: isNow, url: e.url, ends: ends))
             }
         } else {
             for s in feed.sessions[topic.rawValue] ?? [] {
@@ -197,7 +246,7 @@ enum Ranking {
                 out.append(Pick(id: s.id, title: s.title, art: sessionArt(topic, title: s.title),
                                 accent: accent.isEmpty ? topic.rawValue.replacingOccurrences(of: "_", with: " ").uppercased() : accent,
                                 chip: "\(when) · \(distance(mi))", place: s.venue ?? s.city ?? "",
-                                miles: mi, starts: start, isNow: isNow, url: s.url))
+                                miles: mi, starts: start, isNow: isNow, url: s.url, ends: end))
             }
         }
         return out.sorted { a, b in

@@ -6,6 +6,7 @@ struct Fixture: Decodable {
     struct Case: Decodable {
         let name: String; let topic: String; let now: String; let tz: String
         let at: [Double]; let feed: WidgetFeed; let expect: [String]
+        let chips: [String: String]?
     }
     let cases: [Case]
 }
@@ -21,6 +22,37 @@ struct RankingCheck {
                                     now: Ranking.date(c.now)!, tz: TimeZone(identifier: c.tz)!).map(\.id)
             if got == c.expect { print("ok  \(c.name)") }
             else { failed += 1; print("FAIL \(c.name)\n  expected \(c.expect)\n  got      \(got)") }
+            let tz = TimeZone(identifier: c.tz)!, topic = Topic(rawValue: c.topic)!, start = Ranking.date(c.now)!
+            let at = (c.at[0], c.at[1])
+            let first = Ranking.picks(c.feed, topic: topic, at: at, now: start, tz: tz)
+            for (id, want) in c.chips ?? [:] {
+                let chip = first.first { $0.id == id }?.chip ?? "(not listed)"
+                if !chip.hasPrefix(want + " · ") { failed += 1; print("FAIL \(c.name): \(id) chip \"\(chip)\", expected \"\(want) · …\"") }
+            }
+            // Dec 15 2026 (Bryan: it "says now when the event is over"): 48 hours ahead in 15-minute
+            // steps, nothing that has ended is listed, and "Now" only inside listed hours.
+            let untimed = Set(c.feed.events.filter { $0.time == nil }.map(\.id))
+            var bad = 0
+            for step in 0..<(48 * 4) {
+                let t = start.addingTimeInterval(Double(step) * 15 * 60)
+                for p in Ranking.picks(c.feed, topic: topic, at: at, now: t, tz: tz) {
+                    let says = p.chip.hasPrefix("Now ")
+                    var why: String?
+                    if let e = p.ends, e <= t { why = "listed after it ended" }
+                    else if says != p.isNow { why = "chip and isNow disagree" }
+                    else if p.isNow && !(p.starts <= t && p.ends.map { t < $0 } == true) { why = "\"Now\" outside its hours" }
+                    else if says && untimed.contains(p.id) { why = "\"Now\" with no hours listed" }
+                    if let why { bad += 1; if bad <= 5 { print("FAIL \(c.name) at \(Ranking.iso.string(from: t)): \(p.id) \(why) (\(p.chip))") } }
+                }
+            }
+            if bad > 0 { failed += 1 } else { print("ok  \(c.name): 48 h sweep") }
+            // The timeline redraws at least every 5 minutes and on the minute anything shown starts or ends.
+            let dates = Ranking.redrawDates(from: start, picks: first, hours: 6, tz)
+            let gaps = zip(dates, dates.dropFirst()).allSatisfy { $1 > $0 && $1.timeIntervalSince($0) <= Ranking.redrawEvery }
+            let until = start.addingTimeInterval(6 * 3600)
+            let edges = first.flatMap { [$0.starts, $0.ends].compactMap { $0 } }.filter { $0 > start && $0 < until }
+            if dates.first == start && gaps && edges.allSatisfy(dates.contains) { print("ok  \(c.name): redraw dates") }
+            else { failed += 1; print("FAIL \(c.name): redraw dates miss a start/end or leave a gap over 5 min") }
         }
         // Every art name the ranking can return must be in the widget's asset catalog.
         let assets = URL(fileURLWithPath: "ios/App/SkellyWidget/Assets.xcassets")
