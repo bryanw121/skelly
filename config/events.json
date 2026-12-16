@@ -24,7 +24,9 @@
       "urls": [
         "https://www.austintexas.org/events/",
         "https://www.austintexas.org/events/december-and-january/"
-      ]
+      ],
+      "follow": "^/event/[^/]+/\\d+/$",
+      "_follow": "Visit Austin's lists describe three featured events in their structured data and only link the rest (Trail of Lights, The Nutcracker…): each linked event page is read too (lib/event-sources.js eventLinks)."
     },
     {
       "id": "added-allevents-in-austin",
