@@ -1466,9 +1466,9 @@ test('site: usage: the page sends anonymous events (open, view, search, filter, 
 
 
 test('site: Every week: Markets lists the weekly markets, then the ones without hours linked to where the hours are', async () => {
-  const feed = { ...EVENTS, events: [...EVENTS.events, { id: 'mkt-mueller', category: 'popup', kind: 'weekly', tags: [], title: "Texas Farmers' Market at Mueller", venue: "Texas Farmers' Market at Mueller", city: 'Austin', startDate: '2026-10-25', startTime: '10:00', endTime: '14:00', sourceUrl: 'https://www.openstreetmap.org/node/1', source: 'Weekly markets', description: 'Every Sunday, 10am–2pm.', region: 'austin', lat: 30.3, lng: -97.71, located: 'source' }],
+  const feed = { ...EVENTS, events: [...EVENTS.events, { id: 'mkt-mueller', category: 'popup', kind: 'weekly', tags: [], title: "Texas Farmers' Market at Mueller", venue: "Texas Farmers' Market at Mueller", city: 'Austin', startDate: '2026-10-25', startTime: '10:00', endTime: '18:00', sourceUrl: 'https://www.openstreetmap.org/node/1', source: 'Weekly markets', description: 'Every Sunday, 10am–6pm.', region: 'austin', lat: 30.3, lng: -97.71, located: 'source' }],
     markets: [{ id: 'node/2', name: 'Sunset Valley Farmers Market', city: 'Austin', region: 'austin', lat: 30.23, lng: -97.81, url: 'https://sunsetvalleyfarmersmarket.org/' }, { id: 'node/3', name: 'Lakeline Farmers Market', city: 'Cedar Park', region: 'austin', lat: 30.48, lng: -97.79 }, { id: 'node/4', name: 'Dallas Farmers Market', city: 'Dallas', region: 'dallas', lat: 32.77, lng: -96.79 }] };
-  // An old ?type=weekly link reads as Markets.
+  // An old ?type=weekly link reads as Markets. (Open till 6: it's 5 PM, and what has ended isn't listed, Dec 15 2026.)
   await open({ events: feed, url: '/?type=weekly&when=all', waitFor: EV_WAIT });
   assert.deepEqual(await rowTitles(), ["Texas Farmers' Market at Mueller", 'Sunday Pop-up', 'Vintage Market', 'Lakeline Farmers Market', 'Sunset Valley Farmers Market'], 'only markets (vintage counts): the dated ones, then those without hours');
   assert.equal(await page.locator('#events .hm-row .hm-kick').first().textContent(), 'FARMERS MARKET');

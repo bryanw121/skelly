@@ -107,6 +107,15 @@ export function doneToday(ev, nowMin) {
   if (!h) return false;
   return nowMin >= (h[1] ?? h[0] + 180);
 }
+/**
+ * Still worth showing: it has a day today or later, and if today is its last day, it hasn't ended.
+ * Every list, tile, map pin and count goes through this (Dec 15 2026, Bryan: Skelly showed events
+ * after they were over). test/ended-events.test.mjs walks a whole day through every When to hold it.
+ */
+export const stillOn = (ev, today, nowMin) => {
+  const last = lastDay(ev);
+  return last > today || (last === today && !doneToday(ev, nowMin));
+};
 
 // ---------- words ----------
 /** "7 PM", "4–11 PM", "10 AM–2 PM", "12–6 PM", "6:30 PM" */
@@ -205,7 +214,7 @@ export function byNear(list, milesOf = () => null) {
  * @returns {{ rail: { events: any[], total: number }, sections: { key: string, label: string, events: any[] }[], count: number, rolled: boolean }}
  */
 export function homeView(events, { when, today, nowMin, milesOf = () => null, railMax = 10 }) {
-  const live = (events ?? []).filter((e) => lastDay(e) >= today);
+  const live = (events ?? []).filter((e) => stillOn(e, today, nowMin));
   const now = byNear(live.filter((e) => onNow(e, today, nowMin)), milesOf);
   const rail = { events: now.slice(0, railMax), total: now.length };
   const shownInRail = new Set(when === 'today' ? rail.events : []);

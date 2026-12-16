@@ -10,7 +10,7 @@ const drawEventSheet = (el: HTMLElement, p: EventSheetProps | null) => sheetMod(
 import { drawFiltersSheet } from './components/FiltersSheet';
 import { drawSaved, type SavedItem } from './components/Saved';
 import { ICON } from './components/Icons';
-import { WHATS, homeView, narrow, normalWhen, whenLabel, countFor, addDays, dayName, fmtMi } from './home.js';
+import { WHATS, homeView, narrow, normalWhen, whenLabel, countFor, addDays, dayName, fmtMi, stillOn } from './home.js';
 import { load, store, toggle, prune, byDay, savedEvent, savedSession } from './saved.js';
 import { icsAll, icsName } from './calendar.js';
 import { EVENT_ICONS, eventIcon, searchTagLabel } from './search.js';
@@ -63,7 +63,7 @@ export function createHome(ctx: HomeCtx) {
     const h = ctx.here();
     return h && Number.isFinite(ev.lat) && Number.isFinite(ev.lng) ? milesBetween([h.lat, h.lng], [ev.lat as number, ev.lng as number]) : null;
   };
-  const upcoming = () => (ctx.events() ?? []).filter((e) => lastDay(e) >= ctx.today());
+  const upcoming = () => (ctx.events() ?? []).filter((e) => stillOn(e, ctx.today(), ctx.nowMin()));
   const when = () => normalWhen(st.evWhen, ctx.today());
   const narrowOpts = () => ({ whats: st.evWhat, far: ctx.here() ? st.evFar : null, free: st.evFree, window: st.win, q: st.evTopic ? '' : st.evQ.trim(), topic: st.evTopic });
   const narrowed = () => narrow(upcoming(), narrowOpts(), milesOf);

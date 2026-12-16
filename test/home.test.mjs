@@ -119,7 +119,8 @@ test('the list: narrowed, nearest first; only timed events in On now tiles; toda
   const wk = homeView(events, { when: 'weekend', today: TODAY, nowMin: 12 * 60, milesOf });
   assert.deepEqual(wk.sections.map((s) => [s.key, s.events.map((e) => e.id)]), [[TODAY, ['near', 'mid', 'far']], ['2026-11-29', ['later']]]);
   const all = homeView(events, { when: 'all', today: TODAY, nowMin: 12 * 60, milesOf });
-  assert.equal(all.count, 5);
+  assert.equal(all.count, 4, 'Everything coming up leaves out the 8–10 AM event at noon (Dec 15 2026: it used to list it)');
+  assert.ok(!all.sections.flatMap((x) => x.events).some((e) => e.id === 'gone'));
   assert.deepEqual(homeView(events, { when: 'now', today: TODAY, nowMin: 19 * 60 + 30, milesOf }).sections[0].events.map((e) => e.id), ['mid', 'far']);
   assert.deepEqual(narrow(events, { whats: ['markets'] }).map((e) => e.id), ['mid']);
   assert.deepEqual(narrow(events, { free: true }).map((e) => e.id), ['mid']);
