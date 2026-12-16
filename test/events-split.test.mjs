@@ -32,7 +32,7 @@ test('scripts/split-events.mjs writes one file per city and the summary', async 
   execFileSync(process.execPath, ['scripts/split-events.mjs', dir]); // no feed: nothing to do
   assert.equal(existsSync(join(dir, 'events-summary.json')), false);
   writeFileSync(join(dir, 'events.json'), JSON.stringify(FEED));
-  execFileSync(process.execPath, ['scripts/split-events.mjs', dir]);
+  execFileSync(process.execPath, ['scripts/split-events.mjs', dir], { env: { ...process.env, CHECKED_EVENTS_DIR: mkdtempSync(join(tmpdir(), 'no-checked-')) } });
   assert.deepEqual(JSON.parse(readFileSync(join(dir, 'regions/dallas/events.json'), 'utf8')).events.map((e) => e.id), ['b']);
   assert.deepEqual(JSON.parse(readFileSync(join(dir, 'events-summary.json'), 'utf8')).regions.austin.ends, ['2026-12-02', '2026-12-05']);
 });

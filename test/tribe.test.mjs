@@ -1,6 +1,8 @@
-// The Events Calendar reader (lib/schedule-feeds.js). Dec 16 2026 (Bryan: "it should still be in
-// Skelly"): Luminations at the Wildflower Center, 48 nights on the venue's own calendar and on no
-// listing site Skelly read, so Skelly never showed it. Replays a recorded shape; no network.
+// The Events Calendar reader (lib/schedule-feeds.js). Dec 16 2026: Luminations at the Wildflower
+// Center was only on the venue's own calendar (this plugin), on no listing site Skelly read. That
+// site blocks automated readers, so Luminations is hand-checked (config/regions/austin/
+// checked-events.json); this reader is for the many venues that allow it, through Add a source
+// and organizer-site discovery. Shaped like the Wildflower Center's answer; no network.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -52,9 +54,31 @@ test('reads every page of the site, never another site', async () => {
   assert.equal(down.ok, false);
 });
 
-test('the Wildflower Center\'s calendar is a source', () => {
-  const cfg = JSON.parse(readFileSync(new URL('../config/events.json', import.meta.url), 'utf8'));
-  const src = cfg.sources.find((s) => s.id === 'wildflower-center');
-  assert.equal(src.region, 'austin');
-  assert.deepEqual(src.feeds.map((f) => [f.url, f.reader]), [[FEED, 'tribe']]);
+
+test('edge cases: drafts, all-day, no venue, odd times, nights with different hours, entities', () => {
+  const base = fx.page1.events[1];
+  const at = (o) => ({ ...base, ...o });
+  const run = (list) => tribeEvents(list, { source: 'X', region, today: '2026-12-16', feedUrl: FEED });
+  assert.equal(run([at({ status: 'draft' })]).length, 0, 'drafts stay out');
+  assert.equal(run([at({ url: 'http://insecure.test/x' })]).length, 0);
+  assert.equal(run([at({ start_date: 'soon' })]).length, 0);
+  assert.equal(run([at({ title: '' })]).length, 0);
+  assert.equal(run([at({ venue: [] })]).length, 0, 'no venue');
+  const allDay = run([at({ all_day: true })])[0];
+  assert.equal(allDay.startTime, undefined);
+  const backwards = run([at({ end_date: '2026-12-20 10:00:00' })])[0];
+  assert.deepEqual([backwards.startTime, backwards.endTime], ['17:45', undefined]);
+  const mixed = run([at({}), at({ start_date: '2026-12-21 18:00:00', end_date: '2026-12-21 21:00:00', url: 'https://www.wildflower.org/event/b' })])[0];
+  assert.deepEqual([mixed.dates.length, mixed.startTime], [2, undefined], 'nights with different hours keep their days, not one time');
+  const named = run([at({ title: 'Holiday Market &amp; Lights &#x2013; &bogus; Night', cost: '$5', venue: { venue: 'Hall', address: '', geo_lat: 0, geo_lng: 0 } })])[0];
+  assert.equal(named.title, 'Holiday Market & Lights – &bogus; Night');
+  assert.deepEqual([named.price, named.venue, named.lat], ['$5', 'Hall', undefined]);
+  assert.equal(tribeFeed('not a url', 'tribe-events'), null);
+});
+
+test('a feed that answers with something other than JSON is a failed read, not a crash', async () => {
+  const r = await readScheduleFeed({ url: FEED, reader: 'tribe', organizer: 'X' }, { get: async () => ({ ok: true, text: '<html>blocked</html>' }), region, today: '2026-12-16' });
+  assert.equal(r.ok, false);
+  const second = await readScheduleFeed({ url: FEED, reader: 'tribe', organizer: 'X' }, { get: async (u) => (u.includes('page=2') ? { ok: false, status: 403 } : { ok: true, text: JSON.stringify(fx.page1) }), region, today: '2026-12-16' });
+  assert.equal(second.ok, true, 'a later page failing keeps the first');
 });

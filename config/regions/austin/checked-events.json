@@ -1,0 +1,22 @@
+{
+  "_doc": "Big events no source Skelly may read lists, checked by hand from their own public page (lib/event-fixes.js readCheckedEvents). Each needs title, venue, sourceUrl (https), dates (sorted), checkedAt, lat and lng; times HH:MM. Each day leaves once it has passed; remove an entry when its last day is over.",
+  "events": [
+    {
+      "title": "Luminations",
+      "kind": "seasonal",
+      "venue": "Lady Bird Johnson Wildflower Center, 4801 La Crosse Ave",
+      "city": "Austin",
+      "source": "Wildflower Center",
+      "dates": ["2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"],
+      "startTime": "17:45",
+      "endTime": "21:00",
+      "price": "$30 adults, $20 ages 3–12, under 3 free (members less); tickets in advance only",
+      "description": "The Wildflower Center's holiday lights: glowing garden paths, light installations and live music every night. Entry 5:45–7:45 p.m.; the exhibit ends at 9. Free parking and shuttle from St. Augustine's University.",
+      "sourceUrl": "https://www.wildflower.org/luminations",
+      "lat": 30.18545,
+      "lng": -97.87321,
+      "checkedAt": "2026-12-16",
+      "checkedFrom": "wildflower.org/luminations (dates list; closed Dec 24 and 25) and the nights on its own calendar. The site refuses automated readers (Cloudflare), so it can't be a source."
+    }
+  ]
+}
