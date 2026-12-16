@@ -22,12 +22,12 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 
 ## Houston, TX
 
-16 venues with sessions: 2 read directly or bookable, 14 second-hand only.
+17 venues with sessions: 2 read directly or bookable, 15 second-hand only.
 
 | Venue | City | Sport | Sessions | Seen via | Pin |
 |---|---|---|---|---|---|
+| Champion Forest Baptist Church - Champions Campus | Houston | volleyball | 4 | houston-reclub | yes |
 | Houston Stars | Houston | volleyball | 4 | houston-reclub | yes |
-| Champion Forest Baptist Church - Champions Campus | Houston | volleyball | 3 | houston-reclub | yes |
 | Collins Park | Houston | volleyball | 3 | houston-reclub | yes |
 | Absolute Volleyball Academy and Absolute Beach | Houston | volleyball | 2 | houston-reclub | yes |
 | Katy Sports Center | Houston | volleyball | 2 | houston-reclub | yes |
@@ -36,6 +36,7 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 | Tellepsen Family Downtown YMCA | Houston | volleyball | 2 | houston-reclub | yes |
 | The Zone | Houston | volleyball | 2 | houston-reclub | yes |
 | Emancipation Park | Houston | volleyball | 1 | houston-reclub | yes |
+| Fitness & Recreation Center | Houston | volleyball | 1 | houston-reclub | yes |
 | Skyline Volleyball Academy | Houston | volleyball | 1 | houston-reclub | yes |
 | Spike Sport Club | Houston | volleyball | 1 | houston-reclub | yes |
 | Texas Tornadoes | Houston | volleyball | 1 | houston-reclub | yes |

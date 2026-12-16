@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T22:20:53.914Z",
+  "generatedAt": "2026-12-16T01:21:59.292Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,8 +87,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-15T22:14:59.984Z",
-      "count": 29
+      "checkedAt": "2026-12-16T01:15:50.658Z",
+      "count": 31
     },
     {
       "id": "houston-city-active",
@@ -113,7 +113,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": false,
-      "checkedAt": "2026-12-15T22:15:02.348Z",
+      "checkedAt": "2026-12-16T01:15:57.234Z",
       "failingSince": "2026-12-15T22:15:02.348Z",
       "error": "https://sweatpals.com/host/HoustonSandVolleyball: host page has no event lists",
       "kept": 0
@@ -133,7 +133,7 @@
       "level": "All levels",
       "price": "$7",
       "note": "Hosted by Houston Stars (Adults), every Tuesday.",
-      "capacity": 72,
+      "capacity": 78,
       "signup": {
         "url": "https://reclub.co/m/U0P4PD",
         "label": "Sign up on Reclub"
@@ -557,6 +557,35 @@
       "status": "scheduled"
     },
     {
+      "id": "reclub-HS6XQ7",
+      "date": "2026-12-22",
+      "start": "18:45",
+      "end": "21:45",
+      "title": "Sand Volleyball 🏐 @Champions",
+      "venue": "Champion Forest Baptist Church - Champions Campus",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by HTX - Social, every Tuesday.",
+      "capacity": 20,
+      "signup": {
+        "url": "https://reclub.co/m/HS6XQ7",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/HS6XQ7",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-15",
+      "venueId": "src-champion-forest-baptist-church-champions-campus",
+      "lat": 30.002792,
+      "lng": -95.51335,
+      "status": "scheduled"
+    },
+    {
       "id": "reclub-W8BJ6U",
       "date": "2026-12-18",
       "start": "21:00",
@@ -617,8 +646,8 @@
     {
       "id": "reclub-ZWJLRK",
       "date": "2026-12-19",
-      "start": "16:00",
-      "end": "24:00",
+      "start": "13:00",
+      "end": "21:00",
       "title": "Saturday Open Play 4x4",
       "venue": "Houston Stars",
       "city": "Houston",
@@ -641,7 +670,8 @@
       "venueId": "src-houston-stars",
       "lat": 29.836397,
       "lng": -95.49456,
-      "status": "scheduled"
+      "status": "rescheduled",
+      "previousStart": "2026-12-19 16:00"
     },
     {
       "id": "reclub-XCKK68",
@@ -731,6 +761,35 @@
       "status": "scheduled"
     },
     {
+      "id": "reclub-4V17CF",
+      "date": "2026-12-16",
+      "start": "19:00",
+      "end": "22:00",
+      "title": "Wednesday Volleyball at HFBC",
+      "venue": "Fitness & Recreation Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by HFBC Wednesday Night Volleyball, every Wednesday.",
+      "capacity": 60,
+      "signup": {
+        "url": "https://reclub.co/m/4V17CF",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/4V17CF",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-15",
+      "venueId": "src-fitness-recreation-center",
+      "lat": 29.7822,
+      "lng": -95.45915,
+      "status": "scheduled"
+    },
+    {
       "id": "reclub-JZOOM3",
       "date": "2026-12-18",
       "start": "20:00",
@@ -801,7 +860,7 @@
       "level": "All levels",
       "price": "$10",
       "note": "Hosted by Spike Sport, every Tuesday.",
-      "capacity": 105,
+      "capacity": 61,
       "signup": {
         "url": "https://reclub.co/m/JZLK5O",
         "label": "Sign up on Reclub"
@@ -1317,6 +1376,15 @@
       "address": "6727 Cypresswood Drive, Spring, TX",
       "lat": 30.011,
       "lng": -95.5077,
+      "region": "houston"
+    },
+    {
+      "id": "src-fitness-recreation-center",
+      "name": "Fitness & Recreation Center",
+      "city": "Houston",
+      "address": "Fitness & Recreation Center, 7401 Katy Fwy, Houston, Tx",
+      "lat": 29.7822,
+      "lng": -95.45915,
       "region": "houston"
     },
     {

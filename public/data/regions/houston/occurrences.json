@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-15T22:20:53.914Z",
+  "generatedAt": "2026-12-16T01:21:59.292Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -85,7 +85,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
-        "capacity": 105
+        "capacity": 61
       },
       "venue_id": "src-spike-sport-club",
       "status": "scheduled",
@@ -115,7 +115,7 @@
       "attributes": {
         "surface": "indoor",
         "type": "Open play",
-        "capacity": 72
+        "capacity": 78
       },
       "venue_id": "src-houston-stars",
       "status": "scheduled",
@@ -181,6 +181,36 @@
       "previous_starts_at": null,
       "lat": 29.87577,
       "lng": -95.36899
+    },
+    {
+      "id": "reclub-4V17CF",
+      "session_id": "reclub-4V17CF",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "Wednesday Volleyball at HFBC",
+      "venue": "Fitness & Recreation Center",
+      "city": "Houston",
+      "level": "All levels",
+      "price": null,
+      "starts_at": "2026-12-17T01:00:00.000Z",
+      "ends_at": "2026-12-17T04:00:00.000Z",
+      "signup_url": "https://reclub.co/m/4V17CF",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by HFBC Wednesday Night Volleyball, every Wednesday.",
+      "canceled": false,
+      "verified_at": "2026-12-15",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 60
+      },
+      "venue_id": "src-fitness-recreation-center",
+      "status": "scheduled",
+      "previous_starts_at": null,
+      "lat": 29.7822,
+      "lng": -95.45915
     },
     {
       "id": "active-110579770-2026-12-17",
@@ -779,6 +809,36 @@
       "previous_starts_at": null,
       "lat": 29.82756,
       "lng": -95.77629
+    },
+    {
+      "id": "reclub-HS6XQ7",
+      "session_id": "reclub-HS6XQ7",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "Sand Volleyball 🏐 @Champions",
+      "venue": "Champion Forest Baptist Church - Champions Campus",
+      "city": "Houston",
+      "level": "All levels",
+      "price": null,
+      "starts_at": "2026-12-23T00:45:00.000Z",
+      "ends_at": "2026-12-23T03:45:00.000Z",
+      "signup_url": "https://reclub.co/m/HS6XQ7",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by HTX - Social, every Tuesday.",
+      "canceled": false,
+      "verified_at": "2026-12-15",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 20
+      },
+      "venue_id": "src-champion-forest-baptist-church-champions-campus",
+      "status": "scheduled",
+      "previous_starts_at": null,
+      "lat": 30.002792,
+      "lng": -95.51335
     },
     {
       "id": "active-110590930-2026-12-23",
