@@ -116,3 +116,11 @@ test('the feed check refuses a time that isn\'t HH:MM', async () => {
   const errors = checkFeeds(dir).filter((x) => /HH:MM/.test(x));
   assert.equal(errors.length, 2);
 });
+
+test('the database load logs a corrected time as a change', async () => {
+  const { planEvents } = await import('../lib/events.js');
+  const stored = { ...MESSY };
+  const plan = planEvents({ prev: [{ id: 'm', data: stored, updated_at: '2026-12-01T00:00:00Z' }], events: [stored], at: '2026-12-16T00:00:00Z' });
+  assert.deepEqual(plan.changes.map((c) => [c.kind, c.fields]), [['changed', ['endDate']]]);
+  assert.deepEqual(timeProblems(plan.upserts[0].event), []);
+});
