@@ -2,6 +2,38 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-16T02:22:45.339Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-16T02:22:45.145Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-16T02:22:41.631Z",
+   "hosts": {
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 162
+    },
+    "sweatpals.com": {
+     "requests": 4,
+     "ok": 4,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 5631
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-16T02:20:47.127Z",
    "hosts": {}
   },
@@ -2112,78 +2144,6 @@
      "ms": 188
     }
    }
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-13T02:20:03.100Z",
-   "hosts": {
-    "app.getopencourt.com": {
-     "requests": 301,
-     "ok": 301,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 50721
-    },
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 196
-    },
-    "sweatpals.com": {
-     "requests": 4,
-     "ok": 4,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 4127
-    },
-    "apps.daysmartrecreation.com": {
-     "requests": 10,
-     "ok": 10,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2753
-    },
-    "reclub.co": {
-     "requests": 63,
-     "ok": 63,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 89277
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1749
-    },
-    "parks.georgetown.org": {
-     "requests": 1,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 41
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-12T22:14:24.892Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-12T22:14:24.680Z",
-   "hosts": {}
   }
  ]
 }
