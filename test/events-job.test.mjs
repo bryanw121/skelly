@@ -26,7 +26,7 @@ function fakes() {
   return { asked, get, fetch };
 }
 const dirs = () => { const d = mkdtempSync(join(tmpdir(), 'events-job-')); return { dataDir: join(d, 'data'), failuresDir: join(d, 'failures') }; };
-const quiet = { log: () => {}, regions: REGIONS, config: CONFIG, env: {} };
+const quiet = { log: () => {}, regions: REGIONS, config: CONFIG, env: {}, checked: [] }; // hand-checked events: config/regions, tested in checked-events.test.mjs
 
 test('events job: reads the listings, the markets and the hours, and writes the feed and its files', async () => {
   const { dataDir, failuresDir } = dirs();
