@@ -251,3 +251,25 @@ test('sameEvent / mergeEvents: listings from two cities are never one event, so 
   const healed = mergeEvents({ events: [{ ...miracle, region: 'seattle', lat: 47.25, lng: -122.44, located: 'source', venue: tacoma.venue }] }, [{ id: 'visit-austin', ok: true, events: [miracle] }], TODAY, ['Visit Austin']);
   assert.deepEqual([healed[0].region, healed[0].lat, healed[0].venue], ['austin', undefined, 'The Eleanor']);
 });
+
+test('mergeEvents: when two sources list one event, the more trusted source\'s dates win', async () => {
+  const { sourceTrust } = await import('../lib/event-sources.js');
+  const trust = sourceTrust({ sources: [
+    { id: 'allevents-austin', urls: ['https://allevents.in/austin/markets'] },
+    { id: 'visit-austin', urls: ['https://www.austintexas.org/events/'] },
+  ] });
+  assert.deepEqual([trust['allevents-austin'], trust.instagram, trust['visit-austin']], [1, 2, 3]);
+  const ae = { title: 'Armadillo Christmas Bazaar', startDate: '2026-11-24', endDate: '2026-12-23', startTime: '18:30', venue: 'Palmer Events Center, 900 Barton Springs Rd', lat: 30.26, lng: -97.75, located: 'source', source: 'AllEvents', sourceId: 'allevents-austin', sourceUrl: 'https://allevents.in/austin/armadillo/1', region: 'austin' };
+  const va = { title: 'Armadillo Christmas Bazaar', startDate: '2026-12-12', endDate: '2026-12-21', venue: 'Palmer Events Center', source: 'Visit Austin', sourceId: 'visit-austin', sourceUrl: 'https://www.austintexas.org/event/armadillo-christmas-bazaar/380009/', region: 'austin' };
+  const results = [{ id: 'allevents-austin', ok: true, events: [ae] }, { id: 'visit-austin', ok: true, events: [va] }];
+  const [m] = mergeEvents({ events: [] }, results, TODAY, ['AllEvents', 'Visit Austin'], trust);
+  assert.deepEqual([m.source, m.startDate, m.endDate], ['Visit Austin', '2026-12-12', '2026-12-21']);
+  assert.deepEqual([m.lat, m.venue], [30.26, 'Palmer Events Center, 900 Barton Springs Rd'], 'still borrows the pin and address');
+  // Every AllEvents source, configured or added for a city, is ranked as an aggregator.
+  const { readFileSync } = await import('node:fs');
+  const { withCityListings } = await import('../lib/event-sources.js');
+  const config = JSON.parse(readFileSync(new URL('../config/events.json', import.meta.url), 'utf8'));
+  const all = withCityListings(config, [{ id: 'newcity', name: 'New City' }]);
+  const t = sourceTrust(all);
+  for (const s of all.sources) if ((s.urls ?? []).some((u) => u.includes('allevents.in'))) assert.equal(t[s.id], 1, s.id);
+});

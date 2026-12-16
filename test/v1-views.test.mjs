@@ -13,7 +13,7 @@ const P = (q) => new URLSearchParams(q);
 
 test('eventDays: a run inside the window, or only its listed days', () => {
   assert.deepEqual(eventDays({ startDate: '2026-12-04', endDate: '2026-12-07' }, '2026-12-05', '2026-12-06'), ['2026-12-05', '2026-12-06']);
-  assert.deepEqual(eventDays({ startDate: '2026-12-01', endDate: '2026-12-31', days: ['2026-12-03', '2026-12-17'] }, '2026-12-01', '2026-12-10'), ['2026-12-03']);
+  assert.deepEqual(eventDays({ startDate: '2026-12-01', endDate: '2026-12-31', dates: ['2026-12-03', '2026-12-17'] }, '2026-12-01', '2026-12-10'), ['2026-12-03']);
   assert.deepEqual(eventDays({ startDate: '2026-12-09' }, '2026-12-05', '2026-12-06'), []);
 });
 
@@ -84,4 +84,11 @@ test('/v1 events with search and nearest-first, and /v1/days, end to end', async
   assert.deepEqual(d.json.days['2026-12-05'], { events: 2, sessions: 0 });
   assert.deepEqual(d.json.days['2026-12-06'], { events: 1, sessions: 0 });
   assert.equal((await call(handler, '/v1/events?city=austin&near=x', v)).status, 400);
+});
+
+test('eventDays: an event with listed dates (as the feed writes them) is on those days only', async () => {
+  const { tidyDates } = await import('../lib/event-sources.js');
+  const popup = tidyDates({ title: 'Holiday Market', startDate: '2026-12-05', dates: ['2027-01-02', '2026-12-05'] });
+  assert.deepEqual(eventDays(popup, '2026-12-01', '2027-01-31'), ['2026-12-05', '2027-01-02']);
+  assert.deepEqual(eventDays(popup, '2026-12-21', '2026-12-21'), [], 'not every day between its first and last');
 });
