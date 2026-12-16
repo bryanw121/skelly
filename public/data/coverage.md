@@ -22,13 +22,15 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 
 ## Houston, TX
 
-15 venues with sessions: 2 read directly or bookable, 13 second-hand only.
+17 venues with sessions: 2 read directly or bookable, 15 second-hand only.
 
 | Venue | City | Sport | Sessions | Seen via | Pin |
 |---|---|---|---|---|---|
-| Houston Stars | Houston | volleyball | 4 | houston-reclub | yes |
+| Houston Stars | Houston | volleyball | 5 | houston-reclub | yes |
 | Champion Forest Baptist Church - Champions Campus | Houston | volleyball | 3 | houston-reclub | yes |
 | Collins Park | Houston | volleyball | 3 | houston-reclub | yes |
+| UHD Wellness and Success Center | Houston | volleyball | 3 | houston-reclub | yes |
+| 1808 Woodcreek Bend Ln | Houston | volleyball | 2 | houston-reclub | yes |
 | Absolute Volleyball Academy and Absolute Beach | Houston | volleyball | 2 | houston-reclub | yes |
 | Katy Sports Center | Houston | volleyball | 2 | houston-reclub | yes |
 | Katy Sports Complex | Houston | volleyball | 2 | houston-reclub | yes |

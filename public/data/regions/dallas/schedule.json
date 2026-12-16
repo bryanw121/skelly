@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T19:01:34.081Z",
+  "generatedAt": "2026-12-16T22:20:56.766Z",
   "region": {
     "id": "dallas",
     "name": "Dallas–Fort Worth, TX",
@@ -27,7 +27,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-16T18:13:30.485Z",
+      "checkedAt": "2026-12-16T22:14:59.048Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -112,7 +112,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-16T14:15:06.880Z",
+      "checkedAt": "2026-12-16T22:15:01.269Z",
       "count": 11,
       "warnings": [
         "venue \"Intentional Sports\" isn't in its region's venues.json"
@@ -1114,6 +1114,15 @@
       "region": "dallas"
     },
     {
+      "id": "src-usspt",
+      "name": "USSPT",
+      "city": "Lewisville",
+      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
+      "lat": 33.06454,
+      "lng": -97.005745,
+      "region": "dallas"
+    },
+    {
       "id": "src-southwest-community-center",
       "name": "Southwest Community Center",
       "city": "Fort Worth",
@@ -1129,15 +1138,6 @@
       "address": "5565 Truman Drive, Fort Worth, TX, 76112",
       "lat": 32.72472,
       "lng": -97.23534,
-      "region": "dallas"
-    },
-    {
-      "id": "src-usspt",
-      "name": "USSPT",
-      "city": "Lewisville",
-      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
-      "lat": 33.06454,
-      "lng": -97.005745,
       "region": "dallas"
     }
   ]

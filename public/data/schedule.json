@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T19:01:34.081Z",
+  "generatedAt": "2026-12-16T22:20:56.766Z",
   "sources": [
     {
       "id": "austin-club-openplay",
@@ -12,8 +12,8 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-12-16T18:54:59.981Z",
-      "count": 265
+      "checkedAt": "2026-12-16T22:14:52.372Z",
+      "count": 260
     },
     {
       "id": "austin-picklehaus",
@@ -25,8 +25,8 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-12-16T18:54:59.982Z",
-      "count": 131
+      "checkedAt": "2026-12-16T22:14:52.373Z",
+      "count": 127
     },
     {
       "id": "holy-pickle",
@@ -38,7 +38,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-12-16T18:54:59.982Z",
+      "checkedAt": "2026-12-16T22:14:52.374Z",
       "count": 0
     },
     {
@@ -51,7 +51,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-12-16T18:54:59.982Z",
+      "checkedAt": "2026-12-16T22:14:52.374Z",
       "count": 18
     },
     {
@@ -64,7 +64,7 @@
       "kind": "Venue's schedule page",
       "site": "https://goteamup.com/w9142954/p/9142954-atx-beach/memberships/223927/",
       "ok": true,
-      "checkedAt": "2026-12-16T14:14:53.275Z",
+      "checkedAt": "2026-12-16T22:14:52.376Z",
       "count": 2
     },
     {
@@ -104,7 +104,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-16T18:13:25.094Z",
+      "checkedAt": "2026-12-16T22:14:52.377Z",
       "count": 7
     },
     {
@@ -131,7 +131,7 @@
         }
       ],
       "ok": false,
-      "checkedAt": "2026-12-16T18:54:59.983Z",
+      "checkedAt": "2026-12-16T22:14:52.780Z",
       "failingSince": "2026-12-15T22:14:44.359Z",
       "error": "https://sweatpals.com/host/ATXBeach: host page has no event lists; https://sweatpals.com/host/atxsandsocial: host page has no event lists; https://sweatpals.com/host/letsvolleyatx: host page has no event lists",
       "kept": 2
@@ -152,7 +152,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-16T14:14:54.882Z",
+      "checkedAt": "2026-12-16T22:14:53.485Z",
       "count": 0
     },
     {
@@ -171,7 +171,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-16T14:14:55.777Z",
+      "checkedAt": "2026-12-16T22:14:54.504Z",
       "count": 0
     },
     {
@@ -190,7 +190,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-16T14:14:55.903Z",
+      "checkedAt": "2026-12-16T22:14:54.807Z",
       "count": 10
     },
     {
@@ -203,7 +203,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-12-16T18:54:59.983Z",
+      "checkedAt": "2026-12-16T22:14:56.219Z",
       "count": 43
     },
     {
@@ -216,7 +216,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-12-16T18:55:00.277Z",
+      "checkedAt": "2026-12-16T22:14:57.997Z",
       "count": 25
     },
     {
@@ -246,7 +246,7 @@
       "kind": "City parks schedule",
       "site": "https://parks.georgetown.org/?p=18244",
       "ok": false,
-      "checkedAt": "2026-12-16T18:55:01.758Z",
+      "checkedAt": "2026-12-16T22:14:58.905Z",
       "failingSince": "2026-11-15T16:13:18.374Z",
       "error": "fetch failed",
       "kept": 0
@@ -271,7 +271,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-16T18:13:30.485Z",
+      "checkedAt": "2026-12-16T22:14:59.048Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -356,7 +356,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-16T14:15:06.880Z",
+      "checkedAt": "2026-12-16T22:15:01.269Z",
       "count": 11,
       "warnings": [
         "venue \"Intentional Sports\" isn't in its region's venues.json"
@@ -439,11 +439,19 @@
         {
           "name": "Katy Stars",
           "url": "https://reclub.co/clubs/@katy-stars"
+        },
+        {
+          "name": "Uhd Womens Volleyball",
+          "url": "https://reclub.co/clubs/@uhd-womens-volleyball"
+        },
+        {
+          "name": "Katy Womens Volleyball League",
+          "url": "https://reclub.co/clubs/@katy-womens-volleyball-league"
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-16T18:13:38.112Z",
-      "count": 27
+      "checkedAt": "2026-12-16T22:15:05.433Z",
+      "count": 35
     },
     {
       "id": "houston-city-active",
@@ -468,7 +476,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": false,
-      "checkedAt": "2026-12-16T18:55:01.974Z",
+      "checkedAt": "2026-12-16T22:15:05.583Z",
       "failingSince": "2026-12-15T22:15:02.348Z",
       "error": "https://sweatpals.com/host/HoustonSandVolleyball: host page has no event lists",
       "kept": 0
@@ -493,7 +501,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-16T18:13:57.617Z",
+      "checkedAt": "2026-12-16T22:15:06.733Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -501,150 +509,6 @@
     }
   ],
   "sessions": [
-    {
-      "id": "openplay-austin-pickle-ranch-01a213d5-9972-7eeb-8e55-3dd28d69ec95",
-      "date": "2026-12-16",
-      "start": "12:00",
-      "end": "15:00",
-      "sport": "pickleball",
-      "title": "Open Play: 4.25+ DUPR",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "4.25+",
-      "price": "$12 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 16, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a213d5-9972-7eeb-8e55-3dd28d69ec95",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-16",
-      "venueId": "austin-pickle-ranch",
-      "lat": 30.37374,
-      "lng": -97.67913,
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-eastside-paddle-club-01a263bb-32b4-7667-91eb-5965b189bff8",
-      "date": "2026-12-16",
-      "start": "12:00",
-      "end": "14:00",
-      "sport": "pickleball",
-      "title": "Level 1 Session (Beginner Open Play)",
-      "venue": "Eastside Paddle Club",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "Beginner",
-      "price": "$15 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 16, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://espc.podplay.app/community/events/01a263bb-32b4-7667-91eb-5965b189bff8",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-16",
-      "venueId": "austin-eastside-paddle",
-      "lat": 30.26137,
-      "lng": -97.69818,
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a17012-76ae-7bbd-974b-f3ce6804c8b6",
-      "date": "2026-12-16",
-      "start": "12:00",
-      "end": "14:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 3",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$12 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 16, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a17012-76ae-7bbd-974b-f3ce6804c8b6",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-16",
-      "venueId": "austin-pickle-ranch",
-      "lat": 30.37374,
-      "lng": -97.67913,
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-pickle-pit-stop-a7c0df781abb0d2f",
-      "date": "2026-12-16",
-      "start": "12:00",
-      "end": "14:00",
-      "sport": "pickleball",
-      "title": "Open Play- Advanced (Suggested DUPR 4.00-5.00)",
-      "venue": "Pickle Pit Stop",
-      "city": "Austin",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "4.00–5.00",
-      "price": "$18 / person (venue rate; confirm)",
-      "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 16, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://app.courtreserve.com/Online/Events/Details/15273/JKX4ITY15273305?resId=63837538",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-16",
-      "venueId": "austin-pickle-pit-stop",
-      "lat": 30.19321,
-      "lng": -97.97165,
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a1704c-9303-7bbd-9807-17b726614d83",
-      "date": "2026-12-16",
-      "start": "12:00",
-      "end": "14:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 1 / Level 2",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$12 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 16, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a1704c-9303-7bbd-9807-17b726614d83",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-16",
-      "venueId": "austin-pickle-ranch",
-      "lat": 30.37374,
-      "lng": -97.67913,
-      "status": "scheduled"
-    },
     {
       "id": "openplay-austin-pickle-ranch-01a1705a-ea12-7bbd-9860-a47ee11c5f02",
       "date": "2026-12-16",
@@ -8186,88 +8050,6 @@
       "status": "scheduled"
     },
     {
-      "id": "opencourt-0c1bb505-9703-40b0-9926-34211f09ccf5",
-      "date": "2026-12-16",
-      "start": "12:00",
-      "end": "14:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 1 · Beginner",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$8 / person (nonmember)",
-      "level": "0–2.49 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/0c1bb505-9703-40b0-9926-34211f09ccf5",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/0c1bb505-9703-40b0-9926-34211f09ccf5",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-16",
-      "venueId": "austin-picklehaus",
-      "lat": 30.44797,
-      "lng": -97.56099,
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-58de806d-224a-4004-9739-3c7bf6368ca8",
-      "date": "2026-12-16",
-      "start": "13:00",
-      "end": "15:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · All Levels $5 Happy Hour Open Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$5 / person (nonmember)",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/58de806d-224a-4004-9739-3c7bf6368ca8",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/58de806d-224a-4004-9739-3c7bf6368ca8",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-16",
-      "venueId": "austin-picklehaus",
-      "lat": 30.44797,
-      "lng": -97.56099,
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-f87a8908-f308-44b2-82ae-92ae900924c4",
-      "date": "2026-12-16",
-      "start": "14:00",
-      "end": "16:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · All Levels $5 Happy Hour Open Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$5 / person (nonmember)",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/f87a8908-f308-44b2-82ae-92ae900924c4",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/f87a8908-f308-44b2-82ae-92ae900924c4",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-16",
-      "venueId": "austin-picklehaus",
-      "lat": 30.44797,
-      "lng": -97.56099,
-      "status": "scheduled"
-    },
-    {
       "id": "opencourt-948937c9-7a86-43b8-ac0f-d241f72c6b56",
       "date": "2026-12-16",
       "start": "16:00",
@@ -8380,34 +8162,6 @@
       "status": "scheduled"
     },
     {
-      "id": "opencourt-7ca192d9-1b9a-4366-b95a-7097547d6c00",
-      "date": "2026-12-16",
-      "start": "18:00",
-      "end": "20:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Gated 3.2+ Open Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "3.2–6 required",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/7ca192d9-1b9a-4366-b95a-7097547d6c00",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/7ca192d9-1b9a-4366-b95a-7097547d6c00",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-16",
-      "venueId": "austin-picklehaus",
-      "lat": 30.44797,
-      "lng": -97.56099,
-      "status": "scheduled"
-    },
-    {
       "id": "opencourt-3e06d29a-2ae2-41ae-bfb1-8d53a1585be1",
       "date": "2026-12-16",
       "start": "19:00",
@@ -8464,6 +8218,62 @@
       "status": "scheduled"
     },
     {
+      "id": "opencourt-83526699-c970-4028-a7c7-0575f0972ccf",
+      "date": "2026-12-16",
+      "start": "20:00",
+      "end": "22:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 2 · Intermediate",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "2.5–3.59 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/83526699-c970-4028-a7c7-0575f0972ccf",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/83526699-c970-4028-a7c7-0575f0972ccf",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-c283d1a5-4249-4720-a518-9bb726ebb4c4",
+      "date": "2026-12-16",
+      "start": "21:00",
+      "end": "23:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Level 2 · Intermediate",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$15 / person (nonmember)",
+      "level": "2.5–3.59 recommended",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/c283d1a5-4249-4720-a518-9bb726ebb4c4",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/c283d1a5-4249-4720-a518-9bb726ebb4c4",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
+      "status": "scheduled"
+    },
+    {
       "id": "opencourt-f1576625-edda-455a-bed3-5a85d231620b",
       "date": "2026-12-16",
       "start": "21:00",
@@ -8480,6 +8290,33 @@
       "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/f1576625-edda-455a-bed3-5a85d231620b",
       "signup": {
         "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/f1576625-edda-455a-bed3-5a85d231620b",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
+      "status": "scheduled"
+    },
+    {
+      "id": "opencourt-041fc385-237a-45fc-8318-b8951cc093cc",
+      "date": "2026-12-16",
+      "start": "22:00",
+      "end": "24:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · Unrestricted Open Play (Late Night)",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$8 / person (nonmember)",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/041fc385-237a-45fc-8318-b8951cc093cc",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/041fc385-237a-45fc-8318-b8951cc093cc",
         "label": "View event & book"
       },
       "sourceId": "austin-picklehaus",
@@ -8520,22 +8357,22 @@
       "status": "scheduled"
     },
     {
-      "id": "opencourt-c283d1a5-4249-4720-a518-9bb726ebb4c4",
+      "id": "opencourt-0c1bb505-9703-40b0-9926-34211f09ccf5",
       "date": "2026-12-16",
-      "start": "21:00",
-      "end": "23:00",
+      "start": "12:00",
+      "end": "14:00",
       "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 2 · Intermediate",
+      "title": "Austin PickleHaus · Level 1 · Beginner",
       "venue": "Austin PickleHaus",
       "city": "Pflugerville",
       "surface": "indoor",
       "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "2.5–3.59 recommended",
+      "price": "$8 / person (nonmember)",
+      "level": "0–2.49 recommended",
       "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/c283d1a5-4249-4720-a518-9bb726ebb4c4",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/0c1bb505-9703-40b0-9926-34211f09ccf5",
       "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/c283d1a5-4249-4720-a518-9bb726ebb4c4",
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/0c1bb505-9703-40b0-9926-34211f09ccf5",
         "label": "View event & book"
       },
       "sourceId": "austin-picklehaus",
@@ -8604,49 +8441,21 @@
       "status": "scheduled"
     },
     {
-      "id": "opencourt-83526699-c970-4028-a7c7-0575f0972ccf",
+      "id": "opencourt-58de806d-224a-4004-9739-3c7bf6368ca8",
       "date": "2026-12-16",
-      "start": "20:00",
-      "end": "22:00",
+      "start": "13:00",
+      "end": "15:00",
       "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 2 · Intermediate",
+      "title": "Austin PickleHaus · All Levels $5 Happy Hour Open Play",
       "venue": "Austin PickleHaus",
       "city": "Pflugerville",
       "surface": "indoor",
       "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "2.5–3.59 recommended",
+      "price": "$5 / person (nonmember)",
       "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/83526699-c970-4028-a7c7-0575f0972ccf",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/58de806d-224a-4004-9739-3c7bf6368ca8",
       "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/83526699-c970-4028-a7c7-0575f0972ccf",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-16",
-      "venueId": "austin-picklehaus",
-      "lat": 30.44797,
-      "lng": -97.56099,
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-041fc385-237a-45fc-8318-b8951cc093cc",
-      "date": "2026-12-16",
-      "start": "22:00",
-      "end": "24:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Unrestricted Open Play (Late Night)",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$8 / person (nonmember)",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/041fc385-237a-45fc-8318-b8951cc093cc",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/041fc385-237a-45fc-8318-b8951cc093cc",
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/58de806d-224a-4004-9739-3c7bf6368ca8",
         "label": "View event & book"
       },
       "sourceId": "austin-picklehaus",
@@ -8687,6 +8496,33 @@
       "status": "scheduled"
     },
     {
+      "id": "opencourt-f87a8908-f308-44b2-82ae-92ae900924c4",
+      "date": "2026-12-16",
+      "start": "14:00",
+      "end": "16:00",
+      "sport": "pickleball",
+      "title": "Austin PickleHaus · All Levels $5 Happy Hour Open Play",
+      "venue": "Austin PickleHaus",
+      "city": "Pflugerville",
+      "surface": "indoor",
+      "type": "Open play",
+      "price": "$5 / person (nonmember)",
+      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/f87a8908-f308-44b2-82ae-92ae900924c4",
+      "signup": {
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/f87a8908-f308-44b2-82ae-92ae900924c4",
+        "label": "View event & book"
+      },
+      "sourceId": "austin-picklehaus",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "austin-picklehaus",
+      "lat": 30.44797,
+      "lng": -97.56099,
+      "status": "scheduled"
+    },
+    {
       "id": "opencourt-c603eb08-8d32-4b73-b59e-78fd0033414d",
       "date": "2026-12-17",
       "start": "11:00",
@@ -8715,22 +8551,22 @@
       "status": "scheduled"
     },
     {
-      "id": "opencourt-ba080dfb-8698-44a2-8159-8f485dc0dc48",
+      "id": "opencourt-49aa4b96-d2f7-4a4f-905b-2931e929f121",
       "date": "2026-12-17",
-      "start": "20:00",
-      "end": "22:00",
+      "start": "19:00",
+      "end": "21:00",
       "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 1 · Beginner",
+      "title": "Austin PickleHaus · Level 3 · Advanced",
       "venue": "Austin PickleHaus",
       "city": "Pflugerville",
       "surface": "indoor",
       "type": "Open play",
       "price": "$15 / person (nonmember)",
-      "level": "0–2.49 recommended",
+      "level": "3.6–6 recommended",
       "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/ba080dfb-8698-44a2-8159-8f485dc0dc48",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/49aa4b96-d2f7-4a4f-905b-2931e929f121",
       "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/ba080dfb-8698-44a2-8159-8f485dc0dc48",
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/49aa4b96-d2f7-4a4f-905b-2931e929f121",
         "label": "View event & book"
       },
       "sourceId": "austin-picklehaus",
@@ -8799,50 +8635,22 @@
       "status": "scheduled"
     },
     {
-      "id": "opencourt-20654320-6c2a-4cec-a9fd-a38a62cb28a2",
+      "id": "opencourt-1299d0be-0732-4b71-9d1c-1c84334ad908",
       "date": "2026-12-17",
       "start": "19:00",
       "end": "21:00",
       "sport": "pickleball",
-      "title": "Austin PickleHaus · Mixed Night · Gated 3.6+",
+      "title": "Austin PickleHaus · Level 2 · Intermediate",
       "venue": "Austin PickleHaus",
       "city": "Pflugerville",
       "surface": "indoor",
       "type": "Open play",
       "price": "$15 / person (nonmember)",
-      "level": "3.6–6 required",
+      "level": "2.5–3.59 recommended",
       "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/20654320-6c2a-4cec-a9fd-a38a62cb28a2",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/1299d0be-0732-4b71-9d1c-1c84334ad908",
       "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/20654320-6c2a-4cec-a9fd-a38a62cb28a2",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-16",
-      "venueId": "austin-picklehaus",
-      "lat": 30.44797,
-      "lng": -97.56099,
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-69c52e59-2ac7-49e3-b6d7-697992f539e1",
-      "date": "2026-12-17",
-      "start": "21:00",
-      "end": "23:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Gated 4.0+ Open Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "4–6 required",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/69c52e59-2ac7-49e3-b6d7-697992f539e1",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/69c52e59-2ac7-49e3-b6d7-697992f539e1",
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/1299d0be-0732-4b71-9d1c-1c84334ad908",
         "label": "View event & book"
       },
       "sourceId": "austin-picklehaus",
@@ -8994,22 +8802,22 @@
       "status": "scheduled"
     },
     {
-      "id": "opencourt-935e8ef8-1f41-4731-ac17-f6ec9c92b9a7",
+      "id": "opencourt-048a7101-5e04-4d18-a67f-cab0d7e5a9c7",
       "date": "2026-12-17",
       "start": "18:00",
       "end": "20:00",
       "sport": "pickleball",
-      "title": "Austin PickleHaus · Women's Doubles · Gated 3.2+",
+      "title": "Austin PickleHaus · Level 2 · Intermediate",
       "venue": "Austin PickleHaus",
       "city": "Pflugerville",
       "surface": "indoor",
       "type": "Open play",
       "price": "$15 / person (nonmember)",
-      "level": "3.2–6 required",
+      "level": "2.5–3.59 recommended",
       "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/935e8ef8-1f41-4731-ac17-f6ec9c92b9a7",
+      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/048a7101-5e04-4d18-a67f-cab0d7e5a9c7",
       "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/935e8ef8-1f41-4731-ac17-f6ec9c92b9a7",
+        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/048a7101-5e04-4d18-a67f-cab0d7e5a9c7",
         "label": "View event & book"
       },
       "sourceId": "austin-picklehaus",
@@ -9019,7 +8827,8 @@
       "venueId": "austin-picklehaus",
       "lat": 30.44797,
       "lng": -97.56099,
-      "status": "scheduled"
+      "status": "rescheduled",
+      "previousStart": "2026-12-17 17:00"
     },
     {
       "id": "opencourt-cab4b7ce-1cd8-459d-81a4-a6894d5931af",
@@ -9119,34 +8928,6 @@
       "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/a96aaf80-863c-43c9-bc28-46ef5715d506",
       "signup": {
         "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/a96aaf80-863c-43c9-bc28-46ef5715d506",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-16",
-      "venueId": "austin-picklehaus",
-      "lat": 30.44797,
-      "lng": -97.56099,
-      "status": "scheduled"
-    },
-    {
-      "id": "opencourt-048a7101-5e04-4d18-a67f-cab0d7e5a9c7",
-      "date": "2026-12-17",
-      "start": "17:00",
-      "end": "19:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · Level 2 · Intermediate",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "2.5–3.59 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/048a7101-5e04-4d18-a67f-cab0d7e5a9c7",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/048a7101-5e04-4d18-a67f-cab0d7e5a9c7",
         "label": "View event & book"
       },
       "sourceId": "austin-picklehaus",
@@ -11164,34 +10945,6 @@
       "status": "scheduled"
     },
     {
-      "id": "opencourt-54642624-1b4b-4d42-8c5c-d6b7fee2a504",
-      "date": "2026-12-22",
-      "start": "19:00",
-      "end": "22:00",
-      "sport": "pickleball",
-      "title": "Austin PickleHaus · 4.5 + Group",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "surface": "indoor",
-      "type": "Open play",
-      "price": "$15 / person (nonmember)",
-      "level": "4.3–6 recommended",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "source": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/54642624-1b4b-4d42-8c5c-d6b7fee2a504",
-      "signup": {
-        "url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/54642624-1b4b-4d42-8c5c-d6b7fee2a504",
-        "label": "View event & book"
-      },
-      "sourceId": "austin-picklehaus",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-16",
-      "venueId": "austin-picklehaus",
-      "lat": 30.44797,
-      "lng": -97.56099,
-      "status": "scheduled"
-    },
-    {
       "id": "opencourt-72ef4e09-ea8e-46f2-ab2b-8bc4e4f334c6",
       "date": "2026-12-22",
       "start": "22:00",
@@ -11840,8 +11593,9 @@
       "surface": "indoor",
       "type": "Open play",
       "level": "Adults · Olivia",
+      "full": true,
       "capacity": 18,
-      "spotsLeft": 18,
+      "spotsLeft": 0,
       "classId": "w2WndHWri9pnsDwCczGN",
       "signup": {
         "url": "https://app.arketa.co/volleyworld/checkout/w2WndHWri9pnsDwCczGN",
@@ -11870,7 +11624,7 @@
       "type": "Training",
       "level": "Adults · Adan",
       "capacity": 12,
-      "spotsLeft": 3,
+      "spotsLeft": 2,
       "classId": "ztBVzUnGLcFSA2m9SIRH",
       "signup": {
         "url": "https://app.arketa.co/volleyworld/checkout/ztBVzUnGLcFSA2m9SIRH",
@@ -11885,7 +11639,23 @@
       "venueId": "volleyworld-pflugerville",
       "lat": 30.48951,
       "lng": -97.55618,
-      "status": "scheduled"
+      "status": "scheduled",
+      "alsoOn": [
+        {
+          "sourceId": "reclub",
+          "id": "reclub-WAOO5S",
+          "title": "Adult Training w/Adan",
+          "signup": {
+            "url": "https://reclub.co/m/WAOO5S",
+            "label": "Sign up on Reclub"
+          },
+          "source": "https://reclub.co/m/WAOO5S"
+        }
+      ],
+      "price": "$25",
+      "fieldSources": {
+        "price": "reclub"
+      }
     },
     {
       "id": "volleyworld-2026-12-18-19:30-georgetown",
@@ -12708,34 +12478,6 @@
       "status": "scheduled"
     },
     {
-      "id": "meetup-pickleland-event_317596892-2026-12-16",
-      "date": "2026-12-16",
-      "start": "12:00",
-      "end": "14:00",
-      "title": "12pm Pickleball - Make New Friends & Learn How to Play!",
-      "venue": "Pickleland",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "All levels",
-      "price": null,
-      "note": "Hosted by North Austin Pickleball Community.",
-      "signup": {
-        "url": "https://www.meetup.com/north-austin-pickleball-community-at-pickleland/events/317596892/",
-        "label": "Details and RSVP"
-      },
-      "source": "https://www.meetup.com/north-austin-pickleball-community-at-pickleland/events/317596892/",
-      "sourceId": "austin-pickleball-meetup",
-      "sport": "pickleball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-16",
-      "venueId": "austin-pickleland",
-      "lat": 30.48954,
-      "lng": -97.55618,
-      "status": "scheduled"
-    },
-    {
       "id": "meetup-pickleland-event_317617442-2026-12-18",
       "date": "2026-12-18",
       "start": "08:00",
@@ -12977,6 +12719,34 @@
         "label": "Details and RSVP"
       },
       "source": "https://www.meetup.com/north-austin-pickleball-community-at-pickleland/events/317651627/",
+      "sourceId": "austin-pickleball-meetup",
+      "sport": "pickleball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "austin-pickleland",
+      "lat": 30.48954,
+      "lng": -97.55618,
+      "status": "scheduled"
+    },
+    {
+      "id": "meetup-pickleland-event_317661998-2026-12-21",
+      "date": "2026-12-21",
+      "start": "14:00",
+      "end": "16:00",
+      "title": "2pm Pickleball - Make New Friends & Learn How to Play!",
+      "venue": "Pickleland",
+      "city": "Austin",
+      "surface": "unspecified",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by North Austin Pickleball Community.",
+      "signup": {
+        "url": "https://www.meetup.com/north-austin-pickleball-community-at-pickleland/events/317661998/",
+        "label": "Details and RSVP"
+      },
+      "source": "https://www.meetup.com/north-austin-pickleball-community-at-pickleland/events/317661998/",
       "sourceId": "austin-pickleball-meetup",
       "sport": "pickleball",
       "region": "austin",
@@ -15998,12 +15768,41 @@
       "level": "All levels",
       "price": "$10",
       "note": "Hosted by Houston Stars (Adults), every Wednesday.",
-      "capacity": 20,
+      "capacity": 120,
       "signup": {
         "url": "https://reclub.co/m/T79R6O",
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/T79R6O",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "src-houston-stars",
+      "lat": 29.836397,
+      "lng": -95.49456,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-B0TG9J",
+      "date": "2026-12-17",
+      "start": "21:00",
+      "end": "24:00",
+      "title": "Men’s Advanced (BB+) King of the Court",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Houston Stars (Adults), every Thursday.",
+      "capacity": 48,
+      "signup": {
+        "url": "https://reclub.co/m/B0TG9J",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/B0TG9J",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
@@ -16712,6 +16511,151 @@
       "venueId": "src-katy-sports-complex",
       "lat": 29.802666,
       "lng": -95.762695,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-OQ09BU",
+      "date": "2026-12-16",
+      "start": "17:00",
+      "end": "19:00",
+      "title": "UHD Women’s Volleyball open gym",
+      "venue": "UHD Wellness and Success Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by UHD Women’s Volleyball.",
+      "capacity": 18,
+      "signup": {
+        "url": "https://reclub.co/m/OQ09BU",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/OQ09BU",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "src-uhd-wellness-and-success-center",
+      "lat": 29.768621,
+      "lng": -95.35935,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-PY7AII",
+      "date": "2026-12-23",
+      "start": "17:00",
+      "end": "19:00",
+      "title": "UHD Women’s Volleyball open gym",
+      "venue": "UHD Wellness and Success Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by UHD Women’s Volleyball.",
+      "capacity": 18,
+      "signup": {
+        "url": "https://reclub.co/m/PY7AII",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/PY7AII",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "src-uhd-wellness-and-success-center",
+      "lat": 29.768621,
+      "lng": -95.35935,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-JCL9GI",
+      "date": "2026-12-30",
+      "start": "16:00",
+      "end": "18:00",
+      "title": "UHD Women’s Volleyball open gym",
+      "venue": "UHD Wellness and Success Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by UHD Women’s Volleyball.",
+      "capacity": 18,
+      "signup": {
+        "url": "https://reclub.co/m/JCL9GI",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/JCL9GI",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "src-uhd-wellness-and-success-center",
+      "lat": 29.768621,
+      "lng": -95.35935,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-YQ7AU3",
+      "date": "2026-12-17",
+      "start": "21:00",
+      "end": "22:00",
+      "title": "Ladies Intermediate Open Play",
+      "venue": "1808 Woodcreek Bend Ln",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$9",
+      "note": "Hosted by Katy Women’s Volleyball League, every Thursday.",
+      "capacity": 24,
+      "signup": {
+        "url": "https://reclub.co/m/YQ7AU3",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/YQ7AU3",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "src-1808-woodcreek-bend-ln",
+      "lat": 29.7582,
+      "lng": -95.8325,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-ZHP4RK",
+      "date": "2026-12-22",
+      "start": "21:00",
+      "end": "23:00",
+      "title": "Tuesday Team Play",
+      "venue": "1808 Woodcreek Bend Ln",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$7",
+      "note": "Hosted by Katy Women’s Volleyball League, every Tuesday.",
+      "capacity": 60,
+      "signup": {
+        "url": "https://reclub.co/m/ZHP4RK",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/ZHP4RK",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "src-1808-woodcreek-bend-ln",
+      "lat": 29.7582,
+      "lng": -95.8325,
       "status": "scheduled"
     },
     {
@@ -19152,21 +19096,12 @@
       "region": "austin"
     },
     {
-      "id": "src-southwest-community-center",
-      "name": "Southwest Community Center",
-      "city": "Fort Worth",
-      "address": "6300 Welch Avenue, Fort Worth, TX, 76133",
-      "lat": 32.6548,
-      "lng": -97.38199,
-      "region": "dallas"
-    },
-    {
-      "id": "src-martin-luther-king-community-center",
-      "name": "Martin Luther King Community Center",
-      "city": "Fort Worth",
-      "address": "5565 Truman Drive, Fort Worth, TX, 76112",
-      "lat": 32.72472,
-      "lng": -97.23534,
+      "id": "src-usspt",
+      "name": "USSPT",
+      "city": "Lewisville",
+      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
+      "lat": 33.06454,
+      "lng": -97.005745,
       "region": "dallas"
     },
     {
@@ -19287,6 +19222,42 @@
       "region": "houston"
     },
     {
+      "id": "src-uhd-wellness-and-success-center",
+      "name": "UHD Wellness and Success Center",
+      "city": "Houston",
+      "address": "1000 Naylor St, Houston, Tx",
+      "lat": 29.768621,
+      "lng": -95.35935,
+      "region": "houston"
+    },
+    {
+      "id": "src-1808-woodcreek-bend-ln",
+      "name": "1808 Woodcreek Bend Ln",
+      "city": "Houston",
+      "address": "1808 Woodcreek Bend Lane, Katy, TX",
+      "lat": 29.7582,
+      "lng": -95.8325,
+      "region": "houston"
+    },
+    {
+      "id": "src-southwest-community-center",
+      "name": "Southwest Community Center",
+      "city": "Fort Worth",
+      "address": "6300 Welch Avenue, Fort Worth, TX, 76133",
+      "lat": 32.6548,
+      "lng": -97.38199,
+      "region": "dallas"
+    },
+    {
+      "id": "src-martin-luther-king-community-center",
+      "name": "Martin Luther King Community Center",
+      "city": "Fort Worth",
+      "address": "5565 Truman Drive, Fort Worth, TX, 76112",
+      "lat": 32.72472,
+      "lng": -97.23534,
+      "region": "dallas"
+    },
+    {
       "id": "src-fonde-community-center",
       "name": "Fonde Community Center",
       "city": "Houston",
@@ -19303,15 +19274,12 @@
       "lat": 29.87577,
       "lng": -95.36899,
       "region": "houston"
-    },
+    }
+  ],
+  "merged": [
     {
-      "id": "src-usspt",
-      "name": "USSPT",
-      "city": "Lewisville",
-      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
-      "lat": 33.06454,
-      "lng": -97.005745,
-      "region": "dallas"
+      "kept": "volleyworld-2026-12-16-21:00-pflugerville",
+      "dropped": "reclub-WAOO5S"
     }
   ]
 }

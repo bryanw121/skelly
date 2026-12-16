@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T19:01:34.081Z",
+  "generatedAt": "2026-12-16T22:20:56.766Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -84,11 +84,19 @@
         {
           "name": "Katy Stars",
           "url": "https://reclub.co/clubs/@katy-stars"
+        },
+        {
+          "name": "Uhd Womens Volleyball",
+          "url": "https://reclub.co/clubs/@uhd-womens-volleyball"
+        },
+        {
+          "name": "Katy Womens Volleyball League",
+          "url": "https://reclub.co/clubs/@katy-womens-volleyball-league"
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-16T18:13:38.112Z",
-      "count": 27
+      "checkedAt": "2026-12-16T22:15:05.433Z",
+      "count": 35
     },
     {
       "id": "houston-city-active",
@@ -113,7 +121,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": false,
-      "checkedAt": "2026-12-16T18:55:01.974Z",
+      "checkedAt": "2026-12-16T22:15:05.583Z",
       "failingSince": "2026-12-15T22:15:02.348Z",
       "error": "https://sweatpals.com/host/HoustonSandVolleyball: host page has no event lists",
       "kept": 0
@@ -133,12 +141,41 @@
       "level": "All levels",
       "price": "$10",
       "note": "Hosted by Houston Stars (Adults), every Wednesday.",
-      "capacity": 20,
+      "capacity": 120,
       "signup": {
         "url": "https://reclub.co/m/T79R6O",
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/T79R6O",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "src-houston-stars",
+      "lat": 29.836397,
+      "lng": -95.49456,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-B0TG9J",
+      "date": "2026-12-17",
+      "start": "21:00",
+      "end": "24:00",
+      "title": "Men’s Advanced (BB+) King of the Court",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Houston Stars (Adults), every Thursday.",
+      "capacity": 48,
+      "signup": {
+        "url": "https://reclub.co/m/B0TG9J",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/B0TG9J",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
@@ -850,6 +887,151 @@
       "status": "scheduled"
     },
     {
+      "id": "reclub-OQ09BU",
+      "date": "2026-12-16",
+      "start": "17:00",
+      "end": "19:00",
+      "title": "UHD Women’s Volleyball open gym",
+      "venue": "UHD Wellness and Success Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by UHD Women’s Volleyball.",
+      "capacity": 18,
+      "signup": {
+        "url": "https://reclub.co/m/OQ09BU",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/OQ09BU",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "src-uhd-wellness-and-success-center",
+      "lat": 29.768621,
+      "lng": -95.35935,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-PY7AII",
+      "date": "2026-12-23",
+      "start": "17:00",
+      "end": "19:00",
+      "title": "UHD Women’s Volleyball open gym",
+      "venue": "UHD Wellness and Success Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by UHD Women’s Volleyball.",
+      "capacity": 18,
+      "signup": {
+        "url": "https://reclub.co/m/PY7AII",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/PY7AII",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "src-uhd-wellness-and-success-center",
+      "lat": 29.768621,
+      "lng": -95.35935,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-JCL9GI",
+      "date": "2026-12-30",
+      "start": "16:00",
+      "end": "18:00",
+      "title": "UHD Women’s Volleyball open gym",
+      "venue": "UHD Wellness and Success Center",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by UHD Women’s Volleyball.",
+      "capacity": 18,
+      "signup": {
+        "url": "https://reclub.co/m/JCL9GI",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/JCL9GI",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "src-uhd-wellness-and-success-center",
+      "lat": 29.768621,
+      "lng": -95.35935,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-YQ7AU3",
+      "date": "2026-12-17",
+      "start": "21:00",
+      "end": "22:00",
+      "title": "Ladies Intermediate Open Play",
+      "venue": "1808 Woodcreek Bend Ln",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$9",
+      "note": "Hosted by Katy Women’s Volleyball League, every Thursday.",
+      "capacity": 24,
+      "signup": {
+        "url": "https://reclub.co/m/YQ7AU3",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/YQ7AU3",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "src-1808-woodcreek-bend-ln",
+      "lat": 29.7582,
+      "lng": -95.8325,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-ZHP4RK",
+      "date": "2026-12-22",
+      "start": "21:00",
+      "end": "23:00",
+      "title": "Tuesday Team Play",
+      "venue": "1808 Woodcreek Bend Ln",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$7",
+      "note": "Hosted by Katy Women’s Volleyball League, every Tuesday.",
+      "capacity": 60,
+      "signup": {
+        "url": "https://reclub.co/m/ZHP4RK",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/ZHP4RK",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-16",
+      "venueId": "src-1808-woodcreek-bend-ln",
+      "lat": 29.7582,
+      "lng": -95.8325,
+      "status": "scheduled"
+    },
+    {
       "id": "active-110579770",
       "days": [
         "Thu"
@@ -1280,6 +1462,24 @@
       "address": "22570 Franz Road, Katy, Tx",
       "lat": 29.802666,
       "lng": -95.762695,
+      "region": "houston"
+    },
+    {
+      "id": "src-uhd-wellness-and-success-center",
+      "name": "UHD Wellness and Success Center",
+      "city": "Houston",
+      "address": "1000 Naylor St, Houston, Tx",
+      "lat": 29.768621,
+      "lng": -95.35935,
+      "region": "houston"
+    },
+    {
+      "id": "src-1808-woodcreek-bend-ln",
+      "name": "1808 Woodcreek Bend Ln",
+      "city": "Houston",
+      "address": "1808 Woodcreek Bend Lane, Katy, TX",
+      "lat": 29.7582,
+      "lng": -95.8325,
       "region": "houston"
     },
     {
