@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T01:34:38.221Z",
+  "generatedAt": "2026-12-16T02:20:43.435Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,7 +87,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-16T01:15:50.658Z",
+      "checkedAt": "2026-12-16T02:14:31.590Z",
       "count": 31
     },
     {
@@ -113,7 +113,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": false,
-      "checkedAt": "2026-12-16T01:34:28.590Z",
+      "checkedAt": "2026-12-16T02:14:36.817Z",
       "failingSince": "2026-12-15T22:15:02.348Z",
       "error": "https://sweatpals.com/host/HoustonSandVolleyball: host page has no event lists",
       "kept": 0
@@ -133,7 +133,7 @@
       "level": "All levels",
       "price": "$7",
       "note": "Hosted by Houston Stars (Adults), every Tuesday.",
-      "capacity": 78,
+      "capacity": 48,
       "signup": {
         "url": "https://reclub.co/m/U0P4PD",
         "label": "Sign up on Reclub"
@@ -297,9 +297,9 @@
     {
       "id": "reclub-PV1K5J",
       "date": "2026-12-18",
-      "start": "20:00",
+      "start": "19:00",
       "end": "23:00",
-      "title": "Friday Intermediate Level + Up INDOOR Volleyball (2 Courts) ($10) @ Katy Sports (8 pm - 11 pm)",
+      "title": "Friday Intermediate Level + Up INDOOR Volleyball (2 Courts) ($10) @ Katy Sports (7 pm - 11 pm)",
       "venue": "Katy Sports Center",
       "city": "Houston",
       "surface": "indoor",
@@ -321,7 +321,8 @@
       "venueId": "src-katy-sports-center",
       "lat": 29.77552,
       "lng": -95.754074,
-      "status": "scheduled"
+      "status": "rescheduled",
+      "previousStart": "2026-12-18 20:00"
     },
     {
       "id": "reclub-6SXRE6",
