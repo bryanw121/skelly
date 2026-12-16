@@ -203,3 +203,51 @@ test('mergeEvents: an event its source stops listing stays, unconfirmed, until 3
   const past = run([{ ...ev, startDate: '2026-11-20' }], '2026-11-28');
   assert.equal(past.find((e) => e.id === 'e1'), undefined);
 });
+
+test('readEventSources follow: a listing\'s linked event pages are read (robots.txt and the cap respected)', async () => {
+  const { FOLLOW_MAX } = await import('../lib/event-sources.js');
+  const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
+  const at = { '@type': 'Place', name: 'Zilker Park', address: { '@type': 'PostalAddress', streetAddress: '2100 Barton Springs Rd', addressLocality: 'Austin' } };
+  const listing = `${ld({ '@type': 'ItemList', itemListElement: [{ '@type': 'ListItem', item: { '@type': 'Event', name: 'Holiday Market', url: 'https://v.test/event/holiday-market/1001/', startDate: '2026-12-19', location: at } }] })}
+    <a href="/event/holiday-market/1001/">again</a> <a href="/event/trail-of-lights/1002/">Trail</a> <a href="https://v.test/event/blocked-lights/1003/">x</a>
+    <a href="/event/gone-market/1004/">x</a> <a href="/events/december/">a list, not an event</a> <a href="https://other.test/event/x/1005/">elsewhere</a>`;
+  const pages = {
+    'https://v.test/events/': listing,
+    // An event page's own data, with no url: the page's address is the link.
+    'https://v.test/event/trail-of-lights/1002/': ld({ '@type': 'Event', name: 'Austin Trail of Lights', startDate: '2026-12-10', endDate: '2026-12-23', location: at }),
+    'https://v.test/event/blocked-lights/1003/': ld({ '@type': 'Event', name: 'Blocked Lights', startDate: '2026-12-10', location: at }),
+  };
+  const asked = [];
+  const get = async (u) => { asked.push(u); return pages[u] ? { ok: true, status: 200, text: pages[u] } : { ok: false, status: 404, text: '' }; };
+  const allowed = async (u) => !u.includes('blocked');
+  const src = { id: 'v', name: 'Visit Test', urls: ['https://v.test/events/'], follow: '^/event/[^/]+/\\d+/$' };
+  const regions = [{ id: 'austin', name: 'Austin, TX', center: REGION.center, radiusKm: 60 }];
+  const [r] = await readEventSources({ sources: [src] }, { get, today: TODAY, regions, allowed });
+  assert.equal(r.ok, true, 'a missing event page does not fail the source');
+  assert.deepEqual(r.events.map((e) => e.title).sort(), ['Austin Trail of Lights', 'Holiday Market']);
+  assert.equal(r.events.find((e) => e.title === 'Austin Trail of Lights').sourceUrl, 'https://v.test/event/trail-of-lights/1002/');
+  assert.deepEqual(asked, ['https://v.test/events/', 'https://v.test/event/trail-of-lights/1002/', 'https://v.test/event/gone-market/1004/'],
+    'not the listed one again, not one robots.txt closes, not another site, not a list page');
+  // Without a robots.txt answer nothing is followed; and a run reads at most FOLLOW_MAX event pages.
+  asked.length = 0;
+  await readEventSources({ sources: [src] }, { get, today: TODAY, regions });
+  assert.deepEqual(asked, ['https://v.test/events/']);
+  const many = Array.from({ length: FOLLOW_MAX + 5 }, (_, i) => `<a href="/event/e/${2000 + i}/">e</a>`).join('');
+  asked.length = 0;
+  await readEventSources({ sources: [src] }, { get: async (u) => { asked.push(u); return { ok: true, text: u.endsWith('/events/') ? many : '' }; }, today: TODAY, regions, allowed: async () => true });
+  assert.equal(asked.length, 1 + FOLLOW_MAX);
+});
+
+test('sameEvent / mergeEvents: listings from two cities are never one event, so no pin or venue crosses cities', () => {
+  // Dec 2026: Visit Austin's Miracle on 5th Street took a Tacoma church's pin and was listed in Seattle.
+  const miracle = { title: 'A Christmas Miracle Pop-Up Bar', startDate: '2026-11-12', endDate: '2026-12-30', venue: 'The Eleanor', source: 'Visit Austin', sourceId: 'visit-austin', sourceUrl: 'https://www.austintexas.org/event/miracle/380007/', region: 'austin' };
+  const tacoma = { title: 'A Christmas Miracle', startDate: '2026-12-20', venue: 'Pacific Center Church, 3211 112th St E', source: 'AllEvents', sourceId: 'allevents-seattle', sourceUrl: 'https://allevents.in/tacoma/a-christmas-miracle/1', region: 'seattle', lat: 47.25, lng: -122.44, located: 'source', startTime: '18:30' };
+  assert.equal(sameEvent(miracle, { ...tacoma, region: 'austin' }), true, 'the titles alone would match');
+  assert.equal(sameEvent(miracle, tacoma), false);
+  const out = mergeEvents({ events: [] }, [{ id: 'visit-austin', ok: true, events: [miracle] }, { id: 'allevents-seattle', ok: true, events: [tacoma] }], TODAY, ['Visit Austin', 'AllEvents']);
+  const m = out.find((e) => e.sourceId === 'visit-austin');
+  assert.deepEqual([m.region, m.lat, m.venue, m.startTime], ['austin', undefined, 'The Eleanor', undefined]);
+  // A copy poisoned by an earlier run heals: the last feed's Seattle copy lends nothing.
+  const healed = mergeEvents({ events: [{ ...miracle, region: 'seattle', lat: 47.25, lng: -122.44, located: 'source', venue: tacoma.venue }] }, [{ id: 'visit-austin', ok: true, events: [miracle] }], TODAY, ['Visit Austin']);
+  assert.deepEqual([healed[0].region, healed[0].lat, healed[0].venue], ['austin', undefined, 'The Eleanor']);
+});
