@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T02:22:41.204Z",
+  "generatedAt": "2026-12-16T03:48:32.869Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -87,7 +87,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-16T02:14:31.590Z",
+      "checkedAt": "2026-12-16T03:42:18.100Z",
       "count": 31
     },
     {
@@ -113,7 +113,7 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": false,
-      "checkedAt": "2026-12-16T02:22:31.802Z",
+      "checkedAt": "2026-12-16T03:42:24.489Z",
       "failingSince": "2026-12-15T22:15:02.348Z",
       "error": "https://sweatpals.com/host/HoustonSandVolleyball: host page has no event lists",
       "kept": 0
@@ -150,32 +150,32 @@
       "status": "scheduled"
     },
     {
-      "id": "reclub-0Z5Q2P",
-      "date": "2026-12-15",
-      "start": "18:00",
-      "end": "20:30",
-      "title": "YMCA Open Gym-1 court",
-      "venue": "Tellepsen Family Downtown YMCA",
+      "id": "reclub-T79R6O",
+      "date": "2026-12-16",
+      "start": "21:30",
+      "end": "24:00",
+      "title": "30PM (prepay to play)",
+      "venue": "Houston Stars",
       "city": "Houston",
       "surface": "indoor",
       "type": "Open play",
       "level": "All levels",
-      "price": null,
-      "note": "Hosted by Houston Vball, every Tuesday.",
-      "capacity": 10,
+      "price": "$10",
+      "note": "Hosted by Houston Stars (Adults), every Wednesday.",
+      "capacity": 120,
       "signup": {
-        "url": "https://reclub.co/m/0Z5Q2P",
+        "url": "https://reclub.co/m/T79R6O",
         "label": "Sign up on Reclub"
       },
-      "source": "https://reclub.co/m/0Z5Q2P",
+      "source": "https://reclub.co/m/T79R6O",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
       "timezone": "America/Chicago",
       "verifiedAt": "2026-12-15",
-      "venueId": "src-tellepsen-family-downtown-ymca",
-      "lat": 29.7521,
-      "lng": -95.3703,
+      "venueId": "src-houston-stars",
+      "lat": 29.836397,
+      "lng": -95.49456,
       "status": "scheduled"
     },
     {

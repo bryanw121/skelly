@@ -1,38 +1,8 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-16T02:22:41.204Z",
+  "generatedAt": "2026-12-16T03:48:32.869Z",
   "horizonDays": 28,
   "occurrences": [
-    {
-      "id": "reclub-0Z5Q2P",
-      "session_id": "reclub-0Z5Q2P",
-      "source_id": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "title": "YMCA Open Gym-1 court",
-      "venue": "Tellepsen Family Downtown YMCA",
-      "city": "Houston",
-      "level": "All levels",
-      "price": null,
-      "starts_at": "2026-12-16T00:00:00.000Z",
-      "ends_at": "2026-12-16T02:30:00.000Z",
-      "signup_url": "https://reclub.co/m/0Z5Q2P",
-      "signup_label": "Sign up on Reclub",
-      "note": "Hosted by Houston Vball, every Tuesday.",
-      "canceled": false,
-      "verified_at": "2026-12-15",
-      "attributes": {
-        "surface": "indoor",
-        "type": "Open play",
-        "capacity": 10
-      },
-      "venue_id": "src-tellepsen-family-downtown-ymca",
-      "status": "scheduled",
-      "previous_starts_at": null,
-      "lat": 29.7521,
-      "lng": -95.3703
-    },
     {
       "id": "reclub-ME9CED",
       "session_id": "reclub-ME9CED",
@@ -211,6 +181,36 @@
       "previous_starts_at": null,
       "lat": 29.7822,
       "lng": -95.45915
+    },
+    {
+      "id": "reclub-T79R6O",
+      "session_id": "reclub-T79R6O",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "30PM (prepay to play)",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "level": "All levels",
+      "price": "$10",
+      "starts_at": "2026-12-17T03:30:00.000Z",
+      "ends_at": "2026-12-17T06:00:00.000Z",
+      "signup_url": "https://reclub.co/m/T79R6O",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Houston Stars (Adults), every Wednesday.",
+      "canceled": false,
+      "verified_at": "2026-12-15",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 120
+      },
+      "venue_id": "src-houston-stars",
+      "status": "scheduled",
+      "previous_starts_at": null,
+      "lat": 29.836397,
+      "lng": -95.49456
     },
     {
       "id": "active-110579770-2026-12-17",

@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-16T02:22:41.204Z",
+  "generatedAt": "2026-12-16T03:48:32.869Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -621,67 +621,6 @@
       "previous_starts_at": null,
       "lat": 32.66901,
       "lng": -97.33189
-    },
-    {
-      "id": "openplay-pickle-pit-stop-477b9c3f537806be",
-      "session_id": "openplay-pickle-pit-stop-477b9c3f537806be",
-      "source_id": "austin-club-openplay",
-      "sport": "pickleball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "title": "Open Play- Advanced (Suggested DUPR 4.00-5.00)",
-      "venue": "Pickle Pit Stop",
-      "city": "Austin",
-      "level": "4.00–5.00",
-      "price": "$18 / person (venue rate; confirm)",
-      "starts_at": "2026-12-16T00:00:00.000Z",
-      "ends_at": "2026-12-16T02:00:00.000Z",
-      "signup_url": "https://app.courtreserve.com/Online/Events/Details/15273/BBTMGGK15273552?resId=65721345",
-      "signup_label": "Book with venue",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 15, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "canceled": false,
-      "verified_at": "2026-12-15",
-      "attributes": {
-        "surface": "indoor",
-        "type": "Open play",
-        "priceSource": "https://picklepitstop.com/book-your-session/courtreserve-open-play-calendar/",
-        "scheduleBasis": "directory_listing"
-      },
-      "venue_id": "austin-pickle-pit-stop",
-      "status": "rescheduled",
-      "previous_starts_at": "2026-12-16T01:00:00.000Z",
-      "lat": 30.19321,
-      "lng": -97.97165
-    },
-    {
-      "id": "reclub-0Z5Q2P",
-      "session_id": "reclub-0Z5Q2P",
-      "source_id": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "title": "YMCA Open Gym-1 court",
-      "venue": "Tellepsen Family Downtown YMCA",
-      "city": "Houston",
-      "level": "All levels",
-      "price": null,
-      "starts_at": "2026-12-16T00:00:00.000Z",
-      "ends_at": "2026-12-16T02:30:00.000Z",
-      "signup_url": "https://reclub.co/m/0Z5Q2P",
-      "signup_label": "Sign up on Reclub",
-      "note": "Hosted by Houston Vball, every Tuesday.",
-      "canceled": false,
-      "verified_at": "2026-12-15",
-      "attributes": {
-        "surface": "indoor",
-        "type": "Open play",
-        "capacity": 10
-      },
-      "venue_id": "src-tellepsen-family-downtown-ymca",
-      "status": "scheduled",
-      "previous_starts_at": null,
-      "lat": 29.7521,
-      "lng": -95.3703
     },
     {
       "id": "volleyworld-2026-12-15-18:00-georgetown",
@@ -3574,7 +3513,7 @@
         "surface": "indoor",
         "type": "Training",
         "capacity": 12,
-        "spotsLeft": 8,
+        "spotsLeft": 6,
         "classId": "ztBVzUnGLcFSA2m9SIRH"
       },
       "venue_id": "volleyworld-pflugerville",
@@ -3672,6 +3611,36 @@
       "previous_starts_at": null,
       "lat": 30.48951,
       "lng": -97.55618
+    },
+    {
+      "id": "reclub-T79R6O",
+      "session_id": "reclub-T79R6O",
+      "source_id": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "title": "30PM (prepay to play)",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "level": "All levels",
+      "price": "$10",
+      "starts_at": "2026-12-17T03:30:00.000Z",
+      "ends_at": "2026-12-17T06:00:00.000Z",
+      "signup_url": "https://reclub.co/m/T79R6O",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Houston Stars (Adults), every Wednesday.",
+      "canceled": false,
+      "verified_at": "2026-12-15",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 120
+      },
+      "venue_id": "src-houston-stars",
+      "status": "scheduled",
+      "previous_starts_at": null,
+      "lat": 29.836397,
+      "lng": -95.49456
     },
     {
       "id": "opencourt-041fc385-237a-45fc-8318-b8951cc093cc",
@@ -13729,6 +13698,36 @@
       "previous_starts_at": null,
       "lat": 30.70273,
       "lng": -97.83485
+    },
+    {
+      "id": "reclub-DUFZE5",
+      "session_id": "reclub-DUFZE5",
+      "source_id": "reclub",
+      "sport": "volleyball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "title": "Koi C/B Tuesday Coed Net Volleyball",
+      "venue": "Volleyworld (Pflugerville)",
+      "city": "Pflugerville",
+      "level": "C/B",
+      "price": "$12",
+      "starts_at": "2026-12-23T02:30:00.000Z",
+      "ends_at": "2026-12-23T05:30:00.000Z",
+      "signup_url": "https://reclub.co/m/DUFZE5",
+      "signup_label": "Sign up on Reclub",
+      "note": "Hosted by Vex Volleyball, every Tuesday.",
+      "canceled": false,
+      "verified_at": "2026-12-15",
+      "attributes": {
+        "surface": "indoor",
+        "type": "Open play",
+        "capacity": 36
+      },
+      "venue_id": "volleyworld-pflugerville",
+      "status": "scheduled",
+      "previous_starts_at": null,
+      "lat": 30.48951,
+      "lng": -97.55618
     },
     {
       "id": "opencourt-72ef4e09-ea8e-46f2-ab2b-8bc4e4f334c6",
