@@ -1,6 +1,7 @@
 // The Events tab after the revamp (#249): pure helpers, no DOM, no network (node tests import them).
 // What a row says, what "on now" means, which day is picked, the Filters sheet's choices and how
 // the list is ordered: nearest first when the viewer shared a location, else soonest.
+import { goodEnd } from '../lib/end-time.js';
 import { eventKind, eventTags, eventPlaceParts, eventPinName, isOn, isOnDay, nextOn, eventDays, lastDay, weekendRange } from './events-ui.js';
 import { matchesText, eventText, searchTags, eventTopics, searchTagLabel } from './search.js';
 import { inWindow } from './when.js';
@@ -80,7 +81,8 @@ export function whenLabel(when, today) {
 export function hoursOf(ev) {
   const a = toMin(ev.startTime), b = toMin(ev.endTime);
   if (a == null) return null;
-  if (b == null || b === a) return [a, null];
+  // An end earlier than the start is the next morning only up to 6 AM; "8 PM–2 PM" is a run's last show, not tonight's close (lib/event-times.js).
+  if (b == null || !goodEnd(ev.startTime, ev.endTime)) return [a, null];
   return [a, b > a ? b : b + 1440];
 }
 /**

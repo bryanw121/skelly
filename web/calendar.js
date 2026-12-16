@@ -3,6 +3,7 @@
 //
 // item: { title, date, endDate?, start?, end?, tz, location?, url?, details? }
 //   date / endDate "YYYY-MM-DD", start / end "HH:MM" local to tz (an IANA zone).
+import { goodEnd } from '../lib/end-time.js';
 
 const ymd = (iso) => iso.replaceAll('-', '');
 const hms = (t) => `${t.replace(':', '')}00`;
@@ -17,7 +18,7 @@ const plusHour = (t) => { const [h, m] = t.split(':').map(Number); return `${Str
 export function calendarSpan(item) {
   const oneDay = !item.endDate || item.endDate === item.date;
   if (item.start && oneDay) {
-    const end = item.end ?? plusHour(item.start);
+    const end = goodEnd(item.start, item.end) ? item.end : plusHour(item.start); // "8 PM–2 PM" isn't an 18-hour night (lib/event-times.js)
     const endDate = end <= item.start ? nextDay(item.date) : item.date;
     return { allDay: false, from: `${ymd(item.date)}T${hms(item.start)}`, to: `${ymd(endDate)}T${hms(end)}` };
   }
