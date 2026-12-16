@@ -5,7 +5,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { homeView, countFor, stillOn, hoursOf, addDays } from '../web/home.js';
 import { lastDay } from '../web/events-ui.js';
 
@@ -71,10 +72,10 @@ function* files(dir) {
   }
 }
 test('web/ picks upcoming events only through stillOn', () => {
-  const root = new URL('..', import.meta.url).pathname;
+  const root = fileURLToPath(new URL('..', import.meta.url));
   const dateOnly = /(lastDay\([^)]*\)|\.endDate \?\? [\w.!]*startDate\)?)\s*>=\s*(today|NOW\.iso|ctx\.today\(\))/;
   for (const p of files(join(root, 'web'))) {
-    const rel = p.slice(root.length);
+    const rel = relative(root, p).split(sep).join('/');
     if (ALLOWED[rel]) continue;
     readFileSync(p, 'utf8').split('\n').forEach((line, i) => {
       assert.ok(!dateOnly.test(line), `${rel}:${i + 1} picks events by day alone, so ones that ended today stay listed. Use stillOn (web/home.js).\n  ${line.trim()}`);
