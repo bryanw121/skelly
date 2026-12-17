@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        255,
         252,
         267,
         267,
@@ -11,13 +10,14 @@
         260,
         260,
         258,
-        275
+        275,
+        280
       ],
-      "sessions": 275,
+      "sessions": 280,
       "coverage": {
         "end": 1,
         "price": 1,
-        "level": 0.71,
+        "level": 0.7,
         "venue": 1,
         "city": 1,
         "surface": 1,
@@ -29,7 +29,6 @@
     },
     "austin-picklehaus": {
       "counts": [
-        126,
         131,
         131,
         131,
@@ -38,6 +37,7 @@
         127,
         127,
         126,
+        128,
         128
       ],
       "sessions": 128,
@@ -81,9 +81,9 @@
         18,
         18,
         18,
-        18
+        17
       ],
-      "sessions": 18,
+      "sessions": 17,
       "coverage": {
         "end": 1,
         "price": 0,
@@ -184,13 +184,13 @@
     },
     "velocity": {
       "counts": [
-        3,
         2,
         2,
         2,
         2,
         2,
         3,
+        2,
         2,
         2,
         2
@@ -213,7 +213,6 @@
     "reclub": {
       "counts": [
         7,
-        7,
         8,
         7,
         7,
@@ -221,6 +220,7 @@
         7,
         7,
         7,
+        9,
         9
       ],
       "sessions": 9,
@@ -642,11 +642,11 @@
         "waitlistSettings",
         "waiverUrl"
       ],
-      "failStreak": 15
+      "failStreak": 16
     },
     "volleyball-austin": {
       "counts": [
-        1,
+        0,
         0,
         0,
         0,
@@ -705,7 +705,6 @@
     },
     "chaparral-ice": {
       "counts": [
-        41,
         43,
         43,
         43,
@@ -714,6 +713,7 @@
         43,
         43,
         43,
+        45,
         45
       ],
       "sessions": 45,
@@ -772,7 +772,6 @@
     },
     "ice-and-field": {
       "counts": [
-        24,
         25,
         25,
         25,
@@ -781,6 +780,7 @@
         25,
         25,
         25,
+        26,
         26
       ],
       "sessions": 26,
@@ -853,7 +853,7 @@
         18,
         18,
         18,
-        18,
+        17,
         17
       ],
       "sessions": 17,
@@ -872,7 +872,7 @@
       "contentHash": "4d3fc3a1190f8095"
     },
     "georgetown-pickleball": {
-      "failStreak": 827
+      "failStreak": 828
     },
     "dallas-reclub": {
       "counts": [
@@ -946,7 +946,7 @@
         5,
         5,
         5,
-        5,
+        2,
         2
       ],
       "sessions": 2,
@@ -965,7 +965,7 @@
     },
     "dfw-city-active-pickleball": {
       "counts": [
-        0,
+        1,
         1,
         1,
         1,
@@ -1021,12 +1021,12 @@
       "counts": [
         31,
         31,
-        31,
         27,
         27,
         27,
         27,
         35,
+        36,
         36,
         36
       ],
@@ -1157,7 +1157,7 @@
     },
     "houston-city-active": {
       "counts": [
-        0,
+        2,
         2,
         2,
         2,
@@ -1197,7 +1197,7 @@
       ],
       "sessions": 0,
       "coverage": {},
-      "failStreak": 15
+      "failStreak": 16
     },
     "seattle-reclub": {
       "counts": [
@@ -1246,7 +1246,6 @@
   },
   "manual": {},
   "reported": [
-    "austin-city-pickleball:content:4d3fc3a1190f8095",
     "austin-city-pickleball:warning:Parque Zaragoza Recreation Center: source block changed (fingerprint bbb6866c79e6c9fa); withheld until reviewed",
     "austin-city-pickleball:warning:venue \"South Austin Recreation Center\" isn't in its region's venues.json",
     "dallas-meetup:warning:venue \"Intentional Sports\" isn't in its region's venues.json",
@@ -1270,6 +1269,7 @@
     "manual:hanovers-open:changed:2026-12-16",
     "manual:long-center-ice-weekdays:changed:2026-12-16",
     "manual:long-center-ice-weekends:changed:2026-12-16",
+    "manual:western-wonderland-ice:changed:2026-12-17",
     "seattle-reclub:warning:No upcoming Reclub meets on any club page",
     "sweatpals:failing"
   ]
