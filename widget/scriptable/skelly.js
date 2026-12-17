@@ -1,7 +1,7 @@
 // Skelly home screen widget for iPhone (#238), for the Scriptable app (free, App Store).
 //
-// Shows "EVENTS NEAR YOU" (or "VOLLEYBALL NEAR YOU", …): the nearest things on in the next week,
-// nearest first, then soonest. Each one opens in Skelly. Tiles look (direction B in the mock):
+// Shows "EVENTS NEAR YOU" (or "VOLLEYBALL NEAR YOU", …): what's on near you in the next week,
+// soonest first, within a distance that widens until there's enough. Each one opens in Skelly. Tiles look (direction B in the mock):
 // a card per event in its kind's colour with the organizer's picture or an icon.
 //
 // Set up:
@@ -82,18 +82,22 @@ function rows(feed, at) {
       const day = on ? today : e.start;
       const d = new Date(`${day}T12:00:00`);
       const when = `${day === today ? 'Today' : WEEKDAY(d)}${e.time ? ` ${short(clock(e.time))}` : ''}`;
-      out.push({ title: e.title, when, mi: miles(at, [e.lat, e.lng]), kind: KINDS[e.kind] ? e.kind : 'event', avatar: e.avatar ? `${DATA}${e.avatar}` : null, url: e.url, day });
+      out.push({ title: e.title, when, mi: miles(at, [e.lat, e.lng]), kind: KINDS[e.kind] ? e.kind : 'event', avatar: e.avatar ? `${DATA}${e.avatar}` : null, url: e.url, day, at: `${day} ${e.time ?? '12:00'}` });
     }
   } else {
     for (const s of feed.sessions?.[topic] ?? []) {
       const d = new Date(s.starts), day = dayKey(d);
       if (s.ends && new Date(s.ends) < now) continue;
       const time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(':00', '');
-      out.push({ title: s.venue ?? s.title, when: `${day === today ? 'Today' : WEEKDAY(d)} ${short(time)}`, mi: miles(at, [s.lat, s.lng]), kind: 'session', avatar: null, url: s.url, day });
+      out.push({ title: s.venue ?? s.title, when: `${day === today ? 'Today' : WEEKDAY(d)} ${short(time)}`, mi: miles(at, [s.lat, s.lng]), kind: 'session', avatar: null, url: s.url, day, at: s.starts });
     }
   }
-  // Nearest first; within a mile of each other, the sooner one first.
-  return out.sort((a, b) => Math.round(a.mi) - Math.round(b.mi) || a.day.localeCompare(b.day) || a.mi - b.mi);
+  // Soonest first, within the nearest of 5, 10, 15 or 25 mi that has 6 things this week (as the
+  // iPhone widget does, ios/App/SkellyWidget/Feed.swift Ranking.reach; Dec 17 2026).
+  const week = dayKey(new Date(now.getTime() + 7 * 864e5));
+  const soon = out.filter((r) => r.day < week);
+  const cap = [5, 10, 15, 25].find((r) => soon.filter((x) => x.mi <= r).length >= 6) ?? 25;
+  return out.filter((r) => r.mi <= cap).sort((a, b) => String(a.at).localeCompare(String(b.at)) || a.mi - b.mi);
 }
 
 async function picture(url) {
