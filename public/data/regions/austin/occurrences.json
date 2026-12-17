@@ -1,6 +1,6 @@
 {
   "feedVersion": 1,
-  "generatedAt": "2026-12-17T01:31:46.526Z",
+  "generatedAt": "2026-12-17T02:21:02.792Z",
   "horizonDays": 28,
   "occurrences": [
     {
@@ -532,66 +532,6 @@
       "lng": -97.56099
     },
     {
-      "id": "openplay-eastside-paddle-club-01a263d7-61f6-7667-9223-25a9df994546",
-      "session_id": "openplay-eastside-paddle-club-01a263d7-61f6-7667-9223-25a9df994546",
-      "source_id": "austin-club-openplay",
-      "sport": "pickleball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "title": "Partner Play 4.2+ DUPR Session (Advanced+ Open Play)",
-      "venue": "Eastside Paddle Club",
-      "city": "Austin",
-      "level": "4.2+",
-      "price": "$18 / person (listed)",
-      "starts_at": "2026-12-17T00:00:00.000Z",
-      "ends_at": "2026-12-17T02:00:00.000Z",
-      "signup_url": "https://espc.podplay.app/community/events/01a263d7-61f6-7667-9223-25a9df994546",
-      "signup_label": "Book with venue",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 16, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "canceled": false,
-      "verified_at": "2026-12-16",
-      "attributes": {
-        "surface": "unspecified",
-        "type": "Open play",
-        "scheduleBasis": "directory_listing"
-      },
-      "venue_id": "austin-eastside-paddle",
-      "status": "scheduled",
-      "previous_starts_at": null,
-      "lat": 30.26137,
-      "lng": -97.69818
-    },
-    {
-      "id": "openplay-eastside-paddle-club-01a263d7-f91e-7667-9229-156f7d6bd1f0",
-      "session_id": "openplay-eastside-paddle-club-01a263d7-f91e-7667-9229-156f7d6bd1f0",
-      "source_id": "austin-club-openplay",
-      "sport": "pickleball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "title": " Level 3 Session (Intermediate Open Play)",
-      "venue": "Eastside Paddle Club",
-      "city": "Austin",
-      "level": "Intermediate",
-      "price": "$18 / person (listed)",
-      "starts_at": "2026-12-17T00:00:00.000Z",
-      "ends_at": "2026-12-17T02:00:00.000Z",
-      "signup_url": "https://espc.podplay.app/community/events/01a263d7-f91e-7667-9229-156f7d6bd1f0",
-      "signup_label": "Book with venue",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 16, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "canceled": false,
-      "verified_at": "2026-12-16",
-      "attributes": {
-        "surface": "unspecified",
-        "type": "Open play",
-        "scheduleBasis": "directory_listing"
-      },
-      "venue_id": "austin-eastside-paddle",
-      "status": "scheduled",
-      "previous_starts_at": null,
-      "lat": 30.26137,
-      "lng": -97.69818
-    },
-    {
       "id": "pickleball-austin-dove-springs-rec-1-2026-12-16",
       "session_id": "pickleball-austin-dove-springs-rec-1-2026-12-16",
       "source_id": "austin-city-pickleball",
@@ -1083,7 +1023,7 @@
       "venue": "Volleyworld (Pflugerville)",
       "city": "Pflugerville",
       "level": "Adults · Adan",
-      "price": "$25",
+      "price": null,
       "starts_at": "2026-12-17T03:00:00.000Z",
       "ends_at": "2026-12-17T04:30:00.000Z",
       "signup_url": "https://app.arketa.co/volleyworld/checkout/ztBVzUnGLcFSA2m9SIRH",
@@ -1097,22 +1037,7 @@
         "full": true,
         "capacity": 12,
         "spotsLeft": 0,
-        "classId": "ztBVzUnGLcFSA2m9SIRH",
-        "alsoOn": [
-          {
-            "sourceId": "reclub",
-            "id": "reclub-WAOO5S",
-            "title": "Adult Training w/Adan",
-            "signup": {
-              "url": "https://reclub.co/m/WAOO5S",
-              "label": "Sign up on Reclub"
-            },
-            "source": "https://reclub.co/m/WAOO5S"
-          }
-        ],
-        "fieldSources": {
-          "price": "reclub"
-        }
+        "classId": "ztBVzUnGLcFSA2m9SIRH"
       },
       "venue_id": "volleyworld-pflugerville",
       "status": "scheduled",
@@ -1913,37 +1838,8 @@
       "level": null,
       "price": "$5 / person (nonmember)",
       "starts_at": "2026-12-17T19:00:00.000Z",
-      "ends_at": "2026-12-17T21:00:00.000Z",
-      "signup_url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/a30d6bbb-3c1d-42b8-ac5c-a3d7880a6fd6",
-      "signup_label": "View event & book",
-      "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
-      "canceled": false,
-      "verified_at": "2026-12-16",
-      "attributes": {
-        "surface": "indoor",
-        "type": "Open play"
-      },
-      "venue_id": "austin-picklehaus",
-      "status": "scheduled",
-      "previous_starts_at": null,
-      "lat": 30.44797,
-      "lng": -97.56099
-    },
-    {
-      "id": "opencourt-a96aaf80-863c-43c9-bc28-46ef5715d506",
-      "session_id": "opencourt-a96aaf80-863c-43c9-bc28-46ef5715d506",
-      "source_id": "austin-picklehaus",
-      "sport": "pickleball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "title": "Austin PickleHaus · All Levels $5 Happy Hour Open Play",
-      "venue": "Austin PickleHaus",
-      "city": "Pflugerville",
-      "level": null,
-      "price": "$5 / person (nonmember)",
-      "starts_at": "2026-12-17T20:00:00.000Z",
       "ends_at": "2026-12-17T22:00:00.000Z",
-      "signup_url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/a96aaf80-863c-43c9-bc28-46ef5715d506",
+      "signup_url": "https://app.getopencourt.com/club/austinpicklehaus/schedule/event/a30d6bbb-3c1d-42b8-ac5c-a3d7880a6fd6",
       "signup_label": "View event & book",
       "note": "Venue-published event. Reserve with the venue; confirm final charges and available spots before going.",
       "canceled": false,
