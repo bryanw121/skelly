@@ -3,7 +3,6 @@
     "austin-club-openplay": {
       "counts": [
         267,
-        267,
         262,
         265,
         260,
@@ -11,13 +10,14 @@
         258,
         275,
         280,
-        277
+        277,
+        272
       ],
-      "sessions": 277,
+      "sessions": 272,
       "coverage": {
         "end": 1,
         "price": 1,
-        "level": 0.7,
+        "level": 0.71,
         "venue": 1,
         "city": 1,
         "surface": 1,
@@ -32,10 +32,10 @@
         131,
         131,
         131,
-        131,
         127,
         127,
         126,
+        128,
         128,
         128,
         128
@@ -79,7 +79,7 @@
         18,
         18,
         18,
-        18,
+        17,
         17,
         17
       ],
@@ -212,13 +212,13 @@
     },
     "reclub": {
       "counts": [
-        8,
         7,
         7,
         7,
         7,
         7,
         7,
+        9,
         9,
         9,
         9
@@ -254,6 +254,7 @@
         "feeCurrency",
         "feeType",
         "flags",
+        "flags.GROUP_PROMOTED",
         "gender",
         "groupReference",
         "groups[]",
@@ -642,7 +643,7 @@
         "waitlistSettings",
         "waiverUrl"
       ],
-      "failStreak": 17
+      "failStreak": 18
     },
     "volleyball-austin": {
       "counts": [
@@ -711,7 +712,7 @@
         43,
         43,
         43,
-        43,
+        45,
         45,
         45,
         45
@@ -778,7 +779,7 @@
         25,
         25,
         25,
-        25,
+        26,
         26,
         26,
         26
@@ -872,7 +873,7 @@
       "contentHash": "4d3fc3a1190f8095"
     },
     "georgetown-pickleball": {
-      "failStreak": 829
+      "failStreak": 830
     },
     "dallas-reclub": {
       "counts": [
@@ -1019,7 +1020,6 @@
     },
     "houston-reclub": {
       "counts": [
-        31,
         27,
         27,
         27,
@@ -1028,9 +1028,10 @@
         36,
         36,
         36,
-        37
+        37,
+        38
       ],
-      "sessions": 37,
+      "sessions": 38,
       "coverage": {
         "end": 1,
         "price": 0.76,
@@ -1197,7 +1198,7 @@
       ],
       "sessions": 0,
       "coverage": {},
-      "failStreak": 17
+      "failStreak": 18
     },
     "seattle-reclub": {
       "counts": [

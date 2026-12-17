@@ -22,7 +22,7 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 
 ## Houston, TX
 
-19 venues with sessions: 2 read directly or bookable, 17 second-hand only.
+20 venues with sessions: 2 read directly or bookable, 18 second-hand only.
 
 | Venue | City | Sport | Sessions | Seen via | Pin |
 |---|---|---|---|---|---|
@@ -42,6 +42,7 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 | Skyline Volleyball Academy | Houston | volleyball | 1 | houston-reclub | yes |
 | Spike Sport Club | Houston | volleyball | 1 | houston-reclub | yes |
 | Texas Tornadoes | Houston | volleyball | 1 | houston-reclub | yes |
+| Third Coast Volleyball Club | Houston | volleyball | 1 | houston-reclub | yes |
 | Wakefield Crowbar | Houston | volleyball | 1 | houston-reclub | yes |
 
 ## Seattle, WA
