@@ -1,6 +1,68 @@
 {
  "runs": [
   {
+   "job": "scrape",
+   "at": "2026-12-17T22:20:52.402Z",
+   "hosts": {
+    "app.getopencourt.com": {
+     "requests": 312,
+     "ok": 312,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 47721
+    },
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 339
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 9,
+     "ok": 9,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2764
+    },
+    "sweatpals.com": {
+     "requests": 4,
+     "ok": 4,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3813
+    },
+    "reclub.co": {
+     "requests": 72,
+     "ok": 72,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 76080
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1854
+    },
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 105
+    }
+   }
+  },
+  {
    "job": "geocode",
    "at": "2026-12-17T19:16:36.932Z",
    "hosts": {
@@ -1855,60 +1917,6 @@
    "job": "geocode",
    "at": "2026-12-15T18:28:52.600Z",
    "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-15T18:28:50.486Z",
-   "hosts": {
-    "allevents.in": {
-     "requests": 125,
-     "ok": 125,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 33049
-    },
-    "www.austintexas.org": {
-     "requests": 4,
-     "ok": 4,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 584
-    },
-    "events.visitplano.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 62
-    },
-    "www.fortworth.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 35
-    },
-    "morimatchabar.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 667
-    },
-    "graph.facebook.com": {
-     "requests": 68,
-     "ok": 68,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 122354
-    }
-   }
   }
  ]
 }
