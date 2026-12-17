@@ -2,7 +2,7 @@
   "_doc": "Expected widget order (ios/App/SkellyWidget/Feed.swift, Ranking.picks): happening now first, then nearest (within a mile is a tie), then soonest. Checked on macOS by ios/checks/RankingCheck.swift (.github/workflows/ios-app.yml). All data invented. Optional `chips` give the start of each tile's time chip. Every case is also swept 48 hours ahead in 15-minute steps: nothing ended is ever listed, and \"Now\" only inside listed hours (Dec 15 2026).",
   "cases": [
     {
-      "name": "events: nearest, ties by day; past ones dropped; no hours listed is never \"Now\"",
+      "name": "events: soonest first; past ones dropped; no hours listed is never \"Now\"",
       "topic": "events",
       "now": "2026-12-06T18:00:00Z",
       "tz": "America/Chicago",
@@ -71,10 +71,10 @@
         ]
       },
       "expect": [
-        "near-sun",
-        "near-mon",
         "on-now",
-        "far-today"
+        "far-today",
+        "near-sun",
+        "near-mon"
       ],
       "chips": {
         "on-now": "Today",
@@ -84,7 +84,7 @@
       }
     },
     {
-      "name": "sport: ended sessions dropped; in-progress first; nearest then soonest",
+      "name": "sport: ended sessions dropped; in-progress first; then soonest",
       "topic": "volleyball",
       "now": "2026-12-06T18:00:00Z",
       "tz": "America/Chicago",
@@ -150,9 +150,9 @@
       },
       "expect": [
         "playing",
+        "far",
         "sooner-near",
-        "later-near",
-        "far"
+        "later-near"
       ]
     },
     {
@@ -322,6 +322,204 @@
         "late-show": "Now",
         "untimed-run": "Today"
       }
+    },
+    {
+      "name": "reach: six things within 5 mi this week keep a 12-mi one out, soonest first",
+      "topic": "events",
+      "now": "2026-12-17T16:00:00Z",
+      "tz": "America/Chicago",
+      "at": [
+        30.27,
+        -97.74
+      ],
+      "feed": {
+        "v": 1,
+        "generatedAt": "2026-12-17T12:00:00Z",
+        "region": {
+          "id": "x",
+          "name": "X"
+        },
+        "sessions": {},
+        "events": [
+          {
+            "id": "d6",
+            "title": "d6",
+            "kind": "popup",
+            "start": "2026-12-22",
+            "time": "18:00",
+            "lat": 30.28449,
+            "lng": -97.74,
+            "url": "https://skellyevents.com/?event=d6"
+          },
+          {
+            "id": "d1",
+            "title": "d1",
+            "kind": "popup",
+            "start": "2026-12-17",
+            "time": "18:00",
+            "lat": 30.29898,
+            "lng": -97.74,
+            "url": "https://skellyevents.com/?event=d1"
+          },
+          {
+            "id": "far12",
+            "title": "far12",
+            "kind": "popup",
+            "start": "2026-12-17",
+            "time": "17:00",
+            "lat": 30.44388,
+            "lng": -97.74,
+            "url": "https://skellyevents.com/?event=far12"
+          },
+          {
+            "id": "d3",
+            "title": "d3",
+            "kind": "popup",
+            "start": "2026-12-19",
+            "time": "18:00",
+            "lat": 30.28449,
+            "lng": -97.74,
+            "url": "https://skellyevents.com/?event=d3"
+          },
+          {
+            "id": "d2",
+            "title": "d2",
+            "kind": "popup",
+            "start": "2026-12-18",
+            "time": "18:00",
+            "lat": 30.32796,
+            "lng": -97.74,
+            "url": "https://skellyevents.com/?event=d2"
+          },
+          {
+            "id": "d5",
+            "title": "d5",
+            "kind": "popup",
+            "start": "2026-12-21",
+            "time": "18:00",
+            "lat": 30.31347,
+            "lng": -97.74,
+            "url": "https://skellyevents.com/?event=d5"
+          },
+          {
+            "id": "d4",
+            "title": "d4",
+            "kind": "popup",
+            "start": "2026-12-20",
+            "time": "18:00",
+            "lat": 30.27725,
+            "lng": -97.74,
+            "url": "https://skellyevents.com/?event=d4"
+          }
+        ]
+      },
+      "expect": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6"
+      ]
+    },
+    {
+      "name": "reach: few close by, so it widens to 15 mi (not 25)",
+      "topic": "events",
+      "now": "2026-12-17T16:00:00Z",
+      "tz": "America/Chicago",
+      "at": [
+        30.27,
+        -97.74
+      ],
+      "feed": {
+        "v": 1,
+        "generatedAt": "2026-12-17T12:00:00Z",
+        "region": {
+          "id": "x",
+          "name": "X"
+        },
+        "sessions": {},
+        "events": [
+          {
+            "id": "n1",
+            "title": "n1",
+            "kind": "popup",
+            "start": "2026-12-18",
+            "time": "18:00",
+            "lat": 30.29898,
+            "lng": -97.74,
+            "url": "https://skellyevents.com/?event=n1"
+          },
+          {
+            "id": "n2",
+            "title": "n2",
+            "kind": "popup",
+            "start": "2026-12-20",
+            "time": "18:00",
+            "lat": 30.32796,
+            "lng": -97.74,
+            "url": "https://skellyevents.com/?event=n2"
+          },
+          {
+            "id": "m1",
+            "title": "m1",
+            "kind": "popup",
+            "start": "2026-12-17",
+            "time": "18:00",
+            "lat": 30.38592,
+            "lng": -97.74,
+            "url": "https://skellyevents.com/?event=m1"
+          },
+          {
+            "id": "m2",
+            "title": "m2",
+            "kind": "popup",
+            "start": "2026-12-19",
+            "time": "18:00",
+            "lat": 30.40041,
+            "lng": -97.74,
+            "url": "https://skellyevents.com/?event=m2"
+          },
+          {
+            "id": "m3",
+            "title": "m3",
+            "kind": "popup",
+            "start": "2026-12-21",
+            "time": "18:00",
+            "lat": 30.37143,
+            "lng": -97.74,
+            "url": "https://skellyevents.com/?event=m3"
+          },
+          {
+            "id": "w14",
+            "title": "w14",
+            "kind": "popup",
+            "start": "2026-12-22",
+            "time": "18:00",
+            "lat": 30.47286,
+            "lng": -97.74,
+            "url": "https://skellyevents.com/?event=w14"
+          },
+          {
+            "id": "x30",
+            "title": "x30",
+            "kind": "popup",
+            "start": "2026-12-17",
+            "time": "10:00",
+            "lat": 30.7047,
+            "lng": -97.74,
+            "url": "https://skellyevents.com/?event=x30"
+          }
+        ]
+      },
+      "expect": [
+        "m1",
+        "n1",
+        "m2",
+        "n2",
+        "m3",
+        "w14"
+      ]
     }
   ]
 }

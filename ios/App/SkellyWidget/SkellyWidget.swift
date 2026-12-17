@@ -41,7 +41,7 @@ struct PlaceQuery: EntityQuery {
 
 struct ConfigIntent: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "Skelly"
-    static var description = IntentDescription("The nearest things on this week.")
+    static var description = IntentDescription("What's on near you, soonest first.")
     @Parameter(title: "Show", default: .events) var show: ShowOption
     @Parameter(title: "Where") var place: PlaceEntity?
 }
@@ -400,7 +400,7 @@ struct SkellyWidget: Widget {
             SkellyWidgetView(entry: entry)
         }
         .configurationDisplayName("Near you")
-        .description("The nearest events or games this week. Tap ‹ › to see more.")
+        .description("Events or games near you, soonest first. Tap ‹ › to see more.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
         .contentMarginsDisabled()
     }

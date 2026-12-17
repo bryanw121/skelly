@@ -191,8 +191,8 @@ enum Ranking {
         return out.sorted()
     }
 
-    /// The tiles to show, best first: happening now, then nearest (within a mile counts as a tie),
-    /// then soonest. Same order as the Scriptable widget, plus "now" first (Dec 5 2026 mock).
+    /// The tiles to show: happening now, then soonest, then nearest, within `reach` miles
+    /// (widget/scriptable/skelly.js does the same).
     static func picks(_ feed: WidgetFeed, topic: Topic, at: (Double, Double), now: Date, tz: TimeZone) -> [Pick] {
         let today = dayKey(now, tz)
         var out: [Pick] = []
@@ -249,13 +249,25 @@ enum Ranking {
                                 miles: mi, starts: start, isNow: isNow, url: s.url, ends: end))
             }
         }
-        return out.sorted { a, b in
+        // Soonest first, within a distance that suits where you are (Dec 17 2026, Bryan: "sort by date
+        // and cap at some sort of distance"). Was: nearest first, at any distance.
+        let cap = reach(out, now: now)
+        return out.filter { $0.miles <= cap }.sorted { a, b in
             if a.isNow != b.isNow { return a.isNow }
-            let ma = a.miles.rounded(), mb = b.miles.rounded()
-            if ma != mb { return ma < mb }
             if a.starts != b.starts { return a.starts < b.starts }
             return a.miles < b.miles
         }
+    }
+
+    /// How far the widget looks: the first of these with `enough` things in the coming week, else the
+    /// last. Downtown Austin stays at 5 mi; Dallas–Fort Worth, where half the events are 19+ mi from
+    /// its centre, reaches further, with no setting per city.
+    static let reachSteps: [Double] = [5, 10, 15, 25]
+    static let enough = 6
+    static func reach(_ picks: [Pick], now: Date) -> Double {
+        let week = now.addingTimeInterval(7 * 24 * 3600)
+        let soon = picks.filter { $0.starts < week }.map(\.miles)
+        return reachSteps.first { r in soon.filter { $0 <= r }.count >= enough } ?? reachSteps.last!
     }
 }
 
