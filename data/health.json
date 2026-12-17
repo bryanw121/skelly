@@ -2,7 +2,6 @@
   "sources": {
     "austin-club-openplay": {
       "counts": [
-        256,
         255,
         252,
         267,
@@ -11,13 +10,14 @@
         265,
         260,
         260,
-        258
+        258,
+        275
       ],
-      "sessions": 258,
+      "sessions": 275,
       "coverage": {
         "end": 1,
         "price": 1,
-        "level": 0.72,
+        "level": 0.71,
         "venue": 1,
         "city": 1,
         "surface": 1,
@@ -30,21 +30,21 @@
     "austin-picklehaus": {
       "counts": [
         126,
+        131,
+        131,
+        131,
+        131,
+        131,
+        127,
+        127,
         126,
-        131,
-        131,
-        131,
-        131,
-        131,
-        127,
-        127,
-        126
+        128
       ],
-      "sessions": 126,
+      "sessions": 128,
       "coverage": {
         "end": 1,
         "price": 1,
-        "level": 0.82,
+        "level": 0.81,
         "venue": 1,
         "city": 1,
         "surface": 1,
@@ -214,16 +214,16 @@
       "counts": [
         7,
         7,
-        7,
         8,
         7,
         7,
         7,
         7,
         7,
-        7
+        7,
+        9
       ],
-      "sessions": 7,
+      "sessions": 9,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -642,12 +642,12 @@
         "waitlistSettings",
         "waiverUrl"
       ],
-      "failStreak": 14
+      "failStreak": 15
     },
     "volleyball-austin": {
       "counts": [
         1,
-        1,
+        0,
         0,
         0,
         0,
@@ -706,7 +706,6 @@
     "chaparral-ice": {
       "counts": [
         41,
-        41,
         43,
         43,
         43,
@@ -714,9 +713,10 @@
         43,
         43,
         43,
-        43
+        43,
+        45
       ],
-      "sessions": 43,
+      "sessions": 45,
       "coverage": {
         "end": 1,
         "price": 0,
@@ -773,7 +773,6 @@
     "ice-and-field": {
       "counts": [
         24,
-        24,
         25,
         25,
         25,
@@ -781,9 +780,10 @@
         25,
         25,
         25,
-        25
+        25,
+        26
       ],
-      "sessions": 25,
+      "sessions": 26,
       "coverage": {
         "end": 1,
         "price": 1,
@@ -872,7 +872,7 @@
       "contentHash": "4d3fc3a1190f8095"
     },
     "georgetown-pickleball": {
-      "failStreak": 826
+      "failStreak": 827
     },
     "dallas-reclub": {
       "counts": [
@@ -1019,7 +1019,6 @@
     },
     "houston-reclub": {
       "counts": [
-        29,
         31,
         31,
         31,
@@ -1028,12 +1027,13 @@
         27,
         27,
         35,
+        36,
         36
       ],
       "sessions": 36,
       "coverage": {
         "end": 1,
-        "price": 0.72,
+        "price": 0.75,
         "level": 1,
         "venue": 1,
         "city": 1,
@@ -1197,7 +1197,7 @@
       ],
       "sessions": 0,
       "coverage": {},
-      "failStreak": 14
+      "failStreak": 15
     },
     "seattle-reclub": {
       "counts": [
