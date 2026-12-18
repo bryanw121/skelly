@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T23:44:19.627Z",
+  "generatedAt": "2026-12-18T02:21:46.188Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -95,8 +95,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-17T23:38:20.507Z",
-      "count": 38
+      "checkedAt": "2026-12-18T02:15:54.177Z",
+      "count": 39
     },
     {
       "id": "houston-city-active",
@@ -121,42 +121,13 @@
       "kind": "Sweatpals host pages",
       "site": "https://sweatpals.com",
       "ok": false,
-      "checkedAt": "2026-12-17T23:38:25.989Z",
+      "checkedAt": "2026-12-18T02:15:55.546Z",
       "failingSince": "2026-12-15T22:15:02.348Z",
       "error": "https://sweatpals.com/host/HoustonSandVolleyball: host page has no event lists",
       "kept": 0
     }
   ],
   "sessions": [
-    {
-      "id": "reclub-B0TG9J",
-      "date": "2026-12-17",
-      "start": "21:00",
-      "end": "24:00",
-      "title": "Men’s Advanced (BB+) King of the Court",
-      "venue": "Houston Stars",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": "$10",
-      "note": "Hosted by Houston Stars (Adults), every Thursday.",
-      "capacity": 48,
-      "signup": {
-        "url": "https://reclub.co/m/B0TG9J",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/B0TG9J",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-17",
-      "venueId": "src-houston-stars",
-      "lat": 29.836397,
-      "lng": -95.49456,
-      "status": "scheduled"
-    },
     {
       "id": "reclub-N3WX96",
       "date": "2026-12-17",
@@ -176,6 +147,35 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/N3WX96",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-17",
+      "venueId": "src-houston-stars",
+      "lat": 29.836397,
+      "lng": -95.49456,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-B0TG9J",
+      "date": "2026-12-17",
+      "start": "21:00",
+      "end": "24:00",
+      "title": "Men’s Advanced (BB+) King of the Court",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Houston Stars (Adults), every Thursday.",
+      "capacity": 60,
+      "signup": {
+        "url": "https://reclub.co/m/B0TG9J",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/B0TG9J",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
@@ -584,6 +584,35 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/HS6XQ7",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-17",
+      "venueId": "src-champion-forest-baptist-church-champions-campus",
+      "lat": 30.002792,
+      "lng": -95.51335,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-80ZY0Q",
+      "date": "2026-12-24",
+      "start": "18:45",
+      "end": "21:45",
+      "title": "Sand Volleyball 🏐 Intermediate and up @Champions",
+      "venue": "Champion Forest Baptist Church - Champions Campus",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by HTX - Social Intermediate and up, every Thursday.",
+      "capacity": 20,
+      "signup": {
+        "url": "https://reclub.co/m/80ZY0Q",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/80ZY0Q",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
