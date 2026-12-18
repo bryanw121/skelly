@@ -1,9 +1,9 @@
 {
- "recordedAt": "2026-12-10T01:06:54.035Z",
+ "recordedAt": "2026-12-18T16:29:45.049Z",
  "meta": {
   "unit": "events:visit-austin",
-  "now": "2026-12-10T01:06:54.035Z",
-  "count": 3
+  "now": "2026-12-18T16:29:45.049Z",
+  "count": 8
  },
  "requests": [
   {
@@ -19,6 +19,83 @@
    "status": 200,
    "contentType": "text/html",
    "body": "9e262a66d564.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.austintexas.org/robots.txt",
+   "status": 200,
+   "contentType": "text/plain",
+   "body": "ca64d3ece29a.txt"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.austintexas.org/event/blue-genie-art-bazaar/376404/",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "a9bee6ff27bb.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.austintexas.org/event/mozarts-festival-of-lights/384192/",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "a8b413c0c573.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.austintexas.org/event/ballet-austin%3a-the-nutcracker/381006/",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "8b7e90231148.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.austintexas.org/event/german-texan-christmas-market/380256/",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "3ed08b0d820f.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.austintexas.org/event/holiday-sing-along-%26-stroll/382947/",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "32b45ed57322.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.austintexas.org/event/austin-trail-of-lights/389246/",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "7d4b439bc09a.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.austintexas.org/event/austins-new-year/383808/",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "c274fc47253b.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.austintexas.org/event/spurs-austin-international-half-marathon/386078/",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "26176bb9a860.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.austintexas.org/event/austin-mlk-day-march-festival-and-food-drive/377820/",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "3995d5078e73.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.austintexas.org/event/mextour-match%3a-mexico-vs-guatemala/399827/",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "a769e9a3de9c.html"
   }
  ]
 }

@@ -1,31 +1,17 @@
 {
- "recordedAt": "2026-12-11T03:51:42.547Z",
+ "recordedAt": "2026-12-18T16:29:45.049Z",
  "meta": {
   "unit": "schedule:volleyball-austin",
-  "now": "2026-12-11T03:51:42.547Z",
-  "count": 1
+  "now": "2026-12-18T16:29:45.049Z",
+  "count": 0
  },
  "requests": [
-  {
-   "method": "GET",
-   "url": "https://volleyballaustin.leagueapps.com/events/1647613-open-plays",
-   "status": 302,
-   "contentType": "text/plain",
-   "body": "22a572c5644d.txt"
-  },
   {
    "method": "GET",
    "url": "https://volleyballaustin.leagueapps.com/events/1647613-open-plays",
    "status": 200,
    "contentType": "text/html",
    "body": "22a572c5644d.html"
-  },
-  {
-   "method": "GET",
-   "url": "https://volleyballaustin.leagueapps.com/events/5185742-dec.-13-2026-4-hour-open-play-sunday",
-   "status": 302,
-   "contentType": "text/plain",
-   "body": "0ec1803b1839.txt"
   },
   {
    "method": "GET",
@@ -37,23 +23,9 @@
   {
    "method": "GET",
    "url": "https://volleyballaustin.leagueapps.com/events/5185745-jan.-3-2027-sunday",
-   "status": 302,
-   "contentType": "text/plain",
-   "body": "ed8b02cbf973.txt"
-  },
-  {
-   "method": "GET",
-   "url": "https://volleyballaustin.leagueapps.com/events/5185745-jan.-3-2027-sunday",
    "status": 200,
    "contentType": "text/html",
    "body": "ed8b02cbf973.html"
-  },
-  {
-   "method": "GET",
-   "url": "https://volleyballaustin.leagueapps.com/events/5226236-jan.-10-2027-sunday",
-   "status": 302,
-   "contentType": "text/plain",
-   "body": "6057b37e2c32.txt"
   },
   {
    "method": "GET",
@@ -65,13 +37,6 @@
   {
    "method": "GET",
    "url": "https://volleyballaustin.leagueapps.com/events/5226249-jan.-17-2027-4-hour-open-play-sunday",
-   "status": 302,
-   "contentType": "text/plain",
-   "body": "7bebcd05dc18.txt"
-  },
-  {
-   "method": "GET",
-   "url": "https://volleyballaustin.leagueapps.com/events/5226249-jan.-17-2027-4-hour-open-play-sunday",
    "status": 200,
    "contentType": "text/html",
    "body": "7bebcd05dc18.html"
@@ -79,23 +44,9 @@
   {
    "method": "GET",
    "url": "https://volleyballaustin.leagueapps.com/events/5185722-nov.-15-2026-sunday",
-   "status": 302,
-   "contentType": "text/plain",
-   "body": "0059d86f6e3d.txt"
-  },
-  {
-   "method": "GET",
-   "url": "https://volleyballaustin.leagueapps.com/events/5185722-nov.-15-2026-sunday",
    "status": 200,
    "contentType": "text/html",
    "body": "0059d86f6e3d.html"
-  },
-  {
-   "method": "GET",
-   "url": "https://volleyballaustin.leagueapps.com/events/5185729-nov.-29-2026-sunday",
-   "status": 302,
-   "contentType": "text/plain",
-   "body": "a8cc08451a39.txt"
   },
   {
    "method": "GET",
