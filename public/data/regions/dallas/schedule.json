@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T18:20:32.740Z",
+  "generatedAt": "2026-12-18T22:20:18.310Z",
   "region": {
     "id": "dallas",
     "name": "Dallas–Fort Worth, TX",
@@ -27,7 +27,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-18T18:14:46.480Z",
+      "checkedAt": "2026-12-18T22:14:28.368Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -43,7 +43,7 @@
       "kind": "Venue's open-play hours page",
       "site": "https://sportsgardendfw.com/open-play/",
       "ok": true,
-      "checkedAt": "2026-12-17T19:00:29.017Z",
+      "checkedAt": "2026-12-18T22:14:28.371Z",
       "count": 4
     },
     {
@@ -56,7 +56,7 @@
       "kind": "Venue's open-play hours page",
       "site": "https://www.forosportsclub.com/fridayopenplay",
       "ok": true,
-      "checkedAt": "2026-12-17T19:00:29.386Z",
+      "checkedAt": "2026-12-18T22:14:28.747Z",
       "count": 0,
       "warnings": [
         "FORO lists open play as \"coming soon\": no volleyball open play to show until it returns."
@@ -72,7 +72,7 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/fort-worth-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-12-17T19:00:30.203Z",
+      "checkedAt": "2026-12-18T22:14:29.674Z",
       "count": 2
     },
     {
@@ -85,7 +85,7 @@
       "kind": "City recreation programs (ACTIVE)",
       "site": "https://www.active.com/fort-worth-tx/volleyball",
       "ok": true,
-      "checkedAt": "2026-12-17T19:00:32.590Z",
+      "checkedAt": "2026-12-18T22:14:33.720Z",
       "count": 1
     },
     {
@@ -112,7 +112,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-18T14:15:44.287Z",
+      "checkedAt": "2026-12-18T22:14:34.693Z",
       "count": 13,
       "warnings": [
         "venue \"Intentional Sports\" isn't in its region's venues.json"
@@ -149,7 +149,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18",
       "venueId": "sports-garden",
       "lat": 32.95202,
       "lng": -96.94529,
@@ -180,7 +180,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18",
       "venueId": "sports-garden",
       "lat": 32.95202,
       "lng": -96.94529,
@@ -211,7 +211,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18",
       "venueId": "sports-garden",
       "lat": 32.95202,
       "lng": -96.94529,
@@ -247,7 +247,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18",
       "venueId": "sports-garden",
       "lat": 32.95202,
       "lng": -96.94529,
@@ -279,7 +279,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18",
       "venueId": "src-southwest-community-center",
       "lat": 32.6548,
       "lng": -97.38199,
@@ -311,7 +311,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18",
       "venueId": "src-southwest-community-center",
       "lat": 32.6548,
       "lng": -97.38199,
@@ -345,7 +345,7 @@
       "sport": "pickleball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18",
       "venueId": "src-martin-luther-king-community-center",
       "lat": 32.72472,
       "lng": -97.23534,
@@ -1170,15 +1170,6 @@
       "region": "dallas"
     },
     {
-      "id": "src-usspt",
-      "name": "USSPT",
-      "city": "Lewisville",
-      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
-      "lat": 33.06454,
-      "lng": -97.005745,
-      "region": "dallas"
-    },
-    {
       "id": "src-southwest-community-center",
       "name": "Southwest Community Center",
       "city": "Fort Worth",
@@ -1194,6 +1185,15 @@
       "address": "5565 Truman Drive, Fort Worth, TX, 76112",
       "lat": 32.72472,
       "lng": -97.23534,
+      "region": "dallas"
+    },
+    {
+      "id": "src-usspt",
+      "name": "USSPT",
+      "city": "Lewisville",
+      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
+      "lat": 33.06454,
+      "lng": -97.005745,
       "region": "dallas"
     }
   ]
