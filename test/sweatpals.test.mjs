@@ -93,3 +93,15 @@ test("Sweatpals: a host's surface fills in when neither the venue nor the event 
   const [none] = sp.parseHost(moved, { ...hostCfg, surface: undefined }, CFG).sessions;
   assert.equal(none.surface, null, 'without it the session had no surface, as reported');
 });
+
+// Dec 18 2026: since Dec 14 Sweatpals answers automated visitors with this shell. It is a block, so the
+// error starts "blocked:" and lib/moved.js never sends it to the repair job as a broken reader.
+const BOT_STUB = '<script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"dehydratedState":{"queries":[]}}},"page":"/host/[hostId]"}</script>';
+test('Sweatpals: the empty page served to automated visitors is a block, not a broken reader', () => {
+  assert.throws(() => sp.hostEvents(BOT_STUB), /^Error: blocked:/);
+});
+
+test('Sweatpals: a real page with no event lists is still a reader problem, not a block', () => {
+  const page = '<script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"dehydratedState":{"queries":[]},"userName":"x"}}}</script>';
+  assert.throws(() => sp.hostEvents(page), /^Error: host page has no event lists/);
+});

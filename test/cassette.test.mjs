@@ -57,3 +57,29 @@ test('record and replay: POSTs to one URL with different bodies are different re
   assert.deepEqual(await (await f('https://o.test/api', { method: 'POST', body: 'austin' })).json(), { q: 'austin' });
   await assert.rejects(f('https://o.test/api', { method: 'POST', body: 'houston' }), UnrecordedRequest);
 });
+
+// Dec 18 2026 guard: a redirect replays to its recorded target (VEX moved to www. and its canary failed
+// with "HTTP 301" every day, because the cassette kept the 301 but not its Location).
+test('record then replay: a redirect keeps its Location, so get() follows it on replay too', async () => {
+  const { followRedirects } = await import('../lib/http.js');
+  const dir = tmp();
+  const real = async (url) => url === 'https://apex.test/'
+    ? { status: 301, headers: new Headers({ location: 'https://www.apex.test/', 'content-type': 'text/html' }), text: async () => '' }
+    : { status: 200, headers: new Headers({ 'content-type': 'text/html' }), text: async () => '<p>home</p>' };
+  const rec = record('redirect', { fetch: real, dir });
+  assert.equal((await followRedirects(rec, 'https://apex.test/')).status, 200);
+  rec.save();
+  const res = await followRedirects(replay('redirect', { dir }), 'https://apex.test/');
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), '<p>home</p>');
+});
+
+test('record: a 3xx without a Location saves no location', async () => {
+  const dir = tmp();
+  const rec = record('nolocation', { fetch: async () => ({ status: 304, headers: new Headers({ 'content-type': 'text/html' }), text: async () => '' }), dir });
+  await rec('https://a.test/');
+  rec.save();
+  const c = JSON.parse(readFileSync(join(dir, 'nolocation', 'cassette.json'), 'utf8'));
+  assert.equal('location' in c.requests[0], false);
+  assert.equal((await replay('nolocation', { dir })('https://a.test/')).headers.get('location'), null);
+});

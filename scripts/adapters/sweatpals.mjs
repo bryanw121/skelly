@@ -28,6 +28,9 @@ export function hostEvents(html) {
   try { data = JSON.parse(m[1]); } catch { throw new Error('host page __NEXT_DATA__ is not JSON'); }
   const queries = data?.props?.pageProps?.dehydratedState?.queries;
   if (!Array.isArray(queries)) throw new Error('host page has no dehydratedState.queries');
+  // Since Dec 14 2026 Sweatpals answers automated visitors with this shell: no queries and no other
+  // page props. A browser gets the full page. That is a block, not a format change (lib/moved.js BLOCKED).
+  if (!queries.length && Object.keys(data?.props?.pageProps ?? {}).length === 1) throw new Error('blocked: Sweatpals serves automated visitors an empty host page');
   const lists = queries.filter((q) => q.queryKey?.[0] === 'events' && KINDS.has(q.queryKey?.[2]));
   if (!lists.length) throw new Error('host page has no event lists');
   const out = new Map();
