@@ -54,6 +54,8 @@ const SCHEDULE = {
     { park: 'Riverside Field', surface: 'grass', courts: 1 },
   ] },
 };
+/** The cities, for tests that aren't about them: one. */
+const ONE_CITY = { generatedAt: '2026-10-25T21:13:00.000Z', regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.2672, -97.7431], sports: ['volleyball', 'pickleball', 'ice_skating'] }] };
 const COURTS = {
   fetchedAt: '2026-10-25T21:55:00.000Z', from: TODAY, days: 7, errors: [],
   venues: [{
@@ -110,7 +112,7 @@ let hits = []; // /api/hit batches the page sent (usage metrics)
 // The app defaults to Events; the sports tests open an explicit sports view (/?view=openplay
 // or a sport/region link, which the app also reads as sports). `waitFor` is what the page
 // shows when its data arrives (the events list in the Events view, the session list in Sports).
-async function open({ where = null, programs = null, schedule = SCHEDULE, courts = COURTS, events = null, apiCourts = { status: 500, body: '{"error":"down"}' }, index = null, regions = {}, occurrences = {}, maps = null, url = '/?view=openplay', timezoneId = 'America/Los_Angeles', clock = CLOCK, geolocation = null, touch = false, usage = false, locateOnOpen = false, split = false, setup = null, waitFor = '#list .sx-row, #list .error, #list .empty' } = {}) {
+async function open({ where = null, programs = null, schedule = SCHEDULE, courts = COURTS, events = null, apiCourts = { status: 500, body: '{"error":"down"}' }, index = ONE_CITY, regions = {}, occurrences = {}, maps = null, url = '/?view=openplay', timezoneId = 'America/Los_Angeles', clock = CLOCK, geolocation = null, touch = false, usage = false, locateOnOpen = false, split = false, setup = null, waitFor = '#list .sx-row, #list .error, #list .empty' } = {}) {
   // The service worker would fetch around page.route's fixtures: off here, on in its own test (#258).
   context = await browser.newContext({ serviceWorkers: 'block', timezoneId, locale: 'en-US', ...(geolocation ? { geolocation, permissions: ['geolocation'] } : {}), ...(touch ? { hasTouch: true } : {}) }); // viewer elsewhere: the page still shows Austin time
   page = await context.newPage();
@@ -136,7 +138,7 @@ async function open({ where = null, programs = null, schedule = SCHEDULE, courts
       if (u.pathname === '/api/where') return json({ region: where }); // the nearest covered city, as the site's server would say
       return json({ id: u.searchParams.get('session'), status: 'changed', changes: ['start'] }); // any live check
     }
-    // Without `index` there's no data/index.json: the page uses the combined schedule (data from before regions).
+    // `index: null`: the list of cities didn't load, so the page uses the combined schedule.
     if (u.pathname === '/data/index.json') return index ? json(index) : route.fulfill({ status: 404, body: 'Not found' });
     if (u.pathname.startsWith('/data/')) dataCalls.push(u.pathname);
     // The events feed per city, as pages.yml publishes it (#258): only when the test asks.
@@ -144,6 +146,7 @@ async function open({ where = null, programs = null, schedule = SCHEDULE, courts
     if (evr) return split && events && splitEvents(events).files[evr[1]] ? json(splitEvents(events).files[evr[1]]) : route.fulfill({ status: 404, body: 'Not found' });
     if (u.pathname === '/data/events-summary.json') return split && events ? json(splitEvents(events).summary) : route.fulfill({ status: 404, body: 'Not found' });
     const reg = u.pathname.match(/^\/data\/regions\/([a-z-]+)\/schedule\.json$/);
+    if (reg && index === ONE_CITY) return schedule ? json(schedule) : json('{"error":"nope"}', 500);
     if (reg) return regions[reg[1]] ? json(regions[reg[1]]) : route.fulfill({ status: 404, body: 'Not found' });
     const occ = u.pathname.match(/^\/data\/regions\/([a-z-]+)\/occurrences\.json$/);
     if (occ) return occurrences[occ[1]] ? json(occurrences[occ[1]]) : route.fulfill({ status: 404, body: 'Not found' });
@@ -155,7 +158,7 @@ async function open({ where = null, programs = null, schedule = SCHEDULE, courts
     // (pins and the place panel don't need them).
     if (u.pathname === '/maps/maps.json') return maps ? json(maps) : route.fulfill({ status: 404, body: 'Not found' });
     if (u.pathname.startsWith('/maps/')) return route.fulfill({ status: 404, body: 'Not found' });
-    return route.continue(); // index.html, app.js, styles.css from server.js
+    return route.continue(); // index.html, its scripts and styles.css from server.js
   });
   if (setup) await setup(page); // a test's own routes, over the ones above
   await page.goto(`${origin}${url}`);
@@ -459,7 +462,7 @@ test('site: surface tabs filter the list, show counts and are remembered across 
 });
 
 test('site: the sport switcher shows each sport on its own, with its own filters, and is shareable', async () => {
-  await open();
+  await open({ index: { ...ONE_CITY, regions: [{ ...ONE_CITY.regions[0], sports: ['volleyball', 'ice_skating'] }] }, regions: { austin: SCHEDULE } });
   const sport = (k) => page.locator(`#sportsOpts [data-sport="${k}"]`);
   assert.deepEqual(await page.locator('#sportsOpts [data-sport]').allTextContents(), ['Volleyball', 'Ice skating']);
   assert.equal(await sport('volleyball').getAttribute('aria-pressed'), 'true');
@@ -509,7 +512,7 @@ test('site: freshness per source, calendar subscription, moved sessions and othe
     'Reclub ⚠ checked 47 min ago · couldn\'t read, showing last good copy',
   ]);
   const sub = page.locator('#subscribe a').first();
-  assert.equal(await sub.getAttribute('href'), `${origin.replace('http:', 'webcal:')}/data/volleyball.ics`);
+  assert.equal(await sub.getAttribute('href'), `${origin.replace('http:', 'webcal:')}/data/regions/austin/volleyball.ics`);
   // "Copy calendar link" (plain words, not ".ics file") copies the feed for calendars that subscribe from a link.
   const copyCal = page.locator('#subscribe .copy-cal');
   assert.equal(await copyCal.textContent(), 'Copy calendar link');
@@ -519,13 +522,13 @@ test('site: freshness per source, calendar subscription, moved sessions and othe
   await page.waitForFunction(() => document.querySelector('#asof').title.includes('court calendars'));
   await copyCal.click();
   await page.locator('#subscribe .copy-cal', { hasText: 'Copied ✓' }).waitFor();
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `${origin}/data/volleyball.ics`);
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `${origin}/data/regions/austin/volleyball.ics`);
   // Where copying isn't allowed, the link itself, selected, to copy by hand.
   await page.locator('#subscribe .copy-cal', { hasText: 'Copy calendar link' }).waitFor();
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined }));
   await copyCal.click();
   await page.locator('#subscribe .copy-box').waitFor();
-  assert.deepEqual(await page.evaluate(() => { const b = document.activeElement; return [b.className, b.value.slice(b.selectionStart, b.selectionEnd)]; }), ['copy-box', `${origin}/data/volleyball.ics`]);
+  assert.deepEqual(await page.evaluate(() => { const b = document.activeElement; return [b.className, b.value.slice(b.selectionStart, b.selectionEnd)]; }), ['copy-box', `${origin}/data/regions/austin/volleyball.ics`]);
 
   await pickDay(1);
   assert.equal(await row('ACES Monday Open Play').locator('.sx-flag').textContent(), 'Moved from 7:30pm');
@@ -537,7 +540,7 @@ test('site: freshness per source, calendar subscription, moved sessions and othe
 
   await pickSport('ice_skating');
   assert.deepEqual(await page.locator('#sourceList li b').allTextContents(), ['Example Ice Rink']);
-  assert.match(await page.locator('#subscribe a').first().getAttribute('href'), /\/data\/ice_skating\.ics$/);
+  assert.match(await page.locator('#subscribe a').first().getAttribute('href'), /\/data\/regions\/austin\/ice_skating\.ics$/);
 });
 
 test('site: spots left and capacity come from the source and say so', async () => {
@@ -740,6 +743,34 @@ test('site: switching cities quickly keeps the last one picked, even when the fi
   await page.evaluate(() => new Promise((r) => setTimeout(r, 200))); // time to draw it, if it would
   assert.deepEqual(await titles(), ['Houston gym']);
   assert.equal(await page.locator('#placeBtn').textContent(), 'Houston');
+});
+
+test('site: a saved city\'s events, and a link to one of them, show before the list of cities arrives (#191)', async () => {
+  const city = (id, name) => ({ id, name, timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] });
+  const ev = (region, title) => ({ ...EVENTS.events[0], id: `${region}-ev`, region, title, startDate: TODAY, endDate: TODAY });
+  const feed = { ...EVENTS, events: [ev('austin', 'Austin night market'), ev('dallas', 'Dallas night market')] };
+  let answer;
+  const held = new Promise((r) => { answer = r; });
+  const index = { generatedAt: SCHEDULE.generatedAt, regions: [city('austin', 'Austin, TX'), city('dallas', 'Dallas, TX')] };
+  await open({ events: feed, split: true, index, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events&region=dallas&event=dallas-ev', waitFor: '#events .hm-row, #events .hm-tile, #events .ev-away, #events .empty',
+    setup: (p) => p.route('**/data/index.json', async (route) => { await held; await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(index) }); }) });
+  // app.js read Dallas's file as Austin's until then: "no events here yet", and the link opened nothing.
+  assert.match(await page.locator('#events').innerText(), /Dallas night market/);
+  await page.locator('#eventSheet .es-title', { hasText: 'Dallas night market' }).waitFor();
+  answer();
+  await page.locator('#placeBtn', { hasText: 'Dallas' }).waitFor();
+  assert.equal(await page.locator('#eventSheet .es-title').textContent(), 'Dallas night market');
+});
+
+test('site: when the list of cities doesn\'t load, the schedule and one city\'s events still show (#191)', async () => {
+  const feed = { ...EVENTS, events: [['dallas', 'Dallas night market'], ['houston', 'Houston night market']].map(([region, title]) => ({ ...EVENTS.events[0], id: region, region, title, startDate: TODAY, endDate: TODAY })) };
+  await open({ index: null, events: feed, timezoneId: 'America/Chicago' });
+  assert.ok((await titles()).includes('Evening Indoor Open Gym'));
+  await goTab('events');
+  await page.locator(EV_WAIT).first().waitFor();
+  assert.match(await page.locator('#events').innerText(), /Dallas night market/);
+  assert.doesNotMatch(await page.locator('#events').innerText(), /Houston night market/);
+  assert.deepEqual(pageErrors, []);
 });
 
 test('site: Map view: one pin per place with the first session\'s time, tap for its day; booking pins show the price; shareable', async () => {
@@ -1163,12 +1194,12 @@ test('site: court data falls back to /api/courts, and failures say so', async ()
 
 test('site: a schedule that fails to load shows an error', async () => {
   await open({ schedule: null });
-  assert.match(await page.locator('#list .error').textContent(), /^Couldn't load schedules: data\/schedule\.json: HTTP 500$/);
+  assert.match(await page.locator('#list .error').textContent(), /^Couldn't load schedules: data\/regions\/austin\/schedule\.json: HTTP 500$/);
   assert.equal(await page.locator('#asof').textContent(), '');
 });
 
 test('site: no live-check UI yet, so the page never calls /api/check', async () => {
-  // public/app.js has no "check before sign-up" flow today; /api/check is only for consumers.
+  // The page has no "check before sign-up" flow today; /api/check is only for consumers.
   // The mock in open() answers any check with status "changed", so this test is where that
   // flow's assertions go once the site uses it.
   await open();
@@ -1476,7 +1507,7 @@ const MAPS_AUSTIN = { source: '20261107.pmtiles', maps: [{ region: 'austin', bbo
 const austinSched = () => { const s = structuredClone(SCHEDULE); s.region = { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' }; return s; };
 
 test('site: usage: the page sends anonymous events (open, view, search, filter, detail, out), and none in a test browser by default', async () => {
-  await open({ events: EVENTS, url: '/', waitFor: EV_WAIT, usage: true });
+  await open({ index: null, events: EVENTS, url: '/', waitFor: EV_WAIT, usage: true });
   await page.waitForTimeout(3300); // no city list in this fixture: the first event waits up to 3 s for it
   await page.locator('#filtersBtn').click();
   await page.locator('#filtersSheet [data-what="food"]').click();

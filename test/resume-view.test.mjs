@@ -25,11 +25,11 @@ test('resume: a link or the widget wins; an old or broken save is a fresh start'
   assert.equal(resumeSearch({ search: '' }, { getItem: () => { throw new Error('blocked'); } }, T), null);
 });
 
-test('resume: the app saves on leaving and restores before app.js reads the address', () => {
+test('resume: the app saves on leaving and restores before main.ts reads the address', () => {
   const src = readFileSync(new URL('../web/native-app.js', import.meta.url), 'utf8');
   assert.match(src, /resumeSearch\(location, localStorage\)/);
   assert.match(src, /visibilityState === 'hidden'\) keep\(\)/);
   assert.match(src, /addEventListener\('pagehide', keep\)/);
   const html = readFileSync(new URL('../vite.config.js', import.meta.url), 'utf8');
-  assert.match(html, /native-app\.js"><\/script>\\n<script type="module" src="app\.js">/, 'native-app.js runs first');
+  assert.match(html, /native-app\.js"><\/script>\\n<script type="module" src="main\.ts">/, 'native-app.js runs first');
 });

@@ -1,6 +1,7 @@
 // Draws Sports' controls and its cards under the list (moved out of web/app.js, #191): the sport
 // chips, the modes, the level or court type, What time?, the booking links, the venues' own
 // calendars and the free public courts. What they say is sports-options.ts and booking.ts.
+import { $ } from './parts.ts';
 import type { Booking } from './booking.ts';
 import type { SportsOptions } from './sports-options.ts';
 import type { SportsPicks } from './sports-picks.ts';
@@ -10,7 +11,6 @@ import { drawWhenSheet } from './components/Sheets';
 import { drawBookingRows, drawCourts, drawVenueCalendars } from './components/SportsPanels';
 
 export function createSportsPanels({ st, booking, options, picks }: { st: Pick<ViewState, 'view'>; booking: Booking; options: SportsOptions; picks: SportsPicks }) {
-  const $ = (id: string) => document.getElementById(id)!;
   function levels() {
     const l = options.levels();
     $('tabs').hidden = !l || l.hidden;

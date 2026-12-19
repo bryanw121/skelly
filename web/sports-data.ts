@@ -1,10 +1,12 @@
 // What the Sports tab (and the city list and map) reads, loaded one file at a time (moved out of
 // web/app.js, #191): the cities, which of them have a map, the open city's schedule, every city's
-// court calendars and sign-ups. The events feed is events-data.ts. Nothing here draws: app.js
+// court calendars and sign-ups. The events feed is events-data.ts. Nothing here draws: main.ts
 // awaits a load, then renders. test/sports-data.test.mjs.
+import type { CourtVenue } from './court-day.ts';
+import type { MapsInfo } from './map/view';
 import type { ProgramsFeed, Region, Schedule } from './types';
 
-type Courts = { fetchedAt: string; venues?: unknown[]; errors?: unknown[] };
+type Courts = { fetchedAt: string; venues?: (CourtVenue & { sport?: string; region?: string })[]; errors?: unknown[] };
 type Occurrences = { occurrences: { sport: string; canceled?: boolean; starts_at: string }[] };
 export type SportsDataCtx = {
   /** Where data/ is (next to the page, or GitHub Pages). */
@@ -27,7 +29,7 @@ export function createSportsData({ base, maps, getJson }: SportsDataCtx) {
     /** The open city, or null before the index is here (and for data from before cities). */
     region: null as Region | null,
     /** maps.json: which cities have a map. Null while it loads; no maps when it failed. */
-    maps: null as { maps: unknown[] } | null,
+    maps: null as MapsInfo | null,
     /** The open city's schedule: null while it loads, and when it failed (`scheduleError` says why). */
     schedule: null as Schedule | null,
     scheduleError: null as string | null,
@@ -41,7 +43,7 @@ export function createSportsData({ base, maps, getJson }: SportsDataCtx) {
     folder: () => (data.region ? `${base}regions/${data.region.id}/` : base),
     async loadIndex() {
       try { data.index = (await getJson(`${base}index.json`)) as { regions: Region[] }; } catch { data.index = null; }
-      try { data.maps = (await getJson(`${maps}maps.json`)) as { maps: unknown[] }; } catch { data.maps = { maps: [] }; }
+      try { data.maps = (await getJson(`${maps}maps.json`)) as MapsInfo; } catch { data.maps = { maps: [] }; }
     },
     /** Open a city (the first one when the id isn't covered). Its schedule comes with loadSchedule; the last city's goes now, so it never shows under this one's name. */
     pick(id: string | null) {

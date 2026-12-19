@@ -1,5 +1,6 @@
 // Draws the Sports tab's day (#dayTitle, #list) and, for a range of days (#350), each later day's
 // list under the first (moved out of web/app.js, #191). What each list says is day-sessions.ts.
+import { $ } from './parts.ts';
 import { drawSessionsList, type SessionsListProps } from './components/SessionsList';
 import { dayHeading, type DaySessions } from './day-sessions.ts';
 
@@ -17,7 +18,6 @@ export type DayListCtx = {
 };
 
 export function createDayList(ctx: DayListCtx) {
-  const $ = (id: string) => document.getElementById(id)!;
   return {
     render() {
       const days = ctx.days();

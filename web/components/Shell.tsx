@@ -1,6 +1,6 @@
 // The frame around every screen (#249): the one-line header's place button ("Near Plano ▾"), the
 // sections bar (at the bottom on a phone, in the header on a computer: Events, Sports, Saved), the
-// floating Map button over a phone's list, and the "Where?" sheet the place button opens. web/app.js says what's current and does the switching.
+// floating Map button over a phone's list, and the "Where?" sheet the place button opens. web/shell.ts says what's current and does the switching.
 import { useEffect, useState } from 'preact/hooks';
 import { mount } from './mount';
 import { Icon, ICON } from './Icons';
@@ -50,7 +50,7 @@ export const drawMapButton = (el: HTMLElement, p: { show: boolean; go: () => voi
 export const drawPlace = (el: HTMLElement, label: string) => mount(
   <><Icon d={ICON.pin} size={16} sw={2.2} /><span class="pl-l">{label}</span><Icon d={ICON.caret} size={14} sw={2.4} /></>, el);
 
-/** Inside the "Use my location" button of the Where? sheet (#nearest; app.js handles the tap). */
+/** Inside the "Use my location" button of the Where? sheet (#nearest; main.ts handles the tap). */
 export const drawLocate = (el: HTMLElement, p: { here: boolean; town: string | null }) => mount(
   <>
     <Icon d={ICON.locate} size={20} />

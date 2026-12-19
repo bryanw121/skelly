@@ -26,7 +26,7 @@ const api = () => ({
 });
 
 /** The iOS app's build (`vite build --mode app`, npm run build:app) loads web/native-app.js before
- *  app.js; the website's build never mentions it, so the site's first load stays inside
+ *  main.ts; the website's build never mentions it, so the site's first load stays inside
  *  web/perf-budget.json (test/app-build.test.mjs checks both). */
 /** Folders of public/ the app's build leaves out (it fetches them from the site). */
 export const APP_LEAVES_OUT = ['data', 'maps'];
@@ -42,7 +42,7 @@ const appOnly = (mode) => ({
   transformIndexHtml: {
     order: 'pre',
     handler: (html) => mode !== 'app' ? html
-      : html.replace('<script type="module" src="app.js">', '<script type="module" src="native-app.js"></script>\n<script type="module" src="app.js">'),
+      : html.replace('<script type="module" src="main.ts">', '<script type="module" src="native-app.js"></script>\n<script type="module" src="main.ts">'),
   },
 });
 
@@ -56,7 +56,7 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: '../dist',
     emptyOutDir: true,
-    target: 'es2022', // app.js waits for the data at the top level
+    target: 'es2022', // main.ts waits for the data at the top level
     rollupOptions: { input: { index: web('index.html'), sources: web('sources.html'), usage: web('usage.html'), privacy: web('privacy.html'), support: web('support.html') } },
   },
 }));

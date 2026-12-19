@@ -4,6 +4,7 @@ import { drawHosts } from './components/Controls';
 import { drawPrograms } from './components/ProgramsList';
 import { drawFooter } from './components/Sheets';
 import { listWords } from './meta-line.ts';
+import { $, hide, SPORT_CARDS } from './parts.ts';
 import type { Programs } from './programs.ts';
 import type { ProgramsFeed, Region } from './types';
 import { PROGRAM_VIEWS, type ViewState } from './view-state.ts';
@@ -20,10 +21,9 @@ export type ProgramListCtx = {
   clock: (iso: string) => string;
 };
 /** Leagues and tournaments aren't about a day: the day strip, the level filter, the charts and the map step aside. */
-const DAY_PARTS = ['spWhen', 'sessionsPanel', 'glance', 'bookingCalendarsCard', 'venueCalendarsCard', 'courtsCard', 'sessionFreshness', 'mapCard'];
+const DAY_PARTS = ['spWhen', 'sessionsPanel', 'mapCard', ...SPORT_CARDS];
 
 export function createProgramList({ programs, st, data, ...ctx }: ProgramListCtx) {
-  const $ = (id: string) => document.getElementById(id)!;
   /** The freshness line, the note and the sources (kept current with the rest of the page's "x ago"). */
   function meta() {
     const feed = data.programs;
@@ -39,7 +39,7 @@ export function createProgramList({ programs, st, data, ...ctx }: ProgramListCtx
     const kind = (PROGRAM_VIEWS as Record<string, 'league' | 'tournament' | undefined>)[st.view];
     $('signupsPanel').hidden = !kind;
     if (!kind) return;
-    for (const id of DAY_PARTS) $(id).hidden = true;
+    hide(DAY_PARTS);
     document.body.classList.remove('layout-map', 'view-booking');
     const noun = `${kind}s`;
     if (!data.programs) {

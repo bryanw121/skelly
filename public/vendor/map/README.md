@@ -1,6 +1,6 @@
 # Map libraries (vendored)
 
-Loaded only when someone opens the Map view (public/app.js, `loadMapLibs`), from this site rather
+Loaded only when someone opens the Map view (web/map/view.ts), from this site rather
 than a CDN. Unmodified copies of the npm packages' browser builds:
 
 | File | Package | Version | Licence |

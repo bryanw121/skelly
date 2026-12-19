@@ -527,9 +527,9 @@ scripts/db-migrate.mjs   apply db/migrations + db/grants.sql to DATABASE_URL
 db/                      migrations/NNNN_name.sql and grants.sql (the read-only role's SELECT)
 scripts/sanitize-fixtures.mjs  strips personal data from captured fixtures (run by capture-fixtures.mjs)
 scripts/adapters/        one module per platform or site
-web/                     the site's source: index.html, app.js, styles.css, types.ts (data shapes); Vite
-                         builds it into dist/. New UI is Preact components in TypeScript (.tsx); app.js is
-                         being moved over a piece at a time
+web/                     the site's source: index.html, main.ts (connects the parts), styles.css, types.ts (data shapes); Vite
+                         builds it into dist/. New UI is Preact components in TypeScript (.tsx); the
+                         plain .js files left only go (test/entry.test.mjs)
 public/                  files the site serves as they are: data/ (the feeds), maps/, vendor/ (MapLibre)
 vite.config.js           the build: web/ + public/ -> dist/ (relative paths, so it works on Pages and Vercel)
 api/courts.js            live court bookings (Vercel / local dev)

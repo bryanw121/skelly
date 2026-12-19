@@ -34,7 +34,7 @@ if (inApp()) {
 }
 
 // Coming back shows what was open (web/resume-view.js): a restart while away (an update switching
-// bundles, iOS dropping the web view) put the app back on its front page. Before app.js reads the address.
+// bundles, iOS dropping the web view) put the app back on its front page. Before main.ts reads the address.
 import { resumeSearch, saveView } from './resume-view.js';
 if (inApp()) {
   const back = resumeSearch(location, localStorage);

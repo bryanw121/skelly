@@ -1,6 +1,6 @@
 import { inWindow } from './when.js';
 import { eventText, eventTopics, matchesText, searchTags } from './search.js';
-// The Events view's pure helpers (public/app.js imports these; node tests import them too,
+// The Events view's pure helpers (the Events tab imports these; node tests import them too,
 // so nothing here may touch the DOM or the network). The feed is public/data/events.json:
 // { feedVersion, generatedAt, events: [{ id, category, title, venue, area, city, startDate,
 // endDate, dates, startTime, endTime, price, sourceUrl, source, description, lat, lng, located }] }.
@@ -38,7 +38,10 @@ export function countEvents(events) {
   return counts;
 }
 /** A feed covers one region (`region` on the feed or on an event; the first feed is Austin's). */
-export const eventsForRegion = (feed, regionId) => (feed?.events ?? []).filter((e) => (e.region ?? feed?.region ?? 'austin') === regionId);
+const regionOf = (e, feed) => e?.region ?? feed?.region ?? 'austin';
+export const eventsForRegion = (feed, regionId) => (feed?.events ?? []).filter((e) => regionOf(e, feed) === regionId);
+/** The city a feed's events are from, when there is no list of cities to say which one to show. */
+export const eventCity = (feed) => regionOf(feed?.events?.[0], feed);
 
 /** The feed's order: soonest first, ties by title. */
 export const sortEvents = (events) => [...(events ?? [])].sort((a, b) =>

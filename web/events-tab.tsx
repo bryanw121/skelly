@@ -1,4 +1,4 @@
-// The Events tab, its sheets and Saved (#249), moved out of web/app.js (#191). app.js keeps the
+// The Events tab, its sheets and Saved (#249), moved out of web/app.js (#191). main.ts passes the
 // data, the city, the location and the URL; this decides what the Events home, the event sheet,
 // the Filters sheet and Saved show, and handles their taps.
 import type { Market, SkellyEvent } from './types';
@@ -20,7 +20,7 @@ import { track } from './usage.js';
 import { windowLabel } from './when.js';
 
 type Ev = SkellyEvent & { avatar?: string };
-/** The parts of app.js's state this reads and writes. */
+/** The parts of the page's state (web/view-state.ts) this reads and writes. */
 export type HomeState = {
   section: string; layout: string; region: string | null;
   evWhen: string; evWhat: string[]; evFar: number | null; evFree: boolean;
@@ -246,7 +246,7 @@ export function createHome(ctx: HomeCtx) {
   return {
     render, renderSaved, shown, open, openId: () => openId, when,
     savedCount: () => prune(saved, ctx.today()).filter((x) => !st.region || !(x as { region?: string }).region || (x as { region?: string }).region === st.region).length,
-    /** Sessions: ♡ on a Sports card (app.js passes the session and its day). */
+    /** Sessions: ♡ on a Sports card (day-sessions.ts passes the session and its day). */
     isSessionSaved: (key: string) => saved.some((x) => x.key === key),
     toggleSession: (x: Parameters<typeof savedSession>[0], date: string) => setSaved(toggle(saved, savedSession(x, date, st.region)) as SavedItem[]),
     hasAvatar: (ev: Ev) => !!avatarPath(ev),

@@ -1,6 +1,6 @@
 // Distance from the viewer (moved out of web/app.js, #191): straight-line miles to a venue (or the
 // building it's in) or to a point, how far a venue "feels" when ordering, and how it's written.
-type Venue = { id: string; lat?: number | null; lng?: number | null; parent?: string };
+type Venue = { id?: string; lat?: number | null; lng?: number | null; parent?: string };
 export type DistanceCtx = {
   here: () => { lat: number; lng: number } | null;
   /** A venue by id: the city's venues, then the court calendars' venues (ids "court:..."). */

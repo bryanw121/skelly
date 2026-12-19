@@ -3,8 +3,9 @@
 // feed) and a small summary that counts what's on in the other cities (the city list, the map's
 // bubbles). A first visit, or a city without its own file yet, loads the whole feed as before.
 import { upcomingIn } from '../lib/events-split.js';
+import type { EventsFeed } from './types';
 
-type Feed = { events: { region?: string; startDate: string; endDate?: string }[]; region?: string; generatedAt: string; markets?: unknown[] };
+type Feed = EventsFeed & { region?: string }; // a city's own file names its city
 type Summary = { regions: Record<string, { ends: string[] }> };
 export type EventsDataCtx = {
   base: string;
