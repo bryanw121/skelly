@@ -145,8 +145,11 @@ write (`writeEvents`, `persistEvents`) and the reader (`queryEvents`), mirroring
 
 ## The loader
 
-`.github/workflows/load-events.yml` runs daily at 9:45am CT (8:45am CST), after the 9am
-discovery run, plus on demand (`workflow_dispatch`):
+Every schedule refresh (`scrape.yml`) loads the events right after it pushes them, so `/v1` and
+the push alerts are as fresh as the site (#330). Both get their events from the same step as the
+deploy, `lib/event-publish.js`: hand-kept days and events added, each event in its city, each once.
+`.github/workflows/load-events.yml` does the same once a day as a backup, plus on demand
+(`workflow_dispatch`):
 
 1. `scripts/data-branch.sh pull` — overlay the latest feed from the `data` branch.
 2. `node scripts/db-migrate.mjs` — apply pending migrations (no-op when up to date).

@@ -1,13 +1,12 @@
 name: Load events into the database
 
-# Daily: load the Austin pop-up / seasonal / Asian-inspired events feed
-# (public/data/events.json, published by Muse's daily discovery run) into Neon.
-# Discovery runs in Muse, not here: Instagram is unreliable from Actions runners.
-# The feed is published on the data branch, so this loads whatever is latest there.
+# The backup: every refresh loads the events it publishes (scrape.yml, "Load the events into the
+# database"); this loads whatever is latest on the data branch once a day, in case a refresh
+# couldn't, and by hand.
 
 on:
   schedule:
-    - cron: '45 14 * * *' # 9:45am CDT, 8:45am CST — after the 9am Muse discovery run
+    - cron: '45 14 * * *'
   workflow_dispatch:
 
 permissions:
@@ -28,7 +27,6 @@ jobs:
           cache: npm
       - run: npm ci
 
-      # The latest feed (the discovery run commits it to the data branch).
       - name: Load the latest data
         run: scripts/data-branch.sh pull
 

@@ -164,6 +164,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main || echo "::warning::Couldn't start the site deploy."
+      # The database gets the events just published, so /v1 and the push alerts say what the site says
+      # (#330). Until Dec 19 2026 they were loaded once a day, so a cancelled event could stay in /v1,
+      # and its alert wait, for a day. After the push, from a fresh pull: never an older copy than the
+      # one on the data branch. A failed load is an issue (below); the published files don't need it.
+      - name: Load the events into the database
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          scripts/data-branch.sh pull
+          node scripts/load-events.mjs
       - name: Open an issue per region if a source failed, close it when all recover
         if: always()
         env:
@@ -177,6 +189,7 @@ jobs:
             [ -e "$f" ] || continue
             key=$(basename "$f" .md)
             if [ "$key" = database ]; then title="Schedule scrape: database write failed"
+            elif [ "$key" = events ]; then title="Events load: database write failed"
             elif [ "$key" = feeds ]; then title="Schedule scrape: feeds failed the check, not published"
             elif [ "$key" = data-size ]; then title="Published data grew sharply"
             elif [ "$key" = reviews ]; then title="Source reviews due"

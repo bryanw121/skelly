@@ -7,6 +7,7 @@ import { createServer, request } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { wrapPglite, migrate } from '../lib/db.js';
+import { writeEvents } from '../lib/events.js';
 import {
   LIMITS, PLANS, STRIKES, gateSecret, clientIp, networkOf, netId, issueToken, checkToken, newApiKey, keyHash,
   identify, windows, counters, decide, runGate, pruneGate, tokenCaller, allowance,
@@ -203,15 +204,17 @@ test('/v1 end to end: token, events by city and day in pages, sessions, limits, 
 
 test('the live check: passes on a working gate, names what fails', async () => {
   const { checkGate } = await import('../lib/gate-check.js');
-  const db = await freshDb();
-  const handler = createHandler({ db, env: { GATE_SECRET: 'test-secret' }, now: () => new Date(NOW), regions: [{ id: 'austin', timezone: 'America/Chicago' }], log: () => {} });
-  const server = createServer((req, res) => { req.headers['x-real-ip'] ??= '192.0.2.10'; handler(req, res); });
-  await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  const base = `http://127.0.0.1:${server.address().port}`;
-  try {
-    const ok = await checkGate(base);
-    assert.deepEqual(ok.filter((r) => !r.ok), [], JSON.stringify(ok));
-  } finally { server.close(); }
+  // A gate whose events were loaded this many hours ago, checked over HTTP as the workflow does.
+  const check = async (hoursAgo) => {
+    const db = await freshDb();
+    await writeEvents(db, { events: [{ id: 'evt-live', category: 'popup', title: 'Pop-up', startDate: '2026-12-05', sourceUrl: 'https://x.test/1', region: 'austin' }], at: new Date(NOW - hoursAgo * 3_600_000) });
+    const handler = createHandler({ db, env: { GATE_SECRET: 'test-secret' }, now: () => new Date(NOW), regions: [{ id: 'austin', timezone: 'America/Chicago' }], log: () => {} });
+    const server = createServer((req, res) => { req.headers['x-real-ip'] ??= '192.0.2.10'; handler(req, res); });
+    await new Promise((r) => server.listen(0, '127.0.0.1', r));
+    try { return (await checkGate(`http://127.0.0.1:${server.address().port}`, { now: NOW })).filter((r) => !r.ok).map((r) => r.name); } finally { server.close(); }
+  };
+  assert.deepEqual(await check(12.5), [], 'the night between two refreshes is fine');
+  assert.deepEqual(await check(20), ["the events are as fresh as the site's"], 'a refresh whose load was missed (#330)');
   const broken = await checkGate('https://x.test', { fetch: async () => new Response('nope', { status: 500 }), burst: 2 });
   assert.ok(broken.every((r) => !r.ok));
   assert.match(broken.at(-1).detail, /no 429 in 2 calls/);
