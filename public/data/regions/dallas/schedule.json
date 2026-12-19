@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T03:58:56.397Z",
+  "generatedAt": "2026-12-19T07:54:17.187Z",
   "region": {
     "id": "dallas",
     "name": "Dallas–Fort Worth, TX",
@@ -27,7 +27,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-19T03:52:52.282Z",
+      "checkedAt": "2026-12-19T07:48:57.790Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -96,7 +96,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-18T22:14:34.693Z",
+      "checkedAt": "2026-12-19T07:48:59.577Z",
       "count": 13,
       "warnings": [
         "venue \"Intentional Sports\" isn't in its region's venues.json"
@@ -357,7 +357,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "venueId": "sports-garden",
       "lat": 32.95202,
       "lng": -96.94529,
@@ -385,7 +385,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "venueId": "sports-garden",
       "lat": 32.95202,
       "lng": -96.94529,
@@ -413,7 +413,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "venueId": "src-usspt",
       "lat": 33.06454,
       "lng": -97.005745,
@@ -441,7 +441,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "venueId": "src-usspt",
       "lat": 33.06454,
       "lng": -97.005745,
@@ -469,7 +469,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "venueId": "src-usspt",
       "lat": 33.06454,
       "lng": -97.005745,
@@ -497,7 +497,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "venueId": "src-usspt",
       "lat": 33.06454,
       "lng": -97.005745,
@@ -525,7 +525,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "venueId": "src-usspt",
       "lat": 33.06454,
       "lng": -97.005745,
@@ -553,7 +553,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "venueId": "src-usspt",
       "lat": 33.06454,
       "lng": -97.005745,
@@ -581,7 +581,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "venueId": "src-usspt",
       "lat": 33.06454,
       "lng": -97.005745,
@@ -609,7 +609,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "venueId": "src-usspt",
       "lat": 33.06454,
       "lng": -97.005745,
@@ -637,7 +637,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "venueId": "src-usspt",
       "lat": 33.06454,
       "lng": -97.005745,
@@ -665,7 +665,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "venueId": "src-usspt",
       "lat": 33.06454,
       "lng": -97.005745,
@@ -693,7 +693,7 @@
       "sport": "volleyball",
       "region": "dallas",
       "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "status": "scheduled"
     }
   ],
@@ -1154,6 +1154,15 @@
       "region": "dallas"
     },
     {
+      "id": "src-usspt",
+      "name": "USSPT",
+      "city": "Lewisville",
+      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
+      "lat": 33.06454,
+      "lng": -97.005745,
+      "region": "dallas"
+    },
+    {
       "id": "src-southwest-community-center",
       "name": "Southwest Community Center",
       "city": "Fort Worth",
@@ -1169,15 +1178,6 @@
       "address": "5565 Truman Drive, Fort Worth, TX, 76112",
       "lat": 32.72472,
       "lng": -97.23534,
-      "region": "dallas"
-    },
-    {
-      "id": "src-usspt",
-      "name": "USSPT",
-      "city": "Lewisville",
-      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
-      "lat": 33.06454,
-      "lng": -97.005745,
       "region": "dallas"
     }
   ]
