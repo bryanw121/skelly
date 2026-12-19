@@ -709,7 +709,22 @@ test('site: switching cities quickly keeps the last one picked, even when the fi
   const held = new Promise((r) => { answer = r; }), sent = new Promise((r) => { answered = r; });
   await open({ index: { generatedAt: SCHEDULE.generatedAt, regions: [city('austin', 'Austin, TX'), city('dallas', 'Dallas, TX'), city('houston', 'Houston, TX')] }, regions,
     setup: (p) => p.route('**/data/regions/dallas/schedule.json', async (route) => { await held; await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(regions.dallas) }); answered(); }) });
+  await page.locator('#list .sx-row .sx-title', { hasText: 'Austin gym' }).waitFor();
   await pickCity('dallas');
+  // While Dallas's schedule is on its way, nothing of Austin's shows under its name, whatever redraws.
+  const waiting = async (after) => {
+    assert.equal(await page.locator('#placeBtn').textContent(), 'Dallas', after);
+    assert.equal(await page.locator('#list').textContent(), 'Loading Dallas…', after);
+    assert.equal(await page.locator('#sessionsPanel').isVisible(), true, after);
+    assert.equal(await page.locator('#glance').isVisible(), false, after);
+    assert.doesNotMatch(await page.locator('main').innerText(), /Austin gym/, after);
+    assert.equal(await page.locator('#footer').textContent(), '', `${after}: not Austin's sources`);
+  };
+  await waiting('just picked');
+  await page.locator('#calendarModes [data-view="booking"]').click();
+  await waiting('Court bookings tapped');
+  await page.locator('#calendarModes [data-view="openplay"]').click();
+  await waiting('back to Open play');
   await pickCity('houston');
   await page.locator('#list .sx-row .sx-title', { hasText: 'Houston gym' }).waitFor();
   const arrived = page.waitForResponse('**/data/regions/dallas/schedule.json').then((r) => r.finished());
@@ -1137,7 +1152,7 @@ test('site: court data falls back to /api/courts, and failures say so', async ()
 test('site: a schedule that fails to load shows an error', async () => {
   await open({ schedule: null });
   assert.match(await page.locator('#list .error').textContent(), /^Couldn't load schedules: data\/schedule\.json: HTTP 500$/);
-  assert.equal(await page.locator('#asof').textContent(), 'Loading…');
+  assert.equal(await page.locator('#asof').textContent(), '');
 });
 
 test('site: no live-check UI yet, so the page never calls /api/check', async () => {

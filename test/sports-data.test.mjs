@@ -41,8 +41,20 @@ test('a schedule that fails says why and leaves none, not the last city\'s', asy
   const { data } = make({ 'data/index.json': { regions: [AUSTIN, DALLAS] }, 'data/regions/austin/schedule.json': { region: 'austin' } });
   await data.loadIndex();
   await data.loadSchedule(data.pick('austin'));
-  assert.deepEqual(await data.loadSchedule(data.pick('dallas')), { error: 'data/regions/dallas/schedule.json: HTTP 404' });
-  assert.equal(data.schedule, null);
+  assert.deepEqual(await data.loadSchedule(data.pick('dallas')), {});
+  assert.deepEqual([data.schedule, data.scheduleError], [null, 'data/regions/dallas/schedule.json: HTTP 404']);
+  await data.loadSchedule(data.pick('austin'));
+  assert.deepEqual([data.schedule, data.scheduleError], [{ region: 'austin' }, null], 'and the next city that answers clears it');
+});
+
+test('picking another city drops the last one\'s schedule at once; picking the same one keeps it (#191)', async () => {
+  const { data } = make({ 'data/index.json': { regions: [AUSTIN, DALLAS] }, 'data/regions/austin/schedule.json': { region: 'austin' } });
+  await data.loadIndex();
+  await data.loadSchedule(data.pick('austin'));
+  data.pick('austin');
+  assert.deepEqual(data.schedule, { region: 'austin' });
+  data.pick('dallas');
+  assert.equal(data.schedule, null, 'nothing can draw Austin\'s games under Dallas\'s name');
 });
 
 test('switching cities quickly: the open city\'s schedule stays, whichever file comes last, or fails last', async () => {

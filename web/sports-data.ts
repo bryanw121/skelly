@@ -29,7 +29,9 @@ export function createSportsData({ base, maps, getJson }: SportsDataCtx) {
     region: null as Region | null,
     /** maps.json: which cities have a map. Null while it loads; no maps when it failed. */
     maps: null as { maps: unknown[] } | null,
+    /** The open city's schedule: null while it loads, and when it failed (`scheduleError` says why). */
     schedule: null as Schedule | null,
+    scheduleError: null as string | null,
     courts: null as Courts | null,
     courtsError: null as string | null,
     programs: null as Programs | null,
@@ -42,9 +44,11 @@ export function createSportsData({ base, maps, getJson }: SportsDataCtx) {
       try { data.index = (await getJson(`${base}index.json`)) as { regions: Region[] }; } catch { data.index = null; }
       try { data.maps = (await getJson(`${maps}maps.json`)) as { maps: unknown[] }; } catch { data.maps = { maps: [] }; }
     },
-    /** Open a city (the first one when the id isn't covered). Its schedule comes with loadSchedule. */
+    /** Open a city (the first one when the id isn't covered). Its schedule comes with loadSchedule; the last city's goes now, so it never shows under this one's name. */
     pick(id: string | null) {
+      const last = data.region;
       data.region = data.regions().find((r) => r.id === id) ?? data.regions()[0] ?? null;
+      if (last && last.id !== data.region?.id) { data.schedule = null; data.scheduleError = null; }
       return data.region;
     },
     /**
@@ -52,14 +56,14 @@ export function createSportsData({ base, maps, getJson }: SportsDataCtx) {
      * before this answer came, so it was dropped; whichever city is open decides, not whichever
      * file arrives last.
      */
-    async loadSchedule(city: Region | null): Promise<{ stale?: true; error?: string }> {
+    async loadSchedule(city: Region | null): Promise<{ stale?: true }> {
       const stale = () => data.region?.id !== city?.id;
       if (stale()) return { stale: true };
-      let next: Schedule | null = null, error: string | undefined;
+      let next: Schedule | null = null, error: string | null = null;
       try { next = (await getJson(`${data.folder()}schedule.json`)) as Schedule; } catch (e) { error = (e as Error).message; }
       if (stale()) return { stale: true };
-      data.schedule = next;
-      return error === undefined ? {} : { error };
+      data.schedule = next; data.scheduleError = error;
+      return {};
     },
     /** Court calendars: the pre-built file, or the live API (server.js, or a file that didn't load). */
     async loadCourts() {

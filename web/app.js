@@ -2,7 +2,6 @@
 // web/sports-data.ts (the cities, schedules, courts, sign-ups) and web/events-data.ts say which files.
 // A visitor loads one region. Times are shown in the region's own time zone, wherever the viewer is.
 
-// The Events view's pure helpers (pagination, date ranges, map places, the dropdown's state).
 import { startPings, track } from './usage.js';
 import { TIME_PRESETS, inWindow, parseWindow, presetOf, toHHMM, windowLabel, windowNote } from './when.js';
 import { createCalSheet, IOS } from './cal-sheet.ts';
@@ -13,10 +12,11 @@ import { ownTitle } from './court-day.ts';
 import { courtId, sportPlaces } from './sport-places.ts';
 import { createCourtTimeline } from './components/CourtTimeline.tsx';
 import { metaLine, listWords } from './meta-line.ts';
-import { SEARCH_TAGS, highlightParts, matchesText, searchTagLabel, sessionText } from './search.js';
+import { highlightParts, matchesText, sessionText } from './search.js';
 import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups, nextOn, checkedOn } from './events-ui.js';
-import { applyLinkFilters, filtersToSave, keptFilters } from './link-filters.js';
-import { isWhat, whatFromOld, normalWhen, stillOn } from './home.js';
+import { createViewState, PROGRAM_VIEWS } from './view-state.ts';
+import { byOf, SPORTS, sportOf, tabOf, tabsOf } from './sports.ts';
+import { normalWhen, stillOn } from './home.js';
 import { regionNow, watchClock } from './clock.ts';
 import { createHome } from './events-tab.tsx';
 import { createShell, sportsDataWait } from './shell.ts';
@@ -31,87 +31,18 @@ import { drawPrograms } from './components/ProgramsList.tsx';
 import { drawMapPanel, drawPlaceSheet } from './components/MapPanel.tsx';
 import { createMap } from './map/view.ts';
 import { drawMapSwitch } from './components/MapNear.tsx';
-import { drawCalErrors, drawFooter, drawWhenSheet } from './components/Sheets.tsx';
+import { drawFooter, drawWhenSheet } from './components/Sheets.tsx';
 import { closeSheets, initSheets, openSheet } from './sheets.ts';
 import { initFooterForms } from './footer-forms.ts';
 import { drawBookingRows, drawCourts, drawSourceList, drawSubscribe, drawVenueCalendars } from './components/SportsPanels.tsx';
 import { drawHosts, drawLevelOptions, drawModes, drawSportOptions } from './components/Controls.tsx';
 import { createSportsWhen } from './sports-when.tsx';
-import { mergePlaces, setSportDays, sportDays, sportWhen } from './sport-days.js';
+import { mergePlaces, setSportDays, sportDays } from './sport-days.js';
 import { eventHours as hoursOf, eventVisualHtml } from './components/EventCard.tsx';
 const PAGES = await pagesBase(); // '' next to the page, or the GitHub Pages address that answers (public/pages.js)
 
-// Each sport's filter tabs (`by`: the session field they filter on, `tabs`: its values, labels and
-// colors; none for a sport that doesn't need them), the glance chart's heading, and whether it has
-// court calendars. Volleyball splits by surface. Skating has no tabs: nearly all of it is indoors,
-// and the few holiday outdoor rinks are labelled on the session instead.
-const SPORTS = {
-  volleyball: {
-    label: 'Volleyball', group: 'Open play & training', courts: true, noun: 'sessions',
-    menu: 'Open play, leagues and tournaments',
-    by: 'surface',
-    tabs: { indoor: { label: 'Indoor', c: 'var(--indoor)' }, sand: { label: 'Sand', c: 'var(--sand)' }, grass: { label: 'Grass', c: 'var(--grass)' } },
-    footer: 'Times change; tap “Source” before you drive out.',
-  },
-  pickleball: {
-    label: 'Pickleball', group: 'Open play', courts: false, noun: 'open-play sessions',
-    menu: 'Open play, court booking, leagues and tournaments',
-    by: 'surface',
-    tabs: { indoor: { label: 'Indoor', c: 'var(--indoor)' }, outdoor: { label: 'Outdoor', c: 'var(--grass)' } },
-    // Filtered by level, not surface: almost all of it is indoor, and level is what decides a session.
-    filter: { tabs: { beginner: { label: 'Beginner', desc: 'Level 1 · DUPR under 3.0' }, intermediate: { label: 'Intermediate', desc: 'Levels 2–3 · DUPR 3.0–3.99' }, advanced: { label: 'Advanced', desc: 'Level 4 · DUPR 4.0 and up' } }, match: (x, tab) => { const b = levelBands(x); return !b.length || b.includes(tab); } },
-    footer: 'Confirm times, final prices, skill requirements and availability with the venue before you go. Directory listings and published recurring hours are labeled.',
-    empty: 'Try another day or surface. Only source-checked open play is listed; court rentals and general park hours are not scheduled sessions.',
-  },
-  ice_skating: {
-    label: 'Ice skating', group: 'Public skate', chart: 'Public skate calendar', courts: false, noun: 'public skate sessions',
-    menu: 'Public sessions and skate rental',
-    by: null, tabs: {}, color: 'var(--rink)',
-    footer: 'Rinks close for hockey and events; tap “Source” before you drive out.',
-    empty: 'Rinks post public skate a week or two ahead; check another day.',
-  },
-};
-const sportOf = (x) => (SPORTS[x.sport] ? x.sport : 'volleyball');
-const byOf = (x) => SPORTS[sportOf(x)].by;
-/** How a session is labelled and colored: its tab (e.g. Sand), or for a sport without tabs its type in the sport's color. */
-function tabOf(x) {
-  const sp = SPORTS[sportOf(x)];
-  if (x.surface === 'unspecified') return { label: 'Court type unlisted', c: 'var(--muted)' };
-  if (!sp.by) return { label: x.type || sp.label, c: sp.color };
-  return sp.tabs[x[sp.by]] ?? { label: x[sp.by] || 'Other', c: 'var(--muted)' };
-}
-/** The filter buttons a sport offers: its level filter if it has one, else its surface tabs. */
-const tabsOf = (sport) => SPORTS[sport].filter?.tabs ?? SPORTS[sport].tabs;
-/**
- * Pickleball levels, read from the venue's own words, in order: Beginner / Intermediate / Advanced in
- * the title or level; else DUPR-style numbers (under 3.0 beginner, 3.0–3.99 intermediate, 4.0 up
- * advanced; "3.25+" spans upward); else "Level 1" beginner, 2–3 intermediate, 4+ advanced. Venues
- * label levels differently, so this is a best guess, and a session that states no level ([] here)
- * shows under every level.
- */
-function levelBands(x) {
-  const s = `${x.level || ''} ${x.title || ''}`.toLowerCase();
-  const out = new Set();
-  if (/beginner|novice|intro/.test(s)) out.add('beginner');
-  if (/intermediate/.test(s)) out.add('intermediate');
-  if (/advanced/.test(s)) out.add('advanced');
-  if (!out.size) {
-    const nums = [...s.replace(/level \d/g, '').matchAll(/(?<![\d.$])([2-5](?:\.\d{1,2})?)(\+?)(?![\d.])/g)].map((m) => ({ n: +m[1], up: !!m[2] }));
-    if (nums.length) {
-      const lo = Math.min(...nums.map((m) => m.n)), hi = nums.some((m) => m.up) ? 5.5 : Math.max(...nums.map((m) => m.n));
-      const BANDS = ['beginner', 'intermediate', 'advanced'], band = (n) => (n < 3 ? 0 : n < 4 ? 1 : 2);
-      BANDS.slice(band(lo), band(hi) + 1).forEach((b) => out.add(b));
-    }
-  }
-  if (!out.size) {
-    const m = s.match(/level (\d)/);
-    if (m) out.add(+m[1] <= 1 ? 'beginner' : +m[1] <= 3 ? 'intermediate' : 'advanced');
-  }
-  return [...out];
-}
 const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const DAY_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /** A venue's published court price ("$40/hr"), unless it's past its review date. */
@@ -144,132 +75,37 @@ setClock(); watchClock(() => regionNow(TZ), () => { setClock(); render(); }); //
 // reads). Pages itself and local server.js use their own data/ folder.
 const DATA = `${dataBase(PAGES)}data/`;
 const data = createSportsData({ base: DATA, maps: `${PAGES}maps/`, getJson });
-let events = null, eventsError = null; // data/events.json: the Austin pop-ups and seasonal events
-const VIEWS = ['openplay', 'booking', 'leagues', 'tournaments'];
-/** The two sign-up views and the program kind each lists. */
-const PROGRAM_VIEWS = { leagues: 'league', tournaments: 'tournament' };
-/** A view from a remembered or shared value; the old single "signups" view (kind=…) maps onto the new two. */
-const viewFrom = (v, kind) => (v === 'signups' ? (kind === 'tournament' || kind === 'nagva' ? 'tournaments' : 'leagues') : VIEWS.includes(v) ? v : null);
-// The top level: Events (the default) or Sports. The events list pages 10 at a time (?page=),
-// filtered by category (?cat=); both are remembered and shareable.
-let state = { region: null, sport: 'volleyball', tab: 'all', di: 0, to: 0, showAll: false, view: 'openplay', layout: 'list', host: 'all', section: 'events', evWhen: 'today', evWhat: [], evFar: null, evFree: false, win: null, evQ: '', evTopic: null, spQ: '', evLink: false };
-try {
-  const s = JSON.parse(localStorage.getItem('vatx') || '{}');
-  if (typeof s.region === 'string') state.region = s.region;
-  if (SPORTS[s.sport]) state.sport = s.sport;
-  const tab = s.tab ?? s.surf; // `surf` from before skating
-  if (tab && tabsOf(state.sport)[tab]) state.tab = tab;
-  if (typeof s.showAll === 'boolean') state.showAll = s.showAll;
-  if (viewFrom(s.view, s.kind)) state.view = viewFrom(s.view, s.kind);
-  if (typeof s.host === 'string' && s.host) state.host = s.host;
-  if (['events', 'sports', 'saved'].includes(s.section)) state.section = s.section;
-  if (Array.isArray(s.evWhat)) state.evWhat = s.evWhat.filter(isWhat);
-  if ([5, 10, 15].includes(s.evFar)) state.evFar = s.evFar;
-  state.evFree = s.evFree === true;
-} catch {}
-const kept = keptFilters(state); // a link's filters show for this visit only (web/link-filters.js)
-// A shared link (?region=austin&sport=ice_skating) wins over what was remembered.
-const params = new URLSearchParams(location.search);
-const urlRegion = params.get('region');
-if (urlRegion) state.region = urlRegion;
-const urlSport = params.get('sport');
-if (params.has('view')) {
-  if (params.get('view') === 'events' || params.get('view') === 'saved') state.section = params.get('view');
-  else { const v = viewFrom(params.get('view'), params.get('kind')); if (v) { state.view = v; state.section = 'sports'; } }
-} else if (params.has('region') || params.has('sport') || params.has('host') || params.has('kind') || params.has('layout')) {
-  // A schedule link (a region, a sport, a host, a map) is a sports link; only a bare link or
-  // ?view=events opens Events.
-  state.section = 'sports';
-}
-if (params.get('kind') === 'nagva') state.host = 'NAGVA';
-if (params.get('host')) state.host = params.get('host');
-if (params.has('layout')) state.layout = params.get('layout') === 'map' ? 'map' : 'list';
-// Events (#249): ?when= (tomorrow, weekend, now, all) or ?on=YYYY-MM-DD, ?what= (repeatable), ?far=, ?free=1.
-// Old links' ?type=, ?tag=, ?cat= and ?weekend=1 read as their What and When.
-const urlWhat = [...params.getAll('what').filter(isWhat), ...[params.get('type'), params.get('cat'), ...params.getAll('tag')].map(whatFromOld).filter(Boolean)];
-applyLinkFilters(state, { what: urlWhat, far: params.has('far') ? params.get('far') : undefined, free: params.has('free') ? params.get('free') : undefined });
-state.evWhen = params.get('on') ?? params.get('when') ?? (params.get('weekend') === '1' ? 'weekend' : 'today');
-// ?from=HH:MM&to=HH:MM: a time window (open play; old Events links).
-state.win = parseWindow(params.get('from'), params.get('to'));
-// Search: ?q= belongs to the section the link opens (Events, or open play).
-const urlQ = (params.get('q') ?? '').slice(0, 80);
-if (urlQ) { if (state.section === 'events') state.evQ = urlQ; else state.spQ = urlQ; }
-// ?topic= is a search tag (Food, Night market...): exactly the events that carry it.
-if (state.section === 'events' && SEARCH_TAGS.some((t) => t.id === params.get('topic'))) { state.evTopic = params.get('topic'); state.evQ = searchTagLabel(state.evTopic); }
-if (SPORTS[urlSport] && urlSport !== state.sport) { state.sport = urlSport; state.tab = 'all'; }
-// What else a shared link carries, so the person opening it sees what the sender saw:
-// ?day=YYYY-MM-DD (Sports: a day this week), ?court= (the court-type filter), ?place= (the place
-// open on the map) and ?event= (one event in the Events list, scrolled to and opened).
-if (params.get('day')) setSportDays(state, params.get('day'), WEEK); // a date, a range 'a..b' (#350) or an old link's 'weekend'
-if (params.get('court') && tabsOf(state.sport)[params.get('court')]) state.tab = params.get('court');
+const eventsData = createEventsData({ base: DATA, getJson, loaded: () => { if (state.section === 'events') render(); } }); // pop-ups and seasonal events
+// What is open and picked, read from the last visit and the address, and written back to both (web/view-state.ts).
+const view = createViewState({ search: location.search, storage: () => localStorage, week: WEEK }), { state, link, save } = view;
+const { win: activeWindow, query: activeQuery } = view;
+const syncUrl = () => view.syncUrl({ week: WEEK, today: NOW.iso, oneCity: data.regions().length <= 1, here: !!here, openEvent: home?.openId() ?? null, mapMayOpen: mapReady() || !data.maps }); // !maps: maps.json not in yet; keep a link's map (Dec 7)
 // The map itself (MapLibre, pins, city and town bubbles, Near you) is web/map/view.ts; what goes
 // on it and what its panels say is decided here.
-let mapPick = null; // the venue whose day is shown under the map
 const map = createMap({
   maps: () => data.maps, region: () => data.region, regions: () => data.regions(), here: () => here, locate: () => { if (!loc.on()) loc.toggle(); },
-  pick: () => mapPick, setPick: (id) => { mapPick = id; }, save: () => save(), syncUrl: () => syncUrl(),
+  pick: () => state.place, setPick: (id) => { state.place = id; }, save, syncUrl,
   viewKey: () => (state.section === 'events' ? `${data.region.id}|events|all` : `${data.region.id}|${state.sport}|${state.view}|${state.di}|${state.tab}`),
   isEvents: () => state.section === 'events', isBooking: () => state.view === 'booking', cityCount: (r) => cityCount(r),
   hasPlaces: (id) => state.section !== 'events' || eventsData.upcoming(id, NOW.iso) > 0,
   chooseRegion: (id, o) => chooseRegion(id, o), pinVisual: (p) => eventVisual(p.lead, 24, p),
   drawPick: (places) => {
-    for (const r of $('mapPanel').querySelectorAll('.place-row')) { const on = r.dataset.pin === mapPick; r.classList.toggle('on', on); r.setAttribute('aria-pressed', String(on)); }
+    for (const r of $('mapPanel').querySelectorAll('.place-row')) { const on = r.dataset.pin === state.place; r.classList.toggle('on', on); r.setAttribute('aria-pressed', String(on)); }
     renderPlaceSheet(places, WEEK[state.di]);
   },
   failed: () => $('mapPanel').insertAdjacentHTML('afterbegin', '<p class="note">The map could not load. Switch to List.</p>'),
 }, PAGES);
 const mapReady = map.ready;
-let urlPlace = params.get('layout') === 'map' ? params.get('place') : null;
-let urlEvent = state.section === 'events' ? params.get('event') : null;
-if (urlEvent && !urlWhat.length && state.evWhat.length) { state.evWhat = []; state.evLink = true; } // remembered filters mustn't hide the linked event, and stay remembered
 let home = null; // the Events tab, its sheets and Saved (web/events-tab.tsx), made once the data's address is known
-const search = createSearch({ st: state, hasSchedule: () => !!data.schedule, sportLabel: () => SPORTS[state.sport].label, region: () => usageRegion(), changed: () => { mapPick = null; render(); }, toEvents: () => shell.go('events') });
+const search = createSearch({ st: state, hasSchedule: () => !!data.schedule, sportLabel: () => SPORTS[state.sport].label, region: () => usageRegion(), changed: () => { state.place = null; render(); }, toEvents: () => shell.go('events') });
 const headFold = createHeadFold({ st: state, programView: () => !!PROGRAM_VIEWS[state.view], resizeMap: () => map.resize(), win: () => (state.win ? windowLabel(state.win) : ''),
   day: () => (state.to > state.di ? [state.di, state.to].map((i) => `${DAYS[dowOf(WEEK[i])]} ${+WEEK[i].slice(8)}`).join(' – ') : state.di === 0 ? 'Today' : state.di === 1 ? 'Tomorrow' : `${DAYS[dowOf(WEEK[state.di])]} ${+WEEK[state.di].slice(8)}`),
   tab: () => (state.tab !== 'all' ? tabsOf(state.sport)[state.tab]?.label ?? '' : '') });
-const sportsWhen = createSportsWhen({ st: state, week: () => WEEK, count: (iso) => (state.view === 'booking' ? 0 : sessionsOn(iso).filter((x) => !hidden(x.f)).length), changed: () => { mapPick = null; save(); render(); },
+const sportsWhen = createSportsWhen({ st: state, week: () => WEEK, count: (iso) => (state.view === 'booking' ? 0 : sessionsOn(iso).filter((x) => !hidden(x.f)).length), changed: () => { state.place = null; save(); render(); },
   dayName: (iso) => fmtDate(iso, { weekday: 'short', month: 'short', day: 'numeric' }), timeOn: () => !!state.win,
   level: () => ({ off: !SPORTS[state.sport].by || !!(SPORTS[state.sport].filter && state.view === 'booking'), on: state.tab !== 'all' && !!tabsOf(state.sport)[state.tab] }) });
 const shell = createShell({ st: state, region: () => data.region, regions: () => data.regions(), here: () => here, saved: () => home?.savedCount() ?? 0, mapReady: () => mapReady(),
-  pick: (id) => { userPickedRegion = true; notePickedByHand(true); chooseRegion(id); }, changed: () => { mapPick = null; save(); render(); } });
-const save = () => { try { localStorage.setItem('vatx', JSON.stringify({ region: state.region, sport: state.sport, tab: state.tab, showAll: state.showAll, view: state.view, host: state.host, section: state.section, ...filtersToSave(state, kept) })); } catch {} };
-/** Keep ?region= and ?sport= in the address bar so the view can be shared (the defaults are left out). */
-function syncUrl() {
-  const u = new URL(location.href);
-  const single = (data.index?.regions?.length ?? 1) <= 1;
-  if (single || !state.region) u.searchParams.delete('region'); else u.searchParams.set('region', state.region);
-  // Events aren't about a sport, so its links don't name one.
-  if (state.sport === 'volleyball' || state.section === 'events') u.searchParams.delete('sport'); else u.searchParams.set('sport', state.sport);
-  u.searchParams.delete('kind');
-  for (const k of ['type', 'tag', 'weekend', 'sort', 'cat', 'page', 'on', 'when', 'what', 'far', 'free', 'event']) u.searchParams.delete(k);
-  if (state.section === 'saved') { u.searchParams.set('view', 'saved'); for (const k of ['host', 'day', 'court']) u.searchParams.delete(k); }
-  else if (state.section === 'events') {
-    u.searchParams.set('view', 'events');
-    const w = normalWhen(state.evWhen, NOW.iso);
-    if (/^\d/.test(w)) u.searchParams.set('on', w); else if (w !== 'today') u.searchParams.set('when', w);
-    for (const g of state.evWhat) u.searchParams.append('what', g);
-    if (state.evFar && here) u.searchParams.set('far', state.evFar);
-    if (state.evFree) u.searchParams.set('free', '1');
-    for (const k of ['host', 'day', 'court']) u.searchParams.delete(k);
-    if (home?.openId()) u.searchParams.set('event', home.openId());
-  } else {
-    // Always named, open play too: a bare link opens Events, so without it a shared open-play link would.
-    u.searchParams.set('view', state.view);
-    if (PROGRAM_VIEWS[state.view] && state.host !== 'all') u.searchParams.set('host', state.host); else u.searchParams.delete('host');
-    const dayView = !PROGRAM_VIEWS[state.view]; // leagues and tournaments have no day or court filter
-    if (dayView && (state.to > state.di || state.di > 0) && WEEK[state.di]) u.searchParams.set('day', sportWhen(state, WEEK)); else u.searchParams.delete('day');
-    if (dayView && state.tab !== 'all') u.searchParams.set('court', state.tab); else u.searchParams.delete('court');
-  }
-  if (activeQuery()) u.searchParams.set('q', activeQuery()); else u.searchParams.delete('q');
-  if (state.section === 'events' && state.evTopic) u.searchParams.set('topic', state.evTopic); else u.searchParams.delete('topic');
-  const win = activeWindow();
-  if (win) { u.searchParams.set('from', toHHMM(win.from)); u.searchParams.set('to', toHHMM(win.to)); } else { u.searchParams.delete('from'); u.searchParams.delete('to'); }
-  if (state.layout === 'map' && (mapReady() || !data.maps)) u.searchParams.set('layout', 'map'); else u.searchParams.delete('layout'); // !maps: maps.json not in yet; keep a link's map (Dec 7)
-  // The place open on the map (until the map's data has loaded, a link's own ?place= stays).
-  const place = state.layout === 'map' ? (mapPick ?? urlPlace) : null;
-  if (place) u.searchParams.set('place', place); else u.searchParams.delete('place');
-  if (u.href !== location.href) history.replaceState(null, '', u);
-}
+  pick: (id) => { userPickedRegion = true; notePickedByHand(true); chooseRegion(id); }, changed: () => { state.place = null; save(); render(); } });
 
 // ---------- sessions ----------
 function freshness(x, iso) {
@@ -295,10 +131,6 @@ const matchTab = (x) => {
   return !sp.by || x[sp.by] === state.tab;
 };
 
-/** The time window in force: Events always; Sports only on open play (bookings, leagues and tournaments aren't about an hour). */
-const activeWindow = () => (state.section === 'events' || state.view === 'openplay' ? state.win : null);
-/** The search in force: Events' own, or open play's (other Sports views have no search box). */
-const activeQuery = () => (state.section === 'events' ? (state.evTopic ? '' : state.evQ) : state.view === 'openplay' ? state.spQ : '').trim();
 /** Text with the searched words marked. */
 const hl = (text) => (activeQuery() ? highlightParts(text, activeQuery()).map(([t, on]) => (on ? `<mark>${esc(t)}</mark>` : esc(t))).join('') : esc(text));
 function sessionsOn(iso, { ignoreTab = false, ignoreWindow = false } = {}) {
@@ -378,7 +210,6 @@ function renderTabs() {
   $('levelNote').hidden = !sp.filter;
 }
 
-
 // The fine print, folded away: address and directions, the source's note, and where the listing
 // came from. A real button (<summary>), so it works by tap and keyboard; nothing is hover-only.
 function detailsHtml(x) {
@@ -432,9 +263,10 @@ function sessionView(x, { isToday, ended }) {
     detailsHtml: details.slice('<details class="more"><summary>Details</summary>'.length, -'</details>'.length), city: x.city ?? '', miles: mi != null ? fmtMiles(mi) : '', mi, price: x.price ?? '', live, place: placeOf(x.venueId),
   };
 }
+const dayHeading = (di) => (di === 0 ? 'Today · ' : di === 1 ? 'Tomorrow · ' : '') + fmtDate(WEEK[di], { weekday: 'long', month: 'short', day: 'numeric' });
 function renderList(di = state.di, el = $('list'), title = $('dayTitle')) {
   const iso = WEEK[di], isToday = di === 0;
-  title.textContent = (isToday ? 'Today · ' : di === 1 ? 'Tomorrow · ' : '') + fmtDate(iso, { weekday: 'long', month: 'short', day: 'numeric' });
+  title.textContent = dayHeading(di);
   const all = sessionsOn(iso).sort((a, b) => (a.start || '99').localeCompare(b.start || '99'));
   const shown = all.filter((x) => !hidden(x.f));
   // Today, sessions that have ended fold into one line at the top, so the first thing on a phone is
@@ -590,6 +422,14 @@ function trackView() {
   } else track('view', w);
   usageKey = key;
 }
+/** No schedule: a city just picked is still loading, or its file failed. The last city's lists and charts go. */
+function renderNoSchedule() {
+  for (const id of ['glance', 'bookingCalendarsCard', 'venueCalendarsCard', 'courtsCard', 'sessionFreshness', 'sourcesLink']) $(id).hidden = true;
+  $('sessionsPanel').hidden = !!PROGRAM_VIEWS[state.view] || document.body.classList.contains('layout-map');
+  if (!PROGRAM_VIEWS[state.view]) { $('asof').textContent = ''; drawFooter($('footer'), ''); }
+  $('dayTitle').textContent = dayHeading(state.di); sportsWhen.moreDays(0);
+  drawSessionsList($('list'), data.scheduleError ? { status: 'error', message: data.scheduleError } : { status: 'loading', city: data.region?.name?.split(',')[0] ?? 'schedules' });
+}
 function render() {
   syncUrl(); shell.render(); renderSports();
   queueMicrotask(trackView);
@@ -603,11 +443,10 @@ function render() {
   $('filters').hidden = false;
   $('searchWrap').hidden = true; // shown again by search.render on open play
   // Without the day's schedule, Leagues and Tournaments (their own file) still work.
-  if (!data.schedule) { if (data.programs || data.programsError) { renderCalendarModes(); renderSignups(); headFold.fit(); } return; }
+  if (!data.schedule) { if (data.programs || data.programsError) { renderCalendarModes(); renderSignups(); } renderNoSchedule(); headFold.fit(); return; }
   if (!['volleyball', 'pickleball'].includes(state.sport)) state.view = 'openplay';
   renderTabs(); renderWhenSheet(); search.render(); sportsWhen.render(); renderCalendarModes(); renderGlance(); renderList(); renderVenueCalendars(); renderPublicCourts(); renderMeta(); renderMap(); renderSignups(); headFold.fit();
 }
-
 
 // ---------- events ----------
 // data/events.json (the events feed): pop-ups, seasonal events and weekly markets. The Events tab,
@@ -627,7 +466,7 @@ const cardContext = () => ({
   calKey: (ev) => { const key = `ev:${ev.id}`; cal.register(key, eventCalItem(ev)); return key; },
 });
 /** The events this region has, or null when it has no feed yet. */
-const regionEvents = () => (events ? eventsForRegion(events, data.region?.id ?? 'austin') : null);
+const regionEvents = () => (eventsData.feed ? eventsForRegion(eventsData.feed, data.region?.id ?? 'austin') : null);
 /** Sports' What time? sheet (open play), drawn by components/Sheets.tsx. */
 function renderWhenSheet() {
   const preset = presetOf(state.win), own = state.win && !preset;
@@ -640,13 +479,13 @@ function renderEvents() {
   $('eventsPanel').hidden = false;
   document.body.classList.remove('view-booking');
   $('sourcesLink').hidden = true; // the sources link is per sport
-  const list = regionEvents();
-  $('asof').textContent = events ? `${list.length} events · checked ${fmtDate(checkedOn(events.generatedAt, TZ))}` : eventsError ? '' : 'Loading…';
+  const list = regionEvents(), events = eventsData.feed;
+  $('asof').textContent = events ? `${list.length} events · checked ${fmtDate(checkedOn(events.generatedAt, TZ))}` : eventsData.error ? '' : 'Loading…';
   if (events) { $('asof').title = `Events checked ${clock(events.generatedAt)}`; drawFooter($('footer'), 'Each event links to its own page or post. Dates and prices change, so check it before you go.'); }
   search.render(list?.filter((e) => stillOn(e, NOW.iso, NOW.minutes)) ?? null);
   home.render();
   // A link to one event opens its sheet once the feed is here.
-  if (urlEvent && events) { home.open(urlEvent); urlEvent = null; }
+  if (link.event && events) { home.open(link.event); link.event = null; }
 }
 
 // ---------- leagues and tournaments ----------
@@ -656,7 +495,6 @@ function renderEvents() {
 // also lists the rest of the region's state (NAGVA) after the region's own, since people travel for them.
 const regionState = () => data.region?.name?.match(/,\s*([A-Z]{2})$/)?.[1] ?? null;
 const daysUntil = (iso) => Math.round((dateObj(iso) - dateObj(NOW.iso)) / 864e5);
-const WEEKDAY_SHORT = { Sunday: 'Sun', Monday: 'Mon', Tuesday: 'Tue', Wednesday: 'Wed', Thursday: 'Thu', Friday: 'Fri', Saturday: 'Sat' };
 /**
  * This sport's leagues or tournaments here. Tournaments also take the rest of the region's state
  * (NAGVA's Texas tournaments, which people travel for), listed after the region's own.
@@ -797,13 +635,6 @@ function headsUp() {
   return closing.length ? { to, lead: 'Sign-ups closing today:', text: name(closing) } : { to, lead: "Last day at today's price:", text: name(pricier) };
 }
 
-/** A failed load: show its error in the list, not a map of the last region. */
-const unfold = () => {
-  document.body.classList.remove('layout-map');
-  $('mapCard').hidden = true;
-  if (state.section === 'sports') $('sessionsPanel').hidden = false; // the events view works without the schedule
-};
-
 // ---------- map view ----------
 // The day's places on an OpenStreetMap map, one pin each: open play shows the first session's time,
 // Court booking the court price. Tap a pin for that place's day: its sessions with sign-ups, Book,
@@ -835,7 +666,7 @@ function eventsPanel(places, pickId) {
     // when things are on rather than as one long run of places.
     const row = (x) => {
       const mi = placeMiles(x);
-      return { id: x.id, on: x.id === mapPick, lead: x.lead ?? null, holder: x, title: x.title, more: x.more || 0,
+      return { id: x.id, on: x.id === state.place, lead: x.lead ?? null, holder: x, title: x.title, more: x.more || 0,
         at: [x.short || x.name, x.city, mi != null ? fmtMiles(mi) : ''].filter(Boolean).join(' · '), status: x.status,
         hours: !x.more && x.lead ? eventHours(x.lead) : '' };
     };
@@ -863,7 +694,7 @@ function mapPanel(places, iso, pickId) {
     const order = [...places].sort((a, b) => !!(a.done || a.full) - !!(b.done || b.full) || (milesTo(a.id) ?? 1e9) - (milesTo(b.id) ?? 1e9) || a.name.localeCompare(b.name));
     const rows = order.map((x) => {
       const mi = milesTo(x.id);
-      return { id: x.id, on: x.id === mapPick, dim: !!(x.done || x.full), name: x.name, at: `${x.city}${mi != null ? ` · ${fmtMiles(mi)}` : ''}`, status: x.status };
+      return { id: x.id, on: x.id === state.place, dim: !!(x.done || x.full), name: x.name, at: `${x.city}${mi != null ? ` · ${fmtMiles(mi)}` : ''}`, status: x.status };
     });
     const booked = places.length - free;
     const what = state.view === 'booking'
@@ -900,7 +731,7 @@ function mapPanel(places, iso, pickId) {
  * cut off. ✕, Esc, a tap on the map, or a swipe down closes it.
  */
 function renderPlaceSheet(places, iso) {
-  const s = $('placeSheet'), p = places.find((x) => x.id === mapPick);
+  const s = $('placeSheet'), p = places.find((x) => x.id === state.place);
   const was = !s.hidden;
   s.hidden = !p;
   if (!p) { drawPlaceSheet(s, null); return; }
@@ -919,7 +750,7 @@ async function renderMap() {
   $('mapCard').hidden = !on;
   document.body.classList.toggle('split', on && split);
   document.body.classList.toggle('layout-map', on && !split);
-  drawMapSwitch($('mapSwitch'), on && !split ? { events: state.section === 'events', sports: sportsHere, sport: state.sport, list: shell.toList, pick: (id) => { if (id === 'events') state.section = 'events'; else { if (id !== state.sport) state.tab = 'all'; state.section = 'sports'; state.sport = id; } mapPick = null; save(); render(); } } : null);
+  drawMapSwitch($('mapSwitch'), on && !split ? { events: state.section === 'events', sports: sportsHere, sport: state.sport, list: shell.toList, pick: (id) => { if (id === 'events') state.section = 'events'; else { if (id !== state.sport) state.tab = 'all'; state.section = 'sports'; state.sport = id; } state.place = null; save(); render(); } } : null);
   document.body.classList.toggle('map-big', on && map.isBig());
   // In the events map the list (cards, pager) steps aside for the map, as the sessions list does
   // in the sports map. Its filter chips (kind, When, Near me) sit above the map and stay.
@@ -930,8 +761,8 @@ async function renderMap() {
   const iso = WEEK[state.di];
   const places = state.section === 'events' ? eventPlaces(home.shown(), NOW.iso) : state.to > state.di ? mergePlaces(sportDays(state, WEEK).map(mapPlaces)) : mapPlaces(iso);
   // A link to a place on the map opens it once its data is here.
-  if (urlPlace && places.length) { if (places.some((p) => p.id === urlPlace)) mapPick = urlPlace; urlPlace = null; }
-  if (mapPick && !places.some((p) => p.id === mapPick)) mapPick = null;
+  if (link.place && places.length) { if (places.some((p) => p.id === link.place)) state.place = link.place; link.place = null; }
+  if (state.place && !places.some((p) => p.id === state.place)) state.place = null;
   $('mapTitle').textContent = state.section === 'events' ? `Events · ${home.label()}` : `${state.view === 'booking' ? 'Court booking' : 'Open play'} · ${state.di === 0 ? 'Today' : fmtDate(iso)}`;
   drawMapPanel($('mapPanel'), mapPanel(places, iso, null));
   renderPlaceSheet(places, iso);
@@ -997,10 +828,10 @@ document.addEventListener('click', async (e) => {
   const pin = e.target.closest('[data-pin]');
   if (pin) {
     // A single place opens (or closes) its day.
-    mapPick = mapPick === pin.dataset.pin ? null : pin.dataset.pin;
+    state.place = state.place === pin.dataset.pin ? null : pin.dataset.pin;
     showPick();
-    if (mapPick && pin.closest('#mapPanel')) $('map').scrollIntoView({ block: 'center', behavior: 'smooth' });
-    if (!mapPick) document.querySelector(`.pin[data-pin="${CSS.escape(pin.dataset.pin)}"]`)?.focus();
+    if (state.place && pin.closest('#mapPanel')) $('map').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (!state.place) document.querySelector(`.pin[data-pin="${CSS.escape(pin.dataset.pin)}"]`)?.focus();
     return;
   }
   // ♡ on a Sports session: saved with its day.
@@ -1008,12 +839,12 @@ document.addEventListener('click', async (e) => {
   if (ss) { const [id, day] = ss.dataset.ssave.split('|'); const x = sessionsOn(day || WEEK[state.di]).find((y) => y.id === id); if (x) home.toggleSession(x, day || WEEK[state.di]); return; }
   // What time? (Sports): a time of day applies at once; the sheet stays open until Show or ✕.
   const tm = e.target.closest('[data-time]');
-  if (tm) { const p = TIME_PRESETS.find((x) => x.id === tm.dataset.time); state.win = p ? { from: p.from, to: p.to } : null; mapPick = null; render(); $('whenOpts').querySelector(`[data-time="${CSS.escape(tm.dataset.time)}"]`)?.focus(); return; }
+  if (tm) { const p = TIME_PRESETS.find((x) => x.id === tm.dataset.time); state.win = p ? { from: p.from, to: p.to } : null; state.place = null; render(); $('whenOpts').querySelector(`[data-time="${CSS.escape(tm.dataset.time)}"]`)?.focus(); return; }
   if (e.target.closest('[data-go-sports]')) { shell.go('sports'); return; }
   const t = e.target.closest('[data-sport],[data-tab],[data-di],[data-view],[data-host]'); if (!t) return;
   // A sport chip: switch to it and load its schedules.
   if (t.dataset.sport) {
-    if (state.sport !== t.dataset.sport) { mapPick = null; state.tab = 'all'; }
+    if (state.sport !== t.dataset.sport) { state.place = null; state.tab = 'all'; }
     state.section = 'sports'; state.sport = t.dataset.sport; save();
     render();
     document.querySelector(`#sportsOpts [data-sport="${CSS.escape(t.dataset.sport)}"]`)?.focus();
@@ -1040,40 +871,41 @@ $('whenOpts').addEventListener('change', (e) => {
   // A time of one's own: either side alone works (from 2pm on; until 6pm); a From at or after To is ignored.
   const win = parseWindow($('whenFrom').value, $('whenTo').value);
   if (!win && ($('whenFrom').value || $('whenTo').value)) return;
-  state.win = win; mapPick = null; render(); // the open sheet is patched in place, so focus stays wherever the tap put it
+  state.win = win; state.place = null; render(); // the open sheet is patched in place, so focus stays wherever the tap put it
 });
 $('showAll').addEventListener('change', (e) => { state.showAll = e.target.checked; save(); render(); });
 
 home = createHome({
-  st: state, events: regionEvents, markets: () => (events?.markets ?? []).filter((m) => m.region === (data.region?.id ?? 'austin')), error: () => eventsError, regionName: () => data.region?.name ?? 'this city', generatedAt: () => events?.generatedAt ?? null,
+  st: state, events: regionEvents, markets: () => (eventsData.feed?.markets ?? []).filter((m) => m.region === (data.region?.id ?? 'austin')), error: () => eventsData.error, regionName: () => data.region?.name ?? 'this city', generatedAt: () => eventsData.feed?.generatedAt ?? null,
   today: () => NOW.iso, nowMin: () => regionNow(TZ).minutes, here: () => here, town: () => shell.town(), dataBase: DATA, tz: () => TZ, ios: IOS, inApp: document.documentElement.classList.contains('app'), usageRegion: () => usageRegion(),
   calKey: (ev) => { const key = `ev:${ev.id}`; cal.register(key, eventCalItem(ev)); return key; },
-  changed: () => { mapPick = null; save(); render(); }, syncUrl: () => syncUrl(), locate: () => $('nearest').click(),
+  changed: () => { state.place = null; save(); render(); }, syncUrl, locate: () => $('nearest').click(),
 });
 
 /** Switch to a region: its time zone, its schedule, a sport it has (null: the one city of data from before regions). */
 async function chooseRegion(id, { keepDay = false, day = null } = {}) {
-  const region = data.pick(id);
+  const last = data.region, region = data.pick(id);
   if (region) { state.region = region.id; TZ = region.timezone ?? TZ; }
   eventsData.load(state.region);
   setClock();
   if (day) setSportDays(state, day, WEEK); else if (!keepDay) state.di = state.to = 0; // a link's day, read in this city's own week
+  if (last && !data.schedule) render(); // another city: its name, and that it's loading
   if (!data.schedule) await sportsDataWait(state.section); // Events first: Sports' data waits until Events has drawn (#258)
-  const { stale, error } = await data.loadSchedule(region);
+  const { stale } = await data.loadSchedule(region);
   if (stale) return; // another city was opened meanwhile: its own call draws it
-  if (error) { drawSessionsList($('list'), { status: 'error', message: error }); unfold(); return; }
+  if (data.scheduleError) { document.body.classList.remove('layout-map', 'split'); $('mapCard').hidden = true; render(); return; } // the error in the list, not a map of the last city
   if (region?.sports?.length && !region.sports.includes(state.sport)) { state.sport = region.sports[0]; state.tab = 'all'; }
   save();
   render();
 }
 
 // The events feed (web/events-data.ts) starts first and in parallel; it renders as soon as it lands.
-const eventsData = createEventsData({ base: DATA, getJson, loaded: (d, e) => { events = d; eventsError = e; if (state.section === 'events') render(); } }); eventsData.load(state.region);
+eventsData.load(state.region);
 // Then the regions, the chosen region's schedule, court calendars, and leagues and tournaments.
 const knewRegion = !!state.region; // a saved or linked city
 await data.loadIndex();
-await chooseRegion(state.region, { day: params.get('day') });
-void import('./location-on-open.ts').then((m) => m.locateOnOpenNow({ regions: () => data.regions(), region: () => data.region, choose: (id) => chooseRegion(id), pickedNow: () => userPickedRegion, linked: !!urlRegion, knewRegion, loc })).catch(() => {});
+await chooseRegion(state.region, { day: link.day });
+void import('./location-on-open.ts').then((m) => m.locateOnOpenNow({ regions: () => data.regions(), region: () => data.region, choose: (id) => chooseRegion(id), pickedNow: () => userPickedRegion, linked: !!link.region, knewRegion, loc })).catch(() => {});
 await data.loadCourts(); render();
 await data.loadPrograms(); render();
 setInterval(() => { if (state.section === 'sports') renderMeta(); }, 60_000); // keep "x min ago" current while the page stays open (the events line is an absolute date)
