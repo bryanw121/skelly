@@ -1911,8 +1911,13 @@ test('site: the place sheet in dark mode reads light-on-dark (the old popup was 
 });
 
 test('site: on a phone the place sheet sits at the bottom of the screen and the picked pin stays above it; on a computer it docks left', async () => {
-  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map', waitFor: '#map .pin', touch: true });
+  let late;
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map', waitFor: '#map .pin', touch: true, setup: (p) => { late = p.waitForResponse('**/programs.json'); } });
   const zoom0 = await page.evaluate(() => window.__schelaggMap.getZoom());
+  // Behind Events the schedule, courts and sign-ups still load, and each redraws the map with new pins: wait for the
+  // last of them, or a late one looks like the pick rebuilt the pins (failed about 1 run in 30).
+  await late;
+  await page.waitForTimeout(200);
   // A pick keeps the pins and rows that are there (no rebuild): the same elements before and after.
   await page.evaluate(() => { window.__pin0 = document.querySelector('#map .pin'); window.__row0 = document.querySelector('#mapPanel .place-row'); });
   for (const w of [390, 320]) {
