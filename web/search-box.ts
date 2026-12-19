@@ -9,7 +9,7 @@ export type SearchCtx = {
   st: { section: string; view: string; sport: string; evQ: string; evTopic: string | null; spQ: string };
   hasSchedule: () => boolean;
   sportLabel: () => string;
-  region: () => string;
+  region: () => string | undefined;
   changed: () => void; // the search changed: forget the map's pick and redraw
   toEvents: () => void; // 🔍 on Saved goes to Events first
 };

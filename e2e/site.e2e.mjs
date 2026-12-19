@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { splitEvents } from '../lib/events-split.js';
 import { chromium } from 'playwright';
+import { stillOn } from '../web/home.js';
 import { repoPath, loadEnv } from '../lib/paths.js';
 
 loadEnv();
@@ -428,7 +429,7 @@ test('site: today\'s schedule renders in Austin time with freshness labels and s
   assert.equal(await dropIn.locator('a.signup').getAttribute('href'), `${SIGNUP}/sand-now`);
   await closeDetail();
 
-  assert.equal(await page.locator('#sourceStatus').textContent(), 'Last check couldn\'t read: reclub. Their sessions show "Couldn\'t recheck".');
+  assert.equal(await page.locator('#sourceStatus').textContent(), 'Last check couldn\'t read: Reclub. Their sessions show "Couldn\'t recheck".');
   assert.equal(await page.locator('#courtsTitle').textContent(), 'Free public courts · 2');
 });
 
@@ -1497,8 +1498,8 @@ test('site: usage: the page sends anonymous events (open, view, search, filter, 
   assert.ok(Number.isInteger(load[0].p.ms) && load[0].p.ms > 0 && (load[0].p.data_ms === undefined || Number.isInteger(load[0].p.data_ms)), JSON.stringify(load[0].p));
   const evs = all.filter((e) => e.n !== 'load');
   assert.deepEqual(evs.map((e) => e.n), ['open', 'filter', 'detail']);
-  assert.deepEqual(evs[0].p, { tab: 'events', region: 'austin', layout: 'list', how: 'today' });
-  assert.deepEqual(evs[1].p, { tab: 'events', what: 'what', value: 'food', region: 'austin' });
+  assert.deepEqual(evs[0].p, { tab: 'events', layout: 'list', how: 'today' }, 'no city list here, so no city: never a guess');
+  assert.deepEqual(evs[1].p, { tab: 'events', what: 'what', value: 'food' });
   assert.deepEqual([evs[2].p.kind, evs[2].p.source], ['event', 'Example']);
   // A search is sent once typing pauses, with its result count.
   await page.locator('#searchBtn').click();
@@ -1532,6 +1533,15 @@ test('site: Every week: Markets lists the weekly markets, then the ones without 
   // Clearing the filter takes them away.
   await page.locator('#events .hm-narrow button').click();
   assert.equal(await page.locator('#events .mk-unlisted').count(), 0);
+  assert.deepEqual(pageErrors, []);
+});
+
+test("site: the Events line counts what's left: an event that has ended leaves the count with the list", async () => {
+  const events = { ...EVENTS, events: [...EVENTS.events, { ...EVENTS.events[0], id: 'til6', title: 'Until six', startDate: '2026-10-25', endDate: undefined, dates: undefined, startTime: '15:00', endTime: '18:00' }] };
+  const count = async (clock) => { await open({ events, url: '/', clock, waitFor: EV_WAIT }); return Number((await page.locator('#asof').textContent()).match(/^(\d+) events? · checked Sun, Oct 25$/)[1]); };
+  const at5 = await count(CLOCK), at11 = await count(new Date('2026-10-26T04:00:00Z'));
+  assert.deepEqual([at5, at11], [13, events.events.filter((e) => stillOn(e, '2026-10-25', 23 * 60)).length]);
+  assert.ok(at11 < at5, 'until Dec 19 2026 it kept counting the events that were over');
   assert.deepEqual(pageErrors, []);
 });
 

@@ -28,7 +28,7 @@ export function createProgramList({ programs, st, data, ...ctx }: ProgramListCtx
   function meta() {
     const feed = data.programs;
     if (!feed) return;
-    const bad = (feed.sources ?? []).filter((x) => !x.ok).map((x) => x.id).join(', ');
+    const bad = (feed.sources ?? []).filter((x) => !x.ok).map((x) => x.name || x.id).join(', ');
     $('programsNote').textContent = `From each organizer's sign-up page, checked twice a day. Prices, caps and deadlines change: confirm on their page before you pay.${bad ? ` Last check couldn't read ${bad}; their listings are from the check before.` : ''}`;
     $('asof').textContent = `Checked ${ctx.ago(feed.generatedAt)} · twice a day`;
     $('asof').title = `Leagues and tournaments checked ${ctx.clock(feed.generatedAt)}`;

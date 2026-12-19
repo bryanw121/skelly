@@ -16,6 +16,17 @@ export function regionNow(tz: string, at: Date = new Date()): RegionNow {
   return { iso: `${parts.year}-${parts.month}-${parts.day}`, minutes: +parts.hour * 60 + +parts.minute };
 }
 
+/** An ISO time on the city's clock: "4:13 PM". */
+export const clockTime = (iso: string, tz: string) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz });
+/** How long ago an ISO time was: "just now", "12 min ago", "3 hr ago", "on Oct 24". */
+export function agoText(iso: string, tz: string, now: number = Date.now()) {
+  const m = Math.max(0, Math.floor((now - Date.parse(iso)) / 60000));
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m} min ago`;
+  if (m < 24 * 60) return `${Math.floor(m / 60)} hr ago`;
+  return `on ${new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: tz })}`;
+}
+
 /** While on screen, redraw at least this often (an event's end is never more than this out of date). */
 export const REDRAW_MIN = 5;
 
