@@ -73,3 +73,13 @@ test('record then replay: a redirect keeps its Location, so get() follows it on 
   assert.equal(res.status, 200);
   assert.equal(await res.text(), '<p>home</p>');
 });
+
+test('record: a 3xx without a Location saves no location', async () => {
+  const dir = tmp();
+  const rec = record('nolocation', { fetch: async () => ({ status: 304, headers: new Headers({ 'content-type': 'text/html' }), text: async () => '' }), dir });
+  await rec('https://a.test/');
+  rec.save();
+  const c = JSON.parse(readFileSync(join(dir, 'nolocation', 'cassette.json'), 'utf8'));
+  assert.equal('location' in c.requests[0], false);
+  assert.equal((await replay('nolocation', { dir })('https://a.test/')).headers.get('location'), null);
+});

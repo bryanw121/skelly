@@ -100,3 +100,8 @@ const BOT_STUB = '<script id="__NEXT_DATA__" type="application/json">{"props":{"
 test('Sweatpals: the empty page served to automated visitors is a block, not a broken reader', () => {
   assert.throws(() => sp.hostEvents(BOT_STUB), /^Error: blocked:/);
 });
+
+test('Sweatpals: a real page with no event lists is still a reader problem, not a block', () => {
+  const page = '<script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"dehydratedState":{"queries":[]},"userName":"x"}}}</script>';
+  assert.throws(() => sp.hostEvents(page), /^Error: host page has no event lists/);
+});
