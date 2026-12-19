@@ -15,6 +15,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadEnv, repoPath } from '../lib/paths.js';
 import { persistEvents } from '../lib/events.js';
+import { eventParts } from '../lib/city-parts.js';
 import { publishedEvents } from '../lib/event-publish.js';
 import { readCheckedEvents, readEventDays } from '../lib/event-fixes.js';
 import { feedToday, loadRegions } from '../lib/regions.js';
@@ -32,7 +33,8 @@ if (!existsSync(OUT)) {
 }
 
 const whole = JSON.parse(readFileSync(OUT, 'utf8'));
-const pub = publishedEvents(whole.events, { eventDays: readEventDays(), checked: readCheckedEvents(), regions: loadRegions().map((r) => r.info), today: feedToday(new Date()) });
+const regions = loadRegions().map((r) => r.info);
+const pub = publishedEvents(whole.events, { eventDays: readEventDays(), checked: readCheckedEvents(), regions, today: feedToday(new Date()) });
 for (const line of pub.log) console.log(line);
 const feed = { ...whole, events: pub.events };
 
@@ -43,6 +45,7 @@ const result = await persistEvents({
   url: process.env.DATABASE_URL,
   feed,
   tombstones,
+  parts: eventParts(feed, { config: JSON.parse(readFileSync(repoPath('config/events.json'), 'utf8')), regions }),
   failuresFile: FAILURES,
 });
 

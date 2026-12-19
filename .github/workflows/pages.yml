@@ -48,11 +48,13 @@ jobs:
         run: node scripts/split-events.mjs
       - id: pages
         uses: actions/configure-pages@v5
+      - run: npm ci # before the courts: writing them to the database needs its driver
       - name: Fetch live court calendars
         run: node scripts/build-courts.mjs
         continue-on-error: true
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }} # the same calendars for /v1/courts
       # The Map view's map (public/maps): cut once a month, or when the venues move, and cached in
       # between; a failure only hides the Map button (scripts/build-maps.mjs).
       - id: month
@@ -72,7 +74,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       # The page (web/) built into dist/, with public/ (data, maps, vendor) copied in as it is.
-      - run: npm ci
       - run: npm run build
       # The crawler's kept copies of listing pages (#231) stay on the data branch; they aren't the site's to serve.
       - name: Leave the crawler's working files out of the site

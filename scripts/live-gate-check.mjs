@@ -5,7 +5,7 @@ import { appendFileSync } from 'node:fs';
 import { checkGate } from '../lib/gate-check.js';
 
 const base = (process.argv[2] ?? process.env.SITE_URL ?? 'https://skellyevents.com').replace(/\/$/, '');
-const results = await checkGate(base);
+const results = await checkGate(base, { justDeployed: process.env.GITHUB_EVENT_NAME === 'push' });
 const lines = results.map((r) => `${r.ok ? '✅' : '❌'} ${r.name}${r.detail ? ` (${r.detail})` : ''}`);
 console.log(lines.join('\n'));
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## /v1 on ${base}\n\n${lines.map((l) => `- ${l}`).join('\n')}\n`);

@@ -318,6 +318,9 @@ Skelly's data is moving behind one gate (`api/v1.js`, `lib/gate.js`; design: the
 published anywhere, and `/v1` is the only way to read it.
 
 - **Endpoints:** `GET /v1` (cities), `GET /v1/events?city=austin&from=&to=` (or `&day=`), `GET /v1/sessions?city=&sport=&from=&to=`,
+  `GET /v1/programs?city=&sport=`, `GET /v1/cities` (names, time zones, counts), `GET /v1/places?city=&kind=` (`venue`,
+  `court`, `hours` for all-day open play, `market`), `GET /v1/sources?city=` (what feeds the city, and whether it works),
+  `GET /v1/courts?city=&sport=` (opening hours and booked times),
   each paged (`data`, `next`; pass `&cursor=<next>`), and `GET /v1/token` (a 15-minute visitor token for the site and app,
   only from the site's own origins).
 - **Who is asking:** an API key (`authorization: Bearer sk_...`), a visitor token (`x-skelly-visitor`), or nobody.
@@ -459,6 +462,7 @@ migration step prints a notice, and the API serves the published files.
 | `occurrences` | The feed's dated rows, keyed by occurrence id: `starts_at` / `ends_at`, `local_date`, sport, region, `session_id`, `canceled`, and the full feed object in `data` |
 | `session_changes` | History: `added`, `changed` (with `fields`), `canceled`, `uncanceled`, `removed`, with `before` / `after` |
 | `scrape_runs` | One row per run: start / finish, `generated_at`, `ok`, per-source `summary`, health `findings`, write `stats` |
+| `city_parts` | One row per city and part (`lib/city-parts.js`): venues, free public courts, open hours, markets without hours, source status, court calendars and counts, each replaced by the job that publishes the same file |
 
 Each run is written in one transaction (`writeRun` in `lib/db.js`), with the same rules as the files:
 
@@ -515,6 +519,7 @@ lib/occurrences.js       sessions -> dated occurrences (the public feed)
 lib/skedda.js            Skedda fetch, recurrence expansion, opening hours
 lib/check.js             live re-check of one session (behind api/check.js)
 lib/pipeline.js          runScrape + buildCourts: the scheduled jobs, with injectable paths / fetch / clock
+lib/city-parts.js        a city's venues, courts, markets and sources for /v1 (stored by lib/city-parts-db.js)
 lib/db.js                Postgres storage: connect, migrate, writeRun / persistRun, API reads (see Database)
 lib/devalue.js           reads Nuxt's __NUXT_DATA__ payload (Reclub pages)
 lib/http.js              plain GET for API/page adapters
