@@ -4,7 +4,7 @@
 # deployment limit, skipped builds included). `main` keeps only code plus a seed copy.
 #
 #   scripts/data-branch.sh pull          overlay the latest data from origin/data onto the working tree
-#   scripts/data-branch.sh push "<msg>"  commit the working tree's data files to origin/data
+#   scripts/data-branch.sh push "<msg>"  commit the data files this run changed since its pull to origin/data
 set -euo pipefail
 # Every file the scrape writes under public/data (combined feed, per-sport calendars, index.json and
 # one folder per region) except courts.json, which the deploy builds fresh; plus the run state.
@@ -20,11 +20,14 @@ data_files() {
 # Vercel reads vercel.json from the commit it is about to build, so the data branch carries
 # main's copy: its git.deploymentEnabled turns the data branch off. Pushed, never pulled.
 CONFIG=(vercel.json)
+# The data commit this checkout pulled, so push can tell the files this run changed from the rest.
+BASE="$(git rev-parse --git-dir)/skelly-data-base"
 cmd=${1:-}
 
 case "$cmd" in
   pull)
     if git fetch -q origin data 2>/dev/null; then
+      git rev-parse origin/data > "$BASE"
       FILES=(); while IFS= read -r f; do FILES+=("$f"); done < <(data_files) # (no mapfile: macOS ships bash 3.2)
       for f in "${FILES[@]}"; do
         if git cat-file -e "origin/data:$f" 2>/dev/null; then
@@ -45,8 +48,19 @@ case "$cmd" in
     msg=${2:?commit message required}
     git fetch -q origin data 2>/dev/null || true
     FILES=(); while IFS= read -r f; do FILES+=("$f"); done < <(data_files) # (no mapfile: macOS ships bash 3.2)
-    tmp=$(mktemp -d)
-    for f in "${FILES[@]}" "${CONFIG[@]}"; do [ -f "$f" ] && { mkdir -p "$tmp/$(dirname "$f")"; cp "$f" "$tmp/$f"; }; done
+    # Only what this run changed since its pull goes back. A refresh takes ten minutes; writing back
+    # the files it only read put 11-day-old markets over the ones the weekly extract had pushed
+    # meanwhile (#448). Without a pull first, every data file is this run's own.
+    base=$(cat "$BASE" 2>/dev/null || true)
+    if [ -n "$base" ] && ! git cat-file -e "$base^{commit}" 2>/dev/null; then base=""; fi
+    blob() { git rev-parse -q --verify "$1:$2" 2>/dev/null || true; }
+    tmp=$(mktemp -d); changed=()
+    for f in "${FILES[@]}" "${CONFIG[@]}"; do
+      [ -f "$f" ] || continue
+      if [ -n "$base" ] && [ "$f" != vercel.json ] && [ "$(git hash-object --no-filters "$f")" = "$(blob "$base" "$f")" ]; then continue; fi
+      mkdir -p "$tmp/$(dirname "$f")"; cp "$f" "$tmp/$f"; changed+=("$f")
+    done
+    [ ${#changed[@]} -gt 0 ] || { echo "Data unchanged."; exit 0; }
     repo=$(pwd)
     wt=$(mktemp -d)/data
     trap 'cd "$repo"; git worktree remove --force "$wt" >/dev/null 2>&1 || true' EXIT
@@ -55,16 +69,26 @@ case "$cmd" in
     else
       git worktree add -q --orphan -b data "$wt"
     fi
-    cp -R "$tmp/." "$wt/"
     cd "$wt"
-    present=(); for f in "${FILES[@]}" "${CONFIG[@]}"; do [ -f "$f" ] && present+=("$f"); done
-    [ ${#present[@]} -gt 0 ] || { echo "No data files to push." >&2; exit 1; }
-    git add -- "${present[@]}"
-    if git diff --cached --quiet; then echo "Data unchanged."; exit 0; fi
-    git commit -q -m "$msg"
     for attempt in 1 2 3; do
-      if git push -q origin data; then echo "Pushed data: $(git rev-parse --short HEAD)"; exit 0; fi
-      git fetch -q origin data && git rebase -q origin/data || { git rebase --abort; git reset -q --soft origin/data; git commit -q -m "$msg"; }
+      cp -R "$tmp/." .
+      git add -- "${changed[@]}"
+      if git diff --cached --quiet; then echo "Data unchanged."; exit 0; fi
+      git commit -q -m "$msg"
+      if git push -q origin data; then
+        # Both this run and another wrote the same file since the pull: this run's copy stands; say so.
+        if [ -n "$base" ]; then
+          for f in "${changed[@]}"; do
+            was=$(blob "$base" "$f"); before=$(blob HEAD~1 "$f")
+            if [ "$f" != vercel.json ] && [ "$before" != "$was" ] && [ "$before" != "$(blob HEAD "$f")" ]; then
+              echo "::warning::$f was also changed by another run since this one's pull; this run's copy was kept."
+            fi
+          done
+        fi
+        echo "Pushed data: $(git rev-parse --short HEAD)"; exit 0
+      fi
+      # Someone pushed first: start again from theirs, with only this run's files on top.
+      git fetch -q origin data && git reset -q --hard origin/data
     done
     echo "Could not push the data branch" >&2; exit 1
     ;;
