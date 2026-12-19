@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T14:51:32.462Z",
+  "generatedAt": "2026-12-19T18:19:17.697Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -95,8 +95,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-19T14:04:42.566Z",
-      "count": 28
+      "checkedAt": "2026-12-19T18:14:06.781Z",
+      "count": 29
     },
     {
       "id": "houston-city-active",
@@ -695,6 +695,35 @@
       "status": "scheduled"
     },
     {
+      "id": "reclub-G671W8",
+      "date": "2026-12-20",
+      "start": "10:00",
+      "end": "24:00",
+      "title": "Sunday Open Play",
+      "venue": "Third Coast Volleyball Club",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Third Coast, every Sunday.",
+      "capacity": 200,
+      "signup": {
+        "url": "https://reclub.co/m/G671W8",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/G671W8",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-19",
+      "venueId": "src-third-coast-volleyball-club",
+      "lat": 29.72073,
+      "lng": -95.50309,
+      "status": "scheduled"
+    },
+    {
       "id": "reclub-W1O7JH",
       "date": "2026-12-20",
       "start": "19:00",
@@ -1273,6 +1302,15 @@
       "address": "6727 Cypresswood Drive, Spring, TX",
       "lat": 30.011,
       "lng": -95.5077,
+      "region": "houston"
+    },
+    {
+      "id": "src-third-coast-volleyball-club",
+      "name": "Third Coast Volleyball Club",
+      "city": "Houston",
+      "address": "5652 Forney Drive, Houston, Tx",
+      "lat": 29.72073,
+      "lng": -95.50309,
       "region": "houston"
     },
     {
