@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T09:44:40.475Z",
+  "generatedAt": "2026-12-19T14:10:08.499Z",
   "sources": [
     {
       "id": "austin-club-openplay",
@@ -12,7 +12,7 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-12-19T09:39:13.406Z",
+      "checkedAt": "2026-12-19T14:04:30.519Z",
       "count": 268
     },
     {
@@ -25,7 +25,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-12-19T09:39:13.406Z",
+      "checkedAt": "2026-12-19T14:04:30.520Z",
       "count": 107
     },
     {
@@ -38,7 +38,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-12-19T09:39:13.407Z",
+      "checkedAt": "2026-12-19T14:04:30.520Z",
       "count": 0
     },
     {
@@ -51,7 +51,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-12-19T09:39:13.407Z",
+      "checkedAt": "2026-12-19T14:04:30.520Z",
       "count": 17
     },
     {
@@ -64,7 +64,7 @@
       "kind": "Venue's schedule page",
       "site": "https://goteamup.com/w9142954/p/9142954-atx-beach/memberships/223927/",
       "ok": true,
-      "checkedAt": "2026-12-19T07:48:51.437Z",
+      "checkedAt": "2026-12-19T14:04:30.521Z",
       "count": 2
     },
     {
@@ -104,7 +104,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-19T09:39:13.408Z",
+      "checkedAt": "2026-12-19T14:04:30.522Z",
       "count": 7
     },
     {
@@ -123,7 +123,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-19T07:48:51.769Z",
+      "checkedAt": "2026-12-19T14:04:30.859Z",
       "count": 0
     },
     {
@@ -142,7 +142,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-19T07:48:53.153Z",
+      "checkedAt": "2026-12-19T14:04:32.060Z",
       "count": 0
     },
     {
@@ -161,7 +161,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-19T07:48:53.363Z",
+      "checkedAt": "2026-12-19T14:04:32.278Z",
       "count": 10
     },
     {
@@ -174,7 +174,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-12-19T09:39:13.408Z",
+      "checkedAt": "2026-12-19T14:04:32.494Z",
       "count": 39
     },
     {
@@ -187,7 +187,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-12-19T09:39:13.666Z",
+      "checkedAt": "2026-12-19T14:04:33.674Z",
       "count": 29
     },
     {
@@ -227,7 +227,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-19T09:39:17.142Z",
+      "checkedAt": "2026-12-19T14:04:35.941Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -296,7 +296,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-19T07:48:59.577Z",
+      "checkedAt": "2026-12-19T14:04:38.481Z",
       "count": 13,
       "warnings": [
         "venue \"Intentional Sports\" isn't in its region's venues.json"
@@ -390,7 +390,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-19T09:39:17.760Z",
+      "checkedAt": "2026-12-19T14:04:42.566Z",
       "count": 28
     },
     {
@@ -426,7 +426,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-19T09:39:23.882Z",
+      "checkedAt": "2026-12-19T14:04:42.858Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -18379,6 +18379,15 @@
       "region": "seattle"
     },
     {
+      "id": "src-usspt",
+      "name": "USSPT",
+      "city": "Lewisville",
+      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
+      "lat": 33.06454,
+      "lng": -97.005745,
+      "region": "dallas"
+    },
+    {
       "id": "src-absolute-volleyball-academy-and-absolute-beach",
       "name": "Absolute Volleyball Academy and Absolute Beach",
       "city": "Houston",
@@ -18494,15 +18503,6 @@
       "lat": 29.7582,
       "lng": -95.8325,
       "region": "houston"
-    },
-    {
-      "id": "src-usspt",
-      "name": "USSPT",
-      "city": "Lewisville",
-      "address": "1501 Fairway Dr suite 200, Lewisville, TX",
-      "lat": 33.06454,
-      "lng": -97.005745,
-      "region": "dallas"
     },
     {
       "id": "src-southwest-community-center",
