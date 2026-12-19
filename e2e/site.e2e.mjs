@@ -2284,6 +2284,12 @@ test('site: links carry what is on screen: the view, the day, the open place and
   assert.equal(await page.locator('#spWhen [data-daypick]').textContent(), 'Tue, Oct 27 – Thu, Oct 29');
   await open({ schedule: SCHEDULE, url: '/?view=openplay&day=weekend', clock: new Date('2026-10-28T12:00:00Z') });
   assert.equal(await page.locator('#spWhen [data-daypick]').textContent(), 'Sat, Oct 31 – Sun, Nov 1');
+  // The same with the cities' index, as the live site has it: choosing the city on open keeps the link's day.
+  for (const [day, says] of [['2026-10-27', 'Tue, Oct 27'], ['2026-10-27..2026-10-29', 'Tue, Oct 27 – Thu, Oct 29']]) {
+    await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, url: `/?view=openplay&day=${day}`, clock: new Date('2026-10-25T12:00:00Z'), waitFor: '#dayTitle:has-text("Oct 27")' });
+    assert.equal(await page.locator('#spWhen [data-daypick]').textContent(), says);
+    assert.equal(new URL(page.url()).searchParams.get('day'), day);
+  }
   // Events: an open event names it in the address; the link opens on it.
   await open({ events: EVENTS, url: '/', waitFor: EV_WAIT });
   const tile = page.locator('#events .hm-tile', { hasText: 'Autumn Market' });

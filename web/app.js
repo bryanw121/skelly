@@ -1066,12 +1066,12 @@ async function getJson(url) { const r = await fetch(url, { cache: 'no-cache' });
 const regionData = () => (index && region ? `${DATA}regions/${region.id}/` : DATA); // where this region's files are; data/ itself without an index
 
 /** Switch to a region: its time zone, its schedule, a sport it has. */
-async function chooseRegion(id, { keepDay = false } = {}) {
+async function chooseRegion(id, { keepDay = false, day = null } = {}) {
   region = index?.regions?.find((r) => r.id === id) ?? index?.regions?.[0] ?? null;
   state.region = region?.id ?? null; eventsData.load(state.region);
   TZ = region?.timezone ?? TZ;
   setClock();
-  if (!keepDay) state.di = state.to = 0;
+  if (day) setSportDays(state, day, WEEK); else if (!keepDay) state.di = state.to = 0; // a link's day, read in this city's own week
   if (!schedule) await sportsDataWait(state.section); // Events first: Sports' data waits until Events has drawn (#258)
   try {
     schedule = await getJson(`${regionData()}schedule.json`);
@@ -1094,7 +1094,7 @@ const eventsData = createEventsData({ base: DATA, getJson, loaded: (d, e) => { e
 try { index = await getJson(`${DATA}index.json`); } catch { index = null; }
 try { maps = await getJson(`${MAPS}maps.json`); } catch { maps = { maps: [] }; } // failed: no maps (null means still loading, line 360)
 const knewRegion = !!state.region; // a saved or linked city
-if (index?.regions?.length) await chooseRegion(state.region);
+if (index?.regions?.length) await chooseRegion(state.region, { day: params.get('day') });
 else {
   try { schedule = await getJson(`${DATA}schedule.json`); save(); render(); }
   catch (e) { drawSessionsList($('list'), { status: 'error', message: e.message }); unfold(); }
