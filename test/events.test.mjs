@@ -209,6 +209,20 @@ test('writeEvents: first load inserts, a repeat changes nothing, edits and drops
   });
 });
 
+test('writeEvents: what a source called off says so on its removed row, its twin too; a plain removal does not', async () => {
+  await withDb(async (db) => {
+    const day = EVENTS[1].startDate;
+    const twin = { ...EVENTS[1], id: 'evt-twin', sourceUrl: 'https://other.test/x' };
+    await writeEvents(db, { events: [...EVENTS, twin], at: NOW });
+    const stone = { id: EVENTS[1].id, title: `POSTPONED: ${EVENTS[1].title}`, venue: EVENTS[1].venue, startDate: day, endDate: null, callOff: 'postponed' };
+    await writeEvents(db, { events: [EVENTS[0]], at: new Date(NOW.getTime() + HOUR), tombstones: [stone] });
+    const off = async (id) => (await event(db, id)).attributes.callOff ?? null;
+    assert.deepEqual([await off(EVENTS[1].id), await off('evt-twin'), await off(EVENTS[2].id), await off(EVENTS[0].id)], ['postponed', 'postponed', null, null]);
+    await writeEvents(db, { events: EVENTS, at: new Date(NOW.getTime() + 2 * HOUR) });
+    assert.equal(await off(EVENTS[1].id), null, 'back on');
+  });
+});
+
 test('writeEvents: a bad category fails the whole load', async () => {
   await withDb(async (db) => {
     await assert.rejects(writeEvents(db, { events: [{ ...EVENTS[0], category: 'other' }], at: NOW }), /violates check constraint/);

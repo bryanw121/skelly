@@ -148,6 +148,8 @@ write (`writeEvents`, `persistEvents`) and the reader (`queryEvents`), mirroring
 `.github/workflows/load-events.yml` runs daily at 9:45am CT (8:45am CST), after the 9am
 discovery run, plus on demand (`workflow_dispatch`):
 
+Push alerts (#376, `lib/push.js`) trust only what a source says. An event a source marks cancelled or postponed leaves a tombstone (`event-tombstones.json`, `lib/hedging.js`); the load writes that on its row (`attributes.callOff`), and whoever saved it is told. An event that just drops off a listing page alerts nobody: 243 did in ten days of December 2026 before their day, with nothing to say they were cancelled. A run of several days is reminded on the first day still ahead and on its last day; an event without a start time at 9 AM that day.
+
 1. `scripts/data-branch.sh pull` — overlay the latest feed from the `data` branch.
 2. `node scripts/db-migrate.mjs` — apply pending migrations (no-op when up to date).
 3. `node scripts/load-events.mjs` — write the feed into Neon.

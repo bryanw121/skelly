@@ -28,9 +28,13 @@ if (!existsSync(OUT)) {
 
 const feed = JSON.parse(readFileSync(OUT, 'utf8'));
 
+const STONES = repoPath('public/data/event-tombstones.json'); // cancelled or postponed by their source (lib/hedging.js)
+const tombstones = existsSync(STONES) ? JSON.parse(readFileSync(STONES, 'utf8')) : [];
+
 const result = await persistEvents({
   url: process.env.DATABASE_URL,
   feed,
+  tombstones,
   failuresFile: FAILURES,
 });
 
