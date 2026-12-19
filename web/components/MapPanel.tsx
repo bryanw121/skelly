@@ -20,7 +20,7 @@ export type MapPanelProps =
   | { kind: 'court'; status: string; park: string; sub: string; note: string; place: Place }
   | { kind: 'venue'; status: string | null; name: string; sub: string; price: { text: string | null; none: string } | null; book: { url: string; name: string } | null; sessions: SessionItem[]; emptyNote: string; place: Place };
 
-function SignupLinks({ s }: { s: Signup }) {
+export function SignupLinks({ s }: { s: Signup }) {
   if (s.kind === 'link') return <a class="signup" href={s.url} target="_blank" rel="noopener">{s.label} ↗</a>;
   if (s.kind === 'dropin') return <><span class="dropin">{s.label}</span>{s.url ? <a class="src" href={s.url} target="_blank" rel="noopener">Details ↗</a> : null}</>;
   return null;

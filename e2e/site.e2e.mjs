@@ -997,8 +997,13 @@ test('site: the day-at-a-glance chart shows sessions, court bookings and courts 
   // Venue names wrap instead of being cut off with an ellipsis.
   const clipped = await page.locator('#cal .g-lab').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
   assert.deepEqual(clipped, []);
+  const words = await bars.allTextContents();
+  assert.ok(words.some(Boolean), 'the bars say their times');
   await bars.nth(3).click();
   assert.equal(await page.locator('#cal .g-pop a.signup').getAttribute('href'), `${SIGNUP}/evening`);
+  // A tap redraws the chart: every bar keeps its words, and the tapped one keeps the keyboard's focus (#191).
+  assert.deepEqual(await bars.allTextContents(), words);
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.label), '6–8p');
 
   assert.equal(await page.locator('#cal .g-track.lane').count(), 0);
   await page.locator('[data-view="booking"]').click();
