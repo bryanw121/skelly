@@ -40,7 +40,7 @@ permissions:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35 # the scrape (up to 8), programs (7), events (15) and the steps after them
     # Per job, so an auto-fix still running doesn't hold up the next hour's scrape.
     concurrency: scrape
     outputs:
@@ -86,7 +86,7 @@ jobs:
       # skip it (--if-due). Before the commit, so it rides the same data-branch push.
       - name: Leagues and tournaments
         continue-on-error: true
-        # Never let it hold up the data push below (the job has 20 minutes in all).
+        # Never let it hold up the data push below (the job has 35 minutes in all).
         timeout-minutes: 7
         env:
           SCHELAGG_HOST_GAP_MS: 300
@@ -98,10 +98,12 @@ jobs:
       # every 5+ hours (--if-due), then coordinates for any venue without them. Also before the
       # commit, so it rides the same data-branch push.
       - name: Events
+        id: events
         continue-on-error: true
-        # Listings (~1 min at 1 s a page), markets (2 min at most), hours, then Instagram (~1 s an
-        # account). The job has 20 minutes; the scrape before this takes about 3.
-        timeout-minutes: 10
+        # Listings, markets and hours (~4 min), Instagram (~2 s an account), then the pages of events
+        # about to start. The job stops asking at 11.5 minutes and saves what it has
+        # (EVENTS_STOP_MS in lib/events-job.js); ended here it would save nothing (#464).
+        timeout-minutes: 15
         env:
           SCHELAGG_HOST_GAP_MS: 1000
           # Meta's official Instagram API (optional: without them the Instagram step is skipped).
@@ -110,6 +112,14 @@ jobs:
         run: |
           node scripts/events.mjs ${{ inputs.all && '--now' || '--if-due' }}
           node scripts/geocode-events.mjs
+      # The step may fail without stopping the refresh, so nobody saw that it was ended before it
+      # saved anything (five runs on Dec 19 2026, all green): an issue now, closed when it finishes.
+      - name: Say when the events didn't finish
+        if: always() && steps.events.outcome != 'skipped'
+        run: |
+          mkdir -p scrape-failures
+          if [ "${{ steps.events.outcome }}" = success ]; then : > scrape-failures/events-job.md
+          else echo "The Events step failed or ran out of time, so this refresh kept the last events. Its log says where it stopped (EVENTS_STOP_MS in lib/events-job.js)." > scrape-failures/events-job.md; fi
       # The home screen widget's small per-city files (lib/widget.js, #238), from the feeds above.
       - name: Widget files
         continue-on-error: true
@@ -190,6 +200,7 @@ jobs:
             key=$(basename "$f" .md)
             if [ "$key" = database ]; then title="Schedule scrape: database write failed"
             elif [ "$key" = events ]; then title="Events load: database write failed"
+            elif [ "$key" = events-job ]; then title="Events: the job didn't finish"
             elif [ "$key" = feeds ]; then title="Schedule scrape: feeds failed the check, not published"
             elif [ "$key" = data-size ]; then title="Published data grew sharply"
             elif [ "$key" = reviews ]; then title="Source reviews due"
