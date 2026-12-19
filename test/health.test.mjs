@@ -228,3 +228,8 @@ test('a source failing for two weeks is reported again, asking to fix or pause i
   const back = assessHealth({ prev, ref: '2026-11-18', manual: [], results: [{ id: 'dead', ok: true, count: 3, sessions: [] }] });
   assert.equal(back.health.sources.dead.failingSince, undefined);
 });
+
+test('a long failure without an error message still says so', () => {
+  const late = assessHealth({ prev: { sources: { x: { failStreak: 5, failingSince: '2026-11-01' } } }, ref: '2026-11-20', manual: [], results: [{ id: 'x', ok: false }] });
+  assert.match(late.findings.find((f) => f.key === 'x:failing-long').message, /unknown error/);
+});
