@@ -1,91 +1,91 @@
 {
- "generatedAt": "2026-12-18T23:45:24.849Z",
+ "generatedAt": "2026-12-19T08:46:06.930Z",
  "sources": [
   {
    "id": "allevents-austin",
    "ok": true,
-   "count": 94,
+   "count": 93,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-18T23:45:24.849Z"
+   "lastNonEmptyAt": "2026-12-19T08:46:06.930Z"
   },
   {
    "id": "visit-austin",
    "ok": true,
    "count": 8,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-18T23:45:24.849Z"
+   "lastNonEmptyAt": "2026-12-19T08:46:06.930Z"
   },
   {
    "id": "added-allevents-in-austin",
    "ok": true,
    "count": 1,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-18T23:45:24.849Z"
+   "lastNonEmptyAt": "2026-12-19T08:46:06.930Z"
   },
   {
    "id": "allevents-dallas",
    "ok": true,
-   "count": 114,
+   "count": 116,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-18T23:45:24.849Z"
+   "lastNonEmptyAt": "2026-12-19T08:46:06.930Z"
   },
   {
    "id": "allevents-north-dallas",
    "ok": true,
-   "count": 131,
+   "count": 118,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-18T23:45:24.849Z"
+   "lastNonEmptyAt": "2026-12-19T08:46:06.930Z"
   },
   {
    "id": "allevents-fort-worth",
    "ok": true,
-   "count": 154,
+   "count": 155,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-18T23:45:24.849Z"
+   "lastNonEmptyAt": "2026-12-19T08:46:06.930Z"
   },
   {
    "id": "visit-dfw",
    "ok": true,
-   "count": 12,
+   "count": 13,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-18T23:45:24.849Z"
+   "lastNonEmptyAt": "2026-12-19T08:46:06.930Z"
   },
   {
    "id": "allevents-houston",
    "ok": true,
-   "count": 115,
+   "count": 113,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-18T23:45:24.849Z"
+   "lastNonEmptyAt": "2026-12-19T08:46:06.930Z"
   },
   {
    "id": "allevents-seattle",
    "ok": true,
-   "count": 85,
+   "count": 89,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-18T23:45:24.849Z"
+   "lastNonEmptyAt": "2026-12-19T08:46:06.930Z"
   },
   {
    "id": "added-morimatchabar-com-austin",
    "ok": true,
    "count": 24,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-18T23:45:24.849Z"
+   "lastNonEmptyAt": "2026-12-19T08:46:06.930Z"
   },
   {
    "id": "weekly-markets",
    "ok": false,
    "count": 14,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-18T23:45:24.849Z",
-   "error": "austin: overpass-api.de The operation was aborted due to timeout; overpass.private.coffee Unexpected token '<', \"<?xml vers\"... is not valid JSON; overpass.kumi.systems Unexpected token '<', \"<?xml vers\"... is not valid JSON (last good answer 11 days ago); dallas: waiting its turn (last good answer 11 days ago); houston: waiting its turn (last good answer 11 days ago); seattle: waiting its turn (last good answer 11 days ago)"
+   "lastNonEmptyAt": "2026-12-19T08:46:06.930Z",
+   "error": "austin: overpass-api.de HTTP 502; overpass.private.coffee Unexpected token '<', \"<?xml vers\"... is not valid JSON; overpass.kumi.systems Unexpected token '<', \"<?xml vers\"... is not valid JSON (last good answer 11 days ago); dallas: waiting its turn (last good answer 11 days ago); houston: waiting its turn (last good answer 11 days ago); seattle: waiting its turn (last good answer 11 days ago)"
   },
   {
    "id": "instagram",
    "ok": true,
-   "count": 89,
-   "emptyRuns": 0,
+   "count": 0,
+   "emptyRuns": 1,
    "lastNonEmptyAt": "2026-12-18T23:45:24.849Z",
-   "error": "Meta's hourly allowance is 96% used: stopped after 85 account(s); the rest are first next run"
+   "error": "Meta's hourly allowance is 96% used: stopped after 1 account(s); the rest are first next run"
   }
  ]
 }
