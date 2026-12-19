@@ -1,7 +1,8 @@
 // The site's smaller controls, drawn live by Preact: the level or court-type
 // options, the mode switch (Open play, Court bookings, Leagues, Tournaments), the sport picker, the
 // Level and Time buttons, the host chips over leagues and tournaments, the search's topic chips,
-// the count line over the Events list, and the Map / List button. app.js decides what each shows;
+// the count line over the Events list, and the Map / List button. web/sports-options.ts,
+// web/program-list.ts and web/search-box.ts decide what each shows;
 // `pick` is what a tap does (web/sports-picks.ts, web/search-box.ts).
 import type { ComponentChildren } from 'preact';
 import { mount } from './mount';
