@@ -32,8 +32,8 @@ test('redraws every few minutes on screen, at midnight, and on coming back; neve
   now = { ...now, minutes: 301 }; f.on.focus(); assert.equal(draws, 4, 'returning: any minute counts');
 });
 
-test('web/app.js keeps the page on the clock', async () => {
+test('web/main.ts keeps the page on the clock', async () => {
   const { readFileSync } = await import('node:fs');
-  const src = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
-  assert.match(src, /watchClock\(/, 'app.js must redraw as time passes (web/clock.ts), or ended events stay listed');
+  const src = readFileSync(new URL('../web/main.ts', import.meta.url), 'utf8');
+  assert.match(src, /watchClock\(/, 'main.ts must redraw as time passes (web/clock.ts), or ended events stay listed');
 });

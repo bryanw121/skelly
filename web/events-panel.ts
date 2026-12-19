@@ -8,6 +8,7 @@ import { fmtMiles } from './distance.ts';
 import { eventCalItem } from './event-item.ts';
 import { stillOn } from './home.js';
 import { eventsLine } from './meta-line.ts';
+import { $, hide, SPORT_CARDS } from './parts.ts';
 import { fmtT } from './times.ts';
 import type { SkellyEvent } from './types';
 import { windowNote } from './when.js';
@@ -32,10 +33,9 @@ export type EventsPanelCtx = {
   addToCalendar: (key: string, item: ReturnType<typeof eventCalItem>, from?: Element | null) => void;
 };
 /** Events aren't about a day or a sport: the Sports lists and charts step aside (the map, when open, is map-tab.ts's). */
-const SPORTS_PARTS = ['filters', 'sessionsPanel', 'glance', 'bookingCalendarsCard', 'venueCalendarsCard', 'courtsCard', 'sessionFreshness', 'signupsPanel', 'sourcesLink'];
+const SPORTS_PARTS = ['filters', 'sessionsPanel', 'signupsPanel', 'sourcesLink', ...SPORT_CARDS];
 
 export function createEventsPanel(ctx: EventsPanelCtx) {
-  const $ = (id: string) => document.getElementById(id)!;
   const calendar = (ev: SkellyEvent, from?: Element | null) => ctx.addToCalendar(`ev:${ev.id}`, eventCalItem(ev, ctx.now().iso, ctx.tz()), from);
   return {
     calendar,
@@ -47,7 +47,7 @@ export function createEventsPanel(ctx: EventsPanelCtx) {
       calendar, topic: ctx.topic, openPost: ctx.open,
     }),
     render() {
-      for (const id of SPORTS_PARTS) $(id).hidden = true;
+      hide(SPORTS_PARTS);
       $('eventsPanel').hidden = false;
       document.body.classList.remove('view-booking');
       const now = ctx.now(), feed = ctx.data.feed, events = ctx.events();
@@ -58,8 +58,8 @@ export function createEventsPanel(ctx: EventsPanelCtx) {
       }
       ctx.search(events?.filter((e) => stillOn(e, now.iso, now.minutes)) ?? null);
       ctx.home();
-      // A link to one event opens its sheet once the feed is here.
-      if (ctx.link.event && feed) { ctx.open(ctx.link.event); ctx.link.event = null; }
+      // A link to one event opens its sheet once its city's events are here.
+      if (ctx.link.event && events) { ctx.open(ctx.link.event); ctx.link.event = null; }
     },
   };
 }

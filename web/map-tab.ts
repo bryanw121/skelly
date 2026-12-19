@@ -5,6 +5,7 @@
 // The map (public/maps/<region>.pmtiles, cut by scripts/build-maps.mjs) and its libraries
 // (public/vendor/map) load only when someone opens it. Without WebGL or a map for the region, the Map
 // button doesn't appear and the list stays.
+import { $ } from './parts.ts';
 import { drawMapPanel, drawPlaceSheet } from './components/MapPanel';
 import { drawMapSwitch, type MapSwitchProps } from './components/MapNear';
 import { eventVisualHtml } from './components/EventCard';
@@ -29,7 +30,6 @@ export type MapTabCtx = Omit<MapPanelsCtx, 'st' | 'pick' | 'occurrences' | 'regi
 };
 
 export function createMapTab(ctx: MapTabCtx, pagesBase: string) {
-  const $ = (id: string) => document.getElementById(id)!;
   const st = ctx.st;
   let drawn: PinnedPlace[] = [], failed = false;
   const panels = createMapPanels({ ...ctx, pick: (id) => map.pickPlace(id, { fromList: true }), occurrences: (id) => ctx.occurrences(id, () => map.cities()) }); // a row opens its place with the map in sight

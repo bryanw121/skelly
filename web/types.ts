@@ -1,6 +1,7 @@
 // The shapes of the data files the site reads (public/data, published from the data branch).
 // Written from the feeds as they are; a field marked optional is missing from some rows.
-// New TypeScript code (Preact components) imports these; app.js isn't checked against them yet.
+import type { Venue } from './booking.ts';
+import type { PublicCourt } from './sport-places.ts';
 
 /** data/index.json: the cities (regions) Skelly covers. */
 export type RegionIndex = { generatedAt: string; regions: Region[] };
@@ -63,10 +64,10 @@ export type Schedule = {
   schemaVersion: number;
   generatedAt: string;
   region: string;
-  sources: unknown[];
+  sources: { id: string; name?: string }[];
   sessions: Session[];
-  publicCourts?: { courts: unknown[] };
-  venues?: unknown[];
+  publicCourts?: { note?: string; courts: (PublicCourt & { sport?: string })[] };
+  venues?: Venue[];
 };
 
 export type Session = {

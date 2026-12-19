@@ -14,7 +14,7 @@ import { SPORTS } from './sports.ts';
 /** config/regions/<id>/venues.json: a venue's own booking page, and its own open-play calendar. */
 type BookingLink = { sport?: string; url: string; surface?: string; note?: string; price?: string; source?: string; reviewBy?: string };
 type CalendarLink = { sport?: string; url: string; note: string; details?: { label: string; text: string; url?: string }[]; reviewedOn?: string; reviewBy?: string };
-type Venue = { id: string; name: string; city: string; lat?: number | null; lng?: number | null; parent?: string; bookingLink?: BookingLink; calendarLink?: CalendarLink };
+export type Venue = { id: string; name: string; city: string; lat?: number | null; lng?: number | null; parent?: string; bookingLink?: BookingLink; calendarLink?: CalendarLink };
 export type BookingCtx = {
   st: Pick<ViewState, 'sport' | 'tab' | 'view'>;
   schedule: () => { venues?: Venue[]; publicCourts?: { note?: string; courts?: (PublicCourt & { sport?: string })[] } | null } | null;

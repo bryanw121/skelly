@@ -1,6 +1,6 @@
 // The Sports tab's other panels, drawn live by Preact: court booking links (#bookingCalendars),
 // venue calendars (#venueCalendars), free public courts (#courts), the sources list
-// (#sourceList) and the calendar subscription line (#subscribe). web/booking.ts and app.js decide what they say.
+// (#sourceList) and the calendar subscription line (#subscribe). web/booking.ts and web/sports-meta.ts decide what they say.
 import { useState } from 'preact/hooks';
 import { MapsLinks } from './MapsLinks';
 import { mount } from './mount';

@@ -2,7 +2,7 @@
 // #191): open play as one row per place, or Court booking as one row per venue shaded by how many
 // courts are free, each with a lane per court behind "N courts ▾". It keeps its own taps: a block
 // lists its sessions under its row, "N courts" opens the lanes. The hours are worked out in
-// web/court-day.ts; app.js says which sessions and courts to show.
+// web/court-day.ts; web/sports-chart.ts says which sessions and courts to show.
 import { mount } from './mount';
 import { drawCalErrors } from './Sheets';
 import { SignupLinks } from './MapPanel';

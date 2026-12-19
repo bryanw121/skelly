@@ -28,11 +28,11 @@ test('website build has none of the app-only code', async () => {
   assert.doesNotMatch(html + js, /capacitor:|native-app/, 'app-only code leaked into the site');
 });
 
-test('app build loads native-app.js before app.js', async () => {
+test('app build loads native-app.js before main.ts', async () => {
   const { html, js } = await page('app');
   assert.match(js, /capacitor:/, 'the app build carries the request rewrite');
   // Vite joins an HTML page's module scripts into one entry in page order; the rewrite must
-  // come before app.js's first fetch, so it must be the first one in the page source.
+  // come before main.ts's first fetch, so it must be the first one in the page source.
   const src = (await import('node:fs')).readFileSync(new URL('../web/index.html', import.meta.url), 'utf8');
   assert.doesNotMatch(src, /native-app/, 'web/index.html stays app-free; the app build adds it');
 });

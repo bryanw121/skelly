@@ -1,5 +1,5 @@
 /* Layout: scoreboard header + surface tabs, a 7-day strip, a day-at-a-glance timeline, then the session list. */
-/* `hidden` must win over display rules like section.card{display:grid} (app.js hides the free-courts card). */
+/* `hidden` must win over display rules like section.card{display:grid} (sports-panels.ts hides the free-courts card). */
 [hidden]{display:none!important}
 :root{
   --bg:#f3f5f7; --panel:#ffffff; --ink:#15202b; --muted:#5d6b78; --line:#dde3e9;
@@ -318,10 +318,10 @@ body.layout-map .map .maplibregl-ctrl-bottom-right,body.layout-map .map .maplibr
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .linkish{border:0;background:none;padding:0 2px;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;min-height:44px;touch-action:manipulation}
 @media (max-width:360px){.pill-btn{padding:0 10px}.seg-btn{padding:0 10px;font-size:13px}h1{font-size:20px}.brand{gap:6px}#topTabs .seg-btn{padding:0 8px}}
-/* Sign-ups: leagues and tournaments (renderSignups in app.js) */
+/* Sign-ups: leagues and tournaments (program-list.ts) */
 #signupsPanel{display:grid;gap:12px}
 #signupsPanel[hidden]{display:none}
-/* Events (renderEvents in app.js): headings like the Sports days, a few cards each, Show more. */
+/* Events (events-panel.ts): headings like the Sports days, a few cards each, Show more. */
 #eventsPanel{display:grid;gap:12px}
 #eventsPanel[hidden]{display:none}
 /* (Off: this rule followed a comment that had lost its opening, so browsers never applied it;

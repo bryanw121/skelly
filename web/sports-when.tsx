@@ -36,7 +36,7 @@ export function createSportsWhen(ctx: SportsWhenCtx) {
   function render() {
     const week = ctx.week();
     if (!week.length) return;
-    $('spWhen').hidden = false; // leagues and tournaments hide it (app.js renderSignups, after this)
+    $('spWhen').hidden = false; // leagues and tournaments hide it (program-list.ts, after this)
     const openplay = st.view === 'openplay';
     const lv = ctx.level();
     const filtersOn = (lv.off ? 0 : lv.on ? 1 : 0) + (openplay && ctx.timeOn() ? 1 : 0);

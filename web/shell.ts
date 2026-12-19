@@ -1,6 +1,6 @@
 // The frame around every screen (#249), moved out of web/app.js (#191): "Near Plano ▾" and the
 // Where? sheet (your location, the cities), and the sections bar (Events, Sports, Map, Saved: at
-// the bottom on a phone, in the header on a computer). app.js keeps the data and does the loading.
+// the bottom on a phone, in the header on a computer). main.ts connects it to the data.
 import { drawTabs, drawMapButton, drawPlace, drawLocate, drawCities, type Tab } from './components/Shell';
 import { nearestTown, inBox } from '../lib/near.js';
 import { watchFirstScreen } from './load-timing';

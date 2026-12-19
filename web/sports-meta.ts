@@ -1,6 +1,7 @@
 // Writes what's around the Sports lists (moved out of web/app.js, #191): when the page was updated, the
 // sources link, the note under the court chart, each source's last check, the calendar subscription
 // and the footer. What they say is meta-line.ts; Leagues and Tournaments have their own (program-list.ts).
+import { $ } from './parts.ts';
 import type { Booking } from './booking.ts';
 import { agoText, clockTime } from './clock.ts';
 import { drawFooter } from './components/Sheets';
@@ -20,7 +21,6 @@ export type SportsMetaCtx = {
 };
 
 export function createSportsMeta({ st, data, booking, ...ctx }: SportsMetaCtx) {
-  const $ = (id: string) => document.getElementById(id)!;
   function schedule() {
     const sp = SPORTS[st.sport], now = Date.now(), ago = (iso: string) => agoText(iso, ctx.tz(), now), clock = (iso: string) => clockTime(iso, ctx.tz());
     const from = data.schedule as MetaInput['schedule'];
