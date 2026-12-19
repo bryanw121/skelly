@@ -1,11 +1,16 @@
 // The Sports tab's other panels, drawn live by Preact: court booking links (#bookingCalendars),
 // venue calendars (#venueCalendars), free public courts (#courts), the sources list
-// (#sourceList) and the calendar subscription line (#subscribe). app.js decides what they say;
-// taps (copy address, copy calendar link) are handled there through data-* attributes.
+// (#sourceList) and the calendar subscription line (#subscribe). app.js decides what they say.
+import { useState } from 'preact/hooks';
 import { mount } from './mount';
 
-/** A venue's address with directions and a Copy address button (app.js fills the status). */
+/** Copy it; false where the browser has no clipboard or says no. */
+const copyText = async (text: string) => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
+
+/** A venue's address with directions and a Copy address button, which says how it went. */
 export function Location({ name, address, dest }: { name: string; address: string; dest?: string }) {
+  const [said, say] = useState('');
+  const copy = async () => say(await copyText(address) ? 'Address copied' : 'Could not copy. Select the address above to copy it manually.');
   const destination = encodeURIComponent(dest ?? `${name}, ${address}`);
   return (
     <div class="location">
@@ -13,8 +18,8 @@ export function Location({ name, address, dest }: { name: string; address: strin
       <div class="actions">
         <a class="src" href={`https://www.google.com/maps/dir/?api=1&destination=${destination}`} target="_blank" rel="noopener">Google Maps ↗</a>
         <a class="src" href={`https://maps.apple.com/directions?destination=${destination}&mode=driving`} target="_blank" rel="noopener">Apple Maps ↗</a>
-        <button class="src copy-address" type="button" data-address={address}>Copy address</button>
-        <span class="copy-status" role="status" />
+        <button class="src copy-address" type="button" onClick={copy}>Copy address</button>
+        <span class="copy-status" role="status">{said}</span>
       </div>
     </div>
   );
@@ -67,5 +72,13 @@ export const drawSourceList = (el: HTMLElement, list: SourceItem[]) => mount(<>{
   <li class={s.ok ? 'ok' : 'bad'} key={s.key}><b>{s.name}</b> <span>{s.line}</span> {s.warnings.map((w) => <div class="note">{w}</div>)}</li>
 ))}</>, el);
 
+/** "Copy calendar link": the feed's address for calendars that subscribe from a pasted link. Where copying isn't allowed, the link itself, selected. */
+function CopyLink({ url }: { url: string }) {
+  const [state, set] = useState<'idle' | 'copied' | 'by-hand'>('idle');
+  const copy = async () => { if (await copyText(url)) { set('copied'); setTimeout(() => set('idle'), 2000); } else set('by-hand'); };
+  if (state === 'by-hand') return <input class="copy-box" aria-label="Calendar link" readOnly value={url} ref={(el) => { if (el && document.activeElement !== el) { el.focus(); el.select(); } }} />;
+  return <button type="button" class="copy-cal" onClick={copy} title="For calendars that add a subscription from a link, such as Google Calendar's 'From URL'">{state === 'copied' ? 'Copied ✓' : 'Copy calendar link'}</button>;
+}
+
 export const drawSubscribe = (el: HTMLElement, s: { webcal: string; https: string; sport: string }) => mount(
-  <>📅 <a href={s.webcal}>Subscribe in your calendar</a> to see {s.sport} here, updated hourly · <button type="button" class="copy-cal" data-copy={s.https} title="For calendars that add a subscription from a link, such as Google Calendar's 'From URL'">Copy calendar link</button></>, el);
+  <>📅 <a href={s.webcal}>Subscribe in your calendar</a> to see {s.sport} here, updated hourly · <CopyLink key={s.https} url={s.https} /></>, el);

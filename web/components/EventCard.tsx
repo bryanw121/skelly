@@ -1,5 +1,5 @@
 // One event, the same everywhere it shows: the Events list and the Map's place sheet (both Preact).
-// Taps are handled by app.js through the data-* attributes. The pieces (visual, kicker, facts) are
+// The pieces (visual, kicker, facts) are
 // exported for the map's place rows; eventVisualHtml is for the map pins, which MapLibre draws.
 import type { ComponentChildren } from 'preact';
 import { mount } from './mount';
@@ -21,7 +21,9 @@ export type CardContext = {
   fmtTime: (hhmm: string) => string;
   fitNote: (start?: string, end?: string) => string; // how it fits the time picked in When, or ''
   nowMin: () => number; // minutes since midnight in the region's time zone
-  calKey: (ev: SkellyEvent) => string; // registers the event for the Calendar sheet; returns its key
+  calendar: (ev: SkellyEvent, opener: Element) => void; // opens Add to calendar
+  topic: (id: string) => void; // shows only the events with this topic
+  openPost: (id: string, opener: Element) => boolean; // an Instagram post's event opens its sheet, where the post shows live (#300); false when it isn't loaded
 };
 
 type Ev = SkellyEvent & { avatar?: string };
@@ -46,14 +48,14 @@ export function EventVisual({ ev, size, holder = ev, dataBase }: { ev: Ev | null
   );
 }
 
-/** The line above the title: its topics (each a tap to show only that topic), or its kind, then theme tags. */
-export function EventKicker({ ev, plain = false }: { ev: Ev; plain?: boolean }) {
+/** The line above the title: its topics (with `pick`, each a tap to show only that topic), or its kind, then theme tags. */
+export function EventKicker({ ev, pick }: { ev: Ev; pick?: (topic: string) => void }) {
   const topics = (eventTopics(ev) as string[]).slice(0, 2);
   const kind = eventKind(ev) as string | null;
   const parts: ComponentChildren[] = topics.length
-    ? topics.map((t, i) => plain
+    ? topics.map((t, i) => !pick
       ? <span class={`kick${i ? ' more' : ''}`}>{searchTagLabel(t)}</span>
-      : <button type="button" class={`kick${i ? ' more' : ''}`} data-topic={t} aria-label={`Show events tagged ${searchTagLabel(t)}`}>{searchTagLabel(t)}</button>)
+      : <button type="button" class={`kick${i ? ' more' : ''}`} data-topic={t} onClick={() => pick(t)} aria-label={`Show events tagged ${searchTagLabel(t)}`}>{searchTagLabel(t)}</button>)
     : kind ? [<span class="kick">{kindLabel(kind)}</span>] : [];
   if (topics.length && kind === 'weekly') parts.push(<span class="kick more">Every week</span>);
   for (const g of eventTags(ev) as string[]) parts.push(<span class="kick more">{tagLabel(g)}</span>);
@@ -103,7 +105,7 @@ export function EventCard({ ev, ctx }: { ev: Ev; ctx: CardContext }) {
         {times ? <small>{times}</small> : <small class="no-hrs">{noHours(ev)}</small>}
       </div>
       <div class="body">
-        <EventKicker ev={ev} />
+        <EventKicker ev={ev} pick={ctx.topic} />
         <div class="t1"><span class="title"><Highlight text={ev.title} query={ctx.query} /></span>{pill === 'now' ? <span class="pill fresh">Happening now</span> : pill === 'maybe' ? <span class="pill maybe">Maybe today</span> : null}</div>
         {avatarPath(ev) && ev.account ? <div class="ev-by"><span>{ev.sourceId === 'instagram' ? 'by' : 'via'} <b>@{ev.account}</b></span></div> : null}
         {summary ? <div class="ev-what"><Highlight text={summary} query={ctx.query} /></div> : null}
@@ -114,9 +116,9 @@ export function EventCard({ ev, ctx }: { ev: Ev; ctx: CardContext }) {
       <div class="ev-foot">
         <div class="actions">
           {safeUrl(ev.sourceUrl) ? (igEmbedUrl(ev.sourceUrl) && ev.id
-            ? <a class="signup ev-go" href={ev.sourceUrl} data-evopen={ev.id}>See the post</a>
+            ? <a class="signup ev-go" href={ev.sourceUrl} data-evopen={ev.id} onClick={(e) => { if (!e.metaKey && !e.ctrlKey && ctx.openPost(ev.id, e.currentTarget)) e.preventDefault(); }}>See the post</a>
             : <a class="signup ev-go" href={ev.sourceUrl} target="_blank" rel="noopener">{eventCta(ev)} ↗</a>) : null}
-          <button type="button" class="cal-add" data-cal={ctx.calKey(ev)} aria-haspopup="dialog" aria-label={`Add ${ev.title} to your calendar`}><span aria-hidden="true">＋</span> Calendar</button>
+          <button type="button" class="cal-add" data-cal onClick={(e) => ctx.calendar(ev, e.currentTarget)} aria-haspopup="dialog" aria-label={`Add ${ev.title} to your calendar`}><span aria-hidden="true">＋</span> Calendar</button>
         </div>
         <details class="more" open={linked}>
           <summary>Details</summary>

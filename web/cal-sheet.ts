@@ -1,5 +1,5 @@
-// Add to calendar (moved out of web/app.js, #191): each "+ Calendar" button names an item kept
-// here (a session on its day); the sheet it opens offers Google Calendar (a filled-in link) and
+// Add to calendar (moved out of web/app.js, #191): each "+ Calendar" button opens
+// this sheet with its item (a session on its day, an event). It offers Google Calendar (a filled-in link) and
 // Apple Calendar / other (an .ics file). Something that runs for days asks which day and what time
 // they plan to go, so the calendar gets that visit and not a week-long block.
 import { googleCalendarUrl, icsFile, icsName, visitItem } from './calendar.js';
@@ -20,13 +20,12 @@ export const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.plat
 const fileOf = (item: CalItem, uid: string) => `data:text/calendar;charset=utf-8,${encodeURIComponent(icsFile(item, { uid } as { now?: Date }))}`;
 
 export function createCalSheet(ctx: CalSheetCtx) {
-  const items = new Map<string, CalItem>();
-  let pick: { key: string; date: string; time: string; min: string; max: string } | null = null;
+  let pick: { key: string; item: CalItem; date: string; time: string; min: string; max: string } | null = null;
 
   /** Point the two calendar links at the picked visit, and say what will be added. */
   function links() {
-    const item = pick && items.get(pick.key);
-    if (!pick || !item) return;
+    if (!pick) return;
+    const item = pick.item;
     const it = visitItem(item, pick.date, pick.time);
     drawCalOpts($('calOpts'), { google: googleCalendarUrl(it), file: fileOf(it, `${pick.key}:${pick.date}`), download: IOS ? null : icsName(item.title) });
     drawCalPick($('calPick'), { min: pick.min, max: pick.max, date: pick.date, time: pick.time,
@@ -42,11 +41,8 @@ export function createCalSheet(ctx: CalSheetCtx) {
   });
 
   return {
-    /** Keep an item under a key, for a button with data-cal="<key>". */
-    register(key: string, item: CalItem) { items.set(key, item); },
-    open(key: string, opener?: Element | null) {
-      const item = items.get(key);
-      if (!item) return;
+    /** Open it for an item; `key` names it in the calendar file, so adding it twice updates it. */
+    open(key: string, item: CalItem, opener?: Element | null) {
       $('calSheetWhat').textContent = item.title;
       const run = !!item.endDate && item.endDate !== item.date;
       pick = null;
@@ -54,7 +50,7 @@ export function createCalSheet(ctx: CalSheetCtx) {
         const today = ctx.today(), end = item.endDate!;
         const first = item.date > today ? item.date : today <= end ? today : end;
         const day = ctx.pickedDay() ?? today;
-        pick = { key, date: day >= first && day <= end ? day : first, time: item.start ?? '', min: first, max: end };
+        pick = { key, item, date: day >= first && day <= end ? day : first, time: item.start ?? '', min: first, max: end };
       }
       $('calPick').hidden = !run;
       drawCalPick($('calPick'), pick ? { min: pick.min, max: pick.max, date: pick.date, time: pick.time, note: '' } : null);

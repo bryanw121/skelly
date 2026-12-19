@@ -56,7 +56,7 @@ export function initAddSource(ctx: FooterFormsCtx) {
   const renderAddFor = () => {
     const t = ctx.target();
     const sport = t !== 'events' && ctx.sports[t] ? t : (ctx.sports.volleyball ? 'volleyball' : Object.keys(ctx.sports)[0]);
-    drawAddFor($('addFor'), [{ id: 'events', label: 'Events' }, { id: sport, label: `Sports · ${ctx.sports[sport].label}` }], addFor);
+    drawAddFor($('addFor'), [{ id: 'events', label: 'Events' }, { id: sport, label: `Sports · ${ctx.sports[sport].label}` }], addFor, (id) => { addFor = id; renderAddFor(); });
   };
   const open = (trigger: Element) => {
     asking++;
@@ -68,12 +68,14 @@ export function initAddSource(ctx: FooterFormsCtx) {
     openSheet('addSheet', trigger);
     input().focus();
   };
-  $('addFor').addEventListener('click', (e) => {
-    const b = (e.target as Element).closest<HTMLElement>('[data-addfor]');
-    if (!b) return;
-    addFor = b.dataset.addfor!; renderAddFor();
-    $('addFor').querySelector<HTMLElement>(`[data-addfor="${CSS.escape(addFor)}"]`)?.focus();
-  });
+  const another = () => { asking++; input().value = ''; $('addRes').hidden = true; checkAct(); input().focus(); };
+  const toFeedback = () => {
+    const sel = $<HTMLSelectElement>('addRegion').selectedOptions[0]?.textContent ?? '';
+    const msg = `Please add this source: ${input().value.trim()} (for ${addFor === 'events' ? 'Events' : ctx.sports[addFor]?.label ?? addFor}, ${sel})`;
+    $<HTMLDialogElement>('addSheet').close();
+    $('feedbackBtn').click();
+    $<HTMLTextAreaElement>('feedbackText').value = msg;
+  };
   $('addForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const what = input().value.trim();
@@ -90,29 +92,18 @@ export function initAddSource(ctx: FooterFormsCtx) {
       if (out.status === 'ok') out.saved = true; // the workflow saved it
     }
     btn.disabled = false;
-    const viaFeedback = () => { drawActs($('addActs'), [{ kind: 'button', id: 'addToFeedback', label: 'Send it as feedback', main: true }, { kind: 'submit', id: 'addSend', label: 'Check again', main: false }]); };
+    const viaFeedback = () => { drawActs($('addActs'), [{ kind: 'button', id: 'addToFeedback', label: 'Send it as feedback', main: true, tap: toFeedback }, { kind: 'submit', id: 'addSend', label: 'Check again', main: false }]); };
     if (!r || !out || (!out.status && !out.error)) { addResult('no', "Couldn't check it from here.", 'Send it as feedback instead and it will be looked at.'); viaFeedback(); return; }
     if (out.error) { addResult('no', "Couldn't check it.", out.error); return; }
     if (out.status === 'ok' && out.saved) {
       addResult('ok', out.title, out.detail, out.upcoming);
-      drawActs($('addActs'), [{ kind: 'button', label: 'Done', close: true, main: true }, { kind: 'button', id: 'addAnother', label: 'Add another', main: false }]);
+      drawActs($('addActs'), [{ kind: 'button', label: 'Done', close: true, main: true }, { kind: 'button', id: 'addAnother', label: 'Add another', main: false, tap: another }]);
       $('addActs').querySelector('button')?.focus();
       return;
     }
     if (out.status === 'ok') { addResult('have', out.title, out.detail); viaFeedback(); return; }
     addResult(out.status === 'have' ? 'have' : 'no', out.title, out.detail);
     if (out.needsLink) { input().focus(); input().select(); }
-  });
-  $('addActs').addEventListener('click', (e) => {
-    const t = e.target as Element;
-    if (t.closest('#addAnother')) { asking++; input().value = ''; $('addRes').hidden = true; checkAct(); input().focus(); return; }
-    if (t.closest('#addToFeedback')) {
-      const sel = $<HTMLSelectElement>('addRegion').selectedOptions[0]?.textContent ?? '';
-      const msg = `Please add this source: ${input().value.trim()} (for ${addFor === 'events' ? 'Events' : ctx.sports[addFor]?.label ?? addFor}, ${sel})`;
-      $<HTMLDialogElement>('addSheet').close();
-      $('feedbackBtn').click();
-      $<HTMLTextAreaElement>('feedbackText').value = msg;
-    }
   });
   return open;
 }

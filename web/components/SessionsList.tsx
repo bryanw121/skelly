@@ -1,8 +1,6 @@
 // The Sports tab's day list (#list): open play and other sessions on the picked day, drawn live by
 // Preact as compact rows that open one sheet, the same as Events' (#280, components/SessionSheet.tsx).
-// app.js decides what each row says (a SessionView) and keeps handling taps through the data-*
-// attributes (data-cal, data-ssave, data-di, data-view). Rows are keyed by session, so a redraw keeps
-// "ended earlier today" open.
+// app.js decides what each row says and does (a SessionView). Rows are keyed by session.
 import { mount } from './mount';
 import { Rail } from './Rail';
 import { SessionRow, SessionTile, refreshSession } from './SessionSheet';
@@ -32,11 +30,11 @@ export type SessionView = {
   moved: string | null;
   fit: string;
   signup: Signup;
-  calKey: string | null;
-  calTitle: string;
-  saveKey: string | null; // "<id>|<day>" for ♡ (data-ssave), null when it can't be saved (ended, canceled)
+  calendar: ((opener: Element) => void) | null; // opens Add to calendar; null when it can't be added (ended, canceled)
+  save: (() => void) | null; // ♡: saved with its day; null when it can't be
   saved: boolean;
-  detailsHtml: string; // the inside of Details (location, note, source links), escaped HTML
+  note: string; // the source's note, under Address and source
+  links: { label: string; url: string; also?: boolean }[]; // its source, its price source, the other sources that list it
   city: string;
   miles: string; // "2.3 mi", or ''
   mi: number | null; // for nearest first
@@ -54,32 +52,34 @@ export type SessionsListProps =
     day: string; // "Wed, Dec 2", for the sheet
     headsUp: { to: string; lead: string; text: string } | null;
     earlier: SessionView[];
-    earlierOpen: boolean;
     now: string | null; // "Now · 7:05pm" on today, when more is coming
     nothingElse: boolean; // today, everything has ended
     rest: SessionView[];
     empty: { lead: string; hidden: string; hint: string } | null;
     hiddenNote: string; // "2 ended, canceled or unconfirmed sessions hidden."
+    act: { tomorrow: () => void; view: (v: string) => void };
   };
+
+let earlierOpen = false; // "N ended earlier today" stays open across redraws and days once opened
 
 export function SessionsList(p: SessionsListProps) {
   if (p.status === 'loading') return <p class="loading" role="status">Loading {p.city}…</p>;
   if (p.status === 'error') return <div class="error">Couldn't load schedules: {p.message}</div>;
   if (p.empty) {
-    return <>{p.headsUp ? <HeadsUp {...p.headsUp} /> : null}<div class="empty"><b>{p.empty.lead}</b> {p.empty.hidden}{p.empty.hint}</div></>;
+    return <>{p.headsUp ? <HeadsUp {...p.headsUp} view={p.act.view} /> : null}<div class="empty"><b>{p.empty.lead}</b> {p.empty.hidden}{p.empty.hint}</div></>;
   }
   return (
     <>
-      {p.headsUp ? <HeadsUp {...p.headsUp} /> : null}
+      {p.headsUp ? <HeadsUp {...p.headsUp} view={p.act.view} /> : null}
       <OnNow p={p} />
       {p.earlier.length ? (
-        <details class="earlier" open={p.earlierOpen}>
+        <details class="earlier" open={earlierOpen} onToggle={(e) => { earlierOpen = e.currentTarget.open; }}>
           <summary>{p.earlier.length} ended earlier today</summary>
           <div class="hm-rows">{p.earlier.map((x) => <SessionRow key={x.key} x={x} sport={p.sport} day={p.day} />)}</div>
         </details>
       ) : null}
       {p.now ? <div class="now">{p.now}</div> : null}
-      {p.nothingElse ? <div class="empty"><b>Nothing else today.</b> <button type="button" class="linkish" data-di="1">See tomorrow</button></div> : null}
+      {p.nothingElse ? <div class="empty"><b>Nothing else today.</b> <button type="button" class="linkish" onClick={p.act.tomorrow}>See tomorrow</button></div> : null}
       {p.rest.length ? <div class="hm-rows">{p.rest.map((x) => <SessionRow key={x.key} x={x} sport={p.sport} day={p.day} />)}</div> : null}
       {p.hiddenNote ? <div class="empty">{p.hiddenNote}</div> : null}
     </>
@@ -99,8 +99,8 @@ function OnNow({ p }: { p: Extract<SessionsListProps, { status: 'list' }> }) {
   );
 }
 
-function HeadsUp({ to, lead, text }: { to: string; lead: string; text: string }) {
-  return <button type="button" class="heads-up" data-view={to}><b>{lead}</b> {text}<span aria-hidden="true">›</span></button>;
+function HeadsUp({ to, lead, text, view }: { to: string; lead: string; text: string; view: (v: string) => void }) {
+  return <button type="button" class="heads-up" onClick={() => view(to)}><b>{lead}</b> {text}<span aria-hidden="true">›</span></button>;
 }
 
 export function drawSessionsList(el: HTMLElement, p: SessionsListProps) {

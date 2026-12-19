@@ -40,7 +40,8 @@ export type HomeCtx = {
   town: () => string | null; // "Plano" when the viewer is inside the city
   dataBase: string;
   tz: () => string;
-  calKey: (ev: Ev) => string; // registers it for the Calendar sheet
+  calendar: (ev: Ev, opener: Element) => void; // opens Add to calendar
+  toSports: () => void; // a city without events yet: see its open play
   changed: () => void; // a filter changed: save, redraw everything, update the URL
   syncUrl: () => void;
   locate: () => void; // the Where? sheet's "Use my location"
@@ -113,7 +114,7 @@ export function createHome(ctx: HomeCtx) {
     const el = $('events');
     const events = ctx.events();
     if (!events) { drawMapWhen($('mapWhen'), null); drawEventsHome(el, ctx.error() ? { status: 'error', message: ctx.error()! } : { status: 'loading' }); return; }
-    if (!events.length) { drawMapWhen($('mapWhen'), null); drawEventsHome(el, { status: 'away', regionName: ctx.regionName() }); return; }
+    if (!events.length) { drawMapWhen($('mapWhen'), null); drawEventsHome(el, { status: 'away', regionName: ctx.regionName(), toSports: ctx.toSports }); return; }
     const v = view();
     const props: HomeProps = {
       status: 'list', today: ctx.today(), when: when(), whenLabel: whenLabel(when(), ctx.today()), near: !!ctx.here(), railTotal: v.rail.total, rail: v.rail.events, sections: v.sections, rolled: v.rolled,
@@ -141,7 +142,7 @@ export function createHome(ctx: HomeCtx) {
     const day = checkedOn(gen, ctx.tz());
     const checked = day ? (day === ctx.today() ? 'today' : dayName(day)) : 'recently';
     return drawEventSheet($('eventSheetIn'), {
-      ev, today: ctx.today(), nowMin: ctx.nowMin(), miles: milesOf(ev), dataBase: ctx.dataBase, saved: isSaved(ev), calKey: ctx.calKey(ev), checked,
+      ev, today: ctx.today(), nowMin: ctx.nowMin(), miles: milesOf(ev), dataBase: ctx.dataBase, saved: isSaved(ev), calendar: (opener) => ctx.calendar(ev, opener), checked,
       close, save: () => saveEv(ev), share: () => share(ev), shared,
     });
   }
@@ -162,12 +163,6 @@ export function createHome(ctx: HomeCtx) {
     return true;
   }
   function close() { const d = $('eventSheet') as HTMLDialogElement; if (d.open) d.close(); openId = null; ctx.syncUrl(); } // the close event comes a moment later
-  // The map's place cards: an Instagram post's "See the post" opens its sheet, where the post shows
-  // live (#300), the same as a tap in the list; the link still works if the event isn't loaded.
-  document.addEventListener('click', (e) => {
-    const a = (e.target as Element | null)?.closest?.('a[data-evopen]') as HTMLAnchorElement | null;
-    if (a && !(e as MouseEvent).metaKey && !(e as MouseEvent).ctrlKey && open(a.dataset.evopen ?? '', a)) e.preventDefault();
-  });
   $('eventSheet').addEventListener('close', () => { openId = null; drawEventSheet($('eventSheetIn'), null); ctx.syncUrl(); });
   // Esc closes it wherever focus is (docked on a computer it isn't modal, so focus may be on the list).
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ($('eventSheet') as HTMLDialogElement).open && !document.querySelector('dialog.sheet[open]:not(#eventSheet)')) close(); });

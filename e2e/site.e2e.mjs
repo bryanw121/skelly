@@ -518,6 +518,12 @@ test('site: freshness per source, calendar subscription, moved sessions and othe
   await copyCal.click();
   await page.locator('#subscribe .copy-cal', { hasText: 'Copied ✓' }).waitFor();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `${origin}/data/volleyball.ics`);
+  // Where copying isn't allowed, the link itself, selected, to copy by hand.
+  await page.locator('#subscribe .copy-cal', { hasText: 'Copy calendar link' }).waitFor();
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined }));
+  await copyCal.click();
+  await page.locator('#subscribe .copy-box').waitFor();
+  assert.deepEqual(await page.evaluate(() => { const b = document.activeElement; return [b.className, b.value.slice(b.selectionStart, b.selectionEnd)]; }), ['copy-box', `${origin}/data/volleyball.ics`]);
 
   await pickDay(1);
   assert.equal(await row('ACES Monday Open Play').locator('.sx-flag').textContent(), 'Moved from 7:30pm');
@@ -1365,6 +1371,7 @@ test('site: Leagues work when the day\'s schedule can\'t load; a price step gets
   await page.locator('#list .heads-up').waitFor();
   assert.match(await page.locator('#list .heads-up').textContent(), /Last day at today's price:\s*Early Bird Cup/);
   await page.locator('#list .heads-up').click();
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Leagues', 'the line goes away with the list, so focus moves to where it led');
   assert.equal(await page.locator('#programKinds [data-view="tournaments"]').getAttribute('aria-pressed'), 'true');
 });
 
@@ -1749,6 +1756,22 @@ test('site: Events map: one pin per venue; a pin opens the place sheet (readable
   await page.locator(EV_WAIT).first().waitFor();
   assert.equal(await tabOn(), 'events');
   assert.equal(new URL(page.url()).searchParams.has('layout'), false);
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: on the map, a tap on an event\'s topic shows only the events with that topic (it did nothing until Dec 19)', async () => {
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&when=all&layout=map', waitFor: '#map .pin' });
+  // Matcha Cart, from its row: its pin is the northernmost and can land under the map's switch.
+  await page.locator('#mapPanel .place-row[data-pin="event:30.50500,-97.82000"]').click();
+  const topic = page.locator('#placeSheet .ev-kick button').first();
+  assert.equal(await topic.getAttribute('aria-label'), 'Show events tagged Matcha');
+  await topic.click();
+  await page.locator('#placeSheet').waitFor({ state: 'hidden' });
+  await page.waitForFunction(() => document.querySelectorAll('#map .pin[data-pin]').length === 1);
+  assert.equal(await page.locator('#search').inputValue(), 'Matcha');
+  assert.equal(new URL(page.url()).searchParams.get('topic'), 'matcha');
+  await page.locator('#searchClear').click();
+  await page.waitForFunction(() => document.querySelectorAll('#map .pin[data-pin]').length === 5);
   assert.deepEqual(pageErrors, []);
 });
 

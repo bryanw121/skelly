@@ -1,7 +1,7 @@
 // The small sheets and lines left, drawn live by Preact: Add to calendar (the visit picker and the
 // two calendar links), the city pickers, the Add source sheet's "for" options and buttons, the
-// Feedback sheet's buttons, the court-calendar errors and the footer. app.js decides what they say
-// and handles taps and inputs (by id and data-*), as before.
+// Feedback sheet's buttons, the court-calendar errors and the footer. Who draws one decides what
+// it says and what its taps do; anything marked data-close closes its sheet (web/sheets.ts).
 import { mount } from './mount';
 
 /** "When are you going?" for something that runs for days: a day and a time. */
@@ -30,15 +30,15 @@ export const drawCityOptions = (el: HTMLElement, cities: City[], selected: strin
   if (selected && cities.some((r) => r.id === selected)) (el as HTMLSelectElement).value = selected;
 };
 
-export const drawAddFor = (el: HTMLElement, opts: { id: string; label: string }[], picked: string) => mount(
-  <>{opts.map((o) => <button key={o.id} type="button" class="tab opt" data-addfor={o.id} aria-pressed={o.id === picked}>{o.label}</button>)}</>, el);
+export const drawAddFor = (el: HTMLElement, opts: { id: string; label: string }[], picked: string, pick: (id: string) => void) => mount(
+  <>{opts.map((o) => <button key={o.id} type="button" class="tab opt" data-addfor={o.id} onClick={() => pick(o.id)} aria-pressed={o.id === picked}>{o.label}</button>)}</>, el);
 
 /** A sheet's row of buttons: a main one (go-btn) and, sometimes, a second (tab opt). */
-export type Act = { kind: 'submit' | 'button' | 'link'; label: string; id?: string; close?: boolean; href?: string; main: boolean; busy?: boolean; disabled?: boolean };
+export type Act = { kind: 'submit' | 'button' | 'link'; label: string; id?: string; close?: boolean; href?: string; main: boolean; busy?: boolean; disabled?: boolean; tap?: () => void };
 export const drawActs = (el: HTMLElement, acts: Act[]) => mount(<>{acts.map((a) => {
   const cls = a.main ? 'go-btn' : 'tab opt';
   if (a.kind === 'link') return <a key={a.label} class={cls} href={a.href} target="_blank" rel="noopener">{a.label}</a>;
-  return <button key={a.id ?? a.label} type={a.kind} class={cls} id={a.id} data-close={a.close ? '' : undefined} disabled={a.disabled || a.busy}>{a.busy ? <><span class="spin" aria-hidden="true" /> </> : null}{a.label}</button>;
+  return <button key={a.id ?? a.label} type={a.kind} class={cls} id={a.id} data-close={a.close ? '' : undefined} onClick={a.tap} disabled={a.disabled || a.busy}>{a.busy ? <><span class="spin" aria-hidden="true" /> </> : null}{a.label}</button>;
 })}</>, el);
 
 export const drawCalErrors = (el: HTMLElement, errs: { venue: string; calendar: string | null }[] | null) => mount(errs ? (
@@ -51,18 +51,18 @@ export const drawFooter = (el: HTMLElement, text: string) => mount(<>{text}</>, 
 export const drawAddResult = (el: HTMLElement, r: { busy: boolean; title: string; detail: string }) => mount(
   <><b>{r.busy ? <><span class="spin" aria-hidden="true" /> </> : null}{r.title}</b>{r.detail ? <span>{r.detail}</span> : null}</>, el);
 
-/** Sports' What time? sheet (open play): Any time, the times of day, or one's own From and To (inputs #whenFrom / #whenTo). Taps go through data-time. */
-export type WhenSheetProps = { presets: { id: string; label: string; hint: string }[]; on: string | null; own: { from: string; to: string } | null; n: number };
+/** Sports' What time? sheet (open play): Any time, the times of day, or one's own From and To (inputs #whenFrom / #whenTo). */
+export type WhenSheetProps = { presets: { id: string; label: string; hint: string }[]; on: string | null; own: { from: string; to: string } | null; n: number; time: (id: string) => void; range: (from: string, to: string) => void };
 export const drawWhenSheet = (el: HTMLElement, p: WhenSheetProps) => mount(
   <>
     <div class="when-grid">
       {[{ id: 'any', label: 'Any time', hint: '' }, ...p.presets].map((o) => (
-        <button key={o.id} type="button" class="tab opt" data-time={o.id} aria-pressed={o.id === 'any' ? !p.on && !p.own : p.on === o.id}>
+        <button key={o.id} type="button" class="tab opt" data-time={o.id} onClick={() => p.time(o.id)} aria-pressed={o.id === 'any' ? !p.on && !p.own : p.on === o.id}>
           <span class="lbl">{o.label}{o.hint ? <small>{o.hint}</small> : null}</span>
         </button>
       ))}
     </div>
-    <div class={`when-range${p.own ? ' on' : ''}`}>
+    <div class={`when-range${p.own ? ' on' : ''}`} onChange={(e) => { const [from, to] = e.currentTarget.querySelectorAll('input'); p.range(from.value, to.value); }}>
       <label class="when-field"><span>From</span><input type="time" id="whenFrom" step={900} value={p.own?.from ?? ''} /></label>
       <label class="when-field"><span>To</span><input type="time" id="whenTo" step={900} value={p.own?.to ?? ''} /></label>
     </div>

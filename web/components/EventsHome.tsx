@@ -25,7 +25,7 @@ export type HomeActions = {
 export type HomeProps =
   | { status: 'loading' }
   | { status: 'error'; message: string }
-  | { status: 'away'; regionName: string }
+  | { status: 'away'; regionName: string; toSports: () => void }
   | {
     status: 'list';
     today: string;
@@ -127,7 +127,7 @@ function Rows({ s, p }: { s: Section; p: Extract<HomeProps, { status: 'list' }> 
  * 📅 Pick a day, on Events and Sports (Dec 3: no Today chip; today is what shows until you pick).
  * Once a day is picked it says which, with ✕ back to today.
  */
-export function DayChip({ label, onClick, clear, clearAttr }: { label: string; onClick: (e: { currentTarget: HTMLElement }) => void; clear?: () => void; clearAttr?: Record<string, string> }) {
+export function DayChip({ label, onClick, clear }: { label: string; onClick: (e: { currentTarget: HTMLElement }) => void; clear: () => void }) {
   const pick = (
     <button type="button" class="hm-chip hm-daypick" aria-pressed={!!label} aria-haspopup="dialog" aria-label={label ? `${label}. Pick another day` : 'Pick a day'} data-daypick onClick={(e) => onClick(e as unknown as { currentTarget: HTMLElement })}>
       <Icon d={ICON.calendar} size={16} sw={2.2} /><span>{label || 'Pick a day'}</span>
@@ -137,7 +137,7 @@ export function DayChip({ label, onClick, clear, clearAttr }: { label: string; o
   return (
     <span class={`hm-daypick-w${label ? ' on' : ''}`}>
       {pick}
-      {label ? <button type="button" class="hm-dayclear" aria-label="Back to today" data-dayclear {...clearAttr} onClick={clear}>✕</button> : null}
+      {label ? <button type="button" class="hm-dayclear" aria-label="Back to today" data-dayclear onClick={clear}>✕</button> : null}
     </span>
   );
 }
@@ -168,7 +168,7 @@ export function EventsHome(p: HomeProps) {
       <div class="ev-away">
         <h2>No events here yet</h2>
         <p>Pop-ups and seasonal events come to {p.regionName} next. Open play, leagues and tournaments are already here.</p>
-        <button type="button" class="signup" data-go-sports>See open play here →</button>
+        <button type="button" class="signup" data-go-sports onClick={p.toSports}>See open play here →</button>
       </div>
     );
   }
