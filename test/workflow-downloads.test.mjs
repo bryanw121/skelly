@@ -17,3 +17,18 @@ test('every curl in a workflow retries connection failures too, with a pause', (
   }
   assert.deepEqual(bad, [], 'add --retry 5 --retry-all-errors --retry-delay 30 to these downloads');
 });
+
+// Dec 19 2026: the state extracts took 8 minutes to download, and 17 an hour later, in a job with 20
+// minutes in all. A slow day at Geofabrik (or one retry) would have ended it, and more cities add
+// more extracts. The job waits on a download, so a long limit costs nothing on a normal day.
+test('a job that downloads map extracts has an hour', () => {
+  let seen = 0;
+  for (const f of readdirSync(dir).filter((n) => /\.ya?ml$/.test(n))) {
+    const y = readFileSync(new URL(f, dir), 'utf8');
+    if (!/curl\s[^\n]*download\.geofabrik\.de/.test(y)) continue;
+    seen++;
+    const limits = [...y.matchAll(/^ {4}timeout-minutes:\s*(\d+)/gm)].map((m) => Number(m[1]));
+    assert.ok(limits.length && Math.min(...limits) >= 60, `${f}: timeout-minutes ${limits.join(', ') || 'missing'}, needs 60`);
+  }
+  assert.ok(seen, 'no workflow downloads from Geofabrik any more: drop this test');
+});
