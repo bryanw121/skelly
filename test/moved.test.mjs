@@ -366,3 +366,13 @@ test('no configured source has its display links probed as if a reader read them
   }
   assert.deepEqual(endpointUrls({ signup: { url: 'https://a.com/x' }, source: 'https://a.com/y', feeds: [{ url: 'https://a.com/z' }] }), ['https://a.com/z']);
 });
+
+// Dec 18 2026 guard: an adapter that recognises a deliberate bot stub throws "blocked: …". Every
+// such source (not just Sweatpals) is a block like a 403, never a "Reader broke" for the repair job.
+test('diagnose: an adapter error starting "blocked:" is a block, not a reader break', async () => {
+  const src = { id: 'stubbed', options: {}, timezone: 'America/Chicago', adapter: { reads: [], async scrape({ fetch }) { await fetch('https://example.com/host'); throw new Error('https://example.com/host: blocked: serves automated visitors an empty page'); } } };
+  const fetch = async () => ({ ok: true, status: 200, url: 'https://example.com/host', headers: new Map([['content-type', 'text/html']]), text: async () => '<html><body>hi there, lots of page text here</body></html>' });
+  const r = await diagnose(src, { fetch, lastGood: null, ref: '2026-12-18' });
+  assert.equal(r.status, 'fine');
+  assert.match(r.reason, /blocked/);
+});

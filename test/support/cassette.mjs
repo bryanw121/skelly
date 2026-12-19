@@ -3,7 +3,7 @@
 // A cassette is a folder under test/cassettes/<name>/ with a cassette.json:
 //   { "recordedAt": "2026-11-24T01:07:00Z", "requests": [
 //       { "method": "GET", "url": "https://…", "status": 200, "contentType": "text/html", "body": "page.html" } ] }
-// (a POST also has "bodyHash", the hash of what it sent; a redirected request has "finalUrl").
+// (a POST also has "bodyHash", the hash of what it sent; a redirected request has "finalUrl"; a 3xx answer has "location").
 // and each response body in its own file, so a change to a page reads as a diff. `body` is a path
 // relative to the cassette folder (the first recordings point at the older test/fixtures files).
 //
@@ -52,6 +52,10 @@ export function loadCassette(name, { dir = CASSETTES } = {}) {
 
 const response = (r) => {
   const headers = new Headers({ 'content-type': r.contentType || 'text/plain' });
+  // A recorded redirect replays with its Location, so lib/http.js followRedirects goes on to the
+  // recorded target instead of stopping at "HTTP 301" (Dec 18 2026: VEX moved to www. and its
+  // canary failed every day, because the recording kept the 301 but not where it pointed).
+  if (r.location) headers.set('location', r.location);
   return {
     ok: r.status >= 200 && r.status < 300, status: r.status, statusText: String(r.status), url: r.finalUrl ?? r.url, headers, redirected: Boolean(r.finalUrl),
     text: async () => r.text,
@@ -100,7 +104,8 @@ export function record(name, { fetch: real, dir = CASSETTES, sanitize = (t) => t
     const text = await res.text();
     const contentType = res.headers?.get?.('content-type') || 'text/plain';
     const finalUrl = res.url && res.url !== url ? res.url : undefined; // after redirects
-    requests.push({ method, url, finalUrl, status: res.status, contentType, raw: text, bodyHash: bodyHash(init.body) }); // cleaned when saved
+    const location = res.status >= 300 && res.status < 400 ? res.headers?.get?.('location') || undefined : undefined;
+    requests.push({ method, url, finalUrl, location, status: res.status, contentType, raw: text, bodyHash: bodyHash(init.body) }); // cleaned when saved
     // The caller gets the live answer's own headers and final URL (Skedda reads its cookies and
     // where it was redirected); only the body and its type are saved.
     return { ...response({ status: res.status, url: res.url || url, contentType, text }), headers: res.headers ?? new Headers({ 'content-type': contentType }) };
@@ -112,7 +117,7 @@ export function record(name, { fetch: real, dir = CASSETTES, sanitize = (t) => t
     const out = requests.map((r) => {
       const body = `${createHash('sha256').update(requestKey(r.method, r.url, ignoreParams) + r.bodyHash).digest('hex').slice(0, 12)}.${extOf(r.contentType)}`;
       writeFileSync(join(folder, body), sanitize(r.raw, r.url));
-      return { method: r.method, url: r.url, ...(r.finalUrl ? { finalUrl: r.finalUrl } : {}), ...(r.bodyHash ? { bodyHash: r.bodyHash } : {}), status: r.status, contentType: r.contentType.split(';')[0], body };
+      return { method: r.method, url: r.url, ...(r.finalUrl ? { finalUrl: r.finalUrl } : {}), ...(r.location ? { location: r.location } : {}), ...(r.bodyHash ? { bodyHash: r.bodyHash } : {}), status: r.status, contentType: r.contentType.split(';')[0], body };
     });
     writeFileSync(join(folder, 'cassette.json'), `${JSON.stringify({ recordedAt: now().toISOString(), ...(meta ? { meta } : {}), ...(ignoreParams.length ? { ignoreParams } : {}), requests: out }, null, 1)}\n`);
     return out.length;
