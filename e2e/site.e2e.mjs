@@ -1279,7 +1279,7 @@ const PROGRAMS = {
     prog('Dallas League', { region: 'dallas', city: 'Dallas' }),
   ],
 };
-const AUSTIN_INDEX = { regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball', 'pickleball', 'ice_skating'] }] };
+const AUSTIN_INDEX = { regions: [{ id: 'austin', name: 'Austin, TX', stateName: 'Texas', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball', 'pickleball', 'ice_skating'] }] };
 const progTitles = () => page.locator('#programs .prog .p-title').allTextContents();
 const groups = () => page.locator('#programs .p-group').evaluateAll((hs) => hs.map((h) => h.firstChild.textContent));
 const hostChips = () => page.locator('#hosts .pill-btn').evaluateAll((bs) => bs.map((b) => b.firstChild.textContent.trim() + b.querySelector('.n').textContent));

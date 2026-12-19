@@ -546,7 +546,7 @@ Each city is a folder, `config/regions/<id>/` (`lib/regions.js`):
 
 | File | What |
 |---|---|
-| `region.json` | `id`, `name`, `timezone` (IANA), `center` [lat, lng], `radiusKm` (discovery searches this area) |
+| `region.json` | `id`, `name`, `stateName` ("Texas"), `timezone` (IANA), `center` [lat, lng], `radiusKm` (discovery searches this area) |
 | `sources.json` | what to scrape: `defaults.sport`, then `sources` (each with `id`, `name`, `adapter`, `cadence`, `options`) and `manual` |
 | `venues.json` | canonical venues (name, aliases, external ids) that sessions are matched to |
 | `manual.json` | hand-checked sessions |

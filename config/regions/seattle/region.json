@@ -2,6 +2,7 @@
   "_doc": "One region: where it is and its time zone. Every file in this folder belongs to it: sources.json (what to scrape), venues.json (canonical venues), manual.json (hand-checked sessions), public-courts.json (free courts), courts.json (Skedda court calendars). Add a city by copying this folder (see README, Adding a city).",
   "id": "seattle",
   "name": "Seattle, WA",
+  "stateName": "Washington",
   "timezone": "America/Los_Angeles",
   "center": [
     47.61,
