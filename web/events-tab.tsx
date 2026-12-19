@@ -47,7 +47,7 @@ export type HomeCtx = {
   locate: () => void; // the Where? sheet's "Use my location"
   ios: boolean;
   inApp: boolean; // the iOS app (web/native-app.js): push notifications (#376)
-  usageRegion: () => string; // the city usage events name
+  usageRegion: () => string | undefined; // the city usage events name
 };
 
 const $ = (id: string) => document.getElementById(id)!;

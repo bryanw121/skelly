@@ -97,7 +97,7 @@ export type Session = {
 };
 
 /** data/programs.json: leagues and tournaments open for sign-up, every region (lib/programs/feed.js). */
-export type ProgramsFeed = { generatedAt: string; programs?: Program[]; sources?: { id: string; ok: boolean }[] };
+export type ProgramsFeed = { generatedAt: string; programs?: Program[]; sources?: { id: string; name?: string; ok: boolean }[] };
 /** One league season or tournament (lib/programs/common.js `program`): null is "the organizer's page didn't say". */
 export type Program = {
   id: string;

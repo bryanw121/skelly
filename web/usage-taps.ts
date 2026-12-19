@@ -3,7 +3,7 @@
 // counts them and never acts on one; what a button does is in its own component (test/taps.test.mjs).
 import { track } from './usage.js';
 
-export type UsageTapsCtx = { section: () => string; sport: () => string; region: () => string };
+export type UsageTapsCtx = { section: () => string; sport: () => string; region: () => string | undefined };
 
 /** Where a link out goes: Instagram, a map, a sign-up or booking, or a page. */
 export function outLink(href: string, signup: boolean): { link: string; source: string } {
