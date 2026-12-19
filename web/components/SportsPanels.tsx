@@ -1,6 +1,6 @@
 // The Sports tab's other panels, drawn live by Preact: court booking links (#bookingCalendars),
 // venue calendars (#venueCalendars), free public courts (#courts), the sources list
-// (#sourceList) and the calendar subscription line (#subscribe). app.js decides what they say.
+// (#sourceList) and the calendar subscription line (#subscribe). web/booking.ts and app.js decide what they say.
 import { useState } from 'preact/hooks';
 import { MapsLinks } from './MapsLinks';
 import { mount } from './mount';
@@ -46,7 +46,7 @@ export function drawBookingRows(el: HTMLElement, rows: BookingRow[]) {
   })}</> : <p class="note">No venue booking links for this selection.</p>, el);
 }
 
-export type VenueCalendar = { key: string; name: string; city: string; place: Place; note: string; stale: boolean; details: { label: string; text: string; url: string | null }[]; reviewedOn: string; url: string };
+export type VenueCalendar = { key: string; name: string; city: string; place: Place; note: string; stale: boolean; details: { label: string; text: string; url: string | null }[]; checked: string; url: string };
 export function drawVenueCalendars(el: HTMLElement, list: VenueCalendar[]) {
   mount(<>{list.map((v) => (
     <div class="venue-calendar" key={v.key}>
@@ -54,7 +54,7 @@ export function drawVenueCalendars(el: HTMLElement, list: VenueCalendar[]) {
       <p class="note">{v.note}</p>
       {v.details.length ? (v.stale
         ? <p class="note">Hours and general prices need rechecking. See the venue website for current details.</p>
-        : <>{v.details.map((d) => <p class="note"><b>{d.label}:</b> {d.text} {d.url ? <a class="src" href={d.url} target="_blank" rel="noopener">Source ↗</a> : null}</p>)}<p class="note">Details checked {v.reviewedOn} · Austin local time</p></>)
+        : <>{v.details.map((d) => <p class="note"><b>{d.label}:</b> {d.text} {d.url ? <a class="src" href={d.url} target="_blank" rel="noopener">Source ↗</a> : null}</p>)}<p class="note">{v.checked}</p></>)
         : null}
       <a class="src" href={v.url} target="_blank" rel="noopener">View venue calendar ↗</a>
     </div>

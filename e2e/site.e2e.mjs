@@ -328,6 +328,7 @@ test('site: external pickleball calendars are separate from sessions and source 
   assert.equal(await page.locator('#venueCalendars a', { hasText: 'View venue calendar' }).getAttribute('href'), `${SIGNUP}/club`);
   assert.match(await page.locator('#venueCalendars').textContent(), /Opening hours: Mon–Fri 7am–11pm/);
   assert.match(await page.locator('#venueCalendars').textContent(), /\$12–\$18\/person/);
+  assert.match(await page.locator('#venueCalendars').textContent(), /Details checked \w{3}, \w{3} \d+ · /);
   assert.match(await page.locator('#sourceList').textContent(), /withheld until reviewed/);
   await page.setViewportSize({ width: 375, height: 812 });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'mobile page fits viewport');
@@ -3057,6 +3058,11 @@ test('site: Sports\' When (#280, #350): a 📅 range lists each day in turn; the
   assert.deepEqual(await titles(), ['Sand sat']);
   assert.deepEqual(await page.locator('#moreDays .list .sx-row .sx-title').allTextContents(), ['Sand sun', 'Sand sun2']);
   assert.equal(new URL(page.url()).searchParams.get('day'), '2026-10-31..2026-11-01');
+  // Filters counts every day listed (only Saturday's until Dec 19).
+  await page.locator('#spFiltersBtn').click();
+  assert.equal(await page.locator('#spFiltersSheet .go-btn').textContent(), 'Show 3 sessions');
+  assert.deepEqual(await page.locator('#tabs .tab .n').allTextContents(), ['3', '', '3', '']); // all, indoor, sand, grass
+  await page.locator('#spFiltersSheet .go-btn').click();
   await page.locator('#map .pin').first().waitFor({ state: 'attached' });
   assert.equal(await page.locator('#map .pin').count(), 2, 'both days\' places');
   // Court A is open on both: its pin has both days' sessions, each with its day (only Saturday's until Dec 19).
