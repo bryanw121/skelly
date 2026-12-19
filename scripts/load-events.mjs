@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 
-// Load public/data/events.json (the daily discovery feed, published on the data branch)
-// into Schelagg's database (lib/events.js persistEvents).
+// Load public/data/events.json (published on the data branch) into Schelagg's database
+// (lib/events.js persistEvents), after every refresh (scrape.yml) and once a day as a backup
+// (load-events.yml). The same events the deploy publishes (lib/event-publish.js), so /v1 and the
+// site list the same ones.
 //
 //   node scripts/load-events.mjs
 //
@@ -13,6 +15,9 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadEnv, repoPath } from '../lib/paths.js';
 import { persistEvents } from '../lib/events.js';
+import { publishedEvents } from '../lib/event-publish.js';
+import { readCheckedEvents, readEventDays } from '../lib/event-fixes.js';
+import { feedToday, loadRegions } from '../lib/regions.js';
 
 loadEnv();
 
@@ -26,7 +31,10 @@ if (!existsSync(OUT)) {
   process.exit(0);
 }
 
-const feed = JSON.parse(readFileSync(OUT, 'utf8'));
+const whole = JSON.parse(readFileSync(OUT, 'utf8'));
+const pub = publishedEvents(whole.events, { eventDays: readEventDays(), checked: readCheckedEvents(), regions: loadRegions().map((r) => r.info), today: feedToday(new Date()) });
+for (const line of pub.log) console.log(line);
+const feed = { ...whole, events: pub.events };
 
 const STONES = repoPath('public/data/event-tombstones.json'); // cancelled or postponed by their source (lib/hedging.js)
 const tombstones = existsSync(STONES) ? JSON.parse(readFileSync(STONES, 'utf8')) : [];
