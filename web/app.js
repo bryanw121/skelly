@@ -6,7 +6,7 @@ import { startPings, track } from './usage.js';
 import { TIME_PRESETS, presetOf, toHHMM, windowLabel, windowNote } from './when.js';
 import { createCalSheet, IOS } from './cal-sheet.ts';
 import { createDistance, fmtMiles } from './distance.ts';
-import { addDays, DAYS, daysBetween, dowOf, fmtDate } from './dates.ts';
+import { addDays, DAYS, dowOf, fmtDate } from './dates.ts';
 import { createDayList } from './day-list.ts';
 import { createDaySessions } from './day-sessions.ts';
 import { fmtT, hasEnded } from './times.ts';
@@ -14,7 +14,7 @@ import { NO_PRICE, onDay, signupOf } from './out-links.ts';
 import { ownTitle } from './court-day.ts';
 import { courtId, sportPlaces } from './sport-places.ts';
 import { createCourtTimeline } from './components/CourtTimeline.tsx';
-import { metaLine, listWords } from './meta-line.ts';
+import { metaLine } from './meta-line.ts';
 import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups, nextOn, checkedOn } from './events-ui.js';
 import { createViewState, PROGRAM_VIEWS } from './view-state.ts';
 import { SPORTS, sportOf, tabOf, tabsOf } from './sports.ts';
@@ -28,7 +28,8 @@ import { createSportsData, getJson } from './sports-data.ts';
 import { createHeadFold } from './head-fold.tsx';
 import { createSearch } from './search-box.ts';
 import { dataBase, pagesBase } from './pages.js';
-import { drawPrograms } from './components/ProgramsList.tsx';
+import { createPrograms } from './programs.ts';
+import { createProgramList } from './program-list.ts';
 import { drawMapPanel, drawPlaceSheet } from './components/MapPanel.tsx';
 import { createMap } from './map/view.ts';
 import { drawMapSwitch } from './components/MapNear.tsx';
@@ -36,7 +37,7 @@ import { drawFooter, drawWhenSheet } from './components/Sheets.tsx';
 import { closeSheets, initSheets, openSheet } from './sheets.ts';
 import { initFooterForms } from './footer-forms.ts';
 import { drawBookingRows, drawCourts, drawSourceList, drawSubscribe, drawVenueCalendars } from './components/SportsPanels.tsx';
-import { drawHosts, drawLevelOptions, drawModes, drawSportOptions } from './components/Controls.tsx';
+import { drawLevelOptions, drawModes, drawSportOptions } from './components/Controls.tsx';
 import { createSportsWhen } from './sports-when.tsx';
 import { createSportsPicks } from './sports-picks.ts';
 import { initUsageTaps } from './usage-taps.ts';
@@ -44,7 +45,6 @@ import { mergePlaces, setSportDays, sportDays } from './sport-days.js';
 import { eventHours as hoursOf, eventVisualHtml } from './components/EventCard.tsx';
 const PAGES = await pagesBase(); // '' next to the page, or the GitHub Pages address that answers (public/pages.js)
 
-const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /** A venue's published court price ("$40/hr"), unless it's past its review date. */
@@ -116,7 +116,10 @@ const sessions = createDaySessions({
   st: state, schedule: () => data.schedule, cityName: () => data.region?.name?.split(',')[0] ?? '', week: () => WEEK, now: () => NOW, tz: () => TZ, win: activeWindow, query: activeQuery,
   milesTo: (id) => milesTo(id), calendar: (key, item, from) => cal.open(key, item, from), save: (x, day) => home.toggleSession(x, day), isSaved: (key) => !!home?.isSessionSaved(key),
 });
-const dayList = createDayList({ sessions, today: () => NOW.iso, days: () => sportDays(state, WEEK), more: sportsWhen.moreDays, headsUp: () => headsUp(), act: { tomorrow: () => picks.day(1), view: picks.headsUp } });
+const dayList = createDayList({ sessions, today: () => NOW.iso, days: () => sportDays(state, WEEK), more: sportsWhen.moreDays, headsUp: () => (state.view === 'openplay' ? programs.headsUp() : null), act: { tomorrow: () => picks.day(1), view: picks.headsUp } });
+// Leagues and tournaments open for sign-up: what each says (web/programs.ts) and their tabs (web/program-list.ts).
+const programs = createPrograms({ st: state, feed: () => data.programs, region: () => data.region, today: () => NOW.iso, ago });
+const programList = createProgramList({ programs, st: state, data, pickHost: picks.host, hostGone: () => { syncUrl(); save(); }, ago, clock });
 const eventCalendar = (ev, from) => cal.open(`ev:${ev.id}`, eventCalItem(ev), from);
 /** An event: its hours when it is a single day (a listed-days pop-up: its next day), otherwise the whole days it runs. */
 const eventCalItem = (ev) => ({ title: ev.title, date: ev.dates?.length ? nextOn(ev, NOW.iso) ?? ev.startDate : ev.startDate, endDate: ev.dates?.length ? undefined : ev.endDate, start: ev.startTime, end: ev.endTime, tz: TZ, location: ev.venue ?? '', url: ev.sourceUrl ?? '',
@@ -258,11 +261,9 @@ function renderMeta() {
   $('sourceStatus').textContent = m.sourceStatus;
   drawFooter($('footer'), m.footer);
   renderSourceList();
-  if (PROGRAM_VIEWS[state.view]) signupsMeta();
+  if (PROGRAM_VIEWS[state.view]) programList.meta();
 }
 
-/** "a, b and c" */
-/** This region's court calendars. With no region known (data from before regions) or a court with no region, show it. */
 /** Booking shows court lanes when the sport has calendars here (volleyball always: it waits for them to load). */
 const liveCourts = () => SPORTS[state.sport].courts || regionCourts().length > 0;
 const regionCourts = () => (data.courts?.venues || []).filter((v) => (v.sport || 'volleyball') === state.sport && (!data.region || !v.region || v.region === data.region.id));
@@ -304,9 +305,9 @@ function render() {
   $('filters').hidden = false;
   $('searchWrap').hidden = true; // shown again by search.render on open play
   // Without the day's schedule, Leagues and Tournaments (their own file) still work.
-  if (!data.schedule) { if (data.programs || data.programsError) { renderCalendarModes(); renderSignups(); } renderNoSchedule(); headFold.fit(); return; }
+  if (!data.schedule) { if (data.programs || data.programsError) { renderCalendarModes(); programList.render(); } renderNoSchedule(); headFold.fit(); return; }
   if (!['volleyball', 'pickleball'].includes(state.sport)) state.view = 'openplay';
-  renderTabs(); renderWhenSheet(); search.render(); sportsWhen.render(); renderCalendarModes(); renderGlance(); dayList.render(); renderVenueCalendars(); renderPublicCourts(); renderMeta(); renderMap(); renderSignups(); headFold.fit();
+  renderTabs(); renderWhenSheet(); search.render(); sportsWhen.render(); renderCalendarModes(); renderGlance(); dayList.render(); renderVenueCalendars(); renderPublicCourts(); renderMeta(); renderMap(); programList.render(); headFold.fit();
 }
 
 // ---------- events ----------
@@ -347,153 +348,6 @@ function renderEvents() {
   home.render();
   // A link to one event opens its sheet once the feed is here.
   if (link.event && events) { home.open(link.event); link.event = null; }
-}
-
-// ---------- leagues and tournaments ----------
-// data/programs.json (scripts/programs.mjs, twice a day): every league season and tournament open
-// for sign-up, from each organizer's own registration page. A row says only what the page says;
-// sign-up happens on the organizer's site. Each has its own tab, filtered by host; Tournaments
-// also lists the rest of the region's state (NAGVA) after the region's own, since people travel for them.
-const regionState = () => data.region?.name?.match(/,\s*([A-Z]{2})$/)?.[1] ?? null;
-const daysUntil = (iso) => daysBetween(NOW.iso, iso);
-/**
- * This sport's leagues or tournaments here. Tournaments also take the rest of the region's state
- * (NAGVA's Texas tournaments, which people travel for), listed after the region's own.
- */
-function programsFor(kind) {
-  const st = regionState();
-  return (data.programs?.programs || []).filter((p) => p.sport === state.sport && p.kind === kind
-    && (!data.region || p.region === data.region.id || (kind === 'tournament' && !p.region && st && p.state === st)));
-}
-const programsHere = (kind) => programsFor(kind).filter((p) => !data.region || p.region === data.region.id);
-/** "5 days left", "Last day", "Early bird ends today": what's urgent about a program, or ''. */
-function urgency(p) {
-  if (p.status === 'closed' || p.status === 'full') return '';
-  if (p.price_changes_on && p.price_changes_on >= NOW.iso) {
-    const n = daysUntil(p.price_changes_on);
-    if (n === 0) return `${p.price_note || 'This price'} ends today`;
-    if (n === 1) return 'Price goes up after tomorrow';
-  }
-  if (p.registration_deadline) {
-    const n = daysUntil(p.registration_deadline);
-    if (n === 0) return 'Last day to sign up';
-    if (n === 1) return '1 day left';
-    if (n <= 7) return `${n} days left`;
-  }
-  return '';
-}
-const range = (a, b, opts) => (b && b !== a ? `${fmtDate(a, opts)} – ${fmtDate(b, opts)}` : fmtDate(a, opts));
-function whenHtml(p) {
-  if (!p.starts_on) return '';
-  if (p.kind === 'league') {
-    const days = p.weekdays.length ? `<b>${esc(p.weekdays.map((d) => `${d}s`).join(' & '))}</b> · ` : '';
-    return `${days}${p.ends_on && p.ends_on !== p.starts_on ? esc(range(p.starts_on, p.ends_on)) : `${p.starts_on > NOW.iso ? 'from ' : ''}${esc(fmtDate(p.starts_on))}`}`;
-  }
-  return `<b>${esc(range(p.starts_on, p.ends_on, { weekday: 'short', month: 'short', day: 'numeric' }))}</b>`;
-}
-function priceLine(p) {
-  const team = p.team_price, one = p.individual_price;
-  if (!team && !one) return '<span class="noprice">Price on the sign-up page</span>';
-  return [team && `<b>${esc(team)}</b> team`, one && `<b>${esc(one)}</b> ${team ? 'free agent' : 'per player'}`].filter(Boolean).join(' · ');
-}
-function deadlineLine(p) {
-  if (p.status === 'closed') return p.registration_opens && p.registration_opens > NOW.iso ? `Opens ${fmtDate(p.registration_opens)}` : 'Registration closed';
-  if (p.status === 'full') return 'Full';
-  if (p.status === 'waitlist') return 'Waitlist';
-  return p.registration_deadline ? `Sign up by ${fmtDate(p.registration_deadline, { weekday: 'short', month: 'short', day: 'numeric' })}` : '';
-}
-function programView(p) {
-  const kind = [p.kind === 'league' ? 'League' : 'Tournament', p.surface && cap(p.surface), p.series === 'nagva' && 'NAGVA'].filter(Boolean).join(' · ');
-  const u = urgency(p);
-  const dim = p.status === 'closed' || p.status === 'full';
-  const divs = p.divisions.length ? `<ul class="divs">${p.divisions.map((d) => `<li><b>${esc(d.name)}</b>${d.cap ? ` · ${d.confirmed != null ? `${d.confirmed} of ${d.cap} teams confirmed` : `up to ${d.cap}`}` : d.confirmed != null ? ` · ${d.confirmed} confirmed` : ''}</li>`).join('')}</ul>` : '';
-  const dest = p.address ? encodeURIComponent(`${p.venue ? `${p.venue}, ` : ''}${p.address}`) : '';
-  const where = p.address ? `<div class="location"><div>${esc(p.address)}</div><div class="actions"><a class="src" href="https://www.google.com/maps/dir/?api=1&amp;destination=${dest}" target="_blank" rel="noopener">Google Maps ↗</a><a class="src" href="https://maps.apple.com/directions?destination=${dest}&amp;mode=driving" target="_blank" rel="noopener">Apple Maps ↗</a></div></div>` : '';
-  const notes = [p.format, p.price_changes_on && p.price_changes_on >= NOW.iso ? `${p.price_note || 'This price'} until ${fmtDate(p.price_changes_on)}; the price goes up after.` : '',
-    p.waitlist_on && p.waitlist_on >= NOW.iso ? `New teams go on a waitlist from ${fmtDate(p.waitlist_on)}.` : ''].filter(Boolean);
-  const checked = p.checked_at ? `Checked ${ago(p.checked_at)}` : '';
-  const safe = (url) => (/^https:\/\//.test(url || '') ? url : '');
-  return {
-    key: p.id ?? `${p.org}|${p.title}|${p.starts_on ?? ''}`,
-    dim, kind, badge: u || '', title: p.title,
-    org: [p.org, p.venue, p.city && p.region !== data.region?.id ? p.city : ''].filter(Boolean).join(' · '),
-    whenHtml: p.starts_on ? whenHtml(p) : '',
-    priceHtml: priceLine(p),
-    deadline: deadlineLine(p), hot: !!u,
-    signup: safe(p.signup_url) ? { url: p.signup_url, label: dim ? 'See details' : 'Sign up', aria: `${dim ? 'See' : 'Sign up for'} ${p.title} on ${p.org}'s site` } : null,
-    detailsHtml: `${divs}${notes.map((n) => `<p class="note">${esc(n)}</p>`).join('')}${where}<div class="actions">${safe(p.source_url) ? `<a class="src" href="${esc(p.source_url)}" target="_blank" rel="noopener">Source ↗</a>` : ''}<span class="note">${esc(checked)}</span></div>`,
-  };
-}
-function renderSignups() {
-  const kind = PROGRAM_VIEWS[state.view];
-  $('signupsPanel').hidden = !kind;
-  if (!kind) return;
-  // Leagues and tournaments aren't about a day: the day strip, the level filter, the charts and the map step aside.
-  for (const id of ['spWhen', 'sessionsPanel', 'glance', 'bookingCalendarsCard', 'venueCalendarsCard', 'courtsCard', 'sessionFreshness', 'mapCard']) $(id).hidden = true;
-  document.body.classList.remove('layout-map', 'view-booking');
-  const noun = kind === 'league' ? 'leagues' : 'tournaments';
-  if (!data.programs) {
-    drawHosts($('hosts'), [], noun, picks.host);
-    drawPrograms($('programs'), data.programsError ? { status: 'error', noun, message: data.programsError } : { status: 'loading', noun });
-    $('programsNote').textContent = '';
-    return;
-  }
-  // Hosts: who runs them (ACES, NAGVA, a Reclub club…), most listings first. A host with nothing
-  // here any more falls back to all (after the feed loads, so a shared ?host= survives the first render).
-  const all = programsFor(kind);
-  const counts = new Map();
-  for (const p of all) counts.set(p.org, (counts.get(p.org) ?? 0) + 1);
-  const hosts = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  if (state.host !== 'all' && !counts.has(state.host)) { state.host = 'all'; syncUrl(); save(); }
-  drawHosts($('hosts'), hosts.length > 1 ? [{ id: 'all', label: 'All hosts', n: all.length, on: state.host === 'all' }, ...hosts.map(([org, n]) => ({ id: org, label: org, n, on: state.host === org }))] : [], noun, picks.host);
-  const shown = state.host === 'all' ? all : all.filter((p) => p.org === state.host);
-  const section = (title, rows, cls = '') => ({ title, cls, cards: rows.map(programView) });
-  const near = shown.filter((p) => !data.region || p.region === data.region.id);
-  const away = shown.filter((p) => !near.includes(p)).sort((a, b) => (a.starts_on || '').localeCompare(b.starts_on || ''));
-  const elsewhere = `Elsewhere in ${({ TX: 'Texas', WA: 'Washington' })[regionState() ?? ''] ?? 'the state'}`;
-  let sections;
-  if (kind === 'tournament') {
-    // Tournaments by the month they happen, soonest first: you plan around the date. Each card
-    // shows its days and how long sign-up stays open.
-    const byStart = (a, b) => (a.starts_on || '9999').localeCompare(b.starts_on || '9999');
-    const months = new Map();
-    for (const p of [...near].sort(byStart)) {
-      const key = (p.starts_on || '').slice(0, 7);
-      if (!months.has(key)) months.set(key, []);
-      months.get(key).push(p);
-    }
-    sections = [...[...months].map(([key, rows]) => section(key ? fmtDate(`${key}-01`, { month: 'long', year: 'numeric' }) : 'Date to be announced', rows)), section(elsewhere, away, 'quiet')];
-  } else {
-    // Leagues by deadline: when to sign up is what decides them.
-    const open = near.filter((p) => p.status === 'open' || p.status === 'waitlist' || p.status == null);
-    const soon = open.filter((p) => urgency(p));
-    sections = [section('Closing this week', soon, 'hot'), section('Open', open.filter((p) => !soon.includes(p))), section('Not open yet, full or closed', near.filter((p) => !open.includes(p)), 'quiet')];
-  }
-  const where = data.region ? ` in ${data.region.name.split(',')[0]}` : '';
-  drawPrograms($('programs'), { status: 'list', sections, empty: shown.length ? null : { lead: `No ${noun} open for sign-up${where} right now.`, text: `Organizers post new ${kind === 'league' ? 'seasons' : 'dates'} every month or two; this checks twice a day.` } });
-  $('programsCount').textContent = `${shown.length} ${noun}${state.host === 'all' ? '' : ` from ${state.host}`} listed`;
-  signupsMeta();
-}
-/** Leagues' and Tournaments' freshness line, note and sources (kept current with the rest of the page's "x ago"). */
-function signupsMeta() {
-  if (!data.programs) return;
-  const bad = (data.programs.sources || []).filter((x) => !x.ok);
-  $('programsNote').textContent = `From each organizer's sign-up page, checked twice a day. Prices, caps and deadlines change: confirm on their page before you pay.${bad.length ? ` Last check couldn't read ${bad.map((x) => x.id).join(', ')}; their listings are from the check before.` : ''}`;
-  $('asof').textContent = `Checked ${ago(data.programs.generatedAt)} · twice a day`;
-  $('asof').title = `Leagues and tournaments checked ${clock(data.programs.generatedAt)}`;
-  const orgs = [...new Set([...programsFor('league'), ...programsFor('tournament')].map((p) => p.org))];
-  drawFooter($('footer'), orgs.length ? `Sources: ${listWords(orgs)}. Sign up on the organizer's site; Skelly only links to it.` : '');
-}
-/** Today, in open play: a league or tournament whose sign-up (or early-bird price) ends today. */
-function headsUp() {
-  if (!data.programs || state.view !== 'openplay') return null;
-  const live = [...programsHere('league'), ...programsHere('tournament')].filter((p) => p.status === 'open' || p.status === 'waitlist');
-  const closing = live.filter((p) => p.registration_deadline === NOW.iso);
-  const pricier = live.filter((p) => p.price_changes_on === NOW.iso && !closing.includes(p));
-  const name = (xs) => (xs.length === 1 ? xs[0].title : `${xs.length} leagues and tournaments`);
-  if (!closing.length && !pricier.length) return null;
-  const to = (closing[0] ?? pricier[0])?.kind === 'tournament' ? 'tournaments' : 'leagues';
-  return closing.length ? { to, lead: 'Sign-ups closing today:', text: name(closing) } : { to, lead: "Last day at today's price:", text: name(pricier) };
 }
 
 // ---------- map view ----------

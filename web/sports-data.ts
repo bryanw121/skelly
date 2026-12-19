@@ -2,10 +2,9 @@
 // web/app.js, #191): the cities, which of them have a map, the open city's schedule, every city's
 // court calendars and sign-ups. The events feed is events-data.ts. Nothing here draws: app.js
 // awaits a load, then renders. test/sports-data.test.mjs.
-import type { Region, Schedule } from './types';
+import type { ProgramsFeed, Region, Schedule } from './types';
 
 type Courts = { fetchedAt: string; venues?: unknown[]; errors?: unknown[] };
-type Programs = { generatedAt: string; programs?: unknown[]; sources?: unknown[] };
 type Occurrences = { occurrences: { sport: string; canceled?: boolean; starts_at: string }[] };
 export type SportsDataCtx = {
   /** Where data/ is (next to the page, or GitHub Pages). */
@@ -34,7 +33,7 @@ export function createSportsData({ base, maps, getJson }: SportsDataCtx) {
     scheduleError: null as string | null,
     courts: null as Courts | null,
     courtsError: null as string | null,
-    programs: null as Programs | null,
+    programs: null as ProgramsFeed | null,
     programsError: null as string | null,
 
     regions: (): Region[] => data.index?.regions ?? [],
@@ -73,7 +72,7 @@ export function createSportsData({ base, maps, getJson }: SportsDataCtx) {
     },
     /** Leagues and tournaments open for sign-up: one small file for every city. */
     async loadPrograms() {
-      try { data.programs = (await getJson(`${base}programs.json`)) as Programs; } catch (e) { data.programsError = (e as Error).message; }
+      try { data.programs = (await getJson(`${base}programs.json`)) as ProgramsFeed; } catch (e) { data.programsError = (e as Error).message; }
     },
     /** A city's dated sessions (the other cities' map bubbles), or null until they're here: asked for once, then `arrived`. */
     occurrences(id: string, arrived: () => void): Occurrences | null {

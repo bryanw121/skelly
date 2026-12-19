@@ -2,6 +2,7 @@
 // venue calendars (#venueCalendars), free public courts (#courts), the sources list
 // (#sourceList) and the calendar subscription line (#subscribe). app.js decides what they say.
 import { useState } from 'preact/hooks';
+import { MapsLinks } from './MapsLinks';
 import { mount } from './mount';
 
 /** Copy it; false where the browser has no clipboard or says no. */
@@ -11,13 +12,11 @@ const copyText = async (text: string) => { try { await navigator.clipboard.write
 export function Location({ name, address, dest }: { name: string; address: string; dest?: string }) {
   const [said, say] = useState('');
   const copy = async () => say(await copyText(address) ? 'Address copied' : 'Could not copy. Select the address above to copy it manually.');
-  const destination = encodeURIComponent(dest ?? `${name}, ${address}`);
   return (
     <div class="location">
       <div>{address}</div>
       <div class="actions">
-        <a class="src" href={`https://www.google.com/maps/dir/?api=1&destination=${destination}`} target="_blank" rel="noopener">Google Maps ↗</a>
-        <a class="src" href={`https://maps.apple.com/directions?destination=${destination}&mode=driving`} target="_blank" rel="noopener">Apple Maps ↗</a>
+        <MapsLinks to={dest ?? `${name}, ${address}`} />
         <button class="src copy-address" type="button" onClick={copy}>Copy address</button>
         <span class="copy-status" role="status">{said}</span>
       </div>

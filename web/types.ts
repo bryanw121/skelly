@@ -9,6 +9,8 @@ export type Region = {
   name: string;
   timezone: string;
   center: [number, number];
+  /** "Texas" (its region.json), or missing in data from before Dec 19 2026. */
+  stateName?: string;
   sports: string[];
   sessions?: number;
   venues?: number;
@@ -92,4 +94,38 @@ export type Session = {
   scheduleBasis?: string;
   capacity?: number;
   spotsLeft?: number;
+};
+
+/** data/programs.json: leagues and tournaments open for sign-up, every region (lib/programs/feed.js). */
+export type ProgramsFeed = { generatedAt: string; programs?: Program[]; sources?: { id: string; ok: boolean }[] };
+/** One league season or tournament (lib/programs/common.js `program`): null is "the organizer's page didn't say". */
+export type Program = {
+  id: string;
+  kind: 'league' | 'tournament';
+  sport: string;
+  surface: string | null;
+  region: string | null; // null: outside every covered city
+  state: string | null; // "TX"
+  series: string | null;
+  org: string;
+  title: string;
+  venue: string | null;
+  city: string | null;
+  address: string | null;
+  format: string | null;
+  divisions: { name: string; cap?: number | null; confirmed?: number | null }[];
+  starts_on: string | null; // YYYY-MM-DD, like every date here
+  ends_on: string | null;
+  weekdays: string[];
+  registration_opens: string | null;
+  registration_deadline: string | null; // the last day to sign up
+  waitlist_on: string | null;
+  team_price: string | null;
+  individual_price: string | null;
+  price_note: string | null;
+  price_changes_on: string | null; // the last day at this price
+  status: 'open' | 'waitlist' | 'full' | 'closed' | null;
+  signup_url: string | null;
+  source_url: string | null;
+  checked_at?: string;
 };

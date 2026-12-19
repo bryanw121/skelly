@@ -93,7 +93,7 @@ test('runScrape: a source that isn\'t due keeps its sessions and status untouche
     adapter: { needsBrowser: false, scrape: async () => { calls++; return { sessions: [session(`slow-${calls}`, { sport: 'ice_skating', venue: 'Rink', surface: 'indoor', type: 'Public skate' })] }; } } };
   const regions = [
     { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], publicCourts: { note: 'Free.', courts: [{ park: 'P', surface: 'sand', courts: 1 }] } },
-    { id: 'denver', name: 'Denver, CO', timezone: 'America/Denver', center: [39.74, -104.99], publicCourts: null },
+    { id: 'denver', name: 'Denver, CO', stateName: 'Colorado', timezone: 'America/Denver', center: [39.74, -104.99], publicCourts: null },
   ];
   const run = (iso) => runScrape({ sources: [fast, slow], regions, paths, now: () => new Date(iso), log: () => {}, fetch: async () => { throw new Error('no network'); } });
 
@@ -115,6 +115,7 @@ test('runScrape: a source that isn\'t due keeps its sessions and status untouche
   assert.deepEqual(index.regions.map((r) => [r.id, r.timezone, r.sports, r.sessions]), [
     ['austin', 'America/Chicago', ['volleyball'], 1], ['denver', 'America/Denver', ['ice_skating'], 1],
   ]);
+  assert.deepEqual(index.regions.map((r) => r.stateName), [undefined, 'Colorado'], "the site's name for the rest of the state");
   const austin = readJson(join(dir, 'regions/austin/schedule.json'));
   assert.deepEqual([austin.region.id, austin.sessions.map((s) => s.sourceId), austin.sources.map((s) => s.id)], ['austin', ['fast'], ['fast']]);
   assert.deepEqual(austin.publicCourts.courts.map((c) => c.region), ['austin']);

@@ -2,6 +2,7 @@
 // The pieces (visual, kicker, facts) are
 // exported for the map's place rows; eventVisualHtml is for the map pins, which MapLibre draws.
 import type { ComponentChildren } from 'preact';
+import { MapsLinks } from './MapsLinks';
 import { mount } from './mount';
 import type { SkellyEvent } from '../types';
 import { todayPill } from '../home.js';
@@ -83,8 +84,7 @@ export const noHours = (ev: Ev) => (safeUrl(ev.sourceUrl) ? `Hours on the ${even
 
 /** Directions to the venue, as a free-text destination. */
 export function Directions({ ev }: { ev: Ev }) {
-  const dest = encodeURIComponent(`${ev.venue}${ev.city && !String(ev.venue).toLowerCase().includes(String(ev.city).toLowerCase()) ? `, ${ev.city}` : ''}`); // no fixed state: cities outside Texas (Seattle)
-  return <><a class="src" href={`https://www.google.com/maps/dir/?api=1&destination=${dest}`} target="_blank" rel="noopener">Google Maps ↗</a><a class="src" href={`https://maps.apple.com/directions?destination=${dest}&mode=driving`} target="_blank" rel="noopener">Apple Maps ↗</a></>;
+  return <MapsLinks to={`${ev.venue}${ev.city && !String(ev.venue).toLowerCase().includes(String(ev.city).toLowerCase()) ? `, ${ev.city}` : ''}`} />; // no fixed state: cities outside Texas (Seattle)
 }
 
 /** The card. */
