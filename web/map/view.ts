@@ -45,6 +45,8 @@ export type MapContext = {
   drawPick: (places: MapPlace[]) => void;
   /** The map couldn't load: say so under it. */
   failed: () => void;
+  /** Draw the map whole: a place was picked before it was drawn. */
+  redraw: () => void;
   /** 📍 on the map with location off: turn it on (the browser asks the first time). */
   locate: () => void;
 };
@@ -130,17 +132,17 @@ export function createMap(ctx: MapContext, pagesBase: string) {
   function drawNear(on: boolean) {
     const host = $('mapNear');
     const n = on ? nearYou() : null, r = ctx.region();
-    drawMapLocate($('mapLocate'), { on: !!ctx.here(), outside: ctx.here() && !n && r ? r.name.replace(/,\s*[A-Z]{2}$/, '') : null });
+    drawMapLocate($('mapLocate'), { on: !!ctx.here(), outside: ctx.here() && !n && r ? r.name.replace(/,\s*[A-Z]{2}$/, '') : null, tap: tapLocate });
     host.hidden = !n || !r;
-    drawMapNear(host, n && r ? { town: n.town?.name ?? null, all: r.name.replace(/,\s*[A-Z]{2}$/, '') } : null);
+    drawMapNear(host, n && r ? { town: n.town?.name ?? null, all: r.name.replace(/,\s*[A-Z]{2}$/, ''), toYou: () => frameNearYou(300), toAll: () => frameAll(300) } : null);
   }
 
   /** Frame the viewer's surroundings (the nearest dozen places). */
-  function frameNearYou(): boolean {
+  function frameNearYou(duration = 0): boolean {
     const n = nearYou();
     if (!n || !view) return false;
     const f = frameAround(n.at, places);
-    view.fitBounds(f.bounds, { padding: { top: 56, right: 24, left: 24, bottom: 96 }, duration: 0 });
+    view.fitBounds(f.bounds, { padding: { top: 56, right: 24, left: 24, bottom: 96 }, duration });
     return true;
   }
   /** Frame every place in the city (or the city's box when there are none). */
@@ -204,7 +206,7 @@ export function createMap(ctx: MapContext, pagesBase: string) {
       const dead = ctx.isEvents() && !c?.n;
       const el = document.createElement(dead ? 'div' : 'button');
       Object.assign(el, dead ? {} : { type: 'button' }, { className: `pin city${c && !c.n ? ' quiet' : ''}` });
-      if (!dead) el.dataset.city = r.id;
+      if (!dead) { el.dataset.city = r.id; el.addEventListener('click', () => tapCity(r.id)); }
       el.innerHTML = `<b>${esc(name)}</b>${c?.n ? `<span>${esc(c.label)}</span>` : ''}`;
       if (!dead) el.setAttribute('aria-label', `${name}${c ? `: ${c.label}` : ''}. Show this city.`);
       add(el, r.center);
@@ -216,7 +218,7 @@ export function createMap(ctx: MapContext, pagesBase: string) {
       const el = document.createElement('button');
       const label = `${t.count} ${unit}${t.count === 1 ? '' : 's'}`;
       Object.assign(el, { type: 'button', className: `pin city town${t.name === mine ? ' you-town' : ''}` });
-      el.dataset.town = t.name;
+      el.dataset.town = t.name; el.addEventListener('click', () => view.flyTo({ center: [t.center[1], t.center[0]], zoom: 11.5, duration: 400 }));
       el.innerHTML = `<b>${esc(t.name)}</b><span>${esc(label)}</span>`;
       el.setAttribute('aria-label', `${t.name}: ${label}${t.name === mine ? ' (you are here)' : ''}. Zoom to this town.`);
       add(el, t.center);
@@ -366,7 +368,7 @@ export function createMap(ctx: MapContext, pagesBase: string) {
       // Sports pins name the place; events pins name the event (and how many more are there).
       if (p.avatar || p.lead) el.classList.add('has-av'); // a picture leads the pin: the organizer's photo or the tag's icon
       el.innerHTML = p.title ? `${ctx.pinVisual(p)}<span class="pin-t"><b>${esc(p.title)}</b>${p.more ? `<span>+${p.more} more here</span>` : ''}</span>` : `<b>${esc(p.short ?? p.name)}</b>`;
-      el.dataset.pin = p.id; el.setAttribute('aria-label', p.aria); el.setAttribute('aria-pressed', String(p.id === pick));
+      el.dataset.pin = p.id; el.addEventListener('click', () => tapPin(el, p.id)); el.setAttribute('aria-label', p.aria); el.setAttribute('aria-pressed', String(p.id === pick));
       return { el, p, marker: new gl.Marker({ element: el, anchor: 'center' }).setLngLat([p.lng, p.lat]).addTo(view) };
     });
     you?.remove(); you = null;
@@ -413,47 +415,32 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     sheet.addEventListener('pointerup', end); sheet.addEventListener('pointercancel', () => { y0 = null; sheet.style.transform = ''; });
   }
 
-  /**
-   * A tap on something the map drew: a city or town bubble, a "+N more" pin, or the chip's buttons.
-   * Returns true when it handled the tap (a single pin is the caller's: it opens that place).
-   */
-  function tap(target: HTMLElement): boolean {
-    if (target.closest('[data-map-locate]')) {
-      // Off: turn location on (the map frames around you when it arrives). On: back to the dot.
-      const h = ctx.here(), n = nearYou();
-      if (!h) ctx.locate();
-      else if (n && view) view.flyTo({ center: [h.lng, h.lat], zoom: Math.max(view.getZoom(), 12.5), duration: 400 });
-      return true;
-    }
-    const near = target.closest<HTMLElement>('[data-map-near]');
-    if (near && view) {
-      if (near.dataset.mapNear === 'all') frameAll(300);
-      else { const n = nearYou(); if (n) view.fitBounds(frameAround(n.at, places).bounds, { padding: { top: 56, right: 24, left: 24, bottom: 96 }, duration: 300 }); }
-      return true;
-    }
-    const town = target.closest<HTMLElement>('[data-town]');
-    if (town && view) {
-      const t = (ctx.region()?.towns ?? []).find((x) => x.name === town.dataset.town);
-      if (t) view.flyTo({ center: [t.center[1], t.center[0]], zoom: 11.5, duration: 400 });
-      return true;
-    }
-    const city = target.closest<HTMLElement>('[data-city]');
-    if (city) {
-      const region = ctx.region();
-      if (city.dataset.city === region?.id) frameAll(300);
-      else { ctx.setPick(null); ctx.chooseRegion(city.dataset.city as string, { keepDay: true }); }
-      return true;
-    }
-    const pin = target.closest<HTMLElement>('[data-pin]');
-    // A pin standing for a group zooms in on it first.
-    if (pin?.dataset.group && view && view.getZoom() < 14.5) {
-      const ids = pin.dataset.group.split(',');
-      const ps = markers.filter((m) => ids.includes(m.p.id)).map((m) => m.p);
-      const lngs = ps.map((p) => p.lng), lats = ps.map((p) => p.lat);
-      view.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], { padding: 80, maxZoom: 15, duration: 220 });
-      return true;
-    }
-    return false;
+  // ---------- taps on what the map drew ----------
+  /** 📍 on the map. Off: turn location on (the map frames around you when it arrives). On: back to the dot. */
+  function tapLocate() {
+    const h = ctx.here();
+    if (!h) ctx.locate();
+    else if (nearYou() && view) view.flyTo({ center: [h.lng, h.lat], zoom: Math.max(view.getZoom(), 12.5), duration: 400 });
+  }
+  function tapCity(id: string) {
+    if (id === ctx.region()?.id) frameAll(300);
+    else { ctx.setPick(null); ctx.chooseRegion(id, { keepDay: true }); }
+  }
+  /** A pin standing for a group ("+N more") zooms in on it first; a single place opens (or closes) its day. */
+  function tapPin(el: HTMLElement, id: string) {
+    if (!el.dataset.group || !view || view.getZoom() >= 14.5) { pickPlace(id); return; }
+    const ids = el.dataset.group.split(',');
+    const ps = markers.filter((m) => ids.includes(m.p.id)).map((m) => m.p);
+    const lngs = ps.map((p) => p.lng), lats = ps.map((p) => p.lat);
+    view.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], { padding: 80, maxZoom: 15, duration: 220 });
+  }
+  /** Open a place's day, or close it when it's the open one (its pin, its row under the map, the sheet's ✕). */
+  function pickPlace(id: string, { fromList = false } = {}) {
+    const open = ctx.pick() !== id;
+    ctx.setPick(open ? id : null);
+    if (!showPick()) ctx.redraw();
+    if (open && fromList) $('map').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (!open) markers.find((m) => m.p.id === id)?.el.focus();
   }
 
   // A link that opens on the map: its scripts start now, beside the event data, not after it
@@ -461,7 +448,7 @@ export function createMap(ctx: MapContext, pagesBase: string) {
   if (new URLSearchParams(location.search).get('layout') === 'map') loadLibs().catch(() => { libs = null; });
 
   return {
-    ready, preload, show, showPick, close, tap,
+    ready, preload, show, pickPlace,
     cities: renderCities,
     resize: () => view?.resize(),
     isBig: () => big,

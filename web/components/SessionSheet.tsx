@@ -1,8 +1,7 @@
 // Sports' rows and their sheet (#280), the same as Events': a compact row (the sport's icon in its
 // court colour, a kicker, the title, time · place · distance, ♡) that opens one sheet
 // (components/SessionSheetView.tsx, loaded on the first tap). Phone: a sheet from the bottom;
-// computer: docked over the map (the event sheet's styles). Calendar and ♡ go through app.js's
-// data-cal and data-ssave, as before.
+// computer: docked over the map (the event sheet's styles).
 import { mount } from './mount';
 import { Icon, ICON } from './Icons';
 import type { SessionView } from './SessionsList';
@@ -30,7 +29,7 @@ export function SessionRow({ x, sport, day }: { x: SessionView; sport: string; d
           {x.live || x.unsure || x.dim || x.moved || x.fit || x.capacity ? <span class={`sx-flag ${x.pill.cls}`}>{x.live ? x.pill.label : x.moved ? `Moved from ${x.moved}` : x.fit || (x.capacity?.text.replace(/^· /, '') ?? x.pill.label)}</span> : null}
         </span>
       </button>
-      {x.saveKey ? <button type="button" class={`hm-heart${x.saved ? ' on' : ''}`} data-ssave={x.saveKey} aria-pressed={x.saved} aria-label={`${x.saved ? 'Saved' : 'Save'}: ${x.calTitle}`}><Icon d={ICON.heart} size={22} fill={x.saved} /></button> : null}
+      {x.save ? <button type="button" class={`hm-heart${x.saved ? ' on' : ''}`} data-ssave onClick={x.save} aria-pressed={x.saved} aria-label={`${x.saved ? 'Saved' : 'Save'}: ${x.title}`}><Icon d={ICON.heart} size={22} fill={x.saved} /></button> : null}
     </div>
   );
 }

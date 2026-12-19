@@ -2,7 +2,7 @@
 // place sheet over it (#placeSheet). For Events: places grouped like the list (On now, This week…)
 // and, for a picked place, the same event cards as the list. For Sports: the day's places nearest
 // first and, for a picked one, its sessions, a Book button or a free court's directions. app.js
-// decides what each says; taps go through data-pin, data-cal, copy-address as before.
+// decides what each says.
 import { mount } from './mount';
 import type { SkellyEvent } from '../types';
 import { EventCard, EventFacts, EventKicker, EventVisual, Directions, hasFacts, type CardContext } from './EventCard';
@@ -11,12 +11,14 @@ import type { Signup } from './SessionsList';
 
 export type EventPlaceRow = { id: string; on: boolean; lead: SkellyEvent | null; holder: { avatar?: string }; title: string; more: number; at: string; status: string; hours: string };
 export type SportPlaceRow = { id: string; on: boolean; dim: boolean; name: string; at: string; status: string };
-export type SessionItem = { key: string; past: boolean; time: string; what: string; price: string; signup: Signup; calKey: string | null; calTitle: string };
+export type SessionItem = { key: string; past: boolean; time: string; what: string; price: string; signup: Signup; calendar: ((opener: Element) => void) | null; title: string };
+/** A row's tap: opens that place's day, or closes it. */
+type Pick = (id: string) => void;
 
 export type MapPanelProps =
-  | { kind: 'event-places'; count: number; groups: { key: string; label: string; sub: string; rows: EventPlaceRow[] }[]; today: string; dataBase: string }
+  | { kind: 'event-places'; count: number; groups: { key: string; label: string; sub: string; rows: EventPlaceRow[] }[]; today: string; dataBase: string; pick: Pick }
   | { kind: 'event-place'; name: string; sub: string; events: SkellyEvent[]; ctx: CardContext }
-  | { kind: 'sport-places'; hintHtml: string; rows: SportPlaceRow[] }
+  | { kind: 'sport-places'; hintHtml: string; rows: SportPlaceRow[]; pick: Pick }
   | { kind: 'court'; status: string; park: string; sub: string; note: string; place: Place }
   | { kind: 'venue'; status: string | null; name: string; sub: string; price: { text: string | null; none: string } | null; book: { url: string; name: string } | null; sessions: SessionItem[]; emptyNote: string; place: Place };
 
@@ -38,9 +40,9 @@ export function MapPanel(p: MapPanelProps) {
               <ul class="place-list">
                 {g.rows.map((x) => (
                   <li key={x.id}>
-                    <button type="button" class={`place-row${x.on ? ' on' : ''}`} data-pin={x.id} aria-pressed={x.on}>
+                    <button type="button" class={`place-row${x.on ? ' on' : ''}`} data-pin={x.id} onClick={() => p.pick(x.id)} aria-pressed={x.on}>
                       <EventVisual ev={x.lead} size={40} holder={x.holder} dataBase={p.dataBase} />
-                      <span class="pr-name">{x.lead ? <EventKicker ev={x.lead} plain /> : null}<span class="pr-title">{x.title}</span>{x.more ? <> <span class="pr-more">+{x.more} more</span></> : null}<small class="pr-at">{x.at}</small></span>
+                      <span class="pr-name">{x.lead ? <EventKicker ev={x.lead} /> : null}<span class="pr-title">{x.title}</span>{x.more ? <> <span class="pr-more">+{x.more} more</span></> : null}<small class="pr-at">{x.at}</small></span>
                       <span class="pr-status">{x.status}{x.hours ? ` · ${x.hours}` : ''}{x.lead && hasFacts(x.lead, p.today, false) ? <> <span class="pr-facts"><EventFacts ev={x.lead} today={p.today} price={false} /></span></> : null}</span>
                       <span class="pr-go" aria-hidden="true">›</span>
                     </button>
@@ -66,7 +68,7 @@ export function MapPanel(p: MapPanelProps) {
           <ul class="place-list">
             {p.rows.map((x) => (
               <li key={x.id}>
-                <button type="button" class={`place-row${x.dim ? ' dim' : ''}${x.on ? ' on' : ''}`} data-pin={x.id} aria-pressed={x.on}>
+                <button type="button" class={`place-row${x.dim ? ' dim' : ''}${x.on ? ' on' : ''}`} data-pin={x.id} onClick={() => p.pick(x.id)} aria-pressed={x.on}>
                   <span class="pr-name">{x.name}<small>{x.at}</small></span><span class="pr-status">{x.status}</span><span class="pr-go" aria-hidden="true">›</span>
                 </button>
               </li>
@@ -97,7 +99,7 @@ export function MapPanel(p: MapPanelProps) {
                 <div class={`pop-item${x.past ? ' past' : ''}`} key={x.key}>
                   <span class="pop-t">{x.time}</span>
                   <span class="pop-w">{x.what}{x.price ? <small>{x.price}</small> : null}</span>
-                  <span class="pop-a"><SignupLinks s={x.signup} />{x.calKey ? <button type="button" class="cal-add" data-cal={x.calKey} aria-haspopup="dialog" aria-label={`Add ${x.calTitle} to your calendar`}><span aria-hidden="true">＋</span> Calendar</button> : null}</span>
+                  <span class="pop-a"><SignupLinks s={x.signup} />{x.calendar ? <button type="button" class="cal-add" data-cal onClick={(e) => x.calendar!(e.currentTarget)} aria-haspopup="dialog" aria-label={`Add ${x.title} to your calendar`}><span aria-hidden="true">＋</span> Calendar</button> : null}</span>
                 </div>
               ))}
             </div>
@@ -111,10 +113,10 @@ export function MapPanel(p: MapPanelProps) {
 export const drawMapPanel = (el: HTMLElement, p: MapPanelProps) => mount(<MapPanel {...p} />, el);
 
 /** The place sheet: a handle, ✕ and the picked place (or nothing). */
-export const drawPlaceSheet = (el: HTMLElement, s: { id: string; name: string; panel: MapPanelProps } | null) => mount(s ? (
+export const drawPlaceSheet = (el: HTMLElement, s: { id: string; name: string; panel: MapPanelProps; close: () => void } | null) => mount(s ? (
   <>
     <div class="ps-grab" aria-hidden="true" />
-    <button type="button" class="ps-x" data-pin={s.id} aria-label={`Close ${s.name}`}>✕</button>
+    <button type="button" class="ps-x" onClick={s.close} aria-label={`Close ${s.name}`}>✕</button>
     <div class="ps-body"><MapPanel {...s.panel} /></div>
   </>
 ) : null, el);

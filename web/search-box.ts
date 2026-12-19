@@ -44,7 +44,7 @@ export function createSearch(ctx: SearchCtx) {
     $('searchClear').hidden = !q;
     const tags = ev && open ? (tagCounts(list) as { id: string; label: string; n: number }[]) : [];
     $('searchTags').hidden = !tags.length;
-    drawTopicChips($('searchTags'), tags.map((t) => ({ id: t.id, label: t.label, n: t.n, on: st.evTopic === t.id })));
+    drawTopicChips($('searchTags'), tags.map((t) => ({ id: t.id, label: t.label, n: t.n, on: st.evTopic === t.id })), (id) => { open = false; topic(id); $('searchClear').focus(); });
   }
   /** Set the open section's search and redraw (the box itself is left alone while it has focus). */
   function set(q: string, { fill = false, topic = null }: { fill?: boolean; topic?: string | null } = {}) {
@@ -54,17 +54,15 @@ export function createSearch(ctx: SearchCtx) {
     if (topic) track('filter', { tab: st.section, what: 'topic', value: topic, region: ctx.region() }); else note(q);
   }
 
+  /** Show only the events with this tag (a tag under the box, or on an event's card). */
+  function topic(id: string) { set(searchTagLabel(id) as string, { fill: true, topic: id }); }
+
   $('searchBtn').addEventListener('click', () => {
     shown = !shown || !!(st.section === 'events' ? st.evQ || st.evTopic : st.spQ);
     if (st.section === 'saved') ctx.toEvents(); else ctx.changed();
     if (shown) box.focus();
   });
-  // A tag under the box searches for it; ✕ clears.
-  $('searchWrap').addEventListener('click', (e) => {
-    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-topic]');
-    if (t) { open = false; set(searchTagLabel(t.dataset.topic) as string, { fill: true, topic: t.dataset.topic }); $('searchClear').focus(); return; }
-    if ((e.target as HTMLElement).closest('#searchClear')) { set('', { fill: true }); box.focus(); }
-  });
+  $('searchClear').addEventListener('click', () => { set('', { fill: true }); box.focus(); });
   box.addEventListener('input', () => set(box.value.slice(0, 80)));
   // Opening and leaving the box only shows and hides the tags: a full redraw here would rebuild the
   // button a finger is already on (the box loses focus as the finger goes down) and swallow the tap.
@@ -73,5 +71,5 @@ export function createSearch(ctx: SearchCtx) {
   $('searchWrap').addEventListener('focusout', () => setTimeout(() => { if (open && !$('searchWrap').contains(document.activeElement)) { open = false; $('searchTags').hidden = true; } }, 0));
   box.addEventListener('keydown', (e) => { if (e.key === 'Enter') box.blur(); else if (e.key === 'Escape' && box.value) { e.preventDefault(); set('', { fill: true }); } });
 
-  return { render, set };
+  return { render, topic };
 }

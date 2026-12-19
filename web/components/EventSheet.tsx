@@ -20,7 +20,7 @@ export type EventSheetProps = {
   miles: number | null;
   dataBase: string;
   saved: boolean;
-  calKey: string; // the Calendar sheet's key (data-cal, handled by app.js)
+  calendar: (opener: Element) => void; // opens Add to calendar
   checked: string; // "today", "Sat, Nov 21"
   close: () => void;
   save: () => void;
@@ -85,7 +85,7 @@ export function EventSheet(p: EventSheetProps) {
         : safeUrl(ev.sourceUrl) ? <a class="es-go" href={ev.sourceUrl} target="_blank" rel="noopener">{eventCta(ev)} ↗</a> : null}
       <div class="es-acts">
         <a class="es-act" href={directionsUrl(ev)} target="_blank" rel="noopener"><Icon d={ICON.directions} size={22} />Directions</a>
-        <button type="button" class="es-act" data-cal={p.calKey} aria-haspopup="dialog" aria-label={`Add ${ev.title} to your calendar`}><Icon d={ICON.calendar} size={22} />Calendar</button>
+        <button type="button" class="es-act" data-cal onClick={(e) => p.calendar(e.currentTarget)} aria-haspopup="dialog" aria-label={`Add ${ev.title} to your calendar`}><Icon d={ICON.calendar} size={22} />Calendar</button>
         <button type="button" class={`es-act${p.saved ? ' on' : ''}`} aria-pressed={p.saved} onClick={p.save}><Icon d={ICON.heart} size={22} fill={p.saved} />{p.saved ? 'Saved' : 'Save'}</button>
         <button type="button" class="es-act" onClick={p.share}><Icon d={ICON.share} size={22} />{p.shared || 'Share'}</button>
       </div>

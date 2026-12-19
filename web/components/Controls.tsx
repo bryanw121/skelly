@@ -1,19 +1,20 @@
 // The site's smaller controls, drawn live by Preact: the level or court-type
 // options, the mode switch (Open play, Court bookings, Leagues, Tournaments), the sport picker, the
 // Level and Time buttons, the host chips over leagues and tournaments, the search's topic chips,
-// the count line over the Events list, and the Map / List button. app.js decides what each shows and
-// handles every tap through the data-* attributes (data-di, data-tab, data-view, data-sport,
-// data-host, data-topic, data-evclear, data-evanyday, data-layout).
+// the count line over the Events list, and the Map / List button. app.js decides what each shows;
+// `pick` is what a tap does (web/sports-picks.ts, web/search-box.ts).
 import type { ComponentChildren } from 'preact';
 import { mount } from './mount';
 import { EVENT_ICONS } from '../search.js';
 import { Icon, ICON } from './Icons';
 
+/** What a tap on one of them does, given its id. */
+type Pick = (id: string) => void;
 const draw = (el: HTMLElement, node: ComponentChildren) => mount(<>{node}</>, el);
 
 export type LevelOpt = { id: string; label: string; color: string | null; desc: string | null; n: number; counting: boolean; on: boolean };
-export const drawLevelOptions = (el: HTMLElement, opts: LevelOpt[]) => draw(el, opts.map((o) => (
-  <button key={o.id} type="button" class="tab opt" aria-pressed={o.on} data-tab={o.id} style={o.color ? `--c:${o.color}` : undefined}>
+export const drawLevelOptions = (el: HTMLElement, opts: LevelOpt[], pick: Pick) => draw(el, opts.map((o) => (
+  <button key={o.id} type="button" class="tab opt" aria-pressed={o.on} data-tab={o.id} onClick={() => pick(o.id)} style={o.color ? `--c:${o.color}` : undefined}>
     {o.color ? <span class="dot" /> : null}
     <span class="lbl">{o.label}{o.desc ? <small>{o.desc}</small> : null}</span>
     <span class="n" aria-hidden="true">{o.n || ''}</span>
@@ -23,28 +24,28 @@ export const drawLevelOptions = (el: HTMLElement, opts: LevelOpt[]) => draw(el, 
 
 
 export type Mode = { id: string; label: string; on: boolean };
-export const drawModes = (el: HTMLElement, modes: Mode[]) => draw(el, modes.map((m) => (
-  <button key={m.id} class="seg-btn" type="button" data-view={m.id} aria-pressed={m.on}>{m.label}</button>
+export const drawModes = (el: HTMLElement, modes: Mode[], pick: Pick) => draw(el, modes.map((m) => (
+  <button key={m.id} class="seg-btn" type="button" data-view={m.id} aria-pressed={m.on} onClick={() => pick(m.id)}>{m.label}</button>
 )));
 
 export type SportOpt = { id: string; label: string; menu: string; on: boolean };
 /** The sport chips at the top of Sports (#249): an icon and the name, the picked one outlined. */
-export const drawSportOptions = (el: HTMLElement, sports: SportOpt[]) => draw(el, sports.map((s) => (
-  <button key={s.id} type="button" class="sp-chip" aria-pressed={s.on} data-sport={s.id} title={s.menu}>
+export const drawSportOptions = (el: HTMLElement, sports: SportOpt[], pick: Pick) => draw(el, sports.map((s) => (
+  <button key={s.id} type="button" class="sp-chip" aria-pressed={s.on} data-sport={s.id} title={s.menu} onClick={() => pick(s.id)}>
     <Icon d={(ICON as Record<string, string>)[s.id] ?? ICON.sports} size={22} />{s.label}
   </button>
 )));
 
 export type HostChip = { id: string; label: string; n: number; on: boolean };
-export const drawHosts = (el: HTMLElement, chips: HostChip[], noun: string) => draw(el, chips.map((c) => (
-  <button key={c.id} type="button" class={`pill-btn chip-btn${c.on ? ' on' : ''}`} data-host={c.id} aria-pressed={c.on}>{c.label} <span class="n" aria-hidden="true">{c.n}</span><span class="vh">, {c.n} {noun}</span></button>
+export const drawHosts = (el: HTMLElement, chips: HostChip[], noun: string, pick: Pick) => draw(el, chips.map((c) => (
+  <button key={c.id} type="button" class={`pill-btn chip-btn${c.on ? ' on' : ''}`} data-host={c.id} aria-pressed={c.on} onClick={() => pick(c.id)}>{c.label} <span class="n" aria-hidden="true">{c.n}</span><span class="vh">, {c.n} {noun}</span></button>
 )));
 
 export type TopicChip = { id: string; label: string; n: number; on: boolean };
-export const drawTopicChips = (el: HTMLElement, chips: TopicChip[]) => draw(el, chips.map((t) => {
+export const drawTopicChips = (el: HTMLElement, chips: TopicChip[], pick: Pick) => draw(el, chips.map((t) => {
   const icon = (EVENT_ICONS as Record<string, string>)[t.id];
   return (
-    <button key={t.id} type="button" class={`pill-btn chip-btn${t.on ? ' on' : ''}`} data-topic={t.id} aria-pressed={t.on}>
+    <button key={t.id} type="button" class={`pill-btn chip-btn${t.on ? ' on' : ''}`} data-topic={t.id} aria-pressed={t.on} onClick={() => pick(t.id)}>
       {icon ? <span class={`ev-ic ic-${t.id} chip-ic`} style="--s:22px"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" dangerouslySetInnerHTML={{ __html: icon }} /></span> : null}
       {t.label} <span class="n">{t.n}</span>
     </button>

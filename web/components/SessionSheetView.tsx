@@ -4,6 +4,7 @@
 import { Icon, ICON } from './Icons';
 import type { SessionView } from './SessionsList';
 import { hoursOf, kickerOf, Tile } from './SessionSheet';
+import { Location } from './SportsPanels';
 
 const directions = (p: NonNullable<SessionView['place']>) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.dest ?? `${p.name}, ${p.address}`)}`;
 
@@ -33,10 +34,15 @@ export function Sheet({ x, sport, day }: { x: SessionView; sport: string; day: s
         : s.kind === 'dropin' ? <p class="es-go es-dropin dropin">{s.label}</p> : null}
       <div class="es-acts sx-acts">
         {x.place ? <a class="es-act" href={directions(x.place)} target="_blank" rel="noopener"><Icon d={ICON.directions} size={22} />Directions</a> : null}
-        {x.calKey ? <button type="button" class="es-act" data-cal={x.calKey} aria-haspopup="dialog" aria-label={`Add ${x.calTitle} to your calendar`}><Icon d={ICON.calendar} size={22} />Calendar</button> : null}
-        {x.saveKey ? <button type="button" class={`es-act${x.saved ? ' on' : ''}`} data-ssave={x.saveKey} aria-pressed={x.saved}><Icon d={ICON.heart} size={22} fill={x.saved} />{x.saved ? 'Saved' : 'Save'}</button> : null}
+        {x.calendar ? <button type="button" class="es-act" data-cal onClick={(e) => x.calendar!(e.currentTarget)} aria-haspopup="dialog" aria-label={`Add ${x.title} to your calendar`}><Icon d={ICON.calendar} size={22} />Calendar</button> : null}
+        {x.save ? <button type="button" class={`es-act${x.saved ? ' on' : ''}`} data-ssave onClick={x.save} aria-pressed={x.saved}><Icon d={ICON.heart} size={22} fill={x.saved} />{x.saved ? 'Saved' : 'Save'}</button> : null}
       </div>
-      <details class="more sx-more" dangerouslySetInnerHTML={{ __html: `<summary>Address and source</summary>${x.detailsHtml}` }} />
+      <details class="more sx-more">
+        <summary>Address and source</summary>
+        {x.place ? <Location key={x.key} {...x.place} /> : null}
+        {x.note ? <div class="note">{x.note}</div> : null}
+        <div class="actions">{x.links.map((l) => <a key={`${l.label}|${l.url}`} class={`src${l.also ? ' also' : ''}`} href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</div>
+      </details>
       <div class="es-foot"><span class={`pill ${x.pill.cls}`}>{x.pill.label}</span></div>
     </div>
   );
