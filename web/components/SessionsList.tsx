@@ -47,6 +47,7 @@ export type SessionView = {
 
 export type SessionsListProps =
   | { status: 'error'; message: string }
+  | { status: 'loading'; city: string } // another city was picked; its schedule is on its way
   | {
     status: 'list';
     sport: string; // the sport's icon
@@ -62,6 +63,7 @@ export type SessionsListProps =
   };
 
 export function SessionsList(p: SessionsListProps) {
+  if (p.status === 'loading') return <p class="loading" role="status">Loading {p.city}…</p>;
   if (p.status === 'error') return <div class="error">Couldn't load schedules: {p.message}</div>;
   if (p.empty) {
     return <>{p.headsUp ? <HeadsUp {...p.headsUp} /> : null}<div class="empty"><b>{p.empty.lead}</b> {p.empty.hidden}{p.empty.hint}</div></>;

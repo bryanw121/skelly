@@ -17,7 +17,7 @@ test('link filters: once the visitor changes a filter, what is on screen is save
 
 test('link filters: every place the address sets an Events filter marks it as the link\'s, and every control that changes one clears the mark', () => {
   // The pattern, not just the bug: a new ?param that sets evWhat/evFar/evFree without evLink would be saved again.
-  const app = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
+  const app = readFileSync(new URL('../web/view-state.ts', import.meta.url), 'utf8');
   for (const line of app.split('\n').filter((l) => /state\.(evWhat|evFar|evFree)\s*=(?!=)/.test(l) && !/s\.ev(What|Far|Free)/.test(l))) {
     assert.match(line, /state\.evLink = true/, `sets a filter from the address without marking it: ${line.trim()}`);
   }
