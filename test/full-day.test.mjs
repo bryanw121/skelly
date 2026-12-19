@@ -70,7 +70,7 @@ async function scheduleDay(list) {
     assert.ok(r.count <= metaOf(u).count, `${id}: published ${r.count}, the source gave ${metaOf(u).count}`);
   }
   const feed = JSON.parse(readFileSync(paths.feed, 'utf8'));
-  assert.ok(feed.occurrences.length > 0);
+  assert.ok(feed.occurrences.length > 0); // also on a quiet day: the hand-checked sessions are always there
   // What it wrote passes the check a real scrape must pass before it publishes (tier 2).
   assert.deepEqual(occurrenceProblems(feed, 'occurrences.json', new Set(regions.map((r) => r.id))), []);
   for (const r of regions) {
@@ -104,7 +104,8 @@ async function programsDay(list) {
     const s = feed.sources.find((x) => x.id === u.id.slice('programs:'.length));
     assert.ok(s?.ok, `${u.id}: ${s?.error}`);
   }
-  assert.ok(feed.programs.length > 0);
+  // A day whose sources all list nothing publishes nothing, and that's right.
+  assert.equal(feed.programs.length > 0, feed.sources.some((s) => s.count > 0));
   assert.equal(readFileSync(join(dir, 'failures', 'programs.md'), 'utf8'), '');
   assert.deepEqual(JSON.parse(readFileSync(join(dir, 'data', 'programs.json'), 'utf8')).programs.length, feed.programs.length);
 }
@@ -128,5 +129,5 @@ async function eventsDay(day) {
   // Overpass often answers only some regions (its mirrors time out): the read finds what the recording had.
   const markets = of('markets')[0];
   if (markets) assert.equal(feed.sources.find((x) => x.id === 'weekly-markets').count, metaOf(markets).count);
-  assert.ok(feed.events.length > 0);
+  assert.equal(feed.events.length > 0, feed.sources.some((s) => s.count > 0));
 }
