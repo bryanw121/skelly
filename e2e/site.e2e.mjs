@@ -1761,7 +1761,8 @@ test('site: Events map: one pin per venue; a pin opens the place sheet (readable
 
 test('site: on the map, a tap on an event\'s topic shows only the events with that topic (it did nothing until Dec 19)', async () => {
   await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&when=all&layout=map', waitFor: '#map .pin' });
-  await page.locator('#map .pin[data-pin="event:30.50500,-97.82000"]').click(); // Matcha Cart
+  // Matcha Cart, from its row: its pin is the northernmost and can land under the map's switch.
+  await page.locator('#mapPanel .place-row[data-pin="event:30.50500,-97.82000"]').click();
   const topic = page.locator('#placeSheet .ev-kick button').first();
   assert.equal(await topic.getAttribute('aria-label'), 'Show events tagged Matcha');
   await topic.click();
