@@ -12,7 +12,12 @@
 import { startPings, track } from './usage.js';
 import { TIME_PRESETS, inWindow, parseWindow, presetOf, toHHMM, windowLabel, windowNote } from './when.js';
 import { createCalSheet, IOS } from './cal-sheet.ts';
-import { createDistance, feltMiles, fmtMiles } from './distance.ts';
+import { createDistance, fmtMiles } from './distance.ts';
+import { fmtT, hhmm, mins } from './times.ts';
+import { NO_PRICE, onDay, signupOf } from './out-links.ts';
+import { ownTitle } from './court-day.ts';
+import { courtId, sportPlaces } from './sport-places.ts';
+import { createCourtTimeline } from './components/CourtTimeline.tsx';
 import { metaLine, listWords } from './meta-line.ts';
 import { SEARCH_TAGS, highlightParts, matchesText, searchTagLabel, sessionText } from './search.js';
 import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups, nextOn, checkedOn } from './events-ui.js';
@@ -47,7 +52,7 @@ const PAGES = await pagesBase(); // '' next to the page, or the GitHub Pages add
 // and the few holiday outdoor rinks are labelled on the session instead.
 const SPORTS = {
   volleyball: {
-    label: 'Volleyball', group: 'Open play &amp; training', courts: true, noun: 'sessions',
+    label: 'Volleyball', group: 'Open play & training', courts: true, noun: 'sessions',
     menu: 'Open play, leagues and tournaments',
     by: 'surface',
     tabs: { indoor: { label: 'Indoor', c: 'var(--indoor)' }, sand: { label: 'Sand', c: 'var(--sand)' }, grass: { label: 'Grass', c: 'var(--grass)' } },
@@ -64,7 +69,7 @@ const SPORTS = {
     empty: 'Try another day or surface. Only source-checked open play is listed; court rentals and general park hours are not scheduled sessions.',
   },
   ice_skating: {
-    label: 'Ice skating', group: 'Public skate', courts: false, noun: 'public skate sessions',
+    label: 'Ice skating', group: 'Public skate', chart: 'Public skate calendar', courts: false, noun: 'public skate sessions',
     menu: 'Public sessions and skate rental',
     by: null, tabs: {}, color: 'var(--rink)',
     footer: 'Rinks close for hockey and events; tap “Source” before you drive out.',
@@ -112,55 +117,9 @@ function levelBands(x) {
 const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const DAY_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-// The chart's hours. Zoomed to the day: from the first hour anything starts to the last hour anything
-// ends (at least 6 hours), so a 9am–9pm day isn't squeezed into 6am–midnight. Set by renderGlance.
-let T0 = 6 * 60, T1 = 24 * 60;
-const MIN_SPAN = 6 * 60;
-function zoomTo(ranges) {
-  const rs = ranges.filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b) && b > a);
-  if (!rs.length) { T0 = 6 * 60; T1 = 24 * 60; return; }
-  let a = Math.floor(Math.min(...rs.map((r) => r[0])) / 60) * 60;
-  let b = Math.min(24 * 60, Math.ceil(Math.max(...rs.map((r) => r[1])) / 60) * 60);
-  if (b - a < MIN_SPAN) { b = Math.min(24 * 60, a + MIN_SPAN); a = Math.max(0, b - MIN_SPAN); }
-  T0 = a; T1 = b;
-}
-
 const $ = (id) => document.getElementById(id);
-const pad = (n) => String(n).padStart(2, '0');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// A venue's booking calendar opened on `iso` (YYYY-MM-DD) when its platform supports it.
-/**
- * The same booking or sign-up page, opened on the chosen day, for the systems whose links carry a date
- * (checked against each site: it shows that day). Anything else comes back unchanged, so it opens
- * wherever the venue's own page starts. OpenCourt, Arketa, CourtReserve and PlayByPoint links don't take one.
- */
-function onDay(url, iso) {
-  if (!url || !iso) return url;
-  let u;
-  try { u = new URL(url); } catch { return url; }
-  // PodPlay: /book/<area> -> /book/<area>/<date> (its own day links keep ?pod=)
-  if (/\.podplay\.app$/.test(u.hostname) && /^\/book\/[^/]+(\/\d{4}-\d{2}-\d{2})?\/?$/.test(u.pathname)) {
-    u.pathname = `${u.pathname.replace(/\/(\d{4}-\d{2}-\d{2})?\/?$/, '').replace(/\/\d{4}-\d{2}-\d{2}$/, '')}/${iso}`;
-    return u.href;
-  }
-  // USTA PlayTennis "Book by date": the date rides in the hash.
-  if (u.hostname === 'playtennis.usta.com' && /\/Booking\/BookByDate$/i.test(u.pathname)) return `${u.origin}${u.pathname}#?date=${iso}&role=guest`;
-  // DaySmart (Dash) calendars: one day is start = end.
-  if (u.hostname === 'apps.daysmartrecreation.com' && /calendar/.test(u.hash || u.pathname)) {
-    const [path, q = ''] = (u.hash || '').split('?');
-    const p = new URLSearchParams(q);
-    p.set('start', iso); p.set('end', iso); p.delete('date');
-    if (u.hash) { u.hash = `${path}?${p}`; return u.href; }
-    for (const [k, v] of p) u.searchParams.set(k, v);
-    return u.href;
-  }
-  return url;
-}
-const calendarOn = (venue, iso) => (venue.calendarDay && iso ? venue.calendarDay.replace('{date}', iso) : onDay(venue.calendar, iso));
 /** A venue's published court price ("$40/hr"), unless it's past its review date. */
-/** A court price for display; a venue whose price we couldn't find says so rather than showing nothing. */
-const NO_PRICE = 'Price not listed';
-const priceHtml = (cost) => (cost ? `<b class="price">${esc(cost)}</b>` : `<span class="noprice" title="We couldn't find a published court price; check with the venue">${NO_PRICE}</span>`);
 const courtPrice = (bl) => (bl?.price && !(bl.reviewBy && NOW.iso > bl.reviewBy) ? bl.price : '');
 
 // The region's time zone (set from data/index.json); everything date- and time-like uses it.
@@ -170,50 +129,6 @@ const dowOf = (iso) => { const [y, m, d] = iso.split('-').map(Number); return ne
 const dateObj = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
 // A date always says its day of the week ("Fri, Nov 20"), unless the caller asks for another shape (a month, a year).
 const fmtDate = (iso, opts = { weekday: 'short', month: 'short', day: 'numeric' }) => dateObj(iso).toLocaleDateString('en-US', opts);
-const mins = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
-const hhmm = (m) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
-function fmtT(t) { if (!t) return 'TBD'; let [h, m] = t.split(':').map(Number); h %= 24; const ap = h >= 12 ? 'pm' : 'am'; return `${h % 12 || 12}${m ? ':' + pad(m) : ''}${ap}`; }
-/**
- * Narrow bars (a 2-hour session on a phone is ~25px) show what fits: the compact range, then just
- * the start ("8p"), then nothing. The full time is always in the tooltip and the session list.
- */
-function fitBarLabels() {
-  for (const b of document.querySelectorAll('#cal .g-bar[data-label]')) {
-    b.textContent = b.dataset.label;
-    if (b.scrollWidth > b.clientWidth + 1) b.textContent = b.dataset.short;
-    if (b.scrollWidth > b.clientWidth + 1) b.textContent = '';
-  }
-}
-// Fade the chart's edge while there are more hours to scroll to (phones), shadow the pinned names once scrolled.
-function edges() {
-  const cal = $('cal');
-  cal.classList.toggle('more-right', cal.scrollLeft + cal.clientWidth < cal.scrollWidth - 2);
-  cal.classList.toggle('more-left', cal.scrollLeft > 2);
-  // A tapped block's session list spans what's visible, not the whole scrollable day (clear of the right fade).
-  cal.style.setProperty('--vis', `${cal.clientWidth - (cal.scrollWidth > cal.clientWidth + 2 ? 34 : 6)}px`);
-}
-$('cal').addEventListener('scroll', edges, { passive: true });
-let fitTimer;
-// Crossing the phone breakpoint changes the hour labels (every hour on phones), so redraw then.
-let wasPhone = matchMedia('(max-width: 699px)').matches;
-addEventListener('resize', () => {
-  clearTimeout(fitTimer);
-  fitTimer = setTimeout(() => {
-    const phone = matchMedia('(max-width: 699px)').matches;
-    if (phone !== wasPhone) { wasPhone = phone; renderGlance(); }
-    fitBarLabels(); edges();
-  }, 100);
-});
-
-/** Compact range for chart bars: "8–10p", "9–11:30p", "10:30a–1:30p" (the full range is in the tooltip). */
-function fmtRange(a, b) {
-  if (!a || !b) return `${fmtT(a)}–${fmtT(b)}`;
-  const part = (t) => { let [h, m] = t.split(':').map(Number); h %= 24; return { t: `${h % 12 || 12}${m ? ':' + pad(m) : ''}`, ap: h >= 12 ? 'p' : 'a' }; };
-  const s = part(a), e = part(b);
-  return `${s.t}${s.ap === e.ap ? '' : s.ap}–${e.t}${e.ap}`;
-}
-const tick = (t) => { const h = +t.slice(0, 2) % 24; return (h % 12 || 12) + (h >= 12 ? 'p' : 'a'); };
-const pct = (m) => +(((Math.min(Math.max(m, T0), T1) - T0) / (T1 - T0)) * 100).toFixed(2);
 const clock = (iso) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: TZ });
 /** "just now", "12 min ago", "3 hr ago", "on Oct 24": how long ago an ISO time was. */
 function ago(iso) {
@@ -409,14 +324,6 @@ const sessionCalItem = (x) => ({ title: x.title, date: x.date || x.on || WEEK[st
 /** An event: its hours when it is a single day (a listed-days pop-up: its next day), otherwise the whole days it runs. */
 const eventCalItem = (ev) => ({ title: ev.title, date: ev.dates?.length ? nextOn(ev, NOW.iso) ?? ev.startDate : ev.startDate, endDate: ev.dates?.length ? undefined : ev.endDate, start: ev.startTime, end: ev.endTime, tz: TZ, location: ev.venue ?? '', url: ev.sourceUrl ?? '',
   details: [!ev.dates?.length && ev.endDate && ev.endDate !== ev.startDate && ev.startTime ? `${fmtT(ev.startTime)}${ev.endTime ? `–${fmtT(ev.endTime)}` : ''} each day` : '', ev.price ?? ''].filter(Boolean).join(' · ') });
-function signupHtml(x) {
-  if (x.f.k === 'expired' || x.f.k === 'canceled') return '';
-  const s = x.signup || {}, url = onDay(s.url, x.date || x.on); // a shared calendar link opens on this session's day
-  if (url && !s.dropIn) return `<a class="signup" href="${esc(url)}" target="_blank" rel="noopener">${esc(s.label || 'Sign up')} ↗</a>`;
-  if (url) return `<span class="dropin">${esc(s.label || 'Drop in')}</span><a class="src" href="${esc(url)}" target="_blank" rel="noopener">Details ↗</a>`;
-  return s.label ? `<span class="dropin">${esc(s.label)}</span>` : '';
-}
-
 function locationHtml(x) {
   const venue = schedule?.venues?.find((v) => v.id === x.venueId);
   if (!venue?.address) return '';
@@ -482,8 +389,6 @@ function detailsHtml(x) {
   return `<details class="more"><summary>Details</summary>${locationHtml(x)}${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}<div class="actions">${links}</div></details>`;
 }
 
-/** How a row sits in the chosen time window, when it sticks out of it ("Runs past 6pm", "Hours not listed"). */
-const fitHtml = (start, end) => { const n = windowNote(start, end, activeWindow()); return n ? `<div class="fit">${esc(n)}</div>` : ''; };
 let earlierOpen = false; // "N ended earlier today" stays open across redraws once opened
 document.addEventListener('toggle', (e) => {
   if (e.target.matches?.('details.earlier')) earlierOpen = e.target.open;
@@ -503,8 +408,6 @@ function sessionView(x, { isToday, ended }) {
   const live = isToday && x.start && x.end && mins(x.start) <= NOW.minutes && NOW.minutes < mins(x.end) && x.f.k !== 'canceled';
   const mi = milesTo(x.venueId);
   const off = x.f.k === 'expired' || x.f.k === 'canceled';
-  const s = x.signup || {}, url = onDay(s.url, x.date || x.on); // a shared calendar link opens on this session's day
-  const signup = off ? { kind: 'none' } : url && !s.dropIn ? { kind: 'link', url, label: s.label || 'Sign up' } : url ? { kind: 'dropin', label: s.label || 'Drop in', url } : s.label ? { kind: 'dropin', label: s.label } : { kind: 'none' };
   const from = `from ${sourceName(x.fieldSources?.spotsLeft ?? x.sourceId)} at the last check`;
   const capacity = x.full ? { cls: 'cap full', text: `· Full${x.waitlist ? ` · ${x.waitlist} on waitlist` : ''}`, title: from }
     : Number.isFinite(x.spotsLeft) && x.capacity ? { cls: 'cap', text: `· ${x.spotsLeft} of ${x.capacity} spots left`, title: from }
@@ -527,7 +430,7 @@ function sessionView(x, { isToday, ended }) {
     capacity,
     recheck: x.f.k === 'recheck' ? { last: x.verifiedAt === NOW.iso ? 'earlier today' : fmtDate(x.verifiedAt), source: x.source || null } : null,
     moved, fit: windowNote(x.start, x.end, activeWindow()) || '',
-    signup, calKey, calTitle: x.title,
+    signup: signupOf(x), calKey, calTitle: x.title,
     saveKey: calKey ? `${x.id}|${x.date || x.on || WEEK[state.di]}` : null, saved: !!calKey && !!home?.isSessionSaved(calKey),
     detailsHtml: details.slice('<details class="more"><summary>Details</summary>'.length, -'</details>'.length), city: x.city ?? '', miles: mi != null ? fmtMiles(mi) : '', mi, price: x.price ?? '', live, place: placeOf(x.venueId),
   };
@@ -608,8 +511,6 @@ function renderCalendarModes() {
 
 /** Free public courts for this sport and court type (Court booking lists them; the map pins those with coordinates). */
 const publicCourts = () => (schedule?.publicCourts?.courts || []).filter((c) => (c.sport || 'volleyball') === state.sport && (state.tab === 'all' ? true : c.surface === state.tab));
-/** A public court's id on the map: `court:` + its park, in plain letters. */
-const courtId = (c) => `court:${c.park.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 const courtById = (id) => (schedule?.publicCourts?.courts || []).find((c) => courtId(c) === id);
 
 function renderPublicCourts() {
@@ -623,27 +524,6 @@ function renderPublicCourts() {
     what: `${c.courts} ${c.surface}${c.lights ? ' · 💡' : ''}` })));
 }
 
-function freeWindows(blocks, open, close) {
-  const out = []; let cur = open;
-  for (const [a, b] of [...blocks].sort((x, y) => x[0] - y[0])) { if (a > cur) out.push([cur, Math.min(a, close)]); cur = Math.max(cur, b); if (cur >= close) break; }
-  if (cur < close) out.push([cur, close]);
-  return out.filter(([a, b]) => b > a);
-}
-function union(lists) {
-  const all = lists.flat().sort((x, y) => x[0] - y[0]), out = [];
-  for (const [a, b] of all) { const l = out[out.length - 1]; if (l && a <= l[1]) l[1] = Math.max(l[1], b); else out.push([a, b]); }
-  return out;
-}
-function axisRow() {
-  // Phones scroll a zoomed-in day (64px an hour), so every hour gets its label there.
-  const span = (T1 - T0) / 60, phone = matchMedia('(max-width: 699px)').matches, step = phone || span <= 7 ? 1 : span <= 12 ? 2 : 3;
-  const ticks = [];
-  for (let m = T0; m <= T1; m += 60) if (((m / 60) % step === 0) || m === T0 || m === T1) ticks.push(hhmm(m));
-  if (ticks.length > 2 && mins(ticks[1]) - T0 < step * 60 / 2) ticks.splice(1, 1); // keep the first two apart
-  if (ticks.length > 2 && T1 - mins(ticks.at(-2)) < step * 60 / 2) ticks.splice(-2, 1);
-  return `<div class="g-row g-axis" aria-hidden="true"><span class="g-lab">Time</span><div class="g-track">${ticks.map((t, i) => `<span class="${i === 0 ? 'first' : i === ticks.length - 1 ? 'last' : ''}" style="left:${pct(mins(t))}%">${tick(t)}</span>`).join('')}</div></div>`;
-}
-
 // ---------- distance (the viewer's 📍, only after they tap it) ----------
 // Kept on this device only, rounded to ~100 m, forgotten after a day. Never sent anywhere: distances
 // are worked out here in the browser from the venues' coordinates (config/regions/<id>/venues.json).
@@ -654,207 +534,22 @@ const { milesTo, milesToCoords, placeMiles } = createDistance({
   venue: (id) => (schedule?.venues || []).find((x) => x.id === id) ?? (id.startsWith('court:') ? courtById(id) : null),
 });
 
-/**
- * Session rows for the glance chart: one row per place (venue + rink), every session there as a
- * bar on it. Sessions at the same place that overlap (two courts at once) get extra lanes under
- * the first, so bars never cover each other.
- */
-/** A session's title without a leading repeat of its venue's name ("Gus Garcia Recreation Center · Pickleball open play" → "Pickleball open play"). */
-const ownTitle = (x) => (!x.venue ? x.title : x.title.replace(new RegExp(`^${x.venue.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[·:–—-]?\\s*`, 'i'), '').trim());
-/** The sessions behind a tapped chart block: time, title, level, price, and each one's sign-up. */
-const popHtml = (items, id) => `<div class="g-pop" id="${id}">${items.map((x) => `<div class="pop-item"><span class="pop-t">${fmtT(x.start)}–${fmtT(x.end)}</span><span class="pop-w">${esc(ownTitle(x) || x.title)}${x.level && !(ownTitle(x) || x.title).includes(x.level) ? ` · ${esc(x.level)}` : ''}${x.price ? `<small>${esc(x.price)}</small>` : ''}</span><span class="pop-a">${signupHtml(x)}</span></div>`).join('')}</div>`;
-let openBlock = null; // the chart block whose sessions are listed (tap again to close); reset with the day
-
-function glanceRows(sess, nowLine) {
-  const groups = new Map();
-  for (const x of sess) {
-    const key = `${x.venueId || x.venue}|${x.rink || ''}`;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(x);
-  }
-  // Nearest first once the viewer has shared their location; places without coordinates follow, and
-  // without a location the order stays by first session of the day (the sort is stable).
-  const places = [...groups.values()].map((list) => ({ list, mi: milesTo(list[0].venueId) }));
-  if (here) places.sort((a, b) => (a.mi == null) - (b.mi == null) || (a.mi != null && feltMiles(a.list, a.mi) - feltMiles(b.list, b.mi)));
-  let html = '';
-  for (const { list, mi } of places) {
-    const first = list[0];
-    const what = first.rink || (list.length === 1 ? ownTitle(first) || '1 session' : `${list.length} sessions`);
-    const sub = mi == null ? what : `${what} · ${fmtMiles(mi)}`;
-    // One row per venue. Sessions that overlap (Austin Pickle Ranch's five levels at 9am) become one
-    // block with a count; tapping a block lists its sessions under the row, each with its sign-up.
-    const blocks = [];
-    for (const x of list) { // already sorted by start
-      const b = blocks.at(-1), s = mins(x.start), e = mins(x.end) || 1440;
-      if (b && s < b.e) { b.items.push(x); b.e = Math.max(b.e, e); } else blocks.push({ s, e, items: [x] });
-    }
-    const rowKey = `${first.venueId || first.venue}|${first.rink || ''}`;
-    let pop = '';
-    const bars = blocks.map((b) => {
-      const key = `${rowKey}|${b.s}`, n = b.items.length, open = openBlock === key;
-      const l = pct(b.s), w = +(pct(b.e) - l).toFixed(2);
-      const range = fmtRange(hhmm(b.s), hhmm(b.e));
-      const label = n > 1 ? `${range} ×${n}` : range;
-      const short = n > 1 ? `×${n}` : fmtRange(hhmm(b.s), hhmm(b.s)).split('–')[1];
-      const tip = n > 1 ? `${first.venue}: ${n} sessions, ${fmtT(hhmm(b.s))} to ${fmtT(hhmm(b.e))}` : `${first.venue}: ${b.items[0].title}, ${fmtT(b.items[0].start)} to ${fmtT(b.items[0].end)}`;
-      const id = `pop-${blocks.indexOf(b)}-${rowKey.replace(/[^a-z0-9]/gi, '')}`;
-      if (open) pop = popHtml(b.items, id);
-      return `<button type="button" class="g-bar" data-block="${esc(key)}" aria-expanded="${open}" aria-controls="${id}" title="${esc(tip)}" aria-label="${esc(tip)}" data-label="${esc(label)}" data-short="${esc(short)}" style="--c:${tabOf(b.items[0]).c};left:${l}%;width:${w}%">${esc(label)}</button>`;
-    }).join('');
-    html += `<div class="g-row"><span class="g-lab" title="${esc(first.venue)}">${esc(first.venue)}<small>${esc(sub)}</small></span><div class="g-track">${bars}${nowLine}</div></div>${pop}`;
-  }
-  return html;
-}
-
-/**
- * A live court venue's day in a sentence: when at least one court is free (30 minutes or more; today,
- * from now on) and how many are free right now. null without live court data for that venue.
- */
-function courtFree(venueId, iso) {
-  const f = regionCourts().flatMap((v) => v.facilities.map((x) => ({ ...x, venue: v }))).find((x) => x.venueId === venueId);
-  if (!f) return null;
-  const h = f.venue.hours?.[new Date(`${iso}T12:00:00Z`).getUTCDay()];
-  if (!h) return { closed: true, windows: [], n: f.courts.length, nowFree: 0 };
-  const today = iso === WEEK[0], from = Math.max(mins(h[0]), today ? NOW.minutes : 0), close = mins(h[1]) || 1440;
-  const busy = f.courts.map((c) => (c.days[iso] || []).map(([a, b]) => [mins(a), mins(b) || 1440]));
-  const freeAt = (a, b) => busy.filter((bl) => !bl.some(([s, e]) => s < b && e > a)).length;
-  const edges = [...new Set([from, close, ...busy.flat(2)].filter((m) => m >= from && m <= close))].sort((a, b) => a - b);
-  const windows = [];
-  for (let i = 0; i < edges.length - 1; i++) {
-    const [a, b] = [edges[i], edges[i + 1]];
-    if (!freeAt(a, b)) continue;
-    const last = windows.at(-1);
-    if (last && last[1] === a) last[1] = b; else windows.push([a, b]);
-  }
-  const open = today && NOW.minutes >= mins(h[0]) && NOW.minutes < close;
-  return { closed: false, windows: windows.filter(([a, b]) => b - a >= 30), n: f.courts.length, nowFree: open ? freeAt(NOW.minutes, NOW.minutes + 1) : 0 };
-}
-
-let openFacs = new Set(); // court venues whose per-court lanes are shown (the "4 courts ▾" toggle)
-
-/**
- * One court venue in Court booking: a header (name, what's free, Book) and a single row whose
- * shading says how many courts are free each half hour. A public session on its courts (open play,
- * a meet) is one blue block that links to sign up, however many courts it takes. "N courts ▾"
- * opens a lane per court for anyone who wants the detail.
- */
-function venueCourts(f, iso, dow, nowLine) {
-  const book = `<a class="signup v-book" href="${esc(calendarOn(f.venue, iso))}" target="_blank" rel="noopener" aria-label="Book a court at ${esc(f.name)}">Book ↗</a>`;
-  const h = f.venue.hours?.[dow];
-  if (!h) return `<div class="g-venue"><span class="v-name">${esc(f.name)}<small>${esc(f.city)} · closed today</small></span>${book}</div>`;
-  const open = mins(h[0]), close = mins(h[1]) || 1440, n = f.courts.length;
-  const span = (a, b) => `left:${pct(a)}%;width:${(pct(b) - pct(a)).toFixed(2)}%`;
-  const closedBlocks = [[T0, open], [close, T1]].filter(([a, b]) => b > a).map(([a, b]) => `<div class="g-closed" style="${span(a, b)}" title="Closed"></div>`).join('');
-  const meets = sessionsOn(iso, { ignoreTab: true, ignoreWindow: true }).filter((x) => (x.facility === f.id || (f.venueId && x.venueId === f.venueId)) && x.start && x.end && !hidden(x.f));
-  const meetFor = (s, e) => meets.find((x) => Math.abs(mins(x.start) - s) <= 15 && Math.abs(mins(x.end) - e) <= 15);
-  const busy = f.courts.map((c) => (c.days[iso] || []).map(([s, e]) => [mins(s), mins(e) || 1440]));
-
-  // Free courts per stretch of the day, between every booking edge.
-  const edges = [...new Set([open, close, ...busy.flat(2)].filter((m) => m >= open && m <= close))].sort((a, b) => a - b);
-  const segs = [];
-  for (let i = 0; i < edges.length - 1; i++) {
-    const [a, b] = [edges[i], edges[i + 1]];
-    const free = busy.filter((bl) => !bl.some(([s, e]) => s < b && e > a)).length;
-    const last = segs.at(-1);
-    if (last && last.free === free && last.b === a) last.b = b; else segs.push({ a, b, free });
-  }
-  const shade = (free) => (free === n ? 'all' : free ? 'some' : 'none');
-  const word = (free) => (free === n ? (n > 1 ? `all ${n} courts free` : 'free') : free ? `${free} of ${n} courts free` : 'all booked');
-  // Shading only: three levels read at a glance; exact counts are in the title and the court lanes.
-  const strip = segs.map(({ a, b, free }) => `<div class="g-seg ${shade(free)}" style="${span(a, b)}" title="${fmtT(hhmm(a))}–${fmtT(hhmm(b))}: ${word(free)}"></div>`).join('');
-  // A public session on these courts: one block, wherever it sits.
-  const used = meets.map((m) => ({ m, s: mins(m.start), e: mins(m.end) || 1440 })).filter(({ s, e }) => busy.some((bl) => bl.some(([a, b]) => meetFor(a, b) && Math.abs(a - s) <= 15 && Math.abs(b - e) <= 15)));
-  // Public sessions on these courts, overlapping ones merged: tap a block to list them with sign-ups.
-  const clusters = [];
-  for (const u of [...used].sort((a, b) => a.s - b.s)) {
-    const c = clusters.at(-1);
-    if (c && u.s < c.e) { c.items.push(u.m); c.e = Math.max(c.e, u.e); } else clusters.push({ s: u.s, e: u.e, items: [u.m] });
-  }
-  let pop = '';
-  const meetBlocks = clusters.map((c, i) => {
-    const key = `court|${f.id}|${c.s}`, open = openBlock === key, k = c.items.length, id = `pop-court-${i}-${f.id.replace(/[^a-z0-9]/gi, '')}`;
-    const label = k > 1 ? `${k} sessions` : /open play/i.test(c.items[0].title) ? 'Open play' : 'Session';
-    const tip = k > 1 ? `${k} sessions, ${fmtT(hhmm(c.s))} to ${fmtT(hhmm(c.e))}` : `${c.items[0].title}, ${fmtT(c.items[0].start)} to ${fmtT(c.items[0].end)}`;
-    if (open) pop = popHtml(c.items, id);
-    return `<button type="button" class="g-bar g-meet" data-block="${esc(key)}" aria-expanded="${open}" aria-controls="${id}" title="${esc(tip)}" aria-label="${esc(f.name)}: ${esc(tip)}" data-label="${esc(label)}" data-short="${k > 1 ? `×${k}` : 'Join'}" style="--c:var(--accent);${span(c.s, c.e)}">${esc(label)}</button>`;
-  }).join('');
-
-  const anyFree = segs.filter((x) => x.free).reduce((out, x) => { const l = out.at(-1); if (l && l[1] === x.a) l[1] = x.b; else out.push([x.a, x.b]); return out; }, []).filter(([a, b]) => b - a >= 30);
-  const freeText = anyFree.length ? `free <b>${anyFree.map(([a, b]) => `${fmtT(hhmm(a))}–${fmtT(hhmm(b))}`).join(', ')}</b>` : '<b class="full">fully booked</b>';
-  const stale = f.venue.stale ? ' · <b class="full">showing last good data</b>' : '';
-  const mi = milesTo(f.venueId);
-  const cost = courtPrice(schedule?.venues?.find((v) => v.id === f.venueId)?.bookingLink);
-  const where = `${esc(f.city)}${mi != null ? ` · ${fmtMiles(mi)}` : ''} · ${priceHtml(cost)}`;
-  const expanded = openFacs.has(f.id), laneId = `lanes-${f.id}`;
-  const freeAria = segs.map(({ a, b, free }) => `${fmtT(hhmm(a))} to ${fmtT(hhmm(b))} ${word(free)}`).join('; ');
-
-  let html = `<div class="g-venue"><span class="v-name">${esc(f.name)}<small>${where} · ${freeText}${stale}</small></span>${book}</div>`;
-  html += `<div class="g-row"><button type="button" class="g-lab g-toggle" data-fac="${esc(f.id)}" aria-expanded="${expanded}" aria-controls="${laneId}">${n} court${n === 1 ? '' : 's'} <span aria-hidden="true">${expanded ? '▴' : '▾'}</span></button>`
-    + `<div class="g-track avail"><div class="g-avail" role="img" aria-label="${esc(f.name)}: ${esc(freeAria)}">${closedBlocks}${strip}</div>${meetBlocks}${nowLine}</div></div>${pop}`;
-  if (!expanded) return html;
-  const lanes = f.courts.map((c, i) => {
-    const bl = busy[i].map(([s, e]) => {
-      const m = meetFor(s, e);
-      return m ? `<a class="g-book open" href="${esc(m.signup.url)}" target="_blank" rel="noopener" style="${span(s, e)}" title="${esc(m.title)}: ${fmtT(m.start)}–${fmtT(m.end)}, sign up"></a>`
-        : `<div class="g-book" style="${span(s, e)}" title="Booked ${fmtT(hhmm(s))}–${fmtT(hhmm(e))}"></div>`;
-    }).join('');
-    const free = freeWindows(busy[i], open, close);
-    const aria = `${busy[i].length ? 'booked ' + busy[i].map(([s, e]) => `${fmtT(hhmm(s))} to ${fmtT(hhmm(e))}`).join(', ') : 'no bookings'}; ${free.length ? 'open to rent ' + free.map(([a, b]) => `${fmtT(hhmm(a))} to ${fmtT(hhmm(b))}`).join(', ') : 'no open time'}`;
-    return `<div class="g-row court"><span class="g-lab">${esc(c.name.replace(/^(HP|CO) /, '').replace('Court #', 'Court '))}</span><div class="g-track lane" role="img" aria-label="${esc(c.name)}: ${aria}">${closedBlocks}${bl}${nowLine}</div></div>`;
-  }).join('');
-  return html + `<div class="g-lanes" id="${laneId}">${lanes}</div>`;
-}
-
+// ---------- the Sports chart (web/components/CourtTimeline.tsx) ----------
+/** This region's court venues with a live calendar, each with the calendar it came from. */
+const facilities = () => regionCourts().flatMap((v) => v.facilities.map((f) => ({ ...f, venue: v })));
+const timeline = createCourtTimeline({ card: $('glance'), cal: $('cal'), title: $('calTitle'), key: document.querySelector('#glance .key'), note: $('calNote'), errors: $('calErrors') });
 function renderGlance() {
-  const iso = WEEK[state.di], isToday = state.di === 0, dow = dowOf(iso);
-  if (!($('cal').dataset.key ?? '').startsWith(`${state.sport}|${state.view}|${iso}|${state.tab}|`)) openBlock = null;
-  $('calTitle').textContent = `${state.view === 'booking' ? 'Court bookings' : state.sport === 'ice_skating' ? 'Public skate calendar' : 'Open-play calendar'} · ${isToday ? 'today' : fmtDate(iso, { weekday: 'short', month: 'short', day: 'numeric' })}`;
-  const sess = sessionsOn(iso).filter((x) => !hidden(x.f) && x.start && x.end).sort((a, b) => a.start.localeCompare(b.start));
-  // Court calendars (Skedda, OpenCourt) for this sport and region. Level chips don't apply to courts.
-  const facs = state.view !== 'booking' || !liveCourts() ? [] : regionCourts().flatMap((v) => v.facilities.map((f) => ({ ...f, venue: v })))
-    .filter((f) => state.tab === 'all' || SPORTS[state.sport].filter || f.surface === state.tab);
-  zoomTo(state.view === 'booking'
-    ? facs.map((f) => f.venue.hours?.[dow]).filter(Boolean).map(([o, c]) => [mins(o), mins(c) || 1440])
-    : sess.map((x) => [mins(x.start), mins(x.end) || 1440]));
-  $('cal').style.setProperty('--hours', (T1 - T0) / 60);
-  const nowLine = isToday && NOW.minutes >= T0 && NOW.minutes <= T1 ? `<div class="g-now" style="left:${pct(NOW.minutes)}%"></div>` : '';
-  let html = axisRow();
-
-  if (sess.length && state.view !== 'booking') {
-    html += `<div class="g-group">${SPORTS[state.sport].group}<small>tap a block to see its sessions</small></div>`;
-    html += glanceRows(sess, nowLine);
-  }
-
-  html += facs.map((f) => venueCourts(f, iso, dow, nowLine)).join('');
-
-  const volleyball = state.view === 'booking' && liveCourts(); // booking with live court calendars
-  if (volleyball && !courts && !courtsError) html += `<p class="loading">Loading court calendars…</p>`;
-  if (state.view === 'booking' && !facs.length && !volleyball) html += '<div class="g-group">Use the venue booking calendars below<small>Live court availability is not connected for this sport.</small></div>';
-  else if (!(state.view === 'openplay' && sess.length) && !facs.length && (courts || !volleyball)) html += `<div class="g-group">Nothing timed on this day<small>${volleyball ? 'See free courts below' : 'Try another day'}</small></div>`;
-  html += axisRow();
-  // Booking for a sport without live court calendars: nothing to chart; the venue list below is the page.
-  $('glance').hidden = state.section === 'events' || (state.view === 'booking' && !liveCourts());
-  // Court data arriving after the first render counts as a new view, so it too starts at now.
-  const cal = $('cal'), key = `${state.sport}|${state.view}|${iso}|${state.tab}|${facs.length}`, keep = cal.dataset.key === key ? cal.scrollLeft : null;
-  cal.innerHTML = html;
-  cal.dataset.key = key;
-  fitBarLabels();
-  // On a phone the hours keep a readable width and the chart scrolls sideways (names stay put).
-  // A new day starts at now (today) or at its first session; a re-render keeps where you scrolled.
-  if (keep != null) cal.scrollLeft = keep;
-  else {
-    const track = cal.querySelector('.g-track');
-    // Start on a whole hour so the axis labels line up; a chart that barely overflows stays at its start.
-    const at = Math.floor((isToday && NOW.minutes > T0 && NOW.minutes < T1 ? NOW.minutes - 30 : sess[0] ? mins(sess[0].start) : T0) / 60) * 60;
-    const x = track ? ((at - T0) / (T1 - T0)) * track.offsetWidth : 0;
-    cal.scrollLeft = cal.scrollWidth - cal.clientWidth > 60 ? Math.max(0, x) : 0;
-  }
-  edges();
-
-  document.querySelector('#glance .key').hidden = !volleyball;
-  $('calNote').hidden = !volleyball;
-  const errs = !volleyball ? [] : [...(courts?.errors || []).filter((e) => (e.sport || 'volleyball') === state.sport), ...(courtsError ? [{ message: courtsError }] : [])];
-  drawCalErrors($('calErrors'), errs.length ? errs.map((e) => ({ venue: e.venue, calendar: e.calendar || null })) : null);
+  const iso = WEEK[state.di], isToday = state.di === 0, booking = state.view === 'booking', live = booking && liveCourts(), sp = SPORTS[state.sport];
+  const timed = (opts) => sessionsOn(iso, opts).filter((x) => !hidden(x.f) && x.start && x.end).sort((a, b) => a.start.localeCompare(b.start));
+  timeline.render({
+    hidden: state.section === 'events' || (booking && !live), booking, live, iso, now: isToday ? NOW.minutes : null, dayKey: [state.sport, state.view, iso, state.tab].join('|'),
+    title: `${booking ? 'Court bookings' : sp.chart ?? 'Open-play calendar'} · ${isToday ? 'today' : fmtDate(iso)}`, group: sp.group,
+    sessions: timed(), meets: live ? timed({ ignoreTab: true, ignoreWindow: true }) : [],
+    facilities: live ? facilities().filter((f) => state.tab === 'all' || sp.filter || f.surface === state.tab) : [], // level chips don't apply to courts
+    courtsState: courts ? 'ready' : courtsError ? 'failed' : 'loading',
+    errors: [...(courts?.errors || []).filter((e) => (e.sport || 'volleyball') === state.sport).map((e) => ({ venue: e.venue, calendar: e.calendar || null })), ...(courtsError ? [{ venue: '', calendar: null }] : [])],
+    color: (x) => tabOf(x).c, price: (id) => courtPrice(schedule?.venues?.find((v) => v.id === id)?.bookingLink), milesTo,
+  });
 }
 
 /** "6 sources" next to the city: opens the sources page for this city and sport. */
@@ -1132,62 +827,11 @@ function cityCount(r) {
   const n = occ.occurrences.filter((o) => o.sport === state.sport && !o.canceled && day.format(new Date(o.starts_at)) === iso).length;
   return { n, label: `${n} open play${n === 1 ? '' : 's'} ${state.di === 0 ? 'today' : fmtDate(iso, { weekday: 'short' })}` };
 }
-/**
- * A place's name for a map pin: the venue's own `short` name if it has one, else its name without a
- * leading "Austin", with "(Georgetown)" as plain words and "Recreation Center" as "Rec Center".
- */
-const pinName = (v) => v.short || v.name.replace(/^Austin (?=\S+\s*\S)/, '').replace(/\s*\(([^)]+)\)/, ' $1').replace(/Recreation Center/, 'Rec Center').trim();
-/** A free court's pin name: the park without "Neighborhood", "District" or "Metro" ("Bailey Park"). */
-const courtPinName = (park) => park.replace(/\s+(Neighborhood|District|Metro(politan)?)\b/, '').replace(/\s+–\s+/, ' · ');
-/** Places on the map for this sport, day and view: { id, name, city, lat, lng, sessions, booking, label, note }. */
+/** Places on the map for this sport, day and view (web/sport-places.ts). */
 function mapPlaces(iso) {
-  const venues = new Map((schedule?.venues || []).filter((v) => Number.isFinite(v.lat) && Number.isFinite(v.lng)).map((v) => [v.id, v]));
-  const out = new Map();
-  const at = (v) => out.get(v.id) ?? out.set(v.id, { id: v.id, name: v.name, short: pinName(v), city: v.city, lat: v.lat, lng: v.lng, sessions: [], booking: null }).get(v.id);
-  if (state.view === 'booking') {
-    const live = new Set(regionCourts().flatMap((c) => c.facilities.map((f) => f.venueId)).filter(Boolean));
-    for (const v of venues.values()) if (v.bookingLink?.sport === state.sport || live.has(v.id)) at(v).booking = v.bookingLink ?? null;
-    // Sessions held on bookable courts still show in the place's day.
-    for (const x of sessionsOn(iso, { ignoreTab: true })) if (out.has(x.venueId) && !hidden(x.f)) out.get(x.venueId).sessions.push(x);
-    // Free public courts (first come, no booking) with coordinates get their own pins.
-    for (const c of publicCourts().filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lng))) {
-      out.set(courtId(c), { id: courtId(c), name: c.park, short: courtPinName(c.park), city: 'Free public court', lat: c.lat, lng: c.lng, sessions: [], booking: null, court: c });
-    }
-  } else {
-    for (const x of sessionsOn(iso).filter((y) => !hidden(y.f))) { const v = venues.get(x.venueId); if (v) at(v).sessions.push(x); }
-    for (const p of out.values()) p.booking = venues.get(p.id)?.bookingLink?.sport === state.sport ? venues.get(p.id).bookingLink : null;
-  }
-  // Today, a pin names the next session (ended ones stay in the place's day, dimmed, as in the list).
-  const over = (x) => iso === WEEK[0] && x.end && mins(x.end) <= NOW.minutes;
-  for (const p of out.values()) {
-    p.sessions.sort((a, b) => (a.start || '99').localeCompare(b.start || '99'));
-    const left = p.sessions.filter((x) => !over(x));
-    p.done = state.view === 'openplay' && p.sessions.length > 0 && !left.length;
-    const first = left.find((x) => x.start), more = left.length - 1;
-    const short = (m) => fmtT(hhmm(m)).replace(/m$/, '');
-    if (p.court) {
-      // A free court: how many, what surface, lit or not; closed ones stay on the map, dimmed.
-      const c = p.court, closed = c.closedUntil && NOW.iso < c.closedUntil;
-      const what = `${c.courts} ${c.surface} court${c.courts === 1 ? '' : 's'}${c.lights ? ', lit' : ''}`;
-      p.detail = closed ? 'closed' : `free · ${c.courts} ${c.surface}`;
-      p.status = closed ? `Closed until ${fmtDate(c.closedUntil, { month: 'short', year: 'numeric' })}` : `Free, first come · ${what}${c.fee ? ` · ${c.fee}` : ''}`;
-      p.full = !!closed;
-    } else if (state.view === 'booking') {
-      // What a player needs to choose a court: is one free (and when), else what it costs.
-      const c = courtFree(p.id, iso), cost = courtPrice(p.booking);
-      p.live = !!c;
-      p.detail = !c ? (cost || 'see times') : c.closed ? 'closed' : c.nowFree ? `${c.nowFree} free now` : c.windows.length ? `free ${short(c.windows[0][0])}` : 'full';
-      p.status = !c ? `${cost || NO_PRICE} · open times on the venue's site` : c.closed ? 'Closed this day' : c.windows.length
-        ? `Courts free ${c.windows.map(([a, b]) => `${iso === WEEK[0] && a <= NOW.minutes ? 'now' : fmtT(hhmm(a))}–${fmtT(hhmm(b))}`).join(', ')} · ${cost || NO_PRICE}` : `All courts booked${iso === WEEK[0] ? ' for the rest of today' : ''}`;
-      p.full = !!c && (c.closed || !c.windows.length);
-    } else {
-      p.detail = p.done ? 'ended' : first ? `${short(mins(first.start))}${more > 0 ? ` +${more}` : ''}` : `${left.length} session${left.length === 1 ? '' : 's'}`;
-      p.status = p.done ? "Today's sessions have ended" : `${left.length} session${left.length === 1 ? '' : 's'}${left.length < p.sessions.length ? ' still to come' : ''}${first ? ` · next ${fmtT(first.start)}` : ''}`;
-    }
-    p.label = p.detail;
-    p.aria = `${p.name}: ${p.status}`;
-  }
-  return [...out.values()];
+  const booking = state.view === 'booking';
+  return sportPlaces({ iso, today: WEEK[0], now: NOW.minutes, booking, sport: state.sport, cityName: region?.name?.split(',')[0] ?? '', venues: schedule?.venues || [],
+    sessions: sessionsOn(iso, { ignoreTab: booking }).filter((x) => !hidden(x.f)), facilities: facilities(), publicCourts: publicCourts(), price: courtPrice, monthYear: (d) => fmtDate(d, { month: 'short', year: 'numeric' }) });
 }
 
 /** The events map's place list, or (with `pickId`) that place's events for the place sheet. */
@@ -1248,10 +892,8 @@ function mapPanel(places, iso, pickId) {
     const off = ended(x) || x.f?.k === 'canceled';
     const key = `s:${x.id}:${x.date || x.on || WEEK[state.di]}`;
     if (!off) cal.register(key, sessionCalItem(x));
-    const sg = x.signup || {}, url = onDay(sg.url, x.date || x.on);
-    const signup = x.f?.k === 'expired' || x.f?.k === 'canceled' ? { kind: 'none' } : url && !sg.dropIn ? { kind: 'link', url, label: sg.label || 'Sign up' } : url ? { kind: 'dropin', label: sg.label || 'Drop in', url } : sg.label ? { kind: 'dropin', label: sg.label } : { kind: 'none' };
     return { key: `${x.id}|${x.date || x.on || ''}`, past: !!ended(x), time: x.start ? `${fmtT(x.start)}${x.end ? `–${fmtT(x.end)}` : ''}` : 'Any time',
-      what: `${own}${x.level && !own.includes(x.level) ? ` · ${x.level}` : ''}`, price: x.price || '', signup, calKey: off ? null : key, calTitle: x.title };
+      what: `${own}${x.level && !own.includes(x.level) ? ` · ${x.level}` : ''}`, price: x.price || '', signup: signupOf(x), calKey: off ? null : key, calTitle: x.title };
   });
   return { kind: 'venue', status: state.view === 'booking' ? p.status : null, name: p.name, sub: `${p.city}${mi != null ? ` · ${fmtMiles(mi)}` : ''}`,
     price: state.view === 'booking' ? { text: cost || null, none: NO_PRICE } : null,
@@ -1347,21 +989,6 @@ document.addEventListener('click', async (e) => {
     }
     return;
   }
-  const fac = e.target.closest('[data-fac]');
-  if (fac) {
-    const id = fac.dataset.fac;
-    if (!openFacs.delete(id)) openFacs.add(id);
-    renderGlance();
-    document.querySelector(`[data-fac="${CSS.escape(id)}"]`)?.focus();
-    return;
-  }
-  const blk = e.target.closest('[data-block]');
-  if (blk) {
-    openBlock = openBlock === blk.dataset.block ? null : blk.dataset.block;
-    renderGlance();
-    document.querySelector(`[data-block="${CSS.escape(blk.dataset.block)}"]`)?.focus();
-    return;
-  }
   const copy = e.target.closest('[data-address]');
   if (copy) {
     const status = copy.parentElement.querySelector('.copy-status');
@@ -1439,12 +1066,12 @@ async function getJson(url) { const r = await fetch(url, { cache: 'no-cache' });
 const regionData = () => (index && region ? `${DATA}regions/${region.id}/` : DATA); // where this region's files are; data/ itself without an index
 
 /** Switch to a region: its time zone, its schedule, a sport it has. */
-async function chooseRegion(id, { keepDay = false } = {}) {
+async function chooseRegion(id, { keepDay = false, day = null } = {}) {
   region = index?.regions?.find((r) => r.id === id) ?? index?.regions?.[0] ?? null;
   state.region = region?.id ?? null; eventsData.load(state.region);
   TZ = region?.timezone ?? TZ;
   setClock();
-  if (!keepDay) state.di = state.to = 0;
+  if (day) setSportDays(state, day, WEEK); else if (!keepDay) state.di = state.to = 0; // a link's day, read in this city's own week
   if (!schedule) await sportsDataWait(state.section); // Events first: Sports' data waits until Events has drawn (#258)
   try {
     schedule = await getJson(`${regionData()}schedule.json`);
@@ -1467,7 +1094,7 @@ const eventsData = createEventsData({ base: DATA, getJson, loaded: (d, e) => { e
 try { index = await getJson(`${DATA}index.json`); } catch { index = null; }
 try { maps = await getJson(`${MAPS}maps.json`); } catch { maps = { maps: [] }; } // failed: no maps (null means still loading, line 360)
 const knewRegion = !!state.region; // a saved or linked city
-if (index?.regions?.length) await chooseRegion(state.region);
+if (index?.regions?.length) await chooseRegion(state.region, { day: params.get('day') });
 else {
   try { schedule = await getJson(`${DATA}schedule.json`); save(); render(); }
   catch (e) { drawSessionsList($('list'), { status: 'error', message: e.message }); unfold(); }

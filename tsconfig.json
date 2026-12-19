@@ -10,6 +10,7 @@
     "jsxImportSource": "preact",
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true, // so node --test can import modules that import each other
     "allowJs": true,
     "checkJs": false,
     "skipLibCheck": true,
