@@ -266,6 +266,8 @@
     },
     {
       "id": "volleyball-austin",
+      "quietUntil": "2027-01-04",
+      "_quiet": "Volleyball Austin skips the holidays: no open play between Dec 13 and Jan 3, 2027 (checked Dec 19, 2026).",
       "name": "Volleyball Austin open plays",
       "adapter": "leagueapps",
       "cadence": "6h",
@@ -283,6 +285,8 @@
     },
     {
       "id": "austin-meetup",
+      "quietUntil": "2027-01-31",
+      "_quiet": "The Meetup group has nothing coming up: its last game, Dec 9, was cancelled (checked Dec 19, 2026).",
       "name": "Meetup · Austin volleyball groups",
       "adapter": "ical",
       "cadence": "6h",
@@ -489,6 +493,7 @@
     },
     {
       "id": "georgetown-pickleball",
+      "paused": "Georgetown's parks site has a broken certificate (issued for another address), so no browser or reader can open it; failing since November (checked Dec 19, 2026). Unpause when https://parks.georgetown.org opens again.",
       "name": "Georgetown Parks pickleball",
       "adapter": "official-schedule",
       "sport": "pickleball",

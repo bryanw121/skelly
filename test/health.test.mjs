@@ -128,7 +128,7 @@ test('a failed run keeps the baseline and what was already reported', () => {
     { results: [ok('vw', 2, { contentHash: 'h1' })] }, { results: [{ id: 'vw', ok: false }] }, { results: [ok('vw', 2, { contentHash: 'h1' })] });
   assert.equal(drop.fresh.length, 1);
   assert.deepEqual(failed.findings, []);
-  assert.deepEqual(failed.health.sources.vw, { ...drop.health.sources.vw, failStreak: 1 });
+  assert.deepEqual(failed.health.sources.vw, { ...drop.health.sources.vw, failStreak: 1, failingSince: REF });
   assert.deepEqual(failed.health.reported, ['vw:count']);
   // Still low after it recovers: not reported a second time.
   assert.equal(stillLow.findings.length, 1);
@@ -209,4 +209,27 @@ test('judgeFix: mergeable only when the fixed source is clean and nothing else b
   // Page changes always need a person; a batch with nothing verifiable can't merge.
   assert.match(judgeFix({ batch: [...batch, { source: 'atx', kind: 'content', key: 'atx:content:h' }], baseline, baselineSources, verify: { sources: okSources, findings: [] } }).reasons[0], /atx: its page changed/);
   assert.match(judgeFix({ batch: [batch[1]], baseline, baselineSources, verify: { sources: okSources, findings: [] } }).reasons[0], /nothing in this batch can be verified/);
+});
+
+// Dec 19 2026 guard: "failing" is reported once, so a dead source used to stay silent for good
+// (Georgetown failed 839 runs over five weeks). Past FAIL_DECIDE_DAYS it's reported again, once.
+test('a source failing for two weeks is reported again, asking to fix or pause it', () => {
+  const fail = { id: 'dead', ok: false, error: 'fetch failed' };
+  let prev = {};
+  const keys = [];
+  for (const ref of ['2026-11-01', '2026-11-01', '2026-11-02', '2026-11-10', '2026-11-15', '2026-11-16']) {
+    const r = assessHealth({ prev, ref, manual: [], results: [fail] });
+    keys.push(r.fresh.map((f) => f.key).join(','));
+    prev = r.health;
+  }
+  assert.deepEqual(keys, ['', '', 'dead:failing', '', 'dead:failing-long', '']);
+  assert.match(assessHealth({ prev, ref: '2026-11-17', manual: [], results: [fail] }).findings.find((f) => f.key === 'dead:failing-long').message, /pause it/);
+  // Coming back clears the streak and its start.
+  const back = assessHealth({ prev, ref: '2026-11-18', manual: [], results: [{ id: 'dead', ok: true, count: 3, sessions: [] }] });
+  assert.equal(back.health.sources.dead.failingSince, undefined);
+});
+
+test('a long failure without an error message still says so', () => {
+  const late = assessHealth({ prev: { sources: { x: { failStreak: 5, failingSince: '2026-11-01' } } }, ref: '2026-11-20', manual: [], results: [{ id: 'x', ok: false }] });
+  assert.match(late.findings.find((f) => f.key === 'x:failing-long').message, /unknown error/);
 });

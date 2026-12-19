@@ -38,7 +38,7 @@ jobs:
         run: |
           for ex in $(node -e "import('./lib/regions.js').then(async (r) => { const { extractOf } = await import('./lib/markets-osm.js'); console.log([...new Set(r.loadRegions().map((x) => extractOf(x.info)))].join(' ')); })"); do
             f="/tmp/$(basename "$ex").osm.pbf"
-            curl -fsSL --retry 3 -A "Skelly/1.0 (+https://github.com/bryanw121/skelly)" -o "$f" "https://download.geofabrik.de/$ex-latest.osm.pbf"
+            curl -fsSL --retry 5 --retry-all-errors --retry-delay 30 -A "Skelly/1.0 (+https://github.com/bryanw121/skelly)" -o "$f" "https://download.geofabrik.de/$ex-latest.osm.pbf"
             osmium tags-filter "$f" nwr/sport nwr/leisure=ice_rink -o "/tmp/s-$(basename "$ex").osm.pbf" --overwrite
           done
           osmium merge /tmp/s-*.osm.pbf -o /tmp/sports.osm.pbf --overwrite
