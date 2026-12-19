@@ -701,6 +701,24 @@ test('site: regions: one city at a time, in its own time zone, with a picker, a 
   assert.deepEqual(await titles(), ['Mile High Skate']);
 });
 
+test('site: switching cities quickly keeps the last one picked, even when the first one answers last (#191)', async () => {
+  const city = (id, name) => ({ id, name, timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] });
+  const sched = (id, title) => ({ ...SCHEDULE, region: { id }, sessions: [{ ...base, region: id, id: `${id}-1`, date: TODAY, start: '19:00', end: '21:00', title }] });
+  const regions = { austin: sched('austin', 'Austin gym'), dallas: sched('dallas', 'Dallas gym'), houston: sched('houston', 'Houston gym') };
+  let answer, answered; // Dallas's file waits until the test lets it go
+  const held = new Promise((r) => { answer = r; }), sent = new Promise((r) => { answered = r; });
+  await open({ index: { generatedAt: SCHEDULE.generatedAt, regions: [city('austin', 'Austin, TX'), city('dallas', 'Dallas, TX'), city('houston', 'Houston, TX')] }, regions,
+    setup: (p) => p.route('**/data/regions/dallas/schedule.json', async (route) => { await held; await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(regions.dallas) }); answered(); }) });
+  await pickCity('dallas');
+  await pickCity('houston');
+  await page.locator('#list .sx-row .sx-title', { hasText: 'Houston gym' }).waitFor();
+  const arrived = page.waitForResponse('**/data/regions/dallas/schedule.json').then((r) => r.finished());
+  answer(); await sent; await arrived;
+  await page.evaluate(() => new Promise((r) => setTimeout(r, 200))); // time to draw it, if it would
+  assert.deepEqual(await titles(), ['Houston gym']);
+  assert.equal(await page.locator('#placeBtn').textContent(), 'Houston');
+});
+
 test('site: Map view: one pin per place with the first session\'s time, tap for its day; booking pins show the price; shareable', async () => {
   const INDEX = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }] };
   const MAPS = { source: '20261107.pmtiles', maps: [{ region: 'austin', bbox: [-98.05, 30.1, -97.47, 30.78], maxzoom: 14 }] };
