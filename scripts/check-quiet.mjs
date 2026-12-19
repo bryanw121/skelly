@@ -14,7 +14,7 @@ const read = (f) => { try { return JSON.parse(readFileSync(join(dir, f), 'utf8')
 
 // Every feed's sources: each city's schedule, the leagues and tournaments, the events.
 const rows = [];
-const add = (feed, region, sources) => { for (const s of sources ?? []) if (s?.id) rows.push({ feed, region: region ?? s.region ?? null, id: s.id, name: s.name, ok: s.ok !== false, count: Number(s.count) || 0 }); };
+const add = (feed, region, sources) => { for (const s of sources ?? []) if (s?.id) rows.push({ feed, region: region ?? s.region ?? null, id: s.id, name: s.name, ok: s.ok !== false, count: Number(s.count) || 0, ...(s.partial ? { partial: true } : {}) }); };
 const regionsDir = join(dir, 'regions');
 for (const id of existsSync(regionsDir) ? readdirSync(regionsDir) : []) add('schedule', id, read(join('regions', id, 'schedule.json'))?.sources);
 add('programs', null, read('programs.json')?.sources?.map((s) => ({ ...s, region: s.regions?.join(', ') })));
