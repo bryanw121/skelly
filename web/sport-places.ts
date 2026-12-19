@@ -2,7 +2,7 @@
 // its status line. Pure, tested in test/sport-places.test.mjs; web/map/view.ts pins them.
 import { courtFree, type DaySession, type Facility } from './court-day.ts';
 import { NO_PRICE } from './out-links.ts';
-import { endMins, fmtMin, fmtT, mins, shortMin } from './times.ts';
+import { fmtMin, fmtT, hasEnded, mins, shortMin } from './times.ts';
 
 type BookingLink = { sport?: string; url?: string; price?: string; reviewBy?: string };
 type Venue = { id: string; name: string; short?: string; city?: string; lat?: number | null; lng?: number | null; bookingLink?: BookingLink };
@@ -63,7 +63,7 @@ function words(p: Pick<SportPlace, 'id' | 'sessions' | 'booking' | 'court'>, m: 
           : `All courts booked${isToday ? ' for the rest of today' : ''}` };
   }
   // Today, a pin names the next session (ended ones stay in the place's day, dimmed, as in the list).
-  const left = p.sessions.filter((x) => !(isToday && x.end && endMins(x.end) <= m.now));
+  const left = p.sessions.filter((x) => !(isToday && hasEnded(x, m.now)));
   if (p.sessions.length && !left.length) return { done: true, full: false, live: false, detail: 'ended', status: "Today's sessions have ended" };
   const next = left.find((x) => x.start)?.start, more = left.length - 1, n = plural(left.length, 'session');
   return { done: false, full: false, live: false, detail: next ? `${shortMin(mins(next))}${more > 0 ? ` +${more}` : ''}` : n,

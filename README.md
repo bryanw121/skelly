@@ -584,7 +584,7 @@ says where they came from).
   `/api/courts` has `region`, `calendar` (the booking page) and `calendarDay`, a template with `{date}` (YYYY-MM-DD) that
   opens the booking page on that day; a platform with no per-day link leaves `calendarDay` out.
 - **No machine-readable source**: add it to the region's `manual.json` with `verifiedAt`.
-- **A new sport**: sessions carry `sport`; add its labels and filters to `SPORTS` in `web/app.js` and its allowed
+- **A new sport**: sessions carry `sport`; add its labels and filters to `SPORTS` in `web/sports.ts` and its allowed
   attribute values to `SPORT_ATTRIBUTES` in `lib/session.js`.
 
 Every session is checked before it's published (`lib/session.js`): malformed ones are dropped and listed as warnings

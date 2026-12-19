@@ -3,6 +3,7 @@
 // (components/SessionSheetView.tsx, loaded on the first tap). Phone: a sheet from the bottom;
 // computer: docked over the map (the event sheet's styles).
 import { mount } from './mount';
+import { Highlight } from './EventCard';
 import { Icon, ICON } from './Icons';
 import type { SessionView } from './SessionsList';
 
@@ -24,7 +25,7 @@ export function SessionRow({ x, sport, day }: { x: SessionView; sport: string; d
         <Tile sport={sport} c={x.surface.color} />
         <span class="hm-txt">
           <span class="hm-kick" style={`color:${x.surface.color}`}>{kickerOf(x)}</span>
-          <span class="hm-t sx-title" dangerouslySetInnerHTML={{ __html: x.titleHtml }} />
+          <span class="hm-t sx-title"><Highlight text={x.title} query={x.query} /></span>
           <span class="hm-m">{[hoursOf(x), x.venue, x.city, x.miles].filter(Boolean).join(' · ')}</span>
           {x.live || x.unsure || x.dim || x.moved || x.fit || x.capacity ? <span class={`sx-flag ${x.pill.cls}`}>{x.live ? x.pill.label : x.moved ? `Moved from ${x.moved}` : x.fit || (x.capacity?.text.replace(/^· /, '') ?? x.pill.label)}</span> : null}
         </span>
