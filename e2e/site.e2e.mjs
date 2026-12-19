@@ -3065,7 +3065,7 @@ test('site: one way around (#280): Sports sits beside the map on a computer like
   await page.waitForFunction(() => document.body.classList.contains('split'));
   const rail = page.locator('#events .hm-rail');
   const next = page.locator('#events .rail-arr.next'), prev = page.locator('#events .rail-arr.prev');
-  assert.equal(await next.isVisible(), true);
+  await next.waitFor(); // the arrows show once the row has measured itself, just after it is drawn
   assert.equal(await prev.isVisible(), false, 'nothing to go back to at the start');
   await next.click();
   await page.waitForFunction(() => document.querySelector('#events .hm-rail').scrollLeft > 100);
