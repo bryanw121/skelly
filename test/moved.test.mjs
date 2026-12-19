@@ -28,7 +28,7 @@ const source = (extra = {}) => ({
 // The last good read: the recorded feed, as the scrape read it before the move.
 const lastGood = async () => {
   const only = { ...source().options, feeds: [source().options.feeds[0]] };
-  const r = await ical.scrape({ options: only, timezone: 'America/Chicago', fetch: replay('schedule/austin-pickleball-meetup'), ref: REF });
+  const r = await ical.scrape({ options: only, timezone: 'America/Chicago', fetch: replay('moved/meetup-pickleball'), ref: REF });
   return upcoming(r.sessions.map((s) => ({ ...s, sourceId: 'pb-meetup' })), 'pb-meetup', REF);
 };
 

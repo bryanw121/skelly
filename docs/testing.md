@@ -17,6 +17,11 @@ third ever reaches a source:
   `get`) option; pass it. A request with no recording fails with the URL to record.
 - **Set the clock to the recording's date** (`fetch.recordedAt`) so "next Tuesday" on a page is the
   same day on every run.
+- **A test that needs certain sessions reads a frozen copy.** The canary rewrites its recordings
+  (`schedule/`, `programs/`, `events/`, `courts/`, `watch/`, `markets/`) each week, and a source can go
+  quiet or change its page. Copy what the test needs to `test/cassettes/moved/` or `test/fixtures/`;
+  `test/frozen-recordings.test.mjs` fails a test that reads the canary's own, except the few that
+  hold for any answer.
 - **Recordings are made only by the canary** (`scripts/canary.mjs`, Tier 3), which respects
   robots.txt, queues requests per host, stays inside its weekly budget and removes personal data.
   The one other recorder is the `moved` job, for a source whose address it is changing, and it
@@ -104,8 +109,8 @@ session match. One match is a fix like any other (part A's branch, recording, te
 the old entry is swapped (same platform) or removed (its source too, if it was the last) and the
 home added the way "Add a source" adds one. Still nothing: the `moved` job asks Claude to search the
 web for the organizer (`moved-fixes/search/`), and `scripts/moved-search.mjs` asks again with the
-URLs it found before anything is acted on. Tests replay `test/cassettes/moved/platform-*` with the
-recorded Reclub pages.
+URLs it found before anything is acted on. Tests replay `test/cassettes/moved/platform-*` with
+frozen Reclub pages (`moved/reclub-clubs`).
 
 ## A reader that broke
 A source that still answers, but whose reader fails to parse the answer (or finds nothing in an

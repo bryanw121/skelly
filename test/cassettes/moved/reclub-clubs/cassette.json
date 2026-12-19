@@ -1,0 +1,73 @@
+{
+ "recordedAt": "2026-12-05T18:57:47.726Z",
+ "meta": {
+  "note": "Austin's Reclub clubs on a week when @vex_volleyball had sessions: the platform moves (drill-moved, moved-platform). A frozen copy of schedule/reclub as recorded then; the canary never rewrites it.",
+  "now": "2026-12-05T18:57:47.726Z",
+  "count": 6
+ },
+ "requests": [
+  {
+   "method": "GET",
+   "url": "https://reclub.co/clubs/@vex_volleyball",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "455876dba0ee.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://reclub.co/m/MVWFXP",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "01ea762de5f4.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://reclub.co/m/R7SPRY",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "b86ee756cf3e.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://reclub.co/clubs/@austin-lawn-club",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "d0a294d5408c.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://reclub.co/m/V99BP4",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "b9c2b600eea4.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://reclub.co/clubs/@volleyworld-gym",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "04be7362ea09.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://reclub.co/m/BWSC4N",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "8cdbe7212127.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://reclub.co/m/FVSQA8",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "736c8d81a1d9.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://reclub.co/m/P5IYRF",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "3accedd09b30.html"
+  }
+ ]
+}

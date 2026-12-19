@@ -1,6 +1,6 @@
 // A source that moved to another platform (lib/moved-platform.js, through lib/moved.js recover):
 // a Meetup group that closed while its organizer carried on on Reclub. Replays
-// test/cassettes/moved/platform-* with the recorded Reclub pages (schedule/reclub).
+// test/cassettes/moved/platform-* with frozen Reclub pages (moved/reclub-clubs).
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -24,7 +24,7 @@ const regionText = `${JSON.stringify(region, null, 2)}\n`;
 const source = (extra = {}) => ({ id: 'vex-meetup', name: 'Meetup · Vex Volleyball', region: 'austin', sport: 'volleyball', timezone: 'America/Chicago', adapter: ical, options: { feeds: [{ url: DEAD, idPrefix: 'meetup-vex', host: 'Vex Volleyball', city: 'Austin' }] }, ...extra });
 const reclubOpts = region.sources.find((s) => s.adapter === 'reclub').options;
 // The last good read: Vex's sessions as Skelly read them (the same meets, read where they live now).
-const lastGood = async () => (await reclub.scrape({ options: { ...reclubOpts, clubs: [CLUB] }, timezone: 'America/Chicago', fetch: replay('schedule/reclub') })).sessions.map((s) => ({ ...s, sourceId: 'vex-meetup' }));
+const lastGood = async () => (await reclub.scrape({ options: { ...reclubOpts, clubs: [CLUB] }, timezone: 'America/Chicago', fetch: replay('moved/reclub-clubs') })).sessions.map((s) => ({ ...s, sourceId: 'vex-meetup' }));
 const dirs = [];
 const temp = () => { const d = mkdtempSync(join(tmpdir(), 'moved-platform-')); dirs.push(d); return d; };
 after(() => { for (const d of dirs) rmSync(d, { recursive: true, force: true }); });
@@ -32,7 +32,7 @@ after(() => { for (const d of dirs) rmSync(d, { recursive: true, force: true });
 test('a closed Meetup group whose organizer page now links its Reclub club: found, matched, and moved in the config', async () => {
   const good = await lastGood();
   assert.ok(good.length >= 2);
-  const out = await recover(source({ site: 'https://vex.example/play' }), { fetch: replay(['moved/platform-link', 'schedule/reclub']), lastGood: good, ref: REF, regionConfig: region });
+  const out = await recover(source({ site: 'https://vex.example/play' }), { fetch: replay(['moved/platform-link', 'moved/reclub-clubs']), lastGood: good, ref: REF, regionConfig: region });
   assert.equal(out.status, 'fix', out.reason);
   assert.deepEqual(out.home, { kind: 'reclub', slug: 'vex_volleyball', url: CLUB });
   assert.equal(out.report.matched, good.length);
@@ -46,7 +46,7 @@ test('a closed Meetup group whose organizer page now links its Reclub club: foun
 });
 
 test('with no organizer page, its name as an account name finds the Reclub club', async () => {
-  const fetch = replay(['moved/platform-guess', 'schedule/reclub']);
+  const fetch = replay(['moved/platform-guess', 'moved/reclub-clubs']);
   const out = await recover(source(), { fetch, lastGood: await lastGood(), ref: REF, regionConfig: region });
   assert.equal(out.status, 'fix', out.reason);
   assert.equal(out.url, CLUB);
@@ -58,7 +58,7 @@ test("an Instagram account's website leads to the new home (Business Discovery, 
   const asked = [];
   const get = async (url) => { asked.push(url); return { ok: true, status: 200, text: JSON.stringify({ business_discovery: { username: 'vexvolleyball', name: 'Vex Volleyball', biography: 'Austin volleyball', website: 'https://vex.example/play' } }) }; };
   const ig = igLookup({ token: 't', igUserId: '1', regions: [{ id: 'austin', name: 'Austin, TX', towns: [] }], get })(source());
-  const out = await findNewHome(source(), { dead: DEAD, fetch: replay(['moved/platform-link', 'schedule/reclub']), probe: (await import('../lib/moved.js')).probe, lastGood: await lastGood(), ref: REF, regionConfig: region, ig, matchReport });
+  const out = await findNewHome(source(), { dead: DEAD, fetch: replay(['moved/platform-link', 'moved/reclub-clubs']), probe: (await import('../lib/moved.js')).probe, lastGood: await lastGood(), ref: REF, regionConfig: region, ig, matchReport });
   assert.equal(out.status, 'fix');
   assert.equal(out.url, CLUB);
   assert.equal(asked.length, 1);
@@ -67,12 +67,12 @@ test("an Instagram account's website leads to the new home (Business Discovery, 
 
 test("someone else's schedule on the other platform is never taken: flagged, and searchable on the web", async () => {
   const other = [{ sourceId: 'vex-meetup', date: '2026-12-09', start: '07:00', venue: 'Elsewhere' }, { sourceId: 'vex-meetup', date: '2026-12-10', start: '07:00', venue: 'Elsewhere' }];
-  const out = await recover(source(), { fetch: replay(['moved/platform-guess', 'schedule/reclub']), lastGood: other, ref: REF, regionConfig: region });
+  const out = await recover(source(), { fetch: replay(['moved/platform-guess', 'moved/reclub-clubs']), lastGood: other, ref: REF, regionConfig: region });
   assert.equal(out.status, 'flag');
   assert.match(out.reason, /none of \d+ places it could have moved to/);
   assert.equal(out.searchable, true);
   // Without the region's config there is nowhere to put a new home, so it isn't looked for.
-  const plain = await recover(source(), { fetch: replay(['moved/platform-guess', 'schedule/reclub']), lastGood: other, ref: REF });
+  const plain = await recover(source(), { fetch: replay(['moved/platform-guess', 'moved/reclub-clubs']), lastGood: other, ref: REF });
   assert.equal(plain.searchable, undefined);
 });
 
@@ -81,7 +81,7 @@ test('a web search finds what guessing missed: the moved job asks again and the 
   const odd = source({ options: { feeds: [{ url: DEAD, idPrefix: 'meetup-vex', host: 'Saturday Sand Crew', city: 'Austin' }] }, name: 'Meetup · Saturday Sand Crew' });
   const text = regionText.replaceAll('"host": "Vex Volleyball"', '"host": "Saturday Sand Crew"');
   const schedule = { sources: [{ id: 'vex-meetup', ok: false, error: 'HTTP 404' }], sessions: await lastGood() };
-  const fetch = replay(['moved/platform-guess', 'schedule/reclub']);
+  const fetch = replay(['moved/platform-guess', 'moved/reclub-clubs']);
   const first = await runMoved({ schedule, sources: [odd], readConfig: () => text, fetch, now: NOW });
   assert.equal(first.outcomes[0].status, 'flag');
   assert.equal(first.outcomes[0].searchable, true);
@@ -145,7 +145,7 @@ test('the moved job records every source whose reading a platform move changed',
   writeFileSync(join(dir, 'moved-fixes/vex-meetup.json'), JSON.stringify({ file: 'config/regions/austin/sources.json', ...fixed }));
   const logs = [];
   const sh = (cmd, args) => { if (args[0] === 'worktree' && args[1] === 'add') mkdirSync(args[4], { recursive: true }); return args[0] === 'ls-remote' ? { code: 2, out: '' } : { code: 0, out: '' }; };
-  await runMovedAct({ dir, fetch: replay('schedule/reclub'), sh, regions: [{ id: 'austin', timezone: 'America/Chicago' }], tmp, gapMs: 0, now: NOW, log: (l) => logs.push(l) });
+  await runMovedAct({ dir, fetch: replay('moved/reclub-clubs'), sh, regions: [{ id: 'austin', timezone: 'America/Chicago' }], tmp, gapMs: 0, now: NOW, log: (l) => logs.push(l) });
   assert.ok(logs.some((l) => /^record reclub: \d+ sessions/.test(l)), logs.join('\n'));
   assert.ok(existsSync(join(tmp, 'wt-vex-meetup/test/cassettes/schedule/reclub/cassette.json')));
 });
