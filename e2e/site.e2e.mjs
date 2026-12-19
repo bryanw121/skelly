@@ -940,10 +940,14 @@ test('site: a map whose code failed to download tries again, and says how it wen
   const sched = structuredClone(SCHEDULE); sched.region = { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' };
   await open({ index: INDEX, regions: { austin: sched }, maps: { maps: [{ region: 'austin', bbox: [-98.05, 30.1, -97.47, 30.78] }] }, url: '/?layout=map', usage: true,
     setup: (p) => p.route('**/vendor/map/maplibre-gl.js', (r) => (failing ? r.abort() : r.fallback())) });
-  await page.locator('#mapPanel .note', { hasText: 'could not load' }).first().waitFor(); // each failed try may add one
+  await page.locator('#mapPanel .note', { hasText: 'could not load' }).waitFor();
+  for (const v of ['leagues', 'openplay', 'leagues', 'openplay']) await page.locator(`[data-view="${v}"]`).first().click(); // each draw tries again
+  await page.waitForTimeout(500);
+  assert.equal(await page.locator('#mapPanel .note', { hasText: 'could not load' }).count(), 1, 'said once, however many times it failed (each try added one until Dec 19)');
   failing = false;
   await page.locator('[data-view="booking"]').click(); // anything that draws the map again
   await page.waitForFunction(() => !!window.__schelaggMap, null, { timeout: 15000 });
+  await page.locator('#mapPanel .note', { hasText: 'could not load' }).waitFor({ state: 'detached' }); // it did load: the note goes
   await page.waitForTimeout(3300); // usage waits up to 3 s for the city list
   await page.evaluate(() => window.__skellyFlush());
   await page.waitForTimeout(200);
@@ -3044,17 +3048,25 @@ test('site: Sports\' When (#280, #350): a 📅 range lists each day in turn; the
   const at = (id, date, venueId) => ({ ...SESSIONS[1], id, title: `Sand ${id}`, date, venueId, start: '10:00', end: '12:00' });
   const sched = austinSched();
   sched.venues = [{ id: 'a', name: 'Court A', city: 'Austin', lat: 30.3, lng: -97.7 }, { id: 'b', name: 'Court B', city: 'Austin', lat: 30.35, lng: -97.75 }];
-  sched.sessions = [at('wed', '2026-10-28', 'a'), at('sat', '2026-10-31', 'a'), at('sun', '2026-11-01', 'b')];
+  sched.sessions = [at('wed', '2026-10-28', 'a'), at('sat', '2026-10-31', 'a'), at('sun', '2026-11-01', 'b'), { ...at('sun2', '2026-11-01', 'a'), start: '18:00', end: '20:00' }];
   await open({ index: AUSTIN_ONLY, regions: { austin: sched }, maps: MAPS_AUSTIN, url: '/?view=openplay', clock: new Date('2026-10-28T17:00:00Z') });
   assert.deepEqual(await page.locator('#spWhen .hm-chip').allTextContents(), ['Pick a day', 'Filters']);
   await pickWhen('#spWhen', '2026-10-31..2026-11-01');
   assert.match(await page.locator('#dayTitle').textContent(), /^Saturday, Oct 31/);
   assert.match(await page.locator('#moreDays .day-more h2').textContent(), /^Sunday, Nov 1/);
   assert.deepEqual(await titles(), ['Sand sat']);
-  assert.deepEqual(await page.locator('#moreDays .list .sx-row .sx-title').allTextContents(), ['Sand sun']);
+  assert.deepEqual(await page.locator('#moreDays .list .sx-row .sx-title').allTextContents(), ['Sand sun', 'Sand sun2']);
   assert.equal(new URL(page.url()).searchParams.get('day'), '2026-10-31..2026-11-01');
   await page.locator('#map .pin').first().waitFor({ state: 'attached' });
   assert.equal(await page.locator('#map .pin').count(), 2, 'both days\' places');
+  // Court A is open on both: its pin has both days' sessions, each with its day (only Saturday's until Dec 19).
+  await page.locator('#map .pin[data-pin="a"]').click();
+  assert.deepEqual(await page.locator('#placeSheet .pop-item').evaluateAll((els) => els.map((e) => [e.querySelector('.pop-t small').textContent, e.querySelector('.pop-w').textContent])), [['Sat, Oct 31', 'Sand sat$10'], ['Sun, Nov 1', 'Sand sun2$10']]);
+  await page.locator('#placeSheet .ps-x').click();
+  await goTab('map');
+  assert.equal(await page.locator('#mapTitle').textContent(), 'Open play · Sat, Oct 31 – Sun, Nov 1');
+  assert.match(await page.locator('#mapPanel .map-hint').textContent(), /^2 places with volleyball from Sat, Oct 31 to Sun, Nov 1\. Tap one for its days and sign-ups\.$/);
+  await goTab('sports');
   // Back to one day: Sunday's list steps aside.
   await pickDay(0);
   assert.equal(await page.locator('#moreDays .day-more').count(), 0);

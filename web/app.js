@@ -9,13 +9,12 @@ import { createDistance, fmtMiles } from './distance.ts';
 import { addDays, DAYS, dowOf, fmtDate } from './dates.ts';
 import { createDayList } from './day-list.ts';
 import { createDaySessions } from './day-sessions.ts';
-import { fmtT, hasEnded } from './times.ts';
-import { NO_PRICE, onDay, signupOf } from './out-links.ts';
-import { ownTitle } from './court-day.ts';
-import { courtId, sportPlaces } from './sport-places.ts';
+import { fmtT } from './times.ts';
+import { NO_PRICE, onDay } from './out-links.ts';
+import { courtId } from './sport-places.ts';
 import { createCourtTimeline } from './components/CourtTimeline.tsx';
 import { metaLine } from './meta-line.ts';
-import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups, nextOn, checkedOn } from './events-ui.js';
+import { eventsForRegion, nextOn, checkedOn } from './events-ui.js';
 import { createViewState, PROGRAM_VIEWS } from './view-state.ts';
 import { SPORTS, sportOf, tabOf, tabsOf } from './sports.ts';
 import { normalWhen, stillOn } from './home.js';
@@ -30,9 +29,7 @@ import { createSearch } from './search-box.ts';
 import { dataBase, pagesBase } from './pages.js';
 import { createPrograms } from './programs.ts';
 import { createProgramList } from './program-list.ts';
-import { drawMapPanel, drawPlaceSheet } from './components/MapPanel.tsx';
-import { createMap } from './map/view.ts';
-import { drawMapSwitch } from './components/MapNear.tsx';
+import { createMapTab } from './map-tab.ts';
 import { drawFooter, drawWhenSheet } from './components/Sheets.tsx';
 import { closeSheets, initSheets, openSheet } from './sheets.ts';
 import { initFooterForms } from './footer-forms.ts';
@@ -41,12 +38,10 @@ import { drawLevelOptions, drawModes, drawSportOptions } from './components/Cont
 import { createSportsWhen } from './sports-when.tsx';
 import { createSportsPicks } from './sports-picks.ts';
 import { initUsageTaps } from './usage-taps.ts';
-import { mergePlaces, setSportDays, sportDays } from './sport-days.js';
-import { eventHours as hoursOf, eventVisualHtml } from './components/EventCard.tsx';
+import { setSportDays, sportDays } from './sport-days.js';
 const PAGES = await pagesBase(); // '' next to the page, or the GitHub Pages address that answers (public/pages.js)
 
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /** A venue's published court price ("$40/hr"), unless it's past its review date. */
 const courtPrice = (bl) => (bl?.price && !(bl.reviewBy && NOW.iso > bl.reviewBy) ? bl.price : '');
 
@@ -76,33 +71,17 @@ const eventsData = createEventsData({ base: DATA, getJson, loaded: () => { if (s
 // What is open and picked, read from the last visit and the address, and written back to both (web/view-state.ts).
 const view = createViewState({ search: location.search, storage: () => localStorage, week: WEEK }), { state, link, save } = view;
 const { win: activeWindow, query: activeQuery } = view;
-const syncUrl = () => view.syncUrl({ week: WEEK, today: NOW.iso, oneCity: data.regions().length <= 1, here: !!here, openEvent: home?.openId() ?? null, mapMayOpen: mapReady() || !data.maps }); // !maps: maps.json not in yet; keep a link's map (Dec 7)
-// The map itself (MapLibre, pins, city and town bubbles, Near you) is web/map/view.ts; what goes
-// on it and what its panels say is decided here.
-const map = createMap({
-  maps: () => data.maps, region: () => data.region, regions: () => data.regions(), here: () => here, locate: () => { if (!loc.on()) loc.toggle(); },
-  pick: () => state.place, setPick: (id) => { state.place = id; }, redraw: () => renderMap(), save, syncUrl,
-  viewKey: () => (state.section === 'events' ? `${data.region.id}|events|all` : `${data.region.id}|${state.sport}|${state.view}|${state.di}|${state.tab}`),
-  isEvents: () => state.section === 'events', isBooking: () => state.view === 'booking', cityCount: (r) => cityCount(r),
-  hasPlaces: (id) => state.section !== 'events' || eventsData.upcoming(id, NOW.iso) > 0,
-  chooseRegion: (id, o) => chooseRegion(id, o), pinVisual: (p) => eventVisual(p.lead, 24, p),
-  drawPick: (places) => {
-    for (const r of $('mapPanel').querySelectorAll('.place-row')) { const on = r.dataset.pin === state.place; r.classList.toggle('on', on); r.setAttribute('aria-pressed', String(on)); }
-    renderPlaceSheet(places, WEEK[state.di]);
-  },
-  failed: () => $('mapPanel').insertAdjacentHTML('afterbegin', '<p class="note">The map could not load. Switch to List.</p>'),
-}, PAGES);
-const mapReady = map.ready;
+const syncUrl = () => view.syncUrl({ week: WEEK, today: NOW.iso, oneCity: data.regions().length <= 1, here: !!here, openEvent: home?.openId() ?? null, mapMayOpen: mapTab.ready() || !data.maps }); // !maps: maps.json not in yet; keep a link's map (Dec 7)
 let home = null; // the Events tab, its sheets and Saved (web/events-tab.tsx), made once the data's address is known
 const search = createSearch({ st: state, hasSchedule: () => !!data.schedule, sportLabel: () => SPORTS[state.sport].label, region: () => usageRegion(), changed: () => { state.place = null; render(); }, toEvents: () => shell.go('events') });
-const headFold = createHeadFold({ st: state, programView: () => !!PROGRAM_VIEWS[state.view], resizeMap: () => map.resize(), win: () => (state.win ? windowLabel(state.win) : ''),
+const headFold = createHeadFold({ st: state, programView: () => !!PROGRAM_VIEWS[state.view], resizeMap: () => mapTab.resize(), win: () => (state.win ? windowLabel(state.win) : ''),
   day: () => (state.to > state.di ? [state.di, state.to].map((i) => `${DAYS[dowOf(WEEK[i])]} ${+WEEK[i].slice(8)}`).join(' – ') : state.di === 0 ? 'Today' : state.di === 1 ? 'Tomorrow' : `${DAYS[dowOf(WEEK[state.di])]} ${+WEEK[state.di].slice(8)}`),
   tab: () => (state.tab !== 'all' ? tabsOf(state.sport)[state.tab]?.label ?? '' : '') });
 const picks = createSportsPicks({ st: state, save, render: () => render(), closeSheets });
 const sportsWhen = createSportsWhen({ st: state, today: () => picks.day(0), week: () => WEEK, count: (iso) => (state.view === 'booking' ? 0 : sessions.on(iso).length), changed: () => { state.place = null; save(); render(); },
   dayName: (iso) => fmtDate(iso, { weekday: 'short', month: 'short', day: 'numeric' }), timeOn: () => !!state.win,
   level: () => ({ off: !SPORTS[state.sport].by || !!(SPORTS[state.sport].filter && state.view === 'booking'), on: state.tab !== 'all' && !!tabsOf(state.sport)[state.tab] }) });
-const shell = createShell({ st: state, region: () => data.region, regions: () => data.regions(), here: () => here, saved: () => home?.savedCount() ?? 0, mapReady: () => mapReady(),
+const shell = createShell({ st: state, region: () => data.region, regions: () => data.regions(), here: () => here, saved: () => home?.savedCount() ?? 0, mapReady: () => mapTab.ready(),
   pick: (id) => { userPickedRegion = true; notePickedByHand(true); chooseRegion(id); }, changed: () => { state.place = null; save(); render(); } });
 
 // The day's sessions for the list, the chart, the map and the counts (web/day-sessions.ts).
@@ -300,26 +279,19 @@ function render() {
   $('savedPanel').hidden = state.section !== 'saved';
   if (state.section === 'saved') { for (const id of ['eventsPanel', 'sessionsPanel', 'glance', 'bookingCalendarsCard', 'venueCalendarsCard', 'courtsCard', 'sessionFreshness', 'signupsPanel', 'mapCard', 'searchWrap']) $(id).hidden = true; document.body.classList.remove('layout-map', 'split', 'view-booking'); home.renderSaved(); $('asof').textContent = ''; drawFooter($('footer'), ''); $('sourcesLink').hidden = true; headFold.fit(); return; }
   // Events: the feed is the source of truth, so the view works without the day's schedule.
-  if (state.section === 'events') { renderEvents(); renderMap(); headFold.fit(); return; }
+  if (state.section === 'events') { renderEvents(); mapTab.render(); headFold.fit(); return; }
   $('eventsPanel').hidden = true;
   $('filters').hidden = false;
   $('searchWrap').hidden = true; // shown again by search.render on open play
   // Without the day's schedule, Leagues and Tournaments (their own file) still work.
   if (!data.schedule) { if (data.programs || data.programsError) { renderCalendarModes(); programList.render(); } renderNoSchedule(); headFold.fit(); return; }
   if (!['volleyball', 'pickleball'].includes(state.sport)) state.view = 'openplay';
-  renderTabs(); renderWhenSheet(); search.render(); sportsWhen.render(); renderCalendarModes(); renderGlance(); dayList.render(); renderVenueCalendars(); renderPublicCourts(); renderMeta(); renderMap(); programList.render(); headFold.fit();
+  renderTabs(); renderWhenSheet(); search.render(); sportsWhen.render(); renderCalendarModes(); renderGlance(); dayList.render(); renderVenueCalendars(); renderPublicCourts(); renderMeta(); mapTab.render(); programList.render(); headFold.fit();
 }
 
 // ---------- events ----------
 // data/events.json (the events feed): pop-ups, seasonal events and weekly markets. The Events tab,
 // its sheets and Saved are web/events-tab.tsx (#249); the map pins the same events by venue.
-/**
- * The picture an event (or a map place, through its lead event) leads with: the organizer's own
- * photo when we have it, otherwise the icon of its most specific tag or of its kind.
- */
-const eventVisual = (ev, size, holder = ev) => eventVisualHtml(ev, size, holder, DATA);
-/** An event's hours ("11am", "5pm–10pm"), or '' when its source gave none. */
-const eventHours = (ev) => hoursOf(ev, fmtT);
 /** The context an event card needs from the page (the map's place sheet, components/EventCard.tsx). */
 const cardContext = () => ({
   today: NOW.iso, query: activeQuery() || '', dataBase: DATA, linkedId: null,
@@ -336,7 +308,7 @@ function renderWhenSheet() {
     own: own ? { from: toHHMM(state.win.from), to: state.win.to < 1440 ? toHHMM(state.win.to) : '' } : null });
 }
 function renderEvents() {
-  // Events aren't about a day or a sport: the Sports lists and charts step aside (the map, when open, is renderMap's).
+  // Events aren't about a day or a sport: the Sports lists and charts step aside (the map, when open, is web/map-tab.ts's).
   for (const id of ['filters', 'sessionsPanel', 'glance', 'bookingCalendarsCard', 'venueCalendarsCard', 'courtsCard', 'sessionFreshness', 'signupsPanel']) $(id).hidden = true;
   $('eventsPanel').hidden = false;
   document.body.classList.remove('view-booking');
@@ -351,134 +323,13 @@ function renderEvents() {
 }
 
 // ---------- map view ----------
-// The day's places on an OpenStreetMap map, one pin each: open play shows the first session's time,
-// Court booking the court price. Tap a pin for that place's day: its sessions with sign-ups, Book,
-// directions. The map (public/maps/<region>.pmtiles, cut by scripts/build-maps.mjs) and its libraries
-// (public/vendor/map) load only when someone opens Map. Without WebGL or a map for the region, the
-// Map button doesn't appear and the list stays.
-/** How much is on in a region for what the map is showing: { n, label } or null when unknown. */
-function cityCount(r) {
-  if (state.section === 'events') { const n = eventsData.upcoming(r.id, NOW.iso); return { n, label: `${n} event${n === 1 ? '' : 's'}` }; }
-  if (state.view !== 'openplay') return null;
-  const occ = data.occurrences(r.id, () => map.cities());
-  if (!occ) return null;
-  const iso = WEEK[state.di], day = new Intl.DateTimeFormat('en-CA', { timeZone: r.timezone ?? TZ });
-  const n = occ.occurrences.filter((o) => o.sport === state.sport && !o.canceled && day.format(new Date(o.starts_at)) === iso).length;
-  return { n, label: `${n} open play${n === 1 ? '' : 's'} ${state.di === 0 ? 'today' : fmtDate(iso, { weekday: 'short' })}` };
-}
-/** Places on the map for this sport, day and view (web/sport-places.ts). */
-function mapPlaces(iso) {
-  const booking = state.view === 'booking';
-  return sportPlaces({ iso, today: WEEK[0], now: NOW.minutes, booking, sport: state.sport, cityName: data.region?.name?.split(',')[0] ?? '', venues: data.schedule?.venues || [],
-    sessions: sessions.on(iso, { ignoreTab: booking }), facilities: facilities(), publicCourts: publicCourts(), price: courtPrice, monthYear: (d) => fmtDate(d, { month: 'short', year: 'numeric' }) });
-}
-
-/** The events map's place list, or (with `pickId`) that place's events for the place sheet. */
-function eventsPanel(places, pickId) {
-  const p = places.find((x) => x.id === pickId);
-  if (!p) {
-    // The same headings as the list (On now, This week, Next week, then months), so it reads by
-    // when things are on rather than as one long run of places.
-    const row = (x) => {
-      const mi = placeMiles(x);
-      return { id: x.id, on: x.id === state.place, lead: x.lead ?? null, holder: x, title: x.title, more: x.more || 0,
-        at: [x.short || x.name, x.city, mi != null ? fmtMiles(mi) : ''].filter(Boolean).join(' · '), status: x.status,
-        hours: !x.more && x.lead ? eventHours(x.lead) : '' };
-    };
-    // Nearest first when the location is known, as in the list.
-    const pg = placeGroups(places, NOW.iso);
-    if (here) for (const g of pg) g.places.sort((a, b) => (placeMiles(a) ?? 1e9) - (placeMiles(b) ?? 1e9));
-    return { kind: 'event-places', pick: pickRow, count: places.length, today: NOW.iso, dataBase: DATA, groups: pg.map((g) => ({ key: g.key, label: g.label, sub: g.sub, rows: g.places.map(row) })) };
-  }
-  const mi = placeMiles(p), n = p.events.length;
-  // Under the name: the rest of the venue string (its address) and the area, without repeating the name.
-  const rest = p.short && p.name.startsWith(p.short) ? p.name.slice(p.short.length).replace(/^[,\s]+/, '') : '';
-  const addr = [rest, ...eventPlaceParts(p.events[0]).slice(1)].filter(Boolean);
-  return { kind: 'event-place', name: p.short || p.name, sub: [...addr, `${n} event${n === 1 ? '' : 's'}`, mi != null ? fmtMiles(mi) : ''].filter(Boolean).join(' · '), events: p.events, ctx: cardContext() };
-}
-
-/** What's under the map (every place as a row), or with `pickId` that place's day for the place sheet. */
-function mapPanel(places, iso, pickId) {
-  if (state.section === 'events') return eventsPanel(places, pickId);
-  const p = places.find((x) => x.id === pickId);
-  const untimed = state.view === 'openplay' ? sessions.on(iso).filter((y) => !(data.schedule?.venues || []).some((v) => v.id === y.venueId && Number.isFinite(v.lat))).length : 0;
-  const unplaced = state.view === 'booking' ? publicCourts().filter((c) => !Number.isFinite(c.lat)).length : 0;
-  const free = places.filter((x) => x.court).length;
-  if (!p) {
-    // Every place on the map as a row: what it is, where, and the one thing that decides it.
-    const order = [...places].sort((a, b) => !!(a.done || a.full) - !!(b.done || b.full) || (milesTo(a.id) ?? 1e9) - (milesTo(b.id) ?? 1e9) || a.name.localeCompare(b.name));
-    const rows = order.map((x) => {
-      const mi = milesTo(x.id);
-      return { id: x.id, on: x.id === state.place, dim: !!(x.done || x.full), name: x.name, at: `${x.city}${mi != null ? ` · ${fmtMiles(mi)}` : ''}`, status: x.status };
-    });
-    const booked = places.length - free;
-    const what = state.view === 'booking'
-      ? [booked || !free ? `<b>${booked} place${booked === 1 ? '' : 's'}</b> to book a court` : '', free ? `<b>${free} free public court${free === 1 ? '' : 's'}</b>` : ''].filter(Boolean).join(' and ')
-      : `<b>${places.length} place${places.length === 1 ? '' : 's'}</b> with ${esc(SPORTS[state.sport].label.toLowerCase())}`;
-    const hintHtml = `${what} ${state.di === 0 ? 'today' : `on ${esc(fmtDate(iso))}`}${here ? ', nearest first' : ''}. Tap one for its day${state.view === 'booking' ? ', Book or directions' : ' and sign-ups'}.${untimed ? ` ${untimed} more without a location are in the list.` : ''}${unplaced ? ` ${unplaced} public court${unplaced === 1 ? '' : 's'} without a location ${unplaced === 1 ? 'is' : 'are'} in the list.` : ''}`;
-    return { kind: 'sport-places', pick: pickRow, hintHtml, rows };
-  }
-  if (p.court) {
-    // A free court: no booking, no sessions; what's there, and how to get there.
-    const mi = milesTo(p.id), c = p.court;
-    return { kind: 'court', status: p.status, park: c.park, sub: `Free public court${mi != null ? ` · ${fmtMiles(mi)}` : ''}`, note: data.schedule?.publicCourts?.note || '',
-      place: c.address ? { name: c.park, address: c.address, dest: `${c.park}, ${c.address}, ${data.region?.name || ''}` } : null };
-  }
-  const mi = milesTo(p.id), cost = courtPrice(p.booking);
-  const rows = p.sessions.map((x) => {
-    const own = ownTitle(x) || x.title, past = x.on === NOW.iso && hasEnded(x, NOW.minutes);
-    return { key: `${x.id}|${x.date || x.on || ''}`, past, time: x.start ? `${fmtT(x.start)}${x.end ? `–${fmtT(x.end)}` : ''}` : 'Any time',
-      what: `${own}${x.level && !own.includes(x.level) ? ` · ${x.level}` : ''}`, price: x.price || '', signup: signupOf(x), calendar: past ? null : sessions.calendar(x), title: x.title };
-  });
-  return { kind: 'venue', status: state.view === 'booking' ? p.status : null, name: p.name, sub: `${p.city}${mi != null ? ` · ${fmtMiles(mi)}` : ''}`,
-    price: state.view === 'booking' ? { text: cost || null, none: NO_PRICE } : null,
-    book: p.booking?.url ? { url: onDay(p.booking.url, iso), name: p.name } : null,
-    sessions: rows, emptyNote: state.view === 'booking' ? 'No public sessions here on this day; book a court on the venue\'s site.' : 'Nothing else here on this day.', place: sessions.placeOf(p.id) };
-}
-
-/**
- * The place sheet: what's on at the picked pin, over the map (a bottom sheet on a phone, a panel
- * docked inside the map on a computer). It replaces MapLibre's popup: themed, readable, never
- * cut off. ✕, Esc, a tap on the map, or a swipe down closes it.
- */
-function renderPlaceSheet(places, iso) {
-  const s = $('placeSheet'), p = places.find((x) => x.id === state.place);
-  const was = !s.hidden;
-  s.hidden = !p;
-  if (!p) { drawPlaceSheet(s, null); return; }
-  s.setAttribute('aria-label', p.short || p.name);
-  drawPlaceSheet(s, { id: p.id, name: p.short || p.name, panel: mapPanel(places, iso, p.id), close: () => map.pickPlace(p.id) });
-  if (!was) s.focus({ preventScroll: true });
-}
-/** A row under the map: opens that place, with the map in sight. */
-const pickRow = (id) => map.pickPlace(id, { fromList: true });
-async function renderMap() {
-  // Events with nothing to pin here (a region without a feed yet) have no map.
-  const noEvents = state.section === 'events' && !(regionEvents() ?? []).some((e) => Number.isFinite(e.lat));
-  // A computer shows the list beside the map on Events and Sports alike (#249, #280); the Map tab is the map alone.
-  const split = state.layout !== 'map' && matchMedia('(min-width: 1000px)').matches;
-  const on = (state.layout === 'map' || split) && mapReady() && !noEvents && (state.section === 'events' || !PROGRAM_VIEWS[state.view]);
-  $('mapCard').hidden = !on;
-  document.body.classList.toggle('split', on && split);
-  document.body.classList.toggle('layout-map', on && !split);
-  drawMapSwitch($('mapSwitch'), on && !split ? { events: state.section === 'events', sports: sportsHere, sport: state.sport, list: shell.toList, pick: picks.onMap } : null);
-  document.body.classList.toggle('map-big', on && map.isBig());
-  // In the events map the list (cards, pager) steps aside for the map, as the sessions list does
-  // in the sports map. Its filter chips (kind, When, Near me) sit above the map and stay.
-  if (state.section === 'events') $('eventsPanel').hidden = on && !split;
-  // The map replaces the day's chart and lists (beside the map, only the chart); the free-courts and sources cards stay.
-  for (const id of ['glance', 'sessionsPanel', 'bookingCalendarsCard', 'venueCalendarsCard']) if (on && (!split || id === 'glance')) $(id).hidden = true;
-  if (!on) return;
-  const iso = WEEK[state.di];
-  const places = state.section === 'events' ? eventPlaces(home.shown(), NOW.iso) : state.to > state.di ? mergePlaces(sportDays(state, WEEK).map(mapPlaces)) : mapPlaces(iso);
-  // A link to a place on the map opens it once its data is here.
-  if (link.place && places.length) { if (places.some((p) => p.id === link.place)) state.place = link.place; link.place = null; }
-  if (state.place && !places.some((p) => p.id === state.place)) state.place = null;
-  $('mapTitle').textContent = state.section === 'events' ? `Events · ${home.label()}` : `${state.view === 'booking' ? 'Court booking' : 'Open play'} · ${state.di === 0 ? 'Today' : fmtDate(iso)}`;
-  drawMapPanel($('mapPanel'), mapPanel(places, iso, null));
-  renderPlaceSheet(places, iso);
-  await map.show(places, { section: state.section });
-}
+// When the map shows, its places and the place sheet (web/map-tab.ts, web/map-panels.ts).
+const mapTab = createMapTab({
+  st: state, link, save, syncUrl, dataBase: DATA, schedule: () => data.schedule, region: () => data.region, regions: () => data.regions(), maps: () => data.maps, regionEvents,
+  week: () => WEEK, now: () => NOW, tz: () => TZ, here: () => here, sessions, facilities, publicCourts, price: courtPrice, milesTo, placeMiles, card: cardContext,
+  events: () => ({ shown: home.shown(), label: home.label() }), upcoming: (id) => eventsData.upcoming(id, NOW.iso), occurrences: data.occurrences,
+  locate: () => { if (!loc.on()) loc.toggle(); }, chooseRegion: (id, o) => chooseRegion(id, o), sports: () => sportsHere, onSwitch: picks.onMap, toList: shell.toList,
+}, PAGES);
 
 let userPickedRegion = false; // once someone picks a city, a late "nearest city" answer never overrides it
 const loc = createLocation({ regions: () => data.regions(), region: () => data.region, switchCity: (id) => chooseRegion(id), changed: (h) => { here = h; if (h && $('citySheet').open) $('citySheet').close(); render(); },
@@ -535,4 +386,4 @@ await data.loadPrograms(); render();
 setInterval(() => { if (state.section === 'sports') renderMeta(); }, 60_000); // keep "x min ago" current while the page stays open (the events line is an absolute date)
 
 // Warm the map's libraries once the page is idle, so the first tap on Map doesn't wait for them.
-if (mapReady() && state.layout !== 'map') (window.requestIdleCallback ?? ((f) => setTimeout(f, 1500)))(() => map.preload());
+if (mapTab.ready() && state.layout !== 'map') (window.requestIdleCallback ?? ((f) => setTimeout(f, 1500)))(() => mapTab.preload());

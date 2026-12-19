@@ -1,6 +1,6 @@
 // The map (MapLibre): pins, the "+N more" folding, the picked place, the size button, and the
 // bubbles for other cities and, zoomed out, for the towns of this one. Moved out of app.js (#191);
-// app.js still decides what the places are and what the panels say, and passes them in.
+// map-panels.ts decides what the places are and what is said about them, and map-tab.ts passes them in.
 //
 // Near you (#239): when the viewer's location (📍) is inside the city, the map opens around them,
 // on the nearest dozen places (lib/near.js), with a "Near you · Plano" chip and an "All of …"
@@ -42,9 +42,7 @@ export type MapContext = {
   /** The picture leading an event pin (organizer photo or kind icon), as HTML. */
   pinVisual: (p: MapPlace) => string;
   /** Draw the place sheet for the current pick, and mark the rows under the map. */
-  drawPick: (places: MapPlace[]) => void;
-  /** The map couldn't load: say so under it. */
-  failed: () => void;
+  drawPick: () => void;
   /** Draw the map whole: a place was picked before it was drawn. */
   redraw: () => void;
   /** 📍 on the map with location off: turn it on (the browser asks the first time). */
@@ -285,7 +283,7 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     if (!view || !markers.length || $('mapCard').hidden) return false;
     const pick = ctx.pick();
     for (const m of markers) { const on = m.p.id === pick; m.el.classList.toggle('sel', on); m.el.setAttribute('aria-pressed', String(on)); }
-    ctx.drawPick(places);
+    ctx.drawPick();
     if (pick && shownPick !== pick) revealPick();
     shownPick = pick;
     ctx.syncUrl(); // the address names the open place, so the link can be shared
@@ -293,16 +291,16 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     return true;
   }
 
-  /** Draw the map with these places (the map card is already showing). */
-  async function show(next: MapPlace[], { section }: { section: string }) {
+  /** Draw the map with these places (the map card is already showing). False when its code didn't download. */
+  async function show(next: MapPlace[], { section }: { section: string }): Promise<boolean> {
     places = next;
     drawSize();
     busy(true); // the map's code, then its first tiles
     // A failed download is forgotten, so opening the map again tries again (Dec 6 2026: a rejected
     // promise was kept, and the map stayed broken until the page reloaded).
-    try { await loadLibs(); } catch { libs = null; busy(false); report('libs'); ctx.failed(); return; }
+    try { await loadLibs(); } catch { libs = null; busy(false); report('libs'); return false; }
     const gl = (window as any).maplibregl, region = ctx.region(), maps = ctx.maps();
-    if (!region || !maps) return;
+    if (!region || !maps) return true;
     if (!view) {
       const proto = new (window as any).pmtiles.Protocol();
       gl.addProtocol('pmtiles', proto.tile);
@@ -393,6 +391,7 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     ctx.syncUrl(); // the address names the open place, so the link can be shared
     renderCities();
     requestAnimationFrame(declutter);
+    return true;
   }
 
   /** Close the place sheet (✕, Esc, a tap on the map, a swipe down). */
@@ -403,7 +402,7 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     reported.add(stage);
     track('map', { stage, error, ms, app: /^https?:$/.test(location.protocol) ? 'web' : 'ios', region: ctx.region()?.id ?? '' });
   }
-  function close() { if (ctx.pick()) { ctx.setPick(null); ctx.save(); if (!showPick()) ctx.drawPick(places); } }
+  function close() { if (ctx.pick()) { ctx.setPick(null); ctx.save(); if (!showPick()) ctx.drawPick(); } }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ctx.pick() && !document.querySelector('dialog.sheet[open]')) close(); });
   // Swipe the sheet down by its handle or header to close it.
   {
