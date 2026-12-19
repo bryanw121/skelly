@@ -1,6 +1,68 @@
 {
  "runs": [
   {
+   "job": "scrape",
+   "at": "2026-12-19T20:59:57.421Z",
+   "hosts": {
+    "app.getopencourt.com": {
+     "requests": 279,
+     "ok": 279,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 38725
+    },
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 320
+    },
+    "volleyballaustin.leagueapps.com": {
+     "requests": 7,
+     "ok": 7,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1527
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2353
+    },
+    "www.meetup.com": {
+     "requests": 9,
+     "ok": 9,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3463
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 8,
+     "ok": 8,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2911
+    },
+    "reclub.co": {
+     "requests": 62,
+     "ok": 62,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 84170
+    }
+   }
+  },
+  {
    "job": "geocode",
    "at": "2026-12-19T18:37:06.985Z",
    "hosts": {}
@@ -2149,60 +2211,6 @@
    "job": "geocode",
    "at": "2026-12-16T22:30:10.430Z",
    "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-16T22:30:10.226Z",
-   "hosts": {
-    "allevents.in": {
-     "requests": 122,
-     "ok": 122,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 49512
-    },
-    "www.austintexas.org": {
-     "requests": 13,
-     "ok": 13,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 8566
-    },
-    "events.visitplano.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1862
-    },
-    "www.fortworth.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 527
-    },
-    "morimatchabar.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1141
-    },
-    "graph.facebook.com": {
-     "requests": 98,
-     "ok": 98,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 119445
-    }
-   }
   }
  ]
 }
