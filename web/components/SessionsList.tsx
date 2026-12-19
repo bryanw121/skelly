@@ -1,6 +1,6 @@
 // The Sports tab's day list (#list): open play and other sessions on the picked day, drawn live by
 // Preact as compact rows that open one sheet, the same as Events' (#280, components/SessionSheet.tsx).
-// app.js decides what each row says and does (a SessionView). Rows are keyed by session.
+// day-sessions.ts decides what each row says and does (a SessionView). Rows are keyed by session.
 import { mount } from './mount';
 import { Rail } from './Rail';
 import { SessionRow, SessionTile, refreshSession } from './SessionSheet';
@@ -18,10 +18,9 @@ export type SessionView = {
   start: string; // "7pm"
   end: string; // "to 9pm" or ''
   title: string;
-  titleHtml: string; // the title with the search words marked (escaped HTML)
+  query: string; // the words searched, marked in the title
   pill: { cls: string; label: string };
   venue: string;
-  where: string; // " · Austin · 2.3 mi"
   surface: { label: string; color: string };
   chips: string[]; // type or surface
   extras: string[]; // rink, level, "· $10"

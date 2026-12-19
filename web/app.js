@@ -3,19 +3,21 @@
 // A visitor loads one region. Times are shown in the region's own time zone, wherever the viewer is.
 
 import { startPings, track } from './usage.js';
-import { TIME_PRESETS, inWindow, presetOf, toHHMM, windowLabel, windowNote } from './when.js';
+import { TIME_PRESETS, presetOf, toHHMM, windowLabel, windowNote } from './when.js';
 import { createCalSheet, IOS } from './cal-sheet.ts';
 import { createDistance, fmtMiles } from './distance.ts';
-import { fmtT, hhmm, mins } from './times.ts';
+import { addDays, DAYS, daysBetween, dowOf, fmtDate } from './dates.ts';
+import { createDayList } from './day-list.ts';
+import { createDaySessions } from './day-sessions.ts';
+import { fmtT, hasEnded } from './times.ts';
 import { NO_PRICE, onDay, signupOf } from './out-links.ts';
 import { ownTitle } from './court-day.ts';
 import { courtId, sportPlaces } from './sport-places.ts';
 import { createCourtTimeline } from './components/CourtTimeline.tsx';
 import { metaLine, listWords } from './meta-line.ts';
-import { highlightParts, matchesText, sessionText } from './search.js';
 import { eventPlaceParts, eventPlaces, eventsForRegion, placeGroups, nextOn, checkedOn } from './events-ui.js';
 import { createViewState, PROGRAM_VIEWS } from './view-state.ts';
-import { byOf, SPORTS, sportOf, tabOf, tabsOf } from './sports.ts';
+import { SPORTS, sportOf, tabOf, tabsOf } from './sports.ts';
 import { normalWhen, stillOn } from './home.js';
 import { regionNow, watchClock } from './clock.ts';
 import { createHome } from './events-tab.tsx';
@@ -26,7 +28,6 @@ import { createSportsData, getJson } from './sports-data.ts';
 import { createHeadFold } from './head-fold.tsx';
 import { createSearch } from './search-box.ts';
 import { dataBase, pagesBase } from './pages.js';
-import { drawSessionsList } from './components/SessionsList.tsx';
 import { drawPrograms } from './components/ProgramsList.tsx';
 import { drawMapPanel, drawPlaceSheet } from './components/MapPanel.tsx';
 import { createMap } from './map/view.ts';
@@ -44,7 +45,6 @@ import { eventHours as hoursOf, eventVisualHtml } from './components/EventCard.t
 const PAGES = await pagesBase(); // '' next to the page, or the GitHub Pages address that answers (public/pages.js)
 
 const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
-const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /** A venue's published court price ("$40/hr"), unless it's past its review date. */
@@ -52,11 +52,6 @@ const courtPrice = (bl) => (bl?.price && !(bl.reviewBy && NOW.iso > bl.reviewBy)
 
 // The region's time zone (set from data/index.json); everything date- and time-like uses it.
 let TZ = 'America/Chicago';
-const addDays = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
-const dowOf = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); };
-const dateObj = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
-// A date always says its day of the week ("Fri, Nov 20"), unless the caller asks for another shape (a month, a year).
-const fmtDate = (iso, opts = { weekday: 'short', month: 'short', day: 'numeric' }) => dateObj(iso).toLocaleDateString('en-US', opts);
 const clock = (iso) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: TZ });
 /** "just now", "12 min ago", "3 hr ago", "on Oct 24": how long ago an ISO time was. */
 function ago(iso) {
@@ -104,69 +99,28 @@ const headFold = createHeadFold({ st: state, programView: () => !!PROGRAM_VIEWS[
   day: () => (state.to > state.di ? [state.di, state.to].map((i) => `${DAYS[dowOf(WEEK[i])]} ${+WEEK[i].slice(8)}`).join(' – ') : state.di === 0 ? 'Today' : state.di === 1 ? 'Tomorrow' : `${DAYS[dowOf(WEEK[state.di])]} ${+WEEK[state.di].slice(8)}`),
   tab: () => (state.tab !== 'all' ? tabsOf(state.sport)[state.tab]?.label ?? '' : '') });
 const picks = createSportsPicks({ st: state, save, render: () => render(), closeSheets });
-const sportsWhen = createSportsWhen({ st: state, today: () => picks.day(0), week: () => WEEK, count: (iso) => (state.view === 'booking' ? 0 : sessionsOn(iso).filter((x) => !hidden(x.f)).length), changed: () => { state.place = null; save(); render(); },
+const sportsWhen = createSportsWhen({ st: state, today: () => picks.day(0), week: () => WEEK, count: (iso) => (state.view === 'booking' ? 0 : sessions.on(iso).length), changed: () => { state.place = null; save(); render(); },
   dayName: (iso) => fmtDate(iso, { weekday: 'short', month: 'short', day: 'numeric' }), timeOn: () => !!state.win,
   level: () => ({ off: !SPORTS[state.sport].by || !!(SPORTS[state.sport].filter && state.view === 'booking'), on: state.tab !== 'all' && !!tabsOf(state.sport)[state.tab] }) });
 const shell = createShell({ st: state, region: () => data.region, regions: () => data.regions(), here: () => here, saved: () => home?.savedCount() ?? 0, mapReady: () => mapReady(),
   pick: (id) => { userPickedRegion = true; notePickedByHand(true); chooseRegion(id); }, changed: () => { state.place = null; save(); render(); } });
 
-// ---------- sessions ----------
-function freshness(x, iso) {
-  if (x.validUntil && iso > x.validUntil) return { k: 'expired', l: 'Season ended' };
-  if (x.startsOn && iso < x.startsOn) return { k: 'unverified', l: `Starts ${fmtDate(x.startsOn)}` };
-  if (x.canceled) return { k: 'canceled', l: 'Canceled' };
-  if (!x.verifiedAt || !x.start) return { k: 'unverified', l: 'Unconfirmed' };
-  if (x.checkFailed) return { k: 'recheck', l: "Couldn't recheck" };
-  if (x.sourceChanged) return { k: 'changed', l: 'Source changed' };
-  const age = Math.max(0, Math.round((dateObj(NOW.iso) - dateObj(x.verifiedAt)) / 864e5));
-  if (x.scheduleBasis === 'directory_listing') return { k: age <= 7 ? 'fresh' : age <= 21 ? 'aging' : 'stale', l: age === 0 ? 'Listed today' : `Listed ${age}d ago` };
-  if (age <= 7) return { k: 'fresh', l: x.scheduleBasis === 'published_recurring_hours'
-    ? (age === 0 ? 'Hours checked today' : `Hours checked ${age}d ago`)
-    : (age === 0 ? 'Verified today' : `Verified ${age}d ago`) };
-  if (age <= 21) return { k: 'aging', l: `Verified ${age}d ago` };
-  return { k: 'stale', l: `Stale · ${age}d` };
-}
-const hidden = (f) => !state.showAll && (f.k === 'expired' || f.k === 'unverified' || f.k === 'canceled');
-const matchTab = (x) => {
-  const sp = SPORTS[sportOf(x)];
-  if (state.tab === 'all' || !tabsOf(sportOf(x))[state.tab]) return true;
-  if (sp.filter) return sp.filter.match(x, state.tab);
-  return !sp.by || x[sp.by] === state.tab;
-};
-
-/** Text with the searched words marked. */
-const hl = (text) => (activeQuery() ? highlightParts(text, activeQuery()).map(([t, on]) => (on ? `<mark>${esc(t)}</mark>` : esc(t))).join('') : esc(text));
-function sessionsOn(iso, { ignoreTab = false, ignoreWindow = false } = {}) {
-  const dn = DAYS[dowOf(iso)];
-  const win = ignoreWindow ? null : activeWindow();
-  const q = ignoreWindow || state.section === 'events' ? '' : activeQuery();
-  return (data.schedule?.sessions || [])
-    .filter((x) => sportOf(x) === state.sport && (ignoreTab || matchTab(x)) && (x.date ? x.date === iso : (x.days || []).includes(dn)) && inWindow(x.start, x.end, win) && (!q || matchesText(sessionText(x, [tabOf(x).label]), q)))
-    .map((x) => ({ ...x, on: iso, f: freshness(x, iso) }));
-}
-
+// The day's sessions for the list, the chart, the map and the counts (web/day-sessions.ts).
 // Add to calendar: web/cal-sheet.ts draws the sheet.
 const cal = createCalSheet({
   today: () => NOW.iso,
   pickedDay: () => { const w = home?.when() ?? 'today'; return /^\d/.test(w) ? w : w === 'tomorrow' ? addDays(NOW.iso, 1) : NOW.iso; },
   fmtDate, fmtT,
 });
-/** A session on the day it is listed under. */
-const sessionCalItem = (x) => ({ title: x.title, date: x.date || x.on || WEEK[state.di], start: x.start, end: x.end, tz: TZ, location: [x.venue, x.city].filter(Boolean).join(', '), url: x.signup?.url || x.sourceUrl || '', details: [x.level, x.price].filter(Boolean).join(' · ') });
-/** A session on its day, in the calendar and in Saved. */
-const sessionKey = (x) => `s:${x.id}:${x.date || x.on || WEEK[state.di]}`;
+const sessions = createDaySessions({
+  st: state, schedule: () => data.schedule, cityName: () => data.region?.name?.split(',')[0] ?? '', week: () => WEEK, now: () => NOW, tz: () => TZ, win: activeWindow, query: activeQuery,
+  milesTo: (id) => milesTo(id), calendar: (key, item, from) => cal.open(key, item, from), save: (x, day) => home.toggleSession(x, day), isSaved: (key) => !!home?.isSessionSaved(key),
+});
+const dayList = createDayList({ sessions, today: () => NOW.iso, days: () => sportDays(state, WEEK), more: sportsWhen.moreDays, headsUp: () => headsUp(), act: { tomorrow: () => picks.day(1), view: picks.headsUp } });
 const eventCalendar = (ev, from) => cal.open(`ev:${ev.id}`, eventCalItem(ev), from);
 /** An event: its hours when it is a single day (a listed-days pop-up: its next day), otherwise the whole days it runs. */
 const eventCalItem = (ev) => ({ title: ev.title, date: ev.dates?.length ? nextOn(ev, NOW.iso) ?? ev.startDate : ev.startDate, endDate: ev.dates?.length ? undefined : ev.endDate, start: ev.startTime, end: ev.endTime, tz: TZ, location: ev.venue ?? '', url: ev.sourceUrl ?? '',
   details: [!ev.dates?.length && ev.endDate && ev.endDate !== ev.startDate && ev.startTime ? `${fmtT(ev.startTime)}${ev.endTime ? `–${fmtT(ev.endTime)}` : ''} each day` : '', ev.price ?? ''].filter(Boolean).join(' · ') });
-/** A venue's name and address for the Location block, or null without an address. */
-const placeOf = (venueId) => { const v = data.schedule?.venues?.find((x) => x.id === venueId); return v?.address ? { name: v.name, address: v.address } : null; };
-
-const sourceName = (id) => data.schedule?.sources?.find((s) => s.id === id)?.name ?? (id === 'manual' ? 'hand-checked' : id);
-/** Where a session's listing came from: its source, its price's, and the other sources that list it (merged into this one). */
-const sourceLinks = (x) => [{ label: 'Source', url: x.source }, { label: 'Price source', url: /^https?:\/\//.test(x.priceSource ?? '') ? x.priceSource : '' },
-  ...(x.alsoOn || []).map((a) => ({ label: `Also on ${sourceName(a.sourceId)}`, url: a.signup?.url || a.source, also: true }))].filter((l) => l.url);
-
 /** Each source for this sport: name, ok or not, how long ago it was checked, sessions found. */
 function renderSourceList() {
   const list = (data.schedule?.sources || []).filter((s) => (s.sport || 'volleyball') === state.sport);
@@ -195,7 +149,7 @@ function renderTabs() {
   const opts = [['all', sp.filter ? 'All levels' : 'All', null, sp.filter ? 'Everything on the day' : 'Every court type'], ...Object.entries(tabsOf(state.sport)).map(([k, v]) => [k, v.label, v.c, v.desc])];
   const isIn = (x, k) => k === 'all' || (sp.filter ? sp.filter.match(x, k) : x[sp.by] === k);
   // Counts are for the day being viewed, so they match the list the option leads to.
-  const day = sessionsOn(WEEK[state.di], { ignoreTab: true }).filter((x) => !hidden(x.f));
+  const day = sessions.on(WEEK[state.di], { ignoreTab: true });
   // Booking counts no sessions, so it shows (and announces) no count.
   const counting = state.view !== 'booking';
   drawLevelOptions($('tabs'), opts.map(([k, l, c, d]) => ({ id: k, label: l, color: c, desc: d, n: counting ? day.filter((x) => isIn(x, k)).length : 0, counting, on: state.tab === k })), picks.level);
@@ -205,82 +159,11 @@ function renderTabs() {
   $('levelNote').hidden = !sp.filter;
 }
 
-/**
- * What the day list says about one session (components/SessionsList.tsx draws it). A source that
- * failed keeps its last good sessions (#46): the card says so, with when it was last confirmed and a
- * link to the source. A rescheduled session says where it was ("Moved from Fri 7pm", lib/consolidate.js).
- * How full it is comes only from what the source says (#21): spots left of the cap, full / waitlist, or the cap.
- */
-function sessionView(x, { isToday, ended }) {
-  const past = ended(x);
-  const live = isToday && x.start && x.end && mins(x.start) <= NOW.minutes && NOW.minutes < mins(x.end) && x.f.k !== 'canceled';
-  const mi = milesTo(x.venueId);
-  const off = x.f.k === 'expired' || x.f.k === 'canceled';
-  const from = `from ${sourceName(x.fieldSources?.spotsLeft ?? x.sourceId)} at the last check`;
-  const capacity = x.full ? { cls: 'cap full', text: `· Full${x.waitlist ? ` · ${x.waitlist} on waitlist` : ''}`, title: from }
-    : Number.isFinite(x.spotsLeft) && x.capacity ? { cls: 'cap', text: `· ${x.spotsLeft} of ${x.capacity} spots left`, title: from }
-      : x.capacity ? { cls: 'cap', text: `· up to ${x.capacity}`, title: from } : null;
-  let moved = null;
-  if (x.status === 'rescheduled' && x.previousStart) { const [d, t] = x.previousStart.split(' '); moved = d === x.date ? fmtT(t) : `${fmtDate(d)}, ${fmtT(t)}`; }
-  const day = x.date || x.on || WEEK[state.di], calKey = sessionKey(x);
-  return {
-    key: `${x.id}|${x.date || x.on || ''}`,
-    dim: ['expired', 'unverified', 'canceled'].includes(x.f.k), unsure: x.f.k === 'recheck', past,
-    start: fmtT(x.start), end: x.end ? 'to ' + fmtT(x.end) : '',
-    title: x.title, titleHtml: hl(x.title),
-    pill: { cls: live ? 'fresh' : x.f.k, label: live ? (x.scheduleBasis ? 'Scheduled now' : 'Happening now') : x.f.l },
-    venue: x.venue, where: ` · ${x.city}${mi != null ? ` · ${fmtMiles(mi)}` : ''}`,
-    surface: { label: tabOf(x).label, color: tabOf(x).c },
-    chips: byOf(x) === 'surface' ? [x.type] : x.surface && x.surface !== 'indoor' ? [cap(x.surface)] : [],
-    extras: [x.rink, x.level, x.price ? `· ${x.price}` : ''].filter(Boolean),
-    capacity,
-    recheck: x.f.k === 'recheck' ? { last: x.verifiedAt === NOW.iso ? 'earlier today' : fmtDate(x.verifiedAt), source: x.source || null } : null,
-    moved, fit: windowNote(x.start, x.end, activeWindow()) || '',
-    signup: signupOf(x), calendar: off ? null : (from) => cal.open(calKey, sessionCalItem(x), from),
-    save: off ? null : () => home.toggleSession(x, day), saved: !off && !!home?.isSessionSaved(calKey),
-    note: x.note ?? '', links: sourceLinks(x), city: x.city ?? '', miles: mi != null ? fmtMiles(mi) : '', mi, price: x.price ?? '', live, place: placeOf(x.venueId),
-  };
-}
-const dayHeading = (di) => (di === 0 ? 'Today · ' : di === 1 ? 'Tomorrow · ' : '') + fmtDate(WEEK[di], { weekday: 'long', month: 'short', day: 'numeric' });
-function renderList(di = state.di, el = $('list'), title = $('dayTitle')) {
-  const iso = WEEK[di], isToday = di === 0;
-  title.textContent = dayHeading(di);
-  const all = sessionsOn(iso).sort((a, b) => (a.start || '99').localeCompare(b.start || '99'));
-  const shown = all.filter((x) => !hidden(x.f));
-  // Today, sessions that have ended fold into one line at the top, so the first thing on a phone is
-  // what's on now and next; the "Now" heading sits above them. Other days list in time order.
-  const ended = (x) => isToday && x.end && mins(x.end) <= NOW.minutes;
-  const view = (x) => sessionView(x, { isToday, ended });
-  const earlier = shown.filter(ended), rest = shown.filter((x) => !ended(x));
-  const hiddenN = all.length - shown.length;
-  let empty = null;
-  if (!shown.length) {
-    const sp = SPORTS[state.sport];
-    const label = state.tab === 'all' || !tabsOf(state.sport)[state.tab] ? '' : tabsOf(state.sport)[state.tab].label.toLowerCase() + ' ';
-    const hint = !sp.courts ? sp.empty
-      : state.tab === 'grass' ? `Grass has no scheduled play${data.region ? ` in ${data.region.name.split(',')[0]}` : ''}. Choose Court booking to find public courts.` : 'Choose Court booking to see rental availability and free public courts.';
-    empty = { lead: `No confirmed ${label}${sp.noun}${isToday ? ' today' : ''}.`, hidden: hiddenN ? `${hiddenN} ended, canceled or unconfirmed hidden. ` : '', hint };
-  }
-  drawSessionsList(el, {
-    status: 'list', sport: state.sport, day: fmtDate(iso, { weekday: 'short', month: 'short', day: 'numeric' }),
-    headsUp: isToday ? headsUp() : null,
-    act: { tomorrow: () => picks.day(1), view: picks.headsUp },
-    earlier: empty ? [] : earlier.map(view),
-    now: !empty && isToday && rest.length ? `Now · ${fmtT(hhmm(NOW.minutes))}` : null,
-    nothingElse: !empty && isToday && !rest.length && earlier.length > 0,
-    rest: empty ? [] : rest.map(view),
-    empty,
-    hiddenNote: !empty && hiddenN ? `${hiddenN} ended, canceled or unconfirmed session${hiddenN > 1 ? 's' : ''} hidden.` : '',
-  });
-  // A range of days (#350): each later day's list follows the first's.
-  if (el.id === 'list') sportsWhen.moreDays(Math.max(0, state.to - state.di)).forEach((d, k) => renderList(state.di + k + 1, d.list, d.title));
-}
-
 function renderVenueCalendars() {
   const venues = (data.schedule?.venues || []).filter((v) => v.calendarLink?.sport === state.sport && /^https?:\/\//.test(v.calendarLink.url));
   $('venueCalendarsCard').hidden = state.view === 'booking' || !venues.length;
   drawVenueCalendars($('venueCalendars'), venues.map((v) => ({
-    key: v.id, name: v.name, city: v.city, place: placeOf(v.id), note: v.calendarLink.note,
+    key: v.id, name: v.name, city: v.city, place: sessions.placeOf(v.id), note: v.calendarLink.note,
     stale: !!(v.calendarLink.reviewBy && NOW.iso > v.calendarLink.reviewBy),
     details: (v.calendarLink.details ?? []).map((d) => ({ label: d.label, text: d.text, url: /^https?:\/\//.test(d.url) ? d.url : null })),
     reviewedOn: v.calendarLink.reviewedOn, url: onDay(v.calendarLink.url, WEEK[state.di]),
@@ -313,7 +196,7 @@ function renderCalendarModes() {
     const stale = v.bookingLink.reviewBy && NOW.iso > v.bookingLink.reviewBy;
     const own = stale ? 'Published rates need rechecking; consult the venue for current prices.' : v.bookingLink.note !== common ? v.bookingLink.note : '';
     return { key: v.id, name: v.name, city: v.city, miles: mi != null ? ` · ${fmtMiles(mi)}` : '', price: courtPrice(v.bookingLink) || null, noPrice: NO_PRICE,
-      url: onDay(v.bookingLink.url, WEEK[state.di]), place: placeOf(v.id), note: own || '', priceSource: /^https:\/\//.test(v.bookingLink.source || '') ? v.bookingLink.source : null };
+      url: onDay(v.bookingLink.url, WEEK[state.di]), place: sessions.placeOf(v.id), note: own || '', priceSource: /^https:\/\//.test(v.bookingLink.source || '') ? v.bookingLink.source : null };
   }));
 }
 
@@ -348,7 +231,7 @@ const facilities = () => regionCourts().flatMap((v) => v.facilities.map((f) => (
 const timeline = createCourtTimeline({ card: $('glance'), cal: $('cal'), title: $('calTitle'), key: document.querySelector('#glance .key'), note: $('calNote'), errors: $('calErrors') });
 function renderGlance() {
   const iso = WEEK[state.di], isToday = state.di === 0, booking = state.view === 'booking', live = booking && liveCourts(), sp = SPORTS[state.sport];
-  const timed = (opts) => sessionsOn(iso, opts).filter((x) => !hidden(x.f) && x.start && x.end).sort((a, b) => a.start.localeCompare(b.start));
+  const timed = (opts) => sessions.on(iso, opts).filter((x) => x.start && x.end).sort((a, b) => a.start.localeCompare(b.start));
   timeline.render({
     hidden: state.section === 'events' || (booking && !live), booking, live, iso, now: isToday ? NOW.minutes : null, dayKey: [state.sport, state.view, iso, state.tab].join('|'),
     title: `${booking ? 'Court bookings' : sp.chart ?? 'Open-play calendar'} · ${isToday ? 'today' : fmtDate(iso)}`, group: sp.group,
@@ -406,8 +289,7 @@ function renderNoSchedule() {
   for (const id of ['glance', 'bookingCalendarsCard', 'venueCalendarsCard', 'courtsCard', 'sessionFreshness', 'sourcesLink']) $(id).hidden = true;
   $('sessionsPanel').hidden = !!PROGRAM_VIEWS[state.view] || document.body.classList.contains('layout-map');
   if (!PROGRAM_VIEWS[state.view]) { $('asof').textContent = ''; drawFooter($('footer'), ''); }
-  $('dayTitle').textContent = dayHeading(state.di); sportsWhen.moreDays(0);
-  drawSessionsList($('list'), data.scheduleError ? { status: 'error', message: data.scheduleError } : { status: 'loading', city: data.region?.name?.split(',')[0] ?? 'schedules' });
+  dayList.without(data.scheduleError ? { status: 'error', message: data.scheduleError } : { status: 'loading', city: data.region?.name?.split(',')[0] ?? 'schedules' });
 }
 function render() {
   syncUrl(); shell.render(); renderSports();
@@ -424,7 +306,7 @@ function render() {
   // Without the day's schedule, Leagues and Tournaments (their own file) still work.
   if (!data.schedule) { if (data.programs || data.programsError) { renderCalendarModes(); renderSignups(); } renderNoSchedule(); headFold.fit(); return; }
   if (!['volleyball', 'pickleball'].includes(state.sport)) state.view = 'openplay';
-  renderTabs(); renderWhenSheet(); search.render(); sportsWhen.render(); renderCalendarModes(); renderGlance(); renderList(); renderVenueCalendars(); renderPublicCourts(); renderMeta(); renderMap(); renderSignups(); headFold.fit();
+  renderTabs(); renderWhenSheet(); search.render(); sportsWhen.render(); renderCalendarModes(); renderGlance(); dayList.render(); renderVenueCalendars(); renderPublicCourts(); renderMeta(); renderMap(); renderSignups(); headFold.fit();
 }
 
 // ---------- events ----------
@@ -449,7 +331,7 @@ const regionEvents = () => (eventsData.feed ? eventsForRegion(eventsData.feed, d
 /** Sports' What time? sheet (open play), drawn by components/Sheets.tsx. */
 function renderWhenSheet() {
   const preset = presetOf(state.win), own = state.win && !preset;
-  drawWhenSheet($('whenOpts'), { time: picks.time, range: picks.range, presets: TIME_PRESETS, on: preset?.id ?? null, n: sessionsOn(WEEK[state.di]).filter((x) => !hidden(x.f)).length,
+  drawWhenSheet($('whenOpts'), { time: picks.time, range: picks.range, presets: TIME_PRESETS, on: preset?.id ?? null, n: sessions.on(WEEK[state.di]).length,
     own: own ? { from: toHHMM(state.win.from), to: state.win.to < 1440 ? toHHMM(state.win.to) : '' } : null });
 }
 function renderEvents() {
@@ -473,7 +355,7 @@ function renderEvents() {
 // sign-up happens on the organizer's site. Each has its own tab, filtered by host; Tournaments
 // also lists the rest of the region's state (NAGVA) after the region's own, since people travel for them.
 const regionState = () => data.region?.name?.match(/,\s*([A-Z]{2})$/)?.[1] ?? null;
-const daysUntil = (iso) => Math.round((dateObj(iso) - dateObj(NOW.iso)) / 864e5);
+const daysUntil = (iso) => daysBetween(NOW.iso, iso);
 /**
  * This sport's leagues or tournaments here. Tournaments also take the rest of the region's state
  * (NAGVA's Texas tournaments, which people travel for), listed after the region's own.
@@ -634,7 +516,7 @@ function cityCount(r) {
 function mapPlaces(iso) {
   const booking = state.view === 'booking';
   return sportPlaces({ iso, today: WEEK[0], now: NOW.minutes, booking, sport: state.sport, cityName: data.region?.name?.split(',')[0] ?? '', venues: data.schedule?.venues || [],
-    sessions: sessionsOn(iso, { ignoreTab: booking }).filter((x) => !hidden(x.f)), facilities: facilities(), publicCourts: publicCourts(), price: courtPrice, monthYear: (d) => fmtDate(d, { month: 'short', year: 'numeric' }) });
+    sessions: sessions.on(iso, { ignoreTab: booking }), facilities: facilities(), publicCourts: publicCourts(), price: courtPrice, monthYear: (d) => fmtDate(d, { month: 'short', year: 'numeric' }) });
 }
 
 /** The events map's place list, or (with `pickId`) that place's events for the place sheet. */
@@ -665,7 +547,7 @@ function eventsPanel(places, pickId) {
 function mapPanel(places, iso, pickId) {
   if (state.section === 'events') return eventsPanel(places, pickId);
   const p = places.find((x) => x.id === pickId);
-  const untimed = state.view === 'openplay' ? sessionsOn(iso).filter((y) => !hidden(y.f) && !(data.schedule?.venues || []).some((v) => v.id === y.venueId && Number.isFinite(v.lat))).length : 0;
+  const untimed = state.view === 'openplay' ? sessions.on(iso).filter((y) => !(data.schedule?.venues || []).some((v) => v.id === y.venueId && Number.isFinite(v.lat))).length : 0;
   const unplaced = state.view === 'booking' ? publicCourts().filter((c) => !Number.isFinite(c.lat)).length : 0;
   const free = places.filter((x) => x.court).length;
   if (!p) {
@@ -689,17 +571,15 @@ function mapPanel(places, iso, pickId) {
       place: c.address ? { name: c.park, address: c.address, dest: `${c.park}, ${c.address}, ${data.region?.name || ''}` } : null };
   }
   const mi = milesTo(p.id), cost = courtPrice(p.booking);
-  const ended = (x) => state.di === 0 && x.end && mins(x.end) <= NOW.minutes;
-  const sessions = p.sessions.map((x) => {
-    const own = ownTitle(x) || x.title;
-    const off = ended(x) || x.f?.k === 'canceled';
-    return { key: `${x.id}|${x.date || x.on || ''}`, past: !!ended(x), time: x.start ? `${fmtT(x.start)}${x.end ? `–${fmtT(x.end)}` : ''}` : 'Any time',
-      what: `${own}${x.level && !own.includes(x.level) ? ` · ${x.level}` : ''}`, price: x.price || '', signup: signupOf(x), calendar: off ? null : (from) => cal.open(sessionKey(x), sessionCalItem(x), from), title: x.title };
+  const rows = p.sessions.map((x) => {
+    const own = ownTitle(x) || x.title, past = x.on === NOW.iso && hasEnded(x, NOW.minutes);
+    return { key: `${x.id}|${x.date || x.on || ''}`, past, time: x.start ? `${fmtT(x.start)}${x.end ? `–${fmtT(x.end)}` : ''}` : 'Any time',
+      what: `${own}${x.level && !own.includes(x.level) ? ` · ${x.level}` : ''}`, price: x.price || '', signup: signupOf(x), calendar: past ? null : sessions.calendar(x), title: x.title };
   });
   return { kind: 'venue', status: state.view === 'booking' ? p.status : null, name: p.name, sub: `${p.city}${mi != null ? ` · ${fmtMiles(mi)}` : ''}`,
     price: state.view === 'booking' ? { text: cost || null, none: NO_PRICE } : null,
     book: p.booking?.url ? { url: onDay(p.booking.url, iso), name: p.name } : null,
-    sessions, emptyNote: state.view === 'booking' ? 'No public sessions here on this day; book a court on the venue\'s site.' : 'Nothing else here on this day.', place: placeOf(p.id) };
+    sessions: rows, emptyNote: state.view === 'booking' ? 'No public sessions here on this day; book a court on the venue\'s site.' : 'Nothing else here on this day.', place: sessions.placeOf(p.id) };
 }
 
 /**
