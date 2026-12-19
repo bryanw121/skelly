@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T23:50:50.344Z",
+ "generatedAt": "2026-12-19T02:30:07.427Z",
  "regions": [
   {
    "id": "austin",
@@ -33,7 +33,7 @@
      "venue": "Austin PickleHaus",
      "city": "Pflugerville",
      "sport": "pickleball",
-     "sessions": 111,
+     "sessions": 112,
      "pinned": true,
      "booking": true,
      "via": [
@@ -45,7 +45,19 @@
      "venue": "Eastside Paddle Club",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 102,
+     "sessions": 103,
+     "pinned": true,
+     "booking": true,
+     "via": [
+      "austin-club-openplay"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Austin Pickle Ranch",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 84,
      "pinned": true,
      "booking": true,
      "via": [
@@ -58,18 +70,6 @@
      "city": "Austin",
      "sport": "pickleball",
      "sessions": 84,
-     "pinned": true,
-     "booking": true,
-     "via": [
-      "austin-club-openplay"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Austin Pickle Ranch",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 76,
      "pinned": true,
      "booking": true,
      "via": [
@@ -501,6 +501,18 @@
      "lead": true
     },
     {
+     "venue": "Tellepsen Family Downtown YMCA",
+     "city": "Houston",
+     "sport": "volleyball",
+     "sessions": 2,
+     "pinned": true,
+     "booking": false,
+     "via": [
+      "houston-reclub"
+     ],
+     "lead": true
+    },
+    {
      "venue": "The Zone",
      "city": "Houston",
      "sport": "volleyball",
@@ -550,18 +562,6 @@
     },
     {
      "venue": "Skyline Volleyball Academy",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
-     "venue": "Tellepsen Family Downtown YMCA",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,

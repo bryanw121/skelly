@@ -1,6 +1,68 @@
 {
  "runs": [
   {
+   "job": "scrape",
+   "at": "2026-12-19T02:19:50.321Z",
+   "hosts": {
+    "app.getopencourt.com": {
+     "requests": 303,
+     "ok": 303,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 44493
+    },
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 338
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 8,
+     "ok": 8,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 4253
+    },
+    "sweatpals.com": {
+     "requests": 4,
+     "ok": 4,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3569
+    },
+    "reclub.co": {
+     "requests": 68,
+     "ok": 68,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 79155
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2722
+    },
+    "parks.georgetown.org": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 56
+    }
+   }
+  },
+  {
    "job": "geocode",
    "at": "2026-12-18T23:50:50.044Z",
    "hosts": {
@@ -2312,68 +2374,6 @@
      "failed": 6,
      "skipped": 0,
      "ms": 87699
-    }
-   }
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-16T03:48:33.411Z",
-   "hosts": {
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 273
-    },
-    "app.getopencourt.com": {
-     "requests": 315,
-     "ok": 315,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 55852
-    },
-    "sweatpals.com": {
-     "requests": 4,
-     "ok": 4,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2528
-    },
-    "apps.daysmartrecreation.com": {
-     "requests": 9,
-     "ok": 9,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2703
-    },
-    "reclub.co": {
-     "requests": 63,
-     "ok": 63,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 88115
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2748
-    },
-    "parks.georgetown.org": {
-     "requests": 1,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 37
     }
    }
   }
