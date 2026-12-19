@@ -6,6 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { parseSync, traverse } from '@babel/core';
 
 const src = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
 const budget = JSON.parse(readFileSync(new URL('../web/app-js-budget.json', import.meta.url), 'utf8'));
@@ -28,4 +29,17 @@ test('web/app-js-budget.json is lowered when app.js shrinks, so it records the p
   for (const k of ['lines', 'innerHTML', 'addEventListener', 'functions']) {
     assert.equal(budget[k], now[k], `web/app.js now has ${now[k]} ${k}: set "${k}" to ${now[k]} in web/app-js-budget.json.`);
   }
+});
+
+// app.js isn't type-checked, so a helper moved out while something still calls it builds fine and
+// breaks only when that line runs (a missed `regionData` left the court calendars loading forever).
+const BROWSER = ['AbortController', 'CSS', 'clearInterval', 'clearTimeout', 'console', 'document', 'fetch', 'history', 'localStorage', 'location', 'matchMedia', 'navigator', 'performance', 'queueMicrotask', 'requestAnimationFrame', 'sessionStorage', 'setInterval', 'setTimeout', 'undefined', 'window'];
+export function undefinedNames(text) {
+  let names = [];
+  traverse(parseSync(text, { sourceType: 'module', configFile: false, babelrc: false }), { Program(p) { names = Object.keys(p.scope.globals); p.stop(); } });
+  return names.filter((n) => !BROWSER.includes(n) && !(n in globalThis));
+}
+test('web/app.js uses no name that is not defined, so a half-finished move fails here', () => {
+  assert.deepEqual(undefinedNames('const a = 1; a; gone();'), ['gone']);
+  assert.deepEqual(undefinedNames(src), []);
 });
