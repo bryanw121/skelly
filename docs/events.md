@@ -156,6 +156,8 @@ A failed load writes `scrape-failures/events.md` and opens (or updates) one issu
 "Events load: database write failed"; the issue closes when a load succeeds again.
 Without `DATABASE_URL` the load is skipped and the JSON feed stays the fallback.
 
+Push alerts (#376, `lib/push.js`) trust only what a source says. An event a source marks cancelled or postponed leaves a tombstone (`event-tombstones.json`, `lib/hedging.js`); the load writes that on its row (`attributes.callOff`), and whoever saved it is told. An event that just drops off a listing page alerts nobody: 243 did in ten days of December 2026 before their day, with nothing to say they were cancelled. A run of several days is reminded on the first day still ahead and on its last day; an event without a start time at 9 AM that day.
+
 ## Local commands
 
 ```sh

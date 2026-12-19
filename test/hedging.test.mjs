@@ -28,7 +28,7 @@ test('applyTombstones: a cancelled event leaves, and its twin from another sourc
   const twin = { ...ev('b', { title: 'Winter Market', venue: 'Mueller', sourceId: 'other' }) };
   const r1 = applyTombstones([cancelled, ev('c')], [], TODAY);
   assert.deepEqual(r1.events.map((e) => e.id), ['c']);
-  assert.equal(r1.tombstones.length, 1);
+  assert.deepEqual(r1.tombstones.map((t) => t.callOff), ['postponed'], 'and how it was called off, for the alert (#376)');
   const r2 = applyTombstones([twin, ev('c')], r1.tombstones, TODAY);
   assert.deepEqual(r2.events.map((e) => e.id), ['c'], 'the same market from another source stays out');
   assert.deepEqual(applyTombstones([], r1.tombstones, '2026-12-06').tombstones, [], 'forgotten after its date');
