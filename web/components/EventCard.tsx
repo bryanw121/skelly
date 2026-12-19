@@ -6,6 +6,7 @@ import { MapsLinks } from './MapsLinks';
 import { mount } from './mount';
 import type { SkellyEvent } from '../types';
 import { todayPill } from '../home.js';
+import { eventHours } from '../times';
 import { eventCta, eventKind, eventPlaceParts, eventSummary, eventTags, eventWhen, kindLabel, lastChance, tagLabel, avatarPath, igEmbedUrl } from '../events-ui.js';
 import { EVENT_ICONS, eventIcon as iconOfJs, eventTopics, highlightParts, searchTagLabel, searchTags } from '../search.js';
 
@@ -77,8 +78,6 @@ export function EventFacts({ ev, today, price = true }: { ev: Ev; today: string;
 }
 export const hasFacts = (ev: Ev, today: string, price = true) => !!(lastChance(ev, today) || (searchTags(ev) as string[]).includes('free') || (price && ev.price));
 
-/** Its hours ("11am", "5pm–10pm"), or '' when the source gave none. */
-export const eventHours = (ev: Ev, fmtTime: (t: string) => string) => (ev.startTime ? `${fmtTime(ev.startTime)}${ev.endTime ? `–${fmtTime(ev.endTime)}` : ''}` : '');
 /** What to say in their place: where the hours are. */
 export const noHours = (ev: Ev) => (safeUrl(ev.sourceUrl) ? `Hours on the ${eventCta(ev) === 'See the post' ? 'post' : 'event page'}` : 'Hours not listed');
 

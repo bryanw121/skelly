@@ -14,14 +14,15 @@ export type SportPlace = {
   done: boolean; full: boolean; live: boolean; detail: string; status: string; label: string; aria: string;
 };
 export type SportPlacesInput = {
-  iso: string;
+  iso: string; // the day picked, or the first of them
   today: string;
   now: number; // minutes from midnight in the region
   booking: boolean; // Court booking, else open play
   sport: string;
   cityName: string; // the region's own name ("Austin"), left off the front of its venues' pins
   venues: Venue[];
-  sessions: PlaceSession[]; // the day's, without the hidden ones
+  sessions: PlaceSession[]; // without the hidden ones: the day's, or (each with its day, `on`) every picked day's
+  dayName?: (iso: string) => string; // several days picked: "Sat", said with the next session's time
   facilities: Facility[]; // live court calendars here
   publicCourts: PublicCourt[]; // free public courts for this sport and court type
   price: (b: BookingLink | null) => string;
@@ -44,7 +45,7 @@ export const courtId = (c: { park: string }) => `court:${c.park.toLowerCase().re
 
 /** What a pin and its row say: { detail (the pin), status (the row), and whether it's dimmed }. */
 function words(p: Pick<SportPlace, 'id' | 'sessions' | 'booking' | 'court'>, m: SportPlacesInput): Pick<SportPlace, 'done' | 'full' | 'live' | 'detail' | 'status'> {
-  const isToday = m.iso === m.today;
+  const isToday = m.iso === m.today, onToday = (x: PlaceSession) => (x.on ?? m.iso) === m.today;
   if (p.court) {
     // A free court: how many, what surface, lit or not; closed ones stay on the map, dimmed.
     const c = p.court, closed = !!c.closedUntil && m.today < c.closedUntil;
@@ -63,14 +64,15 @@ function words(p: Pick<SportPlace, 'id' | 'sessions' | 'booking' | 'court'>, m: 
           : `All courts booked${isToday ? ' for the rest of today' : ''}` };
   }
   // Today, a pin names the next session (ended ones stay in the place's day, dimmed, as in the list).
-  const left = p.sessions.filter((x) => !(isToday && hasEnded(x, m.now)));
+  const left = p.sessions.filter((x) => !(onToday(x) && hasEnded(x, m.now)));
   if (p.sessions.length && !left.length) return { done: true, full: false, live: false, detail: 'ended', status: "Today's sessions have ended" };
-  const next = left.find((x) => x.start)?.start, more = left.length - 1, n = plural(left.length, 'session');
+  const first = left.find((x) => x.start), next = first?.start, more = left.length - 1, n = plural(left.length, 'session');
+  const day = m.dayName && first && !onToday(first) ? `${m.dayName(first.on ?? m.iso)} ` : '';
   return { done: false, full: false, live: false, detail: next ? `${shortMin(mins(next))}${more > 0 ? ` +${more}` : ''}` : n,
-    status: `${n}${left.length < p.sessions.length ? ' still to come' : ''}${next ? ` · next ${fmtT(next)}` : ''}` };
+    status: `${n}${left.length < p.sessions.length ? ' still to come' : ''}${next ? ` · next ${day}${fmtT(next)}` : ''}` };
 }
 
-/** Places on the map for this sport, day and view. */
+/** Places on the map for this sport, view and day (or days: a place open on several has all their sessions). */
 export function sportPlaces(m: SportPlacesInput): SportPlace[] {
   type Bare = Pick<SportPlace, 'id' | 'name' | 'short' | 'city' | 'lat' | 'lng' | 'sessions' | 'booking' | 'court'>;
   const venues = new Map(m.venues.filter(placed).map((v) => [v.id, v]));
@@ -89,7 +91,7 @@ export function sportPlaces(m: SportPlacesInput): SportPlace[] {
   // Free public courts (first come, no booking) with coordinates get their own pins.
   if (m.booking) for (const c of m.publicCourts.filter(placed)) out.set(courtId(c), { id: courtId(c), name: c.park, short: courtPinName(c.park), city: 'Free public court', lat: c.lat!, lng: c.lng!, sessions: [], booking: null, court: c });
   return [...out.values()].map((p) => {
-    p.sessions.sort((a, b) => (a.start || '99').localeCompare(b.start || '99'));
+    p.sessions.sort((a, b) => (a.on ?? '').localeCompare(b.on ?? '') || (a.start || '99').localeCompare(b.start || '99'));
     const w = words(p, m);
     return { ...p, ...w, label: w.detail, aria: `${p.name}: ${w.status}` };
   });

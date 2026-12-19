@@ -32,3 +32,5 @@ export function fmtRange(a: number, b: number) {
   const s = parts(hhmm(a)), e = parts(hhmm(b));
   return `${s.t}${s.pm === e.pm ? '' : s.pm ? 'p' : 'a'}–${e.t}${e.pm ? 'p' : 'a'}`;
 }
+/** An event's hours ("11am", "5pm–10pm"), or '' when its source gave none. */
+export const eventHours = (ev: { startTime?: string; endTime?: string }, fmt: (t: string) => string = fmtT) => (ev.startTime ? `${fmt(ev.startTime)}${ev.endTime ? `–${fmt(ev.endTime)}` : ''}` : '');

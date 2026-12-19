@@ -1,8 +1,9 @@
 // What goes with the map, drawn live by Preact: the list of places under it (#mapPanel) and the
 // place sheet over it (#placeSheet). For Events: places grouped like the list (On now, This week…)
 // and, for a picked place, the same event cards as the list. For Sports: the day's places nearest
-// first and, for a picked one, its sessions, a Book button or a free court's directions. app.js
-// decides what each says.
+// first and, for a picked one, its sessions, a Book button or a free court's directions.
+// map-panels.ts decides what each says; map-tab.ts draws them.
+import { Fragment } from 'preact';
 import { mount } from './mount';
 import type { SkellyEvent } from '../types';
 import { EventCard, EventFacts, EventKicker, EventVisual, Directions, hasFacts, type CardContext } from './EventCard';
@@ -11,14 +12,14 @@ import type { Signup } from './SessionsList';
 
 export type EventPlaceRow = { id: string; on: boolean; lead: SkellyEvent | null; holder: { avatar?: string }; title: string; more: number; at: string; status: string; hours: string };
 export type SportPlaceRow = { id: string; on: boolean; dim: boolean; name: string; at: string; status: string };
-export type SessionItem = { key: string; past: boolean; time: string; what: string; price: string; signup: Signup; calendar: ((opener: Element) => void) | null; title: string };
+export type SessionItem = { key: string; past: boolean; time: string; day?: string; what: string; price: string; signup: Signup; calendar: ((opener: Element) => void) | null; title: string };
 /** A row's tap: opens that place's day, or closes it. */
 type Pick = (id: string) => void;
 
 export type MapPanelProps =
   | { kind: 'event-places'; count: number; groups: { key: string; label: string; sub: string; rows: EventPlaceRow[] }[]; today: string; dataBase: string; pick: Pick }
   | { kind: 'event-place'; name: string; sub: string; events: SkellyEvent[]; ctx: CardContext }
-  | { kind: 'sport-places'; hintHtml: string; rows: SportPlaceRow[]; pick: Pick }
+  | { kind: 'sport-places'; hint: { bold: string; text: string }[]; rows: SportPlaceRow[]; pick: Pick }
   | { kind: 'court'; status: string; park: string; sub: string; note: string; place: Place }
   | { kind: 'venue'; status: string | null; name: string; sub: string; price: { text: string | null; none: string } | null; book: { url: string; name: string } | null; sessions: SessionItem[]; emptyNote: string; place: Place };
 
@@ -64,7 +65,7 @@ export function MapPanel(p: MapPanelProps) {
     case 'sport-places':
       return (
         <>
-          <p class="map-hint" dangerouslySetInnerHTML={{ __html: p.hintHtml }} />
+          <p class="map-hint">{p.hint.map((h) => <Fragment key={h.bold}><b>{h.bold}</b>{h.text}</Fragment>)}</p>
           <ul class="place-list">
             {p.rows.map((x) => (
               <li key={x.id}>
@@ -97,7 +98,7 @@ export function MapPanel(p: MapPanelProps) {
             <div class="g-pop map-sessions">
               {p.sessions.map((x) => (
                 <div class={`pop-item${x.past ? ' past' : ''}`} key={x.key}>
-                  <span class="pop-t">{x.time}</span>
+                  <span class="pop-t">{x.day ? <small>{x.day}</small> : null}{x.time}</span>
                   <span class="pop-w">{x.what}{x.price ? <small>{x.price}</small> : null}</span>
                   <span class="pop-a"><SignupLinks s={x.signup} />{x.calendar ? <button type="button" class="cal-add" data-cal onClick={(e) => x.calendar!(e.currentTarget)} aria-haspopup="dialog" aria-label={`Add ${x.title} to your calendar`}><span aria-hidden="true">＋</span> Calendar</button> : null}</span>
                 </div>
@@ -110,7 +111,8 @@ export function MapPanel(p: MapPanelProps) {
   }
 }
 
-export const drawMapPanel = (el: HTMLElement, p: MapPanelProps) => mount(<MapPanel {...p} />, el);
+/** The list under the map; `failed`: the map's code didn't download, said once over the list. */
+export const drawMapPanel = (el: HTMLElement, p: MapPanelProps, failed = false) => mount(<>{failed ? <p class="note">The map could not load. Switch to List.</p> : null}<MapPanel {...p} /></>, el);
 
 /** The place sheet: a handle, ✕ and the picked place (or nothing). */
 export const drawPlaceSheet = (el: HTMLElement, s: { id: string; name: string; panel: MapPanelProps; close: () => void } | null) => mount(s ? (

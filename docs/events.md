@@ -121,7 +121,7 @@ links carry `?type=`, `?tag=`, `?weekend=1` (old `?cat=` links still work). Help
 `test/events-ui.test.mjs`.
 
 The floating List/Map button switches to the map: one pin per venue. Tapping a pin (or its row
-under the map) opens the **place sheet** (`renderPlaceSheet` in `app.js`), in the page's own
+under the map) opens the **place sheet** (`web/map-tab.ts`, its words in `web/map-panels.ts`), in the page's own
 colours: a bottom sheet over the map on a phone, a panel docked at the map's left from 760px.
 ✕, Esc, a tap on the map or a swipe down closes it. Sports pins use the same sheet.
 
