@@ -9,6 +9,11 @@
 //   GET /v1/days?city=&from=&to=    per day: how many events and sessions (the day chips, calendar dots)
 //   GET /v1/programs?city=&sport=   leagues and tournaments open for sign-up in a city, and its
 //                                   state's statewide ones (no day window: they run for weeks)
+//   GET /v1/cities                  the cities: name, time zone, center, towns, sports, counts
+//   GET /v1/places?city=&kind=      venues, free public courts, open hours (all-day open play, which
+//                                   /v1/sessions leaves out) and markets with no listed hours
+//   GET /v1/sources?city=           what feeds the city and whether each is working
+//   GET /v1/courts?city=&sport=     court calendars: opening hours and booked times per court
 //   events also take &category=, &q= (title, venue, tags) and &near=lat,lng (nearest first)
 //   ...&cursor=<next>               the next page, from the last answer's `next`
 //
@@ -19,6 +24,7 @@ import { lazyDb, redact } from '../lib/db.js';
 import { queryEvents } from '../lib/events.js';
 import { queryOccurrences } from '../lib/db.js';
 import { queryPrograms, stateOf } from '../lib/programs-db.js';
+import { queryCities, queryParts, courtRows, placeRows, sourceRows, PLACE_KINDS, SOURCE_PARTS } from '../lib/city-parts-db.js';
 import { loadRegions } from '../lib/regions.js';
 import { today, addDays, daysBetween } from '../lib/time.js';
 import { eventsView, viewParams, dayCounts } from '../lib/v1-views.js';
@@ -102,11 +108,11 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     if (route === '') {
       return send(200, {
         name: 'Skelly API', version: 1, docs: 'https://skellyevents.com/developers',
-        endpoints: ['/v1/events?city=&from=&to=&category=&q=&near=', '/v1/sessions?city=&sport=&from=&to=', '/v1/days?city=&from=&to=', '/v1/programs?city=&sport=', '/v1/token'],
+        endpoints: ['/v1/events?city=&from=&to=&category=&q=&near=', '/v1/sessions?city=&sport=&from=&to=', '/v1/days?city=&from=&to=', '/v1/programs?city=&sport=', '/v1/cities', '/v1/places?city=&kind=', '/v1/sources?city=', '/v1/courts?city=&sport=', '/v1/token'],
         cities: allCities().map((c) => c.id),
       });
     }
-    if (!['token', 'events', 'sessions', 'days', 'programs'].includes(route)) return send(404, { error: 'no such endpoint' });
+    if (!['token', 'events', 'sessions', 'days', 'programs', 'cities', 'places', 'sources', 'courts'].includes(route)) return send(404, { error: 'no such endpoint' });
 
     const secret = gateSecret(env);
     if (!secret) { res.setHeader('retry-after', '30'); return send(503, { error: 'temporarily unavailable' }); }
@@ -144,26 +150,56 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
 
     if (route === 'token') return send(200, issueToken(secret, networkOf(clientIp(req.headers)), at));
 
-    const city = cityOf(url.searchParams.get('city'), allCities());
-    if (!city) return send(400, { error: 'city is required: one of the ids /v1 lists' });
     const allow = allowance(caller, gate.plan);
-    if (route === 'programs') {
-      const sp = url.searchParams.get('sport');
-      if (sp != null && !SLUG.test(sp)) return send(400, { error: 'sport is a slug like volleyball' });
+    const zoneOf = (c) => c.timezone ?? c.timeZone;
+    /** One whole list, a page at a time: `load` reads { generatedAt, rows }, `head` starts the answer. */
+    const list = async (key, load, { head = {}, rowsOf = (r) => r.rows } = {}) => {
       let r;
-      try {
-        r = await remember(`programs|${city.id}|${sp ?? ''}`, () => queryPrograms(conn, { region: city.id, state: stateOf(city), sport: sp }));
-      } catch (e) {
-        log(`v1: programs read failed: ${redact(e?.message ?? e)}`);
+      try { r = await remember(`${route}|${key}`, load); } catch (e) {
+        log(`v1: ${route} read failed: ${redact(e?.message ?? e)}`);
         res.setHeader('retry-after', '30');
         return send(503, { error: 'temporarily unavailable' });
       }
+      const rows = rowsOf(r);
       const size = Math.min(allow.rows, Math.max(1, Number(url.searchParams.get('limit')) || allow.rows));
-      const p = page(r.programs, url.searchParams.get('cursor'), size);
+      const p = page(rows, url.searchParams.get('cursor'), size);
       if (p.error) return send(400, { error: p.error });
-      return send(200, { city: city.id, generatedAt: r.generatedAt, total: r.programs.length, data: p.data, next: p.next });
+      return send(200, { ...head, generatedAt: r.generatedAt, ...r.extra, total: rows.length, data: p.data, next: p.next });
+    };
+    if (route === 'cities') return list('', () => queryCities(conn, allCities(), (c) => today(now(), zoneOf(c))));
+
+    const city = cityOf(url.searchParams.get('city'), allCities());
+    if (!city) return send(400, { error: 'city is required: one of the ids /v1 lists' });
+    const head = { city: city.id };
+    if (route === 'programs' || route === 'courts') {
+      const sp = url.searchParams.get('sport');
+      if (sp != null && !SLUG.test(sp)) return send(400, { error: 'sport is a slug like volleyball' });
+      if (route === 'programs') {
+        return list(`${city.id}|${sp ?? ''}`, async () => {
+          const r = await queryPrograms(conn, { region: city.id, state: stateOf(city), sport: sp });
+          return { generatedAt: r.generatedAt, rows: r.programs };
+        }, { head });
+      }
+      return list(city.id, async () => {
+        const r = await queryParts(conn, city.id, ['courts']);
+        return { generatedAt: r.generatedAt, courts: r.parts.courts ?? null, extra: { errors: r.parts.courts?.errors ?? [] } };
+      }, { head, rowsOf: (r) => courtRows(r.courts, { sport: sp, today: today(now(), zoneOf(city)), days: allow.days }) });
     }
-    const w = parseWindow(url.searchParams, { timeZone: city.timezone ?? city.timeZone, days: allow.days, now: now() });
+    if (route === 'places') {
+      const kind = url.searchParams.get('kind');
+      if (kind != null && !Object.hasOwn(PLACE_KINDS, kind)) return send(400, { error: `kind is one of ${Object.keys(PLACE_KINDS).join(', ')}` });
+      return list(city.id, async () => {
+        const r = await queryParts(conn, city.id, Object.values(PLACE_KINDS));
+        return { generatedAt: r.generatedAt, rows: placeRows(r.parts), extra: { courtsNote: r.parts.publicCourts?.note ?? null } };
+      }, { head, rowsOf: (r) => (kind ? r.rows.filter((x) => x.kind === kind) : r.rows) });
+    }
+    if (route === 'sources') {
+      return list(city.id, async () => {
+        const r = await queryParts(conn, city.id, Object.values(SOURCE_PARTS));
+        return { generatedAt: r.generatedAt, rows: sourceRows(r.parts) };
+      }, { head });
+    }
+    const w = parseWindow(url.searchParams, { timeZone: zoneOf(city), days: allow.days, now: now() });
     if (w.error) return send(400, { error: w.error });
     const size = Math.min(allow.rows, Math.max(1, Number(url.searchParams.get('limit')) || allow.rows));
     const sport = route !== 'events' ? url.searchParams.get('sport') : null;

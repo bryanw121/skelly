@@ -16,6 +16,7 @@ import { loadEnv, repoPath } from '../lib/paths.js';
 import { ADAPTERS, activeSources, loadSources } from '../lib/registry.js';
 import { planSources, runScrape, scrapePaths } from '../lib/pipeline.js';
 import { persistRun } from '../lib/db.js';
+import { scheduleParts } from '../lib/city-parts.js';
 import { withOffsite } from '../lib/offsite.js';
 import { withCrawl } from '../lib/crawl-run.js';
 
@@ -47,6 +48,7 @@ const result = await withCrawl('scrape', () => runScrape({ sources, manuals, for
 await persistRun({
   url: process.env.DATABASE_URL,
   result,
+  parts: scheduleParts(result.cities, result.index),
   startedAt,
   adapters: Object.fromEntries(sources.map((s) => [s.id, Object.keys(ADAPTERS).find((k) => ADAPTERS[k] === s.adapter) ?? null])),
   // Its own file, so a failed database write gets its own issue (the workflow loops over scrape-failures/).
