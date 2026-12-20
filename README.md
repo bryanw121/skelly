@@ -284,7 +284,7 @@ npm run build                     # the site into dist/ (what GitHub Pages and V
 npm run serve                     # serve dist/ with the /api/* handlers (what the e2e tests use)
 ```
 
-`api/courts.js`, `api/check.js`, `api/sessions.js` + `vercel.json` also let the same repo deploy to Vercel with on-request data (see
+`api/courts.js`, `api/check.js`, `api/v1.js` + `vercel.json` also let the same repo deploy to Vercel with on-request data (see
 [Live API](#live-api)).
 
 ### Map view
@@ -427,23 +427,13 @@ Reclub fetches that meet's page. Adapters implement it as
 `check({ sessionId, options, timezone, expected, now, fetch, signal }) -> { status, session?, changes?, checkedAt }`,
 where `expected` is the published session (if any) and `signal` aborts at the timeout.
 
-#### `GET /api/sessions?sport=&region=&from=&to=`
+With `DATABASE_URL_READONLY` set, the published sessions come from the database; without it, or if the database fails,
+from the published `schedule.json` (Pages, then the copy bundled with the function).
 
-Occurrences starting on local dates `from` to `to` (inclusive, `YYYY-MM-DD`, in each row's own time zone), optionally
-for one `sport` / `region` (lowercase slugs). `from` defaults to today (Austin time) and `to` to 28 days after `from`;
-a window may be at most 60 days. Each item is exactly an `occurrences.json` row, in the feed's order:
+#### `GET /api/sessions` (closed)
 
-```jsonc
-// 200 (cache-control: public, max-age=60, s-maxage=60, stale-while-revalidate=120)
-{ "feedVersion": 1, "generatedAt": "...", "from": "2026-10-25", "to": "2026-11-22", "sport": "volleyball", "region": "austin", "occurrences": [ ... ] }
-// 400  { "error": "..." }           bad date or slug, to before from, more than 60 days
-// 503  { "error": "schedule unavailable" }
-```
-
-It reads the database with `DATABASE_URL_READONLY`, so past windows work too (history is kept). Without it, or if the
-database fails or has no run yet, it filters the published `occurrences.json` (Pages, then the copy bundled with the
-function). The `x-schelagg-source` header says which: `db`, `feed` or `bundled`. With `DATABASE_URL_READONLY` set,
-`/api/check` also takes the published sessions from the database, with the same fallbacks as before.
+Answers `410` and points to `/v1/sessions`, which has the same rows behind the gate (#330). It had no key, limit or
+count. `test/one-door.test.mjs` fails when a new `api/` file reads lists of sessions, events or programs outside `/v1`.
 
 #### `GET /api/courts?days=7`
 
@@ -487,7 +477,7 @@ issue reports it) and the step summary, and the JSON feed is published as usual.
 | Variable | Where | Role |
 |---|---|---|
 | `DATABASE_URL` | GitHub repository secret, used by the scrape workflow | The owner role: runs migrations and writes each scrape |
-| `DATABASE_URL_READONLY` | Vercel environment variable | `schelagg_reader`: read-only, for `/api/sessions` and `/api/check` |
+| `DATABASE_URL_READONLY` | Vercel environment variable | `schelagg_reader`: read-only, for `/v1` and `/api/check` |
 
 **Migrations.** `scripts/db-migrate.mjs` (`npm run db:migrate`) applies `db/migrations/NNNN_name.sql` files not yet
 in `schema_migrations`, each in a transaction, then `db/grants.sql`. It runs before every scrape and is idempotent;
@@ -543,7 +533,7 @@ public/                  files the site serves as they are: data/ (the feeds), m
 vite.config.js           the build: web/ + public/ -> dist/ (relative paths, so it works on Pages and Vercel)
 api/courts.js            live court bookings (Vercel / local dev)
 api/check.js             live re-check of one session (Vercel / local dev)
-api/sessions.js          occurrences for a window, from the database or the feed (Vercel / local dev)
+api/sessions.js          closed: says to use /v1/sessions
 test/                    node:test suites (npm test); never touch the network: fetch is injected, fixtures in test/fixtures;
                          database tests run real Postgres in-process (PGlite)
 e2e/                     Playwright site test (npm run test:e2e)
