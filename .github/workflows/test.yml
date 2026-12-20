@@ -28,6 +28,8 @@ jobs:
     continue-on-error: ${{ matrix.os == 'macos-latest' }}
     timeout-minutes: 10
     steps:
+      - run: echo "JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+        shell: bash
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -44,14 +46,6 @@ jobs:
       - name: Type check the site
         if: runner.os == 'Linux'
         run: npm run typecheck
-      # The site e2e (e2e/site.e2e.mjs) builds the site (pretest:e2e) and drives Chromium against server.js. Linux only: the
-      # browser download is slow on the macOS/Windows runners, and the page is the same everywhere.
-      - name: Install Chromium
-        if: runner.os == 'Linux'
-        run: npx playwright install --with-deps chromium
-      - name: Site e2e
-        if: runner.os == 'Linux'
-        run: npm run test:e2e
       # The iPhone widget's ranking (Swift, Foundation only) against test/fixtures/widget-rank.json.
       # Linux runners ship Swift and start in minutes; the Mac job (ios-app.yml) can queue for hours,
       # which is how a compile error sat unseen for 3 hours on Dec 5 2026.
@@ -64,3 +58,36 @@ jobs:
         run: for f in scripts/*.mjs scripts/adapters/*.mjs lib/*.js api/*.js server.js e2e/*.mjs; do node --check "$f" || exit 1; done
       - name: Source config loads and validates
         run: node -e "import('./lib/registry.js').then((m) => console.log(m.loadSources().sources.map((s) => s.id).join(', ')))"
+      # A job near its limit gets a warning on the run's page before the limit cancels it
+      # (test/workflow-time.test.mjs; Dec 20 2026: main's Linux job grew to 8.5 of 10 minutes unnoticed, then hit 10).
+      - name: Time used
+        if: success()
+        shell: bash
+        run: node scripts/job-time.mjs 10
+
+  # The site e2e (e2e/site.e2e.mjs) builds the site (pretest:e2e) and drives Chromium against server.js. Linux only: the
+  # browser download is slow on the macOS/Windows runners, and the page is the same everywhere. Its own job, beside the
+  # unit tests rather than after them (Dec 20 2026: together they passed the 10-minute limit on main).
+  e2e:
+    name: Site e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: echo "JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+        shell: bash
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Site e2e
+        run: npm run test:e2e
+      # A job near its limit gets a warning on the run's page before the limit cancels it
+      # (test/workflow-time.test.mjs; Dec 20 2026: main's Linux job grew to 8.5 of 10 minutes unnoticed, then hit 10).
+      - name: Time used
+        if: success()
+        shell: bash
+        run: node scripts/job-time.mjs 15
