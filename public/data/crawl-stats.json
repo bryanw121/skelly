@@ -2,6 +2,54 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-20T10:54:30.046Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-20T10:54:29.868Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-20T10:54:28.134Z",
+   "hosts": {
+    "app.getopencourt.com": {
+     "requests": 258,
+     "ok": 258,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 43655
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 7,
+     "ok": 7,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3079
+    },
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 943
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 4343
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-20T10:11:43.756Z",
    "hosts": {}
   },
@@ -1322,111 +1370,6 @@
      "ms": 17246
     }
    }
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-19T21:46:38.605Z",
-   "hosts": {
-    "app.getopencourt.com": {
-     "requests": 279,
-     "ok": 279,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 33197
-    },
-    "apps.daysmartrecreation.com": {
-     "requests": 8,
-     "ok": 8,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 3295
-    },
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 919
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1784
-    }
-   }
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-19T20:59:57.421Z",
-   "hosts": {
-    "app.getopencourt.com": {
-     "requests": 279,
-     "ok": 279,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 38725
-    },
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 320
-    },
-    "volleyballaustin.leagueapps.com": {
-     "requests": 7,
-     "ok": 7,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1527
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2353
-    },
-    "www.meetup.com": {
-     "requests": 9,
-     "ok": 9,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 3463
-    },
-    "apps.daysmartrecreation.com": {
-     "requests": 8,
-     "ok": 8,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2911
-    },
-    "reclub.co": {
-     "requests": 62,
-     "ok": 62,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 84170
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-19T18:37:06.985Z",
-   "hosts": {}
   }
  ]
 }
