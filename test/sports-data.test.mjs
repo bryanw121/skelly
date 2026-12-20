@@ -29,6 +29,15 @@ test('the index, the maps and the open city; an unknown city opens the first one
   assert.deepEqual(asked, ['data/index.json', 'maps/maps.json', 'data/regions/dallas/schedule.json']);
 });
 
+test('the maps file is asked for with the index, not after it (#330)', async () => {
+  const index = later(), { data, asked } = make({ 'data/index.json': index.file, 'maps/maps.json': { maps: [] } });
+  const loading = data.loadIndex();
+  assert.deepEqual(asked, ['data/index.json', 'maps/maps.json']);
+  index.done({ regions: [AUSTIN] });
+  await loading;
+  assert.deepEqual(data.regions(), [AUSTIN]);
+});
+
 test('without an index the combined schedule is the one city; without maps.json there are no maps', async () => {
   const { data } = make({ 'data/schedule.json': { region: 'all' } });
   await data.loadIndex();

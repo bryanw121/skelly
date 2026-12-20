@@ -1,12 +1,12 @@
 // The events feed (moved out of web/app.js, #191; per city since #258). Where the site has /v1, the
-// list and the map read only what is on screen (web/events-part.ts, #330). What needs every event's
-// words (a word search, the markets) still loads the city's published file
-// (data/regions/<id>/events.json), which also stands in when /v1 is slow or doesn't answer. A first
-// visit, or a city without its own file yet, loads the whole feed. How many are on in the other
-// cities (the map's bubbles) is asked of /v1 when the map first needs it.
+// list and the map read only what is on screen, and a word search asks for what it finds
+// (web/events-part.ts, #330). The city's published file (data/regions/<id>/events.json) stands in
+// where there is no /v1, and when it is slow or doesn't answer; the whole feed where a city has no
+// file of its own. How many are on in the other cities (the map's bubbles) is asked of /v1 when the
+// map first needs it.
 import type { CityCounts } from './city-counts.ts';
-import { createEventsPart, type EventsPart, type PartCtx } from './events-part.ts';
-import type { EventsFeed, SkellyEvent } from './types';
+import { createEventsPart, SLOW_MS, type EventsPart, type PartCtx, type Search } from './events-part.ts';
+import type { EventsFeed, Market, SkellyEvent } from './types';
 
 type Feed = EventsFeed & { region?: string }; // a city's own file names its city
 export type EventsDataCtx = {
@@ -18,13 +18,11 @@ export type EventsDataCtx = {
   cityCounts: (today: string) => Promise<CityCounts>;
   /** /v1 on this page (web/v1.ts), or null where there is none. */
   v1?: () => PartCtx['v1'] | null;
-  /** What's open needs every event's words, not only those on screen. */
-  everything?: () => boolean;
+  /** The words searched for, or ''. */
+  query?: () => string;
   store?: PartCtx['store'];
   slowMs?: number;
 };
-/** How long a first draw waits for /v1 before the published file is asked too. */
-const SLOW_MS = 1500;
 const AGAIN_MS = 30_000;
 
 export function createEventsData(ctx: EventsDataCtx) {
@@ -33,7 +31,6 @@ export function createEventsData(ctx: EventsDataCtx) {
   let filing: Promise<void> | null = null, missed: string | null = null, missedAt = -Infinity; // the file while `part` is on screen
   let counts: CityCounts | null = null, countsFor: string | null = null, noCounts = false, pending: string | null = null;
   const tell = (why: string | null) => { error = why; ctx.loaded(); };
-  const everything = () => ctx.everything?.() ?? true;
   const use = (d: Feed, s: string, p: EventsPart | null = null) => { feed = d; scope = s; part = p; older = false; tell(null); };
   const all = () => ctx.getJson(`${ctx.base}events.json`).then((d) => use(d as Feed, 'all'), (e: Error) => { if (!feed) tell(e.message); });
   const file = async (region: string) => (await ctx.getJson(`${ctx.base}regions/${region}/events.json`)) as Feed;
@@ -47,10 +44,10 @@ export function createEventsData(ctx: EventsDataCtx) {
     if (!region) { await all(); if (pending === want) pending = null; return; }
     if (feed) { feed = null; scope = null; part = null; tell(null); } // another city: its list loads, not the last city's
     if (noCounts) { noCounts = false; countsFor = null; } // they didn't load: another city's map may ask again
-    const v1 = everything() ? null : ctx.v1?.();
+    const v1 = ctx.v1?.();
     const p: EventsPart | null = v1 ? createEventsPart({
-      v1, region, store: ctx.store ?? null,
-      changed: () => { if (part === p) { feed = p!.feed; tell(null); } },
+      v1, region, store: ctx.store ?? null, slowMs: ctx.slowMs,
+      changed: (ok) => { if (part === p) { if (ok) missed = null; feed = p!.feed; tell(null); } },
       failed: async () => { if (part === p) await whole(); },
     }) : null;
     /** Still wanted, and the file hasn't come in meanwhile (`whole`). */
@@ -78,7 +75,7 @@ export function createEventsData(ctx: EventsDataCtx) {
     }
     if (pending === want) pending = null;
   }
-  /** Every event's words: the city's file in place of the rows on screen. */
+  /** /v1 didn't answer: the city's file in place of the rows on screen. */
   function whole(): Promise<void> {
     const region = scope;
     if (!part || !region || Date.now() - missedAt < AGAIN_MS) return filing ?? Promise.resolve();
@@ -95,13 +92,17 @@ export function createEventsData(ctx: EventsDataCtx) {
     return counts?.[id] ?? 0;
   }
   return {
-    load, upcoming, whole,
+    load, upcoming,
     /** An event with its words, or null when only its index row is here. */
     full: <E extends SkellyEvent>(ev: E): E | null => (part ? (part.full(ev.id) as E | null) : ev),
     /** Have the words of these here. */
     need: (ids: string[]) => part?.need(ids) ?? Promise.resolve(),
-    /** Something open needs every event's words and they aren't here yet (asks for them). */
-    waiting() { if (!part || !everything()) return false; void whole(); return true; },
+    /** What the words searched for find, asked of /v1; null when every event's words are here to look in. */
+    search: (): Search | null => part?.search(ctx.query?.() ?? '') ?? null,
+    /** A search that can't be drawn yet: its first answer is on its way, or it didn't come (`error`). */
+    waiting() { const s = part?.search(ctx.query?.() ?? ''); return !!s?.looking && (!s.drawn || !!missed); },
+    /** This city's weekly markets without hours (asks for them). */
+    markets: (): Market[] => (part ? part.markets() : feed?.markets ?? []),
     get feed() { return feed; }, get error() { return error ?? missed; },
     get older() { return older; },
   };

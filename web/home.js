@@ -179,18 +179,19 @@ export function rowMeta(ev, { day, miles, today = null }) {
 // ---------- the list ----------
 /**
  * Everything the Filters sheet and search narrow by, except the day: what, how far (needs
- * `milesOf`), free only, a time window from an old link, and the search words or tag.
+ * `milesOf`), free only, a time window from an old link, and the search words (or `found`, the ids /v1 found for them) or tag.
  * @param {any[]} events
- * @param {{ whats?: string[], far?: number|null, free?: boolean, window?: {from:number,to:number}|null, q?: string, topic?: string|null }} [opts]
+ * @param {{ whats?: string[], far?: number|null, free?: boolean, window?: {from:number,to:number}|null, q?: string, found?: Set<string>|null, topic?: string|null }} [opts]
  * @param {(e: any) => number|null} [milesOf]
  * @returns {any[]}
  */
-export function narrow(events, { whats = [], far = null, free = false, window = null, q = '', topic = null } = {}, milesOf = () => null) {
+export function narrow(events, { whats = [], far = null, free = false, window = null, q = '', found = null, topic = null } = {}, milesOf = () => null) {
   return (events ?? []).filter((e) => matchesWhat(e, whats)
     && (!far || ((m) => m != null && m <= far)(milesOf(e)))
     && (!free || isFree(e))
     && inWindow(e.startTime, e.endTime, window)
     && (!topic || searchTags(e).includes(topic))
+    && (!found || found.has(e.id))
     && (!q || matchesText(eventText(e), q)));
 }
 /**

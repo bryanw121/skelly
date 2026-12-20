@@ -42,8 +42,10 @@ export function createSportsData({ base, maps, getJson }: SportsDataCtx) {
     /** Where the open city's files are; data/ itself without an index. */
     folder: () => (data.region ? `${base}regions/${data.region.id}/` : base),
     async loadIndex() {
-      try { data.index = (await getJson(`${base}index.json`)) as { regions: Region[] }; } catch { data.index = null; }
-      try { data.maps = (await getJson(`${maps}maps.json`)) as MapsInfo; } catch { data.maps = { maps: [] }; }
+      // Side by side: a first visit's events wait for both.
+      const index = getJson(`${base}index.json`), mapsFile = getJson(`${maps}maps.json`).catch(() => ({ maps: [] }));
+      try { data.index = (await index) as { regions: Region[] }; } catch { data.index = null; }
+      data.maps = (await mapsFile) as MapsInfo;
     },
     /** Open a city (the first one when the id isn't covered). Its schedule comes with loadSchedule; the last city's goes now, so it never shows under this one's name. */
     pick(id: string | null) {

@@ -55,8 +55,7 @@ const kept = (() => { try { return localStorage; } catch { return null; } })(); 
 const eventsData = createEventsData({ base: DATA, getJson, loaded: () => { if (state.section === 'events') render(); },
   cityCounts: async (today) => { const { loadCityCounts } = await import('./city-counts.ts'); return loadCityCounts({ v1: siteV1(), file: () => getJson(`${DATA}events-summary.json`), today }); },
   v1: siteV1, store: kept,
-  // A word search and the markets read every event (#330).
-  everything: () => (!!state.evQ.trim() && !state.evTopic) || state.evWhat.includes('markets') });
+  query: () => (state.evTopic ? '' : state.evQ.trim()) });
 const clock = createCityClock();
 const { tz, today, week } = clock;
 watchClock(clock.live, () => { clock.set(); render(); }); // lists drop what has ended as time passes (web/clock.ts)
@@ -108,7 +107,7 @@ let home: Home | null = null; // the Events tab, its sheets and Saved (web/event
 const usage = createUsageView({ st: state, open: () => data.region, ready: () => !!data.index, today });
 const shell = createShell({ st: state, region: () => data.region, regions: data.regions, here: () => here, saved: () => home?.savedCount() ?? 0, mapReady: () => mapTab.ready(),
   pick: (id) => { pickedCity = true; notePickedByHand(true); void openCity(id); }, changed });
-const search = createSearch({ st: state, hasSchedule: () => !!data.schedule, sportLabel: () => SPORTS[state.sport].label, region: usage.region, changed: () => { state.place = null; render(); }, words: () => void eventsData.whole(), toEvents: () => shell.go('events') });
+const search = createSearch({ st: state, hasSchedule: () => !!data.schedule, sportLabel: () => SPORTS[state.sport].label, region: usage.region, changed: () => { state.place = null; render(); }, looking: () => state.section === 'events' && !!eventsData.search()?.looking, toEvents: () => shell.go('events') });
 const dayLabel = (i: number) => `${DAYS[dowOf(week()[i])]} ${+week()[i].slice(8)}`;
 const headFold = createHeadFold({ st: state, programView: () => !!PROGRAM_VIEWS[state.view], resizeMap: () => mapTab.resize(), win: () => (state.win ? windowLabel(state.win) : ''),
   day: () => (state.to > state.di ? `${dayLabel(state.di)} – ${dayLabel(state.to)}` : ['Today', 'Tomorrow'][state.di] ?? dayLabel(state.di)),
@@ -147,15 +146,16 @@ showAll.checked = state.showAll;
 showAll.addEventListener('change', () => { state.showAll = showAll.checked; save(); render(); });
 
 home = createHome({
-  st: state, events: regionEvents, markets: () => { const city = cityId(); return (eventsData.feed?.markets ?? []).filter((m) => m.region === city); }, full: eventsData.full, need: eventsData.need, waiting: eventsData.waiting, error: () => eventsData.error, regionName: () => data.region?.name ?? 'this city', generatedAt: () => eventsData.feed?.generatedAt ?? null,
+  st: state, events: regionEvents, markets: () => { const city = cityId(); return eventsData.markets().filter((m) => m.region === city); }, full: eventsData.full, need: eventsData.need, search: eventsData.search, waiting: eventsData.waiting, error: () => eventsData.error, regionName: () => data.region?.name ?? 'this city', generatedAt: () => eventsData.feed?.generatedAt ?? null,
   today, nowMin: () => clock.live().minutes, here: () => here, town: shell.town, dataBase: DATA, tz, ios: IOS, inApp: document.documentElement.classList.contains('app'), usageRegion: usage.region,
   calendar: eventsPanel.calendar, toSports: () => shell.go('sports'), changed, syncUrl, locate: () => $('nearest').click(),
 });
 
 // ---------- loading ----------
-// The events feed starts first and in parallel; it draws as soon as it lands. Then the cities, the open
-// one's schedule, court calendars, and leagues and tournaments.
-void eventsData.load(state.region);
+// A known city's events start first and in parallel; they draw as soon as they land. Then the cities (a
+// first visit opens the first one, and only then knows whose events to ask for), the open one's
+// schedule, court calendars, and leagues and tournaments.
+if (state.region) void eventsData.load(state.region);
 const knewRegion = !!state.region; // a saved or linked city
 await data.loadIndex();
 await openCity(state.region, { day: link.day });

@@ -22,7 +22,7 @@ test('viewParams: checked, and a location is rounded to about a kilometre', () =
   assert.match(viewParams(P('near=abc')).error, /lat,lng/);
   assert.match(viewParams(P('near=91,0')).error, /lat,lng/);
   assert.match(viewParams(P('category=Pop Up')).error, /slug/);
-  assert.equal(viewParams(P(`q=${'x'.repeat(80)}`)).q.length, 40, 'search is capped');
+  assert.equal(viewParams(P(`q=${'x'.repeat(200)}`)).q.length, 80, 'search is capped');
 });
 
 test('eventsView: day, category and words, then nearest first', () => {
