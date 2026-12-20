@@ -1,4 +1,4 @@
-// A city's events the way the Events list needs them (#330): a short row for every event from
+// A city's events the way the Events list and map need them (#330): a short row for every event from
 // /v1/event-index (enough to count, filter and sort on the phone), and the words (title, place, link)
 // of the ones on screen from /v1/events?ids=, asked for as they come into view. The last answer stays
 // on this device, so a return visit draws at once, and draws at all without a connection.

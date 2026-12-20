@@ -43,9 +43,10 @@ export const eventsForRegion = (feed, regionId) => (feed?.events ?? []).filter((
 /** The city a feed's events are from, when there is no list of cities to say which one to show. */
 export const eventCity = (feed) => regionOf(feed?.events?.[0], feed);
 
+/** By title. An event read through /v1's index may not have its title yet: its place in the index (`rank`) is the same order. */
+const byTitle = (a, b) => (a.rank != null && b.rank != null ? a.rank - b.rank : (a.title || '').localeCompare(b.title || ''));
 /** The feed's order: soonest first, ties by title. */
-export const sortEvents = (events) => [...(events ?? [])].sort((a, b) =>
-  (a.startDate || '').localeCompare(b.startDate || '') || (a.title || '').localeCompare(b.title || ''));
+export const sortEvents = (events) => [...(events ?? [])].sort((a, b) => (a.startDate || '').localeCompare(b.startDate || '') || byTitle(a, b));
 
 const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -86,22 +87,27 @@ export function eventPinName(venue) {
   return /^\d+\s/.test(first) ? String(venue ?? '').trim() : first;
 }
 
+/** A venue's house number and street ("6100 airport"), or null. An index row brings it as `street` where a pin depends on it. */
+export const streetOf = (e) => { if (e.street) return e.street; const m = /\b(\d{2,6})\s+(?:[NSEW]\.?\s+)?([A-Za-z]{3,})/.exec(e.venue ?? ''); return m ? `${m[1]} ${m[2].toLowerCase()}` : null; };
+export const spotOf = (e) => (Number.isFinite(e.lat) && Number.isFinite(e.lng) ? `${e.lat.toFixed(5)},${e.lng.toFixed(5)}` : null);
+
 /**
  * The feed's places for the map, one pin per venue (events at the same coordinates share it),
  * shaped like mapPlaces() output so the map's pins, place list and picked-place panel work
  * unchanged: { id, name, short, city, lat, lng, sessions: [], booking, events, status, detail,
- * label, aria, done, full }. `today` is the region's ISO date, for "Happening now".
+ * label, aria, done, full }. `today` is the region's ISO date, for "Happening now". `wait`: the
+ * events a pin takes its words from have only their index rows here (#330); its place, count and
+ * dates are already right, and it keeps its id when the words come.
  */
 export function eventPlaces(events, today) {
   // One place per spot: the same coordinates, or the same street address a few steps apart (two
   // listings of "6100 Airport Blvd" are pinned some 50 m from each other, and as separate pins
   // they would sit on top of one another at every zoom).
-  const street = (e) => { const m = /\b(\d{2,6})\s+(?:[NSEW]\.?\s+)?([A-Za-z]{3,})/.exec(e.venue ?? ''); return m ? `${m[1]} ${m[2].toLowerCase()}` : null; };
   const near = (a, b) => Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 96) < 0.25; // km
   const groups = [];
   for (const e of events ?? []) {
-    if (!Number.isFinite(e.lat) || !Number.isFinite(e.lng)) continue;
-    const key = `${e.lat.toFixed(5)},${e.lng.toFixed(5)}`, st = street(e);
+    const key = spotOf(e), st = streetOf(e);
+    if (!key) continue;
     const g = groups.find((x) => x.key === key || (st && x.streets.has(st) && near(x.list[0], e)));
     if (g) { g.list.push(e); if (st) g.streets.add(st); } else groups.push({ key, streets: new Set(st ? [st] : []), list: [e] });
   }
@@ -117,9 +123,11 @@ export function eventPlaces(events, today) {
       ? [...happeningList].sort((a, b) => lastDay(a).localeCompare(lastDay(b)))[0]
       : next;
     const n = list.length;
+    const wait = !first.title || !shown.title;
     const status = happening ? `Happening now · ${eventDateRange(shown)}` : `${n} event${n === 1 ? '' : 's'} · ${eventDateRange(next)}`;
     return {
-      id: `event:${first.lat.toFixed(5)},${first.lng.toFixed(5)}`,
+      id: `event:${spotOf(first)}`,
+      wait, naming: [...new Set([shown.id, first.id])], // the event it's named for, and the one its place is read from
       name: first.venue,
       short: eventPinName(first.venue),
       // What the pin and its row are called: the event on now (or the soonest), and how many more.
@@ -137,7 +145,7 @@ export function eventPlaces(events, today) {
       status,
       detail: status,
       label: status,
-      aria: `${shown.title}${n > 1 ? ` and ${n - 1} more` : ''} at ${eventPinName(first.venue)}: ${status}`,
+      aria: wait ? `Loading event: ${status}` : `${shown.title}${n > 1 ? ` and ${n - 1} more` : ''} at ${eventPinName(first.venue)}: ${status}`,
       done: false,
       full: false,
     };
@@ -183,7 +191,7 @@ export function eventGroups(events, today) {
   const sun = addDays(fri, 2);
   const nextMon = addDays(sun, 1), nextSun = addDays(nextMon, 6);
   const live = (events ?? []).filter((e) => lastDay(e) >= today);
-  const on = live.filter((e) => isOn(e, today)).sort((a, b) => lastDay(a).localeCompare(lastDay(b)) || a.title.localeCompare(b.title));
+  const on = live.filter((e) => isOn(e, today)).sort((a, b) => lastDay(a).localeCompare(lastDay(b)) || byTitle(a, b));
   const later = sortEvents(live.filter((e) => !isOn(e, today)));
   const groups = [];
   if (on.length) groups.push({ key: 'now', label: 'Today', sub: `${on.length} event${on.length === 1 ? '' : 's'} · ending soonest first`, events: on });

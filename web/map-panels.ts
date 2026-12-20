@@ -20,6 +20,8 @@ import { eventHours, fmtT, hasEnded } from './times.ts';
 export type EventPlace = {
   id: string; name: string; short: string; city: string; lat: number; lng: number; title: string; more: number; avatar?: string;
   events: SkellyEvent[]; lead: SkellyEvent | null; status: string; aria: string; done: boolean; full: boolean;
+  /** Its name is on its way (#330): the words of these events. */
+  wait: boolean; naming: string[];
 };
 export type PinnedPlace = EventPlace | SportPlace;
 type City = { id: string; name: string; timezone?: string };
@@ -40,6 +42,10 @@ export type MapPanelsCtx = {
   here: () => unknown;
   /** The events the Events list shows, and what its When says ("Coming up"). */
   events: () => { shown: SkellyEvent[]; label: string };
+  /** Have the words of these events here (#330); the page draws again once they are. */
+  need: (ids: string[]) => Promise<void>;
+  /** Why events didn't load, or null. */
+  eventsError: () => string | null;
   card: () => CardContext;
   dataBase: string;
   /** A row's tap. */
@@ -98,6 +104,7 @@ export function createMapPanels(ctx: MapPanelsCtx) {
     const groups = placeGroups(list, ctx.now().iso) as { key: string; label: string; sub: string; places: EventPlace[] }[];
     if (ctx.here()) for (const g of groups) g.places.sort((a, b) => (ctx.placeMiles(a) ?? 1e9) - (ctx.placeMiles(b) ?? 1e9));
     const row = (x: EventPlace): EventPlaceRow => ({
+      need: x.wait ? () => inSight([x]) : null,
       id: x.id, on: x.id === st.place, lead: x.lead, holder: x, title: x.title, more: x.more || 0,
       at: words([x.short || x.name, x.city, miles(ctx.placeMiles(x))]), status: x.status, hours: !x.more && x.lead ? eventHours(x.lead) : '',
     });
@@ -129,6 +136,10 @@ export function createMapPanels(ctx: MapPanelsCtx) {
 
   // ---------- the place sheet ----------
   function eventPlace(p: EventPlace): MapPanelProps {
+    void ctx.need(p.events.map((e) => e.id));
+    if (p.events.some((e) => !e.title)) {
+      return { kind: 'event-place-wait', text: ctx.eventsError() ? "Couldn't load what's on here. Check your connection and try again." : `Loading ${plural(p.events.length, 'event')}…` };
+    }
     // Under the name: the rest of the venue string (its address) and the area, without repeating the name.
     const rest = p.short && p.name.startsWith(p.short) ? p.name.slice(p.short.length).replace(/^[,\s]+/, '') : '';
     return { kind: 'event-place', name: p.short || p.name, sub: words([rest, ...(eventPlaceParts(p.events[0]) as string[]).slice(1), plural(p.events.length, 'event'), miles(ctx.placeMiles(p))]), events: p.events, ctx: ctx.card() };
@@ -150,8 +161,10 @@ export function createMapPanels(ctx: MapPanelsCtx) {
       book: p.booking?.url ? { url: onDay(p.booking.url, all[0]), name: p.name } : null,
       sessions: rows, emptyNote: booking() ? 'No public sessions here on this day; book a court on the venue\'s site.' : 'Nothing else here on this day.', place: ctx.sessions.placeOf(p.id) };
   }
+  /** These pins (or a row) are in sight: have the words of the events they're named for. */
+  function inSight(ps: PinnedPlace[]) { void ctx.need([...new Set(ps.flatMap((p) => ('events' in p ? p.naming : [])))]); }
   const place = (p: PinnedPlace) => ('events' in p ? eventPlace(p) : p.court ? freeCourt(p, p.court) : venue(p));
 
-  return { places, title, list, place, cityCount };
+  return { places, title, list, place, cityCount, inSight };
 }
 export type MapPanels = ReturnType<typeof createMapPanels>;

@@ -318,7 +318,7 @@ Skelly's data is moving behind one gate (`api/v1.js`, `lib/gate.js`; design: the
 published anywhere, and `/v1` is the only way to read it.
 
 - **Endpoints:** `GET /v1` (cities), `GET /v1/events?city=austin&from=&to=` (or `&day=`, or `&ids=a,b`: up to 50 events
-  by id), `GET /v1/event-index?city=&q=` (every event of the city in a short row: when, where, what kind; no words, no link),
+  by id), `GET /v1/event-index?city=&q=` (every event of the city in a short row: when, where, what kind; no words, no link, and the street only where two listings of one address share a pin),
   `GET /v1/sessions?city=&sport=&from=&to=`,
   `GET /v1/programs?city=&sport=`, `GET /v1/cities` (names, time zones, counts), `GET /v1/places?city=&kind=` (`venue`,
   `court`, `hours` for all-day open play, `market`), `GET /v1/sources?city=` (what feeds the city, and whether it works),

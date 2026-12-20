@@ -19,7 +19,7 @@ export type MapsInfo = { maps: { region: string; bbox: Box }[]; overview?: { fil
 export type MapPlace = {
   id: string; name: string; short?: string; lat: number; lng: number; aria: string;
   title?: string; more?: number; lead?: unknown; avatar?: string; court?: unknown;
-  done?: boolean; full?: boolean; sessions?: unknown[]; events?: unknown[];
+  done?: boolean; full?: boolean; wait?: boolean; sessions?: unknown[]; events?: unknown[];
 };
 export type MapContext = {
   maps: () => MapsInfo | null;
@@ -33,6 +33,8 @@ export type MapContext = {
   /** What the map shows (city, section, sport, view, day): a new key frames the map again. */
   viewKey: () => string;
   isEvents: () => boolean;
+  /** Whether the map last filled the phone's screen (kept on the device). */
+  big: () => boolean;
   isBooking: () => boolean;
   /** How much is on in a city for this view ({ n, label }), or null when unknown. */
   cityCount: (r: MapRegion) => { n: number; label: string } | null;
@@ -45,6 +47,8 @@ export type MapContext = {
   drawPick: () => void;
   /** Draw the map whole: a place was picked before it was drawn. */
   redraw: () => void;
+  /** These pins can be seen: an event's name is asked for then, not before (#330). */
+  inSight: (ps: MapPlace[]) => void;
   /** 📍 on the map with location off: turn it on (the browser asks the first time). */
   locate: () => void;
 };
@@ -58,26 +62,18 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 const regionBounds = (b: Box): [[number, number], [number, number]] => [[b[0] - (b[2] - b[0]) * 0.6, b[1] - (b[3] - b[1]) * 0.75], [b[2] + (b[2] - b[0]) * 0.6, b[3] + (b[3] - b[1]) * 0.75]];
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
-type Marker = { el: HTMLButtonElement; p: MapPlace; marker: any };
+type Marker = { el: HTMLButtonElement; p: MapPlace; marker: any; html?: string };
 
 /** The map's scripts, in the order they must run (pmtiles and basemaps use maplibre's globals). */
 export const MAP_SCRIPTS = ['vendor/map/maplibre-gl.js', 'vendor/map/pmtiles.js', 'vendor/map/basemaps.js'];
-
-/** A page not served over http(s) is the iPhone app, whose map scripts are part of the app. */
-const bundledLibs = () => !/^https?:$/.test(location.protocol);
 
 export function createMap(ctx: MapContext, pagesBase: string) {
   let view: any = null, libs: Promise<unknown> | null = null, markers: Marker[] = [], you: any = null;
   let key = '', onRegion: string | null = null, driven = false, shownPick: string | null = null;
   let cityMarkers: any[] = [], places: MapPlace[] = [];
   let busyTimer: ReturnType<typeof setTimeout> | null = null;
-  let big = false;
-  try { big = localStorage.getItem('schelagg.mapBig') === '1'; } catch { /* private mode: half map */ }
-  const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
+  let big = ctx.big();
   const boxOf = (id: string) => ctx.maps()?.maps.find((m) => m.region === id)?.bbox ?? null;
-
-  /** Whether the current city has a map (and the browser can draw one). */
-  const ready = () => { const r = ctx.region(); return webgl && !!r && !!boxOf(r.id); };
 
   /**
    * "Loading map…" over the map while its code or tiles download. It waits a moment before showing,
@@ -104,19 +100,6 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     ]);
     return libs;
   }
-  /** Fetch the map's code while the browser is idle, so opening Map later is quick. */
-  /** Warm the map's libraries (~275 KB gzipped) when idle, only where a map is likely soon (#258):
-   * a computer (Events shows one beside the list) on a connection that isn't slow or saving data.
-   * A phone loads them when Map is tapped ("Loading map…"), so a list visit doesn't pay for them. */
-  function preload() {
-    const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    if (!ready()) return;
-    // In the iPhone app the scripts are inside the app (no download), so warming them costs nothing
-    // and the first tap on Map no longer waits for them (Dec 7 2026). On the web, computers only.
-    if (!bundledLibs() && (!matchMedia('(min-width: 1000px)').matches || c?.saveData || /(^|-)(2g|3g)$/.test(c?.effectiveType ?? ''))) return;
-    loadLibs().catch(() => { libs = null; });
-  }
-
   /** Where the viewer is, when that's inside the current city: { at, town }. */
   function nearYou() {
     const h = ctx.here(), r = ctx.region();
@@ -161,12 +144,13 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     const pick = ctx.pick();
     const towns = !!view && view.getZoom() < TOWN_ZOOM && townsHere().length > 0;
     const kept: { m: Marker; r: DOMRect; group: MapPlace[] }[] = [];
-    for (const m of markers) { m.el.hidden = towns; m.el.querySelector('.more')?.remove(); delete m.el.dataset.group; }
+    for (const m of markers) { m.el.hidden = towns; m.el.querySelector('.more')?.remove(); delete m.el.dataset.group; m.el.setAttribute('aria-label', m.p.aria); }
     if (towns) return; // zoomed out: the town bubbles stand for the pins
     const rank = (m: Marker) => [m.p.id === pick ? 1 : 0, m.p.done || m.p.full ? 0 : 1, m.p.sessions?.length ?? 0];
     const order = [...markers].sort((a, b) => { const x = rank(a), y = rank(b); return y[0] - x[0] || y[1] - x[1] || y[2] - x[2]; });
+    const boxes = new Map(markers.map((m) => [m, m.el.getBoundingClientRect()])); // all read first: hiding one between reads lays the page out again for each pin
     for (const m of order) {
-      const r = m.el.getBoundingClientRect();
+      const r = boxes.get(m)!;
       const k = kept.find((x) => r.left < x.r.right + 4 && r.right > x.r.left - 4 && r.top < x.r.bottom + 4 && r.bottom > x.r.top - 4);
       if (k && m.p.id !== pick) { k.group.push(m.p); m.el.hidden = true; } else kept.push({ m, r, group: [] });
     }
@@ -174,8 +158,27 @@ export function createMap(ctx: MapContext, pagesBase: string) {
       if (!group.length) continue;
       m.el.dataset.group = [m.p, ...group].map((p) => p.id).join(',');
       (m.el.querySelector('.pin-t') ?? m.el).insertAdjacentHTML('beforeend', `<i class="more">+${group.length} more</i>`);
-      m.el.setAttribute('aria-label', `${m.p.aria}. ${group.length} more here: ${group.map((p) => p.name).join(', ')}. Tap to zoom in.`);
+      const names = group.filter((p) => !p.wait).map((p) => p.name);
+      m.el.setAttribute('aria-label', `${m.p.aria}. ${group.length} more here${names.length ? `${names.length < group.length ? ', with' : ':'} ${names.join(', ')}` : ''}. Tap to zoom in.`);
     }
+  }
+  /** Which pins can be seen now (folded and zoomed-out ones can't). */
+  function tellSight() {
+    const box = $('map').getBoundingClientRect();
+    ctx.inSight(markers.filter((m) => !m.el.hidden && ((r) => r.right > box.left && r.left < box.right && r.bottom > box.top && r.top < box.bottom)(m.el.getBoundingClientRect())).map((m) => m.p));
+  }
+  const settle = () => { declutter(); tellSight(); };
+
+  /** What a pin says and looks like. Only what changed is written: a finger or the keyboard may be on it. */
+  function dress(m: Marker, pick: string | null) {
+    const { el, p } = m, on = p.id === pick;
+    // Sports pins name the place; events pins name the event (and how many more are there). One whose
+    // name is on its way has a grey bar there.
+    const html = p.title || p.wait ? `${ctx.pinVisual(p)}<span class="pin-t">${p.wait ? '<b class="pin-bar">&nbsp;</b>' : `<b>${esc(p.title!)}</b>`}${p.more ? `<span>+${p.more} more here</span>` : ''}</span>` : `<b>${esc(p.short ?? p.name)}</b>`;
+    if (html !== m.html) { el.innerHTML = html; m.html = html; }
+    const is = { free: p.court, book: !p.court && ctx.isBooking(), done: p.done || p.full, sel: on, 'has-av': p.avatar || p.lead }; // a picture leads the pin: the organizer's photo or the tag's icon
+    for (const [k, v] of Object.entries(is)) el.classList.toggle(k, !!v);
+    el.setAttribute('aria-label', p.aria); el.setAttribute('aria-pressed', String(on));
   }
 
   /** The current city's towns that have something on, for the zoomed-out bubbles. */
@@ -287,7 +290,7 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     if (pick && shownPick !== pick) revealPick();
     shownPick = pick;
     ctx.syncUrl(); // the address names the open place, so the link can be shared
-    requestAnimationFrame(declutter); // the picked pin is never folded into a neighbour
+    requestAnimationFrame(settle); // the picked pin is never folded into a neighbour
     return true;
   }
 
@@ -331,7 +334,7 @@ export function createMap(ctx: MapContext, pagesBase: string) {
       });
       view.touchZoomRotate.disableRotation();
       view.addControl(new gl.NavigationControl({ showCompass: false }), 'top-right');
-      view.on('zoomend', declutter); view.on('moveend', declutter);
+      view.on('zoomend', declutter); view.on('moveend', settle);
       // New tiles after a zoom or a pan: say so while they download ('idle' = everything asked for is drawn).
       view.on('dataloading', () => busy(true)); view.on('idle', () => busy(false)); view.on('error', (e: any) => { busy(false); report('error', String(e?.error?.message ?? e?.error ?? '').slice(0, 60)); });
       // How the map's first draw went (usage, no names): ok with its time, or slow past 12 s.
@@ -358,17 +361,19 @@ export function createMap(ctx: MapContext, pagesBase: string) {
       view.getSource('osm')?.setUrl(`pmtiles://${new URL(MAPS(pagesBase), location.href).href}${region.id}.pmtiles`);
       if (!maps.overview) view.setMaxBounds(regionBounds(box));
     }
-    for (const m of markers) m.marker.remove();
     const pick = ctx.pick();
-    markers = places.map((p) => {
-      const el = document.createElement('button');
-      Object.assign(el, { type: 'button', className: `pin${p.court ? ' free' : ctx.isBooking() ? ' book' : ''}${p.done || p.full ? ' done' : ''}${p.id === pick ? ' sel' : ''}` });
-      // Sports pins name the place; events pins name the event (and how many more are there).
-      if (p.avatar || p.lead) el.classList.add('has-av'); // a picture leads the pin: the organizer's photo or the tag's icon
-      el.innerHTML = p.title ? `${ctx.pinVisual(p)}<span class="pin-t"><b>${esc(p.title)}</b>${p.more ? `<span>+${p.more} more here</span>` : ''}</span>` : `<b>${esc(p.short ?? p.name)}</b>`;
-      el.dataset.pin = p.id; el.addEventListener('click', () => tapPin(el, p.id)); el.setAttribute('aria-label', p.aria); el.setAttribute('aria-pressed', String(p.id === pick));
-      return { el, p, marker: new gl.Marker({ element: el, anchor: 'center' }).setLngLat([p.lng, p.lat]).addTo(view) };
-    });
+    if (markers.length === places.length && places.every((p, i) => markers[i].p.id === p.id)) {
+      // The same pins (their names arrived, or a background load drew again): they stay where they are.
+      for (const [i, p] of places.entries()) { markers[i].p = p; markers[i].marker.setLngLat([p.lng, p.lat]); }
+    } else {
+      for (const m of markers) m.marker.remove();
+      markers = places.map((p) => {
+        const el = Object.assign(document.createElement('button'), { type: 'button', className: 'pin' }) as HTMLButtonElement;
+        el.dataset.pin = p.id; el.addEventListener('click', () => tapPin(el, p.id));
+        return { el, p, marker: new gl.Marker({ element: el, anchor: 'center' }).setLngLat([p.lng, p.lat]).addTo(view) };
+      });
+    }
+    for (const m of markers) dress(m, pick);
     you?.remove(); you = null;
     const h = ctx.here();
     if (h) { const el = Object.assign(document.createElement('div'), { className: 'you', title: 'You (from 📍)' }); you = new gl.Marker({ element: el }).setLngLat([h.lng, h.lat]).addTo(view); }
@@ -390,7 +395,7 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     shownPick = pick;
     ctx.syncUrl(); // the address names the open place, so the link can be shared
     renderCities();
-    requestAnimationFrame(declutter);
+    requestAnimationFrame(settle);
     return true;
   }
 
@@ -442,12 +447,8 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     if (!open) markers.find((m) => m.p.id === id)?.el.focus();
   }
 
-  // A link that opens on the map: its scripts start now, beside the event data, not after it
-  // (they waited 0.6 s for the data in the latency audit, Dec 7 2026).
-  if (new URLSearchParams(location.search).get('layout') === 'map') loadLibs().catch(() => { libs = null; });
-
   return {
-    ready, preload, show, pickPlace,
+    warm: () => { loadLibs().catch(() => { libs = null; }); }, show, pickPlace,
     cities: renderCities,
     resize: () => view?.resize(),
     isBig: () => big,

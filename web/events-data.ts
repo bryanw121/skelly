@@ -1,6 +1,6 @@
-// The events feed (moved out of web/app.js, #191; per city since #258). Where the site has /v1, a list
-// on a phone reads only what is on screen (web/events-part.ts, #330). What needs every event's words
-// (the map and its pins, a word search, the markets) still loads the city's published file
+// The events feed (moved out of web/app.js, #191; per city since #258). Where the site has /v1, the
+// list and the map read only what is on screen (web/events-part.ts, #330). What needs every event's
+// words (a word search, the markets) still loads the city's published file
 // (data/regions/<id>/events.json), which also stands in when /v1 is slow or doesn't answer. A first
 // visit, or a city without its own file yet, loads the whole feed. How many are on in the other
 // cities (the map's bubbles) is asked of /v1 when the map first needs it.

@@ -10,13 +10,14 @@ const FRI = '2026-11-20', SAT = '2026-11-21', SUN = '2026-11-22';
 const WEEK = Array.from({ length: 7 }, (_, i) => addDays(FRI, i));
 const VENUES = [{ id: 'gym', name: 'Gym', city: 'Austin', address: '1 Main St', lat: 30.1, lng: -97.1, bookingLink: { sport: 'volleyball', url: 'https://club.podplay.app/book/main', price: '$40/hr' } }, { id: 'hall', name: 'Hall', city: 'Waco', lat: 30.2, lng: -97.2 }, { id: 'lost', name: 'Lost' }];
 const s = (id, extra = {}) => ({ id, title: id, sport: 'volleyball', surface: 'indoor', venue: 'Gym', venueId: 'gym', city: 'Austin', date: FRI, start: '18:00', end: '20:00', sourceId: 'gym', signup: { url: `https://gym.test/${id}` }, verifiedAt: FRI, ...extra });
-function setup({ list = [], st = {}, minutes = 12 * 60, events = [], courts = [], miles = {}, occurrences = null } = {}) {
+function setup({ list = [], st = {}, minutes = 12 * 60, events = [], courts = [], miles = {}, occurrences = null, error = null } = {}) {
+  const asked = [];
   const state = { section: 'sports', view: 'openplay', sport: 'volleyball', tab: 'all', showAll: false, di: 0, to: 0, place: null, ...st };
   const now = () => ({ iso: FRI, minutes }), near = Object.keys(miles).length > 0, schedule = () => ({ sessions: list, venues: VENUES, publicCourts: { note: 'First come.' } }), region = () => ({ name: 'Austin, TX' });
   const sessions = createDaySessions({ st: state, schedule, cityName: () => 'Austin', week: () => WEEK, now, tz: () => 'America/Chicago', win: () => null, query: () => '', milesTo: () => null, calendar: () => {}, save: () => {}, isSaved: () => false });
   const p = createMapPanels({ st: state, schedule, region, week: () => WEEK, now, tz: () => 'America/Chicago', sessions, facilities: () => [], publicCourts: () => courts, price: (b) => b?.price ?? '',
-    milesTo: (id) => miles[id] ?? null, placeMiles: (x) => miles[x.name] ?? null, here: () => (near ? {} : null), events: () => ({ shown: events, label: 'Coming up' }), card: () => 'card', dataBase: 'data/', pick: () => {}, upcoming: (id) => ({ austin: 1, dallas: 3 })[id] ?? 0, occurrences: () => occurrences });
-  return { ...p, state, sessions, sheet: (id) => p.place(p.places().find((x) => x.id === id)), rows: () => p.list(p.places()) };
+    milesTo: (id) => miles[id] ?? null, placeMiles: (x) => miles[x.name] ?? null, here: () => (near ? {} : null), events: () => ({ shown: events, label: 'Coming up' }), need: async (ids) => { asked.push(...ids); }, eventsError: () => error, card: () => 'card', dataBase: 'data/', pick: () => {}, upcoming: (id) => ({ austin: 1, dallas: 3 })[id] ?? 0, occurrences: () => occurrences });
+  return { ...p, asked, state, sessions, sheet: (id) => p.place(p.places().find((x) => x.id === id)), rows: () => p.list(p.places()) };
 }
 const said = (hint) => hint.map((h) => h.bold + h.text).join('');
 const ids = (p) => p.places().map((x) => x.id);
@@ -78,6 +79,25 @@ test('events: one row per place under the list\'s headings; the sheet names the 
   assert.deepEqual([l.count, rows.map((r) => [r.title, r.more, r.hours, r.at])], [2, [['a', 1, '', 'Zilker Park · Austin'], ['c', 0, '5pm–10pm', 'Far Hall · Austin · 1.0 mi']]]);
   const z = p.sheet(rows[0].id);
   assert.deepEqual([z.kind, z.name, z.sub, z.events.length, z.ctx], ['event-place', 'Zilker Park', '2100 Barton Springs Rd · Austin · 2 events', 2, 'card']);
+});
+
+test("events whose names are on their way (#330): the map draws without them and asks only for what is seen", () => {
+  const row = (id, extra) => ({ id, startDate: FRI, startTime: '17:00', endTime: '22:00', kind: 'popup', topics: ['food'], lat: 30.26, lng: -97.77, ...extra });
+  const events = [row('a'), row('b', { startDate: '2026-12-20' }), row('c', { startDate: '2026-12-19' }), row('far', { lat: 30.5 })];
+  const p = setup({ st: { section: 'events' }, events }), [zilker, far] = p.places();
+  assert.deepEqual(p.asked, [], 'drawing the pins asks for nothing');
+  const rows = p.rows().groups.flatMap((g) => g.rows);
+  assert.ok(!/undefined/.test(JSON.stringify(p.rows())));
+  assert.deepEqual([rows.map((r) => [r.id, r.more, !!r.need]), p.asked], [[[zilker.id, 2, true], [far.id, 0, true]], []]);
+  rows[1].need();
+  p.inSight([zilker, far]);
+  assert.deepEqual(p.asked, ['far', 'a', 'far'], 'a pin asks for the event it is named for, not all it holds');
+  assert.deepEqual(p.place(zilker), { kind: 'event-place-wait', text: 'Loading 3 events…' });
+  assert.deepEqual(p.asked.slice(3), ['a', 'c', 'b'], 'its sheet asks for all of them');
+  assert.match(setup({ st: { section: 'events' }, events, error: 'down' }).sheet(zilker.id).text, /^Couldn't load/);
+  const sport = setup({ list: [s('x')] });
+  sport.inSight(sport.places());
+  assert.deepEqual(sport.asked, []);
 });
 
 test("another city's bubble counts what is on there over the days picked, by that city's clock", () => {

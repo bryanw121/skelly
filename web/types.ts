@@ -54,6 +54,8 @@ export type SkellyEvent = {
   located?: string;
   firstSeen?: string;
   weekly?: boolean;
+  /** Its place in /v1's index, which is by title (web/events-tab.tsx `shown`). */
+  rank?: number;
 };
 
 /** A market OpenStreetMap lists without hours (the "Hours not listed" section). */

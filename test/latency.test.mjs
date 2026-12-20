@@ -26,9 +26,10 @@ test('glyphUrls: the first range of each font the labels use, once each', async 
 });
 
 test('the iPhone app warms the map scripts; a link that opens on the map starts them at once', () => {
-  const preload = view.slice(view.indexOf('function preload()'), view.indexOf('function preload()') + 700);
+  const tab = readFileSync('web/map-tab.ts', 'utf8'), preload = tab.slice(tab.indexOf('function preload()'), tab.indexOf('function preload()') + 800);
   assert.match(preload, /bundledLibs\(\)/, 'in the app the scripts are bundled: warm them whatever the screen size');
-  assert.match(view, /get\('layout'\) === 'map'\) loadLibs\(\)/);
+  assert.match(tab, /get\('layout'\) === 'map'\) void load\(\)\.then\(\(m\) => m\?\.warm\(\)\)/);
+  assert.doesNotMatch(tab, /^import \{[^}]*\} from '\.\/map\/view'/m, 'the map\'s code is not part of a list\'s first load (#330)');
 });
 
 test('usage reporting is on in the iPhone app as well as on skellyevents.com', () => {

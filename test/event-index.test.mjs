@@ -14,7 +14,7 @@ import { splitEvents } from '../lib/events-split.js';
 import { createHandler, INDEX_ROWS, MAX_IDS } from '../api/v1.js';
 import { milesBetween } from '../lib/near.js';
 import { WHATS, countFor, homeView, narrow, stillOn } from '../web/home.js';
-import { isOnDay } from '../web/events-ui.js';
+import { eventPlaces, isOnDay, placeGroups } from '../web/events-ui.js';
 import { SEARCH_TAGS } from '../web/search.js';
 
 const NOW = new Date('2026-12-19T18:00:00Z'), TODAY = '2026-12-19';
@@ -84,6 +84,28 @@ test('every day, filter and hour of the Events tab: the index says what the even
   // The comparison has something in it.
   const evening = tab(file, { nowMin: 1140, near: true });
   assert.ok(evening.whens.every((w) => w.count > 3) && evening.whens[0].rail.length > 3, JSON.stringify(evening.whens.map((w) => [w.when, w.count, w.rail.length])));
+});
+
+test('the map: the same pins, in the same order under the same headings, before any name is here', () => {
+  // Two listings of one address a few steps apart share a pin, which takes the address; one far away doesn't.
+  const at = (id, venue, lat, lng, i) => ({ ...EVENTS[i], id, venue, lat, lng, startDate: day(0), endDate: day(6), dates: undefined });
+  const all = [...FILE, at('a', 'Lounge, 6100 Airport Blvd', 30.3101, -97.7101, 3), at('b', '6100 Airport Blvd, Austin', 30.3106, -97.7104, 5), at('c', '6100 N Airport Blvd', 30.5, -97.5, 7), at('d', 'Alone, 77 Elm St', 30.6, -97.4, 9)].map((e) => ({ ...e, title: `${e.title} ${e.id}` })); // two events of one name may come in either order
+  const index = eventIndex(all), title = new Map(all.map((e) => [e.id, e.title]));
+  assert.deepEqual(index.filter((r) => r.street).map((r) => [r.id, r.street]).sort(), [['a', '6100 airport'], ['b', '6100 airport'], ['c', '6100 airport']], 'only where a pin depends on it');
+  const rows = index.map((r, rank) => ({ ...r, rank })), events = index.map((r) => all.find((e) => e.id === r.id));
+  const said = (list) => {
+    const places = eventPlaces(list, TODAY);
+    return { pins: places.map((p) => [p.id, p.more, p.status, p.naming, p.events.map((e) => e.id)]), headings: placeGroups(places, TODAY).map((g) => [g.label, g.sub, g.places.map((p) => p.id)]) };
+  };
+  assert.deepEqual(said(rows), said(events));
+  const some = rows.map((r, i) => (i % 3 ? r : { ...events[i], rank: r.rank })); // some names are here
+  assert.deepEqual(said(some), said(events));
+  const places = eventPlaces(some, TODAY);
+  assert.ok(places.some((p) => p.wait) && places.some((p) => !p.wait), 'some of each');
+  for (const p of places) {
+    assert.ok(!/undefined/.test(p.aria), p.aria);
+    assert.equal(p.title, p.wait ? p.title : title.get(p.lead.id));
+  }
 });
 
 test("search: the site's own rule, answered from words the index doesn't carry", async (t) => {

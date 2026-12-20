@@ -1,4 +1,4 @@
-// A city's events for the list on a phone (#330): rows from /v1's index, words only for what is on
+// A city's events for the list and the map (#330): rows from /v1's index, words only for what is on
 // screen, the published file when /v1 is slow or silent or something needs every event, and the copy
 // on the device (web/events-part.ts, web/events-data.ts). No network, no clock.
 import { test } from 'node:test';
@@ -53,12 +53,12 @@ test('a list reads the index and only the words on screen: never the whole file,
 test('what needs every event loads the file once, and the list is drawn from it from then on', async () => {
   const p = page();
   await p.data.load('one');
-  p.s.everything = true; // the map opened
+  p.s.everything = true; // a word search
   assert.equal(p.data.waiting(), true);
   p.data.waiting();
   await until(() => !p.data.waiting(), 'the file');
   assert.deepEqual([p.words('e99'), p.log.filter((u) => u.endsWith('.json'))], ['Event 99', ['regions/one/events.json']]);
-  const straight = page({ net: { everything: true } }); // a computer, or a link to the map
+  const straight = page({ net: { everything: true } }); // a link to a search
   await straight.data.load('one');
   assert.deepEqual(straight.log, ['regions/one/events.json']);
 });
