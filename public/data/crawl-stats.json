@@ -2,6 +2,21 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-20T14:26:41.586Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-20T14:26:41.396Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-20T14:26:36.903Z",
+   "hosts": {}
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-20T14:21:04.191Z",
    "hosts": {
     "geocoding.geo.census.gov": {
@@ -1323,84 +1338,6 @@
    "job": "events",
    "at": "2026-12-19T22:58:49.987Z",
    "hosts": {}
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-19T22:58:48.155Z",
-   "hosts": {}
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-19T22:54:15.380Z",
-   "hosts": {
-    "geocoding.geo.census.gov": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 258
-    }
-   }
-  },
-  {
-   "job": "events",
-   "at": "2026-12-19T22:54:13.813Z",
-   "hosts": {
-    "allevents.in": {
-     "requests": 106,
-     "ok": 105,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 9919,
-     "cached": 87
-    },
-    "www.austintexas.org": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 313,
-     "cached": 12
-    },
-    "events.visitplano.com": {
-     "requests": 0,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 0,
-     "cached": 1
-    },
-    "www.fortworth.com": {
-     "requests": 0,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 0,
-     "cached": 1
-    },
-    "morimatchabar.com": {
-     "requests": 0,
-     "ok": 0,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 0,
-     "cached": 1
-    },
-    "graph.facebook.com": {
-     "requests": 55,
-     "ok": 49,
-     "strikes": 0,
-     "failed": 6,
-     "skipped": 0,
-     "ms": 32187
-    }
-   }
   }
  ]
 }
