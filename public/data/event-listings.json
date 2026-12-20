@@ -1,5 +1,5 @@
 {
- "listingsAt": "2026-12-20T14:19:17.436Z",
+ "listingsAt": "2026-12-20T16:36:21.715Z",
  "events": [
   {
    "id": "evt-f6eeb6cbb6430b9e",
@@ -156,7 +156,7 @@
    "startTime": "10:00",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-05",
-   "missedReads": 4,
+   "missedReads": 5,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -178,7 +178,7 @@
    "startTime": "10:00",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-04",
-   "missedReads": 4,
+   "missedReads": 5,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -200,7 +200,7 @@
    "startTime": "10:00",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-04",
-   "missedReads": 4,
+   "missedReads": 5,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -261,7 +261,9 @@
    "lng": -97.3544,
    "located": "source",
    "sourceId": "allevents-fort-worth",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-3928db2a3f75a986",
@@ -327,6 +329,26 @@
    "firstSeen": "2026-12-17"
   },
   {
+   "id": "evt-694463f6307de5c5",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "A Christmas Carol",
+   "venue": "Wyly Theatre",
+   "city": "Dallas",
+   "startDate": "2026-12-20",
+   "startTime": "14:00",
+   "sourceUrl": "https://allevents.in/dallas/a-christmas-carol/210001069301532",
+   "source": "AllEvents",
+   "description": "Nearby Attractions A Christmas Carol has 595 upcoming events.",
+   "region": "dallas",
+   "lat": 32.7874,
+   "lng": -96.7989,
+   "located": "source",
+   "sourceId": "allevents-dallas",
+   "firstSeen": "2026-12-20"
+  },
+  {
    "id": "evt-621f4faf8da82151",
    "category": "seasonal",
    "kind": "seasonal",
@@ -386,20 +408,19 @@
    "firstSeen": "2026-12-19"
   },
   {
-   "id": "evt-5acc9fa6e5f03693",
+   "id": "evt-f6450dea8b0d53ab",
    "category": "seasonal",
    "kind": "seasonal",
    "tags": [],
    "title": "A Christmas Carol at Hubbard Stage",
-   "venue": "Alley Theatre, 615 Texas Ave",
+   "venue": "Hubbard Stage - Alley Theatre, 615 Texas Avenue",
    "city": "Houston",
    "startDate": "2026-12-20",
-   "startTime": "18:30",
-   "sourceUrl": "https://allevents.in/houston/a-christmas-carol-at-hubbard-stage-alley-theatre/200030994239412",
+   "startTime": "14:00",
+   "sourceUrl": "https://allevents.in/houston/a-christmas-carol-at-hubbard-stage-alley-theatre/2400027628969756",
    "source": "AllEvents",
-   "description": "Join us for a magical retelling of \"A Christmas Carol\" this holiday season! Witness the timeless tale of Ebenezer Scrooge's transformation at [Event Name].",
    "region": "houston",
-   "lat": 29.76206,
+   "lat": 29.7621,
    "lng": -95.36533,
    "located": "source",
    "sourceId": "allevents-houston",
@@ -415,7 +436,6 @@
    "city": "Dallas",
    "startDate": "2026-12-20",
    "startTime": "19:30",
-   "endTime": "21:30",
    "sourceUrl": "https://allevents.in/dallas/a-drag-queen-christmas/2300030214493129",
    "source": "AllEvents",
    "region": "dallas",
@@ -435,7 +455,6 @@
    "city": "Dallas",
    "startDate": "2026-12-20",
    "startTime": "19:30",
-   "endTime": "21:30",
    "sourceUrl": "https://allevents.in/dallas/a-drag-queen-christmas-at-winspear-opera-house/2400030203010426",
    "source": "AllEvents",
    "region": "dallas",
@@ -547,7 +566,9 @@
    "lng": -96.65486,
    "located": "source",
    "sourceId": "allevents-north-dallas",
-   "firstSeen": "2026-12-18"
+   "firstSeen": "2026-12-18",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-f412ecce7783f5b6",
@@ -668,7 +689,9 @@
    "lng": -97.80849,
    "located": "source",
    "sourceId": "allevents-austin",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-d89556fe5f456380",
@@ -898,6 +921,26 @@
    "firstSeen": "2026-12-17"
   },
   {
+   "id": "evt-ca68d34bdc7af5f9",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "ARTECHOUSE Holiday Special",
+   "venue": "600 W 6th St",
+   "city": "Houston",
+   "startDate": "2026-12-20",
+   "startTime": "12:00",
+   "sourceUrl": "https://allevents.in/houston/artechouse-holiday-special/200031252640053",
+   "source": "AllEvents",
+   "description": "The holidays return to ARTECHOUSE with Spectacular Factory – The Holiday Multiverse; our annual celebration of creativity and wonder.",
+   "region": "houston",
+   "lat": 29.78106,
+   "lng": -95.40348,
+   "located": "source",
+   "sourceId": "allevents-houston",
+   "firstSeen": "2026-12-20"
+  },
+  {
    "id": "evt-79cef4df84c31953",
    "category": "popup",
    "kind": "popup",
@@ -936,7 +979,7 @@
    "located": "source",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-19",
-   "missedReads": 4,
+   "missedReads": 5,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -1063,7 +1106,9 @@
    "lng": -96.83158,
    "located": "source",
    "sourceId": "allevents-north-dallas",
-   "firstSeen": "2026-12-06"
+   "firstSeen": "2026-12-06",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-5cdf98d087ad8b63",
@@ -1124,7 +1169,9 @@
    "lng": -96.7008,
    "located": "source",
    "sourceId": "allevents-north-dallas",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-be7575c547ea52e1",
@@ -1342,7 +1389,6 @@
    "city": "Dallas",
    "startDate": "2026-12-20",
    "startTime": "19:00",
-   "endTime": "20:00",
    "price": "$49.25–$124.49",
    "sourceUrl": "https://allevents.in/dallas/candlelight-christmas-special-featuring-the-nutcracker-and-more/2700030743523552",
    "source": "AllEvents",
@@ -1414,7 +1460,9 @@
    "lng": -95.46363,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-2c765614636f955e",
@@ -1602,7 +1650,9 @@
    "lng": -96.85584,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-931bc20169b0de28",
@@ -1855,7 +1905,9 @@
    "lng": -95.36738,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-ed501fac01b2dc03",
@@ -2130,7 +2182,7 @@
    "located": "source",
    "sourceId": "allevents-fort-worth",
    "firstSeen": "2026-12-19",
-   "missedReads": 4,
+   "missedReads": 5,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -2198,27 +2250,6 @@
    "firstSeen": "2026-12-09"
   },
   {
-   "id": "evt-edd927a553aa5ba9",
-   "category": "seasonal",
-   "kind": "seasonal",
-   "tags": [],
-   "title": "Holiday Afternoon Tea & Mahjong Open Play Add-On",
-   "venue": "2222 McKinney Ave",
-   "city": "Dallas",
-   "startDate": "2026-12-20",
-   "startTime": "13:00",
-   "endTime": "15:00",
-   "sourceUrl": "https://allevents.in/dallas/holiday-afternoon-tea-and-mahjong-open-play-add-on/200031055681900",
-   "source": "AllEvents",
-   "description": "A new holiday tradition arrives in Uptown Dallas. 🎄🎅🏻🀄️ Join us Sunday, December 20, at 1:00 PM for Holiday Afternoon Tea at Andreas Prime Uptown.",
-   "region": "dallas",
-   "lat": 32.7933,
-   "lng": -96.8023,
-   "located": "source",
-   "sourceId": "allevents-dallas",
-   "firstSeen": "2026-12-19"
-  },
-  {
    "id": "evt-42416bffd9ae9d93",
    "category": "seasonal",
    "kind": "seasonal",
@@ -2261,6 +2292,26 @@
    "located": "source",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-19"
+  },
+  {
+   "id": "evt-776cea29330feca1",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Holiday Cruise on Buffalo Bayou",
+   "venue": "1005 Commerce St",
+   "city": "Houston",
+   "startDate": "2026-12-20",
+   "startTime": "18:00",
+   "sourceUrl": "https://allevents.in/houston/holiday-cruise-on-buffalo-bayou/200030979882530",
+   "source": "AllEvents",
+   "description": "Celebrate the season with a festive holiday cruise along Buffalo Bayou!",
+   "region": "houston",
+   "lat": 29.76399,
+   "lng": -95.35897,
+   "located": "source",
+   "sourceId": "allevents-houston",
+   "firstSeen": "2026-12-20"
   },
   {
    "id": "evt-2442d5b7e9dea6d2",
@@ -2402,7 +2453,9 @@
    "lng": -97.35066,
    "located": "source",
    "sourceId": "allevents-fort-worth",
-   "firstSeen": "2026-12-20"
+   "firstSeen": "2026-12-20",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-1dee7bfdec5b8e42",
@@ -2550,6 +2603,25 @@
    "firstSeen": "2026-12-19"
   },
   {
+   "id": "evt-b9146ddc5cb412ee",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Joyful Fanfares: Holiday Brass Spectacular at Jones Hall at Wortham Center",
+   "venue": "Jones Hall at Wortham Center, 615 Louisiana St.",
+   "city": "Houston",
+   "startDate": "2026-12-20",
+   "startTime": "18:30",
+   "sourceUrl": "https://allevents.in/houston/joyful-fanfares-holiday-brass-spectacular-at-jones-hall-at-wortham-center/2400030178666211",
+   "source": "AllEvents",
+   "region": "houston",
+   "lat": 29.76087,
+   "lng": -95.36502,
+   "located": "source",
+   "sourceId": "allevents-houston",
+   "firstSeen": "2026-12-20"
+  },
+  {
    "id": "evt-27703f1a9fef4046",
    "category": "seasonal",
    "kind": "seasonal",
@@ -2588,7 +2660,9 @@
    "lng": -96.84255,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-2b665124964b03e5",
@@ -2649,7 +2723,9 @@
    "lng": -96.77001,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-12-20"
+   "firstSeen": "2026-12-20",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-202f682822ff3a2e",
@@ -2982,6 +3058,28 @@
    "firstSeen": "2026-12-17"
   },
   {
+   "id": "evt-7fdd3984954ee6d2",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Nutcracker Holiday Tea",
+   "venue": "Hotel Crescent Court, 400 Crescent Court",
+   "city": "Dallas",
+   "startDate": "2026-12-20",
+   "startTime": "11:00",
+   "price": "$59.75–$186.81",
+   "sourceUrl": "https://allevents.in/dallas/nutcracker-holiday-tea/100001738488699499",
+   "source": "AllEvents",
+   "description": "Experience a cherished tradition at the enchanting Nutcracker-themed Afternoon Tea, hosted exclusively at Hotel Crescent Court.",
+   "region": "dallas",
+   "lat": 32.79456,
+   "lng": -96.80447,
+   "located": "source",
+   "sourceId": "allevents-dallas",
+   "endTime": "15:00",
+   "firstSeen": "2026-12-19"
+  },
+  {
    "id": "evt-1d79a8125f47091d",
    "category": "seasonal",
    "kind": "seasonal",
@@ -3061,7 +3159,7 @@
    "located": "source",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-19",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -3106,7 +3204,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-12-19",
-   "missedReads": 4,
+   "missedReads": 5,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -3209,7 +3307,9 @@
    "lng": -96.83007,
    "located": "source",
    "sourceId": "allevents-north-dallas",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-4c020d49cdca61cb",
@@ -3425,7 +3525,7 @@
    "firstSeen": "2026-12-19"
   },
   {
-   "id": "evt-9430bc2ce2f4c69f",
+   "id": "evt-cefc326fe10d62e7",
    "category": "seasonal",
    "kind": "seasonal",
    "tags": [],
@@ -3433,15 +3533,15 @@
    "venue": "305 Harrison St, Seattle, WA 98109",
    "city": "Seattle",
    "startDate": "2026-12-20",
-   "sourceUrl": "https://allevents.in/seattle/seattle-christmas-market-2026/200031084230826",
+   "sourceUrl": "https://allevents.in/seattle/seattle-christmas-market-2026/200031328520430",
    "source": "AllEvents",
    "region": "seattle",
    "lat": 47.62142,
    "lng": -122.35083,
    "located": "source",
+   "startTime": "11:30",
+   "endTime": "21:00",
    "sourceId": "allevents-seattle",
-   "startTime": "10:00",
-   "endTime": "21:30",
    "description": "Seattle Christmas Market 2026 🎄✨ Experience the magic of the holidays at Seattle Center! The Seattle Christmas Market returns to Fisher Pavilion from Nov. 20 through Dec.",
    "firstSeen": "2026-12-04"
   },
@@ -3569,7 +3669,9 @@
    "lng": -96.66606,
    "located": "source",
    "sourceId": "allevents-north-dallas",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-e3e23f2bfa421b74",
@@ -3612,7 +3714,7 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-12-19",
-   "missedReads": 4,
+   "missedReads": 5,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -3676,7 +3778,9 @@
    "lng": -97.3316,
    "located": "source",
    "sourceId": "allevents-fort-worth",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-53041b955c3c7341",
@@ -3802,6 +3906,44 @@
    "located": "source",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "evt-64c58722a5d34248",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "The Best Christmas Pageant Ever",
+   "venue": "The George Theater, 5420 Westheimer Road",
+   "city": "Houston",
+   "startDate": "2026-12-20",
+   "startTime": "14:00",
+   "sourceUrl": "https://allevents.in/houston/the-best-christmas-pageant-ever/2300030742460559",
+   "source": "AllEvents",
+   "region": "houston",
+   "lat": 29.76043,
+   "lng": -95.3698,
+   "located": "source",
+   "sourceId": "allevents-houston",
+   "firstSeen": "2026-12-20"
+  },
+  {
+   "id": "evt-34d15ba38a479bb6",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "The Best Christmas Pageant Ever at A D Players at The George Theater",
+   "venue": "A D Players at The George Theater, 5420 Westheimer Rd",
+   "city": "Houston",
+   "startDate": "2026-12-20",
+   "startTime": "14:00",
+   "sourceUrl": "https://allevents.in/houston/the-best-christmas-pageant-ever-at-a-d-players-at-the-george-theater/2400030643200930",
+   "source": "AllEvents",
+   "region": "houston",
+   "lat": 29.73948,
+   "lng": -95.4718,
+   "located": "source",
+   "sourceId": "allevents-houston",
+   "firstSeen": "2026-12-20"
   },
   {
    "id": "evt-7390a5d4adf02697",
@@ -4167,7 +4309,7 @@
    "located": "source",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-19",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -4211,6 +4353,27 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-12-19"
+  },
+  {
+   "id": "evt-24398d77fef7549b",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "TXU Energy presents Zoo Lights",
+   "venue": "Houston Zoo, 6200 Hermann Park Drive,Houston, Texas",
+   "city": "Houston",
+   "startDate": "2026-12-20",
+   "startTime": "17:00",
+   "endTime": "17:30",
+   "sourceUrl": "https://allevents.in/houston/txu-energy-presents-zoo-lights/200031000207530",
+   "source": "AllEvents",
+   "description": "Lighting the Way for Wildlife at TXU Energy presents Zoo Lights Date: November 19, 2026 – January 3, 2027 (Zoo Lights is closed on December 9 and Christmas Eve) Time: 5:30 – 10:30…",
+   "region": "houston",
+   "lat": 29.71466,
+   "lng": -95.38947,
+   "located": "source",
+   "sourceId": "allevents-houston",
+   "firstSeen": "2026-12-20"
   },
   {
    "id": "evt-1d035082159f9da6",
@@ -4336,7 +4499,9 @@
    "lng": -95.37872,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-12-20"
+   "firstSeen": "2026-12-20",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-694a4768f81a2a97",
@@ -4396,6 +4561,25 @@
    "endTime": "20:00",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-04"
+  },
+  {
+   "id": "evt-c8c701c0e4982d3a",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Winter Village at The Adolphus",
+   "venue": "1321 Commerce St",
+   "city": "Dallas",
+   "startDate": "2026-12-20",
+   "sourceUrl": "https://allevents.in/dallas/winter-village-at-the-adolphus/200031334287853",
+   "source": "AllEvents",
+   "region": "dallas",
+   "lat": 32.77976,
+   "lng": -96.80053,
+   "located": "source",
+   "startTime": "17:00",
+   "sourceId": "allevents-dallas",
+   "firstSeen": "2026-12-20"
   },
   {
    "id": "evt-ece87ef3020e4cd9",
@@ -4726,9 +4910,7 @@
    "venue": "Winspear Opera House, 2403 Flora St",
    "city": "Dallas",
    "startDate": "2026-12-21",
-   "endDate": "2026-12-23",
    "startTime": "19:30",
-   "endTime": "21:30",
    "sourceUrl": "https://allevents.in/dallas/cirque-musica-holiday-wonderland-at-winspear-opera-house/2400030466561411",
    "source": "AllEvents",
    "region": "dallas",
@@ -4842,7 +5024,9 @@
    "lng": -95.36288,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-7dd11c5188afe2d3",
@@ -5059,7 +5243,6 @@
    "city": "Houston",
    "startDate": "2026-12-21",
    "startTime": "19:30",
-   "endTime": "21:30",
    "sourceUrl": "https://allevents.in/houston/jose-hernandez-merry-achi-christmas-at-jones-hall-at-wortham-center/2400030178547433",
    "source": "AllEvents",
    "region": "houston",
@@ -5293,7 +5476,7 @@
    "located": "source",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-19",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -5337,7 +5520,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-12-19",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -5625,6 +5808,26 @@
    "located": "source",
    "sourceId": "allevents-austin",
    "firstSeen": "2026-12-19"
+  },
+  {
+   "id": "evt-41cedd3b3e0f91c4",
+   "category": "seasonal",
+   "kind": "seasonal",
+   "tags": [],
+   "title": "Christmas in The Square- Light Tunnel",
+   "venue": "8843 Coleman Blvd",
+   "city": "Frisco",
+   "startDate": "2026-12-22",
+   "startTime": "18:00",
+   "sourceUrl": "https://allevents.in/frisco/christmas-in-the-square-light-tunnel/200031097712315",
+   "source": "AllEvents",
+   "description": "In partnership with the City of Frisco, the Frisco Square Property Owners Association presents the largest choreographed holiday lights and music show in North Texas.",
+   "region": "dallas",
+   "lat": 33.15179,
+   "lng": -96.83511,
+   "located": "source",
+   "sourceId": "allevents-north-dallas",
+   "firstSeen": "2026-12-20"
   },
   {
    "id": "evt-da68004125d017d4",
@@ -6399,7 +6602,9 @@
    "lng": -95.38557,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-12-20"
+   "firstSeen": "2026-12-20",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-21844b003375f4c8",
@@ -6609,7 +6814,7 @@
    "located": "source",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-19",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -7177,7 +7382,9 @@
    "lng": -96.7989,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-34c9fd415eeaab4b",
@@ -7957,7 +8164,9 @@
    "lng": -95.39836,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-cb55e74097910fc4",
@@ -8207,7 +8416,9 @@
    "lng": -96.80447,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-42facf5b8e144bdc",
@@ -8270,7 +8481,7 @@
    "located": "source",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-19",
-   "missedReads": 4,
+   "missedReads": 5,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -8485,7 +8696,7 @@
    "located": "source",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-19",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -8592,7 +8803,9 @@
    "lng": -95.36283,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-5d391e87ec030b80",
@@ -9268,7 +9481,7 @@
    "located": "source",
    "sourceId": "allevents-seattle",
    "firstSeen": "2026-12-19",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -9289,7 +9502,9 @@
    "lng": -95.29889,
    "located": "source",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-9afdee892a18760b",
@@ -9749,7 +9964,9 @@
    "lng": -96.82586,
    "located": "source",
    "sourceId": "allevents-dallas",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-fe5348e0599d3dde",
@@ -10911,7 +11128,7 @@
    "kind": "seasonal",
    "tags": [],
    "title": "A Midnight Affair: A New Year's Eve Ball",
-   "venue": "casablanca + tipsy elf: redesigned, 200 N Bishop Ave suite 113",
+   "venue": "Casablanca · Transformed for NYE, 200 N Bishop Ave suite 113",
    "city": "Dallas",
    "startDate": "2026-12-31",
    "endDate": "2027-01-01",
@@ -11316,7 +11533,7 @@
    "located": "source",
    "sourceId": "allevents-dallas",
    "firstSeen": "2026-12-12",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -11358,7 +11575,7 @@
    "endTime": "21:00",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-12-19",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-20"
   },
   {
@@ -11489,7 +11706,6 @@
    "venue": "Norris Conference Center, 2525 W Anderson Ln #365",
    "city": "Austin",
    "startDate": "2027-01-09",
-   "endDate": "2027-09-26",
    "price": "$13.54",
    "sourceUrl": "https://allevents.in/austin/metaphysical-and-holistic-life-expo-austin/100002004857012293",
    "source": "AllEvents",
@@ -12398,7 +12614,9 @@
    "located": "source",
    "startTime": "21:00",
    "sourceId": "allevents-houston",
-   "firstSeen": "2026-12-19"
+   "firstSeen": "2026-12-19",
+   "missedReads": 1,
+   "unconfirmedSince": "2026-12-20"
   },
   {
    "id": "evt-ef911e4678e4a5ff",
@@ -12579,7 +12797,7 @@
    "endTime": "17:00",
    "sourceId": "allevents-houston",
    "firstSeen": "2026-12-15",
-   "missedReads": 2,
+   "missedReads": 3,
    "unconfirmedSince": "2026-12-20"
   },
   {
