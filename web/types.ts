@@ -3,7 +3,7 @@
 import type { Venue } from './booking.ts';
 import type { PublicCourt } from './sport-places.ts';
 
-/** data/index.json: the cities (regions) Skelly covers. */
+/** /v1/cities, and data/index.json: the cities (regions) Skelly covers. */
 export type RegionIndex = { generatedAt: string; regions: Region[] };
 export type Region = {
   id: string;

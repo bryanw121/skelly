@@ -46,11 +46,14 @@ const appOnly = (mode) => ({
   },
 });
 
+/** The notes in web/*.html are for whoever edits them: pages go out without (1.4 KB of the first load, web/perf-budget.json). */
+const noNotes = { name: 'skelly-no-notes', transformIndexHtml: { order: 'post', handler: (html) => html.replace(/\s*<!--[^]*?-->/g, '') } };
+
 export default defineConfig(({ mode }) => ({
   root: 'web',
   publicDir: '../public',
   base: './',
-  plugins: [preact(), api(), appOnly(mode)],
+  plugins: [preact(), api(), appOnly(mode), noNotes],
   // Which build a bundle is (web/live-update.js compares it with skellyevents.com/app/update.json).
   define: { __APP_BUILD__: JSON.stringify((process.env.APP_BUILD || 'dev').slice(0, 12)) },
   build: {

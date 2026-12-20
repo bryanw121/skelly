@@ -92,8 +92,8 @@ test('switching cities quickly: the open city\'s schedule stays, whichever file 
 
 test('from /v1, a sport and a week at a time: another sport\'s list loads, a new day keeps the last one up (#330)', async () => {
   const asked = [], held = {}, row = (path) => ({ starts_at: '2026-12-19T18:00:00Z', timezone: 'America/Chicago', title: path, attributes: {} });
-  const v1 = { whole: async (path) => { if (path.startsWith('sessions')) { asked.push(path); await held[path.split('&')[2]]; } if (held.down) throw new Error('down'); return { head: { generatedAt: 'g' }, rows: path.startsWith('sessions') ? [row(path)] : [] }; } };
-  const data = createSportsData({ base: 'data/', maps: 'maps/', v1: () => v1, getJson: async (url) => { if (url === 'data/index.json') return { regions: [AUSTIN] }; throw new Error('HTTP 404'); } });
+  const v1 = { whole: async (path) => { if (path === 'cities') return { head: { generatedAt: 'g' }, rows: [AUSTIN] }; if (path.startsWith('sessions')) { asked.push(path); await held[path.split('&')[2]]; } if (held.down) throw new Error('down'); return { head: { generatedAt: 'g' }, rows: path.startsWith('sessions') ? [row(path)] : [] }; } };
+  const data = createSportsData({ base: 'data/', maps: 'maps/', v1: () => v1, getJson: async () => { throw new Error('HTTP 404'); } });
   await data.loadIndex(); data.pick('austin');
   const title = () => data.schedule?.sessions[0].title;
   await draws(data);

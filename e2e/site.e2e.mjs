@@ -142,9 +142,9 @@ async function open({ where = null, programs = null, schedule = SCHEDULE, courts
       if (u.pathname === '/api/where') return json({ region: where }); // the nearest covered city, as the site's server would say
       return json({ id: u.searchParams.get('session'), status: 'changed', changes: ['start'] }); // any live check
     }
+    if (u.pathname.startsWith('/data/')) dataCalls.push(u.pathname);
     // `index: null`: the list of cities didn't load, so the page uses the combined schedule.
     if (u.pathname === '/data/index.json') return index ? json(index) : route.fulfill({ status: 404, body: 'Not found' });
-    if (u.pathname.startsWith('/data/')) dataCalls.push(u.pathname);
     // The events feed per city, as pages.yml publishes it (#258): only when the test asks.
     const evr = u.pathname.match(/^\/data\/regions\/([a-z-]+)\/events\.json$/);
     if (evr) return split && events && splitEvents(events).files[evr[1]] ? json(splitEvents(events).files[evr[1]]) : route.fulfill({ status: 404, body: 'Not found' });
@@ -3005,17 +3005,17 @@ test('site: Events map: the other cities\' counts come from /v1, or the publishe
         if (path === '/v1/event-index') return json(503, { error: 'down' }); // the list itself: its own tests, below
         asked.push([path, route.request().headers()['x-skelly-visitor'] ?? null]);
         if (path === '/v1/token') return json(200, { token: 'v1.tok', expiresAt: '2026-10-25T22:15:00.000Z' });
-        return up ? json(200, { generatedAt: CLOCK.toISOString(), total: 2, data: [{ id: 'austin', events: 9 }, { id: 'dallas', events: 7 }], next: null }) : json(429, { error: 'busy', retryAfter: 60 });
+        return up ? json(200, { generatedAt: CLOCK.toISOString(), total: 2, data: index.regions.map((r, i) => ({ ...r, events: [9, 7][i] })), next: null }) : json(429, { error: 'busy', retryAfter: 60 });
       });
     };
     await open({ events: feed, split: true, index, regions: { austin: austinSched(), dallas: SCHEDULE }, maps, url: '/?view=events&region=austin&when=all', waitFor: EV_WAIT, setup });
     await page.waitForTimeout(500);
-    assert.deepEqual([asked.filter(([p]) => p !== '/v1/token'), dataCalls.filter((c) => /summary/.test(c))], [[], []], 'the list asks for no counts');
+    assert.deepEqual([asked, dataCalls.filter((c) => /summary|index/.test(c))], [[['/v1/token', null], ['/v1/cities', 'v1.tok']], up ? [] : ['/data/index.json']], 'the list asks for the cities, not for counts');
     await page.locator('#mapFab button').click();
     await bubble().waitFor({ state: 'attached' });
     assert.equal(await bubble().textContent(), up ? '7 events' : '1 event');
     await page.waitForTimeout(300);
-    assert.deepEqual(asked, [['/v1/token', null], ['/v1/cities', 'v1.tok']], 'once, with the token');
+    assert.deepEqual(asked.slice(2), [['/v1/cities', 'v1.tok']], 'once, with the token');
     assert.deepEqual(dataCalls.filter((c) => /summary/.test(c)), up ? [] : ['/data/events-summary.json']);
     assert.deepEqual(pageErrors, []);
     if (up) await context.close();
@@ -3035,7 +3035,7 @@ test('site: Sports map: what is on in the other cities comes from one /v1 call, 
       await p.route('**/v1/**', (route) => {
         const u = new URL(route.request().url()), json = (status, v) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(v) });
         if (u.pathname === '/v1/token') return json(200, { token: 'v1.tok', expiresAt: '2026-10-25T22:15:00.000Z' });
-        if (u.pathname !== '/v1/cities') return json(503, { error: 'down' }); // the open city's own lists: their own tests
+        if (u.pathname !== '/v1/cities' || !u.search) return json(503, { error: 'down' }); // the open city's own lists: their own tests
         asked.push(u.search);
         return up ? json(200, { generatedAt: CLOCK.toISOString(), total: 2, data: [{ id: 'austin', days: { [TODAY]: 2 } }, { id: 'dallas', days: { [TODAY]: 7 } }], next: null }) : json(429, { error: 'busy', retryAfter: 60 });
       });
@@ -3058,7 +3058,7 @@ test('site: Sports map: what is on in the other cities comes from one /v1 call, 
 const MANY = { ...EVENTS, markets: [{ id: 'node/9', name: 'Lakeline Farmers Market', city: 'Austin', region: 'austin', lat: 30.47, lng: -97.79 }], events: Array.from({ length: 140 }, (_, i) => ({ ...EVENTS.events[0], id: `many-${i}`, region: 'austin', title: `Pop-up number ${String(i).padStart(3, '0')}`, sourceUrl: `https://x.test/${i}`, venue: `Hall ${i}, ${i + 1} Main St`, lat: 30.2 + i / 1000, lng: -97.7 - i / 1000, endDate: undefined, dates: undefined,
   startDate: `2026-10-${25 + (i % 3)}`, startTime: ['16:00', '19:30', undefined][i % 3], endTime: ['23:00', '22:00', undefined][i % 3], description: i % 4 ? 'matcha and vintage' : 'live music' })) };
 /** A phone on the site: /v1 answers from `feed` (or refuses, `up: false`); `asked` gets each call. */
-const phoneOnV1 = (feed, asked, net = { up: true }) => async (p) => {
+const phoneOnV1 = (feed, asked, net = { up: true }, cities = AUSTIN_INDEX.regions) => async (p) => {
   await p.setViewportSize({ width: 390, height: 844 });
   await p.addInitScript(() => localStorage.setItem('skelly.v1', 'on'));
   await p.route('**/v1/**', (route) => {
@@ -3066,7 +3066,8 @@ const phoneOnV1 = (feed, asked, net = { up: true }) => async (p) => {
     asked.push(u.pathname.slice(4) + u.search);
     if (!net.up) return json(503, { error: 'temporarily unavailable' });
     if (u.pathname === '/v1/token') return json(200, { token: 'v1.tok', expiresAt: '2026-10-25T22:15:00.000Z' });
-    const mine = splitEvents(feed).files.austin.events;
+    if (u.pathname === '/v1/cities') return json(200, { generatedAt: feed.generatedAt, total: cities.length, data: cities, next: null });
+    const mine = splitEvents(feed).files[u.searchParams.get('city')].events;
     if (u.pathname === '/v1/event-index') return json(200, { generatedAt: feed.generatedAt, data: eventIndex(mine).filter((r) => !u.searchParams.has('q') || searchIds(mine, u.searchParams.get('q')).has(r.id)), next: null });
     if (u.pathname === '/v1/places') return json(200, { generatedAt: feed.generatedAt, data: (splitEvents(feed).files.austin.markets ?? []).map((m) => ({ ...m, kind: 'market' })), next: null });
     const want = u.searchParams.get('ids').split(',');
@@ -3091,7 +3092,7 @@ test("site: a phone's Events list from /v1 says what it says from the published 
     await open({ events: MANY, split: true, url: `/?view=events&region=austin${v}`, waitFor: EV_WAIT, setup: from === 'v1' ? phoneOnV1(MANY, calls) : (p) => p.setViewportSize({ width: 390, height: 844 }) });
     if (v.includes('event=')) { await page.locator('#eventSheet .es-title').waitFor(); assert.equal(await page.locator('#eventSheet .es-title').textContent(), 'Pop-up number 139'); await page.locator('#eventSheet .es-x').click(); }
     if (from === 'v1') {
-      if (!v) { await page.locator('#events .hm-row:not(.hm-wait)').first().waitFor(); assert.deepEqual([calls.length, calls[0], calls[1]], [3, 'token', 'event-index?city=austin'], calls.join(' ')); }
+      if (!v) { await page.locator('#events .hm-row:not(.hm-wait)').first().waitFor(); assert.deepEqual([calls.length, calls[0], calls.slice(1, 3).sort()], [4, 'token', ['cities', 'event-index?city=austin']], calls.join(' ')); }
       assert.deepEqual(eventFiles(), [], `${v}: not the file`);
     }
     if (v.includes('markets')) await page.locator('#events').getByText('Lakeline Farmers Market').waitFor();
@@ -3148,7 +3149,7 @@ test("site: the Events map from /v1 says what it says from the published file, a
     for (const from of ['file', 'v1']) {
       const calls = [];
       const size = (p) => p.setViewportSize({ width, height: 844 });
-      const v1 = phoneOnV1(feed, calls);
+      const v1 = phoneOnV1(feed, calls, undefined, MAP_INDEX.regions);
       await open({ events: feed, split: true, regions: { austin: austinSched() }, index: MAP_INDEX, maps: MAPS_AUSTIN, url: `/?view=events&region=austin&when=all${width < 1000 ? '&layout=map' : ''}`, waitFor: '#map .pin[data-pin]', setup: async (p) => { if (from === 'v1') await v1(p); await size(p); } });
       const pins = await settledPins();
       const names = () => new Set(calls.filter((c) => c.startsWith('events?')).flatMap((c) => new URLSearchParams(c.split('?')[1]).get('ids').split(','))).size;
@@ -3180,7 +3181,7 @@ test("site: the Events map from /v1 says what it says from the published file, a
   }
   // Names that don't come from /v1 come from the file, without losing the pins.
   const net = { up: true }, calls = [];
-  await open({ events: feed, split: true, regions: { austin: austinSched() }, index: MAP_INDEX, maps: MAPS_AUSTIN, url: '/?view=events&region=austin&when=all', waitFor: '#events .hm-row:not(.hm-wait)', setup: phoneOnV1(feed, calls, net) });
+  await open({ events: feed, split: true, regions: { austin: austinSched() }, index: MAP_INDEX, maps: MAPS_AUSTIN, url: '/?view=events&region=austin&when=all', waitFor: '#events .hm-row:not(.hm-wait)', setup: phoneOnV1(feed, calls, net, MAP_INDEX.regions) });
   net.up = false;
   await page.locator('#mapFab button').click();
   await settledPins();
@@ -3215,6 +3216,7 @@ test('site: Sports reads everything it shows from /v1 once it opens, and says wh
       const json = (status, v) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(v) });
       if (what === 'token') return json(200, { token: 'v1.tok', expiresAt: '2026-10-25T22:15:00.000Z' });
       if (/event/.test(what)) return json(503, { error: 'down' }); // Events: its own tests
+      if (what === 'cities' && net.up && !u.search) return json(200, { generatedAt: SCHEDULE.generatedAt, total: 2, data: INDEX.regions, next: null });
       asked.push(what + u.search);
       if (!net.up) return json(503, { error: 'down' });
       const list = (rows, more = {}) => { const at = Number((u.searchParams.get('cursor') ?? 'o0').slice(1)), next = at + 5 < rows.length ? `o${at + 5}` : null; return json(200, { generatedAt: SCHEDULE.generatedAt, ...more, total: rows.length, data: rows.slice(at, at + 5), next }); }; // pages of 5
@@ -3262,7 +3264,8 @@ test('site: Sports reads everything it shows from /v1 once it opens, and says wh
   asked.length = 0;
   await open({ events: EVENTS, programs: PROGRAMS, index: INDEX, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events&region=austin', waitFor: EV_WAIT, setup: onV1 });
   await page.waitForTimeout(1500);
-  assert.deepEqual([asked, lists()], [[], []], 'nor does it once the rest has loaded');
+  assert.deepEqual([asked, lists()], [['cities'], []], 'nor does it once the rest has loaded');
+  asked.length = 0;
   await goTab('sports');
   await page.locator('#list .heads-up').waitFor();
   assert.deepEqual(firstPages(), ['courts?city=austin', ...ONE_TIME, 'programs?city=austin', week('austin', 'volleyball')].sort());
@@ -3292,8 +3295,15 @@ test('site: one city\'s events are loaded, on a first visit too (#258, #330)', a
   assert.deepEqual(eventFiles(), ['/data/regions/austin/events.json']);
   await context.close();
   const asked = [];
-  await open({ events: feed, index: INDEX2, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events', waitFor: '#events .hm-row:not(.hm-wait), #events .hm-tile:not(.hm-wait)', split: true, setup: phoneOnV1(feed, asked) });
-  assert.deepEqual([eventFiles(), asked[1], pageErrors], [[], 'event-index?city=austin', []]);
+  await open({ events: feed, index: INDEX2, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events', waitFor: '#events .hm-row:not(.hm-wait), #events .hm-tile:not(.hm-wait)', split: true, setup: phoneOnV1(feed, asked, undefined, INDEX2.regions) });
+  assert.deepEqual([eventFiles(), dataCalls.filter((c) => /index/.test(c)), asked.slice(0, 3), pageErrors], [[], [], ['token', 'cities', 'event-index?city=austin'], []]);
+  // The cities stay on the device for a day: the next visit doesn't ask.
+  asked.length = 0;
+  await page.reload();
+  await page.locator('#events .hm-row:not(.hm-wait), #events .hm-tile:not(.hm-wait)').first().waitFor();
+  await pickCity('dallas');
+  await page.locator('#events .hm-row, #events .hm-tile').filter({ hasText: 'Dallas Thing' }).first().waitFor();
+  assert.deepEqual([asked.filter((a) => a === 'cities'), dataCalls.filter((c) => /index/.test(c))], [[], []]);
   // Not split (an older deploy): the whole feed, as before.
   await context.close();
   await open({ events: feed, index: INDEX2, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events&region=austin', waitFor: EV_WAIT });

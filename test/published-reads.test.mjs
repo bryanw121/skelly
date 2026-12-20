@@ -10,13 +10,12 @@ const STILL = {
   'city-lists.ts': ['courts', 'programs', 'schedule'], // only where /v1 isn't there, is slow or doesn't answer
   'events-data.ts': ['events', 'regions/*/events'],
   'main.ts': ['events-summary'], // only where /v1 isn't there or doesn't answer (web/city-counts.ts)
-  'pages.js': ['index'],
   'sources-data.ts': ['courts', 'index', 'programs', 'regions/*/events', 'regions/*/schedule'], // only where /v1 isn't there, is slow or doesn't answer
-  'sports-data.ts': ['index'],
+  'sports-data.ts': ['index'], // only where /v1 isn't there, is slow or doesn't answer (web/cities.ts)
 };
 /** The data files a source names in an address it builds (`${base}regions/${id}/events.json`). */
 const reads = (source) => [...new Set([...source.replace(/^\s*(\/\/|\*|\/\*).*$/gm, '').matchAll(/`((?:\$\{[^}`]*\}|[\w./-])*)\.json/g)]
-  .map((m) => m[1].replace(/^\$\{[^}]*\}/, '').replace(/^data\//, '').replace(/\$\{[^}]*\}/g, '*')).filter((f) => f !== 'maps'))].sort();
+  .map((m) => m[1].replace(/^\$\{[^}]*\}/, '').replace(/^data\//, '').replace(/\$\{[^}]*\}/g, '*')).filter((f) => !/^(maps\/)?maps$/.test(f)))].sort();
 
 test('the site reads no published file it did not read before (#330)', () => {
   const found = {};

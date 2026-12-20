@@ -21,6 +21,7 @@ const AT_ONCE_MS = 24 * 3_600_000; // how old a kept copy may be and still draw 
 const KEEP = 120;                  // events kept on the device, the last ones seen
 const BATCH = 50;                  // /v1's most ids in one call
 const AGAIN_MS = 30_000;           // after a call that failed
+const JOIN_MS = 30;                // the rows coming into sight just after the list draws join its call
 const PAUSE_MS = 400;              // typing has paused: the search is asked (each one counts against the day)
 /** How long /v1 may take before the published file is asked too. */
 export const SLOW_MS = 1500;
@@ -92,7 +93,7 @@ export function createEventsPart({ v1, region, store, changed, failed, now = Dat
     const missing = ids.filter((id) => !current.has(id) && !asking.has(id));
     if (missing.length && now() - failedAt >= AGAIN_MS) {
       for (const id of missing) queue.add(id);
-      flush ??= new Promise<void>((done) => later(done, 0)).then(async () => {
+      flush ??= new Promise<void>((done) => later(done, JOIN_MS)).then(async () => {
         const all = [...queue];
         queue.clear(); flush = null;
         const calls: Promise<void>[] = [];
