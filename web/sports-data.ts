@@ -1,7 +1,8 @@
-// What the Sports tab (and the city list and map) reads (moved out of web/app.js, #191): the cities,
-// which of them have a map, and once Sports is open the open city's schedule, court calendars and
+// What the Sports tab (and the city list and map) reads (moved out of web/app.js, #191): the cities
+// (cities.ts), which of them have a map, and once Sports is open the open city's schedule, court calendars and
 // sign-ups (city-lists.ts). The events feed is events-data.ts. Nothing here draws: main.ts awaits a
 // load, then renders. test/sports-data.test.mjs.
+import { loadCities } from './cities.ts';
 import type { createPlays, Days, PlayCity } from './city-counts.ts';
 import type { CityLists, CitySchedule, Courts, ListsCtx } from './city-lists.ts';
 import { SLOW_MS } from './events-part.ts'; // passed on, not imported there: a shared file would be one more in the first load
@@ -45,10 +46,11 @@ export function createSportsData({ base, maps, getJson, v1, store }: SportsDataC
     regions: (): Region[] => data.index?.regions ?? [],
     /** Where the open city's files are; data/ itself without an index. */
     folder: () => (data.region ? `${base}regions/${data.region.id}/` : base),
-    async loadIndex() {
+    /** The cities and their maps. `wanted`: the saved or linked city. */
+    async loadIndex(wanted: string | null = null) {
       // Side by side: a first visit's events wait for both.
-      const index = getJson(`${base}index.json`), mapsFile = getJson(`${maps}maps.json`).catch(() => ({ maps: [] }));
-      try { data.index = (await index) as { regions: Region[] }; } catch { data.index = null; }
+      const index = loadCities({ v1: v1?.(), file: () => getJson(`${base}index.json`), store, slowMs: SLOW_MS }, wanted), mapsFile = getJson(`${maps}maps.json`).catch(() => ({ maps: [] }));
+      try { data.index = await index; } catch { data.index = null; }
       data.maps = (await mapsFile) as MapsInfo;
     },
     /** Open a city (the first one when the id isn't covered). The last city's schedule goes now, so it never shows under this one's name; picking a city again tries a schedule that failed once more. */

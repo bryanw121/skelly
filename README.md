@@ -571,8 +571,8 @@ Each city is a folder, `config/regions/<id>/` (`lib/regions.js`):
 | `courts.json` | Skedda court calendars (optional), with an optional `note` per venue shown under the chart |
 
 Sources get their `region` and `timezone` from `region.json`. Source and venue ids must be unique across all regions
-(the scrape checks). The site loads `data/index.json` and then only the chosen region's folder
-(`data/regions/<id>/`); with more than one region it shows a city menu (and a "nearest" button), and `?region=<id>`
+(the scrape checks). The site asks `/v1/cities` (kept on the device for a day, `web/cities.ts`) and then only for the open city;
+`data/index.json` and the city's folder (`data/regions/<id>/`) stand in where `/v1` isn't there or doesn't answer; with more than one region it shows a city menu (and a "nearest" button), and `?region=<id>`
 links to one. The 📍 button (shown whenever the browser has location) picks the nearest city when there are several,
 and puts the calendar's venues in distance order, nearest first, with each one's straight-line miles under its name.
 Venues whose listings are all unconfirmed or couldn't be rechecked count 2 miles farther; venues without coordinates come

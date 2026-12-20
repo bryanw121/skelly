@@ -23,10 +23,10 @@ export const OWN_HOST = /(^|\.)skellyevents\.com$|\.vercel\.app$/;
  */
 export const dataBase = (pages, host = here) => (OWN_HOST.test(host) ? '' : pages);
 
-/** The first base whose data/index.json answers; the first one when none does (its error is then shown as usual). */
+/** The first base whose maps/maps.json answers (the maps stay published, data/ goes: #330); the first one when none does. */
 export async function firstUp(bases, { fetch: f = globalThis.fetch, timeoutMs = 6000 } = {}) {
   for (const base of bases) {
-    try { const r = await f(`${base}data/index.json`, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(timeoutMs) }); if (r.ok) return base; } catch { /* try the next */ }
+    try { const r = await f(`${base}maps/maps.json`, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(timeoutMs) }); if (r.ok) return base; } catch { /* try the next */ }
   }
   return bases[0];
 }

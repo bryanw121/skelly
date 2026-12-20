@@ -156,7 +156,7 @@ home = createHome({
 if (state.section === 'sports') data.warm();
 if (state.region) void eventsData.load(state.region);
 const knewRegion = !!state.region; // a saved or linked city
-await data.loadIndex();
+await data.loadIndex(state.region);
 openCity(state.region, { day: link.day });
 void import('./location-on-open.ts').then((m) => m.locateOnOpenNow({ regions: data.regions, region: () => data.region, choose: (id) => openCity(id), pickedNow: () => pickedCity, linked: !!link.region, knewRegion, loc })).catch(() => {});
 setInterval(() => { if (state.section === 'sports') meta.render(); }, 60_000); // keep "x min ago" current while the page stays open (the events line is an absolute date)
