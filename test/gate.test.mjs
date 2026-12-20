@@ -332,6 +332,18 @@ test('budget alert: fails at half of the day or the month, says what and how muc
   assert.ok(MONTH_BUDGET.bytes <= 3.5e9 && MONTH_BUDGET.awakeHours * 0.25 <= 70, "the month's budget fits Neon's free plan (5 GB, 100 CU-hours) with room for the scrapers");
 });
 
+test('budget alert: a finished day that stayed inside its budget is no problem the day after', async () => {
+  const { judgeBudget } = await import('../lib/gate-budget.js');
+  const month = { bytes: 0, awake: 0 }, day = (date, awake) => ({ day: date, calls: 0, bytes: 0, awake });
+  const most = BUDGET.awakeSlots, half = most / 2;
+  assert.match(judgeBudget({ days: [day('2026-12-19', 5), day('2026-12-20', half)], month }).problems[0], /^2026-12-20: awake/, 'at half while the day runs');
+  const after = judgeBudget({ days: [day('2026-12-20', most), day('2026-12-21', 3)], month });
+  assert.deepEqual(after.problems, [], 'not again the day after');
+  assert.ok(after.rows.some((r) => r.period === '2026-12-20' && r.share === '100%'), 'the table still shows it');
+  const over = judgeBudget({ days: [day('2026-12-20', most + 1), day('2026-12-21', 3)], month });
+  assert.match(over.problems.join(), /^2026-12-20: awake.*were turned away$/, 'a day that ran out is still told');
+});
+
 test('budget alert: reads today, yesterday and the month from the gate tables', async () => {
   const { readBudget } = await import('../lib/gate-budget.js');
   const db = await freshDb();
