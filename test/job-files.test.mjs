@@ -3,13 +3,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import { migrate, wrapPglite } from '../lib/db.js';
 import { repoPath } from '../lib/paths.js';
-import { NOT_KEPT, branchFiles, gitBlob, gitSha, isKept, loadFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
+import { NOT_KEPT, READS, branchFiles, gitBlob, gitSha, isKept, loadFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
 
 const quiet = { log: () => {} };
 async function freshDb() { const db = wrapPglite(new PGlite()); await migrate(db, quiet); return db; }
@@ -107,10 +107,10 @@ test('job files: no database is a skip, and an error never shows the connection 
 test('job files: without a database, save is a notice and load fails, so the caller falls back', () => {
   const script = repoPath('scripts/job-files.mjs');
   const run = (...a) => spawnSync(process.execPath, [script, ...a], { encoding: 'utf8', env: { ...process.env, DATABASE_URL: '' } });
-  const save = run('save'), load = run('load');
+  const save = run('save'), load = run('load', 'load-events');
   assert.equal(save.status, 0); assert.match(save.stdout, /::notice::/);
   assert.equal(load.status, 1); assert.match(load.stderr, /not loaded/);
-  assert.equal(run().status, 2);
+  for (const args of [[], ['load'], ['load', 'toString']]) assert.equal(run(...args).status, 2, args.join(' '));
 });
 
 test('the refresh keeps the jobs\' files after its push, and a job that loads them can fall back', () => {
@@ -119,5 +119,36 @@ test('the refresh keeps the jobs\' files after its push, and a job that loads th
   const push = y.indexOf('data-branch.sh push'), pull = y.lastIndexOf('data-branch.sh pull', save);
   assert.ok(push > 0 && pull > push && save > pull, 'push, pull again, then save');
   assert.match(y, /"\$key" = job-files \]; then title=/, 'a failed copy has its own issue title');
-  assert.match(yml('crawl-report.yml'), /node scripts\/job-files\.mjs load \|\| \{[^}]*data-branch\.sh pull/);
+  const dir = new URL('../.github/workflows/', import.meta.url), jobs = [];
+  for (const f of readdirSync(dir).filter((n) => /\.ya?ml$/.test(n))) {
+    const loads = yml(f).match(/job-files\.mjs load.*/g) ?? [];
+    for (const l of loads) jobs.push(l.match(/load ([\w-]+) \|\| \{/)?.[1] ?? `${f}: no job named, or no way to fall back`);
+    if (loads.length) assert.match(yml(f), /job-files\.mjs load [\w-]+ \|\| \{[^}]*data-branch\.sh pull/, f);
+  }
+  assert.deepEqual(jobs.sort(), Object.keys(READS).sort(), 'every job in READS loads its own files, and no other does');
+});
+
+test('job files: a job gets the files it names, a new city\'s too, and nothing else is sent', async () => {
+  const db = await freshDb(), body = Buffer.from('{}'), asked = [];
+  const save = (paths) => saveFiles(db, { files: paths.map((path) => ({ path, sha: gitSha(body) })), at: '2026-12-20T10:00:00Z', read: () => body });
+  const city = (id) => `public/data/regions/${id}/schedule.json`;
+  await save([VENUES, HEALTH, 'public/data/schedule.json', city('austin'), city('new-city')]);
+  const spy = { query: async (...a) => { const rows = await db.query(...a); asked.push(...rows.filter((r) => r.body).map((r) => r.path)); return rows; } };
+  const want = [HEALTH, 'public/data/regions/*/schedule.json'];
+  assert.deepEqual((await loadFiles(spy, want)).files.map((f) => f.path), [HEALTH, city('austin'), city('new-city')]);
+  assert.deepEqual(asked, [HEALTH, city('austin'), city('new-city')]);
+  await assert.rejects(loadFiles(db, [...want, 'public/data/events.json']), /doesn't hold public\/data\/events\.json/);
+  await db.end();
+});
+
+// The crawl report reads a missing file as an empty one, so a file left off its list would only make the
+// report say less. Every data file a job's script names has to be on the list, and the other way around.
+test('job files: each job\'s list is what its script reads', () => {
+  for (const [job, list] of Object.entries(READS)) {
+    const src = readFileSync(repoPath(`scripts/${job}.mjs`), 'utf8').split('\n').filter((l) => !/^\s*\/\/|regionsDir|config\//.test(l)).join('\n');
+    const read = new Set([...src.matchAll(/['/]([\w-]+\.json)'/g)].map((m) => m[1]));
+    assert.ok(read.size, job);
+    assert.deepEqual([...read].sort(), [...new Set(list.map((p) => p.split('/').at(-1)))].sort(), job);
+    for (const p of list) assert.ok(isKept(p), p);
+  }
 });

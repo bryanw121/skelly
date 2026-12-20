@@ -151,9 +151,10 @@ deploy, `lib/event-publish.js`: hand-kept days and events added, each event in i
 `.github/workflows/load-events.yml` does the same once a day as a backup, plus on demand
 (`workflow_dispatch`):
 
-1. `scripts/data-branch.sh pull` — overlay the latest feed from the `data` branch.
+1. `node scripts/job-files.mjs load load-events` — the latest feed, from the jobs' files in the database
+   (`lib/job-files.js`); `scripts/data-branch.sh pull` when that fails.
 2. `node scripts/db-migrate.mjs` — apply pending migrations (no-op when up to date).
-3. `node scripts/load-events.mjs` — write the feed into Neon.
+3. `node scripts/load-events.mjs` — write the feed into Neon, unless it is older than the last one written.
 
 A failed load writes `scrape-failures/events.md` and opens (or updates) one issue,
 "Events load: database write failed"; the issue closes when a load succeeds again.

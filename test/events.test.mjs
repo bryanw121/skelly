@@ -254,6 +254,25 @@ test('persistEvents: skipped without a URL, and a failed write is reported, neve
   assert.match(readFileSync(failuresFile, 'utf8'), /Events database load failed on 2026-11-17/);
 });
 
+test('persistEvents: a feed older than the last one written takes nothing back', async () => {
+  await withDb(async (db) => {
+    const open = async () => ({ query: db.query, begin: db.begin, end: async () => {} }), logs = [];
+    const part = (n) => [{ region: 'austin', part: 'markets', data: [n] }];
+    const load = (events, at, n) => persistEvents({ url: 'x', open, feed: { generatedAt: at, events }, parts: part(n), log: (l) => logs.push(l) });
+    const later = new Date(+NOW + 5 * HOUR).toISOString(), count = async () => (await db.query('select 1 from events where removed_at is null')).length;
+
+    assert.ok((await load(EVENTS, later, 2)).ok);
+    assert.deepEqual(await load(EVENTS.slice(0, 1), NOW.toISOString(), 1), { ok: true, stats: { stale: later } });
+    assert.match(logs.at(-1), /nothing written/);
+    assert.equal(await count(), EVENTS.length);
+    assert.deepEqual((await db.query('select data from city_parts'))[0].data, [2]);
+
+    // The same feed again is loaded: its own time, with whatever the code now makes of it.
+    assert.equal((await load(EVENTS.slice(0, 1), later, 3)).stats.events, 1);
+    assert.equal(await count(), 1);
+  });
+});
+
 test('missingListings: listing events another writer dropped come back; past and present ones do not', async () => {
   const { missingListings } = await import('../lib/event-sources.js');
   const ev = (title, startDate, extra = {}) => ({ title, startDate, venue: 'Somewhere', source: 'AllEvents', sourceId: 'allevents-austin', ...extra });
