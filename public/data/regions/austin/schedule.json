@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T16:36:17.795Z",
+  "generatedAt": "2026-12-20T16:58:10.181Z",
   "region": {
     "id": "austin",
     "name": "Austin, TX",
@@ -17,8 +17,8 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-12-20T16:31:25.859Z",
-      "count": 266
+      "checkedAt": "2026-12-20T16:53:10.326Z",
+      "count": 265
     },
     {
       "id": "austin-picklehaus",
@@ -30,7 +30,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-12-20T16:31:25.860Z",
+      "checkedAt": "2026-12-20T16:53:10.326Z",
       "count": 110
     },
     {
@@ -43,7 +43,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-12-20T16:31:25.860Z",
+      "checkedAt": "2026-12-20T16:53:10.327Z",
       "count": 0
     },
     {
@@ -56,7 +56,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-12-20T16:31:25.860Z",
+      "checkedAt": "2026-12-20T16:53:10.327Z",
       "count": 17
     },
     {
@@ -179,7 +179,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-12-20T16:31:29.212Z",
+      "checkedAt": "2026-12-20T16:53:10.328Z",
       "count": 37
     },
     {
@@ -192,7 +192,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-12-20T16:31:29.639Z",
+      "checkedAt": "2026-12-20T16:53:10.328Z",
       "count": 31
     },
     {
@@ -214,35 +214,6 @@
     }
   ],
   "sessions": [
-    {
-      "id": "openplay-eastside-paddle-club-01a26427-5bd6-700c-aafc-62df7cd21564",
-      "date": "2026-12-20",
-      "start": "08:00",
-      "end": "10:00",
-      "sport": "pickleball",
-      "title": " Level 3 Session (Intermediate Open Play)",
-      "venue": "Eastside Paddle Club",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "Intermediate",
-      "price": "$17 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 20, 6:00 AM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://espc.podplay.app/community/events/01a26427-5bd6-700c-aafc-62df7cd21564",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-20",
-      "venueId": "austin-eastside-paddle",
-      "lat": 30.26137,
-      "lng": -97.69818,
-      "status": "scheduled"
-    },
     {
       "id": "openplay-austin-pickle-ranch-01a1750b-4c5c-7aad-a240-4245f0aa6e0c",
       "date": "2026-12-20",

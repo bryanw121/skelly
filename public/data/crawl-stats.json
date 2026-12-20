@@ -2,6 +2,54 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-20T16:58:14.375Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-20T16:58:14.226Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-20T16:58:10.459Z",
+   "hosts": {
+    "app.getopencourt.com": {
+     "requests": 260,
+     "ok": 260,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 34784
+    },
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 349
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 7,
+     "ok": 7,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2779
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 9589
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-20T16:44:46.034Z",
    "hosts": {}
   },
@@ -1288,62 +1336,6 @@
      "ms": 122943
     }
    }
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-20T02:19:32.702Z",
-   "hosts": {
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 283
-    },
-    "app.getopencourt.com": {
-     "requests": 283,
-     "ok": 283,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 43373
-    },
-    "apps.daysmartrecreation.com": {
-     "requests": 8,
-     "ok": 8,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 4143
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1694
-    },
-    "reclub.co": {
-     "requests": 65,
-     "ok": 65,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 67152
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-20T00:48:47.704Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-20T00:48:47.507Z",
-   "hosts": {}
   }
  ]
 }
