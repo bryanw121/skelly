@@ -11,7 +11,7 @@ import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { splitEvents } from '../lib/events-split.js';
-import { eventIndex } from '../lib/event-index.js';
+import { eventIndex, searchIds } from '../lib/event-index.js';
 import { chromium } from 'playwright';
 import { stillOn } from '../web/home.js';
 import { repoPath, loadEnv } from '../lib/paths.js';
@@ -2992,9 +2992,9 @@ test('site: Events map: the other cities\' counts come from /v1, or the publishe
 });
 
 // #330: on skellyevents.com a phone's Events list reads /v1: an index of the city, and the words of the
-// events on screen. It says what it said from the published file, whatever is picked; a
-// word search still reads the file; and a return visit draws with no connection.
-const MANY = { ...EVENTS, events: Array.from({ length: 140 }, (_, i) => ({ ...EVENTS.events[0], id: `many-${i}`, region: 'austin', title: `Pop-up number ${String(i).padStart(3, '0')}`, sourceUrl: `https://x.test/${i}`, venue: `Hall ${i}, ${i + 1} Main St`, lat: 30.2 + i / 1000, lng: -97.7 - i / 1000, endDate: undefined, dates: undefined,
+// events on screen. It says what it said from the published file, whatever is picked or searched for;
+// and a return visit draws with no connection.
+const MANY = { ...EVENTS, markets: [{ id: 'node/9', name: 'Lakeline Farmers Market', city: 'Austin', region: 'austin', lat: 30.47, lng: -97.79 }], events: Array.from({ length: 140 }, (_, i) => ({ ...EVENTS.events[0], id: `many-${i}`, region: 'austin', title: `Pop-up number ${String(i).padStart(3, '0')}`, sourceUrl: `https://x.test/${i}`, venue: `Hall ${i}, ${i + 1} Main St`, lat: 30.2 + i / 1000, lng: -97.7 - i / 1000, endDate: undefined, dates: undefined,
   startDate: `2026-10-${25 + (i % 3)}`, startTime: ['16:00', '19:30', undefined][i % 3], endTime: ['23:00', '22:00', undefined][i % 3], description: i % 4 ? 'matcha and vintage' : 'live music' })) };
 /** A phone on the site: /v1 answers from `feed` (or refuses, `up: false`); `asked` gets each call. */
 const phoneOnV1 = (feed, asked, net = { up: true }) => async (p) => {
@@ -3006,7 +3006,8 @@ const phoneOnV1 = (feed, asked, net = { up: true }) => async (p) => {
     if (!net.up) return json(503, { error: 'temporarily unavailable' });
     if (u.pathname === '/v1/token') return json(200, { token: 'v1.tok', expiresAt: '2026-10-25T22:15:00.000Z' });
     const mine = splitEvents(feed).files.austin.events;
-    if (u.pathname === '/v1/event-index') return json(200, { generatedAt: feed.generatedAt, data: eventIndex(mine), next: null });
+    if (u.pathname === '/v1/event-index') return json(200, { generatedAt: feed.generatedAt, data: eventIndex(mine).filter((r) => !u.searchParams.has('q') || searchIds(mine, u.searchParams.get('q')).has(r.id)), next: null });
+    if (u.pathname === '/v1/places') return json(200, { generatedAt: feed.generatedAt, data: (splitEvents(feed).files.austin.markets ?? []).map((m) => ({ ...m, kind: 'market' })), next: null });
     const want = u.searchParams.get('ids').split(',');
     return want.length > 50 ? json(400, { error: 'ids' }) : json(200, { generatedAt: feed.generatedAt, data: mine.filter((e) => want.includes(e.id)), next: null });
   });
@@ -3019,7 +3020,7 @@ const settledList = async () => {
   return page.locator('#events').innerText();
 };
 test("site: a phone's Events list from /v1 says what it says from the published file, and reads only what is on screen (#330)", async () => {
-  const VIEWS = ['', '&when=all', '&when=tomorrow&what=night,art', '&topic=music&when=all', '&free=1', '&event=many-139'];
+  const VIEWS = ['', '&when=all', '&when=tomorrow&what=night,art', '&topic=music&when=all', '&free=1', '&event=many-139', '&when=all&what=markets', '&when=all&q=number%2000', '&when=all&q=nothing%20like%20it'];
   const said = { file: [], v1: [] }, asked = [];
   for (const from of ['file', 'v1']) for (const v of VIEWS) {
     const calls = [];
@@ -3029,6 +3030,7 @@ test("site: a phone's Events list from /v1 says what it says from the published 
       if (!v) { await page.locator('#events .hm-row:not(.hm-wait)').first().waitFor(); assert.deepEqual([calls.length, calls[0], calls[1]], [3, 'token', 'event-index?city=austin'], calls.join(' ')); }
       assert.deepEqual(eventFiles(), [], `${v}: not the file`);
     }
+    if (v.includes('markets')) await page.locator('#events').getByText('Lakeline Farmers Market').waitFor();
     said[from].push([v, await page.locator('#asof').textContent(), await settledList()]);
     asked.push(...calls);
     assert.deepEqual(pageErrors, []);
@@ -3037,7 +3039,7 @@ test("site: a phone's Events list from /v1 says what it says from the published 
   assert.deepEqual(said.v1, said.file);
   assert.ok(said.v1[1][2].split('\n').length > 100, 'there was a list to compare');
 });
-test('site: a word search reads every event, from the file; so does the list when /v1 refuses (#330)', async () => {
+test('site: a word search asks /v1 once typing pauses and reads no file; the list comes from the file when /v1 refuses (#330)', async () => {
   const asked = [];
   await open({ events: MANY, split: true, regions: { austin: austinSched() }, index: MAP_INDEX, maps: MAPS_AUSTIN, url: '/?view=events&region=austin&when=all', waitFor: '#events .hm-row:not(.hm-wait)', setup: phoneOnV1(MANY, asked) });
   assert.deepEqual(eventFiles(), []);
@@ -3045,7 +3047,21 @@ test('site: a word search reads every event, from the file; so does the list whe
   await page.locator('#search').fill('number 001');
   await page.waitForFunction(() => document.querySelectorAll('#events .hm-row').length === 1 && /001/.test(document.querySelector('#events .hm-row').textContent));
   assert.equal(await page.locator('#search').inputValue(), 'number 001');
-  assert.equal(eventFiles().length, 1);
+  assert.match(await page.locator('.hm-narrow').textContent(), /^Results for “number 001”/);
+  const searches = () => asked.filter((c) => c.includes('&q='));
+  assert.deepEqual(searches(), ['event-index?city=austin&q=number%20001']);
+  // While the next answer is on its way the last list stays, and the line says it's being looked for.
+  let go; const held = new Promise((r) => { go = r; });
+  await page.route('**/v1/event-index?*q=matcha*', async (route) => { await held; await route.fallback(); });
+  await page.locator('#search').pressSequentially(' ', { delay: 10 });
+  await page.locator('#search').fill('');
+  await page.locator('#search').pressSequentially('matcha', { delay: 30 });
+  await page.waitForFunction(() => /^Searching for “matcha”…/.test(document.querySelector('.hm-narrow')?.textContent ?? ''));
+  assert.ok(await page.locator('#events .hm-row').count() > 1);
+  go();
+  await page.waitForFunction(() => /^Results for “matcha”/.test(document.querySelector('.hm-narrow')?.textContent ?? ''));
+  assert.equal(searches().length, 2, searches().join(' '));
+  assert.deepEqual([eventFiles(), pageErrors], [[], []]);
   await context.close();
   await open({ events: MANY, split: true, url: '/?view=events&region=austin', waitFor: '#events .hm-row:not(.hm-wait)', setup: phoneOnV1(MANY, asked, { up: false }) });
   assert.equal(eventFiles().length, 1);
@@ -3120,10 +3136,10 @@ test('site: a return visit draws the list from the device while /v1 and the file
   assert.deepEqual(pageErrors, []);
 });
 
-// #258: a visitor whose city is known downloads that city's events, not every city's; the
-// map still counts the other cities; a city without its own file yet
+// #258: a visitor downloads one city's events, not every city's (on a first visit, the city it
+// opens on); the map still counts the other cities; a city without its own file yet
 // falls back to the whole feed.
-test('site: a known city loads only its own events file (#258)', async () => {
+test('site: one city\'s events are loaded, on a first visit too (#258, #330)', async () => {
   const feed = { ...EVENTS, events: [...EVENTS.events, { ...EVENTS.events[0], id: 'dal-1', region: 'dallas', title: 'Dallas Thing' }] };
   const INDEX2 = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }, { id: 'dallas', name: 'Dallas, TX', timezone: 'America/Chicago', center: [32.78, -96.8], sports: ['volleyball'] }] };
   await open({ events: feed, index: INDEX2, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events&region=austin', waitFor: EV_WAIT, split: true });
@@ -3137,6 +3153,14 @@ test('site: a known city loads only its own events file (#258)', async () => {
   assert.ok(dataCalls.includes('/data/regions/dallas/events.json'));
   assert.ok(!dataCalls.includes('/data/events.json'));
   assert.deepEqual(pageErrors, []);
+  // A first visit, with no city linked or saved: the first one's events; from /v1 where the site has it.
+  await context.close();
+  await open({ events: feed, index: INDEX2, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events', waitFor: EV_WAIT, split: true });
+  assert.deepEqual(eventFiles(), ['/data/regions/austin/events.json']);
+  await context.close();
+  const asked = [];
+  await open({ events: feed, index: INDEX2, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events', waitFor: '#events .hm-row:not(.hm-wait), #events .hm-tile:not(.hm-wait)', split: true, setup: phoneOnV1(feed, asked) });
+  assert.deepEqual([eventFiles(), asked[1], pageErrors], [[], 'event-index?city=austin', []]);
   // Not split (an older deploy): the whole feed, as before.
   await context.close();
   await open({ events: feed, index: INDEX2, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events&region=austin', waitFor: EV_WAIT });

@@ -16,6 +16,7 @@ import { icsAll, icsName } from './calendar.js';
 import { EVENT_ICONS, eventIcon, searchTagLabel } from './search.js';
 import { eventKind, avatarPath, isOnDay, lastDay, checkedOn } from './events-ui.js';
 import { milesBetween } from '../lib/near.js';
+import type { Search } from './events-part';
 import { track } from './usage.js';
 import { windowLabel } from './when.js';
 
@@ -35,7 +36,9 @@ export type HomeCtx = {
   full: (ev: Ev) => Ev | null;
   /** Have the words of these here; settles when they came or couldn't. */
   need: (ids: string[]) => Promise<void>;
-  /** What's open needs every event's words and they are on their way. */
+  /** What /v1 found for the words searched for (and whether that is still the last search's answer), or null: the words are here to look in. */
+  search: () => Search | null;
+  /** The search can't be drawn yet. */
   waiting: () => boolean;
   error: () => string | null;
   regionName: () => string;
@@ -74,7 +77,7 @@ export function createHome(ctx: HomeCtx) {
   };
   const upcoming = () => (ctx.events() ?? []).filter((e) => stillOn(e, ctx.today(), ctx.nowMin()));
   const when = () => normalWhen(st.evWhen, ctx.today());
-  const narrowOpts = () => ({ whats: st.evWhat, far: ctx.here() ? st.evFar : null, free: st.evFree, window: st.win, q: st.evTopic ? '' : st.evQ.trim(), topic: st.evTopic });
+  const narrowOpts = () => { const s = ctx.search(); return { whats: st.evWhat, far: ctx.here() ? st.evFar : null, free: st.evFree, window: st.win, q: s || st.evTopic ? '' : st.evQ.trim(), found: s?.ids ?? null, topic: st.evTopic }; };
   const narrowed = () => narrow(upcoming(), narrowOpts(), milesOf);
   const view = () => homeView(narrowed(), { when: when(), today: ctx.today(), nowMin: ctx.nowMin(), milesOf });
   const isSaved = (ev: Ev) => saved.some((x) => x.key === `ev:${ev.id}`);
@@ -95,7 +98,7 @@ export function createHome(ctx: HomeCtx) {
   function narrowedLine() {
     const bits = [];
     if (st.evTopic) bits.push(`Tagged ${searchTagLabel(st.evTopic)}`);
-    else if (st.evQ.trim()) bits.push(`Results for “${st.evQ.trim()}”`);
+    else if (st.evQ.trim()) bits.push(ctx.search()?.looking ? `Searching for “${st.evQ.trim()}”…` : `Results for “${st.evQ.trim()}”`);
     const whats = WHATS.filter((w) => st.evWhat.includes(w.id)).map((w) => w.label);
     if (whats.length) bits.push(whats.join(', '));
     if (st.evFar && ctx.here()) bits.push(`within ${st.evFar} mi`);
