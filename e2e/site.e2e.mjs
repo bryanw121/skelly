@@ -3017,7 +3017,10 @@ const eventFiles = () => dataCalls.filter((c) => /\/events\.json$/.test(c));
 const settledList = async () => {
   for (let i = 0; i < 12 && await page.locator('#events .hm-wait').count(); i++) { await page.locator('#events .hm-wait').last().scrollIntoViewIfNeeded().catch(() => {}); await page.waitForTimeout(150); }
   assert.equal(await page.locator('#events .hm-wait').count(), 0, 'every row has its words');
-  return page.locator('#events').innerText();
+  // The tiles' › comes a moment after the tiles do: read once the list says the same thing twice.
+  let said = null;
+  for (let i = 0; i < 20; i++) { const now = await page.locator('#events').innerText(); if (now === said) return now; said = now; await page.waitForTimeout(150); }
+  assert.fail('the list keeps changing');
 };
 test("site: a phone's Events list from /v1 says what it says from the published file, and reads only what is on screen (#330)", async () => {
   const VIEWS = ['', '&when=all', '&when=tomorrow&what=night,art', '&topic=music&when=all', '&free=1', '&event=many-139', '&when=all&what=markets', '&when=all&q=number%2000', '&when=all&q=nothing%20like%20it'];
