@@ -480,7 +480,7 @@ test('row mapping: sessions, occurrences, sources and feed key order', () => {
   const s = { ...SESSIONS[0], startsOn: 'soon', price: 6 };
   const row = sessionRow(s);
   assert.deepEqual([row.date, row.starts_on, row.price, row.signup_label, row.source_url, row.verified_at], ['2026-10-26', null, '6', 'Sign up on Reclub', 'https://example.test/m/AAA111', '2026-10-25']);
-  assert.deepEqual(row.attributes, { surface: 'indoor', type: 'Open play' });
+  assert.deepEqual(row.attributes, { facility: 'treehouse', surface: 'indoor', type: 'Open play' });
   assert.equal(row.data, s);
 
   const o = toOccurrences([SESSIONS[3]], { now: NOW, horizonDays: 7 })[0];

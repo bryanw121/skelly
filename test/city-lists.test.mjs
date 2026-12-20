@@ -3,16 +3,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PGlite } from '@electric-sql/pglite';
-import { wrapPglite, migrate } from '../lib/db.js';
-import { courtParts, programParts } from '../lib/city-parts.js';
+import { wrapPglite, migrate, persistRun } from '../lib/db.js';
+import { courtParts, programParts, scheduleParts } from '../lib/city-parts.js';
 import { persistParts } from '../lib/city-parts-db.js';
 import { persistPrograms } from '../lib/programs-db.js';
 import { buildFeed } from '../lib/programs/feed.js';
 import { loadRegions } from '../lib/regions.js';
+import { toOccurrences } from '../lib/occurrences.js';
 import { createHandler } from '../api/v1.js';
 import { createV1 } from '../web/v1.ts';
 import { createBooking } from '../web/booking.ts';
 import { createCityLists } from '../web/city-lists.ts';
+import { createDaySessions } from '../web/day-sessions.ts';
+import { sourceRows } from '../web/meta-line.ts';
 import { createPrograms } from '../web/programs.ts';
 
 const NOW = Date.parse('2026-12-19T18:00:00Z'), TODAY = '2026-12-19', AT = new Date(NOW).toISOString();
@@ -33,7 +36,14 @@ const PROGRAMS = buildFeed({ now: NOW, config: CONFIG, results: [
   { id: 'down', error: 'HTTP 503' }, { id: 'far', programs: [prog('Far', { region: B })] }] });
 const hall = (id, region, o = {}) => ({ id, region, calendar: `https://${id}.test`, hours: Array(7).fill(['06:00', '23:00']), facilities: [{ id, name: id, city: 'Town', venueId: id, courts: [{ name: '1', days: { [TODAY]: [['09:00', '10:00']] } }] }], ...o });
 const COURTS = { fetchedAt: AT, from: TODAY, days: 14, venues: [hall('c1', A, { note: 'Ring the bell' }), hall('c2', A, { sport: 'pickleball', stale: true }), hall('far', B)], errors: [{ venue: 'c2', sport: 'pickleball', calendar: 'https://c2.test', message: 'HTTP 503' }] };
-const FILES = { 'data/courts.json': COURTS, 'data/programs.json': PROGRAMS };
+const play = (id, o = {}) => ({ id, title: id, sport: 'volleyball', region: A, timezone: regions[0].timezone, sourceId: 'gym', venue: 'Gym', venueId: 'gym', city: 'Town', surface: 'indoor', type: 'Open play', source: 'https://gym.test/list', verifiedAt: TODAY, start: '18:00', end: '20:00', date: TODAY, signup: { url: 'https://gym.test/join', label: 'Join' }, ...o });
+const WEEK = Array.from({ length: 7 }, (_, i) => `2026-12-${19 + i}`);
+const SCHEDULE = { schemaVersion: 2, generatedAt: AT, region: { id: A }, sources: [{ id: 'gym', name: 'The Gym', sport: 'volleyball', region: A, ok: false, checkedAt: AT, count: 3, warnings: ['odd row'] }],
+  sessions: [play('weekly', { date: undefined, days: ['Sat', 'Wed'] }), play('late', { date: WEEK[6], start: '22:00', end: '24:30' }), play('after the week', { date: '2026-12-26' }), play('all day', { start: '08:00', end: '22:00' }), play('no time yet', { start: null, end: null }),
+    ...Array.from({ length: 130 }, (_, i) => play(`Pickle ${i}`, { sport: 'pickleball', sourceId: 'manual', date: WEEK[i % 7], start: `${String(7 + (i % 12)).padStart(2, '0')}:${String(i % 60).padStart(2, '0')}`, end: '20:00' }))], // three pages
+  publicCourts: { note: 'First come', courts: [{ park: 'Lake Park', address: '1 Lake Rd', lat: 30, lng: -97, surface: 'sand', courts: 2, region: A }] },
+  venues: [{ id: 'gym', name: 'The Gym', address: '1 Gym Rd', city: 'Town', lat: 30.1, lng: -97.1, region: A, bookingLink: { sport: 'volleyball', url: 'https://gym.test/book', price: '$40/hr' } }] };
+const FILES = { [`data/regions/${A}/schedule.json`]: SCHEDULE, 'data/courts.json': COURTS, 'data/programs.json': PROGRAMS };
 
 /** A device's lists: `files` by address, the real /v1 over `db` (null: none on this page), `asked` what was read. */
 function device({ v1 = null, files = FILES, store = new Map(), slowMs = 1500 } = {}) {
@@ -49,6 +59,8 @@ async function gate({ written = true } = {}) {
   const db = { ...raw, end: async () => {} }, job = { url: 'postgres://x', open: async () => db, log: quiet };
   if (written) {
     assert.equal((await persistPrograms({ ...job, feed: PROGRAMS, parts: programParts(PROGRAMS, { regions }) })).ok, true);
+    const cities = regions.map((region) => (region.id === A ? { ...SCHEDULE, region } : { region, sources: [], sessions: [], venues: [] }));
+    assert.equal((await persistRun({ ...job, result: { out: SCHEDULE, feed: toOccurrences(SCHEDULE.sessions, { now: new Date(NOW) }), findings: [] }, parts: scheduleParts(cities, { regions: [] }), startedAt: NOW, finishedAt: NOW })).ok, true);
     assert.equal((await persistParts({ ...job, at: AT, rows: courtParts(COURTS, { regions, calendars: COURTS.venues }) })).ok, true);
   }
   const handler = createHandler({ db, env: { GATE_SECRET: 's' }, now: () => new Date(NOW), regions, log: quiet });
@@ -79,6 +91,38 @@ test('every city: the cards, their order and the court lanes are the same from /
     assert.deepEqual(live.asked, [], 'no published file');
     if (city.id === A) assert.deepEqual([said.volleyball.leagues[1].cards.length + said.volleyball.leagues[0].cards.length, said.volleyball.facilities.length, said.pickleball.facilities.length], [64, 1, 1], 'there was something to compare');
   }
+});
+
+/** Everything Sports says from a schedule: each day's list, its places and sources, and the free courts. */
+function plays(schedule, sport) {
+  const st = { sport, tab: 'all', section: 'sports', view: 'openplay', showAll: false, di: 0 };
+  const d = createDaySessions({ st, schedule: () => schedule, cityName: () => 'Town', week: () => WEEK, now: () => ({ iso: TODAY, minutes: 720 }), tz: () => regions[0].timezone, win: () => null, query: () => '', milesTo: () => null, calendar: () => {}, save: () => {}, isSaved: () => false });
+  const b = createBooking({ st, schedule: () => schedule, courts: () => null, region: () => regions[0], today: () => TODAY, day: () => TODAY, near: () => false, milesTo: () => null, placeOf: d.placeOf });
+  return JSON.parse(JSON.stringify({ days: WEEK.map((day) => d.list(day)), counts: WEEK.map((day) => d.on(day).length), free: b.freeCourts(), links: b.links(), at: schedule.generatedAt, sources: sourceRows(schedule.sources, sport, (iso) => iso) }, (k, v) => (typeof v === 'function' ? 'yes' : v ?? null)));
+}
+
+test('a sport\'s week says what the published schedule says, every page of it, and the city\'s places are read once', async () => {
+  const v1 = await gate(), asked = [], live = device({ v1: { whole: (path) => { asked.push(path); return v1.whole(path); } } }), file = device();
+  for (const sport of ['volleyball', 'pickleball']) {
+    const said = plays(await live.lists.schedule(A, sport, WEEK[0], WEEK[6]), sport);
+    assert.deepEqual(said, plays(await file.lists.schedule(A, sport, WEEK[0], WEEK[6]), sport), sport);
+    assert.deepEqual(said.counts, sport === 'volleyball' ? [2, 0, 0, 0, 1, 0, 1] : [19, 19, 19, 19, 18, 18, 18], 'there was something to compare');
+  }
+  await live.lists.schedule(A, 'volleyball', WEEK[0], WEEK[6]);
+  assert.deepEqual([live.asked, asked.sort()], [[], [`places?city=${A}`, `sessions?city=${A}&sport=pickleball&from=${WEEK[0]}&to=${WEEK[6]}`, `sessions?city=${A}&sport=volleyball&from=${WEEK[0]}&to=${WEEK[6]}`, `sources?city=${A}`]]);
+  assert.equal((await live.lists.schedule(B, 'volleyball', WEEK[0], WEEK[6])).sessions.length, 0, 'a city with nothing on says so');
+});
+
+test('the schedule\'s file stands in, and says it has everything; offline, the last copy of this sport', async () => {
+  for (const v1 of [refuses, await gate({ written: false })]) {
+    const d = device({ v1 });
+    for (const sport of ['volleyball', 'pickleball']) assert.deepEqual(await d.lists.schedule(A, sport, WEEK[0], WEEK[6]), JSON.parse(JSON.stringify({ ...SCHEDULE, every: true })));
+    assert.deepEqual(d.asked, [`data/regions/${A}/schedule.json`], 'read once');
+  }
+  const store = new Map(), had = await device({ v1: await gate(), store }).lists.schedule(A, 'volleyball', WEEK[0], WEEK[6]);
+  const off = device({ v1: refuses, files: {}, store });
+  assert.deepEqual(JSON.parse(JSON.stringify(await off.lists.schedule(A, 'volleyball', WEEK[1], WEEK[6]))), JSON.parse(JSON.stringify(had)));
+  await assert.rejects(off.lists.schedule(A, 'pickleball', WEEK[0], WEEK[6]), /schedule\.json: HTTP 404/, 'never one sport\'s as another\'s');
 });
 
 test('what the last check could not read is named for the open city only', async () => {

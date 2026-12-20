@@ -4,7 +4,7 @@
 import { OWN_HOST } from './pages.js';
 
 type Token = { token: string; expiresAt: string };
-type Page = { data: unknown[]; next: string | null; generatedAt: string | null; errors?: unknown[] };
+type Page = { data: unknown[]; next: string | null; total: number; generatedAt: string | null; errors?: unknown[]; courtsNote?: string | null };
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 const KEY = 'skelly.v1.token';
 const EARLY_MS = 30_000; // a token about to run out is renewed first
@@ -57,18 +57,15 @@ export function createV1({ base, fetch: f = (u, o) => fetch(u, o), store = null,
     if (!r.ok) throw failed(path, r);
     return r.json();
   }
-  /** A whole list, page by page: its rows, and what the first answer says about it (`generatedAt`, `errors`). */
+  /** A whole list: its rows, and what the first answer says about it (`generatedAt`, `errors`). The pages after the first are asked for side by side. */
   async function whole<T>(path: string): Promise<{ head: Page; rows: T[] }> {
-    const rows: T[] = [];
-    let next: string | null = null, head: Page | null = null;
-    for (let i = 0; i < MAX_PAGES; i++) {
-      const p = (await get(next ? `${path}${path.includes('?') ? '&' : '?'}cursor=${next}` : path)) as Page;
-      head ??= p;
-      rows.push(...(p.data as T[]));
-      next = p.next;
-      if (!next) return { head, rows };
-    }
-    throw new Error(`/v1/${path.split('?')[0]}: more than ${MAX_PAGES} pages`); // never a list that is quietly short
+    const head = (await get(path)) as Page, size = head.data.length, pages = head.next ? Math.ceil(head.total / size) : 1;
+    const wrong = (why: string) => new Error(`/v1/${path.split('?')[0]}: ${why}`); // never a list that is quietly short
+    if (!(pages <= MAX_PAGES)) throw wrong(`more than ${MAX_PAGES} pages`);
+    const more = await Promise.all(Array.from({ length: pages - 1 }, (_, i) => get(`${path}${path.includes('?') ? '&' : '?'}cursor=o${(i + 1) * size}`) as Promise<Page>));
+    const rows = [head, ...more].flatMap((p) => p.data as T[]);
+    if (head.next && rows.length !== head.total) throw wrong('it changed while it was read');
+    return { head, rows };
   }
   return { get, whole, list: async <T>(path: string) => (await whole<T>(path)).rows };
 }

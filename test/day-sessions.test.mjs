@@ -39,16 +39,16 @@ test('a listing says how sure we are of it: its season, its source, then when it
 
 test('a day has its dated and weekly sessions of the sport, narrowed by the court type, the time and the search', () => {
   const list = [s('dated'), s('weekly', { date: null, days: ['Fri'], surface: 'sand', start: '09:00', end: '11:00' }), s('sat', { date: SAT }), s('pickle', { sport: 'pickleball' }), s('off', { canceled: true })];
-  assert.deepEqual(ids(day(list).on(FRI)), ['dated', 'weekly']);
-  assert.deepEqual(ids(day(list).all(FRI)), ['dated', 'weekly', 'off'], 'the ones left out are still counted');
-  assert.deepEqual(ids(day(list, { st: { showAll: true } }).on(FRI)), ['dated', 'weekly', 'off']);
+  assert.deepEqual(ids(day(list).on(FRI)), ['weekly', 'dated']);
+  assert.deepEqual(ids(day(list).all(FRI)), ['weekly', 'dated', 'off'], 'the ones left out are still counted');
+  assert.deepEqual(ids(day(list, { st: { showAll: true } }).on(FRI)), ['weekly', 'dated', 'off']);
   assert.deepEqual(ids(day(list).on(SAT)), ['sat']);
   const sand = day(list, { st: { tab: 'sand' } });
-  assert.deepEqual([ids(sand.on(FRI)), ids(sand.on(FRI, { ignoreTab: true }))], [['weekly'], ['dated', 'weekly']]);
+  assert.deepEqual([ids(sand.on(FRI)), ids(sand.on(FRI, { ignoreTab: true }))], [['weekly'], ['weekly', 'dated']]);
   assert.deepEqual(ids(day(list, { win: { from: 1020, to: 1440 } }).on(FRI)), ['dated']);
   assert.deepEqual(ids(day(list, { query: 'sand' }).on(FRI)), ['weekly'], 'a court type can be searched');
-  assert.deepEqual(ids(day(list, { query: 'sand', win: { from: 1020, to: 1440 } }).on(FRI, { ignoreWindow: true })), ['dated', 'weekly']);
-  assert.deepEqual(ids(day(list, { query: 'sand', st: { section: 'events' } }).on(FRI)), ['dated', 'weekly'], "Events' search is not for sessions");
+  assert.deepEqual(ids(day(list, { query: 'sand', win: { from: 1020, to: 1440 } }).on(FRI, { ignoreWindow: true })), ['weekly', 'dated']);
+  assert.deepEqual(ids(day(list, { query: 'sand', st: { section: 'events' } }).on(FRI)), ['weekly', 'dated'], "Events' search is not for sessions");
   assert.deepEqual(ids(day([s('a', { sport: 'pickleball', level: 'Beginner' }), s('b', { sport: 'pickleball', level: '4.0+' })], { st: { sport: 'pickleball', tab: 'beginner' } }).on(FRI)), ['a']);
 });
 

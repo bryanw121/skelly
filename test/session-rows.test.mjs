@@ -12,7 +12,7 @@ import { addDays } from '../lib/time.js';
 import { isOpenHours, toOccurrences } from '../lib/occurrences.js';
 import { createDaySessions } from '../web/day-sessions.ts';
 import { SPORTS } from '../web/sports.ts';
-import { sessionFromRow } from './support/session-from-row.mjs';
+import { sessionFromRow } from '../web/session-from-row.ts';
 
 const TODAY = '2026-12-19', NOW = new Date('2026-12-19T18:00:00Z'); // noon in Texas
 const DAYS = Array.from({ length: 28 }, (_, i) => addDays(TODAY, i));
@@ -44,6 +44,18 @@ const CASES = {
   'also elsewhere': { alsoOn: [{ sourceId: 'b', source: 'https://b.test', signup: { url: 'https://b.test/1' } }], priceSource: 'https://gym.test/prices', price: '$10', level: 'B', note: 'Ring the bell', rink: 'Court 2' },
 };
 
+// Dec 20 2026: rows left out `facility`, which puts a Reclub game on its court's lane in Court bookings.
+// Nothing in the list reads it, so the comparison below couldn't see it was gone: every field has to
+// come back, or be named here with why not.
+const LEFT = { days: 'a row is one date', startsOn: 'no row is outside its season', validUntil: 'the same', region: 'the city asked for', timezone: 'the city\'s', watchError: 'not shown' };
+test('a session keeps every field in its row, or the field is one the site does without', () => {
+  const full = Object.assign({}, base, ...Object.values(CASES).map((c) => Object.fromEntries(Object.entries(c).filter(([, v]) => v != null))),
+    { facility: 'court-site', classId: 'c1', timezone: 'America/Chicago', date: undefined, days: ['Sat'], startsOn: '2026-12-01', validUntil: '2026-12-31', start: '18:00', end: '20:00' });
+  const [row] = toOccurrences([full], { now: NOW }), back = sessionFromRow(JSON.parse(JSON.stringify(row)));
+  assert.deepEqual(Object.keys(full).filter((k) => full[k] != null && back[k] == null && !(k in LEFT)), []);
+  assert.deepEqual([back.facility, back.classId, back.previousStart], ['court-site', 'c1', full.previousStart]);
+});
+
 for (const tz of ['America/Chicago', 'Europe/London']) {
   test(`a row says what the list says, whatever the session: ${tz}`, () => {
     for (const [name, extra] of Object.entries(CASES)) {
@@ -56,11 +68,10 @@ for (const tz of ['America/Chicago', 'Europe/London']) {
 }
 
 /**
- * A day's listed sessions by key. Not compared: the order of two that start together (the feed's is by
- * id), and the count of hidden ones, which in the files includes seasons that are over; no row exists
- * for a day outside its season.
+ * A day's listed sessions. Not compared: the count of hidden ones, which in the files includes seasons
+ * that are over; no row exists for a day outside its season.
  */
-const listed = (days) => days.map((d) => [...d.earlier, ...d.rest].sort((a, b) => a.key.localeCompare(b.key)));
+const listed = (days) => days.map((d) => [...d.earlier, ...d.rest]);
 
 test("a row says what the list says: every city's hand-checked sessions, over 28 days", () => {
   const zone = Object.fromEntries(loadRegions().map((r) => [r.info.id, r.info.timezone]));

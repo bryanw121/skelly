@@ -20,23 +20,6 @@ export type ShellCtx = {
 };
 const $ = (id: string) => document.getElementById(id)!;
 
-// Sports' data (schedule, courts, leagues) waits while Events is the first screen (#258): it loads
-// once Events has drawn and the browser is idle, at once when another section is opened, and after
-// 8 s at the latest, so a phone opening Events spends its connection on Events.
-let releaseSports: (() => void) | null = null, sportsReady = false;
-export function sportsDataWait(section: string): Promise<void> {
-  if (sportsReady || section !== 'events' || typeof MutationObserver === 'undefined') { sportsReady = true; return Promise.resolve(); }
-  return new Promise((resolve) => {
-    const obs = new MutationObserver(() => drawn());
-    releaseSports = () => { if (sportsReady) return; sportsReady = true; obs.disconnect(); resolve(); };
-    const idle = (f: () => void) => ((window as any).requestIdleCallback ? (window as any).requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 300));
-    function drawn() { if (document.querySelector('#events .hm-row:not(.hm-wait), #events .hm-tile:not(.hm-wait), #events .empty, #events .ev-away, #events .error')) { obs.disconnect(); idle(() => releaseSports?.()); } }
-    obs.observe(document.body, { childList: true, subtree: true });
-    drawn();
-    setTimeout(() => releaseSports?.(), 8000);
-  });
-}
-
 /** The service worker (public/sw.js, #258): registered once the page has settled, on https or this machine. */
 function registerWorker() {
   if (!('serviceWorker' in navigator) || !(location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) return;
@@ -57,7 +40,6 @@ export function createShell(ctx: ShellCtx) {
   /** A tab in the sections bar (Events, Sports, Saved), or 'map': the Map button, the map of the section you're in. */
   let pushed = false; // Map was opened from a list in this visit: Back (or ☰ List) returns to it (#253)
   function go(t: Tab) {
-    if (t !== 'events') releaseSports?.();
     if (t === 'map' && st.layout !== 'map' && st.section !== 'saved') { history.pushState(history.state, '', location.href); pushed = true; }
     else if (t !== 'map') pushed = false;
     if (t === 'map') { if (st.section === 'saved') st.section = 'events'; st.layout = 'map'; } else { st.layout = 'list'; st.section = t; }

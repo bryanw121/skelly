@@ -19,14 +19,15 @@ const make = (files) => {
 const later = () => { let done, fail; const p = new Promise((a, b) => { done = a; fail = b; }); return { file: () => p, done, fail }; };
 
 test('the index, the maps and the open city; an unknown city opens the first one', async () => {
-  const { data, asked } = make({ 'data/index.json': { regions: [AUSTIN, DALLAS] }, 'maps/maps.json': { maps: [1] }, 'data/regions/dallas/schedule.json': { region: 'dallas' } });
+  const { data, asked } = make({ 'data/index.json': { regions: [AUSTIN, DALLAS] }, 'maps/maps.json': { maps: [1] } });
   assert.deepEqual([data.index, data.maps, data.regions()], [null, null, []]);
   await data.loadIndex();
   assert.deepEqual([data.regions(), data.maps], [[AUSTIN, DALLAS], { maps: [1] }]);
   assert.equal(data.pick('nowhere'), AUSTIN);
-  assert.deepEqual(await data.loadSchedule(data.pick('dallas')), {});
-  assert.deepEqual([data.region, data.schedule, data.folder()], [DALLAS, { region: 'dallas' }, 'data/regions/dallas/']);
-  assert.deepEqual(asked, ['data/index.json', 'maps/maps.json', 'data/regions/dallas/schedule.json']);
+  data.pick('dallas');
+  assert.deepEqual([data.region, data.folder()], [DALLAS, 'data/regions/dallas/']);
+  await settled();
+  assert.deepEqual(asked, ['data/index.json', 'maps/maps.json'], 'Events needs no schedule (#330)');
 });
 
 test('the maps file is asked for with the index, not after it (#330)', async () => {
@@ -38,52 +39,81 @@ test('the maps file is asked for with the index, not after it (#330)', async () 
   assert.deepEqual(data.regions(), [AUSTIN]);
 });
 
+/** Every list that is on its way has arrived. */
+const settled = () => new Promise((r) => setTimeout(r, 20));
+const WEEK = ['2026-12-19', '2026-12-20'], NEXT = ['2026-12-20', '2026-12-21'];
+/** Sports drawn: what it asks for has come (`n`: how many times it was told so). */
+const draws = async (data, sport = 'volleyball', week = WEEK) => { let n = 0; data.needSchedule(sport, week, () => { n++; }); await import('../web/city-lists.ts'); await settled(); return n; };
+
 test('without an index the combined schedule is the one city; without maps.json there are no maps', async () => {
-  const { data } = make({ 'data/schedule.json': { region: 'all' } });
+  const { data, asked } = make({ 'data/schedule.json': { region: 'all' } });
+  assert.equal(await draws(data), 0, 'a draw before a city is open: whose to read is not known yet');
+  assert.deepEqual(asked, []);
   await data.loadIndex();
   assert.deepEqual([data.index, data.maps, data.pick('austin')], [null, { maps: [] }, null]);
-  assert.deepEqual(await data.loadSchedule(null), {});
-  assert.deepEqual([data.schedule, data.folder()], [{ region: 'all' }, 'data/']);
+  await draws(data);
+  assert.deepEqual([data.schedule, data.folder()], [{ region: 'all', every: true }, 'data/']);
 });
 
-test('a schedule that fails says why and leaves none, not the last city\'s', async () => {
-  const { data } = make({ 'data/index.json': { regions: [AUSTIN, DALLAS] }, 'data/regions/austin/schedule.json': { region: 'austin' } });
+test('a schedule that fails says why and leaves none, not the last city\'s; opening the city again asks again', async () => {
+  const files = { 'data/index.json': { regions: [AUSTIN, DALLAS] }, 'data/regions/austin/schedule.json': { region: 'austin' } }, { data } = make(files);
   await data.loadIndex();
-  await data.loadSchedule(data.pick('austin'));
-  assert.deepEqual(await data.loadSchedule(data.pick('dallas')), {});
-  assert.deepEqual([data.schedule, data.scheduleError], [null, 'data/regions/dallas/schedule.json: HTTP 404']);
-  await data.loadSchedule(data.pick('austin'));
-  assert.deepEqual([data.schedule, data.scheduleError], [{ region: 'austin' }, null], 'and the next city that answers clears it');
-});
-
-test('picking another city drops the last one\'s schedule at once; picking the same one keeps it (#191)', async () => {
-  const { data } = make({ 'data/index.json': { regions: [AUSTIN, DALLAS] }, 'data/regions/austin/schedule.json': { region: 'austin' } });
-  await data.loadIndex();
-  await data.loadSchedule(data.pick('austin'));
-  data.pick('austin');
-  assert.deepEqual(data.schedule, { region: 'austin' });
+  data.pick('austin'); await draws(data);
   data.pick('dallas');
-  assert.equal(data.schedule, null, 'nothing can draw Austin\'s games under Dallas\'s name');
+  assert.equal(data.schedule, null, 'nothing can draw Austin\'s games under Dallas\'s name (#191)');
+  assert.equal(await draws(data), 1);
+  assert.deepEqual([data.schedule, data.scheduleError], [null, 'data/regions/dallas/schedule.json: HTTP 404']);
+  assert.equal(await draws(data), 0, 'not at every redraw');
+  files['data/regions/dallas/schedule.json'] = { region: 'dallas' };
+  data.pick('dallas'); await draws(data);
+  assert.deepEqual([data.schedule, data.scheduleError], [{ region: 'dallas', every: true }, null]);
+});
+
+test('the file has every sport and day: read once, whatever is picked (#330)', async () => {
+  const { data, asked } = make({ 'data/index.json': { regions: [AUSTIN] }, 'data/regions/austin/schedule.json': { region: 'austin' } });
+  await data.loadIndex(); data.pick('austin');
+  for (const [sport, week] of [['volleyball', WEEK], ['pickleball', WEEK], ['pickleball', NEXT]]) await draws(data, sport, week);
+  data.pick('austin');
+  assert.deepEqual([asked.length, data.schedule], [3, { region: 'austin', every: true }]);
 });
 
 test('switching cities quickly: the open city\'s schedule stays, whichever file comes last, or fails last', async () => {
   for (const end of ['done', 'fail']) {
     const slow = later();
-    const { data, asked } = make({ 'data/index.json': { regions: [AUSTIN, DALLAS] }, 'data/regions/austin/schedule.json': slow.file, 'data/regions/dallas/schedule.json': { region: 'dallas' } });
+    const { data } = make({ 'data/index.json': { regions: [AUSTIN, DALLAS] }, 'data/regions/austin/schedule.json': slow.file, 'data/regions/dallas/schedule.json': { region: 'dallas' } });
     await data.loadIndex();
-    const austin = data.pick('austin'), first = data.loadSchedule(austin);
-    await data.loadSchedule(data.pick('dallas'));
+    data.pick('austin'); await draws(data);
+    data.pick('dallas'); await draws(data);
     slow[end](end === 'done' ? { region: 'austin' } : new Error('offline'));
-    assert.deepEqual(await first, { stale: true });
-    assert.deepEqual(data.schedule, { region: 'dallas' });
-    const n = asked.length;
-    assert.deepEqual(await data.loadSchedule(austin), { stale: true }, 'a city already left is not asked for');
-    assert.equal(asked.length, n);
+    await settled();
+    assert.deepEqual([data.schedule, data.scheduleError], [{ region: 'dallas', every: true }, null]);
   }
 });
 
-/** Every list that is on its way has arrived. */
-const settled = () => new Promise((r) => setTimeout(r, 20));
+test('from /v1, a sport and a week at a time: another sport\'s list loads, a new day keeps the last one up (#330)', async () => {
+  const asked = [], held = {}, row = (path) => ({ starts_at: '2026-12-19T18:00:00Z', timezone: 'America/Chicago', title: path, attributes: {} });
+  const v1 = { whole: async (path) => { if (path.startsWith('sessions')) { asked.push(path); await held[path.split('&')[2]]; } if (held.down) throw new Error('down'); return { head: { generatedAt: 'g' }, rows: path.startsWith('sessions') ? [row(path)] : [] }; } };
+  const data = createSportsData({ base: 'data/', maps: 'maps/', v1: () => v1, getJson: async (url) => { if (url === 'data/index.json') return { regions: [AUSTIN] }; throw new Error('HTTP 404'); } });
+  await data.loadIndex(); data.pick('austin');
+  const title = () => data.schedule?.sessions[0].title;
+  await draws(data);
+  assert.equal(title(), 'sessions?city=austin&sport=volleyball&from=2026-12-19&to=2026-12-20');
+  data.needSchedule('pickleball', WEEK, () => {});
+  assert.equal(data.schedule, null, 'never volleyball\'s list as pickleball\'s, nor an empty day');
+  await settled();
+  assert.match(title(), /pickleball/);
+  await draws(data);
+  assert.deepEqual([/volleyball/.test(title()), asked.length], [true, 2], 'read once');
+  const day = later(); held['from=2026-12-20'] = day.file();
+  data.needSchedule('volleyball', NEXT, () => {});
+  assert.match(title(), /from=2026-12-19/, 'past midnight the list stays up');
+  day.done(); await settled();
+  assert.match(title(), /from=2026-12-20/);
+  held.down = true;
+  assert.equal(await draws(data, 'volleyball', ['2026-12-21']), 1);
+  assert.deepEqual([/from=2026-12-20/.test(title()), data.scheduleError], [true, null], 'and when the new day does not come');
+});
+
 test('court calendars and sign-ups are asked for when Sports first draws, once a city; another city\'s go at once (#330)', async () => {
   const { data, asked } = make({ 'data/index.json': { regions: [AUSTIN, DALLAS] }, 'data/courts.json': { fetchedAt: 'a' }, 'data/programs.json': { programs: [] } });
   await data.loadIndex();

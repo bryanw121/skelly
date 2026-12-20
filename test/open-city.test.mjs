@@ -19,53 +19,40 @@ test('the clock is the viewer\'s until a city is open, then the city\'s; "now" h
 });
 
 const CITIES = [{ id: 'one', name: 'One, TX', timezone: 'America/Chicago', sports: ['volleyball', 'pickleball'] }, { id: 'two', name: 'Two, UK', timezone: 'Europe/London', sports: ['pickleball'] }];
-function setup({ st = {}, cities = CITIES, error = null, stale = false } = {}) {
+function setup({ st = {}, cities = CITIES } = {}) {
   const log = [], clock = createCityClock((tz) => NOW[tz], 'America/Chicago');
   const state = { section: 'sports', region: null, sport: 'volleyball', tab: 'sand', di: 2, to: 3, ...st };
-  const data = {
-    region: null, schedule: null, scheduleError: null,
-    pick(id) { const last = data.region; data.region = cities.find((c) => c.id === id) ?? cities[0] ?? null; if (last && last !== data.region) data.schedule = null; return data.region; },
-    async loadSchedule(city) { log.push(`load ${city?.id}`); if (stale) return { stale: true }; data.schedule = error ? null : {}; data.scheduleError = error; return {}; },
-  };
-  const open = createOpenCity({ st: state, data, clock, loadEvents: (id) => log.push(`events ${id}`), wait: async (s) => { log.push(`wait ${s}`); }, save: () => log.push('save'), render: () => log.push(`draw ${data.schedule ? 'schedule' : 'none'}`), noMap: () => log.push('no map') });
-  return { open, st: state, data, clock, log };
+  const data = { pick: (id) => cities.find((c) => c.id === id) ?? cities[0] ?? null };
+  const open = createOpenCity({ st: state, data, clock, loadEvents: (id) => log.push(`events ${id}`), save: () => log.push('save'), render: () => log.push(`draw ${state.region} ${state.sport} ${clock.today()}`) });
+  return { open, st: state, clock, log };
 }
 
-test('a city\'s events start first, then its schedule; it opens on today, and one nobody covers opens the first', async () => {
+test('a city\'s events start first, then it is drawn; it opens on today, and one nobody covers opens the first', () => {
   const a = setup();
-  await a.open('nowhere');
-  assert.deepEqual(a.log, ['events one', 'draw none', 'wait sports', 'load one', 'save', 'draw schedule'], 'drawn before it waits: the wait is for Events to be on screen');
-  assert.deepEqual([a.st.region, a.st.di, a.st.to, a.st.tab], ['one', 0, 0, 'sand']);
+  a.open('nowhere');
+  assert.deepEqual(a.log, ['events one', 'save', 'draw one volleyball 2026-12-19']);
+  assert.deepEqual([a.st.di, a.st.to, a.st.tab], [0, 0, 'sand']);
 });
 
-test('another city: drawn at once as loading, on its own clock, with a sport it has', async () => {
+test('another city: drawn once, on its own clock, with a sport it has', () => {
   const a = setup();
-  await a.open('one');
+  a.open('one');
   a.log.length = 0; a.st.di = a.st.to = 2;
-  await a.open('two', { keepDay: true });
-  assert.deepEqual(a.log, ['events two', 'draw none', 'wait sports', 'load two', 'save', 'draw schedule']);
-  assert.deepEqual([a.st.region, a.st.sport, a.st.tab, a.st.di, a.clock.today()], ['two', 'pickleball', 'all', 2, '2026-12-20']);
+  a.open('two', { keepDay: true });
+  assert.deepEqual(a.log, ['events two', 'save', 'draw two pickleball 2026-12-20'], 'a sport it has before the draw, which asks for that sport\'s schedule (#330)');
+  assert.deepEqual([a.st.tab, a.st.di], ['all', 2]);
 });
 
-test('a link\'s day is read in the city\'s own week', async () => {
+test('a link\'s day is read in the city\'s own week', () => {
   const a = setup();
-  await a.open('two', { day: '2026-12-26' }); // the seventh day there; not yet in Chicago's week
+  a.open('two', { day: '2026-12-26' }); // the seventh day there; not yet in Chicago's week
   assert.deepEqual([a.st.di, a.st.to], [6, 6]);
 });
 
-test('a schedule that fails shows its error without the last map; a late one draws and keeps nothing', async () => {
-  const bad = setup({ error: 'HTTP 503' });
-  await bad.open('two');
-  assert.deepEqual([bad.log.slice(-2), bad.st.sport], [['no map', 'draw none'], 'volleyball']);
-  const late = setup({ stale: true });
-  await late.open('one');
-  assert.equal(late.log.at(-1), 'load one');
-});
-
-test('without the list of cities: the combined schedule, and the city the events are from', async () => {
+test('without the list of cities: no city, and the one the events are from', () => {
   const a = setup({ cities: [], st: { region: null } });
-  await a.open(null);
-  assert.deepEqual([a.st.region, a.log], [null, ['events null', 'draw none', 'wait sports', 'load undefined', 'save', 'draw schedule']]);
+  a.open(null);
+  assert.deepEqual([a.st.region, a.log], [null, ['events null', 'save', 'draw null volleyball 2026-12-19']]);
   const feed = { events: [{ id: 'a', region: 'two' }, { id: 'b', region: 'one' }, { id: 'c', region: 'two' }] };
   assert.deepEqual(eventsForRegion(feed, eventCity(feed)).map((e) => e.id), ['a', 'c']);
   const old = { events: [{ id: 'x' }, { id: 'y' }] }; // from before cities

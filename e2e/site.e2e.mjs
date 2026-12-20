@@ -12,6 +12,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { splitEvents } from '../lib/events-split.js';
 import { eventIndex, searchIds } from '../lib/event-index.js';
+import { scheduleParts } from '../lib/city-parts.js';
+import { placeRows, sourceRows } from '../lib/city-parts-db.js';
+import { occurrenceDate, toOccurrences } from '../lib/occurrences.js';
 import { chromium } from 'playwright';
 import { stillOn } from '../web/home.js';
 import { repoPath, loadEnv } from '../lib/paths.js';
@@ -390,8 +393,8 @@ test('site: today\'s schedule renders in Austin time with freshness labels and s
   assert.equal(await page.locator('#asof').textContent(), 'Last updated 47 min ago');
   assert.match(await page.locator('#asof').getAttribute('title'), /^Sessions 4:13\s?PM · court calendars 4:55\s?PM$/);
 
-  // Sorted by start; canceled and unconfirmed ones hidden by default.
-  assert.deepEqual(await titles(), ['Morning Adult Training', 'Afternoon Sand Open Play', 'Evening Indoor Open Gym', 'Sunday Coed Net Volleyball', 'Sunday Sand Social']);
+  // Sorted by start (then id, so /v1 and the files agree); canceled and unconfirmed ones hidden by default.
+  assert.deepEqual(await titles(), ['Morning Adult Training', 'Afternoon Sand Open Play', 'Evening Indoor Open Gym', 'Sunday Sand Social', 'Sunday Coed Net Volleyball']);
   assert.equal(await page.locator('#list > .empty').textContent(), '2 ended, canceled or unconfirmed sessions hidden.');
 
   const pill = (title) => sheetText(title, '.es-foot .pill');
@@ -1050,7 +1053,7 @@ test('site: the 📅 calendar switches to other days of the week; days past it a
 test('site: "Show ended & unconfirmed" reveals canceled and unconfirmed sessions without sign-up links', async () => {
   await open();
   await page.locator('#showAll').check();
-  assert.deepEqual(await titles(), ['Morning Adult Training', 'Afternoon Sand Open Play', 'Canceled Adult Training', 'Evening Indoor Open Gym', 'Sunday Coed Net Volleyball', 'Sunday Sand Social', 'Sunday Indoor League']);
+  assert.deepEqual(await titles(), ['Morning Adult Training', 'Afternoon Sand Open Play', 'Canceled Adult Training', 'Evening Indoor Open Gym', 'Sunday Sand Social', 'Sunday Coed Net Volleyball', 'Sunday Indoor League']);
   const canceled = row('Canceled Adult Training');
   assert.equal(await canceled.locator('.sx-flag').textContent(), 'Canceled');
   assert.match(await canceled.getAttribute('class'), /\bdim\b/);
@@ -1503,7 +1506,7 @@ const EVENTS_MAP = { feedVersion: 1, generatedAt: '2026-10-25T21:00:00.000Z', ev
   { id: 'evt-tree-east', category: 'seasonal', title: 'Tree Lighting', venue: 'Manor Market', area: 'Manor', city: 'Manor', startDate: '2026-11-29', sourceUrl: 'https://example.test/tree', source: 'Example', description: 'Lights out east.', lat: 30.34, lng: -97.55, located: 'manual' },
 ] };
 
-const AUSTIN_ONLY = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }] };
+const AUSTIN_ONLY = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball', 'ice_skating'] }] };
 const MAPS_AUSTIN = { source: '20261107.pmtiles', maps: [{ region: 'austin', bbox: [-98.05, 30.1, -97.47, 30.78], maxzoom: 14 }] };
 const austinSched = () => { const s = structuredClone(SCHEDULE); s.region = { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' }; return s; };
 
@@ -1981,13 +1984,8 @@ test('site: the place sheet in dark mode reads light-on-dark (the old popup was 
 });
 
 test('site: on a phone the place sheet sits at the bottom of the screen and the picked pin stays above it; on a computer it docks left', async () => {
-  let late;
-  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map', waitFor: '#map .pin', touch: true, setup: (p) => { late = p.waitForResponse('**/schedule.json'); } });
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map', waitFor: '#map .pin', touch: true });
   const zoom0 = await page.evaluate(() => window.__schelaggMap.getZoom());
-  // Behind Events the schedule still loads, and redraws the map with new pins: wait for it, or a late one
-  // looks like the pick rebuilt the pins (failed about 1 run in 30).
-  await late;
-  await page.waitForTimeout(200);
   // A pick keeps the pins and rows that are there (no rebuild): the same elements before and after.
   await page.evaluate(() => { window.__pin0 = document.querySelector('#map .pin'); window.__row0 = document.querySelector('#mapPanel .place-row'); });
   for (const w of [390, 320]) {
@@ -2919,14 +2917,14 @@ test('site: first-load budget: a phone opening Events stays within web/perf-budg
   page = await context.newPage();
   await page.clock.setFixedTime(CLOCK);
   const own = [];
-  let schedAsked = null;
+  const sportsAsked = []; // Events needs none of it (#330; until Dec 20 2026 the schedule came once Events had drawn, #258)
   await page.route('**/*', (route) => {
     const u = new URL(route.request().url());
     if (u.origin !== origin) return route.abort();
     const json = (v) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(v) });
     if (u.pathname === '/data/index.json') return json(MAP_INDEX);
-    if (u.pathname === '/data/regions/austin/schedule.json') { schedAsked = page.evaluate(() => performance.now()).catch(() => null); return json(MAP_SCHED); }
-    // Events' file is the slow one here, as on a phone: Sports' schedule must still wait for its rows.
+    if (u.pathname === '/data/regions/austin/schedule.json') { sportsAsked.push(u.pathname); return json(MAP_SCHED); }
+    // Events' file is the slow one here, as on a phone.
     if (u.pathname === '/data/events.json') return new Promise((r) => setTimeout(r, 600)).then(() => json(EVENTS));
     if (u.pathname === '/data/programs.json') return json(PROGRAMS);
     if (u.pathname === '/data/courts.json') return json(COURTS);
@@ -2935,9 +2933,7 @@ test('site: first-load budget: a phone opening Events stays within web/perf-budg
     return route.continue();
   });
   page.on('response', async (r) => { const u = new URL(r.url()); if (u.origin === origin && /\.(html|js|css)$|\/$/.test(u.pathname)) own.push([u.pathname, (await r.body().catch(() => Buffer.alloc(0))).length]); });
-  // When Events' first rows appear, in the page's clock (#258: Sports' schedule waits for them).
   await page.addInitScript(() => { window.__lt = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push(Math.round(e.duration)); }).observe({ type: 'longtask', buffered: true }); } catch {} });
-  await page.addInitScript(() => { new MutationObserver((_, o) => { if (document.querySelector('#events .hm-row, #events .hm-tile')) { window.__rowsAt = performance.now(); o.disconnect(); } }).observe(document, { childList: true, subtree: true }); });
   const cdp = await context.newCDPSession(page);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const t0 = Date.now();
@@ -2951,8 +2947,7 @@ test('site: first-load budget: a phone opening Events stays within web/perf-budg
   assert.deepEqual(own.map(([p]) => p).filter((p) => /maplibre|pmtiles|basemaps/.test(p)), [], 'no map library on a phone list');
   const longest = Math.max(0, ...(await page.evaluate(() => window.__lt)));
   assert.ok(longest <= budget.longTaskMs, `the page froze for ${longest} ms in one go (budget ${budget.longTaskMs} ms)`);
-  const rowsAt = await page.evaluate(() => window.__rowsAt), schedAt = await schedAsked;
-  assert.ok(schedAt != null && rowsAt != null && schedAt >= rowsAt, `Sports' schedule asked at ${schedAt} ms, Events' rows at ${rowsAt} ms: it must wait for them`);
+  assert.deepEqual([sportsAsked, own.map(([p]) => p).filter((p) => /city-lists/.test(p))], [[], []], 'Events asks for nothing of Sports');
   console.log(`# first load ${kb} KB, first rows ${firstRows} ms (4x CPU), wall ${Date.now() - t0} ms`);
 });
 
@@ -3139,57 +3134,72 @@ test('site: a return visit draws the list from the device while /v1 and the file
   assert.deepEqual(pageErrors, []);
 });
 
-// #330: on skellyevents.com Sports' court calendars, leagues and tournaments come from /v1, asked for
-// when Sports opens, and say what the published files say.
-test('site: Sports reads court calendars and sign-ups from /v1 once it opens, and says what it says from the files (#330)', async () => {
+// #330: on skellyevents.com everything Sports shows comes from /v1, asked for when Sports opens: the
+// open sport's week, the city's places and sources, its court calendars and its leagues and
+// tournaments. It says what the published files say.
+test('site: Sports reads everything it shows from /v1 once it opens, and says what it says from the files (#330)', async () => {
   const INDEX = { regions: [AUSTIN_INDEX.regions[0], { id: 'dallas', name: 'Dallas, TX', stateName: 'Texas', timezone: 'America/Chicago', center: [32.78, -96.8], sports: ['volleyball'] }] };
   const asked = [], net = { up: true };
+  const parts = Object.fromEntries(scheduleParts([{ ...SCHEDULE, region: { id: 'austin' }, venues: [] }], { regions: [] }).map((r) => [r.part, r.data])), ONE_TIME = ['places?city=austin', 'sources?city=austin'];
+  const week = (city, sport) => `sessions?city=${city}&sport=${sport}&from=2026-10-25&to=2026-10-31`;
   const onV1 = async (p) => {
     await p.addInitScript(() => localStorage.setItem('skelly.v1', 'on'));
     await p.route('**/v1/**', (route) => {
       const u = new URL(route.request().url()), what = u.pathname.replace('/v1/', ''), city = u.searchParams.get('city');
       const json = (status, v) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(v) });
       if (what === 'token') return json(200, { token: 'v1.tok', expiresAt: '2026-10-25T22:15:00.000Z' });
-      if (!['courts', 'programs'].includes(what)) return json(503, { error: 'down' }); // Events: its own tests
+      if (/event/.test(what)) return json(503, { error: 'down' }); // Events: its own tests
       asked.push(what + u.search);
       if (!net.up) return json(503, { error: 'down' });
+      const list = (rows, more = {}) => { const at = Number((u.searchParams.get('cursor') ?? 'o0').slice(1)), next = at + 5 < rows.length ? `o${at + 5}` : null; return json(200, { generatedAt: SCHEDULE.generatedAt, ...more, total: rows.length, data: rows.slice(at, at + 5), next }); }; // pages of 5
+      if (what === 'sessions') return list(toOccurrences(SESSIONS, { now: CLOCK }).filter((o) => o.sport === u.searchParams.get('sport') && occurrenceDate(o) <= u.searchParams.get('to')));
+      if (what === 'places') return list(placeRows(parts), { courtsNote: SCHEDULE.publicCourts.note });
+      if (what === 'sources') return list(sourceRows(parts));
       if (what === 'courts') return json(200, { generatedAt: COURTS.fetchedAt, errors: [], data: COURTS.venues.filter((v) => v.region === city), next: null });
       return json(200, { generatedAt: PROGRAMS.generatedAt, errors: [{ id: 'y', name: 'y' }], data: PROGRAMS.programs.filter((x) => x.region === city || !x.region), next: null });
     });
   };
-  const lists = () => dataCalls.filter((c) => /\/(courts|programs)\.json$/.test(c));
-  const screens = { booking: '#cal .g-meet', leagues: '#programs .prog', tournaments: '#programs .prog', openplay: '#list .heads-up' };
+  const lists = () => dataCalls.filter((c) => /\/(courts|programs|schedule)\.json$/.test(c)), firstPages = () => asked.filter((a) => !/cursor/.test(a)).sort();
+  const screens = { booking: '#cal .g-meet', leagues: '#programs .prog', tournaments: '#programs .prog', 'openplay&sport=ice_skating': '#list .sx-row', openplay: '#list .heads-up' };
   const said = { file: {}, v1: {} };
   for (const from of ['file', 'v1']) for (const [view, ready] of Object.entries(screens)) {
     asked.length = 0;
     await open({ programs: PROGRAMS, index: INDEX, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: `/?view=${view}&region=austin`, waitFor: ready, setup: from === 'v1' ? onV1 : null });
-    if (from === 'v1') assert.deepEqual([[...asked].sort(), lists()], [['courts?city=austin', 'programs?city=austin'], []], view);
     await page.waitForTimeout(200);
+    if (from === 'v1') assert.deepEqual([firstPages(), lists()], [['courts?city=austin', ...ONE_TIME, 'programs?city=austin', week('austin', /ice/.test(view) ? 'ice_skating' : 'volleyball')].sort(), []], view);
     said[from][view] = await page.locator('main').innerText();
     assert.deepEqual(pageErrors, []);
     if (from === 'file' || view !== 'openplay') await context.close();
   }
   assert.deepEqual(said.v1, said.file);
+  assert.ok(asked.some((a) => /^sessions.*cursor=o5$/.test(a)), 'a list of more than one page was compared');
+  // Another sport is its own week, and nothing else again; going back asks nothing.
+  asked.length = 0;
+  await page.locator('#sportsOpts [data-sport="ice_skating"]').click();
+  await page.locator('#list .sx-title', { hasText: 'Adult Skate' }).waitFor();
+  await page.locator('#sportsOpts [data-sport="volleyball"]').click();
+  await page.locator('#list .sx-title', { hasText: 'Evening Indoor Open Gym' }).waitFor();
+  assert.deepEqual(firstPages(), [week('austin', 'ice_skating')]);
   // Another city is asked for its own; Austin's leagues don't stay.
   await page.locator('#calendarModes [data-view="leagues"]').click();
   asked.length = 0;
   await pickCity('dallas');
   await page.waitForFunction(() => document.querySelector('#programs')?.innerText.includes('Dallas League'));
-  assert.deepEqual([[...asked].sort(), await progTitles()], [['courts?city=dallas', 'programs?city=dallas'], ['Dallas League']]);
+  assert.deepEqual([firstPages(), await progTitles()], [['courts?city=dallas', 'places?city=dallas', 'programs?city=dallas', week('dallas', 'volleyball'), 'sources?city=dallas'], ['Dallas League']]);
   await context.close();
   // /v1 refuses: the files. Events alone asks for neither.
   net.up = false;
   await open({ programs: PROGRAMS, index: INDEX, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=leagues&region=austin', waitFor: '#programs .prog', setup: onV1 });
   await page.waitForTimeout(200);
-  assert.deepEqual([lists().sort(), await page.locator('main').innerText()], [['/data/courts.json', '/data/programs.json'], said.file.leagues]);
+  assert.deepEqual([lists().sort(), await page.locator('main').innerText()], [['/data/courts.json', '/data/programs.json', '/data/regions/austin/schedule.json'], said.file.leagues]);
   await context.close();
   asked.length = 0;
   await open({ events: EVENTS, programs: PROGRAMS, index: INDEX, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events&region=austin', waitFor: EV_WAIT, setup: onV1 });
   await page.waitForTimeout(1500);
-  assert.deepEqual([asked, lists(), dataCalls.filter((c) => /schedule/.test(c)).length], [[], [], 1], 'nor does it once the rest has loaded');
+  assert.deepEqual([asked, lists()], [[], []], 'nor does it once the rest has loaded');
   await goTab('sports');
   await page.locator('#list .heads-up').waitFor();
-  assert.deepEqual([...asked].sort(), ['courts?city=austin', 'programs?city=austin']);
+  assert.deepEqual(firstPages(), ['courts?city=austin', ...ONE_TIME, 'programs?city=austin', week('austin', 'volleyball')].sort());
   assert.deepEqual(pageErrors, []);
 });
 

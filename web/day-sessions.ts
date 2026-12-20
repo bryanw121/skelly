@@ -66,7 +66,8 @@ type DayList = Extract<SessionsListProps, { status: 'list' }>;
 type Which = { ignoreTab?: boolean; ignoreWindow?: boolean };
 
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-const byStart = (a: FeedSession, b: FeedSession) => (a.start || '99').localeCompare(b.start || '99');
+/** By start, then id: two that start together are in one order, whether they came from /v1 or the file. */
+const byStart = (a: FeedSession, b: FeedSession) => (a.start || '99').localeCompare(b.start || '99') || a.id.localeCompare(b.id);
 
 export function createDaySessions(ctx: DaySessionsCtx) {
   const st = ctx.st;
@@ -81,7 +82,7 @@ export function createDaySessions(ctx: DaySessionsCtx) {
     const dn = DAYS[dowOf(iso)], win = ignoreWindow ? null : ctx.win(), q = ignoreWindow || st.section === 'events' ? '' : ctx.query();
     return (ctx.schedule()?.sessions || [])
       .filter((x) => sportOf(x) === st.sport && (ignoreTab || matchTab(x)) && (x.date ? x.date === iso : (x.days || []).includes(dn)) && inWindow(x.start, x.end, win) && (!q || matchesText(sessionText(x, [tabOf(x).label] as never[]), q)))
-      .map((x) => ({ ...x, on: iso, f: freshness(x, iso, ctx.now().iso) }));
+      .map((x) => ({ ...x, on: iso, f: freshness(x, iso, ctx.now().iso) })).sort(byStart);
   }
   /** The sessions a day shows. */
   const on = (iso: string, which?: Which) => all(iso, which).filter((x) => !hidden(x));
@@ -151,7 +152,7 @@ export function createDaySessions(ctx: DaySessionsCtx) {
    */
   function list(iso: string): Omit<DayList, 'headsUp' | 'act'> {
     const now = ctx.now(), isToday = iso === now.iso;
-    const every = all(iso).sort(byStart), shown = every.filter((x) => !hidden(x)), hiddenN = every.length - shown.length;
+    const every = all(iso), shown = every.filter((x) => !hidden(x)), hiddenN = every.length - shown.length;
     const rows = shown.map(view), earlier = rows.filter((x) => x.past), rest = rows.filter((x) => !x.past);
     return {
       status: 'list', sport: st.sport, day: fmtDate(iso), earlier, rest,
