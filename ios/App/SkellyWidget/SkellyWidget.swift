@@ -310,7 +310,7 @@ struct EmptyState: View {
                 .font(.system(size: 22, weight: .semibold)).foregroundStyle(Palette.accent)
             Text(entry.needsCity ? "Set your city" : "No \(entry.topic == .events ? "events" : entry.topic.rawValue.replacingOccurrences(of: "_", with: " ")) nearby this week")
                 .font(.system(size: 15, weight: .bold)).foregroundStyle(Palette.ink)
-            Text(entry.locating ? "Finding where you are. Or long-press › Edit Widget to pick a city." : entry.needsCity ? "Allow location for Skelly in Settings, or long-press › Edit Widget to pick a city." : "Tap to see \(entry.cityName ?? "your city") in Skelly.")
+            Text(entry.locating ? "Finding where you are. Or long-press › Edit Widget to pick a city." : entry.needsCity ? "In Settings › Skelly › Location, pick While Using the App or Widgets. Or long-press › Edit Widget to pick a city." : "Tap to see \(entry.cityName ?? "your city") in Skelly.")
                 .font(.system(size: 12)).foregroundStyle(Palette.muted)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -416,30 +416,36 @@ struct SkellyWidgets: WidgetBundle {
 // Where the phone is, for "Near me". A widget has no cached location of its own, so
 // the cached fix (the location manager's .location) was nearly always nil and "Near me" said "Set your city" even with
 // location allowed (Dec 6 2026). Ask for a fresh fix (a few seconds at most), and keep the last one
-// so a slow or failed fix still shows the city the phone was last in.
+// so a slow or failed fix still shows the city the phone was last in, for a while.
+//
+// Only for a while (Dec 20 2026, Bryan back in Austin, the widget still on Houston saying nothing was
+// nearby): a kept fix used to count forever, so a widget that couldn't get a new one stayed in the
+// last city for good. A fix older than `keepFor` is no answer: the widget says it is looking, or how
+// to let it look, instead of showing another city. Guard: test/widget-ios.test.mjs.
 
 enum WidgetLocation {
     enum Result { case here(CLLocationCoordinate2D), notAllowed, unknown }
 
     private static let key = "skelly.widget.lastLocation"
+    /// How long a fix still says where the phone is: a drive between two cities is longer than this.
+    static let keepFor: TimeInterval = 90 * 60
 
     /// `recent` > 0: a fix kept within that many seconds is used as is (a flip redraw).
     static func current(timeout: TimeInterval = 6, recent: TimeInterval = 0) async -> Result {
-        if recent > 0, let v = UserDefaults.standard.array(forKey: key) as? [Double], v.count == 3,
-           Date().timeIntervalSince1970 - v[2] < recent {
-            return .here(CLLocationCoordinate2D(latitude: v[0], longitude: v[1]))
-        }
+        if recent > 0, let kept = remembered(within: recent) { return .here(kept) }
         let manager = CLLocationManager()
         switch manager.authorizationStatus {
-        case .denied, .restricted: return remembered().map(Result.here) ?? .notAllowed
-        case .notDetermined: return remembered().map(Result.here) ?? .notAllowed
+        case .denied, .restricted, .notDetermined: return remembered(within: keepFor).map(Result.here) ?? .notAllowed
         default: break
         }
-        if let fix = await fresh(timeout: timeout) ?? manager.location?.coordinate {
+        let system = manager.location.flatMap { -$0.timestamp.timeIntervalSinceNow < keepFor ? $0.coordinate : nil }
+        if let fix = await fresh(timeout: timeout) ?? system {
             remember(fix)
             return .here(fix)
         }
-        return remembered().map(Result.here) ?? .unknown
+        if let kept = remembered(within: keepFor) { return .here(kept) }
+        // "While Using the App" without "or Widgets": the widget is never given a fix, so say how to allow it.
+        return manager.isAuthorizedForWidgetUpdates ? .unknown : .notAllowed
     }
 
     /// One fix (CLLocationManager.requestLocation, what Apple documents for widgets), or nil after `timeout`.
@@ -463,8 +469,10 @@ enum WidgetLocation {
         UserDefaults.standard.set([r(c.latitude), r(c.longitude), Date().timeIntervalSince1970], forKey: key)
     }
 
-    private static func remembered() -> CLLocationCoordinate2D? {
-        guard let v = UserDefaults.standard.array(forKey: key) as? [Double], v.count >= 2 else { return nil }
+    /// The kept fix, if it is younger than `age` seconds.
+    private static func remembered(within age: TimeInterval) -> CLLocationCoordinate2D? {
+        guard let v = UserDefaults.standard.array(forKey: key) as? [Double], v.count == 3,
+              Date().timeIntervalSince1970 - v[2] < age else { return nil }
         return CLLocationCoordinate2D(latitude: v[0], longitude: v[1])
     }
 }
