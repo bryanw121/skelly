@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T02:44:31.272Z",
+  "generatedAt": "2026-12-20T03:58:45.395Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -95,8 +95,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-20T02:14:03.930Z",
-      "count": 30
+      "checkedAt": "2026-12-20T03:53:33.902Z",
+      "count": 27
     },
     {
       "id": "houston-city-active",
@@ -488,95 +488,6 @@
       "venueId": "src-t4-court-rentals",
       "lat": 29.7893,
       "lng": -95.7427,
-      "status": "scheduled"
-    },
-    {
-      "id": "reclub-ZWJLRK",
-      "date": "2026-12-19",
-      "start": "13:00",
-      "end": "21:00",
-      "title": "Saturday Open Play 4x4",
-      "venue": "Houston Stars",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": "$12",
-      "note": "Hosted by Blastros Sand Volleyball, every Saturday.",
-      "canceled": true,
-      "capacity": 100,
-      "signup": {
-        "url": "https://reclub.co/m/ZWJLRK",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/ZWJLRK",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-19",
-      "venueId": "src-houston-stars",
-      "lat": 29.836397,
-      "lng": -95.49456,
-      "status": "cancelled",
-      "previousStart": "2026-12-19 16:00"
-    },
-    {
-      "id": "reclub-XCKK68",
-      "date": "2026-12-19",
-      "start": "17:00",
-      "end": "21:00",
-      "title": "The Volleyball Hangout",
-      "venue": "Collins Park",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": null,
-      "note": "Hosted by The Volleyball Hangout, every Saturday.",
-      "capacity": 30,
-      "signup": {
-        "url": "https://reclub.co/m/XCKK68",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/XCKK68",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-19",
-      "venueId": "src-collins-park",
-      "lat": 30.011,
-      "lng": -95.5077,
-      "status": "scheduled"
-    },
-    {
-      "id": "reclub-IU9MSP",
-      "date": "2026-12-19",
-      "start": "17:00",
-      "end": "21:00",
-      "title": "The Volleyball Hangout",
-      "venue": "Collins Park",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": null,
-      "note": "Hosted by The Volleyball Hangout, every Saturday.",
-      "capacity": 30,
-      "signup": {
-        "url": "https://reclub.co/m/IU9MSP",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/IU9MSP",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-19",
-      "venueId": "src-collins-park",
-      "lat": 30.011,
-      "lng": -95.5077,
       "status": "scheduled"
     },
     {
@@ -1317,21 +1228,21 @@
       "region": "houston"
     },
     {
-      "id": "src-houston-stars",
-      "name": "Houston Stars",
-      "city": "Houston",
-      "address": "6942 Cotton Drive, Houston, Tx",
-      "lat": 29.836397,
-      "lng": -95.49456,
-      "region": "houston"
-    },
-    {
       "id": "src-collins-park",
       "name": "Collins Park",
       "city": "Houston",
       "address": "6727 Cypresswood Drive, Spring, TX",
       "lat": 30.011,
       "lng": -95.5077,
+      "region": "houston"
+    },
+    {
+      "id": "src-houston-stars",
+      "name": "Houston Stars",
+      "city": "Houston",
+      "address": "6942 Cotton Drive, Houston, Tx",
+      "lat": 29.836397,
+      "lng": -95.49456,
       "region": "houston"
     },
     {
