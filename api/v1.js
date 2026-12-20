@@ -14,7 +14,9 @@
 //   GET /v1/programs?city=&sport=   leagues and tournaments open for sign-up in a city, and its
 //                                   state's statewide ones (no day window: they run for weeks);
 //                                   `errors`: its sources the last check couldn't read
-//   GET /v1/cities                  the cities: name, time zone, center, towns, sports, counts
+//   GET /v1/cities?sport=           the cities: name, time zone, center, towns, sports, counts; with a
+//                                   sport, also `days`: how many sessions of it are on there each day,
+//                                   yesterday through a week ahead (the map's bubbles)
 //   GET /v1/places?city=&kind=      venues, free public courts, open hours (all-day open play, which
 //                                   /v1/sessions leaves out) and markets with no listed hours
 //   GET /v1/sources?city=           what feeds the city and whether each is working
@@ -33,7 +35,7 @@ import { lazyDb, redact } from '../lib/db.js';
 import { queryEvents } from '../lib/events.js';
 import { queryOccurrences } from '../lib/db.js';
 import { queryPrograms, stateOf } from '../lib/programs-db.js';
-import { queryCities, queryParts, courtRows, placeRows, sourceRows, PLACE_KINDS, SOURCE_PARTS } from '../lib/city-parts-db.js';
+import { queryCities, queryParts, cityRows, courtRows, placeRows, sourceRows, PLACE_KINDS, SOURCE_PARTS } from '../lib/city-parts-db.js';
 import { loadRegions } from '../lib/regions.js';
 import { occurrenceDate } from '../lib/occurrences.js';
 import { afterAnswer, createReserve, vercelStore } from '../lib/reserve.js';
@@ -183,7 +185,7 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     if (route === '') {
       return send(200, {
         name: 'Skelly API', version: 1, docs: 'https://skellyevents.com/developers',
-        endpoints: ['/v1/events?city=&from=&to=&category=&q=&near=', '/v1/events?city=&ids=', '/v1/event-index?city=&q=', '/v1/sessions?city=&sport=&from=&to=', '/v1/days?city=&from=&to=', '/v1/programs?city=&sport=', '/v1/cities', '/v1/places?city=&kind=', '/v1/sources?city=', '/v1/courts?city=&sport=', '/v1/token'],
+        endpoints: ['/v1/events?city=&from=&to=&category=&q=&near=', '/v1/events?city=&ids=', '/v1/event-index?city=&q=', '/v1/sessions?city=&sport=&from=&to=', '/v1/days?city=&from=&to=', '/v1/programs?city=&sport=', '/v1/cities?sport=', '/v1/places?city=&kind=', '/v1/sources?city=', '/v1/courts?city=&sport=', '/v1/token'],
         cities: allCities().map((c) => c.id),
       });
     }
@@ -282,7 +284,11 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
       return answer({ ...head, generatedAt: r.generatedAt, ...r.extra, total: rows.length, data: p.data, next: p.next });
     };
     let city = null;
-    if (route === 'cities') return list('', () => readCities(conn));
+    if (route === 'cities') {
+      const sp = url.searchParams.get('sport');
+      if (sp != null && !SLUG.test(sp)) return send(400, { error: 'sport is a slug like volleyball' });
+      return list('', () => readCities(conn), { rowsOf: (r) => cityRows(r.rows, sp) });
+    }
 
     city = cityOf(url.searchParams.get('city'), allCities());
     if (!city) return send(400, { error: 'city is required: one of the ids /v1 lists' });

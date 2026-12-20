@@ -16,6 +16,7 @@ import { scheduleParts, eventParts, programParts, courtParts } from '../lib/city
 import { persistParts, queryParts, writeParts, courtRows } from '../lib/city-parts-db.js';
 import { runScrape, scrapePaths } from '../lib/pipeline.js';
 import { loadRegions } from '../lib/regions.js';
+import { occurrenceDate } from '../lib/occurrences.js';
 import { splitEvents, upcomingIn } from '../lib/events-split.js';
 import { newApiKey } from '../lib/gate.js';
 import { createHandler } from '../api/v1.js';
@@ -44,6 +45,7 @@ async function scrape() {
       if (i === 3) throw new Error('HTTP 503');
       return { sessions: [
         { ...base, id: `${r.id}-dated`, date: '2026-12-21', start: '18:00', end: '20:00' },
+        { ...base, id: `${r.id}-off`, date: '2026-12-21', start: '20:00', end: '21:00', canceled: true },
         { ...base, id: `${r.id}-weekly`, days: ['Mon', 'Wed'], start: '19:00', end: '21:00' },
         { ...base, id: `${r.id}-hours`, days: ['Sat'], start: '07:00', end: '18:00' },
       ] };
@@ -108,6 +110,18 @@ test("every city: /v1's cities, places and sources say what the site's files say
     const index = file('index.json');
     assert.deepEqual(without(await all('cities'), 'events'), index.regions, 'the cities, as index.json has them');
     for (const c of await all('cities')) assert.equal(c.events, upcomingIn(summary, c.id, '2026-12-19'), `${c.id}: what's on, as events-summary.json counts it`);
+    // The map's bubbles (#330): per sport and day, what each city's file has that isn't canceled.
+    const sports = [...new Set(ids.flatMap((id) => file(`regions/${id}/occurrences.json`).occurrences.map((o) => o.sport)))];
+    const from = '2026-12-18', to = '2026-12-26'; // yesterday through a week ahead
+    let counted = 0;
+    for (const sport of sports) for (const c of await all(`cities?sport=${sport}`)) {
+      const want = {};
+      for (const o of file(`regions/${c.id}/occurrences.json`).occurrences) { const d = occurrenceDate(o); if (o.sport === sport && !o.canceled && d >= from && d <= to) { want[d] = (want[d] ?? 0) + 1; counted++; } }
+      assert.deepEqual(c.days, want, `${c.id}: ${sport} by day`);
+    }
+    assert.ok(counted > 3, 'there was something to count');
+    assert.ok((await all('cities')).every((c) => !('days' in c) && !('plays' in c)), 'only when a sport is asked for');
+    assert.equal((await get('cities?sport=Not%20a%20sport')).status, 400);
     for (const id of ids) {
       const s = file(`regions/${id}/schedule.json`);
       const places = await all(`places?city=${id}`);

@@ -145,15 +145,37 @@ test('switching cities quickly: a list that comes late is not the open city\'s; 
   assert.deepEqual([data.programs, data.programsError, data.courtsError, arrived], [null, 'data/programs.json: HTTP 404', 'api/courts?days=7: HTTP 404', 2]);
 });
 
-test('another city\'s dated sessions are asked for once, then say they arrived; a failure is quiet', async () => {
-  const { data, asked } = make({ 'data/regions/dallas/occurrences.json': { occurrences: [] } });
-  let arrived = 0;
-  assert.equal(data.occurrences('dallas', () => arrived++), null);
-  assert.equal(data.occurrences('dallas', () => arrived++), null);
-  assert.equal(data.occurrences('waco', () => arrived++), null);
-  await new Promise((r) => setTimeout(r));
-  assert.deepEqual([data.occurrences('dallas', () => {}), data.occurrences('waco', () => {}), arrived], [{ occurrences: [] }, null, 1]);
-  assert.equal(asked.length, 2);
+test('how many are on in each city by day: one /v1 call for all of them; without it, each city\'s file once; a failure is quiet (#330)', async () => {
+  const on = (starts_at, extra) => ({ sport: 'volleyball', starts_at, ...extra });
+  const files = {
+    'data/regions/dallas/occurrences.json': { occurrences: [on('2026-12-20T18:00:00Z'), on('2026-12-21T05:30:00Z'), on('2026-12-21T18:00:00Z'), on('2026-12-20T18:00:00Z', { canceled: true }), on('2026-12-20T18:00:00Z', { sport: 'pickleball' })] },
+  };
+  const D = { id: 'dallas', timezone: 'America/Chicago' }, W = { id: 'waco', timezone: 'America/Chicago' }, day = '2026-12-20';
+  const fileDays = { '2026-12-20': 2, '2026-12-21': 1 }; // 11:30pm in Dallas is still the 20th
+  const run = async (v1) => {
+    const asked = [], calls = [];
+    const data = createSportsData({ base: 'data/', maps: 'maps/', getJson: async (url) => { asked.push(url); if (!files[url]) throw new Error('404'); return files[url]; },
+      v1: v1 && (() => ({ whole: async (path) => { calls.push(path); return { rows: await v1() }; } })) });
+    let arrived = 0;
+    const look = (sport = 'volleyball', today = day) => [D, W].map((c) => data.plays(c, sport, today, () => { arrived++; }));
+    const draw = async (...a) => { for (let i = 0; i < 4; i++) { look(...a); await settled(); } return look(...a); };
+    assert.deepEqual(look(), [null, null]);
+    return { seen: await draw(), draw, asked, calls, arrived: () => arrived };
+  };
+  const up = await run(async () => [{ id: 'dallas', days: { '2026-12-20': 4 } }, { id: 'waco', days: {} }]);
+  assert.deepEqual([up.seen, up.calls, up.asked], [[{ '2026-12-20': 4 }, {}], ['cities?sport=volleyball'], []], 'a city with none is known to have none');
+  await up.draw('pickleball');
+  await up.draw('volleyball', '2026-12-21');
+  assert.deepEqual(up.calls, ['cities?sport=volleyball', 'cities?sport=pickleball', 'cities?sport=volleyball'], 'another sport, or another day, is asked');
+
+  const refuse = async () => { throw new Error('429'); }, old = async () => [{ id: 'dallas' }, { id: 'waco' }]; // a copy from before days
+  for (const v1 of [null, refuse, old]) {
+    const r = await run(v1);
+    assert.deepEqual(r.seen, [fileDays, null]);
+    assert.deepEqual([r.asked.length, r.calls.length], [2, v1 ? 1 : 0]);
+    assert.deepEqual((await r.draw('pickleball'))[0], { '2026-12-20': 1 });
+    assert.equal(r.asked.length, 2, 'the same files');
+  }
 });
 
 test('getJson: the answer, or the address and its status', async (t) => {

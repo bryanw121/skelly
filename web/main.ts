@@ -117,7 +117,7 @@ const eventsPanel = createEventsPanel({ events: regionEvents, data: eventsData, 
 const mapTab = createMapTab({
   st: state, link, save, syncUrl, dataBase: DATA, schedule: () => data.schedule, region: () => data.region, regions: data.regions, maps: () => data.maps, regionEvents: () => (eventsData.waiting() ? null : regionEvents()),
   week, now: clock.now, tz, here: () => here, sessions, facilities: booking.facilities, publicCourts: booking.publicCourts, price: booking.price, milesTo, placeMiles, card: eventsPanel.card,
-  events: () => ({ shown: home?.shown() ?? [], label: home?.label() ?? '' }), need: eventsData.need, eventsError: () => eventsData.error, upcoming: (id) => eventsData.upcoming(id, today()), occurrences: data.occurrences,
+  events: () => ({ shown: home?.shown() ?? [], label: home?.label() ?? '' }), need: eventsData.need, eventsError: () => eventsData.error, upcoming: (id) => eventsData.upcoming(id, today()), plays: data.plays,
   locate: () => { if (!loc.on()) loc.toggle(); }, chooseRegion: (id, o) => openCity(id, o), sports: options.sports, onSwitch: picks.onMap, toList: shell.toList,
 }, PAGES);
 

@@ -2,6 +2,7 @@
 // list under it, and what the place sheet says about a picked one. Pure (the clock, the filters and
 // the distance come in): test/map-panels.test.mjs. map-tab.ts draws it.
 import type { CardContext } from './components/EventCard';
+import type { Days, PlayCity } from './city-counts.ts';
 import type { EventPlaceRow, MapPanelProps, SportPlaceRow } from './components/MapPanel';
 import type { DaySessions, OnDay } from './day-sessions.ts';
 import type { SkellyEvent } from './types';
@@ -52,8 +53,8 @@ export type MapPanelsCtx = {
   pick: (id: string) => void;
   /** How many events are coming up in a city. */
   upcoming: (cityId: string) => number;
-  /** A city's dated sessions, or null until they're here. */
-  occurrences: (cityId: string) => { occurrences: { sport: string; canceled?: boolean; starts_at: string }[] } | null;
+  /** How many sessions of a sport are on in a city, by day, or null until they're here. */
+  plays: (city: PlayCity, sport: string, today: string) => Days | null;
 };
 
 const words = (xs: (string | null | false | undefined)[]) => xs.filter(Boolean).join(' · ');
@@ -91,10 +92,10 @@ export function createMapPanels(ctx: MapPanelsCtx) {
   function cityCount(r: City) {
     if (st.section === 'events') { const n = ctx.upcoming(r.id); return { n, label: plural(n, 'event') }; }
     if (st.view !== 'openplay') return null;
-    const occ = ctx.occurrences(r.id);
-    if (!occ) return null;
-    const list = days(), day = new Intl.DateTimeFormat('en-CA', { timeZone: r.timezone ?? ctx.tz() }), name = (iso: string) => (isToday(iso) ? 'today' : weekday(iso));
-    const n = occ.occurrences.filter((o) => o.sport === st.sport && !o.canceled && list.includes(day.format(new Date(o.starts_at)))).length;
+    const on = ctx.plays({ ...r, timezone: r.timezone ?? ctx.tz() }, st.sport, ctx.week()[0]);
+    if (!on) return null;
+    const list = days(), name = (iso: string) => (isToday(iso) ? 'today' : weekday(iso));
+    const n = list.reduce((sum, d) => sum + (on[d] ?? 0), 0);
     return { n, label: `${plural(n, 'open play')} ${name(list[0])}${list.length > 1 ? `–${name(list[list.length - 1])}` : ''}` };
   }
 

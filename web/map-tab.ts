@@ -14,15 +14,15 @@ import type { createMap, MapContext, MapPlace } from './map/view';
 import { createMapPanels, type MapPanelsCtx, type PinnedPlace } from './map-panels.ts';
 import { PROGRAM_VIEWS, type Link, type ViewState } from './view-state.ts';
 
-export type MapTabCtx = Omit<MapPanelsCtx, 'st' | 'pick' | 'occurrences' | 'region' | 'here'> & Pick<MapContext, 'maps' | 'regions' | 'locate' | 'save' | 'syncUrl' | 'chooseRegion'> & {
+export type MapTabCtx = Omit<MapPanelsCtx, 'st' | 'pick' | 'plays' | 'region' | 'here'> & Pick<MapContext, 'maps' | 'regions' | 'locate' | 'save' | 'syncUrl' | 'chooseRegion'> & {
   st: ViewState;
   link: Link;
   here: MapContext['here'];
   region: MapContext['region'];
   /** The city's events, or null when it has no feed yet. */
   regionEvents: () => SkellyEvent[] | null;
-  /** A city's dated sessions: asked for once, then `arrived`. */
-  occurrences: (cityId: string, arrived: () => void) => ReturnType<MapPanelsCtx['occurrences']>;
+  /** A city's sessions by day: asked for once, then `arrived`. */
+  plays: (...a: [...Parameters<MapPanelsCtx['plays']>, arrived: () => void]) => ReturnType<MapPanelsCtx['plays']>;
   /** The city's sports, for the switch over the map, and what a tap on it does. */
   sports: () => MapSwitchProps['sports'];
   onSwitch: MapSwitchProps['pick'];
@@ -41,7 +41,7 @@ export function createMapTab(ctx: MapTabCtx, pagesBase: string) {
   const st = ctx.st;
   let drawn: PinnedPlace[] = [], failed = false;
   let map: MapView | null = null, coming: Promise<MapView | null> | null = null;
-  const panels = createMapPanels({ ...ctx, pick: (id) => pickPlace(id, { fromList: true }), occurrences: (id) => ctx.occurrences(id, () => map?.cities()) }); // a row opens its place with the map in sight
+  const panels = createMapPanels({ ...ctx, pick: (id) => pickPlace(id, { fromList: true }), plays: (...a) => ctx.plays(...a, () => map?.cities()) }); // a row opens its place with the map in sight
   const parts: MapContext = {
     ...ctx, big: wasBig, pick: () => st.place, setPick: (id) => { st.place = id; }, redraw: () => { void render(); }, drawPick: () => drawPanels(),
     viewKey: () => (st.section === 'events' ? `${ctx.region()?.id}|events|all` : `${ctx.region()?.id}|${st.sport}|${st.view}|${st.di}-${st.to}|${st.tab}`),
