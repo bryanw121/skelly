@@ -30,7 +30,7 @@ import { queryOccurrences } from '../lib/db.js';
 import { queryPrograms, stateOf } from '../lib/programs-db.js';
 import { queryCities, queryParts, courtRows, placeRows, sourceRows, PLACE_KINDS, SOURCE_PARTS } from '../lib/city-parts-db.js';
 import { loadRegions } from '../lib/regions.js';
-import { filterOccurrences } from '../lib/occurrences.js';
+import { occurrenceDate } from '../lib/occurrences.js';
 import { afterAnswer, createReserve, vercelStore } from '../lib/reserve.js';
 import { today, addDays } from '../lib/time.js';
 import { eventsView, viewParams, dayCounts } from '../lib/v1-views.js';
@@ -298,7 +298,7 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     // The copy holds every day: the rows the queries' own windows would give.
     const inWindow = {
       events: (rows) => rows.filter((e) => e.startDate <= w.to && (e.endDate ?? e.startDate) >= w.from),
-      sessions: (rows) => filterOccurrences(rows, { sport, from: w.from, to: w.to }),
+      sessions: (rows) => rows.filter((o) => { const d = occurrenceDate(o); return d >= w.from && d <= w.to && (!sport || o.sport === sport); }),
     };
     const rowsOn = (what) => read(what, key + (what === 'sessions' ? sport ?? '' : ''), () => READS[what](conn, city, w, what === 'sessions' ? sport : null), inWindow[what]);
 
