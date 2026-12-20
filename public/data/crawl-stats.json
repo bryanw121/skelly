@@ -2,6 +2,30 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-20T08:09:22.585Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-20T08:09:22.474Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-20T08:09:19.107Z",
+   "hosts": {
+    "reclub.co": {
+     "requests": 60,
+     "ok": 60,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 63201
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-20T08:05:58.872Z",
    "hosts": {}
   },
@@ -1314,127 +1338,6 @@
      "failed": 0,
      "skipped": 0,
      "ms": 2550
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-19T14:19:20.524Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-19T14:19:18.439Z",
-   "hosts": {
-    "allevents.in": {
-     "requests": 140,
-     "ok": 139,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 0,
-     "ms": 49751
-    },
-    "www.austintexas.org": {
-     "requests": 13,
-     "ok": 13,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2877
-    },
-    "events.visitplano.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1054
-    },
-    "www.fortworth.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 260
-    },
-    "morimatchabar.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 769
-    },
-    "graph.facebook.com": {
-     "requests": 70,
-     "ok": 70,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 120088
-    }
-   }
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-19T14:10:08.735Z",
-   "hosts": {
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 298
-    },
-    "app.getopencourt.com": {
-     "requests": 273,
-     "ok": 273,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 57491
-    },
-    "volleyballaustin.leagueapps.com": {
-     "requests": 7,
-     "ok": 7,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1447
-    },
-    "reclub.co": {
-     "requests": 61,
-     "ok": 61,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 67807
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1387
-    },
-    "www.meetup.com": {
-     "requests": 10,
-     "ok": 10,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1424
-    },
-    "apps.daysmartrecreation.com": {
-     "requests": 8,
-     "ok": 8,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 3060
     }
    }
   }
