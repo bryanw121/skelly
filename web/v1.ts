@@ -4,7 +4,7 @@
 import { OWN_HOST } from './pages.js';
 
 type Token = { token: string; expiresAt: string };
-type Page = { data: unknown[]; next: string | null; generatedAt: string | null };
+type Page = { data: unknown[]; next: string | null; generatedAt: string | null; errors?: unknown[] };
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 const KEY = 'skelly.v1.token';
 const EARLY_MS = 30_000; // a token about to run out is renewed first
@@ -57,19 +57,20 @@ export function createV1({ base, fetch: f = (u, o) => fetch(u, o), store = null,
     if (!r.ok) throw failed(path, r);
     return r.json();
   }
-  /** A whole list, page by page. */
-  async function list<T>(path: string): Promise<T[]> {
+  /** A whole list, page by page: its rows, and what the first answer says about it (`generatedAt`, `errors`). */
+  async function whole<T>(path: string): Promise<{ head: Page; rows: T[] }> {
     const rows: T[] = [];
-    let next: string | null = null;
+    let next: string | null = null, head: Page | null = null;
     for (let i = 0; i < MAX_PAGES; i++) {
       const p = (await get(next ? `${path}${path.includes('?') ? '&' : '?'}cursor=${next}` : path)) as Page;
+      head ??= p;
       rows.push(...(p.data as T[]));
       next = p.next;
-      if (!next) return rows;
+      if (!next) return { head, rows };
     }
     throw new Error(`/v1/${path.split('?')[0]}: more than ${MAX_PAGES} pages`); // never a list that is quietly short
   }
-  return { get, list };
+  return { get, whole, list: async <T>(path: string) => (await whole<T>(path)).rows };
 }
 
 let shared: ReturnType<typeof createV1> | null | undefined;

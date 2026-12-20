@@ -12,7 +12,8 @@
 //   GET /v1/sessions?city=&sport=&from=&to=   sports sessions (dated occurrences)
 //   GET /v1/days?city=&from=&to=    per day: how many events and sessions (the day chips, calendar dots)
 //   GET /v1/programs?city=&sport=   leagues and tournaments open for sign-up in a city, and its
-//                                   state's statewide ones (no day window: they run for weeks)
+//                                   state's statewide ones (no day window: they run for weeks);
+//                                   `errors`: its sources the last check couldn't read
 //   GET /v1/cities                  the cities: name, time zone, center, towns, sports, counts
 //   GET /v1/places?city=&kind=      venues, free public courts, open hours (all-day open play, which
 //                                   /v1/sessions leaves out) and markets with no listed hours
@@ -130,7 +131,8 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     },
     programs: async (conn, c, w, sport = null) => {
       const r = await queryPrograms(conn, { region: c.id, state: stateOf(c), sport });
-      return { generatedAt: r.generatedAt, rows: r.programs };
+      const { parts } = await queryParts(conn, c.id, ['programSources']);
+      return { generatedAt: r.generatedAt, rows: r.programs, extra: { errors: (parts.programSources ?? []).filter((s) => s.ok === false).map((s) => ({ id: s.id, name: s.name ?? s.id })) } };
     },
     courts: async (conn, c) => {
       const r = await queryParts(conn, c.id, ['courts']);

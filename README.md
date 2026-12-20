@@ -320,14 +320,15 @@ published anywhere, and `/v1` is the only way to read it.
 - **Endpoints:** `GET /v1` (cities), `GET /v1/events?city=austin&from=&to=` (or `&day=`, or `&ids=a,b`: up to 50 events
   by id), `GET /v1/event-index?city=&q=` (every event of the city in a short row: when, where, what kind; no words, no link, and the street only where two listings of one address share a pin),
   `GET /v1/sessions?city=&sport=&from=&to=`,
-  `GET /v1/programs?city=&sport=`, `GET /v1/cities` (names, time zones, counts), `GET /v1/places?city=&kind=` (`venue`,
+  `GET /v1/programs?city=&sport=` (`errors`: the city's sources the last check couldn't read), `GET /v1/cities` (names, time zones, counts), `GET /v1/places?city=&kind=` (`venue`,
   `court`, `hours` for all-day open play, `market`), `GET /v1/sources?city=` (what feeds the city, and whether it works),
   `GET /v1/courts?city=&sport=` (opening hours and booked times),
   each paged (`data`, `next`; pass `&cursor=<next>`), and `GET /v1/token` (a 15-minute visitor token for the site and app,
   only from the site's own origins).
-- **On the site:** `web/v1.ts` is the page's client (keeps the visitor token, renews it, reads lists page by page). Two
+- **On the site:** `web/v1.ts` is the page's client (keeps the visitor token, renews it, reads lists page by page). Three
   things use it, each with the published file as a stand-in while there is one: the map's counts for the other cities
-  (`web/city-counts.ts`), and the Events list and map (`web/events-part.ts`). The tab counts, filters and sorts on
+  (`web/city-counts.ts`), the Events list and map (`web/events-part.ts`), and Sports'
+  court calendars, leagues and tournaments (`web/city-lists.ts`, asked for when Sports opens). The Events tab counts, filters and sorts on
   `/v1/event-index` (`lib/event-index.js`), so the phone's location stays on it, and asks for the events on screen with
   `&ids=`; the last answer stays on the device for a quick or offline return visit. The map names its pins
   as they come into sight. A word search, the markets and a first visit still load the city's file (`web/events-data.ts`). `test/published-reads.test.mjs` lists the published files the site still reads; it only shrinks.

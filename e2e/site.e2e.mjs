@@ -1982,10 +1982,10 @@ test('site: the place sheet in dark mode reads light-on-dark (the old popup was 
 
 test('site: on a phone the place sheet sits at the bottom of the screen and the picked pin stays above it; on a computer it docks left', async () => {
   let late;
-  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map', waitFor: '#map .pin', touch: true, setup: (p) => { late = p.waitForResponse('**/programs.json'); } });
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url: '/?view=events&layout=map', waitFor: '#map .pin', touch: true, setup: (p) => { late = p.waitForResponse('**/schedule.json'); } });
   const zoom0 = await page.evaluate(() => window.__schelaggMap.getZoom());
-  // Behind Events the schedule, courts and sign-ups still load, and each redraws the map with new pins: wait for the
-  // last of them, or a late one looks like the pick rebuilt the pins (failed about 1 run in 30).
+  // Behind Events the schedule still loads, and redraws the map with new pins: wait for it, or a late one
+  // looks like the pick rebuilt the pins (failed about 1 run in 30).
   await late;
   await page.waitForTimeout(200);
   // A pick keeps the pins and rows that are there (no rebuild): the same elements before and after.
@@ -3136,6 +3136,60 @@ test('site: a return visit draws the list from the device while /v1 and the file
   await page.locator('#events .hm-row:not(.hm-wait)').first().waitFor();
   await page.waitForTimeout(500);
   assert.deepEqual(await rowTitles(), before);
+  assert.deepEqual(pageErrors, []);
+});
+
+// #330: on skellyevents.com Sports' court calendars, leagues and tournaments come from /v1, asked for
+// when Sports opens, and say what the published files say.
+test('site: Sports reads court calendars and sign-ups from /v1 once it opens, and says what it says from the files (#330)', async () => {
+  const INDEX = { regions: [AUSTIN_INDEX.regions[0], { id: 'dallas', name: 'Dallas, TX', stateName: 'Texas', timezone: 'America/Chicago', center: [32.78, -96.8], sports: ['volleyball'] }] };
+  const asked = [], net = { up: true };
+  const onV1 = async (p) => {
+    await p.addInitScript(() => localStorage.setItem('skelly.v1', 'on'));
+    await p.route('**/v1/**', (route) => {
+      const u = new URL(route.request().url()), what = u.pathname.replace('/v1/', ''), city = u.searchParams.get('city');
+      const json = (status, v) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(v) });
+      if (what === 'token') return json(200, { token: 'v1.tok', expiresAt: '2026-10-25T22:15:00.000Z' });
+      if (!['courts', 'programs'].includes(what)) return json(503, { error: 'down' }); // Events: its own tests
+      asked.push(what + u.search);
+      if (!net.up) return json(503, { error: 'down' });
+      if (what === 'courts') return json(200, { generatedAt: COURTS.fetchedAt, errors: [], data: COURTS.venues.filter((v) => v.region === city), next: null });
+      return json(200, { generatedAt: PROGRAMS.generatedAt, errors: [{ id: 'y', name: 'y' }], data: PROGRAMS.programs.filter((x) => x.region === city || !x.region), next: null });
+    });
+  };
+  const lists = () => dataCalls.filter((c) => /\/(courts|programs)\.json$/.test(c));
+  const screens = { booking: '#cal .g-meet', leagues: '#programs .prog', tournaments: '#programs .prog', openplay: '#list .heads-up' };
+  const said = { file: {}, v1: {} };
+  for (const from of ['file', 'v1']) for (const [view, ready] of Object.entries(screens)) {
+    asked.length = 0;
+    await open({ programs: PROGRAMS, index: INDEX, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: `/?view=${view}&region=austin`, waitFor: ready, setup: from === 'v1' ? onV1 : null });
+    if (from === 'v1') assert.deepEqual([[...asked].sort(), lists()], [['courts?city=austin', 'programs?city=austin'], []], view);
+    await page.waitForTimeout(200);
+    said[from][view] = await page.locator('main').innerText();
+    assert.deepEqual(pageErrors, []);
+    if (from === 'file' || view !== 'openplay') await context.close();
+  }
+  assert.deepEqual(said.v1, said.file);
+  // Another city is asked for its own; Austin's leagues don't stay.
+  await page.locator('#calendarModes [data-view="leagues"]').click();
+  asked.length = 0;
+  await pickCity('dallas');
+  await page.waitForFunction(() => document.querySelector('#programs')?.innerText.includes('Dallas League'));
+  assert.deepEqual([[...asked].sort(), await progTitles()], [['courts?city=dallas', 'programs?city=dallas'], ['Dallas League']]);
+  await context.close();
+  // /v1 refuses: the files. Events alone asks for neither.
+  net.up = false;
+  await open({ programs: PROGRAMS, index: INDEX, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=leagues&region=austin', waitFor: '#programs .prog', setup: onV1 });
+  await page.waitForTimeout(200);
+  assert.deepEqual([lists().sort(), await page.locator('main').innerText()], [['/data/courts.json', '/data/programs.json'], said.file.leagues]);
+  await context.close();
+  asked.length = 0;
+  await open({ events: EVENTS, programs: PROGRAMS, index: INDEX, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events&region=austin', waitFor: EV_WAIT, setup: onV1 });
+  await page.waitForTimeout(1500);
+  assert.deepEqual([asked, lists(), dataCalls.filter((c) => /schedule/.test(c)).length], [[], [], 1], 'nor does it once the rest has loaded');
+  await goTab('sports');
+  await page.locator('#list .heads-up').waitFor();
+  assert.deepEqual([...asked].sort(), ['courts?city=austin', 'programs?city=austin']);
   assert.deepEqual(pageErrors, []);
 });
 
