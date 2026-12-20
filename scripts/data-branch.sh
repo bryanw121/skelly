@@ -5,6 +5,8 @@
 #
 #   scripts/data-branch.sh pull          overlay the latest data from origin/data onto the working tree
 #   scripts/data-branch.sh push "<msg>"  commit the data files this run changed since its pull to origin/data
+#   scripts/data-branch.sh push "<msg>" <file>...  the same, only these files: for a job that started from the
+#                                        database (scripts/job-files.mjs load), whose other files are the seed copy
 set -euo pipefail
 # Every file the scrape writes under public/data (combined feed, per-sport calendars, index.json and
 # one folder per region) except courts.json, which the deploy builds fresh; plus the run state.
@@ -47,7 +49,8 @@ case "$cmd" in
   push)
     msg=${2:?commit message required}
     git fetch -q origin data 2>/dev/null || true
-    FILES=(); while IFS= read -r f; do FILES+=("$f"); done < <(data_files) # (no mapfile: macOS ships bash 3.2)
+    FILES=("${@:3}")
+    if [ $# -lt 3 ]; then while IFS= read -r f; do FILES+=("$f"); done < <(data_files); fi # (no mapfile: macOS ships bash 3.2)
     # Only what this run changed since its pull goes back. A refresh takes ten minutes; writing back
     # the files it only read put 11-day-old markets over the ones the weekly extract had pushed
     # meanwhile (#448). Without a pull first, every data file is this run's own.
@@ -93,6 +96,6 @@ case "$cmd" in
     echo "Could not push the data branch" >&2; exit 1
     ;;
   *)
-    echo "usage: $0 pull | push <message>" >&2; exit 2
+    echo "usage: $0 pull | push <message> [file...]" >&2; exit 2
     ;;
 esac

@@ -90,3 +90,18 @@ test('every workflow that writes the data branch goes through data-branch.sh, af
     if (push >= 0) assert.ok(y.slice(0, push).search(/data-branch\.sh pull/) >= 0, `${f} pushes without a pull, so it would write every file`);
   }
 });
+
+test('data branch: a job that never pulled pushes only the files it names, not its checkout\'s old copies', { skip }, () => {
+  const { refresh, published, remote } = twoJobs();
+  const at = join(remote, '..', 'from-db');
+  sh(remote, 'git', 'clone', '-q', '--depth=1', '--no-single-branch', '-b', 'main', `file://${remote}`, at);
+  for (const [k, v] of [['user.email', 't@e.st'], ['user.name', 'from-db']]) sh(at, 'git', 'config', k, v);
+  for (const d of ['public/data', 'data']) mkdirSync(join(at, d), { recursive: true });
+  refresh.write(HEALTH, 'new'); refresh.run('push', 'refresh');
+  for (const f of [EVENTS, HEALTH]) writeFileSync(join(at, f), 'seed');
+  writeFileSync(join(at, MARKETS), 'new');
+  sh(at, 'bash', script, 'push', 'extract', MARKETS);
+  assert.deepEqual([MARKETS, EVENTS, HEALTH].map(published), ['new', 'old', 'new']);
+  sh(at, 'bash', script, 'push', 'again', MARKETS);
+  assert.equal(sh(remote, 'git', 'log', '-1', '--format=%s', 'data').trim(), 'extract');
+});
