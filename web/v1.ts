@@ -13,11 +13,11 @@ const MAX_PAGES = 40;
 
 /**
  * Where /v1 answers this page: on the site's own addresses and in the iOS app (a page not served
- * over http(s), whose requests web/native-app.js sends to skellyevents.com). Null on GitHub Pages
- * and local copies, which have no functions; tests turn it on with `pref`.
+ * over http(s), which asks skellyevents.com: every page of it, also those without web/native-app.js).
+ * Null on GitHub Pages and local copies, which have no functions; tests turn it on with `pref`.
  */
 export const v1Base = (loc: { protocol: string; hostname: string }, pref: string | null = null) =>
-  (pref === 'on' || OWN_HOST.test(loc.hostname) || !/^(https?|file):$/.test(loc.protocol) ? '/v1/' : null);
+  (!/^(https?|file):$/.test(loc.protocol) ? 'https://skellyevents.com/v1/' : pref === 'on' || OWN_HOST.test(loc.hostname) ? '/v1/' : null);
 
 export function createV1({ base, fetch: f = (u, o) => fetch(u, o), store = null, now = Date.now }: {
   base: string; fetch?: (url: string, init?: RequestInit) => Promise<Response>; store?: Store | null; now?: () => number;

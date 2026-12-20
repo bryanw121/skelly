@@ -11,7 +11,7 @@ const STILL = {
   'events-data.ts': ['events', 'regions/*/events'],
   'main.ts': ['events-summary'], // only where /v1 isn't there or doesn't answer (web/city-counts.ts)
   'pages.js': ['index'],
-  'sources.js': ['events', 'events-sources', 'index', 'programs', 'regions/*/courts', 'regions/*/schedule'],
+  'sources-data.ts': ['courts', 'index', 'programs', 'regions/*/events', 'regions/*/schedule'], // only where /v1 isn't there, is slow or doesn't answer
   'sports-data.ts': ['index'],
 };
 /** The data files a source names in an address it builds (`${base}regions/${id}/events.json`). */

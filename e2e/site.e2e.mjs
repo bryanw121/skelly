@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { splitEvents } from '../lib/events-split.js';
 import { eventIndex, searchIds } from '../lib/event-index.js';
-import { scheduleParts } from '../lib/city-parts.js';
+import { programParts, scheduleParts } from '../lib/city-parts.js';
 import { placeRows, sourceRows } from '../lib/city-parts-db.js';
 import { occurrenceDate, toOccurrences } from '../lib/occurrences.js';
 import { chromium } from 'playwright';
@@ -1473,10 +1473,46 @@ test('sources page: opens from "N sources" on the schedule, lists each source wi
   assert.match(await rc.locator('.status').textContent(), /Not working since Oct 20 · No Reclub meets found/);
   assert.equal(await rc.locator('.links a').count(), 2);
   assert.equal(await page.locator('.src[data-source="lonestar-ssc"] .count').textContent(), '1 league open for sign-up');
+  // On a narrow phone a long count wraps; it never splits a name inside a word (it read "ACE / S").
+  await page.setViewportSize({ width: 320, height: 700 });
+  const words = await page.locator('.src[data-source="lonestar-ssc"]').evaluate((el) => {
+    const name = el.querySelector('a'), was = [name.textContent, el.querySelector('.count').textContent];
+    name.textContent = 'ORGANIZER';
+    el.querySelector('.count').textContent = '12 leagues · 6 tournaments open for sign-up';
+    const word = document.createRange(); word.selectNodeContents(name); // the word, not the ↗ after it
+    const r = { lines: new Set([...word.getClientRects()].map((x) => x.top)).size, wide: document.documentElement.scrollWidth };
+    [name.textContent, el.querySelector('.count').textContent] = was;
+    return r;
+  });
+  assert.ok(words.lines === 1 && words.wide <= 320, `one word on one line, nothing past the edge: ${JSON.stringify(words)}`);
+  await page.setViewportSize({ width: 1280, height: 720 });
   // The city picker switches cities; ← Schedule goes back to this city.
   assert.match(await page.locator('#back').getAttribute('href'), /\?region=dallas$/);
   await page.locator('#city').selectOption('austin');
   await page.waitForURL(/region=austin/);
+  assert.deepEqual(pageErrors, []);
+
+  // On skellyevents.com it reads /v1 (#330), and says what it said from the files; the app too, whose
+  // relative addresses would ask the app itself (web/v1.ts).
+  const said = () => page.locator('main').innerText();
+  await page.goto(`${origin}/sources.html?region=dallas`);
+  await page.locator('.src').first().waitFor();
+  const fromFiles = await said();
+  const parts = Object.fromEntries([...scheduleParts([{ ...dallas, venues: [] }], { regions: [] }), ...programParts(programs, { regions: [INDEX.regions[1]] })].map((r) => [r.part, r.data])), asked = [];
+  await page.addInitScript(() => localStorage.setItem('skelly.v1', 'on'));
+  await page.route('**/v1/**', (route) => {
+    const u = new URL(route.request().url()), what = u.pathname.replace('/v1/', '');
+    const json = (v) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(v) });
+    if (what === 'token') return json({ token: 'v1.tok', expiresAt: '2026-10-25T22:15:00.000Z' });
+    asked.push(what + u.search);
+    const rows = { cities: INDEX.regions, sources: sourceRows(parts) }[what] ?? [];
+    return json({ generatedAt: SCHEDULE.generatedAt, errors: [], total: rows.length, data: rows, next: null });
+  });
+  dataCalls.length = 0;
+  await page.reload();
+  await page.locator('.src').first().waitFor();
+  assert.equal(await said(), fromFiles);
+  assert.deepEqual([asked.sort(), dataCalls], [['cities', 'courts?city=dallas', 'places?city=dallas&kind=venue', 'sources?city=dallas'], []]);
   assert.deepEqual(pageErrors, []);
 });
 
