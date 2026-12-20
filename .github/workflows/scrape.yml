@@ -57,9 +57,17 @@ jobs:
       # is on the data branch. Tests run on pushes (test.yml), not on every refresh.
       # moved-before.json: the schedule before this scrape, so a source that answers but reads nothing
       # still has its last good sessions to compare with (lib/moved.js suspects).
+      # Its own files come from the database (lib/job-files.js, #330), after a pull of the data branch: the
+      # home runner's results, the page cache and the pictures have no other home yet. Where the two differ
+      # the branch's copy stays (the database is never newer while both are kept) and the log warns.
       - name: Load the latest data
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           scripts/data-branch.sh pull
+          node scripts/job-files.mjs load scrape --after-pull || {
+            echo "::warning::The jobs' files could not be read from the database; this run uses the data branch's (pulled above: data-branch.sh pull)."
+          }
           cp public/data/schedule.json moved-before.json 2>/dev/null || true
       # Which sources are due (each has a cadence in its region's sources.json), and whether any
       # of them needs Chromium, so a tick of API-only sources skips the browser install.
@@ -167,6 +175,14 @@ jobs:
           git config user.name "volley-atx-bot"
           git config user.email "volley-atx-bot@users.noreply.github.com"
           scripts/data-branch.sh push "Refresh schedules $(date -u +'%F %H:%MZ')"
+      # The files this run changed, straight into the database, after the push (never before: the copy of
+      # the branch below would put the old ones back). A failure is only a warning: that copy has them.
+      - name: Save this run's files in the database
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: node scripts/job-files.mjs put scrape
       # Publish it. Started here, not by pages.yml's workflow_run: most refreshes are started by
       # the scrape clock with the workflow token, and GitHub doesn't chain workflow_run onto
       # those, so the site would only update after the occasional cron-started refresh.

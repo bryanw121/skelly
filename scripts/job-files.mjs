@@ -3,6 +3,8 @@
 //
 //   node scripts/job-files.mjs save   copy the data branch (origin/data, as last fetched) into the database
 //   node scripts/job-files.mjs load <job>   write the files that job reads (READS) over this checkout's
+//   node scripts/job-files.mjs load <job> --after-pull   the same over a checkout that already holds the data
+//                                    branch: a file that differs from the branch's keeps the branch's (a warning)
 //   node scripts/job-files.mjs put <job>    save the files that job writes (WRITES), those it changed since its load
 //
 // save: a failure goes in scrape-failures/job-files.md (the workflow's issue) and still exits 0, since
@@ -14,10 +16,11 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { join, resolve } from 'node:path';
 import { loadEnv, repoPath } from '../lib/paths.js';
 import { connect } from '../lib/db.js';
-import { READS, WRITES, branchFiles, filesAt, gitBlob, gitSha, loadFiles, putFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
+import { READS, WRITES, besideBranch, branchFiles, filesAt, gitBlob, gitSha, loadFiles, putFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
 
 loadEnv();
-const [cmd, job] = process.argv.slice(2);
+const [cmd, job, ...flags] = process.argv.slice(2);
+const afterPull = flags.includes('--after-pull');
 const url = process.env.DATABASE_URL;
 // What the last load gave ({ path: sha }), so put can tell the files this run changed from those it only read.
 const baseFile = () => join(resolve(repoPath(''), execFileSync('git', ['rev-parse', '--git-dir'], { cwd: repoPath(''), encoding: 'utf8' }).trim()), 'skelly-job-base.json');
@@ -29,16 +32,24 @@ if (cmd === 'save') {
   if (out.skipped) console.log("::notice::DATABASE_URL is not set; the jobs' files stay on the data branch only.");
   else if (out.error) console.log(`::warning::The jobs' files were not kept in the database: ${out.error}`);
   else console.log(`${out.result.files} job files, ${out.result.written.length} new or changed: ${out.result.written.join(', ') || 'none'}`);
-} else if (cmd === 'load' && Object.hasOwn(READS, job ?? '')) {
+} else if (cmd === 'load' && Object.hasOwn(READS, job ?? '') && flags.every((f) => f === '--after-pull')) {
   rmSync(baseFile(), { force: true });
   const out = await withJobDb({ url, open: connect, work: (db) => loadFiles(db, READS[job]) });
   if (!out.ok) {
     console.error(`The jobs' files were not loaded: ${out.error ?? 'DATABASE_URL is not set'}`);
     process.exitCode = 1;
   } else {
-    writeFiles(repoPath(''), out.result.files);
+    let { files } = out.result, differ = [];
+    if (afterPull) {
+      let branch = null;
+      try { branch = Object.fromEntries(branchFiles().files.map((f) => [f.path, f.sha])); } catch { console.log("::notice::No data branch to compare with; the database's copy is used."); }
+      if (branch) ({ same: files, differ } = besideBranch(files, branch));
+    }
+    writeFiles(repoPath(''), files);
+    // The database's own shas, also for a file the branch's copy replaced: put then saves that one, so the database catches up.
     writeFileSync(baseFile(), JSON.stringify(Object.fromEntries(out.result.files.map((f) => [f.path, gitSha(f.body)]))));
-    console.log(`Loaded ${out.result.files.length} job files from the database, as of ${out.result.at}.`);
+    if (differ.length) console.log(`::warning::${differ.length} job files in the database differ from the data branch's, which this run used: ${differ.join(', ')}`);
+    console.log(`Loaded ${out.result.files.length} job files from the database, as of ${out.result.at}${afterPull ? `; ${files.length} as the data branch has them` : ''}.`);
   }
 } else if (cmd === 'put' && Object.hasOwn(WRITES, job ?? '')) {
   if (!existsSync(baseFile())) console.log("::warning::This run's files didn't come from the database, so they aren't saved there; the next refresh copies them from the data branch.");
@@ -52,6 +63,6 @@ if (cmd === 'save') {
     }
   }
 } else {
-  console.error(`usage: job-files.mjs save | load <${Object.keys(READS).join(' | ')}> | put <${Object.keys(WRITES).join(' | ')}>`);
+  console.error(`usage: job-files.mjs save | load <${Object.keys(READS).join(' | ')}> [--after-pull] | put <${Object.keys(WRITES).join(' | ')}>`);
   process.exitCode = 2;
 }
