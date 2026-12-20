@@ -15,10 +15,6 @@
       "maxDuration": 10,
       "includeFiles": "{config/regions/**,public/data/schedule.json}"
     },
-    "api/sessions.js": {
-      "maxDuration": 10,
-      "includeFiles": "public/data/occurrences.json"
-    },
     "api/courts.js": {
       "maxDuration": 10,
       "includeFiles": "config/regions/**"
