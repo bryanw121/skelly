@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T00:48:42.569Z",
+  "generatedAt": "2026-12-20T02:19:32.444Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -95,8 +95,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-20T00:43:20.827Z",
-      "count": 31
+      "checkedAt": "2026-12-20T02:14:03.930Z",
+      "count": 30
     },
     {
       "id": "houston-city-active",
@@ -256,35 +256,6 @@
       "venueId": "src-tellepsen-family-downtown-ymca",
       "lat": 29.7521,
       "lng": -95.3703,
-      "status": "scheduled"
-    },
-    {
-      "id": "reclub-BVGE8S",
-      "date": "2026-12-19",
-      "start": "16:00",
-      "end": "19:00",
-      "title": "Saturday Intermediate Level + Up INDOOR Volleyball (2 Courts) ($10) @ The Zone(4 pm - 7 pm)",
-      "venue": "The Zone",
-      "city": "Houston",
-      "surface": "indoor",
-      "type": "Open play",
-      "level": "All levels",
-      "price": "$10",
-      "note": "Hosted by Cultural Diversity Volleyball Social.",
-      "capacity": 40,
-      "signup": {
-        "url": "https://reclub.co/m/BVGE8S",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/BVGE8S",
-      "sourceId": "houston-reclub",
-      "sport": "volleyball",
-      "region": "houston",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-19",
-      "venueId": "src-the-zone",
-      "lat": 29.66943,
-      "lng": -95.43757,
       "status": "scheduled"
     },
     {
@@ -1301,21 +1272,21 @@
       "region": "houston"
     },
     {
-      "id": "src-the-zone",
-      "name": "The Zone",
-      "city": "Houston",
-      "address": "10371 Stella Link Road 2nd Floor, Houston, TX 77025",
-      "lat": 29.66943,
-      "lng": -95.43757,
-      "region": "houston"
-    },
-    {
       "id": "src-katy-sports-center",
       "name": "Katy Sports Center",
       "city": "Houston",
       "address": "535 Applewhite Drive, Katy, TX 77450, USA",
       "lat": 29.77552,
       "lng": -95.754074,
+      "region": "houston"
+    },
+    {
+      "id": "src-the-zone",
+      "name": "The Zone",
+      "city": "Houston",
+      "address": "10371 Stella Link Road 2nd Floor, Houston, TX 77025",
+      "lat": 29.66943,
+      "lng": -95.43757,
       "region": "houston"
     },
     {

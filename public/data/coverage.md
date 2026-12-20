@@ -33,11 +33,11 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 | Katy Sports Complex | Houston | volleyball | 2 | houston-reclub | yes |
 | T4 Court Rentals | Houston | volleyball | 2 | houston-reclub | yes |
 | Tellepsen Family Downtown YMCA | Houston | volleyball | 2 | houston-reclub | yes |
-| The Zone | Houston | volleyball | 2 | houston-reclub | yes |
 | UHD Wellness and Success Center | Houston | volleyball | 2 | houston-reclub | yes |
 | Blastros | Houston | volleyball | 1 | houston-reclub | yes |
 | Katy Sports Center | Houston | volleyball | 1 | houston-reclub | yes |
 | Skyline Volleyball Academy | Houston | volleyball | 1 | houston-reclub | yes |
+| The Zone | Houston | volleyball | 1 | houston-reclub | yes |
 | Third Coast Volleyball Club | Houston | volleyball | 1 | houston-reclub | yes |
 
 ## Seattle, WA
