@@ -2,6 +2,127 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-20T23:45:02.567Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-20T23:45:00.483Z",
+   "hosts": {
+    "allevents.in": {
+     "requests": 160,
+     "ok": 159,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 29,
+     "ms": 38604
+    },
+    "www.austintexas.org": {
+     "requests": 13,
+     "ok": 13,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3236
+    },
+    "events.visitplano.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 308
+    },
+    "www.fortworth.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 411
+    },
+    "morimatchabar.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 668
+    },
+    "graph.facebook.com": {
+     "requests": 84,
+     "ok": 83,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 124978
+    }
+   }
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-20T23:34:02.793Z",
+   "hosts": {
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 152
+    },
+    "app.getopencourt.com": {
+     "requests": 267,
+     "ok": 267,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 44918
+    },
+    "volleyballaustin.leagueapps.com": {
+     "requests": 7,
+     "ok": 7,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1451
+    },
+    "reclub.co": {
+     "requests": 61,
+     "ok": 61,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 63596
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1236
+    },
+    "www.meetup.com": {
+     "requests": 9,
+     "ok": 9,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2525
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 7,
+     "ok": 7,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3316
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-20T22:19:42.404Z",
    "hosts": {}
   },
@@ -1335,30 +1456,6 @@
   {
    "job": "events",
    "at": "2026-12-20T08:09:22.474Z",
-   "hosts": {}
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-20T08:09:19.107Z",
-   "hosts": {
-    "reclub.co": {
-     "requests": 60,
-     "ok": 60,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 63201
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-20T08:05:58.872Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-20T08:05:58.732Z",
    "hosts": {}
   }
  ]
