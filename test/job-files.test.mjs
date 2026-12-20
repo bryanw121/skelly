@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import { migrate, wrapPglite } from '../lib/db.js';
 import { repoPath } from '../lib/paths.js';
-import { NOT_KEPT, READS, WRITES, besideBranch, branchFiles, filesAt, gitBlob, gitSha, isKept, loadFiles, putFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
+import { MAY_BE_NONE, NOT_KEPT, READS, WRITES, besideBranch, soleWriter, branchFiles, filesAt, gitBlob, gitSha, isKept, loadFiles, putFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
 
 const quiet = { log: () => {} };
 async function freshDb() { const db = wrapPglite(new PGlite()); await migrate(db, quiet); return db; }
@@ -215,6 +215,12 @@ test('a job that saves its own files pushes only those, then saves them in the d
     if (/job-files\.mjs load /.test(y) && pushes.length) assert.equal(puts.length, 1, `${f} loads from the database and pushes to the branch, so it has to save there too`);
     for (const p of puts) {
       const job = p[1]; jobs.push(job);
+      if (soleWriter(job)) {
+        // The home runner commits its files to the branch its own way, then saves them; it never loads.
+        const commit = y.search(/scripts\/push-offsite\.mjs|data-branch\.sh push/);
+        assert.ok(!/job-files\.mjs load /.test(y) && commit > 0 && p.index > commit, `${f}: commit to the branch, then put`);
+        continue;
+      }
       assert.equal(pushes.length, 1, f);
       // A checkout that pulled the whole branch before its load pushes what changed since that pull, as before.
       if (new RegExp(`job-files\\.mjs load ${job} --after-pull`).test(y)) assert.equal(pushes[0][1].trim(), '', f);
@@ -238,12 +244,50 @@ const BRANCH = [
   ...['austin', 'a-new-city'].map((c) => `public/data/widget/${c}.json`),
   'vercel.json',
 ];
-test('job files: the refresh starts from and saves every kept file but the home runner\'s', () => {
+test('job files: the refresh starts from every kept file and saves all but the home runner\'s, which only it saves', () => {
   const root = mkdtempSync(join(tmpdir(), 'skelly-refresh-'));
   writeFiles(root, asFiles(Object.fromEntries(BRANCH.map((p) => [p, p]))));
-  const want = BRANCH.filter((p) => isKept(p) && !p.startsWith('data/offsite/'));
+  const kept = BRANCH.filter(isKept), home = kept.filter((p) => p.startsWith('data/offsite/'));
+  const want = kept.filter((p) => !home.includes(p));
   assert.ok(want.includes('public/data/regions/a-new-city/schedule.json') && !want.some((p) => /courts\.json$/.test(p)));
-  for (const list of [READS.scrape, WRITES.scrape]) assert.deepEqual(filesAt(root, list).map((f) => f.path), want.sort());
+  assert.deepEqual(filesAt(root, READS.scrape).map((f) => f.path), kept.sort());
+  assert.deepEqual(filesAt(root, WRITES.scrape).map((f) => f.path), want.sort());
+  assert.deepEqual(filesAt(root, WRITES['scrape-home']).map((f) => f.path), home.sort());
+});
+
+// The home runner never loads, so nothing tells it what another job saved: a job that writes alone has
+// to be alone. Two writers of one file would each overwrite the other's without a clash being seen.
+test('job files: a job that saves without loading is the only one that writes its files', () => {
+  const root = mkdtempSync(join(tmpdir(), 'skelly-sole-'));
+  writeFiles(root, asFiles(Object.fromEntries(BRANCH.map((p) => [p, p]))));
+  const sole = Object.keys(WRITES).filter(soleWriter);
+  assert.deepEqual(sole, ['scrape-home']);
+  for (const job of sole) {
+    const mine = filesAt(root, WRITES[job]).map((f) => f.path);
+    assert.ok(mine.length, job);
+    for (const [other, list] of Object.entries(WRITES).filter(([o]) => o !== job)) {
+      assert.deepEqual(filesAt(root, list).map((f) => f.path).filter((p) => mine.includes(p)), [], `${other} also writes ${job}'s files`);
+    }
+  }
+});
+
+test('job files: the home runner saves its results without a load, and the refresh then starts from them', async () => {
+  const b = branch(), db = await freshDb();
+  // The refresh's copy of the branch, before the home runner has anything to say.
+  const WIDGET = 'public/data/widget/austin.json';
+  await saveFiles(db, { ...b.commit({ [HEALTH]: 'h', [VENUES]: 'v', [CAL]: 'c', [WIDGET]: 'w' }, '2026-12-20T10:00:00Z'), read: b.read });
+  const none = await loadFiles(db, READS.scrape);
+  assert.deepEqual(none.files.map((f) => f.path), [HEALTH, VENUES, CAL, WIDGET].sort(), 'no result yet is no failure');
+  assert.deepEqual(MAY_BE_NONE, ['data/offsite/*']);
+  // The home runner commits to the branch, then puts.
+  b.commit({ [HOME]: 'first' }, '2026-12-20T10:23:00Z');
+  assert.deepEqual(await putFiles(db, { files: asFiles({ [HOME]: 'first' }), base: null, at: '2026-12-20T10:23:30Z' }), { written: [HOME], clashes: [] });
+  assert.deepEqual(await putFiles(db, { files: asFiles({ [HOME]: 'first' }), base: null, at: '2026-12-20T11:23:30Z' }), { written: [], clashes: [] }, 'the same result twice is sent once');
+  // A refresh that started earlier copies an older branch afterwards: the result stays.
+  await saveFiles(db, { ...b.commit({ [HEALTH]: 'h2' }, '2026-12-20T10:20:00Z'), read: b.read });
+  assert.deepEqual(bodies(await loadFiles(db, READS.scrape)), { [HEALTH]: 'h2', [HOME]: 'first', [VENUES]: 'v', [CAL]: 'c', [WIDGET]: 'w' });
+  await assert.rejects(putFiles(db, { files: asFiles({ 'public/data/page-cache.json': '{}' }), base: null, at: '2026-12-20T12:00:00Z' }), /is not a job file/);
+  await db.end();
 });
 
 test('job files: after a pull, a file the database has another copy of keeps the branch\'s', () => {

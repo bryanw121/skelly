@@ -5,7 +5,8 @@
 //   node scripts/job-files.mjs load <job>   write the files that job reads (READS) over this checkout's
 //   node scripts/job-files.mjs load <job> --after-pull   the same over a checkout that already holds the data
 //                                    branch: a file that differs from the branch's keeps the branch's (a warning)
-//   node scripts/job-files.mjs put <job>    save the files that job writes (WRITES), those it changed since its load
+//   node scripts/job-files.mjs put <job>    save the files that job writes (WRITES), those it changed since its load;
+//                                    a job that never loads (the home runner) is their only writer and saves them as they are
 //
 // save: a failure goes in scrape-failures/job-files.md (the workflow's issue) and still exits 0, since
 // the data branch is what the jobs read for now. load: anything but all of them exits 1, with no file
@@ -16,7 +17,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { join, resolve } from 'node:path';
 import { loadEnv, repoPath } from '../lib/paths.js';
 import { connect } from '../lib/db.js';
-import { READS, WRITES, besideBranch, branchFiles, filesAt, gitBlob, gitSha, loadFiles, putFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
+import { READS, WRITES, soleWriter, besideBranch, branchFiles, filesAt, gitBlob, gitSha, loadFiles, putFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
 
 loadEnv();
 const [cmd, job, ...flags] = process.argv.slice(2);
@@ -52,9 +53,10 @@ if (cmd === 'save') {
     console.log(`Loaded ${out.result.files.length} job files from the database, as of ${out.result.at}${afterPull ? `; ${files.length} as the data branch has them` : ''}.`);
   }
 } else if (cmd === 'put' && Object.hasOwn(WRITES, job ?? '')) {
-  if (!existsSync(baseFile())) console.log("::warning::This run's files didn't come from the database, so they aren't saved there; the next refresh copies them from the data branch.");
+  const sole = soleWriter(job);
+  if (!sole && !existsSync(baseFile())) console.log("::warning::This run's files didn't come from the database, so they aren't saved there; the next refresh copies them from the data branch.");
   else {
-    const base = JSON.parse(readFileSync(baseFile(), 'utf8'));
+    const base = sole ? null : JSON.parse(readFileSync(baseFile(), 'utf8'));
     const out = await withJobDb({ url, open: connect, work: (db) => putFiles(db, { files: filesAt(repoPath(''), WRITES[job]), base, at: new Date().toISOString() }) });
     if (!out.ok) console.log(`::warning::This run's files were not saved in the database: ${out.error ?? 'DATABASE_URL is not set'}`);
     else {

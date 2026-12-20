@@ -149,7 +149,8 @@ ran `npm test` and the site e2e.
 Some sites refuse every cloud provider's servers. ACES sits behind Cloudflare, which returns
 403 to GitHub's runners and to Vercel alike (#53). A source with `"runsAt": "home"` in its
 region's `sources.json` is scraped by `scrape-home.yml` on a self-hosted runner on a home
-computer instead. That job writes `data/offsite/<id>.json` to the data branch; the regular
+computer instead. That job writes `data/offsite/<id>.json` to the data branch, then saves it in
+the database (`job-files.mjs put scrape-home`, with the `DATABASE_URL` secret); the regular
 refresh reads it (`lib/offsite.js`) rather than fetching, so validation, keep-last-good and
 failure issues work as usual. If the computer is off for over 3h (or 3 cadences), the source
 shows "Couldn't recheck" with its last sessions.
