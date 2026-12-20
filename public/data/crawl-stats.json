@@ -2,6 +2,120 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-20T09:12:39.634Z",
+   "hosts": {
+    "geocoding.geo.census.gov": {
+     "requests": 1,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 276
+    }
+   }
+  },
+  {
+   "job": "events",
+   "at": "2026-12-20T09:12:37.283Z",
+   "hosts": {
+    "allevents.in": {
+     "requests": 98,
+     "ok": 97,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 56161
+    },
+    "www.austintexas.org": {
+     "requests": 13,
+     "ok": 13,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 15311
+    },
+    "events.visitplano.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 361
+    },
+    "www.fortworth.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 132
+    },
+    "morimatchabar.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 882
+    },
+    "graph.facebook.com": {
+     "requests": 121,
+     "ok": 111,
+     "strikes": 0,
+     "failed": 10,
+     "skipped": 0,
+     "ms": 103257
+    }
+   }
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-20T09:03:58.256Z",
+   "hosts": {
+    "app.getopencourt.com": {
+     "requests": 258,
+     "ok": 258,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 34163
+    },
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 327
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 7,
+     "ok": 7,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2321
+    },
+    "reclub.co": {
+     "requests": 60,
+     "ok": 60,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 73545
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1456
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-20T08:09:22.585Z",
    "hosts": {}
   },
@@ -1290,54 +1404,6 @@
      "failed": 0,
      "skipped": 0,
      "ms": 3267
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-19T14:51:37.997Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-19T14:51:37.800Z",
-   "hosts": {}
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-19T14:51:32.893Z",
-   "hosts": {
-    "app.getopencourt.com": {
-     "requests": 273,
-     "ok": 273,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 27664
-    },
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 230
-    },
-    "apps.daysmartrecreation.com": {
-     "requests": 8,
-     "ok": 8,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2804
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2550
     }
    }
   }
