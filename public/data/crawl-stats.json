@@ -2,6 +2,111 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-20T21:10:57.986Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-20T21:10:56.646Z",
+   "hosts": {
+    "allevents.in": {
+     "requests": 160,
+     "ok": 159,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 3,
+     "ms": 45094
+    },
+    "www.austintexas.org": {
+     "requests": 13,
+     "ok": 13,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 6908
+    },
+    "events.visitplano.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 186
+    },
+    "www.fortworth.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 359
+    },
+    "morimatchabar.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 443
+    },
+    "graph.facebook.com": {
+     "requests": 107,
+     "ok": 107,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 123169
+    }
+   }
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-20T21:00:19.953Z",
+   "hosts": {
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 204
+    },
+    "app.getopencourt.com": {
+     "requests": 266,
+     "ok": 266,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 44347
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 7,
+     "ok": 7,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3499
+    },
+    "reclub.co": {
+     "requests": 61,
+     "ok": 61,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 62607
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1837
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-20T19:54:34.381Z",
    "hosts": {}
   },
@@ -1205,111 +1310,6 @@
      "failed": 6,
      "skipped": 0,
      "ms": 31811
-    }
-   }
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-20T07:17:21.230Z",
-   "hosts": {
-    "apps.daysmartrecreation.com": {
-     "requests": 7,
-     "ok": 7,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2855
-    },
-    "app.getopencourt.com": {
-     "requests": 258,
-     "ok": 258,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 32946
-    },
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1032
-    },
-    "reclub.co": {
-     "requests": 60,
-     "ok": 60,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 65801
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2915
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-20T06:17:30.565Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-20T06:17:28.758Z",
-   "hosts": {
-    "allevents.in": {
-     "requests": 160,
-     "ok": 159,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 34,
-     "ms": 58168
-    },
-    "www.austintexas.org": {
-     "requests": 13,
-     "ok": 13,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 6260
-    },
-    "events.visitplano.com": {
-     "requests": 4,
-     "ok": 4,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1481
-    },
-    "www.fortworth.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 538
-    },
-    "morimatchabar.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 743
-    },
-    "graph.facebook.com": {
-     "requests": 85,
-     "ok": 85,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 120200
     }
    }
   }
