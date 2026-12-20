@@ -7,12 +7,17 @@
 // demand: SITE_URL=https://bryanw121.github.io/skelly/ npm run test:live-map
 // The site e2e (site.e2e.mjs) covers behavior with mocked data; this covers what only the real
 // deployment can break: map builds, missing regions, file paths, and today's data.
-import { test, before, after } from 'node:test';
+//
+// Each region gets its own browser. One that fails is looked at once more in a fresh one, and the
+// first look's reason goes in the log and on the run's page, so a stuck test browser isn't an alert (#480).
+import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
+import { appendFileSync } from 'node:fs';
 import { chromium } from 'playwright';
+import { pageState, twice, untilUp, within } from './live-map-look.mjs';
 
 const SITE = (process.env.SITE_URL || 'https://bryanw121.github.io/skelly/').replace(/\/?$/, '/');
-let browser, index, maps;
+let index, maps;
 
 const getJson = async (path) => {
   const res = await fetch(new URL(path, SITE), { headers: { 'cache-control': 'no-cache' } });
@@ -23,9 +28,7 @@ const getJson = async (path) => {
 before(async () => {
   index = await getJson('data/index.json');
   maps = await getJson('maps/maps.json');
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] });
 });
-after(async () => { await browser?.close(); });
 
 test('live: every region on the site has a map', () => {
   const mapped = new Set((maps.maps ?? []).map((m) => m.region));
@@ -33,42 +36,58 @@ test('live: every region on the site has a map', () => {
   assert.deepEqual(missing, [], `regions without a map (the Map button is hidden for them): ${missing.join(', ')}`);
 });
 
+/** One region's map in its own browser: its tiles load, it draws, and some day this week has pins. */
+async function look(region) {
+  const schedule = await getJson(`data/regions/${region.id}/schedule.json`);
+  const placed = new Set((schedule.venues ?? []).filter((v) => Number.isFinite(v.lat) && Number.isFinite(v.lng)).map((v) => v.id));
+  const pinnable = (schedule.sessions ?? []).filter((s) => placed.has(s.venueId)).length;
+
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] });
+  try { await within(check(browser, region, schedule, pinnable), 90_000, `${region.id}: the page did not answer within 90 s`); } finally { await browser.close(); }
+}
+async function check(browser, region, schedule, pinnable) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: region.timezone });
+  const page = await context.newPage();
+  const errors = [], tileStatus = [], failed = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('crash', () => errors.push('the page crashed'));
+  page.on('requestfailed', (r) => failed.push(`${r.url()} (${r.failure()?.errorText})`));
+  page.on('response', (r) => {
+    if (/\.pmtiles(\?|$)/.test(r.url())) tileStatus.push(r.status());
+    if (r.status() >= 400) failed.push(`${r.url()} (${r.status()})`);
+  });
+  await page.goto(new URL(`?region=${region.id}&layout=map`, SITE).href, { waitUntil: 'domcontentloaded' });
+  await untilUp(() => page.evaluate(pageState), { name: region.id, failed });
+  await page.waitForTimeout(3000);
+  assert.ok(tileStatus.length > 0, `${region.id}: the map never requested its .pmtiles file`);
+  assert.ok(tileStatus.every((s) => s === 200 || s === 206), `${region.id}: .pmtiles answered ${[...new Set(tileStatus)].join(', ')}`);
+
+  // Each day of the week by its link (?day=YYYY-MM-DD): the day strip this used to tap became the
+  // 📅 Pick a day calendar (Dec 3, 2026), and the link is what both open.
+  let mostPins = await page.locator('#map .pin').count();
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: region.timezone }).format(new Date());
+  for (let di = 1; di < 7; di++) {
+    const day = new Date(Date.parse(`${today}T12:00:00Z`) + di * 864e5).toISOString().slice(0, 10);
+    await page.goto(new URL(`?region=${region.id}&layout=map&day=${day}`, SITE).href, { waitUntil: 'domcontentloaded' });
+    await untilUp(() => page.evaluate(pageState), { name: `${region.id} on ${day}`, failed });
+    await page.waitForTimeout(1500);
+    mostPins = Math.max(mostPins, await page.locator('#map .pin').count());
+  }
+  const sessions = (schedule.sessions ?? []).length;
+  assert.ok(!sessions || pinnable > 0, `${region.id}: ${sessions} sessions, but none at a venue with coordinates, so the map can't pin any (add addresses to its venues.json)`);
+  if (pinnable > 0) assert.ok(mostPins > 0, `${region.id}: ${pinnable} sessions are at venues with coordinates, but no day this week shows a pin`);
+  assert.deepEqual(errors, [], `${region.id}: script errors`);
+  console.log(`${region.id}: tiles ${[...new Set(tileStatus)].join('/')}, up to ${mostPins} pins a day, ${pinnable} pinnable sessions`);
+}
+
+/** In the log, and on the run's page on GitHub. */
+const say = (line) => { console.log(line); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- Live map: ${line}\n`); };
+
 test('live: each region\'s map loads its tiles, draws, and pins this week\'s venues', async () => {
+  const broken = [];
   for (const region of index.regions) {
     if (!(maps.maps ?? []).some((m) => m.region === region.id)) continue; // reported by the test above
-    const schedule = await getJson(`data/regions/${region.id}/schedule.json`);
-    const placed = new Set((schedule.venues ?? []).filter((v) => Number.isFinite(v.lat) && Number.isFinite(v.lng)).map((v) => v.id));
-    const pinnable = (schedule.sessions ?? []).filter((s) => placed.has(s.venueId)).length;
-
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: region.timezone });
-    const page = await context.newPage();
-    const errors = [], tileStatus = [];
-    page.on('pageerror', (e) => errors.push(e.message));
-    page.on('response', (r) => { if (/\.pmtiles(\?|$)/.test(r.url())) tileStatus.push(r.status()); });
-    await page.goto(new URL(`?region=${region.id}&layout=map`, SITE).href, { waitUntil: 'domcontentloaded' });
-    await page.locator('#map .maplibregl-canvas').waitFor({ timeout: 30000 });
-    // The map is drawn once its style and the tiles in view have loaded.
-    await page.waitForFunction(() => document.querySelector('#map .maplibregl-canvas') && !document.querySelector('#mapPanel .note'), null, { timeout: 30000 });
-    await page.waitForTimeout(3000);
-    assert.ok(tileStatus.length > 0, `${region.id}: the map never requested its .pmtiles file`);
-    assert.ok(tileStatus.every((s) => s === 200 || s === 206), `${region.id}: .pmtiles answered ${[...new Set(tileStatus)].join(', ')}`);
-
-    // Each day of the week by its link (?day=YYYY-MM-DD): the day strip this used to tap became the
-    // 📅 Pick a day calendar (Dec 3, 2026), and the link is what both open.
-    let mostPins = await page.locator('#map .pin').count();
-    const today = new Intl.DateTimeFormat('en-CA', { timeZone: region.timezone }).format(new Date());
-    for (let di = 1; di < 7; di++) {
-      const day = new Date(Date.parse(`${today}T12:00:00Z`) + di * 864e5).toISOString().slice(0, 10);
-      await page.goto(new URL(`?region=${region.id}&layout=map&day=${day}`, SITE).href, { waitUntil: 'domcontentloaded' });
-      await page.locator('#map .maplibregl-canvas').waitFor({ timeout: 30000 });
-      await page.waitForTimeout(1500);
-      mostPins = Math.max(mostPins, await page.locator('#map .pin').count());
-    }
-    const sessions = (schedule.sessions ?? []).length;
-    assert.ok(!sessions || pinnable > 0, `${region.id}: ${sessions} sessions, but none at a venue with coordinates, so the map can't pin any (add addresses to its venues.json)`);
-    if (pinnable > 0) assert.ok(mostPins > 0, `${region.id}: ${pinnable} sessions are at venues with coordinates, but no day this week shows a pin`);
-    assert.deepEqual(errors, [], `${region.id}: script errors`);
-    console.log(`${region.id}: tiles ${[...new Set(tileStatus)].join('/')}, up to ${mostPins} pins a day, ${pinnable} pinnable sessions`);
-    await context.close();
+    await twice(() => look(region), say).catch((e) => broken.push(e.message));
   }
+  assert.deepEqual(broken, [], 'maps that failed two looks in a row');
 });
