@@ -6,12 +6,13 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { repoPath } from '../lib/paths.js';
 
 const STILL = {
+  'city-counts.ts': ['regions/*/occurrences'], // only where /v1 isn't there or doesn't answer
   'city-lists.ts': ['courts', 'programs', 'schedule'], // only where /v1 isn't there, is slow or doesn't answer
   'events-data.ts': ['events', 'regions/*/events'],
   'main.ts': ['events-summary'], // only where /v1 isn't there or doesn't answer (web/city-counts.ts)
   'pages.js': ['index'],
   'sources.js': ['events', 'events-sources', 'index', 'programs', 'regions/*/courts', 'regions/*/schedule'],
-  'sports-data.ts': ['index', 'regions/*/occurrences'],
+  'sports-data.ts': ['index'],
 };
 /** The data files a source names in an address it builds (`${base}regions/${id}/events.json`). */
 const reads = (source) => [...new Set([...source.replace(/^\s*(\/\/|\*|\/\*).*$/gm, '').matchAll(/`((?:\$\{[^}`]*\}|[\w./-])*)\.json/g)]

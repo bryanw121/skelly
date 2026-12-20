@@ -2986,6 +2986,36 @@ test('site: Events map: the other cities\' counts come from /v1, or the publishe
   }
 });
 
+// #330: on skellyevents.com the Sports map's bubbles take one call for every city, not each city's file of sessions.
+test('site: Sports map: what is on in the other cities comes from one /v1 call, or their files when it refuses (#330)', async () => {
+  const city = (id, name, center) => ({ id, name, timezone: 'America/Chicago', center, sports: ['volleyball'] });
+  const index = { generatedAt: SCHEDULE.generatedAt, regions: [city('austin', 'Austin, TX', [30.27, -97.74]), city('dallas', 'Dallas, TX', [32.78, -96.8])] };
+  const maps = { source: 'x', overview: { file: 'overview.pmtiles', bbox: [-98.7, 29.5, -96.1, 33.6], maxzoom: 8 }, maps: [...MAPS_AUSTIN.maps, { region: 'dallas', bbox: [-97.4, 32.6, -96.7, 33.05], maxzoom: 14 }] };
+  const occurrences = Object.fromEntries(['austin', 'dallas'].map((id) => [id, { occurrences: [{ id: 'o', sport: 'volleyball', canceled: false, starts_at: `${TODAY}T18:00:00-05:00` }] }]));
+  for (const up of [true, false]) {
+    const asked = [];
+    const setup = async (p) => {
+      await p.addInitScript(() => localStorage.setItem('skelly.v1', 'on')); // as on skellyevents.com
+      await p.route('**/v1/**', (route) => {
+        const u = new URL(route.request().url()), json = (status, v) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(v) });
+        if (u.pathname === '/v1/token') return json(200, { token: 'v1.tok', expiresAt: '2026-10-25T22:15:00.000Z' });
+        if (u.pathname !== '/v1/cities') return json(503, { error: 'down' }); // the open city's own lists: their own tests
+        asked.push(u.search);
+        return up ? json(200, { generatedAt: CLOCK.toISOString(), total: 2, data: [{ id: 'austin', days: { [TODAY]: 2 } }, { id: 'dallas', days: { [TODAY]: 7 } }], next: null }) : json(429, { error: 'busy', retryAfter: 60 });
+      });
+    };
+    await open({ index, regions: { austin: austinSched(), dallas: SCHEDULE }, occurrences, maps, url: '/?view=openplay&region=austin&layout=map', waitFor: '#map .pin.city', setup });
+    const said = page.locator('#map .pin.city[data-city="dallas"] span');
+    await said.waitFor({ state: 'attached' });
+    assert.equal(await said.textContent(), up ? '7 open plays today' : '1 open play today');
+    await page.waitForTimeout(300);
+    assert.deepEqual(asked, ['?sport=volleyball'], 'once');
+    assert.equal(dataCalls.filter((c) => /occurrences/.test(c)).length > 0, !up, 'a city\'s file only when /v1 refuses');
+    assert.deepEqual(pageErrors, []);
+    if (up) await context.close();
+  }
+});
+
 // #330: on skellyevents.com a phone's Events list reads /v1: an index of the city, and the words of the
 // events on screen. It says what it said from the published file, whatever is picked or searched for;
 // and a return visit draws with no connection.

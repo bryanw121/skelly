@@ -10,14 +10,14 @@ const FRI = '2026-11-20', SAT = '2026-11-21', SUN = '2026-11-22';
 const WEEK = Array.from({ length: 7 }, (_, i) => addDays(FRI, i));
 const VENUES = [{ id: 'gym', name: 'Gym', city: 'Austin', address: '1 Main St', lat: 30.1, lng: -97.1, bookingLink: { sport: 'volleyball', url: 'https://club.podplay.app/book/main', price: '$40/hr' } }, { id: 'hall', name: 'Hall', city: 'Waco', lat: 30.2, lng: -97.2 }, { id: 'lost', name: 'Lost' }];
 const s = (id, extra = {}) => ({ id, title: id, sport: 'volleyball', surface: 'indoor', venue: 'Gym', venueId: 'gym', city: 'Austin', date: FRI, start: '18:00', end: '20:00', sourceId: 'gym', signup: { url: `https://gym.test/${id}` }, verifiedAt: FRI, ...extra });
-function setup({ list = [], st = {}, minutes = 12 * 60, events = [], courts = [], miles = {}, occurrences = null, error = null } = {}) {
-  const asked = [];
+function setup({ list = [], st = {}, minutes = 12 * 60, events = [], courts = [], miles = {}, plays = null, error = null } = {}) {
+  const asked = [], counted = [];
   const state = { section: 'sports', view: 'openplay', sport: 'volleyball', tab: 'all', showAll: false, di: 0, to: 0, place: null, ...st };
   const now = () => ({ iso: FRI, minutes }), near = Object.keys(miles).length > 0, schedule = () => ({ sessions: list, venues: VENUES, publicCourts: { note: 'First come.' } }), region = () => ({ name: 'Austin, TX' });
   const sessions = createDaySessions({ st: state, schedule, cityName: () => 'Austin', week: () => WEEK, now, tz: () => 'America/Chicago', win: () => null, query: () => '', milesTo: () => null, calendar: () => {}, save: () => {}, isSaved: () => false });
   const p = createMapPanels({ st: state, schedule, region, week: () => WEEK, now, tz: () => 'America/Chicago', sessions, facilities: () => [], publicCourts: () => courts, price: (b) => b?.price ?? '',
-    milesTo: (id) => miles[id] ?? null, placeMiles: (x) => miles[x.name] ?? null, here: () => (near ? {} : null), events: () => ({ shown: events, label: 'Coming up' }), need: async (ids) => { asked.push(...ids); }, eventsError: () => error, card: () => 'card', dataBase: 'data/', pick: () => {}, upcoming: (id) => ({ austin: 1, dallas: 3 })[id] ?? 0, occurrences: () => occurrences });
-  return { ...p, asked, state, sessions, sheet: (id) => p.place(p.places().find((x) => x.id === id)), rows: () => p.list(p.places()) };
+    milesTo: (id) => miles[id] ?? null, placeMiles: (x) => miles[x.name] ?? null, here: () => (near ? {} : null), events: () => ({ shown: events, label: 'Coming up' }), need: async (ids) => { asked.push(...ids); }, eventsError: () => error, card: () => 'card', dataBase: 'data/', pick: () => {}, upcoming: (id) => ({ austin: 1, dallas: 3 })[id] ?? 0, plays: (...a) => { counted.push(a); return plays; } });
+  return { ...p, asked, counted, state, sessions, sheet: (id) => p.place(p.places().find((x) => x.id === id)), rows: () => p.list(p.places()) };
 }
 const said = (hint) => hint.map((h) => h.bold + h.text).join('');
 const ids = (p) => p.places().map((x) => x.id);
@@ -100,13 +100,15 @@ test("events whose names are on their way (#330): the map draws without them and
   assert.deepEqual(sport.asked, []);
 });
 
-test("another city's bubble counts what is on there over the days picked, by that city's clock", () => {
-  const at = (starts_at, extra) => ({ sport: 'volleyball', starts_at, ...extra });
-  const occurrences = { occurrences: [at('2026-11-20T18:00:00Z'), at('2026-11-21T05:30:00Z'), at('2026-11-21T18:00:00Z'), at('2026-11-20T18:00:00Z', { canceled: true }), at('2026-11-20T18:00:00Z', { sport: 'pickleball' })] };
+test("another city's bubble counts what is on there over the days picked", () => {
+  const plays = { '2026-11-19': 5, '2026-11-20': 2, '2026-11-21': 1 };
   const dallas = { id: 'dallas', name: 'Dallas, TX', timezone: 'America/Chicago' };
-  assert.deepEqual(setup({ occurrences }).cityCount(dallas), { n: 2, label: '2 open plays today' });
-  assert.deepEqual(setup({ occurrences, st: { di: 1, to: 1 } }).cityCount(dallas), { n: 1, label: '1 open play Sat' });
-  assert.deepEqual(setup({ occurrences, st: { to: 2 } }).cityCount(dallas), { n: 3, label: '3 open plays today–Sun' });
+  assert.deepEqual(setup({ plays }).cityCount(dallas), { n: 2, label: '2 open plays today' });
+  assert.deepEqual(setup({ plays, st: { di: 1, to: 1 } }).cityCount(dallas), { n: 1, label: '1 open play Sat' });
+  assert.deepEqual(setup({ plays, st: { to: 2 } }).cityCount(dallas), { n: 3, label: '3 open plays today–Sun' });
   assert.deepEqual(setup({ st: { section: 'events' } }).cityCount(dallas), { n: 3, label: '3 events' });
-  assert.deepEqual([setup().cityCount(dallas), setup({ occurrences, st: { view: 'booking' } }).cityCount(dallas)], [null, null]);
+  const p = setup();
+  p.cityCount({ id: 'x', name: 'X' });
+  assert.deepEqual(p.counted, [[{ id: 'x', name: 'X', timezone: 'America/Chicago' }, 'volleyball', FRI]], 'a city without a time zone uses the open one');
+  assert.deepEqual([setup().cityCount(dallas), setup({ plays, st: { view: 'booking' } }).cityCount(dallas)], [null, null]);
 });

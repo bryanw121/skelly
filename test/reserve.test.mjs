@@ -76,7 +76,7 @@ async function serve({ store = memoryStore(), db: real, ...opts } = {}) {
 }
 
 const PATHS = [
-  'cities', 'events?city=austin', 'events?city=austin&limit=1&cursor=o1', 'events?city=austin&day=2027-01-03', 'events?city=austin&category=seasonal&to=2027-01-20', 'events?city=austin&q=next&to=2027-01-20', 'events?city=seattle',
+  'cities', 'cities?sport=volleyball', 'events?city=austin', 'events?city=austin&limit=1&cursor=o1', 'events?city=austin&day=2027-01-03', 'events?city=austin&category=seasonal&to=2027-01-20', 'events?city=austin&q=next&to=2027-01-20', 'events?city=seattle',
   'events?city=austin&ids=next-week,run,west', 'event-index?city=austin', 'event-index?city=austin&q=next', 'event-index?city=austin&from=2027-01-03&to=2027-01-03',
   'sessions?city=austin', 'sessions?city=austin&sport=volleyball&to=2027-02-10', 'sessions?city=austin&day=2026-12-20', 'days?city=austin&to=2027-01-10', 'days?city=austin&sport=pickleball',
   'programs?city=austin', 'programs?city=austin&sport=volleyball', 'places?city=austin', 'places?city=austin&kind=court', 'sources?city=austin', 'courts?city=austin', 'courts?city=austin&sport=pickleball',

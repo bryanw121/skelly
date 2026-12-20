@@ -2,12 +2,12 @@
 // which of them have a map, and once Sports is open the open city's schedule, court calendars and
 // sign-ups (city-lists.ts). The events feed is events-data.ts. Nothing here draws: main.ts awaits a
 // load, then renders. test/sports-data.test.mjs.
+import type { createPlays, Days, PlayCity } from './city-counts.ts';
 import type { CityLists, CitySchedule, Courts, ListsCtx } from './city-lists.ts';
 import { SLOW_MS } from './events-part.ts'; // passed on, not imported there: a shared file would be one more in the first load
 import type { MapsInfo } from './map/view';
 import type { ProgramsFeed, Region } from './types';
 
-type Occurrences = { occurrences: { sport: string; canceled?: boolean; starts_at: string }[] };
 export type SportsDataCtx = {
   /** Where data/ is (next to the page, or GitHub Pages). */
   base: string;
@@ -27,7 +27,7 @@ export function createSportsData({ base, maps, getJson, v1, store }: SportsDataC
   let listsFor: string | null = null, scheduleFor: string | null = null; // whose lists, and which city, sport and day's schedule, are here or on their way
   let opened = false; // a city was: before that, whose schedule to read isn't known
   const load = () => (lists ??= import('./city-lists.ts').then((m) => m.createCityLists({ base, getJson, v1, store, slowMs: SLOW_MS })));
-  const occurrences = new Map<string, Occurrences | null>(); // null: asked for, not here yet (or it failed)
+  let counting: Promise<void> | null = null, plays: ReturnType<typeof createPlays> | null = null; // city-counts.ts
   const data = {
     index: null as { regions?: Region[] } | null,
     /** The open city, or null before the index is here (and for data from before cities). */
@@ -92,13 +92,10 @@ export function createSportsData({ base, maps, getJson, v1, store }: SportsDataC
       void lists.then((l) => l.courts(city)).then((d) => here(() => { data.courts = d; }), (e: Error) => here(() => { data.courtsError = e.message; }));
       void lists.then((l) => l.programs(city)).then((d) => here(() => { data.programs = d; }), (e: Error) => here(() => { data.programsError = e.message; }));
     },
-    /** A city's dated sessions (the other cities' map bubbles), or null until they're here: asked for once, then `arrived`. */
-    occurrences(id: string, arrived: () => void): Occurrences | null {
-      if (!occurrences.has(id)) {
-        occurrences.set(id, null);
-        getJson(`${base}regions/${id}/occurrences.json`).then((d) => { occurrences.set(id, d as Occurrences); arrived(); }, () => {});
-      }
-      return occurrences.get(id) ?? null;
+    /** How many of a sport's sessions are on in a city, by day (the map's city bubbles, city-counts.ts), or null until they're here; `arrived` says so. */
+    plays(city: PlayCity, sport: string, today: string, arrived: () => void): Days | null {
+      counting ??= import('./city-counts.ts').then((m) => { plays = m.createPlays({ base, getJson, v1: v1?.() ?? null }); arrived(); }, () => { counting = null; });
+      return plays?.(city, sport, today, arrived) ?? null;
     },
   };
   return data;
