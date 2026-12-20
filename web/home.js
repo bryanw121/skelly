@@ -194,7 +194,7 @@ export function narrow(events, { whats = [], far = null, free = false, window = 
     && (!q || matchesText(eventText(e), q)));
 }
 /**
- * Nearest first when distances are known, then soonest start, then title.
+ * Nearest first when distances are known, then soonest start, then title (index rows have none: they come in its order).
  * @param {any[]} list
  * @param {(e: any) => number|null} [milesOf]
  */
@@ -202,7 +202,7 @@ export function byNear(list, milesOf = () => null) {
   return [...list].sort((a, b) => {
     const ma = milesOf(a), mb = milesOf(b);
     if (ma != null || mb != null) { const d = (ma ?? 1e9) - (mb ?? 1e9); if (d) return d; }
-    return (a.startDate || '').localeCompare(b.startDate || '') || (toMin(a.startTime) ?? 1e4) - (toMin(b.startTime) ?? 1e4) || a.title.localeCompare(b.title);
+    return (a.startDate || '').localeCompare(b.startDate || '') || (toMin(a.startTime) ?? 1e4) - (toMin(b.startTime) ?? 1e4) || (a.title ?? '').localeCompare(b.title ?? '', 'en');
   });
 }
 /**

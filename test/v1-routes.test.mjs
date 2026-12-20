@@ -14,5 +14,5 @@ const toApi = (path) => rewrites.some((r) => {
 });
 
 test('/v1, /v1/ and /v1/<route> all reach the API', () => {
-  for (const p of ['/v1', '/v1/', '/v1/sessions', '/v1/programs', '/v1/cities', '/v1/places', '/v1/sources', '/v1/courts', '/v1/token']) assert.ok(toApi(p), `${p} reaches /api/v1`);
+  for (const p of ['/v1', '/v1/', '/v1/event-index', '/v1/sessions', '/v1/programs', '/v1/cities', '/v1/places', '/v1/sources', '/v1/courts', '/v1/token']) assert.ok(toApi(p), `${p} reaches /api/v1`);
 });
