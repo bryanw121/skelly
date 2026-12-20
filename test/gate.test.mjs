@@ -216,7 +216,7 @@ test('the live check: passes on a working gate, names what fails', async () => {
     await writeParts(db, parts.map((part) => ({ region: 'austin', part, data: part === 'courts' ? { venues: [] } : [] })), NOW - hoursAgo * 3_600_000);
     if (programs) await writePrograms(db, { generatedAt: NOW - hoursAgo * 3_600_000, programs: [] });
     const handler = createHandler({ db, env: { GATE_SECRET: 'test-secret' }, now: () => new Date(NOW), regions: [{ id: 'austin', timezone: 'America/Chicago' }], log: () => {}, reserve: createReserve({ open: () => store, log: () => {} }) });
-    const server = createServer((req, res) => { req.headers['x-real-ip'] ??= '192.0.2.10'; (req.url === '/api/sessions' ? old : handler)(req, res); });
+    const server = createServer((req, res) => { req.headers['x-real-ip'] ??= '192.0.2.10'; req.url = req.url.replace(/^\/data\/regions\//, '/v1/calendar/'); (req.url === '/api/sessions' ? old : handler)(req, res); });
     await new Promise((r) => server.listen(0, '127.0.0.1', r));
     try { return (await checkGate(`http://127.0.0.1:${server.address().port}`, { now: NOW, pause: () => new Promise((r) => setTimeout(r, 50)), ...opts })).filter((r) => !r.ok).map((r) => r.name); } finally { server.close(); }
   };

@@ -80,4 +80,4 @@ function CopyLink({ url }: { url: string }) {
 }
 
 export const drawSubscribe = (el: HTMLElement, s: { webcal: string; https: string; sport: string }) => mount(
-  <>📅 <a href={s.webcal}>Subscribe in your calendar</a> to see {s.sport} here, updated hourly · <CopyLink key={s.https} url={s.https} /></>, el);
+  <>📅 <a href={s.webcal}>Subscribe in your calendar</a> to see {s.sport} here · <CopyLink key={s.https} url={s.https} /></>, el);

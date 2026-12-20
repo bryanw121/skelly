@@ -116,13 +116,18 @@ test('a sport\'s week says what the published schedule says, every page of it, a
 test('the schedule\'s file stands in, and says it has everything; offline, the last copy of this sport', async () => {
   for (const v1 of [refuses, await gate({ written: false })]) {
     const d = device({ v1 });
-    for (const sport of ['volleyball', 'pickleball']) assert.deepEqual(await d.lists.schedule(A, sport, WEEK[0], WEEK[6]), JSON.parse(JSON.stringify({ ...SCHEDULE, every: true })));
+    for (const sport of ['volleyball', 'pickleball']) assert.deepEqual(await d.lists.schedule(A, sport, WEEK[0], WEEK[6]), JSON.parse(JSON.stringify({ ...SCHEDULE, every: true, calendars: v1.base ? `/v1/calendar/${A}/` : `data/regions/${A}/` })));
     assert.deepEqual(d.asked, [`data/regions/${A}/schedule.json`], 'read once');
   }
   const store = new Map(), had = await device({ v1: await gate(), store }).lists.schedule(A, 'volleyball', WEEK[0], WEEK[6]);
-  const off = device({ v1: refuses, files: {}, store });
+  const off = device({ v1: { ...refuses, base: '/v1/' }, files: {}, store });
   assert.deepEqual(JSON.parse(JSON.stringify(await off.lists.schedule(A, 'volleyball', WEEK[1], WEEK[6]))), JSON.parse(JSON.stringify(had)));
   await assert.rejects(off.lists.schedule(A, 'pickleball', WEEK[0], WEEK[6]), /schedule\.json: HTTP 404/, 'never one sport\'s as another\'s');
+});
+
+test("the calendar to subscribe to is /v1's wherever there is one, even when the list came from a file: a calendar app keeps that address (#330)", async () => {
+  const before = async (v1) => (await device({ v1 }).lists.schedule(A, 'volleyball', WEEK[0], WEEK[6])).calendars;
+  assert.deepEqual([await before(await gate()), await before({ ...refuses, base: 'https://skellyevents.com/v1/' }), await before(null)], [`/v1/calendar/${A}/`, `https://skellyevents.com/v1/calendar/${A}/`, `data/regions/${A}/`]);
 });
 
 test('what the last check could not read is named for the open city only', async () => {
@@ -163,7 +168,7 @@ test('court calendars without a pre-built file come from the live API', async ()
 test('with no connection the last copy of this city draws; without one, why', async () => {
   const store = new Map(), before = device({ v1: await gate(), store });
   const courts = await before.lists.courts(A), programs = await before.lists.programs(A);
-  const off = device({ v1: refuses, files: {}, store });
+  const off = device({ v1: { ...refuses, base: '/v1/' }, files: {}, store });
   assert.deepEqual([await off.lists.courts(A), await off.lists.programs(A)], [courts, programs]);
   await assert.rejects(off.lists.programs(B), { message: 'data/programs.json: HTTP 404' });
   store.set('skelly.programs', '{');

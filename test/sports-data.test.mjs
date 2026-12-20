@@ -25,7 +25,7 @@ test('the index, the maps and the open city; an unknown city opens the first one
   assert.deepEqual([data.regions(), data.maps], [[AUSTIN, DALLAS], { maps: [1] }]);
   assert.equal(data.pick('nowhere'), AUSTIN);
   data.pick('dallas');
-  assert.deepEqual([data.region, data.folder()], [DALLAS, 'data/regions/dallas/']);
+  assert.deepEqual(data.region, DALLAS);
   await settled();
   assert.deepEqual(asked, ['data/index.json', 'maps/maps.json'], 'Events needs no schedule (#330)');
 });
@@ -52,7 +52,7 @@ test('without an index the combined schedule is the one city; without maps.json 
   await data.loadIndex();
   assert.deepEqual([data.index, data.maps, data.pick('austin')], [null, { maps: [] }, null]);
   await draws(data);
-  assert.deepEqual([data.schedule, data.folder()], [{ region: 'all', every: true }, 'data/']);
+  assert.deepEqual(data.schedule, { region: 'all', every: true, calendars: 'data/' });
 });
 
 test('a schedule that fails says why and leaves none, not the last city\'s; opening the city again asks again', async () => {
@@ -66,7 +66,7 @@ test('a schedule that fails says why and leaves none, not the last city\'s; open
   assert.equal(await draws(data), 0, 'not at every redraw');
   files['data/regions/dallas/schedule.json'] = { region: 'dallas' };
   data.pick('dallas'); await draws(data);
-  assert.deepEqual([data.schedule, data.scheduleError], [{ region: 'dallas', every: true }, null]);
+  assert.deepEqual([data.schedule, data.scheduleError], [{ region: 'dallas', every: true, calendars: 'data/regions/dallas/' }, null]);
 });
 
 test('the file has every sport and day: read once, whatever is picked (#330)', async () => {
@@ -74,7 +74,7 @@ test('the file has every sport and day: read once, whatever is picked (#330)', a
   await data.loadIndex(); data.pick('austin');
   for (const [sport, week] of [['volleyball', WEEK], ['pickleball', WEEK], ['pickleball', NEXT]]) await draws(data, sport, week);
   data.pick('austin');
-  assert.deepEqual([asked.length, data.schedule], [3, { region: 'austin', every: true }]);
+  assert.deepEqual([asked.length, data.schedule], [3, { region: 'austin', every: true, calendars: 'data/regions/austin/' }]);
 });
 
 test('switching cities quickly: the open city\'s schedule stays, whichever file comes last, or fails last', async () => {
@@ -86,7 +86,7 @@ test('switching cities quickly: the open city\'s schedule stays, whichever file 
     data.pick('dallas'); await draws(data);
     slow[end](end === 'done' ? { region: 'austin' } : new Error('offline'));
     await settled();
-    assert.deepEqual([data.schedule, data.scheduleError], [{ region: 'dallas', every: true }, null]);
+    assert.deepEqual([data.schedule, data.scheduleError], [{ region: 'dallas', every: true, calendars: 'data/regions/dallas/' }, null]);
   }
 });
 

@@ -67,7 +67,7 @@ export function createV1({ base, fetch: f = (u, o) => fetch(u, o), store = null,
     if (head.next && rows.length !== head.total) throw wrong('it changed while it was read');
     return { head, rows };
   }
-  return { get, whole, list: async <T>(path: string) => (await whole<T>(path)).rows };
+  return { base, get, whole, list: async <T>(path: string) => (await whole<T>(path)).rows };
 }
 
 let shared: ReturnType<typeof createV1> | null | undefined;
