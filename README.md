@@ -327,8 +327,9 @@ published anywhere, and `/v1` is the only way to read it.
   only from the site's own origins).
 - **On the site:** `web/v1.ts` is the page's client (keeps the visitor token, renews it, reads lists page by page). Three
   things use it, each with the published file as a stand-in while there is one: the map's counts for the other cities
-  (`web/city-counts.ts`), the Events list and map (`web/events-part.ts`), and Sports'
-  court calendars, leagues and tournaments (`web/city-lists.ts`, asked for when Sports opens). The Events tab counts, filters and sorts on
+  (`web/city-counts.ts`), the Events list and map (`web/events-part.ts`), and everything
+  Sports shows (`web/city-lists.ts`, asked for when Sports opens): the open sport's week with the city's places and sources,
+  its court calendars, leagues and tournaments. Events asks for none of those. The Events tab counts, filters and sorts on
   `/v1/event-index` (`lib/event-index.js`), so the phone's location stays on it, and asks for the events on screen with
   `&ids=`; the last answer stays on the device for a quick or offline return visit. The map names its pins
   as they come into sight. A word search, the markets and a first visit still load the city's file (`web/events-data.ts`). `test/published-reads.test.mjs` lists the published files the site still reads; it only shrinks.

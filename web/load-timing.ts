@@ -9,7 +9,7 @@ const FIRST: Record<string, string> = {
   sports: '#list .row, #list .empty, #programs .prog, #programs .empty',
   saved: '#savedPanel .sv-day, #savedPanel .empty',
 };
-const DATA: Record<string, RegExp> = { events: /\/events\.json(\?|$)|\/v1\/events\?/, sports: /\/schedule\.json(\?|$)/ };
+const DATA: Record<string, RegExp> = { events: /\/events\.json(\?|$)|\/v1\/events\?/, sports: /\/schedule\.json(\?|$)|\/v1\/sessions\?/ };
 
 export function watchFirstScreen(tab: () => string, region: () => string | null) {
   if (typeof MutationObserver === 'undefined' || document.visibilityState === 'hidden') return; // a background tab's times aren't a wait anyone sat through

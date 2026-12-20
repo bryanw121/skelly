@@ -89,7 +89,10 @@ test('a list is every page of it, or an error; with storage off too', async () =
   const off = () => { throw new Error('storage is off'); };
   const v1 = createV1({ base: '/v1/', fetch: s.ask, store: { getItem: off, setItem: off, removeItem: off }, now: () => s.at });
   assert.deepEqual((await v1.list(`events?city=${A}&limit=1&from=${TODAY}`)).map((e) => e.id).sort(), ['a1', 'a2']);
-  await assert.rejects(createV1({ base: '/v1/', now: () => s.at, fetch: async (u) => Response.json(u === '/v1/token' ? { token: 't', expiresAt: new Date(s.at + 900_000).toISOString() } : { data: [1], next: 'o1' }) }).list('cities'), /more than 40 pages/);
+  assert.deepEqual(s.asked.slice(-2).map((u) => /cursor=(\w+)/.exec(u)?.[1]), [undefined, 'o1']);
+  // A refresh between two pages: an error, never a list with a row missing or twice.
+  await assert.rejects(createV1({ base: '/v1/', now: () => s.at, fetch: async (u) => Response.json(u === '/v1/token' ? { token: 't', expiresAt: new Date(s.at + 900_000).toISOString() } : /cursor/.test(u) ? { data: [], next: null, total: 1 } : { data: [1], next: 'o1', total: 2 }) }).list('cities'), /changed while it was read/);
+  await assert.rejects(createV1({ base: '/v1/', now: () => s.at, fetch: async (u) => Response.json(u === '/v1/token' ? { token: 't', expiresAt: new Date(s.at + 900_000).toISOString() } : { data: [1], next: 'o1', total: 41 }) }).list('cities'), /more than 40 pages/);
 });
 
 test('every city counts the same from /v1 as from the published file, which still answers when /v1 turns visitors away', async () => {

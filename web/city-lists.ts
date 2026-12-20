@@ -1,12 +1,17 @@
-// The open city's court calendars (Court bookings) and its leagues and tournaments (#330), from
-// /v1/courts and /v1/programs. The published files, which hold every city's, stand in where there is
-// no /v1, and when it is slow or doesn't answer; the copy kept on this device when nothing does.
+// What Sports shows of the open city (#330): the open sport's week (/v1/sessions) with the city's
+// venues, free courts and sources, its court calendars (/v1/courts) and its leagues and tournaments
+// (/v1/programs). The published files stand in where there is no /v1, and when it is slow or doesn't
+// answer; the copy kept on this device when nothing does.
 // Loaded with the first Sports screen (web/sports-data.ts). test/city-lists.test.mjs.
 import type { CourtVenue } from './court-day.ts';
-import type { Program, ProgramsFeed } from './types';
+import { sessionFromRow, type SessionRow } from './session-from-row.ts';
+import type { Program, ProgramsFeed, Schedule } from './types';
 
 export type Courts = { fetchedAt: string; venues?: (CourtVenue & { sport?: string; region?: string })[]; errors?: unknown[] };
-type Answer<T> = { head: { generatedAt: string | null; errors?: unknown[] }; rows: T[] };
+/** `every`: the published file, with every sport and day; else one sport's week. */
+export type CitySchedule = Schedule & { every?: boolean };
+type Answer<T> = { head: { generatedAt: string | null; errors?: unknown[]; courtsNote?: string | null }; rows: T[] };
+type Place = { kind: string };
 export type ListsCtx = {
   base: string;
   getJson: (url: string) => Promise<unknown>;
@@ -18,17 +23,26 @@ export type ListsCtx = {
 };
 
 export function createCityLists({ base, getJson, v1, store, slowMs }: ListsCtx) {
-  const files = new Map<string, Promise<unknown>>(); // one file has every city: read once, unless it failed
+  const files = new Map<string, Promise<unknown>>(); // what was read already, unless it failed: a file with every city, a sport's week
   const once = <T>(name: string, read: () => Promise<unknown>) => {
     if (!files.has(name)) files.set(name, read().catch((e) => { files.delete(name); throw e; }));
     return files.get(name) as Promise<T>;
   };
-  async function ask<T>(route: string, city: string): Promise<{ at: string; rows: T[]; errors: unknown[] }> {
-    const { head, rows } = await v1!()!.whole<T>(`${route}?city=${city}`);
+  async function ask<T>(route: string, city: string, more = ''): Promise<{ at: string; rows: T[]; errors: unknown[]; note: string | null }> {
+    const { head, rows } = await v1!()!.whole<T>(`${route}?city=${city}${more}`);
     if (!head.generatedAt) throw new Error(`/v1/${route}: not written yet`);
-    return { at: head.generatedAt, rows, errors: head.errors ?? [] };
+    return { at: head.generatedAt, rows, errors: head.errors ?? [], note: head.courtsNote ?? null };
   }
-  /** /v1's answer; past `slowMs`, or when it has none, whichever of it and the file comes first; else the last copy of this city's. */
+  /** A sport's sessions on the days `from` to `to`, and what the city has whatever the sport (read once). */
+  async function week(city: string, sport: string, from: string, to: string): Promise<CitySchedule> {
+    const [on, places, sources] = await Promise.all([ask<SessionRow>('sessions', city, `&sport=${sport}&from=${from}&to=${to}`),
+      once<{ rows: Place[]; note: string | null }>(`places ${city}`, () => ask<Place>('places', city)), once<{ rows: { feeds: string }[] }>(`sources ${city}`, () => ask('sources', city))]);
+    const of = (kind: string) => places.rows.filter((p) => p.kind === kind) as unknown[];
+    return { schemaVersion: 2, region: city, generatedAt: on.at, sources: sources.rows.filter((s) => s.feeds === 'sessions') as unknown as Schedule['sources'],
+      sessions: [...on.rows.map(sessionFromRow), ...of('hours')] as Schedule['sessions'], venues: of('venue') as Schedule['venues'],
+      publicCourts: { note: places.note ?? undefined, courts: of('court') as NonNullable<Schedule['publicCourts']>['courts'] } };
+  }
+  /** /v1's answer; past `slowMs`, or when it has none, whichever of it and the file comes first; else the last copy of this `city`'s (and sport's). */
   async function first<T>(name: string, city: string, fresh: () => Promise<T>, file: () => Promise<T>): Promise<T> {
     if (!city || !v1?.()) return file();
     const key = `skelly.${name}`;
@@ -48,6 +62,9 @@ export function createCityLists({ base, getJson, v1, store, slowMs }: ListsCtx) 
     }
   }
   return {
+    schedule: (city: string, sport: string, from: string, to: string) => first<CitySchedule>('schedule', city && `${city} ${sport}`,
+      () => once(`week ${city} ${sport} ${from}`, () => week(city, sport, from, to)),
+      () => once(`file ${city}`, async () => { const folder = city ? `${base}regions/${city}/` : base; return { ...((await getJson(`${folder}schedule.json`)) as Schedule), every: true }; })),
     courts: (city: string) => first<Courts>('courts', city,
       async () => { const { at, rows, errors } = await ask<CourtVenue>('courts', city); return { fetchedAt: at, venues: rows, errors }; },
       // The pre-built file, or the live API (server.js, or a file that didn't load).

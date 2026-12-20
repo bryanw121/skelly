@@ -1,11 +1,11 @@
 // What the Sports tab (and the city list and map) reads (moved out of web/app.js, #191): the cities,
-// which of them have a map, the open city's schedule, and once Sports is open its court calendars and
+// which of them have a map, and once Sports is open the open city's schedule, court calendars and
 // sign-ups (city-lists.ts). The events feed is events-data.ts. Nothing here draws: main.ts awaits a
 // load, then renders. test/sports-data.test.mjs.
-import type { CityLists, Courts, ListsCtx } from './city-lists.ts';
+import type { CityLists, CitySchedule, Courts, ListsCtx } from './city-lists.ts';
 import { SLOW_MS } from './events-part.ts'; // passed on, not imported there: a shared file would be one more in the first load
 import type { MapsInfo } from './map/view';
-import type { ProgramsFeed, Region, Schedule } from './types';
+import type { ProgramsFeed, Region } from './types';
 
 type Occurrences = { occurrences: { sport: string; canceled?: boolean; starts_at: string }[] };
 export type SportsDataCtx = {
@@ -23,7 +23,10 @@ export async function getJson(url: string): Promise<unknown> {
 }
 
 export function createSportsData({ base, maps, getJson, v1, store }: SportsDataCtx) {
-  let lists: Promise<CityLists> | null = null, listsFor: string | null = null; // city-lists.ts, and the city whose lists are here or on their way
+  let lists: Promise<CityLists> | null = null; // city-lists.ts
+  let listsFor: string | null = null, scheduleFor: string | null = null; // whose lists, and which city, sport and day's schedule, are here or on their way
+  let opened = false; // a city was: before that, whose schedule to read isn't known
+  const load = () => (lists ??= import('./city-lists.ts').then((m) => m.createCityLists({ base, getJson, v1, store, slowMs: SLOW_MS })));
   const occurrences = new Map<string, Occurrences | null>(); // null: asked for, not here yet (or it failed)
   const data = {
     index: null as { regions?: Region[] } | null,
@@ -32,7 +35,7 @@ export function createSportsData({ base, maps, getJson, v1, store }: SportsDataC
     /** maps.json: which cities have a map. Null while it loads; no maps when it failed. */
     maps: null as MapsInfo | null,
     /** The open city's schedule: null while it loads, and when it failed (`scheduleError` says why). */
-    schedule: null as Schedule | null,
+    schedule: null as CitySchedule | null,
     scheduleError: null as string | null,
     courts: null as Courts | null,
     courtsError: null as string | null,
@@ -48,26 +51,33 @@ export function createSportsData({ base, maps, getJson, v1, store }: SportsDataC
       try { data.index = (await index) as { regions: Region[] }; } catch { data.index = null; }
       data.maps = (await mapsFile) as MapsInfo;
     },
-    /** Open a city (the first one when the id isn't covered). Its schedule comes with loadSchedule; the last city's goes now, so it never shows under this one's name. */
+    /** Open a city (the first one when the id isn't covered). The last city's schedule goes now, so it never shows under this one's name; picking a city again tries a schedule that failed once more. */
     pick(id: string | null) {
       const last = data.region;
+      opened = true;
       data.region = data.regions().find((r) => r.id === id) ?? data.regions()[0] ?? null;
-      if (last && last.id !== data.region?.id) { data.schedule = null; data.scheduleError = null; }
+      if (last?.id !== data.region?.id || data.scheduleError) { scheduleFor = data.schedule = data.scheduleError = null; }
       return data.region;
     },
+    /** Sports opens first: have its code here by the time the cities are. */
+    warm: () => void load(),
     /**
-     * The schedule of `city`, or the combined one without an index. `stale`: another city was opened
-     * before this answer came, so it was dropped; whichever city is open decides, not whichever
-     * file arrives last.
+     * The open sport's week (`week`: its days) in the open city: asked for whenever a Sports screen
+     * draws, read once, then `arrived`. Null while another city's or sport's is on its way; a new day
+     * keeps the last one up meanwhile. An answer for what is no longer open is dropped.
      */
-    async loadSchedule(city: Region | null): Promise<{ stale?: true }> {
-      const stale = () => data.region?.id !== city?.id;
-      if (stale()) return { stale: true };
-      let next: Schedule | null = null, error: string | null = null;
-      try { next = (await getJson(`${data.folder()}schedule.json`)) as Schedule; } catch (e) { error = (e as Error).message; }
-      if (stale()) return { stale: true };
-      data.schedule = next; data.scheduleError = error;
-      return {};
+    needSchedule(sport: string, week: string[], arrived: () => void) {
+      const city = data.region?.id ?? '', want = `${city} ${sport} ${week[0]}`, last = scheduleFor;
+      if (!opened || last === want || data.schedule?.every) return; // the file has every sport and day
+      scheduleFor = want;
+      if (!last?.startsWith(`${city} ${sport} `)) data.schedule = null;
+      data.scheduleError = null;
+      const here = (d: CitySchedule | null, error: string | null) => {
+        if (scheduleFor !== want) return;
+        if (d || !data.schedule) { data.schedule = d; data.scheduleError = error; }
+        arrived();
+      };
+      void load().then((l) => l.schedule(city, sport, week[0], week[week.length - 1])).then((d) => here(d, null), (e: Error) => here(null, e.message));
     },
     /**
      * The open city's court calendars, and its leagues and tournaments: asked for once a Sports screen
@@ -78,8 +88,7 @@ export function createSportsData({ base, maps, getJson, v1, store }: SportsDataC
       if (listsFor === city) return;
       listsFor = city;
       data.courts = data.programs = data.courtsError = data.programsError = null;
-      lists ??= import('./city-lists.ts').then((m) => m.createCityLists({ base, getJson, v1, store, slowMs: SLOW_MS }));
-      const here = (done: () => void) => { if (listsFor === city) { done(); arrived(); } };
+      const lists = load(), here = (done: () => void) => { if (listsFor === city) { done(); arrived(); } };
       void lists.then((l) => l.courts(city)).then((d) => here(() => { data.courts = d; }), (e: Error) => here(() => { data.courtsError = e.message; }));
       void lists.then((l) => l.programs(city)).then((d) => here(() => { data.programs = d; }), (e: Error) => here(() => { data.programsError = e.message; }));
     },
