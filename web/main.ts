@@ -43,6 +43,7 @@ import { SPORTS, tabsOf } from './sports.ts';
 import { fmtT } from './times.ts';
 import { initUsageTaps } from './usage-taps.ts';
 import { createUsageView } from './usage-view.ts';
+import { siteV1 } from './v1.ts';
 import { createViewState, PROGRAM_VIEWS } from './view-state.ts';
 import { windowLabel } from './when.js';
 
@@ -50,8 +51,12 @@ import { windowLabel } from './when.js';
 const PAGES = await pagesBase(); // '' next to the page, or the GitHub Pages address that answers (web/pages.js)
 const DATA = `${dataBase(PAGES)}data/`;
 const data = createSportsData({ base: DATA, maps: `${PAGES}maps/`, getJson });
+const kept = (() => { try { return localStorage; } catch { return null; } })(); // null: storage off
 const eventsData = createEventsData({ base: DATA, getJson, loaded: () => { if (state.section === 'events') render(); },
-  cityCounts: async (today) => { const [{ siteV1 }, { loadCityCounts }] = await Promise.all([import('./v1.ts'), import('./city-counts.ts')]); return loadCityCounts({ v1: siteV1(), file: () => getJson(`${DATA}events-summary.json`), today }); } });
+  cityCounts: async (today) => { const { loadCityCounts } = await import('./city-counts.ts'); return loadCityCounts({ v1: siteV1(), file: () => getJson(`${DATA}events-summary.json`), today }); },
+  v1: siteV1, store: kept,
+  // The map (beside the list on a computer), a word search and the markets read every event (#330).
+  everything: () => state.layout === 'map' || matchMedia('(min-width: 1000px)').matches || (!!state.evQ.trim() && !state.evTopic) || state.evWhat.includes('markets') });
 const clock = createCityClock();
 const { tz, today, week } = clock;
 watchClock(clock.live, () => { clock.set(); render(); }); // lists drop what has ended as time passes (web/clock.ts)
@@ -103,7 +108,7 @@ let home: Home | null = null; // the Events tab, its sheets and Saved (web/event
 const usage = createUsageView({ st: state, open: () => data.region, ready: () => !!data.index, today });
 const shell = createShell({ st: state, region: () => data.region, regions: data.regions, here: () => here, saved: () => home?.savedCount() ?? 0, mapReady: () => mapTab.ready(),
   pick: (id) => { pickedCity = true; notePickedByHand(true); void openCity(id); }, changed });
-const search = createSearch({ st: state, hasSchedule: () => !!data.schedule, sportLabel: () => SPORTS[state.sport].label, region: usage.region, changed: () => { state.place = null; render(); }, toEvents: () => shell.go('events') });
+const search = createSearch({ st: state, hasSchedule: () => !!data.schedule, sportLabel: () => SPORTS[state.sport].label, region: usage.region, changed: () => { state.place = null; render(); }, words: () => void eventsData.whole(), toEvents: () => shell.go('events') });
 const dayLabel = (i: number) => `${DAYS[dowOf(week()[i])]} ${+week()[i].slice(8)}`;
 const headFold = createHeadFold({ st: state, programView: () => !!PROGRAM_VIEWS[state.view], resizeMap: () => mapTab.resize(), win: () => (state.win ? windowLabel(state.win) : ''),
   day: () => (state.to > state.di ? `${dayLabel(state.di)} – ${dayLabel(state.to)}` : ['Today', 'Tomorrow'][state.di] ?? dayLabel(state.di)),
@@ -111,7 +116,7 @@ const headFold = createHeadFold({ st: state, programView: () => !!PROGRAM_VIEWS[
 const eventsPanel = createEventsPanel({ events: regionEvents, data: eventsData, now: clock.live, tz, link, open: (id, from) => !!home?.open(id, from), home: () => home?.render(), search: search.render, topic: search.topic,
   query: view.query, win: view.win, dataBase: DATA, milesToCoords, addToCalendar: cal.open });
 const mapTab = createMapTab({
-  st: state, link, save, syncUrl, dataBase: DATA, schedule: () => data.schedule, region: () => data.region, regions: data.regions, maps: () => data.maps, regionEvents,
+  st: state, link, save, syncUrl, dataBase: DATA, schedule: () => data.schedule, region: () => data.region, regions: data.regions, maps: () => data.maps, regionEvents: () => (eventsData.waiting() ? null : regionEvents()),
   week, now: clock.now, tz, here: () => here, sessions, facilities: booking.facilities, publicCourts: booking.publicCourts, price: booking.price, milesTo, placeMiles, card: eventsPanel.card,
   events: () => ({ shown: home?.shown() ?? [], label: home?.label() ?? '' }), upcoming: (id) => eventsData.upcoming(id, today()), occurrences: data.occurrences,
   locate: () => { if (!loc.on()) loc.toggle(); }, chooseRegion: (id, o) => void openCity(id, o), sports: options.sports, onSwitch: picks.onMap, toList: shell.toList,
@@ -142,7 +147,7 @@ showAll.checked = state.showAll;
 showAll.addEventListener('change', () => { state.showAll = showAll.checked; save(); render(); });
 
 home = createHome({
-  st: state, events: regionEvents, markets: () => { const city = cityId(); return (eventsData.feed?.markets ?? []).filter((m) => m.region === city); }, error: () => eventsData.error, regionName: () => data.region?.name ?? 'this city', generatedAt: () => eventsData.feed?.generatedAt ?? null,
+  st: state, events: regionEvents, markets: () => { const city = cityId(); return (eventsData.feed?.markets ?? []).filter((m) => m.region === city); }, full: eventsData.full, need: eventsData.need, waiting: eventsData.waiting, error: () => eventsData.error, regionName: () => data.region?.name ?? 'this city', generatedAt: () => eventsData.feed?.generatedAt ?? null,
   today, nowMin: () => clock.live().minutes, here: () => here, town: shell.town, dataBase: DATA, tz, ios: IOS, inApp: document.documentElement.classList.contains('app'), usageRegion: usage.region,
   calendar: eventsPanel.calendar, toSports: () => shell.go('sports'), changed, syncUrl, locate: () => $('nearest').click(),
 });

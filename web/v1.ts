@@ -1,6 +1,6 @@
 // The site's door to its data (#330): /v1 with a visitor token (lib/gate.js), one city at a time,
 // counted and limited. Published files (data/) go away one by one as their readers move here
-// (test/published-reads.test.mjs). Loaded with its first use, so it costs the first load nothing.
+// (test/published-reads.test.mjs).
 import { OWN_HOST } from './pages.js';
 
 type Token = { token: string; expiresAt: string };

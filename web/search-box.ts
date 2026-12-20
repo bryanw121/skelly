@@ -11,6 +11,8 @@ export type SearchCtx = {
   sportLabel: () => string;
   region: () => string | undefined;
   changed: () => void; // the search changed: forget the map's pick and redraw
+  /** The box opened on Events: a word search reads every event's words. */
+  words: () => void;
   toEvents: () => void; // 🔍 on Saved goes to Events first
 };
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -66,7 +68,7 @@ export function createSearch(ctx: SearchCtx) {
   box.addEventListener('input', () => set(box.value.slice(0, 80)));
   // Opening and leaving the box only shows and hides the tags: a full redraw here would rebuild the
   // button a finger is already on (the box loses focus as the finger goes down) and swallow the tap.
-  box.addEventListener('focus', () => { open = true; render(upcoming); });
+  box.addEventListener('focus', () => { open = true; if (st.section === 'events') ctx.words(); render(upcoming); });
   // Tags stay while focus is inside the search area (a tap on a tag moves focus to it), and go once it leaves.
   $('searchWrap').addEventListener('focusout', () => setTimeout(() => { if (open && !$('searchWrap').contains(document.activeElement)) { open = false; $('searchTags').hidden = true; } }, 0));
   box.addEventListener('keydown', (e) => { if (e.key === 'Enter') box.blur(); else if (e.key === 'Escape' && box.value) { e.preventDefault(); set('', { fill: true }); } });

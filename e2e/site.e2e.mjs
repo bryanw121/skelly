@@ -11,6 +11,7 @@ import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { splitEvents } from '../lib/events-split.js';
+import { eventIndex } from '../lib/event-index.js';
 import { chromium } from 'playwright';
 import { stillOn } from '../web/home.js';
 import { repoPath, loadEnv } from '../lib/paths.js';
@@ -2969,15 +2970,16 @@ test('site: Events map: the other cities\' counts come from /v1, or the publishe
       await p.addInitScript(() => localStorage.setItem('skelly.v1', 'on')); // as on skellyevents.com
       await p.route('**/v1/**', (route) => {
         const path = new URL(route.request().url()).pathname;
-        asked.push([path, route.request().headers()['x-skelly-visitor'] ?? null]);
         const json = (status, v) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(v) });
+        if (path === '/v1/event-index') return json(503, { error: 'down' }); // the list itself: its own tests, below
+        asked.push([path, route.request().headers()['x-skelly-visitor'] ?? null]);
         if (path === '/v1/token') return json(200, { token: 'v1.tok', expiresAt: '2026-10-25T22:15:00.000Z' });
         return up ? json(200, { generatedAt: CLOCK.toISOString(), total: 2, data: [{ id: 'austin', events: 9 }, { id: 'dallas', events: 7 }], next: null }) : json(429, { error: 'busy', retryAfter: 60 });
       });
     };
     await open({ events: feed, split: true, index, regions: { austin: austinSched(), dallas: SCHEDULE }, maps, url: '/?view=events&region=austin&when=all', waitFor: EV_WAIT, setup });
     await page.waitForTimeout(500);
-    assert.deepEqual([asked, dataCalls.filter((c) => /summary/.test(c))], [[], []], 'the list asks for no counts');
+    assert.deepEqual([asked.filter(([p]) => p !== '/v1/token'), dataCalls.filter((c) => /summary/.test(c))], [[], []], 'the list asks for no counts');
     await page.locator('#mapFab button').click();
     await bubble().waitFor({ state: 'attached' });
     assert.equal(await bubble().textContent(), up ? '7 events' : '1 event');
@@ -2987,6 +2989,88 @@ test('site: Events map: the other cities\' counts come from /v1, or the publishe
     assert.deepEqual(pageErrors, []);
     if (up) await context.close();
   }
+});
+
+// #330: on skellyevents.com a phone's Events list reads /v1: an index of the city, and the words of the
+// events on screen. It says what it said from the published file, whatever is picked; the map and a
+// word search still read the file; and a return visit draws with no connection.
+const MANY = { ...EVENTS, events: Array.from({ length: 140 }, (_, i) => ({ ...EVENTS.events[0], id: `many-${i}`, region: 'austin', title: `Pop-up number ${String(i).padStart(3, '0')}`, sourceUrl: `https://x.test/${i}`, venue: `Hall ${i}, ${i + 1} Main St`, lat: 30.2 + i / 1000, lng: -97.7 - i / 1000, endDate: undefined, dates: undefined,
+  startDate: `2026-10-${25 + (i % 3)}`, startTime: ['16:00', '19:30', undefined][i % 3], endTime: ['23:00', '22:00', undefined][i % 3], description: i % 4 ? 'matcha and vintage' : 'live music' })) };
+/** A phone on the site: /v1 answers from `feed` (or refuses, `up: false`); `asked` gets each call. */
+const phoneOnV1 = (feed, asked, net = { up: true }) => async (p) => {
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.addInitScript(() => localStorage.setItem('skelly.v1', 'on'));
+  await p.route('**/v1/**', (route) => {
+    const u = new URL(route.request().url()), json = (status, v) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(v) });
+    asked.push(u.pathname.slice(4) + u.search);
+    if (!net.up) return json(503, { error: 'temporarily unavailable' });
+    if (u.pathname === '/v1/token') return json(200, { token: 'v1.tok', expiresAt: '2026-10-25T22:15:00.000Z' });
+    const mine = splitEvents(feed).files.austin.events;
+    if (u.pathname === '/v1/event-index') return json(200, { generatedAt: feed.generatedAt, data: eventIndex(mine), next: null });
+    const want = u.searchParams.get('ids').split(',');
+    return want.length > 50 ? json(400, { error: 'ids' }) : json(200, { generatedAt: feed.generatedAt, data: mine.filter((e) => want.includes(e.id)), next: null });
+  });
+};
+const eventFiles = () => dataCalls.filter((c) => /\/events\.json$/.test(c));
+/** The list once no row on it waits for its words. */
+const settledList = async () => {
+  for (let i = 0; i < 12 && await page.locator('#events .hm-wait').count(); i++) { await page.locator('#events .hm-wait').last().scrollIntoViewIfNeeded().catch(() => {}); await page.waitForTimeout(150); }
+  assert.equal(await page.locator('#events .hm-wait').count(), 0, 'every row has its words');
+  return page.locator('#events').innerText();
+};
+test("site: a phone's Events list from /v1 says what it says from the published file, and reads only what is on screen (#330)", async () => {
+  const VIEWS = ['', '&when=all', '&when=tomorrow&what=night,art', '&topic=music&when=all', '&free=1', '&event=many-139'];
+  const said = { file: [], v1: [] }, asked = [];
+  for (const from of ['file', 'v1']) for (const v of VIEWS) {
+    const calls = [];
+    await open({ events: MANY, split: true, url: `/?view=events&region=austin${v}`, waitFor: EV_WAIT, setup: from === 'v1' ? phoneOnV1(MANY, calls) : (p) => p.setViewportSize({ width: 390, height: 844 }) });
+    if (v.includes('event=')) { await page.locator('#eventSheet .es-title').waitFor(); assert.equal(await page.locator('#eventSheet .es-title').textContent(), 'Pop-up number 139'); await page.locator('#eventSheet .es-x').click(); }
+    if (from === 'v1') {
+      if (!v) { await page.locator('#events .hm-row:not(.hm-wait)').first().waitFor(); assert.deepEqual([calls.length, calls[0], calls[1]], [3, 'token', 'event-index?city=austin'], calls.join(' ')); }
+      assert.deepEqual(eventFiles(), [], `${v}: not the file`);
+    }
+    said[from].push([v, await page.locator('#asof').textContent(), await settledList()]);
+    asked.push(...calls);
+    assert.deepEqual(pageErrors, []);
+    await context.close();
+  }
+  assert.deepEqual(said.v1, said.file);
+  assert.ok(said.v1[1][2].split('\n').length > 100, 'there was a list to compare');
+});
+test('site: the map and a word search read every event, from the file; so does the list when /v1 refuses (#330)', async () => {
+  const asked = [];
+  await open({ events: MANY, split: true, regions: { austin: austinSched() }, index: MAP_INDEX, maps: MAPS_AUSTIN, url: '/?view=events&region=austin&when=all', waitFor: '#events .hm-row:not(.hm-wait)', setup: phoneOnV1(MANY, asked) });
+  assert.deepEqual(eventFiles(), []);
+  await page.locator('#searchBtn').click();
+  await page.locator('#search').fill('number 001');
+  await page.waitForFunction(() => document.querySelectorAll('#events .hm-row').length === 1 && /001/.test(document.querySelector('#events .hm-row').textContent));
+  assert.equal(await page.locator('#search').inputValue(), 'number 001');
+  assert.equal(eventFiles().length, 1);
+  await context.close();
+  await open({ events: MANY, split: true, regions: { austin: austinSched() }, index: MAP_INDEX, maps: MAPS_AUSTIN, url: '/?view=events&region=austin', waitFor: '#events .hm-row:not(.hm-wait)', setup: phoneOnV1(MANY, asked) });
+  await page.locator('#mapFab button').click();
+  await page.locator('#mapPanel [data-place], #mapPanel .p-row, #mapPanel button').first().waitFor();
+  assert.ok(!/undefined/.test(await page.locator('#mapPanel').innerText()));
+  assert.equal(eventFiles().length, 1);
+  assert.deepEqual(pageErrors, []);
+  await context.close();
+  await open({ events: MANY, split: true, url: '/?view=events&region=austin', waitFor: '#events .hm-row:not(.hm-wait)', setup: phoneOnV1(MANY, asked, { up: false }) });
+  assert.equal(eventFiles().length, 1);
+  assert.equal(await page.locator('#events .hm-wait').count(), 0);
+  assert.deepEqual(pageErrors, []);
+});
+test('site: a return visit draws the list from the device while /v1 and the files are out of reach (#330)', async () => {
+  const asked = [], net = { up: true };
+  await open({ events: MANY, split: true, url: '/?view=events&region=austin', waitFor: '#events .hm-row:not(.hm-wait)', setup: phoneOnV1(MANY, asked, net) });
+  const before = await rowTitles();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('skelly.events') ?? '{"events":[]}').events.length > 0);
+  net.up = false;
+  await page.route('**/events.json', (route) => route.abort());
+  await page.reload();
+  await page.locator('#events .hm-row:not(.hm-wait)').first().waitFor();
+  await page.waitForTimeout(500);
+  assert.deepEqual(await rowTitles(), before);
+  assert.deepEqual(pageErrors, []);
 });
 
 // #258: a visitor whose city is known downloads that city's events, not every city's; the

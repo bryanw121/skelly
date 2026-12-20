@@ -5,11 +5,11 @@
 import { track } from './usage.js';
 
 const FIRST: Record<string, string> = {
-  events: '#events .hm-row, #events .hm-tile, #events .empty, #events .ev-away',
+  events: '#events .hm-row:not(.hm-wait), #events .hm-tile:not(.hm-wait), #events .empty, #events .ev-away',
   sports: '#list .row, #list .empty, #programs .prog, #programs .empty',
   saved: '#savedPanel .sv-day, #savedPanel .empty',
 };
-const DATA: Record<string, RegExp> = { events: /\/events\.json(\?|$)/, sports: /\/schedule\.json(\?|$)/ };
+const DATA: Record<string, RegExp> = { events: /\/events\.json(\?|$)|\/v1\/events\?/, sports: /\/schedule\.json(\?|$)/ };
 
 export function watchFirstScreen(tab: () => string, region: () => string | null) {
   if (typeof MutationObserver === 'undefined' || document.visibilityState === 'hidden') return; // a background tab's times aren't a wait anyone sat through
