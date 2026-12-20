@@ -31,15 +31,15 @@ test('widgetFeed: the next week\'s events with a place, soonest first, slimmed',
 });
 
 test('widgetFeed: sessions by sport, at venues with a place, not canceled, from 3 hours ago to a week out', () => {
-  const occ = (id, o = {}) => ({ id, session_id: 's1', sport: 'volleyball', region: 'dallas', title: 'Open play', venue: 'Gym', city: 'Coppell', starts_at: '2026-11-28T23:00:00.000Z', ends_at: '2026-11-29T02:00:00.000Z', canceled: false, signup_url: 'https://example.test/s', ...o });
-  const f = widgetFeed({ region: DALLAS, now: NOW, sessions: [{ id: 's1', venueId: 'g' }, { id: 's2', venueId: 'nowhere' }], venues: [{ id: 'g', name: 'Gym', lat: 32.95, lng: -96.94 }, { id: 'nowhere', name: 'No pin' }],
+  const occ = (id, o = {}) => ({ id, session_id: 's1', sport: 'volleyball', region: 'dallas', title: 'Open play', venue: 'Gym', city: 'Coppell', lat: 32.95, lng: -96.94, starts_at: '2026-11-28T23:00:00.000Z', ends_at: '2026-11-29T02:00:00.000Z', canceled: false, signup_url: 'https://example.test/s', ...o });
+  const f = widgetFeed({ region: DALLAS, now: NOW,
     occurrences: [
       occ('b', { starts_at: '2026-11-30T00:00:00.000Z', sport: 'pickleball', signup_url: 'http://insecure.test/' }),
       occ('a', { level: 'All levels', price: '$5' }),
       occ('started', { starts_at: '2026-11-28T14:00:00.000Z' }), // 2 hours ago: still on
       occ('old', { starts_at: '2026-11-28T10:00:00.000Z' }),
       occ('canceled', { canceled: true }),
-      occ('nopin', { session_id: 's2' }),
+      occ('nopin', { lat: null, lng: null }),
       occ('later', { starts_at: '2026-12-09T00:00:00.000Z' }),
       occ('elsewhere', { region: 'austin' }),
     ] });
@@ -54,8 +54,7 @@ test('runWidgetFeeds: one file per city from the published feeds', () => {
   after(() => rmSync(dir, { recursive: true, force: true }));
   writeFileSync(join(dir, 'events.json'), JSON.stringify({ events: [ev('x')] }));
   mkdirSync(join(dir, 'regions', 'dallas'), { recursive: true });
-  writeFileSync(join(dir, 'regions', 'dallas', 'schedule.json'), JSON.stringify({ sessions: [{ id: 's1', venueId: 'g' }], venues: [{ id: 'g', lat: 32.9, lng: -96.9 }] }));
-  writeFileSync(join(dir, 'regions', 'dallas', 'occurrences.json'), JSON.stringify({ occurrences: [{ id: 'o', session_id: 's1', sport: 'volleyball', region: 'dallas', starts_at: '2026-11-29T00:00:00.000Z', title: 'Open' }] }));
+  writeFileSync(join(dir, 'regions', 'dallas', 'occurrences.json'), JSON.stringify({ occurrences: [{ id: 'o', session_id: 's1', sport: 'volleyball', region: 'dallas', lat: 32.9, lng: -96.9, starts_at: '2026-11-29T00:00:00.000Z', title: 'Open' }] }));
   const counts = runWidgetFeeds({ dataDir: dir, regions: [DALLAS, { id: 'nowhere', name: 'Nowhere' }], now: NOW });
   assert.deepEqual(counts, { dallas: { events: 1, sessions: 1 } });
   const f = JSON.parse(readFileSync(join(dir, 'widget', 'dallas.json'), 'utf8'));

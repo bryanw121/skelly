@@ -42,8 +42,8 @@ test('an evening post is dated where it was posted, in Austin and in Seattle', (
 test('the widget counts days on its city clock', () => {
   const region = { id: 'seattle', name: 'Seattle, WA', timezone: 'America/Los_Angeles' };
   const events = [{ id: 'e1', region: 'seattle', title: 'Tonight', startDate: '2026-12-04', lat: 47.6, lng: -122.3, sourceUrl: 'https://example.test/e' }];
-  const occurrences = [{ id: 'o1', region: 'seattle', sport: 'volleyball', session_id: 's1', title: 'Open gym', starts_at: '2026-12-05T03:30:00Z' }];
-  const out = widgetFeed({ region, events, occurrences, sessions: [{ id: 's1', venueId: 'v1' }], venues: [{ id: 'v1', name: 'Gym', lat: 47.6, lng: -122.3 }], now: Date.parse('2026-12-05T03:00:00Z') });
+  const occurrences = [{ id: 'o1', region: 'seattle', sport: 'volleyball', session_id: 's1', title: 'Open gym', lat: 47.6, lng: -122.3, starts_at: '2026-12-05T03:30:00Z' }];
+  const out = widgetFeed({ region, events, occurrences, now: Date.parse('2026-12-05T03:00:00Z') });
   assert.deepEqual(out.events.map((e) => e.id), ['e1'], '7 PM Friday in Seattle: tonight is still today');
   assert.match(out.sessions.volleyball[0].url, /day=2026-12-04/, 'a 7:30 PM session links to its own day');
 });

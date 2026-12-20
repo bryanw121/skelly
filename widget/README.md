@@ -9,14 +9,14 @@
 3. Long-press the home screen → **+** → **Scriptable** → pick small, medium or large → **Add Widget**.
 4. Long-press the widget → **Edit Widget** → Script: **Skelly**. Parameter (optional):
    - `events` (default), `volleyball`, `pickleball` or `ice_skating`
-   - add a city to skip location: `events, dallas` (`austin`, `dallas` or `houston`)
+   - add a city to skip location: `events, dallas` (any city Skelly covers: `austin`, `dallas`, `houston`, `seattle`)
 5. Allow location **While Using** when asked. It stays on the phone: the widget downloads the city's list and works out distances itself.
 
 Small shows the nearest one; medium the nearest 3 tiles; large 6. It refreshes about every 30 minutes and keeps the last copy for when the phone is offline.
 
 ## The data
 
-`https://bryanw121.github.io/skelly/data/widget/<city>.json`, written by `scripts/widget-feed.mjs` (`lib/widget.js`) after every events refresh: the next 7 days' events and sport sessions that have a place on the map, slimmed to what a widget draws (a few dozen KB, against ~0.5 MB for the full feed).
+`https://skellyevents.com/v1/widget/<city>` (`lib/widget.js`, through the gate like every other read): the next 7 days' events and sport sessions that have a place on the map, slimmed to what a widget draws (a few dozen KB, against ~0.5 MB for the full feed).
 
 ## Later: the App Store app
 

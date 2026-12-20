@@ -24,10 +24,11 @@ test('/v1, /v1/ and /v1/<route> all reach the API', () => {
 });
 
 // #330: people's calendar apps keep asking at the address they were given before Dec 20 2026.
-test('a calendar reaches the API at its address and at its old one, and no rule caches either', () => {
+test('a calendar and a widget reach the API at their address and at their old one, and no rule caches either', () => {
   for (const p of ['/v1/calendar/austin/ice_skating.ics', '/data/regions/austin/ice_skating.ics']) assert.equal(goesTo(p), '/api/v1?route=calendar/austin/ice_skating.ics', p);
+  for (const p of ['/v1/widget/austin.json', '/data/widget/austin.json']) assert.equal(goesTo(p), '/api/v1?route=widget/austin.json', `${p}: where installed iPhone widgets ask`);
   assert.match(goesTo('/data/regions/austin/schedule.json'), /github\.io.*\/data\/regions\/austin\/schedule\.json$/);
   const { headers } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
   const cached = (p) => headers.some((h) => new RegExp(`^${h.source}$`).test(p));
-  assert.deepEqual([cached('/data/regions/austin/ice_skating.ics'), cached('/data/regions/austin/schedule.json'), cached('/data/index.json')], [false, true, true]);
+  assert.deepEqual([cached('/data/regions/austin/ice_skating.ics'), cached('/data/widget/austin.json'), cached('/data/regions/austin/schedule.json'), cached('/data/index.json')], [false, false, true, true]);
 });

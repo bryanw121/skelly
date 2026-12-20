@@ -24,8 +24,7 @@ test('the widget feed has every field the iPhone widget requires', () => {
   const feed = widgetFeed({
     region, now,
     events: [{ id: 'e', region: 'r', title: 'T', kind: 'popup', startDate: '2026-12-06', lat: 1, lng: 2 }],
-    occurrences: [{ id: 'o', region: 'r', session_id: 's', sport: 'volleyball', title: 'Open play', starts_at: '2026-12-06T20:00:00Z' }],
-    sessions: [{ id: 's', venueId: 'v' }], venues: [{ id: 'v', name: 'Gym', lat: 1, lng: 2 }],
+    occurrences: [{ id: 'o', region: 'r', session_id: 's', sport: 'volleyball', title: 'Open play', lat: 1, lng: 2, starts_at: '2026-12-06T20:00:00Z' }],
   });
   for (const f of required('WidgetFeed')) assert.ok(f in feed, `feed.${f}`);
   for (const f of required('RegionRef')) assert.ok(f in feed.region, `region.${f}`);
