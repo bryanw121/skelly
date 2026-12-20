@@ -5,6 +5,10 @@
 //   GET /v1                         what's here
 //   GET /v1/token                   a visitor token for the site and app (15 minutes)
 //   GET /v1/events?city=&from=&to=  events in a city over a window (or &day=)
+//   GET /v1/events?city=&ids=a,b    those events (50 at most), over every day the caller may see
+//   GET /v1/event-index?city=&q=    every event of the city in a short row (when, where, what kind), over
+//                                   every day the caller may see: counts, filters and sorting without
+//                                   the events; the ones on screen come from &ids=
 //   GET /v1/sessions?city=&sport=&from=&to=   sports sessions (dated occurrences)
 //   GET /v1/days?city=&from=&to=    per day: how many events and sessions (the day chips, calendar dots)
 //   GET /v1/programs?city=&sport=   leagues and tournaments open for sign-up in a city, and its
@@ -33,6 +37,7 @@ import { loadRegions } from '../lib/regions.js';
 import { occurrenceDate } from '../lib/occurrences.js';
 import { afterAnswer, createReserve, vercelStore } from '../lib/reserve.js';
 import { today, addDays } from '../lib/time.js';
+import { indexOn, searchIds } from '../lib/event-index.js';
 import { eventsView, viewParams, dayCounts } from '../lib/v1-views.js';
 import { gateSecret, identify, tokenCaller, runGate, issueToken, networkOf, clientIp, allowance, createLocalGate, VISITOR_DAYS } from '../lib/gate.js';
 
@@ -42,6 +47,9 @@ const realDate = (d) => DATE.test(d) && addDays(d, 0) === d;
 /** The site's own addresses: only they may ask for visitor tokens from a browser. */
 export const OWN_ORIGIN = /^https:\/\/((www\.)?skellyevents\.com|[\w-]+\.vercel\.app)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 export const DEFAULT_DAYS = 7;
+/** Events asked for by id in one call, and index rows in one answer (no city has half as many yet). */
+export const MAX_IDS = 50, INDEX_ROWS = 1000;
+const EVENT_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const MEMO_MS = 60_000;
 /** How long someone on the site waits for the database before the reserve copy answers (a function gets 10 s in all). */
 export const DB_WAIT_MS = 4000;
@@ -62,12 +70,12 @@ export function cityOf(id, regions) {
 
 /**
  * The window asked for: from..to (or day), inside today-1 .. today+days in the city's time zone.
- * { from, to } or { error }.
+ * `span`: how many days when the call names no end. { from, to } or { error }.
  */
-export function parseWindow(params, { timeZone, days, now = new Date() }) {
+export function parseWindow(params, { timeZone, days, span = DEFAULT_DAYS, now = new Date() }) {
   const t = today(now, timeZone);
   let from = params.get('day') ?? params.get('from') ?? t;
-  let to = params.get('day') ?? params.get('to') ?? addDays(from, DEFAULT_DAYS - 1);
+  let to = params.get('day') ?? params.get('to') ?? addDays(from, span - 1);
   if (!realDate(from) || !realDate(to)) return { error: 'from, to and day are YYYY-MM-DD' };
   if (to < from) return { error: 'to must not be before from' };
   const last = addDays(t, days - 1);
@@ -107,10 +115,14 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
 
   /** What each route reads for a city, whole: an answer pages and filters it, the reserve copy keeps it. */
   const READS = {
-    events: async (conn, c, w) => {
+    events: async (conn, c, w, ids = null) => {
       // One city in the query (not filtered here), so a miss moves only that city's rows.
-      const r = await queryEvents(conn, { region: c.id, from: w.from, to: w.to });
+      const r = await queryEvents(conn, { region: c.id, from: w.from, to: w.to, ids });
       return { generatedAt: r.generatedAt, rows: r.events };
+    },
+    'event-index': async (conn, c) => {
+      const r = await queryParts(conn, c.id, ['eventIndex']);
+      return { generatedAt: r.generatedAt, rows: r.parts.eventIndex ?? [] };
     },
     sessions: async (conn, c, w, sport = null) => {
       const r = await queryOccurrences(conn, { sport, region: c.id, from: w.from, to: w.to });
@@ -169,11 +181,11 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     if (route === '') {
       return send(200, {
         name: 'Skelly API', version: 1, docs: 'https://skellyevents.com/developers',
-        endpoints: ['/v1/events?city=&from=&to=&category=&q=&near=', '/v1/sessions?city=&sport=&from=&to=', '/v1/days?city=&from=&to=', '/v1/programs?city=&sport=', '/v1/cities', '/v1/places?city=&kind=', '/v1/sources?city=', '/v1/courts?city=&sport=', '/v1/token'],
+        endpoints: ['/v1/events?city=&from=&to=&category=&q=&near=', '/v1/events?city=&ids=', '/v1/event-index?city=&q=', '/v1/sessions?city=&sport=&from=&to=', '/v1/days?city=&from=&to=', '/v1/programs?city=&sport=', '/v1/cities', '/v1/places?city=&kind=', '/v1/sources?city=', '/v1/courts?city=&sport=', '/v1/token'],
         cities: allCities().map((c) => c.id),
       });
     }
-    if (!['token', 'events', 'sessions', 'days', 'programs', 'cities', 'places', 'sources', 'courts'].includes(route)) return send(404, { error: 'no such endpoint' });
+    if (!['token', 'events', 'event-index', 'sessions', 'days', 'programs', 'cities', 'places', 'sources', 'courts'].includes(route)) return send(404, { error: 'no such endpoint' });
 
     const secret = gateSecret(env);
     if (!secret) { res.setHeader('retry-after', '30'); return send(503, { error: 'temporarily unavailable' }); }
@@ -258,11 +270,11 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
       return send(200, body);
     };
     /** One whole list, a page at a time: `head` starts the answer. */
-    const list = async (key, load, { head = {}, rowsOf = (r) => r.rows, fromCopy } = {}) => {
+    const list = async (key, load, { head = {}, rowsOf = (r) => r.rows, fromCopy, most = allow.rows } = {}) => {
       let r;
       try { r = await read(route, key, load, fromCopy); } catch { return nothing(); }
       const rows = rowsOf(r);
-      const size = Math.min(allow.rows, Math.max(1, Number(url.searchParams.get('limit')) || allow.rows));
+      const size = Math.min(most, Math.max(1, Number(url.searchParams.get('limit')) || most));
       const p = page(rows, url.searchParams.get('cursor'), size);
       if (p.error) return send(400, { error: p.error });
       return answer({ ...head, generatedAt: r.generatedAt, ...r.extra, total: rows.length, data: p.data, next: p.next });
@@ -286,7 +298,9 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
       return list(city.id, () => READS.places(conn, city), { head, rowsOf: (r) => (kind ? r.rows.filter((x) => x.kind === kind) : r.rows) });
     }
     if (route === 'sources') return list(city.id, () => READS.sources(conn, city), { head });
-    const w = parseWindow(url.searchParams, { timeZone: zoneOf(city), days: allow.days, now: now() });
+    const asked = route === 'events' ? url.searchParams.get('ids') : null, ids = asked == null ? null : [...new Set(asked.split(','))].sort();
+    if (ids && (ids.length > MAX_IDS || !ids.every((id) => EVENT_ID.test(id)))) return send(400, { error: `ids are up to ${MAX_IDS} event ids, with commas` });
+    const w = parseWindow(url.searchParams, { timeZone: zoneOf(city), days: allow.days, now: now(), ...(ids || route === 'event-index' ? { span: allow.days } : {}) });
     if (w.error) return send(400, { error: w.error });
     const size = Math.min(allow.rows, Math.max(1, Number(url.searchParams.get('limit')) || allow.rows));
     const sport = route !== 'events' ? url.searchParams.get('sport') : null;
@@ -294,13 +308,18 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
 
     const view = viewParams(url.searchParams);
     if (view.error) return send(400, { error: view.error });
-    const key = `${city.id}|${w.from}|${w.to}|`;
+    const key = `${city.id}|${w.from}|${w.to}|${ids ?? ''}`;
     // The copy holds every day: the rows the queries' own windows would give.
     const inWindow = {
-      events: (rows) => rows.filter((e) => e.startDate <= w.to && (e.endDate ?? e.startDate) >= w.from),
+      events: (rows) => rows.filter((e) => e.startDate <= w.to && (e.endDate ?? e.startDate) >= w.from && (!ids || ids.includes(e.id))),
       sessions: (rows) => rows.filter((o) => { const d = occurrenceDate(o); return d >= w.from && d <= w.to && (!sport || o.sport === sport); }),
     };
-    const rowsOn = (what) => read(what, key + (what === 'sessions' ? sport ?? '' : ''), () => READS[what](conn, city, w, what === 'sessions' ? sport : null), inWindow[what]);
+    const rowsOn = (what) => read(what, key + (what === 'sessions' ? sport ?? '' : ''), () => READS[what](conn, city, w, what === 'sessions' ? sport : ids), inWindow[what]);
+    if (route === 'event-index') {
+      let found = null;
+      if (view.q) try { found = searchIds((await rowsOn('events')).rows, view.q); } catch { return nothing(); }
+      return list(city.id, () => READS['event-index'](conn, city), { head: { ...head, from: w.from, to: w.to }, most: INDEX_ROWS, rowsOf: (r) => indexOn(r.rows, w).filter((x) => !found || found.has(x.id)) });
+    }
 
     let rows, generatedAt;
     try {

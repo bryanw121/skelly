@@ -209,7 +209,7 @@ test('/v1 end to end: token, events by city and day in pages, sessions, limits, 
 test('the live check: passes on a working gate, names what fails', async () => {
   const { checkGate } = await import('../lib/gate-check.js');
   // A gate whose events were loaded this many hours ago, checked over HTTP as the workflow does.
-  const check = async (hoursAgo, { parts = ['counts', 'venues', 'sessionSources', 'courts'], store = memoryStore(), old = closedSessions, ...opts } = {}) => {
+  const check = async (hoursAgo, { parts = ['counts', 'eventIndex', 'venues', 'sessionSources', 'courts'], store = memoryStore(), old = closedSessions, ...opts } = {}) => {
     const db = await freshDb();
     await writeEvents(db, { events: [{ id: 'evt-live', category: 'popup', title: 'Pop-up', startDate: '2026-12-05', sourceUrl: 'https://x.test/1', region: 'austin' }], at: new Date(NOW - hoursAgo * 3_600_000) });
     await writeParts(db, parts.map((part) => ({ region: 'austin', part, data: part === 'courts' ? { venues: [] } : [] })), NOW - hoursAgo * 3_600_000);
@@ -219,9 +219,9 @@ test('the live check: passes on a working gate, names what fails', async () => {
     try { return (await checkGate(`http://127.0.0.1:${server.address().port}`, { now: NOW, pause: () => new Promise((r) => setTimeout(r, 50)), ...opts })).filter((r) => !r.ok).map((r) => r.name); } finally { server.close(); }
   };
   assert.deepEqual(await check(12.5), [], 'the night between two refreshes is fine');
-  const stale = ['the events', 'the cities', 'the places', 'the sources', 'the court calendars'].map((n) => `${n} are as fresh as the site's`);
+  const stale = ['the events', 'the cities', 'the index of events', 'the places', 'the sources', 'the court calendars'].map((n) => `${n} are as fresh as the site's`);
   assert.deepEqual(await check(20), stale, 'a refresh whose load was missed (#330)');
-  assert.deepEqual(await check(1, { parts: ['counts', 'venues', 'sessionSources'] }), [stale.at(-1)], 'calendars nobody ever wrote');
+  assert.deepEqual(await check(1, { parts: ['counts', 'eventIndex', 'venues', 'sessionSources'] }), [stale.at(-1)], 'calendars nobody ever wrote');
   assert.deepEqual(await check(1, { parts: [], justDeployed: true }), [], 'right after the deploy that adds them');
   const open = (req, res) => res.end(JSON.stringify({ occurrences: [{ id: 'a' }] }));
   assert.deepEqual(await check(1, { old: open }), ['the old /api/sessions gives no data'], 'the door without a limit is open again (#330)');

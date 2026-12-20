@@ -39,8 +39,9 @@ export const SEARCH_TAGS = [
   { id: 'free', label: 'Free', words: ['free admission', 'free entry', 'free to attend'] },
 ];
 const hasWords = (hay, words) => words.some((w) => hay.includes(` ${w} `));
-/** The search tags an event has, in SEARCH_TAGS order. */
+/** The search tags an event has, in SEARCH_TAGS order (a /v1/event-index row brings them as `topics`). */
 export function searchTags(ev) {
+  if (ev?.topics) return ev.topics;
   const title = ` ${fold(ev?.title)} `, hay = ` ${fold(`${ev?.title ?? ''} ${ev?.description ?? ''}`)} `;
   const market = MARKET_LIKE.test(title);
   return SEARCH_TAGS.filter((t) => hasWords(t.incidental && market ? title : hay, t.words) || (t.id === 'free' && /^\s*free\b/i.test(ev?.price ?? ''))).map((t) => t.id);

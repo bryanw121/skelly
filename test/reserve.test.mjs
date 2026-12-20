@@ -8,6 +8,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { wrapPglite, migrate } from '../lib/db.js';
 import { writeEvents } from '../lib/events.js';
 import { writeParts } from '../lib/city-parts-db.js';
+import { eventIndex } from '../lib/event-index.js';
 import { writePrograms } from '../lib/programs-db.js';
 import { createReserve, vercelStore, KEEP_HOURS, LAST_DAYS, RETRY_MINUTES } from '../lib/reserve.js';
 import { BUDGET, BUSY_MESSAGE, LIMITS, createLocalGate, newApiKey } from '../lib/gate.js';
@@ -23,10 +24,11 @@ async function seeded() {
   const db = wrapPglite(new PGlite());
   await migrate(db, { log: quiet });
   const ev = (id, region, startDate, extra = {}) => ({ id, category: 'popup', title: id, startDate, sourceUrl: `https://x.test/${id}`, region, ...extra });
-  await writeEvents(db, { at: new Date(NOW), events: [
+  const events = [
     ev('today', 'austin', '2026-12-19'), ev('run', 'austin', '2026-12-01', { endDate: '2027-01-02', category: 'seasonal' }), ev('next-week', 'austin', '2026-12-27'),
     ev('listed', 'austin', '2026-12-18', { endDate: '2027-01-03', dates: ['2026-12-18', '2027-01-03'] }), ev('west', 'seattle', '2026-12-19'),
-  ] });
+  ];
+  await writeEvents(db, { at: new Date(NOW), events });
   await db.query("insert into scrape_runs (started_at, finished_at, generated_at, ok) values ($1::text::timestamptz, $1::text::timestamptz, $1::text::timestamptz, true)", [AT]);
   for (const [id, sport, day, at] of [['vb1', 'volleyball', '2026-12-20', '2026-12-21T01:00:00Z'], ['vb2', 'volleyball', '2026-12-28', '2026-12-29T01:00:00Z'], ['pb1', 'pickleball', '2026-12-20', '2026-12-20T15:00:00Z']]) {
     await db.query("insert into sources (id, sport, region) values ($1, $2, 'austin')", [`s-${id}`, sport]);
@@ -37,7 +39,7 @@ async function seeded() {
     [id, sport, day, at, JSON.stringify({ id, sport, region: 'austin', timezone: 'America/Chicago', starts_at: at, title: id })]);
   }
   await writePrograms(db, { generatedAt: AT, programs: [{ id: 'p1', sport: 'volleyball', region: 'austin' }, { id: 'p2', sport: 'pickleball', state: 'TX' }, { id: 'p3', sport: 'volleyball', region: 'seattle' }] });
-  const parts = { counts: { sessions: 3, venues: 1 }, venues: [{ id: 'v1' }], publicCourts: { note: 'Bring a net', courts: [{ id: 'c1' }] }, openHours: [{ id: 'h1' }], markets: [{ id: 'm1' }], sessionSources: [{ id: 's1' }], eventSources: [{ id: 's2' }],
+  const parts = { counts: { sessions: 3, venues: 1 }, venues: [{ id: 'v1' }], publicCourts: { note: 'Bring a net', courts: [{ id: 'c1' }] }, openHours: [{ id: 'h1' }], markets: [{ id: 'm1' }], sessionSources: [{ id: 's1' }], eventSources: [{ id: 's2' }], eventIndex: eventIndex(events.filter((e) => e.region === 'austin')),
     courts: { errors: [{ venue: 'x' }], venues: [{ id: 'f', facilities: [{ courts: [{ name: '1', days: { '2026-12-20': [['09:00', '10:00']], '2027-06-01': [] } }] }] }] } };
   await writeParts(db, Object.entries(parts).map(([part, data]) => ({ region: 'austin', part, data })), NOW);
   return db;
@@ -75,6 +77,7 @@ async function serve({ store = memoryStore(), db: real, ...opts } = {}) {
 
 const PATHS = [
   'cities', 'events?city=austin', 'events?city=austin&limit=1&cursor=o1', 'events?city=austin&day=2027-01-03', 'events?city=austin&category=seasonal&to=2027-01-20', 'events?city=austin&q=next&to=2027-01-20', 'events?city=seattle',
+  'events?city=austin&ids=next-week,run,west', 'event-index?city=austin', 'event-index?city=austin&q=next', 'event-index?city=austin&from=2027-01-03&to=2027-01-03',
   'sessions?city=austin', 'sessions?city=austin&sport=volleyball&to=2027-02-10', 'sessions?city=austin&day=2026-12-20', 'days?city=austin&to=2027-01-10', 'days?city=austin&sport=pickleball',
   'programs?city=austin', 'programs?city=austin&sport=volleyball', 'places?city=austin', 'places?city=austin&kind=court', 'sources?city=austin', 'courts?city=austin', 'courts?city=austin&sport=pickleball',
 ];

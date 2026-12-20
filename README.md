@@ -317,7 +317,9 @@ Skelly's data is moving behind one gate (`api/v1.js`, `lib/gate.js`; design: the
 2026). The public files below still work while the site and vteam move over; once they have, data is no longer
 published anywhere, and `/v1` is the only way to read it.
 
-- **Endpoints:** `GET /v1` (cities), `GET /v1/events?city=austin&from=&to=` (or `&day=`), `GET /v1/sessions?city=&sport=&from=&to=`,
+- **Endpoints:** `GET /v1` (cities), `GET /v1/events?city=austin&from=&to=` (or `&day=`, or `&ids=a,b`: up to 50 events
+  by id), `GET /v1/event-index?city=&q=` (every event of the city in a short row: when, where, what kind; no words, no link),
+  `GET /v1/sessions?city=&sport=&from=&to=`,
   `GET /v1/programs?city=&sport=`, `GET /v1/cities` (names, time zones, counts), `GET /v1/places?city=&kind=` (`venue`,
   `court`, `hours` for all-day open play, `market`), `GET /v1/sources?city=` (what feeds the city, and whether it works),
   `GET /v1/courts?city=&sport=` (opening hours and booked times),
@@ -325,7 +327,8 @@ published anywhere, and `/v1` is the only way to read it.
   only from the site's own origins).
 - **On the site:** `web/v1.ts` is the page's client (keeps the visitor token, renews it, reads lists page by page). First
   to use it: the map's counts for the other cities (`web/city-counts.ts`), with the published file as a stand-in while
-  there is one. `test/published-reads.test.mjs` lists the published files the site still reads; it only shrinks.
+  there is one. The Events list is next: it counts, filters and sorts on `/v1/event-index` (`lib/event-index.js`), so the
+  phone's location stays on it, and asks for the events on screen with `&ids=`. `test/published-reads.test.mjs` lists the published files the site still reads; it only shrinks.
 - **Who is asking:** an API key (`authorization: Bearer sk_...`), a visitor token (`x-skelly-visitor`), or nobody.
 - **Limits** (`LIMITS`, `PLANS`): visitors 60 a minute and 600 an hour, per token and per network (IPv4 /24, IPv6 /48);
   no token 10 a minute; keys by plan (free: 10 a minute, 1,000 a month, 7 days ahead; partner: more). Over a limit:
@@ -521,6 +524,7 @@ lib/skedda.js            Skedda fetch, recurrence expansion, opening hours
 lib/check.js             live re-check of one session (behind api/check.js)
 lib/pipeline.js          runScrape + buildCourts: the scheduled jobs, with injectable paths / fetch / clock
 lib/reserve.js           the copy /v1 answers visitors from when the budget is spent or the database is down
+lib/event-index.js       a city's events in short rows, for counting, filtering and sorting (/v1/event-index)
 lib/city-parts.js        a city's venues, courts, markets and sources for /v1 (stored by lib/city-parts-db.js)
 lib/db.js                Postgres storage: connect, migrate, writeRun / persistRun, API reads (see Database)
 lib/devalue.js           reads Nuxt's __NUXT_DATA__ payload (Reclub pages)

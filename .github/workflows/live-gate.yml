@@ -7,7 +7,7 @@ on:
     - cron: '37 */6 * * *'
   push:
     branches: [main]
-    paths: ['api/v1.js', 'api/sessions.js', 'lib/gate.js', 'lib/reserve.js', 'vercel.json', 'db/**']
+    paths: ['api/v1.js', 'api/sessions.js', 'lib/gate.js', 'lib/reserve.js', 'lib/event-index.js', 'vercel.json', 'db/**']
   workflow_dispatch:
 
 permissions:
