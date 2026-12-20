@@ -74,7 +74,7 @@ test('migrations: apply cleanly, and a second run applies nothing', async () => 
     assert.deepEqual(await migrate(db, { log: (l) => logs.push(l) }), { applied: ['0001_init', '0002_events', '0003_usage', '0004_usage_props_objects', '0005_gate', '0006_gate_budget', '0007_programs', '0008_push', '0009_city_parts', '0010_job_files'] });
     assert.deepEqual(logs, ['applied 0001_init.sql', 'applied 0002_events.sql', 'applied 0003_usage.sql', 'applied 0004_usage_props_objects.sql', 'applied 0005_gate.sql', 'applied 0006_gate_budget.sql', 'applied 0007_programs.sql', 'applied 0008_push.sql', 'applied 0009_city_parts.sql', 'applied 0010_job_files.sql']);
     assert.deepEqual(await migrate(db, { log: (l) => logs.push(l) }), { applied: [] });
-    assert.equal(logs.length, 9);
+    assert.equal(logs.length, 10);
     const versions = await db.query('select version, checksum from schema_migrations');
     assert.deepEqual(versions.map((r) => r.version), ['0001_init', '0002_events', '0003_usage', '0004_usage_props_objects', '0005_gate', '0006_gate_budget', '0007_programs', '0008_push', '0009_city_parts', '0010_job_files']);
     assert.match(versions[0].checksum, /^[0-9a-f]{64}$/);
