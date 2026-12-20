@@ -324,7 +324,8 @@ published anywhere, and `/v1` is the only way to read it.
   `GET /v1/programs?city=&sport=` (`errors`: the city's sources the last check couldn't read), `GET /v1/cities?sport=` (names, time zones, counts; with a sport, `days`: how many sessions of it are on there each day, yesterday through a week ahead), `GET /v1/places?city=&kind=` (`venue`,
   `court`, `hours` for all-day open play, `market`), `GET /v1/sources?city=` (what feeds the city, whether it works, and `lists`: how much it lists there),
   `GET /v1/courts?city=&sport=` (opening hours and booked times),
-  each paged (`data`, `next`; pass `&cursor=<next>`), and `GET /v1/token` (a 15-minute visitor token for the site and app,
+  each paged (`data`, `next`; pass `&cursor=<next>`), `GET /v1/widget/<city>` (the home screen widget's week, one answer;
+  `GET /v1/widget` is the cities it picks the nearest from), and `GET /v1/token` (a 15-minute visitor token for the site and app,
   only from the site's own origins).
 - **On the site:** `web/v1.ts` is the page's client (keeps the visitor token, renews it, reads lists page by page). Four
   things use it, each with the published file as a stand-in while there is one: the map's counts for the other cities
@@ -374,6 +375,8 @@ database and never writes into one. Instead it publishes a feed, and consumers p
   (the day its source's page changed after it was checked), both null otherwise.
 - **`/v1/calendar/<city>/<sport>.ics`**: the same occurrences as a calendar to subscribe to (`lib/ics.js`). The old address,
   `/data/regions/<city>/<sport>.ics`, leads there too (`vercel.json`); the `.ics` files under `public/data/` are for GitHub Pages only.
+  Widgets work the same way: `/v1/widget/<city>` (`lib/widget.js`), and `/data/widget/<city>.json` leads there too. Both are
+  answered from the reserve copy while it is under 6 hours old, so phones asking all day don't keep the database awake.
   Cancelled sessions stay in with `STATUS:CANCELLED` and every occurrence keeps its UID, so a move shows as a move.
 - **`public/data/programs.json`** (`https://bryanw121.github.io/skelly/data/programs.json`): leagues and
   tournaments open for sign-up, every sport and region, built twice a day by `scripts/programs.mjs` from the readers in

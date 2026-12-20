@@ -9,14 +9,14 @@
 //   2. Long-press the home screen → + → Scriptable → pick a size → Add Widget.
 //   3. Long-press the widget → Edit Widget → Script: Skelly. Parameter (optional):
 //        events (default), volleyball, pickleball or ice_skating
-//        add a city to skip location: "events, dallas" (austin, dallas or houston)
+//        add a city to skip location: "events, dallas" (any city Skelly covers)
 //   4. The first run asks for your location ("While Using"). It stays on the phone: the widget
 //      downloads the city's list and works out distances itself.
 //
-// Data: https://bryanw121.github.io/skelly/data/widget/<city>.json, rebuilt with every scrape.
+// Data: https://skellyevents.com/v1/widget (the cities) and /v1/widget/<city> (its next week).
 
-const DATA = 'https://bryanw121.github.io/skelly/data/';
-const CITIES = { austin: [30.2672, -97.7431], dallas: [32.8, -96.95], houston: [29.7604, -95.3698] };
+const DATA = 'https://skellyevents.com/v1/widget';
+const PICTURES = 'https://skellyevents.com/data/';
 const SPORTS = { volleyball: 'VOLLEYBALL', pickleball: 'PICKLEBALL', ice_skating: 'ICE SKATING' };
 const BLUE = new Color('#1f4fd1');
 const INK = Color.dynamic(new Color('#0f151b'), new Color('#f3f5f7'));
@@ -36,31 +36,34 @@ const SYMBOL = { bag: 'bag', leaf: 'leaf', sparkles: 'sparkles', 'cup.and.saucer
 
 const param = String(args.widgetParameter ?? '').toLowerCase().split(/[\s,]+/).filter(Boolean);
 const topic = param.find((p) => SPORTS[p]) ?? 'events';
-const fixedCity = param.find((p) => CITIES[p]);
 
 function miles([a, b], [c, d]) {
   const r = Math.PI / 180, x = Math.sin(((c - a) * r) / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2;
   return 7917.6 * Math.asin(Math.sqrt(x));
 }
-async function where() {
-  if (fixedCity) return { at: CITIES[fixedCity], city: fixedCity, located: false };
+/** Where to look: { at, city, located }. `cities` come from Skelly, so a new one needs no new script. */
+async function where(cities) {
+  const fixed = cities.find((c) => param.includes(c.id));
+  if (fixed) return { at: fixed.center, city: fixed, located: false };
   try {
     Location.setAccuracyToKilometer();
     const l = await Location.current();
     const at = [l.latitude, l.longitude];
-    const city = Object.keys(CITIES).sort((x, y) => miles(at, CITIES[x]) - miles(at, CITIES[y]))[0];
+    const city = [...cities].sort((x, y) => miles(at, x.center) - miles(at, y.center))[0];
     return { at, city, located: true };
   } catch {
-    return { at: CITIES.austin, city: 'austin', located: false };
+    return { at: cities[0].center, city: cities[0], located: false };
   }
 }
-async function load(city) {
-  const fm = FileManager.local(), cache = fm.joinPath(fm.cacheDirectory(), `skelly-${city}.json`);
+/** An answer from Skelly, kept for when the phone is offline or Skelly says to wait. */
+async function load(path, name) {
+  const fm = FileManager.local(), cache = fm.joinPath(fm.cacheDirectory(), `skelly-${name}.json`);
   try {
-    const r = new Request(`${DATA}widget/${city}.json`); r.timeoutInterval = 15;
-    const feed = await r.loadJSON();
-    fm.writeString(cache, JSON.stringify(feed));
-    return feed;
+    const r = new Request(DATA + path); r.timeoutInterval = 15;
+    const got = await r.loadJSON();
+    if (r.response.statusCode !== 200) throw new Error(got.error);
+    fm.writeString(cache, JSON.stringify(got));
+    return got;
   } catch {
     return fm.fileExists(cache) ? JSON.parse(fm.readString(cache)) : null; // offline: the last copy
   }
@@ -82,7 +85,7 @@ function rows(feed, at) {
       const day = on ? today : e.start;
       const d = new Date(`${day}T12:00:00`);
       const when = `${day === today ? 'Today' : WEEKDAY(d)}${e.time ? ` ${short(clock(e.time))}` : ''}`;
-      out.push({ title: e.title, when, mi: miles(at, [e.lat, e.lng]), kind: KINDS[e.kind] ? e.kind : 'event', avatar: e.avatar ? `${DATA}${e.avatar}` : null, url: e.url, day, at: `${day} ${e.time ?? '12:00'}` });
+      out.push({ title: e.title, when, mi: miles(at, [e.lat, e.lng]), kind: KINDS[e.kind] ? e.kind : 'event', avatar: e.avatar ? `${PICTURES}${e.avatar}` : null, url: e.url, day, at: `${day} ${e.time ?? '12:00'}` });
     }
   } else {
     for (const s of feed.sessions?.[topic] ?? []) {
@@ -126,12 +129,13 @@ async function tile(parent, r, { w, h, big }) {
 }
 
 const family = config.widgetFamily ?? 'large';
-const { at, city, located } = await where();
-const feed = await load(city);
+const cities = (await load('', 'cities'))?.regions ?? [];
+const { at, city, located } = cities.length ? await where(cities) : {};
+const feed = city ? await load(`/${city.id}`, city.id) : null;
 const w = new ListWidget(); w.backgroundColor = BG; w.setPadding(12, 12, 12, 12);
 w.refreshAfterDate = new Date(Date.now() + 30 * 60e3);
 const title = `${topic === 'events' ? 'EVENTS' : SPORTS[topic]} NEAR YOU`;
-const cityName = { austin: 'Austin', dallas: 'Dallas–Fort Worth', houston: 'Houston' }[city];
+const cityName = city?.name.replace(/, [A-Z]{2}$/, '') ?? '';
 const list = feed ? rows(feed, at) : [];
 
 if (!list.length) {
