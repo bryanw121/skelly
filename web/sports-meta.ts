@@ -14,7 +14,7 @@ import { PROGRAM_VIEWS, type ViewState } from './view-state.ts';
 export type SportsMetaCtx = {
   st: Pick<ViewState, 'sport' | 'view'>;
   /** web/sports-data.ts */
-  data: { schedule: unknown; courts: { fetchedAt: string } | null; region: Region | null; folder: () => string };
+  data: { schedule: unknown; courts: { fetchedAt: string } | null; region: Region | null };
   booking: Pick<Booking, 'calendars'>;
   tz: () => string;
   programs: { meta: () => void };
@@ -23,7 +23,7 @@ export type SportsMetaCtx = {
 export function createSportsMeta({ st, data, booking, ...ctx }: SportsMetaCtx) {
   function schedule() {
     const sp = SPORTS[st.sport], now = Date.now(), ago = (iso: string) => agoText(iso, ctx.tz(), now), clock = (iso: string) => clockTime(iso, ctx.tz());
-    const from = data.schedule as MetaInput['schedule'];
+    const from = data.schedule as MetaInput['schedule'] & { calendars: string };
     const m = metaLine({ schedule: from, courts: data.courts, sport: st.sport, sportLabel: sp.label, sportFooter: sp.footer, regionId: data.region?.id ?? null,
       regionCourts: booking.calendars(), sourcesPage: 'sources.html', ago, clock });
     $('asof').textContent = m.asof;
@@ -35,8 +35,7 @@ export function createSportsMeta({ st, data, booking, ...ctx }: SportsMetaCtx) {
     $('sourceStatus').textContent = m.sourceStatus;
     drawFooter($('footer'), m.footer);
     drawSourceList($('sourceList'), sourceRows(from.sources, st.sport, ago));
-    // Calendar subscription for this sport (public/data/<sport>.ics, rebuilt every scrape).
-    const ics = new URL(`${data.folder()}${st.sport}.ics`, location.href).href;
+    const ics = new URL(`${from.calendars}${st.sport}.ics`, location.href).href;
     drawSubscribe($('subscribe'), { webcal: ics.replace(/^https?:/, 'webcal:'), https: ics, sport: sp.label.toLowerCase() });
   }
   return {

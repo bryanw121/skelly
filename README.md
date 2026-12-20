@@ -372,7 +372,8 @@ database and never writes into one. Instead it publishes a feed, and consumers p
   up at `signup_url`; `drop_in`: just show up, the page has details; `source`: no link of its own, `signup_url` is the
   source page), `check_failed` (the day its source last failed, so this is the last good listing) and `source_changed`
   (the day its source's page changed after it was checked), both null otherwise.
-- **`public/data/<sport>.ics`** (`volleyball.ics`, `ice_skating.ics`): the same occurrences as calendar subscriptions.
+- **`/v1/calendar/<city>/<sport>.ics`**: the same occurrences as a calendar to subscribe to (`lib/ics.js`). The old address,
+  `/data/regions/<city>/<sport>.ics`, leads there too (`vercel.json`); the `.ics` files under `public/data/` are for GitHub Pages only.
   Cancelled sessions stay in with `STATUS:CANCELLED` and every occurrence keeps its UID, so a move shows as a move.
 - **`public/data/programs.json`** (`https://bryanw121.github.io/skelly/data/programs.json`): leagues and
   tournaments open for sign-up, every sport and region, built twice a day by `scripts/programs.mjs` from the readers in

@@ -21,12 +21,19 @@
 //                                   /v1/sessions leaves out) and markets with no listed hours
 //   GET /v1/sources?city=           what feeds the city, whether each is working and how much it `lists` there
 //   GET /v1/courts?city=&sport=     court calendars: opening hours and booked times per court
+//   GET /v1/calendar/<city>/<sport>.ics   a sport's sessions as a calendar to subscribe to (lib/ics.js).
+//                                   /data/regions/<city>/<sport>.ics, the address before Dec 20 2026,
+//                                   lands here too, so calendars already subscribed keep updating
 //   events also take &category=, &q= (title, venue, tags) and &near=lat,lng (nearest first)
 //   ...&cursor=<next>               the next page, from the last answer's `next`
 //
 // When the day's budget is spent or the database is down, people on the site (a visitor token) still
 // get an answer, from the last whole copy of the city (lib/reserve.js), counted by this instance;
 // everyone else is turned away as before.
+//
+// A calendar app asks again all day, by itself, from servers that have no token. So a calendar comes
+// from that copy too while it is fresh (reserve.js KEEP_HOURS): its calls are counted by this instance,
+// at the rate of a caller without a token, and don't keep the database awake round the clock.
 //
 // Every caller gets the same fields from the same sources; plans differ in rate, volume and how
 // far ahead only. Answers are never cached by the CDN (the call has to be counted), so the
@@ -38,13 +45,17 @@ import { queryPrograms, stateOf } from '../lib/programs-db.js';
 import { queryCities, queryParts, cityRows, courtRows, placeRows, sourceRows, PLACE_KINDS, SOURCE_PARTS } from '../lib/city-parts-db.js';
 import { loadRegions } from '../lib/regions.js';
 import { occurrenceDate } from '../lib/occurrences.js';
-import { afterAnswer, createReserve, vercelStore } from '../lib/reserve.js';
+import { calendarName, toIcs } from '../lib/ics.js';
+import { KEEP_HOURS, afterAnswer, createReserve, vercelStore } from '../lib/reserve.js';
 import { today, addDays } from '../lib/time.js';
 import { indexOn, searchIds } from '../lib/event-index.js';
 import { eventsView, viewParams, dayCounts } from '../lib/v1-views.js';
 import { gateSecret, identify, tokenCaller, runGate, issueToken, networkOf, clientIp, allowance, createLocalGate, VISITOR_DAYS } from '../lib/gate.js';
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,39}$/;
+/** A sport's id has an underscore where it needs one (ice_skating). */
+const SPORT = /^[a-z0-9][a-z0-9_-]{0,39}$/;
+const CALENDAR = /^calendar\/([^/]+)\/([^/]+)\.ics$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const realDate = (d) => DATE.test(d) && addDays(d, 0) === d;
 /** The site's own addresses: only they may ask for visitor tokens from a browser. */
@@ -165,7 +176,8 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
 
   return async function handler(req, res) {
     const url = new URL(req.url, 'http://local');
-    const route = (url.searchParams.get('route') ?? url.pathname.replace(/^\/(api\/)?v1\/?/, '')).replace(/\/$/, '');
+    const path = (url.searchParams.get('route') ?? url.pathname.replace(/^\/(api\/)?v1\/?/, '')).replace(/\/$/, '');
+    const calendar = CALENDAR.exec(path), route = calendar ? 'calendar' : path;
     const origin = req.headers.origin ?? '';
     const own = OWN_ORIGIN.test(origin);
     res.setHeader('access-control-allow-origin', route === 'token' ? (own ? origin : 'null') : '*');
@@ -179,17 +191,20 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     }
     res.setHeader('content-type', 'application/json; charset=utf-8');
     res.setHeader('cache-control', 'private, no-store');
-    const send = (status, body) => { res.statusCode = status; res.end(JSON.stringify(body)); };
-    if (req.method !== 'GET') { res.setHeader('allow', 'GET'); return send(405, { error: 'GET only' }); }
+    const send = (status, body) => { res.statusCode = status; res.end(typeof body === 'string' ? body : JSON.stringify(body)); };
+    if (req.method !== 'GET' && !(calendar && req.method === 'HEAD')) { res.setHeader('allow', 'GET'); return send(405, { error: 'GET only' }); }
 
     if (route === '') {
       return send(200, {
         name: 'Skelly API', version: 1, docs: 'https://skellyevents.com/developers',
-        endpoints: ['/v1/events?city=&from=&to=&category=&q=&near=', '/v1/events?city=&ids=', '/v1/event-index?city=&q=', '/v1/sessions?city=&sport=&from=&to=', '/v1/days?city=&from=&to=', '/v1/programs?city=&sport=', '/v1/cities?sport=', '/v1/places?city=&kind=', '/v1/sources?city=', '/v1/courts?city=&sport=', '/v1/token'],
+        endpoints: ['/v1/events?city=&from=&to=&category=&q=&near=', '/v1/events?city=&ids=', '/v1/event-index?city=&q=', '/v1/sessions?city=&sport=&from=&to=', '/v1/days?city=&from=&to=', '/v1/programs?city=&sport=', '/v1/cities?sport=', '/v1/places?city=&kind=', '/v1/sources?city=', '/v1/courts?city=&sport=', '/v1/calendar/<city>/<sport>.ics', '/v1/token'],
         cities: allCities().map((c) => c.id),
       });
     }
-    if (!['token', 'events', 'event-index', 'sessions', 'days', 'programs', 'cities', 'places', 'sources', 'courts'].includes(route)) return send(404, { error: 'no such endpoint' });
+    if (!['token', 'events', 'event-index', 'sessions', 'days', 'programs', 'cities', 'places', 'sources', 'courts', 'calendar'].includes(route) || path === 'calendar') return send(404, { error: 'no such endpoint' });
+
+    const calendarCity = calendar && cityOf(calendar[1], allCities());
+    if (calendar && !(calendarCity && SPORT.test(calendar[2]))) return send(404, { error: 'no such calendar' });
 
     const secret = gateSecret(env);
     if (!secret) { res.setHeader('retry-after', '30'); return send(503, { error: 'temporarily unavailable' }); }
@@ -206,8 +221,9 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
       return send(gate.status, { error: gate.message, retryAfter: gate.retryAfter ?? null });
     };
     const unavailable = () => { res.setHeader('retry-after', '30'); return send(503, { error: 'temporarily unavailable' }); };
-    /** Someone on the site: never turned away for what others used or because the database is down. */
-    const person = caller.kind === 'visitor' || caller.kind === 'token';
+    const subscribed = calendar && caller.kind !== 'key'; // a key is counted as a key, in the database
+    /** Someone on the site, or their calendar: never turned away for what others used or because the database is down. */
+    const person = caller.kind === 'visitor' || caller.kind === 'token' || !!subscribed;
     const wait = person ? dbWaitMs : null;
 
     // Someone this instance already turned away, or a spent day: answered without waking the database.
@@ -216,6 +232,8 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     if (instead && !(instead.system && person)) return refuse(instead);
     const down = { ok: false, status: 503, retryAfter: 30, message: 'temporarily unavailable' };
     if (!instead && person && downUntil > at) instead = down;
+    const kept = !instead && subscribed ? await reserve.read(calendarCity.id, at) : null;
+    if (kept && at - kept.at < KEEP_HOURS * 3_600_000) instead = down; // fresh enough: the database sleeps on
     if (!instead) {
       const bytes = unreported;
       try {
@@ -283,10 +301,20 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
       if (p.error) return send(400, { error: p.error });
       return answer({ ...head, generatedAt: r.generatedAt, ...r.extra, total: rows.length, data: p.data, next: p.next });
     };
-    let city = null;
+    let city = calendarCity;
+    if (calendar) {
+      const sport = calendar[2], t = today(now(), zoneOf(city)), w = { from: t, to: addDays(t, allow.days - 1) };
+      let r;
+      try {
+        r = await read('sessions', `${city.id}|${w.from}|${w.to}|${sport}`, () => READS.sessions(conn, city, w, sport),
+          (rows) => rows.filter((o) => o.sport === sport && occurrenceDate(o) >= w.from && occurrenceDate(o) <= w.to));
+      } catch { return nothing(); }
+      res.setHeader('content-type', 'text/calendar; charset=utf-8');
+      return answer(toIcs(r.rows, { sport, name: calendarName(sport, city.name), generatedAt: r.generatedAt ?? now().toISOString(), timezone: zoneOf(city) }));
+    }
     if (route === 'cities') {
       const sp = url.searchParams.get('sport');
-      if (sp != null && !SLUG.test(sp)) return send(400, { error: 'sport is a slug like volleyball' });
+      if (sp != null && !SPORT.test(sp)) return send(400, { error: 'sport is a slug like volleyball' });
       return list('', () => readCities(conn), { rowsOf: (r) => cityRows(r.rows, sp) });
     }
 
@@ -296,7 +324,7 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     const bySport = (sp) => (rows) => (sp ? rows.filter((x) => x.sport === sp) : rows);
     if (route === 'programs' || route === 'courts') {
       const sp = url.searchParams.get('sport');
-      if (sp != null && !SLUG.test(sp)) return send(400, { error: 'sport is a slug like volleyball' });
+      if (sp != null && !SPORT.test(sp)) return send(400, { error: 'sport is a slug like volleyball' });
       if (route === 'programs') return list(`${city.id}|${sp ?? ''}`, () => READS.programs(conn, city, null, sp), { head, fromCopy: bySport(sp) });
       return list(city.id, () => READS.courts(conn, city), { head, rowsOf: (r) => courtRows(r.courts, { sport: sp, today: today(now(), zoneOf(city)), days: allow.days }) });
     }
@@ -312,7 +340,7 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
     if (w.error) return send(400, { error: w.error });
     const size = Math.min(allow.rows, Math.max(1, Number(url.searchParams.get('limit')) || allow.rows));
     const sport = route !== 'events' ? url.searchParams.get('sport') : null;
-    if (sport != null && !SLUG.test(sport)) return send(400, { error: 'sport is a slug like volleyball' });
+    if (sport != null && !SPORT.test(sport)) return send(400, { error: 'sport is a slug like volleyball' });
 
     const view = viewParams(url.searchParams);
     if (view.error) return send(400, { error: view.error });

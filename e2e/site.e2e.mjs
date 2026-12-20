@@ -3241,6 +3241,8 @@ test('site: Sports reads everything it shows from /v1 once it opens, and says wh
   }
   assert.deepEqual(said.v1, said.file);
   assert.ok(asked.some((a) => /^sessions.*cursor=o5$/.test(a)), 'a list of more than one page was compared');
+  // Subscribing is /v1's calendar too; on a copy without /v1 it is the file.
+  assert.equal(await page.locator('#subscribe a').first().getAttribute('href'), `${origin.replace('http:', 'webcal:')}/v1/calendar/austin/volleyball.ics`);
   // Another sport is its own week, and nothing else again; going back asks nothing.
   asked.length = 0;
   await page.locator('#sportsOpts [data-sport="ice_skating"]').click();

@@ -40,7 +40,7 @@
   },
   "headers": [
     {
-      "source": "/data/(.*)",
+      "source": "/data/((?!regions/[^/]+/[^/]+\\.ics$).*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -70,6 +70,10 @@
     {
       "source": "/v1/:route*",
       "destination": "/api/v1?route=:route*"
+    },
+    {
+      "source": "/data/regions/:city/:file([a-z0-9_-]+\\.ics)",
+      "destination": "/api/v1?route=calendar/:city/:file"
     },
     {
       "source": "/data/:path*",

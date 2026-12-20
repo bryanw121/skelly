@@ -8,15 +8,15 @@ import { sessionFromRow, type SessionRow } from './session-from-row.ts';
 import type { Program, ProgramsFeed, Schedule } from './types';
 
 export type Courts = { fetchedAt: string; venues?: (CourtVenue & { sport?: string; region?: string })[]; errors?: unknown[] };
-/** `every`: the published file, with every sport and day; else one sport's week. */
-export type CitySchedule = Schedule & { every?: boolean };
+/** `every`: the published file, with every sport and day; else one sport's week. `calendars`: what comes before `<sport>.ics` in the address of a calendar to subscribe to. */
+export type CitySchedule = Schedule & { every?: boolean; calendars?: string };
 type Answer<T> = { head: { generatedAt: string | null; errors?: unknown[]; courtsNote?: string | null }; rows: T[] };
 type Place = { kind: string };
 export type ListsCtx = {
   base: string;
   getJson: (url: string) => Promise<unknown>;
   /** /v1 on this page (web/v1.ts), or null where there is none. */
-  v1?: () => { whole: <T>(path: string) => Promise<Answer<T>> } | null;
+  v1?: () => { base?: string; whole: <T>(path: string) => Promise<Answer<T>> } | null;
   store?: Pick<Storage, 'getItem' | 'setItem'> | null;
   /** How long /v1 may take before the file is asked too. */
   slowMs: number;
@@ -61,10 +61,14 @@ export function createCityLists({ base, getJson, v1, store, slowMs }: ListsCtx) 
       return read; // why it failed
     }
   }
+  /** Where the city's files are; data/ itself without an index. */
+  const folder = (city: string) => (city ? `${base}regions/${city}/` : base);
+  /** /v1's calendars wherever there is a /v1, even while its lists are slow: someone's calendar app keeps the address for good. */
+  const calendars = (city: string) => { const api = city && v1?.()?.base; return api ? `${api}calendar/${city}/` : folder(city); };
   return {
-    schedule: (city: string, sport: string, from: string, to: string) => first<CitySchedule>('schedule', city && `${city} ${sport}`,
+    schedule: async (city: string, sport: string, from: string, to: string): Promise<CitySchedule> => ({ ...await first<CitySchedule>('schedule', city && `${city} ${sport}`,
       () => once(`week ${city} ${sport} ${from}`, () => week(city, sport, from, to)),
-      () => once(`file ${city}`, async () => { const folder = city ? `${base}regions/${city}/` : base; return { ...((await getJson(`${folder}schedule.json`)) as Schedule), every: true }; })),
+      () => once(`file ${city}`, async () => ({ ...((await getJson(`${folder(city)}schedule.json`)) as Schedule), every: true }))), calendars: calendars(city) }),
     courts: (city: string) => first<Courts>('courts', city,
       async () => { const { at, rows, errors } = await ask<CourtVenue>('courts', city); return { fetchedAt: at, venues: rows, errors }; },
       // The pre-built file, or the live API (server.js, or a file that didn't load).

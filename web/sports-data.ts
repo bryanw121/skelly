@@ -44,8 +44,6 @@ export function createSportsData({ base, maps, getJson, v1, store }: SportsDataC
     programsError: null as string | null,
 
     regions: (): Region[] => data.index?.regions ?? [],
-    /** Where the open city's files are; data/ itself without an index. */
-    folder: () => (data.region ? `${base}regions/${data.region.id}/` : base),
     /** The cities and their maps. `wanted`: the saved or linked city. */
     async loadIndex(wanted: string | null = null) {
       // Side by side: a first visit's events wait for both.
