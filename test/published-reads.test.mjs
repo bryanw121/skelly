@@ -1,0 +1,30 @@
+// The published data/ files the site still reads (#330). They go away once nothing reads them, so this
+// list only shrinks: a new screen reads /v1 (web/v1.ts), and a reader that moved there leaves the list.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { repoPath } from '../lib/paths.js';
+
+const STILL = {
+  'events-data.ts': ['events', 'regions/*/events'],
+  'main.ts': ['events-summary'], // only where /v1 isn't there or doesn't answer (web/city-counts.ts)
+  'pages.js': ['index'],
+  'sources.js': ['events', 'events-sources', 'index', 'programs', 'regions/*/courts', 'regions/*/schedule'],
+  'sports-data.ts': ['courts', 'index', 'programs', 'regions/*/occurrences', 'schedule'],
+};
+/** The data files a source names in an address it builds (`${base}regions/${id}/events.json`). */
+const reads = (source) => [...new Set([...source.replace(/^\s*(\/\/|\*|\/\*).*$/gm, '').matchAll(/`((?:\$\{[^}`]*\}|[\w./-])*)\.json/g)]
+  .map((m) => m[1].replace(/^\$\{[^}]*\}/, '').replace(/^data\//, '').replace(/\$\{[^}]*\}/g, '*')).filter((f) => f !== 'maps'))].sort();
+
+test('the site reads no published file it did not read before (#330)', () => {
+  const found = {};
+  for (const f of readdirSync(repoPath('web'), { recursive: true }).map(String).filter((f) => /\.(js|ts|tsx)$/.test(f))) {
+    const r = reads(readFileSync(repoPath(`web/${f}`), 'utf8'));
+    if (r.length) found[f.replaceAll('\\', '/')] = r;
+  }
+  assert.deepEqual(found, STILL);
+});
+
+test('the rule sees how files are read', () => {
+  assert.deepEqual(reads('getJson(`${base}regions/${id}/occurrences.json`)\n  // `${base}old.json`'), ['regions/*/occurrences']);
+});

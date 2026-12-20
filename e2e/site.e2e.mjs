@@ -2955,10 +2955,44 @@ test('site: first-load budget: a phone opening Events stays within web/perf-budg
   console.log(`# first load ${kb} KB, first rows ${firstRows} ms (4x CPU), wall ${Date.now() - t0} ms`);
 });
 
-// #258: a visitor whose city is known downloads that city's events, not every city's; the city
-// list and map still count the other cities (from the summary); a city without its own file yet
+// #330: the map's bubbles over the other cities count their events from /v1, asked for once, and only
+// when the map shows; the published summary stands in when /v1 turns the page away.
+test('site: Events map: the other cities\' counts come from /v1, or the published summary when it refuses; a list asks for neither (#330)', async () => {
+  const feed = { ...EVENTS_MAP, events: [...EVENTS_MAP.events, { ...EVENTS_MAP.events[0], id: 'dal-1', region: 'dallas', title: 'Dallas Thing' }] };
+  const index = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }, { id: 'dallas', name: 'Dallas, TX', timezone: 'America/Chicago', center: [32.78, -96.8], sports: ['volleyball'] }] };
+  const maps = { source: 'x', overview: { file: 'overview.pmtiles', bbox: [-98.7, 29.5, -96.1, 33.6], maxzoom: 8 }, maps: [...MAPS_AUSTIN.maps, { region: 'dallas', bbox: [-97.4, 32.6, -96.7, 33.05], maxzoom: 14 }] };
+  const bubble = () => page.locator('#map .pin.city[data-city="dallas"] span');
+  for (const up of [true, false]) {
+    const asked = [];
+    const setup = async (p) => {
+      await p.setViewportSize({ width: 390, height: 844 });
+      await p.addInitScript(() => localStorage.setItem('skelly.v1', 'on')); // as on skellyevents.com
+      await p.route('**/v1/**', (route) => {
+        const path = new URL(route.request().url()).pathname;
+        asked.push([path, route.request().headers()['x-skelly-visitor'] ?? null]);
+        const json = (status, v) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(v) });
+        if (path === '/v1/token') return json(200, { token: 'v1.tok', expiresAt: '2026-10-25T22:15:00.000Z' });
+        return up ? json(200, { generatedAt: CLOCK.toISOString(), total: 2, data: [{ id: 'austin', events: 9 }, { id: 'dallas', events: 7 }], next: null }) : json(429, { error: 'busy', retryAfter: 60 });
+      });
+    };
+    await open({ events: feed, split: true, index, regions: { austin: austinSched(), dallas: SCHEDULE }, maps, url: '/?view=events&region=austin&when=all', waitFor: EV_WAIT, setup });
+    await page.waitForTimeout(500);
+    assert.deepEqual([asked, dataCalls.filter((c) => /summary/.test(c))], [[], []], 'the list asks for no counts');
+    await page.locator('#mapFab button').click();
+    await bubble().waitFor({ state: 'attached' });
+    assert.equal(await bubble().textContent(), up ? '7 events' : '1 event');
+    await page.waitForTimeout(300);
+    assert.deepEqual(asked, [['/v1/token', null], ['/v1/cities', 'v1.tok']], 'once, with the token');
+    assert.deepEqual(dataCalls.filter((c) => /summary/.test(c)), up ? [] : ['/data/events-summary.json']);
+    assert.deepEqual(pageErrors, []);
+    if (up) await context.close();
+  }
+});
+
+// #258: a visitor whose city is known downloads that city's events, not every city's; the
+// map still counts the other cities; a city without its own file yet
 // falls back to the whole feed.
-test('site: a known city loads only its own events file; other cities are counted from the summary (#258)', async () => {
+test('site: a known city loads only its own events file (#258)', async () => {
   const feed = { ...EVENTS, events: [...EVENTS.events, { ...EVENTS.events[0], id: 'dal-1', region: 'dallas', title: 'Dallas Thing' }] };
   const INDEX2 = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }, { id: 'dallas', name: 'Dallas, TX', timezone: 'America/Chicago', center: [32.78, -96.8], sports: ['volleyball'] }] };
   await open({ events: feed, index: INDEX2, regions: { austin: SCHEDULE, dallas: SCHEDULE }, url: '/?view=events&region=austin', waitFor: EV_WAIT, split: true });
