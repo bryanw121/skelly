@@ -17,6 +17,10 @@
 //   events also take &category=, &q= (title, venue, tags) and &near=lat,lng (nearest first)
 //   ...&cursor=<next>               the next page, from the last answer's `next`
 //
+// When the day's budget is spent or the database is down, people on the site (a visitor token) still
+// get an answer, from the last whole copy of the city (lib/reserve.js), counted by this instance;
+// everyone else is turned away as before.
+//
 // Every caller gets the same fields from the same sources; plans differ in rate, volume and how
 // far ahead only. Answers are never cached by the CDN (the call has to be counted), so the
 // function keeps a one-minute copy of each query to spare the database.
@@ -26,9 +30,11 @@ import { queryOccurrences } from '../lib/db.js';
 import { queryPrograms, stateOf } from '../lib/programs-db.js';
 import { queryCities, queryParts, courtRows, placeRows, sourceRows, PLACE_KINDS, SOURCE_PARTS } from '../lib/city-parts-db.js';
 import { loadRegions } from '../lib/regions.js';
-import { today, addDays, daysBetween } from '../lib/time.js';
+import { filterOccurrences } from '../lib/occurrences.js';
+import { afterAnswer, createReserve, vercelStore } from '../lib/reserve.js';
+import { today, addDays } from '../lib/time.js';
 import { eventsView, viewParams, dayCounts } from '../lib/v1-views.js';
-import { gateSecret, identify, tokenCaller, runGate, issueToken, networkOf, clientIp, allowance, createLocalGate } from '../lib/gate.js';
+import { gateSecret, identify, tokenCaller, runGate, issueToken, networkOf, clientIp, allowance, createLocalGate, VISITOR_DAYS } from '../lib/gate.js';
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,39}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -37,6 +43,17 @@ const realDate = (d) => DATE.test(d) && addDays(d, 0) === d;
 export const OWN_ORIGIN = /^https:\/\/((www\.)?skellyevents\.com|[\w-]+\.vercel\.app)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 export const DEFAULT_DAYS = 7;
 const MEMO_MS = 60_000;
+/** How long someone on the site waits for the database before the reserve copy answers (a function gets 10 s in all). */
+export const DB_WAIT_MS = 4000;
+/** After the database failed, this instance answers people from the copy for this long before asking it again. */
+const DOWN_MS = 30_000;
+
+/** `promise`, or an error after `ms` (null: no limit). */
+const within = (promise, ms) => {
+  if (ms == null) return promise;
+  let timer;
+  return Promise.race([promise, new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${ms} ms`)), ms); })]).finally(() => clearTimeout(timer));
+};
 
 /** A city by id, with its time zone; null when unknown. */
 export function cityOf(id, regions) {
@@ -68,11 +85,12 @@ export function page(rows, cursor, size) {
   return { data, next: o + size < rows.length ? `o${o + size}` : null };
 }
 
-export function createHandler({ db, env = process.env, now = () => new Date(), regions = null, log = console.warn } = {}) {
+export function createHandler({ db, env = process.env, now = () => new Date(), regions = null, log = console.warn, reserve = createReserve({ open: () => null }), background = () => {}, dbWaitMs = DB_WAIT_MS } = {}) {
   const getDb = lazyDb(db);
   const local = createLocalGate();
   // Bytes this instance read from the database since its last gate call; added to the day's budget.
   let unreported = 0;
+  let downUntil = 0;
   const memo = new Map();
   const remember = async (key, load) => {
     const hit = memo.get(key);
@@ -85,6 +103,49 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
   };
   let cities = regions;
   const allCities = () => (cities ??= loadRegions().map((r) => r.info));
+  const zoneOf = (c) => c.timezone ?? c.timeZone;
+
+  /** What each route reads for a city, whole: an answer pages and filters it, the reserve copy keeps it. */
+  const READS = {
+    events: async (conn, c, w) => {
+      // One city in the query (not filtered here), so a miss moves only that city's rows.
+      const r = await queryEvents(conn, { region: c.id, from: w.from, to: w.to });
+      return { generatedAt: r.generatedAt, rows: r.events };
+    },
+    sessions: async (conn, c, w, sport = null) => {
+      const r = await queryOccurrences(conn, { sport, region: c.id, from: w.from, to: w.to });
+      return { generatedAt: r.generatedAt, rows: r.occurrences };
+    },
+    programs: async (conn, c, w, sport = null) => {
+      const r = await queryPrograms(conn, { region: c.id, state: stateOf(c), sport });
+      return { generatedAt: r.generatedAt, rows: r.programs };
+    },
+    courts: async (conn, c) => {
+      const r = await queryParts(conn, c.id, ['courts']);
+      return { generatedAt: r.generatedAt, courts: r.parts.courts ?? null, extra: { errors: r.parts.courts?.errors ?? [] } };
+    },
+    places: async (conn, c) => {
+      const r = await queryParts(conn, c.id, Object.values(PLACE_KINDS));
+      return { generatedAt: r.generatedAt, rows: placeRows(r.parts), extra: { courtsNote: r.parts.publicCourts?.note ?? null } };
+    },
+    sources: async (conn, c) => {
+      const r = await queryParts(conn, c.id, Object.values(SOURCE_PARTS));
+      return { generatedAt: r.generatedAt, rows: sourceRows(r.parts) };
+    },
+  };
+  const readCities = (conn) => queryCities(conn, allCities(), (c) => today(now(), zoneOf(c)));
+  const ALL = '_cities'; // the copy of /v1/cities (a city's id starts with a letter or number)
+
+  /** Renew the copies of `city` and of the list of cities, when they are due. */
+  const keepCopies = async (conn, city, at) => {
+    const counted = async (load) => { const v = await load(); unreported += JSON.stringify(v).length; return v; };
+    await reserve.keep(ALL, at, () => counted(async () => ({ cities: await readCities(conn) })));
+    await reserve.keep(city.id, at, () => counted(async () => {
+      const t = today(new Date(at), zoneOf(city)), w = { from: addDays(t, -1), to: addDays(t, VISITOR_DAYS - 1) }, parts = {};
+      for (const [route, read] of Object.entries(READS)) parts[route] = await read(conn, city, w);
+      return parts;
+    }));
+  };
 
   return async function handler(req, res) {
     const url = new URL(req.url, 'http://local');
@@ -123,82 +184,108 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
       if (origin && !own) return send(403, { error: 'Visitor tokens are for the Skelly site and app. Get an API key at skellyevents.com/developers.' });
       caller = tokenCaller(caller);
     }
+    if (caller.refresh) res.setHeader('x-skelly-visitor', 'refresh'); // also when refused below: a new token may be answered
     const refuse = (gate) => {
       if (gate.retryAfter) res.setHeader('retry-after', String(gate.retryAfter));
       return send(gate.status, { error: gate.message, retryAfter: gate.retryAfter ?? null });
     };
+    const unavailable = () => { res.setHeader('retry-after', '30'); return send(503, { error: 'temporarily unavailable' }); };
+    /** Someone on the site: never turned away for what others used or because the database is down. */
+    const person = caller.kind === 'visitor' || caller.kind === 'token';
+    const wait = person ? dbWaitMs : null;
+
     // Someone this instance already turned away, or a spent day: answered without waking the database.
-    const early = local.check(caller, at);
-    if (early) return refuse(early);
-
-    let conn = null;
-    try { conn = await getDb(); } catch (e) { log(`v1: database connection failed: ${redact(e?.message ?? e)}`); }
-    if (!conn) { res.setHeader('retry-after', '30'); return send(503, { error: 'temporarily unavailable' }); }
-
-    let gate;
-    const bytes = unreported;
-    try { gate = await runGate(conn, caller, at, { bytes }); } catch (e) {
-      log(`v1: gate failed: ${redact(e?.message ?? e)}`);
-      res.setHeader('retry-after', '30');
-      return send(503, { error: 'temporarily unavailable' });
+    let gate = null, conn = null;
+    let instead = local.check(caller, at); // why the database isn't asked: the refusal for who can't have the copy
+    if (instead && !(instead.system && person)) return refuse(instead);
+    const down = { ok: false, status: 503, retryAfter: 30, message: 'temporarily unavailable' };
+    if (!instead && person && downUntil > at) instead = down;
+    if (!instead) {
+      const bytes = unreported;
+      try {
+        conn = await getDb();
+        if (conn) {
+          gate = await within(runGate(conn, caller, at, { bytes }), wait);
+          unreported -= bytes;
+          downUntil = 0;
+        }
+      } catch (e) {
+        log(`v1: gate failed: ${redact(e?.message ?? e)}`);
+        downUntil = at + DOWN_MS;
+        conn = null;
+      }
+      if (gate) local.note(caller, gate, at);
+      if (!gate || (gate.system && person)) instead = gate ?? down;
+      if (instead && !person) return unavailable();
     }
-    unreported -= bytes;
-    local.note(caller, gate, at);
+    if (instead) {
+      gate = local.count(caller, at);
+      local.note(caller, gate, at);
+    }
     if (gate.remaining != null && Number.isFinite(gate.remaining)) res.setHeader('ratelimit-remaining', String(gate.remaining));
-    if (caller.refresh) res.setHeader('x-skelly-visitor', 'refresh');
     if (!gate.ok) return refuse(gate);
 
     if (route === 'token') return send(200, issueToken(secret, networkOf(clientIp(req.headers)), at));
 
     const allow = allowance(caller, gate.plan);
-    const zoneOf = (c) => c.timezone ?? c.timeZone;
-    /** One whole list, a page at a time: `load` reads { generatedAt, rows }, `head` starts the answer. */
-    const list = async (key, load, { head = {}, rowsOf = (r) => r.rows } = {}) => {
-      let r;
-      try { r = await remember(`${route}|${key}`, load); } catch (e) {
-        log(`v1: ${route} read failed: ${redact(e?.message ?? e)}`);
-        res.setHeader('retry-after', '30');
-        return send(503, { error: 'temporarily unavailable' });
+    /**
+     * A route's rows: from the database, or from the copy (`fromCopy` narrows its whole list as the
+     * query would) when the database wasn't asked or fails. Throws when neither has them.
+     */
+    const read = async (what, key, load, fromCopy = (r) => r) => {
+      if (!instead) {
+        try { return await within(remember(`${what}|${key}`, load), wait); } catch (e) {
+          log(`v1: ${what} read failed: ${redact(e?.message ?? e)}`);
+          instead = down;
+        }
       }
+      const copy = await reserve.read(what === 'cities' ? ALL : city.id, at);
+      const part = copy?.parts[what];
+      if (!part) throw new Error('no copy');
+      res.setHeader('x-skelly-reserve', new Date(copy.at).toISOString());
+      res.setHeader('x-skelly-answered-from', 'reserve');
+      return { ...part, rows: part.rows && fromCopy(part.rows) };
+    };
+    /** Neither the database nor a copy has it. */
+    const nothing = () => refuse(instead);
+    /** The answer; after one from the database, the city's copy is renewed when it's due. */
+    const answer = (body) => {
+      if (!instead) {
+        const savedAt = city && reserve.savedAt(city.id);
+        if (savedAt) res.setHeader('x-skelly-reserve', savedAt);
+        if (city) background(keepCopies(conn, city, at));
+      }
+      return send(200, body);
+    };
+    /** One whole list, a page at a time: `head` starts the answer. */
+    const list = async (key, load, { head = {}, rowsOf = (r) => r.rows, fromCopy } = {}) => {
+      let r;
+      try { r = await read(route, key, load, fromCopy); } catch { return nothing(); }
       const rows = rowsOf(r);
       const size = Math.min(allow.rows, Math.max(1, Number(url.searchParams.get('limit')) || allow.rows));
       const p = page(rows, url.searchParams.get('cursor'), size);
       if (p.error) return send(400, { error: p.error });
-      return send(200, { ...head, generatedAt: r.generatedAt, ...r.extra, total: rows.length, data: p.data, next: p.next });
+      return answer({ ...head, generatedAt: r.generatedAt, ...r.extra, total: rows.length, data: p.data, next: p.next });
     };
-    if (route === 'cities') return list('', () => queryCities(conn, allCities(), (c) => today(now(), zoneOf(c))));
+    let city = null;
+    if (route === 'cities') return list('', () => readCities(conn));
 
-    const city = cityOf(url.searchParams.get('city'), allCities());
+    city = cityOf(url.searchParams.get('city'), allCities());
     if (!city) return send(400, { error: 'city is required: one of the ids /v1 lists' });
     const head = { city: city.id };
+    const bySport = (sp) => (rows) => (sp ? rows.filter((x) => x.sport === sp) : rows);
     if (route === 'programs' || route === 'courts') {
       const sp = url.searchParams.get('sport');
       if (sp != null && !SLUG.test(sp)) return send(400, { error: 'sport is a slug like volleyball' });
-      if (route === 'programs') {
-        return list(`${city.id}|${sp ?? ''}`, async () => {
-          const r = await queryPrograms(conn, { region: city.id, state: stateOf(city), sport: sp });
-          return { generatedAt: r.generatedAt, rows: r.programs };
-        }, { head });
-      }
-      return list(city.id, async () => {
-        const r = await queryParts(conn, city.id, ['courts']);
-        return { generatedAt: r.generatedAt, courts: r.parts.courts ?? null, extra: { errors: r.parts.courts?.errors ?? [] } };
-      }, { head, rowsOf: (r) => courtRows(r.courts, { sport: sp, today: today(now(), zoneOf(city)), days: allow.days }) });
+      if (route === 'programs') return list(`${city.id}|${sp ?? ''}`, () => READS.programs(conn, city, null, sp), { head, fromCopy: bySport(sp) });
+      return list(city.id, () => READS.courts(conn, city), { head, rowsOf: (r) => courtRows(r.courts, { sport: sp, today: today(now(), zoneOf(city)), days: allow.days }) });
     }
     if (route === 'places') {
       const kind = url.searchParams.get('kind');
       if (kind != null && !Object.hasOwn(PLACE_KINDS, kind)) return send(400, { error: `kind is one of ${Object.keys(PLACE_KINDS).join(', ')}` });
-      return list(city.id, async () => {
-        const r = await queryParts(conn, city.id, Object.values(PLACE_KINDS));
-        return { generatedAt: r.generatedAt, rows: placeRows(r.parts), extra: { courtsNote: r.parts.publicCourts?.note ?? null } };
-      }, { head, rowsOf: (r) => (kind ? r.rows.filter((x) => x.kind === kind) : r.rows) });
+      return list(city.id, () => READS.places(conn, city), { head, rowsOf: (r) => (kind ? r.rows.filter((x) => x.kind === kind) : r.rows) });
     }
-    if (route === 'sources') {
-      return list(city.id, async () => {
-        const r = await queryParts(conn, city.id, Object.values(SOURCE_PARTS));
-        return { generatedAt: r.generatedAt, rows: sourceRows(r.parts) };
-      }, { head });
-    }
+    if (route === 'sources') return list(city.id, () => READS.sources(conn, city), { head });
     const w = parseWindow(url.searchParams, { timeZone: zoneOf(city), days: allow.days, now: now() });
     if (w.error) return send(400, { error: w.error });
     const size = Math.min(allow.rows, Math.max(1, Number(url.searchParams.get('limit')) || allow.rows));
@@ -207,33 +294,27 @@ export function createHandler({ db, env = process.env, now = () => new Date(), r
 
     const view = viewParams(url.searchParams);
     if (view.error) return send(400, { error: view.error });
-    const read = (what, sp = null) => remember(`${what}|${city.id}|${w.from}|${w.to}|${sp ?? ''}`, async () => {
-      if (what === 'events') {
-        // One city in the query (not filtered here), so a miss moves only that city's rows.
-        const r = await queryEvents(conn, { region: city.id, from: w.from, to: w.to });
-        return { generatedAt: r.generatedAt, rows: r.events };
-      }
-      const r = await queryOccurrences(conn, { sport: sp, region: city.id, from: w.from, to: w.to });
-      return { generatedAt: r.generatedAt, rows: r.occurrences };
-    });
+    const key = `${city.id}|${w.from}|${w.to}|`;
+    // The copy holds every day: the rows the queries' own windows would give.
+    const inWindow = {
+      events: (rows) => rows.filter((e) => e.startDate <= w.to && (e.endDate ?? e.startDate) >= w.from),
+      sessions: (rows) => filterOccurrences(rows, { sport, from: w.from, to: w.to }),
+    };
+    const rowsOn = (what) => read(what, key + (what === 'sessions' ? sport ?? '' : ''), () => READS[what](conn, city, w, what === 'sessions' ? sport : null), inWindow[what]);
 
     let rows, generatedAt;
     try {
       if (route === 'days') {
-        const [ev, se] = await Promise.all([read('events'), read('sessions', sport)]);
-        return send(200, { city: city.id, from: w.from, to: w.to, days: dayCounts({ events: ev.rows, sessions: se.rows, from: w.from, to: w.to }) });
+        const [ev, se] = await Promise.all([rowsOn('events'), rowsOn('sessions')]);
+        return answer({ city: city.id, from: w.from, to: w.to, days: dayCounts({ events: ev.rows, sessions: se.rows, from: w.from, to: w.to }) });
       }
-      ({ rows, generatedAt } = await read(route, sport));
-    } catch (e) {
-      log(`v1: ${route} read failed: ${redact(e?.message ?? e)}`);
-      res.setHeader('retry-after', '30');
-      return send(503, { error: 'temporarily unavailable' });
-    }
+      ({ rows, generatedAt } = await rowsOn(route));
+    } catch { return nothing(); }
     if (route === 'events') rows = eventsView(rows, { from: w.from, to: w.to, ...view });
     const p = page(rows, url.searchParams.get('cursor'), size);
     if (p.error) return send(400, { error: p.error });
-    return send(200, { city: city.id, from: w.from, to: w.to, generatedAt, total: rows.length, data: p.data, next: p.next });
+    return answer({ city: city.id, from: w.from, to: w.to, generatedAt, total: rows.length, data: p.data, next: p.next });
   };
 }
 
-export default createHandler();
+export default createHandler({ reserve: createReserve({ open: () => vercelStore() }), background: afterAnswer });

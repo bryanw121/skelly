@@ -14,6 +14,8 @@ import {
   identify, windows, counters, decide, runGate, pruneGate, tokenCaller, allowance,
   BUDGET, BUSY_MESSAGE, budgetSpent, createLocalGate,
 } from '../lib/gate.js';
+import { createReserve } from '../lib/reserve.js';
+import { memoryStore } from './support/memory-store.mjs';
 import { createHandler, parseWindow, page, cityOf, OWN_ORIGIN } from '../api/v1.js';
 
 const SECRET = gateSecret({ GATE_SECRET: 'test-secret' });
@@ -206,21 +208,22 @@ test('/v1 end to end: token, events by city and day in pages, sessions, limits, 
 test('the live check: passes on a working gate, names what fails', async () => {
   const { checkGate } = await import('../lib/gate-check.js');
   // A gate whose events were loaded this many hours ago, checked over HTTP as the workflow does.
-  const check = async (hoursAgo, { parts = ['counts', 'venues', 'sessionSources', 'courts'], ...opts } = {}) => {
+  const check = async (hoursAgo, { parts = ['counts', 'venues', 'sessionSources', 'courts'], store = memoryStore(), ...opts } = {}) => {
     const db = await freshDb();
     await writeEvents(db, { events: [{ id: 'evt-live', category: 'popup', title: 'Pop-up', startDate: '2026-12-05', sourceUrl: 'https://x.test/1', region: 'austin' }], at: new Date(NOW - hoursAgo * 3_600_000) });
     await writeParts(db, parts.map((part) => ({ region: 'austin', part, data: part === 'courts' ? { venues: [] } : [] })), NOW - hoursAgo * 3_600_000);
-    const handler = createHandler({ db, env: { GATE_SECRET: 'test-secret' }, now: () => new Date(NOW), regions: [{ id: 'austin', timezone: 'America/Chicago' }], log: () => {} });
+    const handler = createHandler({ db, env: { GATE_SECRET: 'test-secret' }, now: () => new Date(NOW), regions: [{ id: 'austin', timezone: 'America/Chicago' }], log: () => {}, reserve: createReserve({ open: () => store, log: () => {} }) });
     const server = createServer((req, res) => { req.headers['x-real-ip'] ??= '192.0.2.10'; handler(req, res); });
     await new Promise((r) => server.listen(0, '127.0.0.1', r));
-    try { return (await checkGate(`http://127.0.0.1:${server.address().port}`, { now: NOW, ...opts })).filter((r) => !r.ok).map((r) => r.name); } finally { server.close(); }
+    try { return (await checkGate(`http://127.0.0.1:${server.address().port}`, { now: NOW, pause: () => new Promise((r) => setTimeout(r, 50)), ...opts })).filter((r) => !r.ok).map((r) => r.name); } finally { server.close(); }
   };
   assert.deepEqual(await check(12.5), [], 'the night between two refreshes is fine');
   const stale = ['the events', 'the cities', 'the places', 'the sources', 'the court calendars'].map((n) => `${n} are as fresh as the site's`);
   assert.deepEqual(await check(20), stale, 'a refresh whose load was missed (#330)');
   assert.deepEqual(await check(1, { parts: ['counts', 'venues', 'sessionSources'] }), [stale.at(-1)], 'calendars nobody ever wrote');
   assert.deepEqual(await check(1, { parts: [], justDeployed: true }), [], 'right after the deploy that adds them');
-  const broken = await checkGate('https://x.test', { fetch: async () => new Response('nope', { status: 500 }), burst: 2 });
+  assert.deepEqual(await check(1, { store: null }), ['a copy is kept for a spent day or an outage'], 'the store is off or drops what it is given');
+  const broken = await checkGate('https://x.test', { fetch: async () => new Response('nope', { status: 500 }), burst: 2, pause: async () => {} });
   assert.ok(broken.every((r) => !r.ok));
   assert.match(broken.at(-1).detail, /no 429 in 2 calls/);
 });
