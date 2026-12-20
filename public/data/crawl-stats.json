@@ -2,6 +2,54 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-20T18:19:32.111Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-20T18:19:31.914Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-20T18:19:30.073Z",
+   "hosts": {
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 237
+    },
+    "app.getopencourt.com": {
+     "requests": 261,
+     "ok": 261,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 44347
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 7,
+     "ok": 7,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3140
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1879
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-20T17:52:01.716Z",
    "hosts": {}
   },
@@ -1268,78 +1316,6 @@
      "ms": 39058
     }
    }
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-20T03:58:45.663Z",
-   "hosts": {
-    "app.getopencourt.com": {
-     "requests": 285,
-     "ok": 285,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 34778
-    },
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 958
-    },
-    "reclub.co": {
-     "requests": 62,
-     "ok": 62,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 62882
-    },
-    "volleyballaustin.leagueapps.com": {
-     "requests": 7,
-     "ok": 7,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1626
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1918
-    },
-    "www.meetup.com": {
-     "requests": 9,
-     "ok": 9,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2789
-    },
-    "apps.daysmartrecreation.com": {
-     "requests": 8,
-     "ok": 8,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2583
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-20T02:44:34.733Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-20T02:44:34.568Z",
-   "hosts": {}
   }
  ]
 }
