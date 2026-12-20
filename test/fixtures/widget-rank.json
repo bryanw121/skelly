@@ -1,5 +1,5 @@
 {
-  "_doc": "Expected widget order (ios/App/SkellyWidget/Feed.swift, Ranking.picks): happening now first, then nearest (within a mile is a tie), then soonest. Checked on macOS by ios/checks/RankingCheck.swift (.github/workflows/ios-app.yml). All data invented. Optional `chips` give the start of each tile's time chip. Every case is also swept 48 hours ahead in 15-minute steps: nothing ended is ever listed, and \"Now\" only inside listed hours (Dec 15 2026). A city with events this week is never empty, however far away you are (Dec 20 2026).",
+  "_doc": "Expected widget order (ios/App/SkellyWidget/Feed.swift, Ranking.picks): happening now first, then nearest (within a mile is a tie), then soonest. Checked on macOS by ios/checks/RankingCheck.swift (.github/workflows/ios-app.yml). All data invented. Optional `chips` give the start of each tile's time chip. Every case is also swept 48 hours ahead in 15-minute steps: nothing ended is ever listed, and \"Now\" only inside listed hours (Dec 15 2026). Past 25 mi the widget stays empty on purpose (Bryan, Dec 20 2026).",
   "cases": [
     {
       "name": "events: soonest first; past ones dropped; no hours listed is never \"Now\"",
@@ -522,7 +522,7 @@
       ]
     },
     {
-      "name": "events: 90 mi from every event still lists them, soonest first (Dec 20 2026, the Houston widget said none)",
+      "name": "events: 90 mi from every event lists none; the widget only looks within 25 mi (Bryan, Dec 20 2026: on purpose)",
       "topic": "events",
       "now": "2026-12-20T07:00:00Z",
       "tz": "America/Chicago",
@@ -571,11 +571,7 @@
           }
         ]
       },
-      "expect": [
-        "hou-sun",
-        "hou-mon",
-        "katy-tue"
-      ]
+      "expect": []
     }
   ]
 }

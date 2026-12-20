@@ -92,11 +92,11 @@ function rows(feed, at) {
       out.push({ title: s.venue ?? s.title, when: `${day === today ? 'Today' : WEEKDAY(d)} ${short(time)}`, mi: miles(at, [s.lat, s.lng]), kind: 'session', avatar: null, url: s.url, day, at: s.starts });
     }
   }
-  // Soonest first, within the nearest of 5, 10, 15, 25, 50, 100 or 200 mi that has 6 things this week, else everything (Dec 20 2026: it stopped at 25 mi and showed nothing 90 mi from Houston) (as the
+  // Soonest first, within the nearest of 5, 10, 15 or 25 mi that has 6 things this week (as the
   // iPhone widget does, ios/App/SkellyWidget/Feed.swift Ranking.reach; Dec 17 2026).
   const week = dayKey(new Date(now.getTime() + 7 * 864e5));
   const soon = out.filter((r) => r.day < week);
-  const cap = [5, 10, 15, 25, 50, 100, 200].find((r) => soon.filter((x) => x.mi <= r).length >= 6) ?? Infinity;
+  const cap = [5, 10, 15, 25].find((r) => soon.filter((x) => x.mi <= r).length >= 6) ?? 25;
   return out.filter((r) => r.mi <= cap).sort((a, b) => String(a.at).localeCompare(String(b.at)) || a.mi - b.mi);
 }
 

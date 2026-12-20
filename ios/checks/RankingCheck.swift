@@ -36,11 +36,10 @@ struct RankingCheck {
             for step in 0..<(48 * 4) {
                 let t = start.addingTimeInterval(Double(step) * 15 * 60)
                 let shown = Ranking.picks(c.feed, topic: topic, at: at, now: t, tz: tz)
-                // Dec 17 2026: soonest first (what's on now ahead). Dec 20 2026: no distance limit is
-                // checked here any more; the "90 mi from every event" case checks far away isn't empty.
+                // Dec 17 2026: soonest first (what's on now ahead), never past the widest reach.
                 let ordered = zip(shown, shown.dropFirst()).allSatisfy { a, b in a.isNow != b.isNow ? a.isNow : a.starts <= b.starts }
-                if !ordered {
-                    bad += 1; if bad <= 5 { print("FAIL \(c.name) at \(Ranking.iso.string(from: t)): not soonest first") }
+                if !ordered || shown.contains(where: { $0.miles > Ranking.reachSteps.last! }) {
+                    bad += 1; if bad <= 5 { print("FAIL \(c.name) at \(Ranking.iso.string(from: t)): not soonest first within \(Ranking.reachSteps.last!) mi") }
                 }
                 for p in shown {
                     let says = p.chip.hasPrefix("Now ")

@@ -259,18 +259,16 @@ enum Ranking {
         }
     }
 
-    /// How far the widget looks: the first of these with `enough` things in the coming week. Downtown
-    /// Austin stays at 5 mi; Dallas–Fort Worth, where half the events are 19+ mi from its centre,
-    /// reaches further, with no setting per city. Dec 20 2026: it stopped at 25 mi, so someone 90 mi
-    /// from Houston saw "No events nearby this week" over a week of events. It keeps widening, and
-    /// past the last step it shows whatever the city has (`.infinity`), so a city with events is
-    /// never empty (ios/checks/RankingCheck.swift).
-    static let reachSteps: [Double] = [5, 10, 15, 25, 50, 100, 200]
+    /// How far the widget looks: the first of these with `enough` things in the coming week, else the
+    /// last. Downtown Austin stays at 5 mi; Dallas–Fort Worth, where half the events are 19+ mi from
+    /// its centre, reaches further, with no setting per city. Past the last step it shows nothing, on purpose: far-away
+    /// events aren't "nearby" (Bryan, Dec 20 2026; the "90 mi" case in test/fixtures/widget-rank.json).
+    static let reachSteps: [Double] = [5, 10, 15, 25]
     static let enough = 6
     static func reach(_ picks: [Pick], now: Date) -> Double {
         let week = now.addingTimeInterval(7 * 24 * 3600)
         let soon = picks.filter { $0.starts < week }.map(\.miles)
-        return reachSteps.first { r in soon.filter { $0 <= r }.count >= enough } ?? .infinity
+        return reachSteps.first { r in soon.filter { $0 <= r }.count >= enough } ?? reachSteps.last!
     }
 }
 
