@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T18:55:12.715Z",
+  "generatedAt": "2026-12-20T19:52:53.739Z",
   "region": {
     "id": "austin",
     "name": "Austin, TX",
@@ -17,8 +17,8 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-12-20T18:50:15.020Z",
-      "count": 267
+      "checkedAt": "2026-12-20T19:47:39.972Z",
+      "count": 263
     },
     {
       "id": "austin-picklehaus",
@@ -30,7 +30,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-12-20T18:50:15.021Z",
+      "checkedAt": "2026-12-20T19:47:39.973Z",
       "count": 110
     },
     {
@@ -43,7 +43,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-12-20T18:50:15.021Z",
+      "checkedAt": "2026-12-20T19:47:39.973Z",
       "count": 0
     },
     {
@@ -56,7 +56,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-12-20T18:50:15.021Z",
+      "checkedAt": "2026-12-20T19:47:39.973Z",
       "count": 17
     },
     {
@@ -109,8 +109,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-20T18:50:15.022Z",
-      "count": 9
+      "checkedAt": "2026-12-20T19:47:39.974Z",
+      "count": 8
     },
     {
       "id": "volleyball-austin",
@@ -179,7 +179,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-12-20T18:50:15.022Z",
+      "checkedAt": "2026-12-20T19:47:39.975Z",
       "count": 37
     },
     {
@@ -192,7 +192,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-12-20T18:50:15.400Z",
+      "checkedAt": "2026-12-20T19:47:40.359Z",
       "count": 31
     },
     {
@@ -214,119 +214,6 @@
     }
   ],
   "sessions": [
-    {
-      "id": "openplay-austin-pickle-ranch-01a17517-b82d-7aad-a276-23c1a68dd572",
-      "date": "2026-12-20",
-      "start": "11:00",
-      "end": "13:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 2",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 20, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a17517-b82d-7aad-a276-23c1a68dd572",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-20",
-      "venueId": "austin-pickle-ranch",
-      "lat": 30.37374,
-      "lng": -97.67913,
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a1751b-4f1d-7aad-a295-0001343043bb",
-      "date": "2026-12-20",
-      "start": "11:00",
-      "end": "13:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 3",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 20, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a1751b-4f1d-7aad-a295-0001343043bb",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-20",
-      "venueId": "austin-pickle-ranch",
-      "lat": 30.37374,
-      "lng": -97.67913,
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a1752f-9c60-7aad-a31e-964d67877219",
-      "date": "2026-12-20",
-      "start": "11:00",
-      "end": "13:00",
-      "sport": "pickleball",
-      "title": "Open Play: 3.25+ DUPR",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "3.25+",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 20, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a1752f-9c60-7aad-a31e-964d67877219",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-20",
-      "venueId": "austin-pickle-ranch",
-      "lat": 30.37374,
-      "lng": -97.67913,
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-austin-pickle-ranch-01a1750b-d617-7aad-a246-3499492fbe8c",
-      "date": "2026-12-20",
-      "start": "11:00",
-      "end": "13:00",
-      "sport": "pickleball",
-      "title": "Open Play: Level 1",
-      "venue": "Austin Pickle Ranch",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 20, 12:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://austinpickleranch.podplay.app/community/events/01a1750b-d617-7aad-a246-3499492fbe8c",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-20",
-      "venueId": "austin-pickle-ranch",
-      "lat": 30.37374,
-      "lng": -97.67913,
-      "status": "scheduled"
-    },
     {
       "id": "openplay-pickle-pit-stop-b2e700ce1e130b65",
       "date": "2026-12-20",
@@ -11659,36 +11546,6 @@
       "status": "scheduled"
     },
     {
-      "id": "reclub-NSUU9F",
-      "date": "2026-12-20",
-      "start": "10:00",
-      "end": "13:00",
-      "title": "Austin Lawn Club - Sunday Fun Day!",
-      "venue": "Mueller Lake Park",
-      "city": "Austin",
-      "surface": "grass",
-      "type": "Open play",
-      "level": "All levels",
-      "price": "$6",
-      "note": "Hosted by Austin Lawn Club, every Sunday.",
-      "canceled": true,
-      "capacity": 16,
-      "signup": {
-        "url": "https://reclub.co/m/NSUU9F",
-        "label": "Sign up on Reclub"
-      },
-      "source": "https://reclub.co/m/NSUU9F",
-      "sourceId": "reclub",
-      "sport": "volleyball",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-20",
-      "venueId": "mueller-lake-park",
-      "lat": 30.30074,
-      "lng": -97.70275,
-      "status": "cancelled"
-    },
-    {
       "id": "reclub-QTDHAW",
       "date": "2026-12-27",
       "start": "10:00",
@@ -13284,7 +13141,7 @@
       "type": "Public skate",
       "rink": "Silver Rink",
       "price": "$14 · skates $6",
-      "capacity": 250,
+      "capacity": 200,
       "note": null,
       "signup": {
         "url": "https://iceandfield.com/public-skating/",
