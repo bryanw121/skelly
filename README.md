@@ -337,8 +337,12 @@ published anywhere, and `/v1` is the only way to read it.
   the function keeps a one-minute copy per query.
 - **Keys:** `node scripts/api-key.mjs create --label <who> --plan free|partner` with the owner `DATABASE_URL`, on a
   trusted machine (the key prints once; only its hash is stored). Never in a workflow log: the repo is public.
-- **No database, no answers:** without `DATABASE_URL_READONLY` (or `GATE_SECRET`) `/v1` answers 503; it never
-  serves uncounted.
+- **The reserve copy** (`lib/reserve.js`): the last whole copy of each city, in Vercel's Runtime Cache (only this
+  project's functions can read it). When the day's budget is spent or the database is down or slow, people on the site
+  (a visitor token) are answered from it, under the same limits, counted in the function's memory; everyone else is
+  turned away. Saved in the background of normal answers, every 6 hours at most, used for 7 days at most.
+  `x-skelly-reserve` says when it was made, `x-skelly-answered-from: reserve` that it gave the answer.
+- **Never uncounted:** without `DATABASE_URL_READONLY` (or `GATE_SECRET`) `/v1` answers 503.
 
 ## Independence and the public feed
 
@@ -516,6 +520,7 @@ lib/occurrences.js       sessions -> dated occurrences (the public feed)
 lib/skedda.js            Skedda fetch, recurrence expansion, opening hours
 lib/check.js             live re-check of one session (behind api/check.js)
 lib/pipeline.js          runScrape + buildCourts: the scheduled jobs, with injectable paths / fetch / clock
+lib/reserve.js           the copy /v1 answers visitors from when the budget is spent or the database is down
 lib/city-parts.js        a city's venues, courts, markets and sources for /v1 (stored by lib/city-parts-db.js)
 lib/db.js                Postgres storage: connect, migrate, writeRun / persistRun, API reads (see Database)
 lib/devalue.js           reads Nuxt's __NUXT_DATA__ payload (Reclub pages)
