@@ -41,9 +41,12 @@ jobs:
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 40
+      # Its own limit (it takes 4 to 5 minutes): on Dec 20 2026 two Macs hung here and in the next
+      # step until the job's 30 minutes ran out, and a job ended that way left no log to read.
       - name: Open the app in a simulator
+        timeout-minutes: 12
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for r in d if 'iOS' in r for x in d[r] if x['name'].startswith('iPhone')))")
           xcrun simctl boot "$DEVICE"
           xcrun simctl bootstatus "$DEVICE" -b
@@ -62,6 +65,7 @@ jobs:
       # The page draws behind the status bar (the header's colour there), never a black strip above
       # it: Dec 7 2026, the web view and the page both inset by the status bar and left a band.
       - name: Nothing empty above the header
+        timeout-minutes: 4
         run: |
           python3 -m pip install --quiet --break-system-packages pillow
           python3 scripts/ios-top-check.py shots/launch.png
