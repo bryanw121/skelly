@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import { migrate, wrapPglite } from '../lib/db.js';
 import { repoPath } from '../lib/paths.js';
-import { NOT_KEPT, READS, WRITES, branchFiles, filesAt, gitBlob, gitSha, isKept, loadFiles, putFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
+import { NOT_KEPT, READS, WRITES, besideBranch, branchFiles, filesAt, gitBlob, gitSha, isKept, loadFiles, putFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
 
 const quiet = { log: () => {} };
 async function freshDb() { const db = wrapPglite(new PGlite()); await migrate(db, quiet); return db; }
@@ -125,8 +125,12 @@ test('the refresh keeps the jobs\' files after its push, and a job that loads th
   const dir = new URL('../.github/workflows/', import.meta.url), jobs = [];
   for (const f of readdirSync(dir).filter((n) => /\.ya?ml$/.test(n))) {
     const loads = yml(f).match(/job-files\.mjs load.*/g) ?? [];
-    for (const l of loads) jobs.push(l.match(/load ([\w-]+) \|\| \{/)?.[1] ?? `${f}: no job named, or no way to fall back`);
-    if (loads.length) assert.match(yml(f), /job-files\.mjs load [\w-]+ \|\| \{[^}]*data-branch\.sh pull/, f);
+    for (const l of loads) jobs.push(l.match(/load ([\w-]+)(?: --after-pull)? \|\| \{/)?.[1] ?? `${f}: no job named, or no way to fall back`);
+    // The fallback is the data branch: pulled when the load fails, or already pulled before it (--after-pull).
+    for (const m of yml(f).matchAll(/job-files\.mjs load [\w-]+( --after-pull)? \|\| \{[^}]*\}/g)) {
+      if (m[1]) assert.ok(yml(f).lastIndexOf('scripts/data-branch.sh pull\n', m.index) > yml(f).lastIndexOf('- name:', m.index), `${f}: pull in the same step, before the load`);
+      else assert.match(m[0], /data-branch\.sh pull/, f);
+    }
   }
   assert.deepEqual(jobs.sort(), Object.keys(READS).sort(), 'every job in READS loads its own files, and no other does');
 });
@@ -147,7 +151,8 @@ test('job files: a job gets the files it names, a new city\'s too, and nothing e
 // The crawl report reads a missing file as an empty one, so a file left off its list would only make the
 // report say less. Every data file a job's script names has to be on the list, and the other way around.
 test('job files: each job\'s list is what its script reads', () => {
-  for (const [job, list] of Object.entries(READS)) {
+  // The refresh runs many scripts and reads nearly everything, so its list is patterns (the test after this).
+  for (const [job, list] of Object.entries(READS).filter(([, l]) => !l.some((p) => p.endsWith('/*')))) {
     const src = readFileSync(repoPath(`scripts/${job}.mjs`), 'utf8').split('\n').filter((l) => !/^\s*\/\/|regionsDir|config\//.test(l)).join('\n');
     const read = new Set([...src.matchAll(/['/]([\w-]+\.json)'/g)].map((m) => m[1]));
     assert.ok(read.size, job);
@@ -211,9 +216,40 @@ test('a job that saves its own files pushes only those, then saves them in the d
     for (const p of puts) {
       const job = p[1]; jobs.push(job);
       assert.equal(pushes.length, 1, f);
-      assert.deepEqual(pushes[0][1].trim().split(/\s+/), WRITES[job], `${f} names the files it pushes`);
+      // A checkout that pulled the whole branch before its load pushes what changed since that pull, as before.
+      if (new RegExp(`job-files\\.mjs load ${job} --after-pull`).test(y)) assert.equal(pushes[0][1].trim(), '', f);
+      else assert.deepEqual(pushes[0][1].trim().split(/\s+/), WRITES[job], `${f} names the files it pushes`);
       assert.ok(y.indexOf(`job-files.mjs load ${job} `) >= 0 && pushes[0].index > y.indexOf(`job-files.mjs load ${job} `) && p.index > pushes[0].index, `${f}: load, push, then put`);
     }
   }
   assert.deepEqual(jobs.sort(), Object.keys(WRITES).sort());
+});
+
+// What the data branch held on Dec 20 2026 (avatars left out), with a city more: the refresh starts from and
+// saves all of it but the home runner's results, which only the home runner writes, and what isn't kept.
+const BRANCH = [
+  'data/health.json', 'data/moved.json', 'data/watch.json', 'data/offsite/aces.json', 'data/offsite/leander-pickleball.json',
+  ...['coverage.json', 'coverage.md', 'crawl-stats.json', 'event-accounts.json', 'event-hours.json', 'event-listings.json',
+    'event-tombstones.json', 'event-venues.json', 'events-sources.json', 'events.json', 'host-health.json', 'ice_skating.ics',
+    'index.json', 'instagram-reads.json', 'markets-osm.json', 'occurrences.json', 'page-cache.json', 'pickleball.ics',
+    'programs.json', 'robots-delays.json', 'schedule.json', 'source-yield.json', 'volleyball.ics', 'courts.json',
+    'avatars/a.jpg'].map((f) => `public/data/${f}`),
+  ...['austin', 'dallas', 'a-new-city'].flatMap((c) => ['occurrences.json', 'schedule.json', 'volleyball.ics', 'courts.json'].map((f) => `public/data/regions/${c}/${f}`)),
+  ...['austin', 'a-new-city'].map((c) => `public/data/widget/${c}.json`),
+  'vercel.json',
+];
+test('job files: the refresh starts from and saves every kept file but the home runner\'s', () => {
+  const root = mkdtempSync(join(tmpdir(), 'skelly-refresh-'));
+  writeFiles(root, asFiles(Object.fromEntries(BRANCH.map((p) => [p, p]))));
+  const want = BRANCH.filter((p) => isKept(p) && !p.startsWith('data/offsite/'));
+  assert.ok(want.includes('public/data/regions/a-new-city/schedule.json') && !want.some((p) => /courts\.json$/.test(p)));
+  for (const list of [READS.scrape, WRITES.scrape]) assert.deepEqual(filesAt(root, list).map((f) => f.path), want.sort());
+});
+
+test('job files: after a pull, a file the database has another copy of keeps the branch\'s', () => {
+  const files = asFiles({ [VENUES]: 'db', [HEALTH]: 'same', [MARKETS]: 'only in the database' });
+  const branchShas = { [VENUES]: gitSha(Buffer.from('branch')), [HEALTH]: gitSha(Buffer.from('same')) };
+  const out = besideBranch(files, branchShas);
+  assert.deepEqual(out.differ, [VENUES]);
+  assert.deepEqual(out.same.map((f) => f.path), [HEALTH, MARKETS]);
 });

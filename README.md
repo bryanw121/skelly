@@ -476,7 +476,7 @@ migration step prints a notice, and the API serves the published files.
 | `session_changes` | History: `added`, `changed` (with `fields`), `canceled`, `uncanceled`, `removed`, with `before` / `after` |
 | `scrape_runs` | One row per run: start / finish, `generated_at`, `ok`, per-source `summary`, health `findings`, write `stats` |
 | `city_parts` | One row per city and part (`lib/city-parts.js`): venues, free public courts, open hours, markets without hours, source status, court calendars and counts, each replaced by the job that publishes the same file |
-| `job_files` | The refresh jobs' own files (`lib/job-files.js`), one row per file, gzipped: copied from the data branch after every refresh, where the jobs in `READS` start from and those in `WRITES` save their own, so that public branch can go one day. Not for the API: `schelagg_reader` can't read it |
+| `job_files` | The refresh jobs' own files (`lib/job-files.js`), one row per file, gzipped: copied from the data branch after every refresh, where the jobs in `READS` start from and those in `WRITES` save their own, so that public branch can go one day. The refresh itself is one of them (`scrape`): it still pulls the branch first, for the home runner's results, the page cache and the pictures, and keeps the branch's copy of any file the database disagrees on (a warning). Not for the API: `schelagg_reader` can't read it |
 
 Each run is written in one transaction (`writeRun` in `lib/db.js`), with the same rules as the files:
 
