@@ -74,7 +74,7 @@ function tab(list, { nowMin, opts = {}, near }) {
 test('every day, filter and hour of the Events tab: the index says what the events say', async (t) => {
   const get = await serve(t);
   const r = await get('event-index?city=austin');
-  assert.deepEqual([r.status, r.next, r.from, r.to, r.generatedAt], [200, null, TODAY, '2027-02-16', FEED.generatedAt]);
+  assert.deepEqual([r.status, r.next, r.from, r.to, r.generatedAt], [200, null, TODAY, '2027-04-17', FEED.generatedAt]);
   const file = FILE;
   assert.equal(r.total, file.length);
   const FILTERS = [{}, { free: true }, { far: 5 }, { window: { from: 1020, to: 1440 } }, { whats: ['markets', 'asian'], free: true }, ...WHATS.map((w) => ({ whats: [w.id] })), ...SEARCH_TAGS.map((x) => ({ topic: x.id }))];

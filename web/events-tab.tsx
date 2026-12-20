@@ -2,7 +2,7 @@
 // data, the city, the location and the URL; this decides what the Events home, the event sheet,
 // the Filters sheet and Saved show, and handles their taps.
 import type { Market, SkellyEvent } from './types';
-import { drawEventsHome, drawMapWhen, type HomeProps } from './components/EventsHome';
+import { drawEventsHome, drawMapWhen, ROWS_SHOWN, type HomeProps } from './components/EventsHome';
 import type { EventSheetProps } from './components/EventSheet';
 // The event sheet (and the Instagram post in it, #300) loads with its first open, not with the page.
 const sheetMod = () => import('./components/EventSheet');
@@ -31,6 +31,12 @@ export type HomeCtx = {
   st: HomeState;
   events: () => Ev[] | null; // this city's, or null before the feed lands
   markets: () => Market[]; // this city's weekly markets without hours
+  /** Its words (title, place, link), or null when only its index row is here (web/events-part.ts, #330). */
+  full: (ev: Ev) => Ev | null;
+  /** Have the words of these here; settles when they came or couldn't. */
+  need: (ids: string[]) => Promise<void>;
+  /** What's open needs every event's words and they are on their way. */
+  waiting: () => boolean;
   error: () => string | null;
   regionName: () => string;
   generatedAt: () => string | null;
@@ -51,6 +57,8 @@ export type HomeCtx = {
 };
 
 const $ = (id: string) => document.getElementById(id)!;
+/** The words asked for with each draw: a phone's first screens. The rest are asked for as they scroll in (components/EventsHome.tsx). */
+const FIRST = 40;
 const wide = () => matchMedia('(min-width: 1000px)').matches;
 
 export function createHome(ctx: HomeCtx) {
@@ -113,11 +121,16 @@ export function createHome(ctx: HomeCtx) {
   function render() {
     const el = $('events');
     const events = ctx.events();
-    if (!events) { drawMapWhen($('mapWhen'), null); drawEventsHome(el, ctx.error() ? { status: 'error', message: ctx.error()! } : { status: 'loading' }); return; }
+    if (!events || ctx.waiting()) { drawMapWhen($('mapWhen'), null); drawEventsHome(el, ctx.error() ? { status: 'error', message: ctx.error()! } : { status: 'loading' }); return; }
     if (!events.length) { drawMapWhen($('mapWhen'), null); drawEventsHome(el, { status: 'away', regionName: ctx.regionName(), toSports: ctx.toSports }); return; }
     const v = view();
+    // Rows sort and count by their index row; what they say comes with their words.
+    const words = (list: Ev[]) => list.map((e) => ctx.full(e) ?? e);
+    const first = [...v.rail.events, ...v.sections.flatMap((s) => s.events.slice(0, ROWS_SHOWN))].slice(0, FIRST);
+    void ctx.need(first.map((e) => e.id));
+    if (ctx.error() && first.length && !first.some((e) => ctx.full(e))) { drawMapWhen($('mapWhen'), null); drawEventsHome(el, { status: 'error', message: ctx.error()! }); return; }
     const props: HomeProps = {
-      status: 'list', today: ctx.today(), when: when(), whenLabel: whenLabel(when(), ctx.today()), near: !!ctx.here(), railTotal: v.rail.total, rail: v.rail.events, sections: v.sections, rolled: v.rolled,
+      status: 'list', today: ctx.today(), when: when(), whenLabel: whenLabel(when(), ctx.today()), near: !!ctx.here(), railTotal: v.rail.total, rail: words(v.rail.events), sections: v.sections.map((s) => ({ ...s, events: words(s.events) })), need: (ev) => void ctx.need([ev.id]), rolled: v.rolled,
       filtersOn: filtersOn(), narrowed: narrowedLine(), next: nextLinks(narrowed()),
       markets: st.evWhat.includes('markets') && !st.evQ.trim() && !st.evTopic ? [...ctx.markets()].sort((a, b) => (milesOf(a) ?? 0) - (milesOf(b) ?? 0) || a.name.localeCompare(b.name)) : [], dataBase: ctx.dataBase, milesOf, saved: isSaved, href,
       act: { open: (ev) => open(ev.id), save: saveEv, when: setWhen, pickDay, filters: openFilters, clear },
@@ -136,7 +149,7 @@ export function createHome(ctx: HomeCtx) {
 
   // ---------- the event sheet ----------
   function drawSheet() {
-    const ev = (ctx.events() ?? []).find((e) => e.id === openId);
+    const row = (ctx.events() ?? []).find((e) => e.id === openId), ev = row && ctx.full(row);
     if (!ev) return drawEventSheet($('eventSheetIn'), null);
     const gen = ctx.generatedAt();
     const day = checkedOn(gen, ctx.tz());
@@ -147,20 +160,26 @@ export function createHome(ctx: HomeCtx) {
     });
   }
   function open(id: string, opener?: Element | null) {
+    const here = () => { const row = (ctx.events() ?? []).find((e) => e.id === id); return row ? ctx.full(row) : null; };
     if (!(ctx.events() ?? []).some((e) => e.id === id)) return false;
     openId = id; shared = '';
-    const ev = (ctx.events() ?? []).find((e) => e.id === id);
-    track('detail', { tab: 'events', kind: 'event', source: ev?.source?.slice(0, 40), region: ctx.usageRegion() });
+    const from = opener ?? document.activeElement;
+    if (here()) show(id, here()!, from);
+    // From a link or Saved: its words come first. An event taken down meanwhile opens nothing.
+    else void ctx.need([id]).then(() => { if (openId !== id) return; if (here()) show(id, here()!, from); else { openId = null; ctx.syncUrl(); } });
+    ctx.syncUrl();
+    return true;
+  }
+  function show(id: string, ev: Ev, from: Element | null) {
+    track('detail', { tab: 'events', kind: 'event', source: ev.source?.slice(0, 40), region: ctx.usageRegion() });
     const d = $('eventSheet') as HTMLDialogElement & { returnTo?: Element | null };
-    d.returnTo = opener ?? document.activeElement;
+    d.returnTo = from;
     void drawSheet().then(() => {
       if (openId !== id) return; // closed or another opened meanwhile
       d.classList.toggle('docked', wide());
       if (!d.open) { if (wide()) d.show(); else d.showModal(); }
       (d.querySelector('.es-x') as HTMLElement | null)?.focus({ preventScroll: true });
     });
-    ctx.syncUrl();
-    return true;
   }
   function close() { const d = $('eventSheet') as HTMLDialogElement; if (d.open) d.close(); openId = null; ctx.syncUrl(); } // the close event comes a moment later
   $('eventSheet').addEventListener('close', () => { openId = null; drawEventSheet($('eventSheetIn'), null); ctx.syncUrl(); });

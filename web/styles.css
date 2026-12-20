@@ -773,6 +773,10 @@ main .wrap{padding-top:14px}
 .hm-heart.on{color:var(--accent)}
 .hm-more{display:block;margin:10px auto 0;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px var(--body);cursor:pointer}
 .hm-empty{margin-bottom:14px}
+/* A row or tile whose words are on their way (#330): a bar where its name goes, the same height as the name. */
+.hm-wait :is(.hm-t,.hm-tile-t){width:62%;border-radius:6px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.hm-wait .hm-open:hover .hm-t{text-decoration:none}
+@media (prefers-reduced-motion:no-preference){.hm-wait :is(.hm-t,.hm-tile-t){animation:hm-wait 1.2s ease-in-out infinite alternate}@keyframes hm-wait{to{opacity:.45}}}
 .hm-next{display:grid;gap:8px;margin:4px 0 8px}
 .hm-next-btn{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--accent);font:600 15px var(--body);text-align:left;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.hm-heart.on svg{animation:pop .2s ease-out}@keyframes pop{50%{transform:scale(1.25)}}}

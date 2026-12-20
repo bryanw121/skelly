@@ -2,7 +2,7 @@
 // the picked day's events as compact rows, nearest first. A row opens the event sheet; ♡ saves it.
 // Drawn live by Preact from web/events-tab.tsx, which decides what it shows.
 import { mount } from './mount';
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Market, SkellyEvent } from '../types';
 import { EventVisual } from './EventCard';
 import { Icon, ICON } from './Icons';
@@ -35,6 +35,8 @@ export type HomeProps =
     whenLabel: string; // "Sat, Dec 5", "This weekend": what the 📅 chip says once a day is picked
     rail: Ev[];
     sections: Section[];
+    /** A row without its words yet (only when, where and what kind) came near the screen: ask for them (#330). */
+    need: (ev: Ev) => void;
     /** Today had nothing left, so the list is tomorrow's (homeView). */
     rolled?: boolean;
     filtersOn: number; // how many filters are set (the chip's count)
@@ -48,7 +50,7 @@ export type HomeProps =
     act: HomeActions;
   };
 
-const ROWS_SHOWN = 30;
+export const ROWS_SHOWN = 30;
 const fmtMarketMi = (mi: number | null) => (mi != null && Number.isFinite(mi) ? fmtMi(mi) : '');
 const marketLink = (m: Market) => m.url ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([m.name, m.city].filter(Boolean).join(', '))}`;
 
@@ -82,6 +84,15 @@ function Heart({ on, title, onClick }: { on: boolean; title: string; onClick: ()
 
 function Tile({ ev, p }: { ev: Ev; p: Extract<HomeProps, { status: 'list' }> }) {
   const mi = fmtMi(p.milesOf(ev));
+  if (!ev.title) {
+    return (
+      <span class={`hm-tile hm-wait ic-${iconOf(ev)}`} data-ev={ev.id} aria-busy="true">
+        <EventVisual ev={ev} size={44} dataBase={p.dataBase} />
+        <span class="hm-tile-t" role="img" aria-label="Loading event">&nbsp;</span>
+        <span class="hm-tile-m">{[mi, tileWhen(ev, p.today)].filter(Boolean).join(' · ')}</span>
+      </span>
+    );
+  }
   return (
     <a class={`hm-tile ic-${iconOf(ev)}`} href={p.href(ev)} data-ev={ev.id} onClick={(e) => { e.preventDefault(); p.act.open(ev); }}>
       <EventVisual ev={ev} size={44} dataBase={p.dataBase} />
@@ -108,6 +119,29 @@ export function Row({ ev, day, p }: { ev: Ev; day: string | null; p: Pick<Extrac
   );
 }
 
+/** A row whose words are still on their way: its icon, topic, hours and distance, and a grey bar for its name. */
+function RowWait({ ev, day, p }: { ev: Ev; day: string | null; p: ListProps }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { seen.disconnect(); p.need(ev); } }, { rootMargin: '800px 0px' });
+    seen.observe(ref.current!);
+    return () => seen.disconnect();
+  }, [ev.id]);
+  const k = kicker(ev);
+  return (
+    <div class="hm-row hm-wait" data-ev={ev.id} ref={ref} aria-busy="true">
+      <span class="hm-open">
+        <EventVisual ev={ev} size={48} dataBase={p.dataBase} />
+        <span class="hm-txt">
+          {k ? <span class={`hm-kick ic-${iconOf(ev)}`}>{k}</span> : null}
+          <span class="hm-t" role="img" aria-label="Loading event">&nbsp;</span>
+          <span class="hm-m">{rowMeta(ev, { day, miles: p.milesOf(ev), today: p.today }) || '\u00a0'}</span>
+        </span>
+      </span>
+    </div>
+  );
+}
+
 function Rows({ s, p }: { s: Section; p: Extract<HomeProps, { status: 'list' }> }) {
   const [all, setAll] = useState(false);
   const day = /^\d{4}-\d{2}-\d{2}$/.test(s.key) ? s.key : p.today;
@@ -116,7 +150,7 @@ function Rows({ s, p }: { s: Section; p: Extract<HomeProps, { status: 'list' }> 
     <section class="hm-sec" data-group={s.key}>
       <h2 class="hm-day">{s.label}{p.near ? ' · nearest first' : ''}</h2>
       <div class="hm-rows">
-        {(all ? s.events : s.events.slice(0, ROWS_SHOWN)).map((ev) => <Row key={ev.id} ev={ev} day={day} p={p} />)}
+        {(all ? s.events : s.events.slice(0, ROWS_SHOWN)).map((ev) => (ev.title ? <Row key={ev.id} ev={ev} day={day} p={p} /> : <RowWait key={ev.id} ev={ev} day={day} p={p} />))}
       </div>
       {rest > 0 && !all ? <button type="button" class="hm-more" onClick={() => setAll(true)}>Show {rest} more</button> : null}
     </section>

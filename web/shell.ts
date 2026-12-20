@@ -30,7 +30,7 @@ export function sportsDataWait(section: string): Promise<void> {
     const obs = new MutationObserver(() => drawn());
     releaseSports = () => { if (sportsReady) return; sportsReady = true; obs.disconnect(); resolve(); };
     const idle = (f: () => void) => ((window as any).requestIdleCallback ? (window as any).requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 300));
-    function drawn() { if (document.querySelector('#events .hm-row, #events .hm-tile, #events .empty, #events .ev-away, #events .error')) { obs.disconnect(); idle(() => releaseSports?.()); } }
+    function drawn() { if (document.querySelector('#events .hm-row:not(.hm-wait), #events .hm-tile:not(.hm-wait), #events .empty, #events .ev-away, #events .error')) { obs.disconnect(); idle(() => releaseSports?.()); } }
     obs.observe(document.body, { childList: true, subtree: true });
     drawn();
     setTimeout(() => releaseSports?.(), 8000);

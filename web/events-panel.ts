@@ -17,7 +17,7 @@ export type EventsPanelCtx = {
   /** This city's events, or null before the feed lands. */
   events: () => SkellyEvent[] | null;
   /** web/events-data.ts: when the feed was made, and why it didn't load. */
-  data: { feed: { generatedAt: string } | null; error: string | null };
+  data: { feed: { generatedAt: string } | null; error: string | null; older: boolean };
   now: () => { iso: string; minutes: number };
   tz: () => string;
   link: { event: string | null };
@@ -59,7 +59,8 @@ export function createEventsPanel(ctx: EventsPanelCtx) {
       ctx.search(events?.filter((e) => stillOn(e, now.iso, now.minutes)) ?? null);
       ctx.home();
       // A link to one event opens its sheet once its city's events are here.
-      if (ctx.link.event && events) { ctx.open(ctx.link.event); ctx.link.event = null; }
+      // (a copy kept from an earlier visit may not have it yet: then the new one opens it)
+      if (ctx.link.event && events && (ctx.open(ctx.link.event) || !ctx.data.older)) ctx.link.event = null;
     },
   };
 }
