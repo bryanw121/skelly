@@ -31,6 +31,11 @@ begin
     if exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'gate_awake') then
       grant select, insert on gate_awake to schelagg_reader;
     end if;
+    -- The jobs' own files (lib/job-files.js) are for the jobs only, whole cities at once: not the API's
+    -- to read (the default above would let it).
+    if exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'job_files') then
+      revoke all on job_files from schelagg_reader;
+    end if;
   end if;
 end
 $$;

@@ -186,6 +186,14 @@ jobs:
         run: |
           scripts/data-branch.sh pull
           node scripts/load-events.mjs
+      # The jobs' own files, copied from the data branch just pulled into the database, which is private
+      # (lib/job-files.js, #330): what the next runs will start from once that public branch is gone.
+      - name: Keep the jobs' files in the database
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: node scripts/job-files.mjs save
       - name: Open an issue per region if a source failed, close it when all recover
         if: always()
         env:
@@ -199,6 +207,7 @@ jobs:
             [ -e "$f" ] || continue
             key=$(basename "$f" .md)
             if [ "$key" = database ]; then title="Schedule scrape: database write failed"
+            elif [ "$key" = job-files ]; then title="The jobs' files: not kept in the database"
             elif [ "$key" = events ]; then title="Events load: database write failed"
             elif [ "$key" = events-job ]; then title="Events: the job didn't finish"
             elif [ "$key" = feeds ]; then title="Schedule scrape: feeds failed the check, not published"

@@ -1,0 +1,123 @@
+// The refresh jobs' own files get a private home (#330): the database holds what the public data
+// branch holds, byte for byte, so that branch can go. Real git, real migrations on PGlite, no network.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { PGlite } from '@electric-sql/pglite';
+import { migrate, wrapPglite } from '../lib/db.js';
+import { repoPath } from '../lib/paths.js';
+import { NOT_KEPT, branchFiles, gitBlob, gitSha, isKept, loadFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
+
+const quiet = { log: () => {} };
+async function freshDb() { const db = wrapPglite(new PGlite()); await migrate(db, quiet); return db; }
+
+const VENUES = 'public/data/event-venues.json', HEALTH = 'data/health.json', HOME = 'data/offsite/aces.json', CAL = 'public/data/regions/austin/volleyball.ics';
+
+/** A repository standing in for the data branch; `commit(files, at)` adds one. */
+function branch() {
+  const cwd = mkdtempSync(join(tmpdir(), 'skelly-jobs-'));
+  const git = (args, env) => execFileSync('git', args, { cwd, stdio: 'pipe', env: { ...process.env, ...env } });
+  git(['init', '-q', '-b', 'data']);
+  for (const [k, v] of [['user.email', 't@e.st'], ['user.name', 't'], ['core.autocrlf', 'false']]) git(['config', k, v]);
+  return {
+    cwd,
+    commit(files, at) {
+      for (const [p, body] of Object.entries(files)) { mkdirSync(dirname(join(cwd, p)), { recursive: true }); writeFileSync(join(cwd, p), body); }
+      git(['add', '-A']); git(['commit', '-qm', 'x'], { GIT_COMMITTER_DATE: at, GIT_AUTHOR_DATE: at });
+      return branchFiles('data', { cwd });
+    },
+    read: (f) => gitBlob(f.sha, { cwd }),
+  };
+}
+const bodies = (out) => Object.fromEntries(out.files.map((f) => [f.path, f.body.toString('utf8')]));
+
+test('job files: what the branch holds comes back byte for byte, and a second run sends only what changed', async () => {
+  const b = branch(), db = await freshDb(), sent = [];
+  const read = (f) => { sent.push(f.path); return b.read(f); };
+  const first = { [VENUES]: '{"a":"Café ☕"}\r\n', [HEALTH]: '{}', [HOME]: '[]', [CAL]: 'BEGIN:VCALENDAR\r\n' };
+  const c1 = b.commit({ ...first, 'public/data/avatars/x.jpg': 'jpg', 'public/data/page-cache.json': '{}', 'vercel.json': '{}' }, '2026-12-20T10:00:00Z');
+  assert.deepEqual((await saveFiles(db, { ...c1, read })).written, Object.keys(first).sort());
+  const one = await loadFiles(db);
+  assert.deepEqual(bodies(one), first);
+  assert.equal(one.at, '2026-12-20T10:00:00.000Z');
+
+  sent.length = 0;
+  const c2 = b.commit({ [HEALTH]: '{"n":1}' }, '2026-12-20T11:00:00Z');
+  assert.deepEqual((await saveFiles(db, { ...c2, read })).written, [HEALTH]);
+  assert.deepEqual(sent, [HEALTH]);
+  assert.deepEqual((await saveFiles(db, { ...c2, read })).written, []);
+
+  // A run that started from the older commit and finishes last doesn't put it back.
+  assert.deepEqual((await saveFiles(db, { ...c1, read })).written, []);
+  assert.deepEqual(bodies(await loadFiles(db)), { ...first, [HEALTH]: '{"n":1}' });
+
+  // And written to a fresh checkout, they are the files git has.
+  const out = mkdtempSync(join(tmpdir(), 'skelly-out-'));
+  writeFiles(out, (await loadFiles(db)).files);
+  for (const f of c2.files) assert.equal(gitSha(readFileSync(join(out, f.path))), f.sha, f.path);
+  await db.end();
+});
+
+test('job files: a job never starts from an empty or damaged copy', async () => {
+  const db = await freshDb();
+  await assert.rejects(loadFiles(db), /no job files yet/);
+  const body = Buffer.from('{}');
+  const save = (path) => saveFiles(db, { files: [{ path, sha: gitSha(body) }], at: '2026-12-20T10:00:00Z', read: () => body });
+  await save(HEALTH);
+  await db.query("update job_files set sha = 'other'");
+  await assert.rejects(loadFiles(db), /health\.json is not the file that was saved/);
+  await db.query('delete from job_files');
+  await save('data/../.github/x');
+  await assert.rejects(loadFiles(db), /is not a job file/);
+  await db.end();
+});
+
+test('job files: what is left out says why; everything else a job keeps is kept', () => {
+  for (const [re, why] of NOT_KEPT) assert.ok(re instanceof RegExp && why.length > 20);
+  for (const p of [VENUES, HEALTH, HOME, CAL, 'data/moved.json', 'data/watch.json', 'public/data/a-new-file.json']) assert.ok(isKept(p), p);
+  for (const p of ['vercel.json', 'public/data/avatars/index.json', 'public/data/page-cache.json', 'lib/db.js']) assert.ok(!isKept(p), p);
+});
+
+test('job files: the API\'s login can\'t read them, though it may read other tables', async () => {
+  const db = await freshDb();
+  await db.exec('create role schelagg_reader');
+  await migrate(db, quiet);
+  // A table made after the default privileges are set is readable, so this one is taken back by name.
+  await db.exec('drop table job_files'); await db.query("delete from schema_migrations where version = '0010_job_files'");
+  await migrate(db, quiet);
+  await db.exec('set role schelagg_reader');
+  await db.query('select 1 from sources');
+  await assert.rejects(db.query('select path from job_files'), /permission denied/);
+  await db.exec('reset role'); await db.end();
+});
+
+test('job files: no database is a skip, and an error never shows the connection string', async () => {
+  assert.deepEqual(await withJobDb({ work: () => {} }), { skipped: true });
+  let closed = 0;
+  const open = async () => ({ end: async () => { closed++; } });
+  assert.deepEqual(await withJobDb({ url: 'x', open, work: async () => 1 }), { ok: true, result: 1 });
+  const bad = await withJobDb({ url: 'x', open, work: async () => { throw new Error('refused postgres://me:secret@host/db'); } });
+  assert.equal(bad.ok, false); assert.doesNotMatch(bad.error, /secret/);
+  assert.equal(closed, 2);
+});
+
+test('job files: without a database, save is a notice and load fails, so the caller falls back', () => {
+  const script = repoPath('scripts/job-files.mjs');
+  const run = (...a) => spawnSync(process.execPath, [script, ...a], { encoding: 'utf8', env: { ...process.env, DATABASE_URL: '' } });
+  const save = run('save'), load = run('load');
+  assert.equal(save.status, 0); assert.match(save.stdout, /::notice::/);
+  assert.equal(load.status, 1); assert.match(load.stderr, /not loaded/);
+  assert.equal(run().status, 2);
+});
+
+test('the refresh keeps the jobs\' files after its push, and a job that loads them can fall back', () => {
+  const yml = (f) => readFileSync(new URL(`../.github/workflows/${f}`, import.meta.url), 'utf8');
+  const y = yml('scrape.yml'), save = y.indexOf('node scripts/job-files.mjs save');
+  const push = y.indexOf('data-branch.sh push'), pull = y.lastIndexOf('data-branch.sh pull', save);
+  assert.ok(push > 0 && pull > push && save > pull, 'push, pull again, then save');
+  assert.match(y, /"\$key" = job-files \]; then title=/, 'a failed copy has its own issue title');
+  assert.match(yml('crawl-report.yml'), /node scripts\/job-files\.mjs load \|\| \{[^}]*data-branch\.sh pull/);
+});
