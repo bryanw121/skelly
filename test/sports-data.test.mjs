@@ -82,19 +82,37 @@ test('switching cities quickly: the open city\'s schedule stays, whichever file 
   }
 });
 
-test('court calendars: the pre-built file, else the live API, else an error', async () => {
-  const built = make({ 'data/courts.json': { fetchedAt: 'a' } }), live = make({ 'api/courts?days=7': { fetchedAt: 'b' } }), none = make({});
-  for (const x of [built, live, none]) await x.data.loadCourts();
-  assert.deepEqual([built.data.courts, built.asked], [{ fetchedAt: 'a' }, ['data/courts.json']]);
-  assert.deepEqual([live.data.courts, live.data.courtsError], [{ fetchedAt: 'b' }, null]);
-  assert.deepEqual([none.data.courts, none.data.courtsError], [null, 'api/courts?days=7: HTTP 404']);
+/** Every list that is on its way has arrived. */
+const settled = () => new Promise((r) => setTimeout(r, 20));
+test('court calendars and sign-ups are asked for when Sports first draws, once a city; another city\'s go at once (#330)', async () => {
+  const { data, asked } = make({ 'data/index.json': { regions: [AUSTIN, DALLAS] }, 'data/courts.json': { fetchedAt: 'a' }, 'data/programs.json': { programs: [] } });
+  await data.loadIndex();
+  data.pick('austin');
+  await settled();
+  assert.deepEqual(asked, ['data/index.json', 'maps/maps.json'], 'Events asks for neither');
+  let arrived = 0;
+  for (let i = 0; i < 3; i++) data.needLists(() => { arrived++; });
+  assert.deepEqual([data.courts, data.programs], [null, null]);
+  await import('../web/city-lists.ts'); await settled();
+  assert.deepEqual([data.courts, data.programs, data.courtsError, data.programsError, arrived], [{ fetchedAt: 'a' }, { programs: [] }, null, null, 2]);
+  data.pick('dallas');
+  data.needLists(() => { arrived++; });
+  assert.deepEqual([data.courts, data.programs], [null, null], 'nothing can draw Austin\'s courts under Dallas\'s name');
+  await settled();
+  assert.deepEqual([data.courts, arrived, asked.length], [{ fetchedAt: 'a' }, 4, 4], 'the file has every city');
 });
 
-test('leagues and tournaments, or why they are missing', async () => {
-  const ok = make({ 'data/programs.json': { programs: [] } }), bad = make({});
-  await ok.data.loadPrograms(); await bad.data.loadPrograms();
-  assert.deepEqual([ok.data.programs, ok.data.programsError], [{ programs: [] }, null]);
-  assert.deepEqual([bad.data.programs, bad.data.programsError], [null, 'data/programs.json: HTTP 404']);
+test('switching cities quickly: a list that comes late is not the open city\'s; one that fails says why', async () => {
+  const slow = later(), v1 = { whole: (path) => (path === 'programs?city=austin' ? slow.file() : Promise.reject(new Error('down'))) };
+  const data = createSportsData({ base: 'data/', maps: 'maps/', v1: () => v1, getJson: async (url) => { if (url === 'data/index.json') return { regions: [AUSTIN, DALLAS] }; throw new Error(`${url}: HTTP 404`); } });
+  await data.loadIndex();
+  let arrived = 0;
+  data.pick('austin'); data.needLists(() => { arrived += 100; });
+  data.pick('dallas'); data.needLists(() => { arrived++; });
+  await settled();
+  slow.done({ head: { generatedAt: 'x' }, rows: [{ id: 'austin-league' }] });
+  await settled();
+  assert.deepEqual([data.programs, data.programsError, data.courtsError, arrived], [null, 'data/programs.json: HTTP 404', 'api/courts?days=7: HTTP 404', 2]);
 });
 
 test('another city\'s dated sessions are asked for once, then say they arrived; a failure is quiet', async () => {

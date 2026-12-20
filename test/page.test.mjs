@@ -7,16 +7,16 @@ import { createPage } from '../web/page.ts';
 const IDS = ['glance', 'bookingCalendarsCard', 'venueCalendarsCard', 'courtsCard', 'sessionFreshness', 'sourcesLink', 'eventsPanel', 'sessionsPanel', 'signupsPanel', 'mapCard', 'searchWrap', 'asof', 'footer', 'filters', 'sportHead', 'savedPanel'];
 afterEach(() => { delete globalThis.document; });
 function setup(st = {}, data = {}) {
-  const els = Object.fromEntries(IDS.map((id) => [id, { id, hidden: false, textContent: `${id} of the last tab` }])), classes = new Set(['layout-map', 'split', 'view-booking']), log = [];
+  const els = Object.fromEntries(IDS.map((id) => [id, { id, hidden: false, textContent: `${id} of the last tab` }])), classes = new Set(['layout-map', 'split', 'view-booking']), log = [], lists = { n: 0 };
   globalThis.document = { getElementById: (id) => els[id], body: { classList: { remove: (...c) => c.forEach((x) => classes.delete(x)), contains: (c) => classes.has(c) } } };
   const part = (name, more = {}) => ({ render: () => log.push(name), ...more });
   const state = { section: 'sports', sport: 'volleyball', view: 'openplay', ...st };
   const render = createPage({ st: state, data: { schedule: {}, scheduleError: null, programs: null, programsError: null, region: { name: 'One, TX' }, ...data },
-    syncUrl: () => log.push('url'), shell: part('shell'), panels: part('panels', { sports: () => log.push('sports'), modes: () => log.push('modes') }), headFold: part('fold', { fit: () => log.push('fit') }),
+    needLists: () => { lists.n++; }, syncUrl: () => log.push('url'), shell: part('shell'), panels: part('panels', { sports: () => log.push('sports'), modes: () => log.push('modes') }), headFold: part('fold', { fit: () => log.push('fit') }),
     events: part('events'), map: part('map'), search: part('search'), when: part('when'), chart: part('chart'), meta: part('meta'), programs: part('programs'), dayList: part('list', { without: (p) => log.push(p) }),
     saved: () => log.push('saved'), footer: (t) => { els.footer.textContent = t; }, note: () => log.push('note') });
   render();
-  return { log, classes, st: state, els, shown: () => IDS.filter((id) => !els[id].hidden) };
+  return { log, lists, classes, st: state, els, shown: () => IDS.filter((id) => !els[id].hidden) };
 }
 const START = ['url', 'shell', 'sports', 'fold'];
 
@@ -54,6 +54,12 @@ test('Leagues and Tournaments have their own file: they show without a schedule,
   const p = setup({ view: 'leagues' }, { schedule: null, programs: {} });
   assert.deepEqual(p.log.slice(4, 6), ['modes', 'programs']);
   assert.deepEqual([p.els.sessionsPanel.hidden, p.els.asof.textContent], [true, 'asof of the last tab']);
+});
+
+test('court calendars and sign-ups are asked for by Sports alone, after the schedule unless the screen needs none (#330)', () => {
+  const asks = (st, data) => setup(st, data).lists.n;
+  assert.deepEqual([asks({ section: 'events' }), asks({ section: 'saved' }), asks({}, { schedule: null })], [0, 0, 0]);
+  assert.deepEqual([asks(), asks({}, { schedule: null, scheduleError: 'HTTP 503' }), asks({ view: 'leagues' }, { schedule: null })], [1, 1, 1]);
 });
 
 test('what is open is counted after the draw, once', async () => {

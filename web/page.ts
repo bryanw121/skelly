@@ -10,6 +10,8 @@ export type PageCtx = {
   st: ViewState;
   /** web/sports-data.ts */
   data: { schedule: unknown; scheduleError: string | null; programs: unknown; programsError: string | null; region: { name: string } | null };
+  /** Have the city's court calendars and sign-ups here: asked of every Sports draw, loaded once (web/sports-data.ts). */
+  needLists: () => void;
   syncUrl: () => void;
   shell: Part;
   panels: Part & { sports: () => void; modes: () => void };
@@ -48,6 +50,7 @@ export function createPage({ st, data, ...ctx }: PageCtx) {
     $('eventsPanel').hidden = true;
     $('filters').hidden = false;
     $('searchWrap').hidden = true; // the search box shows itself again on open play
+    if (data.schedule || data.scheduleError || PROGRAM_VIEWS[st.view]) ctx.needLists(); // open play's schedule first
     if (!data.schedule) { noSchedule(); return; }
     if (!BOOKABLE.includes(st.sport)) st.view = 'openplay';
     for (const part of [ctx.panels, ctx.search, ctx.when, ctx.chart, ctx.dayList, ctx.meta, ctx.map, ctx.programs]) part.render();

@@ -50,8 +50,8 @@ import { windowLabel } from './when.js';
 // ---------- the data, the clock, and what is open ----------
 const PAGES = await pagesBase(); // '' next to the page, or the GitHub Pages address that answers (web/pages.js)
 const DATA = `${dataBase(PAGES)}data/`;
-const data = createSportsData({ base: DATA, maps: `${PAGES}maps/`, getJson });
 const kept = (() => { try { return localStorage; } catch { return null; } })(); // null: storage off
+const data = createSportsData({ base: DATA, maps: `${PAGES}maps/`, getJson, v1: siteV1, store: kept });
 const eventsData = createEventsData({ base: DATA, getJson, loaded: () => { if (state.section === 'events') render(); },
   cityCounts: async (today) => { const { loadCityCounts } = await import('./city-counts.ts'); return loadCityCounts({ v1: siteV1(), file: () => getJson(`${DATA}events-summary.json`), today }); },
   v1: siteV1, store: kept,
@@ -122,7 +122,7 @@ const mapTab = createMapTab({
 }, PAGES);
 
 const render = createPage({
-  st: state, data, syncUrl, shell, panels, headFold, events: eventsPanel, map: mapTab, search, when: sportsWhen, chart, dayList, meta, programs: programList,
+  st: state, data, needLists: () => data.needLists(() => { if (state.section === 'sports') render(); }), syncUrl, shell, panels, headFold, events: eventsPanel, map: mapTab, search, when: sportsWhen, chart, dayList, meta, programs: programList,
   saved: () => home?.renderSaved(), footer: (text) => drawFooter($('footer'), text), note: usage.note,
 });
 const openCity = createOpenCity({
@@ -153,15 +153,13 @@ home = createHome({
 
 // ---------- loading ----------
 // A known city's events start first and in parallel; they draw as soon as they land. Then the cities (a
-// first visit opens the first one, and only then knows whose events to ask for), the open one's
-// schedule, court calendars, and leagues and tournaments.
+// first visit opens the first one, and only then knows whose events to ask for) and the open one's
+// schedule; its court calendars, leagues and tournaments once Sports draws (web/page.ts).
 if (state.region) void eventsData.load(state.region);
 const knewRegion = !!state.region; // a saved or linked city
 await data.loadIndex();
 await openCity(state.region, { day: link.day });
 void import('./location-on-open.ts').then((m) => m.locateOnOpenNow({ regions: data.regions, region: () => data.region, choose: (id) => void openCity(id), pickedNow: () => pickedCity, linked: !!link.region, knewRegion, loc })).catch(() => {});
-await data.loadCourts(); render();
-await data.loadPrograms(); render();
 setInterval(() => { if (state.section === 'sports') meta.render(); }, 60_000); // keep "x min ago" current while the page stays open (the events line is an absolute date)
 // Warm the map's libraries once the page is idle, so the first tap on Map doesn't wait for them.
 if (mapTab.ready() && state.layout !== 'map') (window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500)))(() => mapTab.preload());

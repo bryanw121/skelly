@@ -1,12 +1,12 @@
-// What the Sports tab (and the city list and map) reads, loaded one file at a time (moved out of
-// web/app.js, #191): the cities, which of them have a map, the open city's schedule, every city's
-// court calendars and sign-ups. The events feed is events-data.ts. Nothing here draws: main.ts
-// awaits a load, then renders. test/sports-data.test.mjs.
-import type { CourtVenue } from './court-day.ts';
+// What the Sports tab (and the city list and map) reads (moved out of web/app.js, #191): the cities,
+// which of them have a map, the open city's schedule, and once Sports is open its court calendars and
+// sign-ups (city-lists.ts). The events feed is events-data.ts. Nothing here draws: main.ts awaits a
+// load, then renders. test/sports-data.test.mjs.
+import type { CityLists, Courts, ListsCtx } from './city-lists.ts';
+import { SLOW_MS } from './events-part.ts'; // passed on, not imported there: a shared file would be one more in the first load
 import type { MapsInfo } from './map/view';
 import type { ProgramsFeed, Region, Schedule } from './types';
 
-type Courts = { fetchedAt: string; venues?: (CourtVenue & { sport?: string; region?: string })[]; errors?: unknown[] };
 type Occurrences = { occurrences: { sport: string; canceled?: boolean; starts_at: string }[] };
 export type SportsDataCtx = {
   /** Where data/ is (next to the page, or GitHub Pages). */
@@ -14,7 +14,7 @@ export type SportsDataCtx = {
   /** Where maps/ is. */
   maps: string;
   getJson: (url: string) => Promise<unknown>;
-};
+} & Pick<ListsCtx, 'v1' | 'store'>;
 
 export async function getJson(url: string): Promise<unknown> {
   const r = await fetch(url, { cache: 'no-cache' });
@@ -22,7 +22,8 @@ export async function getJson(url: string): Promise<unknown> {
   return r.json();
 }
 
-export function createSportsData({ base, maps, getJson }: SportsDataCtx) {
+export function createSportsData({ base, maps, getJson, v1, store }: SportsDataCtx) {
+  let lists: Promise<CityLists> | null = null, listsFor: string | null = null; // city-lists.ts, and the city whose lists are here or on their way
   const occurrences = new Map<string, Occurrences | null>(); // null: asked for, not here yet (or it failed)
   const data = {
     index: null as { regions?: Region[] } | null,
@@ -68,15 +69,19 @@ export function createSportsData({ base, maps, getJson }: SportsDataCtx) {
       data.schedule = next; data.scheduleError = error;
       return {};
     },
-    /** Court calendars: the pre-built file, or the live API (server.js, or a file that didn't load). */
-    async loadCourts() {
-      try { data.courts = (await getJson(`${base}courts.json`)) as Courts; } catch {
-        try { data.courts = (await getJson('api/courts?days=7')) as Courts; } catch (e) { data.courtsError = (e as Error).message; }
-      }
-    },
-    /** Leagues and tournaments open for sign-up: one small file for every city. */
-    async loadPrograms() {
-      try { data.programs = (await getJson(`${base}programs.json`)) as ProgramsFeed; } catch (e) { data.programsError = (e as Error).message; }
+    /**
+     * The open city's court calendars, and its leagues and tournaments: asked for once a Sports screen
+     * draws (page.ts says so each time), then `arrived` as each comes. Another city's go at once.
+     */
+    needLists(arrived: () => void) {
+      const city = data.region?.id ?? '';
+      if (listsFor === city) return;
+      listsFor = city;
+      data.courts = data.programs = data.courtsError = data.programsError = null;
+      lists ??= import('./city-lists.ts').then((m) => m.createCityLists({ base, getJson, v1, store, slowMs: SLOW_MS }));
+      const here = (done: () => void) => { if (listsFor === city) { done(); arrived(); } };
+      void lists.then((l) => l.courts(city)).then((d) => here(() => { data.courts = d; }), (e: Error) => here(() => { data.courtsError = e.message; }));
+      void lists.then((l) => l.programs(city)).then((d) => here(() => { data.programs = d; }), (e: Error) => here(() => { data.programsError = e.message; }));
     },
     /** A city's dated sessions (the other cities' map bubbles), or null until they're here: asked for once, then `arrived`. */
     occurrences(id: string, arrived: () => void): Occurrences | null {
