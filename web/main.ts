@@ -55,8 +55,8 @@ const kept = (() => { try { return localStorage; } catch { return null; } })(); 
 const eventsData = createEventsData({ base: DATA, getJson, loaded: () => { if (state.section === 'events') render(); },
   cityCounts: async (today) => { const { loadCityCounts } = await import('./city-counts.ts'); return loadCityCounts({ v1: siteV1(), file: () => getJson(`${DATA}events-summary.json`), today }); },
   v1: siteV1, store: kept,
-  // The map (beside the list on a computer), a word search and the markets read every event (#330).
-  everything: () => state.layout === 'map' || matchMedia('(min-width: 1000px)').matches || (!!state.evQ.trim() && !state.evTopic) || state.evWhat.includes('markets') });
+  // A word search and the markets read every event (#330).
+  everything: () => (!!state.evQ.trim() && !state.evTopic) || state.evWhat.includes('markets') });
 const clock = createCityClock();
 const { tz, today, week } = clock;
 watchClock(clock.live, () => { clock.set(); render(); }); // lists drop what has ended as time passes (web/clock.ts)
@@ -118,7 +118,7 @@ const eventsPanel = createEventsPanel({ events: regionEvents, data: eventsData, 
 const mapTab = createMapTab({
   st: state, link, save, syncUrl, dataBase: DATA, schedule: () => data.schedule, region: () => data.region, regions: data.regions, maps: () => data.maps, regionEvents: () => (eventsData.waiting() ? null : regionEvents()),
   week, now: clock.now, tz, here: () => here, sessions, facilities: booking.facilities, publicCourts: booking.publicCourts, price: booking.price, milesTo, placeMiles, card: eventsPanel.card,
-  events: () => ({ shown: home?.shown() ?? [], label: home?.label() ?? '' }), upcoming: (id) => eventsData.upcoming(id, today()), occurrences: data.occurrences,
+  events: () => ({ shown: home?.shown() ?? [], label: home?.label() ?? '' }), need: eventsData.need, eventsError: () => eventsData.error, upcoming: (id) => eventsData.upcoming(id, today()), occurrences: data.occurrences,
   locate: () => { if (!loc.on()) loc.toggle(); }, chooseRegion: (id, o) => void openCity(id, o), sports: options.sports, onSwitch: picks.onMap, toList: shell.toList,
 }, PAGES);
 

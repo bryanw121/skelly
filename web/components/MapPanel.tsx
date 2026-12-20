@@ -8,9 +8,10 @@ import { mount } from './mount';
 import type { SkellyEvent } from '../types';
 import { EventCard, EventFacts, EventKicker, EventVisual, Directions, hasFacts, type CardContext } from './EventCard';
 import { Location, type Place } from './SportsPanels';
+import { useSeen } from './seen';
 import type { Signup } from './SessionsList';
 
-export type EventPlaceRow = { id: string; on: boolean; lead: SkellyEvent | null; holder: { avatar?: string }; title: string; more: number; at: string; status: string; hours: string };
+export type EventPlaceRow = { id: string; on: boolean; lead: SkellyEvent | null; holder: { avatar?: string }; title: string; more: number; at: string; status: string; hours: string; /** Its name is on its way: ask for it as it comes into sight (#330). */ need: (() => void) | null };
 export type SportPlaceRow = { id: string; on: boolean; dim: boolean; name: string; at: string; status: string };
 export type SessionItem = { key: string; past: boolean; time: string; day?: string; what: string; price: string; signup: Signup; calendar: ((opener: Element) => void) | null; title: string };
 /** A row's tap: opens that place's day, or closes it. */
@@ -18,6 +19,7 @@ type Pick = (id: string) => void;
 
 export type MapPanelProps =
   | { kind: 'event-places'; count: number; groups: { key: string; label: string; sub: string; rows: EventPlaceRow[] }[]; today: string; dataBase: string; pick: Pick }
+  | { kind: 'event-place-wait'; text: string }
   | { kind: 'event-place'; name: string; sub: string; events: SkellyEvent[]; ctx: CardContext }
   | { kind: 'sport-places'; hint: { bold: string; text: string }[]; rows: SportPlaceRow[]; pick: Pick }
   | { kind: 'court'; status: string; park: string; sub: string; note: string; place: Place }
@@ -27,6 +29,20 @@ export function SignupLinks({ s }: { s: Signup }) {
   if (s.kind === 'link') return <a class="signup" href={s.url} target="_blank" rel="noopener">{s.label} ↗</a>;
   if (s.kind === 'dropin') return <><span class="dropin">{s.label}</span>{s.url ? <a class="src" href={s.url} target="_blank" rel="noopener">Details ↗</a> : null}</>;
   return null;
+}
+
+function EventPlaceItem({ x, today, dataBase, pick }: { x: EventPlaceRow; today: string; dataBase: string; pick: Pick }) {
+  const ref = useSeen<HTMLLIElement>(x.id, x.need);
+  return (
+    <li ref={ref}>
+      <button type="button" class={`place-row${x.on ? ' on' : ''}${x.need ? ' wait' : ''}`} data-pin={x.id} onClick={() => pick(x.id)} aria-pressed={x.on} aria-busy={x.need ? 'true' : undefined}>
+        <EventVisual ev={x.lead} size={40} holder={x.holder} dataBase={dataBase} />
+        <span class="pr-name">{x.lead ? <EventKicker ev={x.lead} /> : null}<span class="pr-title">{x.need ? <span class="pr-bar" role="img" aria-label="Loading event">&nbsp;</span> : x.title}</span>{x.more ? <> <span class="pr-more">+{x.more} more</span></> : null}<small class="pr-at">{x.at || '\u00a0'}</small></span>
+        <span class="pr-status">{x.status}{x.hours ? ` · ${x.hours}` : ''}{x.lead && hasFacts(x.lead, today, false) ? <> <span class="pr-facts"><EventFacts ev={x.lead} today={today} price={false} /></span></> : null}</span>
+        <span class="pr-go" aria-hidden="true">›</span>
+      </button>
+    </li>
+  );
 }
 
 export function MapPanel(p: MapPanelProps) {
@@ -39,21 +55,14 @@ export function MapPanel(p: MapPanelProps) {
             <section class="place-group" data-group={g.key} key={g.key}>
               <h3 class="ev-day">{g.label}<small>{g.sub}</small></h3>
               <ul class="place-list">
-                {g.rows.map((x) => (
-                  <li key={x.id}>
-                    <button type="button" class={`place-row${x.on ? ' on' : ''}`} data-pin={x.id} onClick={() => p.pick(x.id)} aria-pressed={x.on}>
-                      <EventVisual ev={x.lead} size={40} holder={x.holder} dataBase={p.dataBase} />
-                      <span class="pr-name">{x.lead ? <EventKicker ev={x.lead} /> : null}<span class="pr-title">{x.title}</span>{x.more ? <> <span class="pr-more">+{x.more} more</span></> : null}<small class="pr-at">{x.at}</small></span>
-                      <span class="pr-status">{x.status}{x.hours ? ` · ${x.hours}` : ''}{x.lead && hasFacts(x.lead, p.today, false) ? <> <span class="pr-facts"><EventFacts ev={x.lead} today={p.today} price={false} /></span></> : null}</span>
-                      <span class="pr-go" aria-hidden="true">›</span>
-                    </button>
-                  </li>
-                ))}
+                {g.rows.map((x) => <EventPlaceItem key={x.id} x={x} today={p.today} dataBase={p.dataBase} pick={p.pick} />)}
               </ul>
             </section>
           ))}
         </>
       );
+    case 'event-place-wait':
+      return <p class="note" role="status">{p.text}</p>;
     case 'event-place':
       return (
         <div class="map-place">

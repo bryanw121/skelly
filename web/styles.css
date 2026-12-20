@@ -776,6 +776,8 @@ main .wrap{padding-top:14px}
 /* A row or tile whose words are on their way (#330): a bar where its name goes, the same height as the name. */
 .hm-wait :is(.hm-t,.hm-tile-t){width:62%;border-radius:6px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
 .hm-wait .hm-open:hover .hm-t{text-decoration:none}
+/* a place or a pin on the map whose name is on its way (#330) */
+.pr-bar,.pin .pin-bar{display:inline-block;border-radius:6px;background:color-mix(in srgb,currentColor 18%,transparent)}.pr-bar{width:11em;max-width:100%}.pin .pin-bar{width:96px}
 @media (prefers-reduced-motion:no-preference){.hm-wait :is(.hm-t,.hm-tile-t){animation:hm-wait 1.2s ease-in-out infinite alternate}@keyframes hm-wait{to{opacity:.45}}}
 .hm-next{display:grid;gap:8px;margin:4px 0 8px}
 .hm-next-btn{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--accent);font:600 15px var(--body);text-align:left;cursor:pointer}

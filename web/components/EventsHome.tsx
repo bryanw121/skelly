@@ -2,11 +2,12 @@
 // the picked day's events as compact rows, nearest first. A row opens the event sheet; ♡ saves it.
 // Drawn live by Preact from web/events-tab.tsx, which decides what it shows.
 import { mount } from './mount';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import type { Market, SkellyEvent } from '../types';
 import { EventVisual } from './EventCard';
 import { Icon, ICON } from './Icons';
 import { Rail } from './Rail';
+import { useSeen } from './seen';
 import { eventIcon } from '../search.js';
 import { eventKind } from '../events-ui.js';
 import { kicker, rowMeta, tileWhen, fmtMi } from '../home.js';
@@ -121,12 +122,7 @@ export function Row({ ev, day, p }: { ev: Ev; day: string | null; p: Pick<Extrac
 
 /** A row whose words are still on their way: its icon, topic, hours and distance, and a grey bar for its name. */
 function RowWait({ ev, day, p }: { ev: Ev; day: string | null; p: ListProps }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { seen.disconnect(); p.need(ev); } }, { rootMargin: '800px 0px' });
-    seen.observe(ref.current!);
-    return () => seen.disconnect();
-  }, [ev.id]);
+  const ref = useSeen<HTMLDivElement>(ev.id, () => p.need(ev));
   const k = kicker(ev);
   return (
     <div class="hm-row hm-wait" data-ev={ev.id} ref={ref} aria-busy="true">

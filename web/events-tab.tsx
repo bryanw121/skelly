@@ -141,10 +141,11 @@ export function createHome(ctx: HomeCtx) {
     if ($('filtersSheet').hasAttribute('open')) drawFilters();
   }
 
-  /** The events the list shows (tiles too): what the map pins. */
+  /** The events the list shows (tiles too): what the map pins, with the words that are here. */
   function shown(): Ev[] {
-    const v = view();
-    return [...new Set([...(when() === 'today' ? v.rail.events : []), ...v.sections.flatMap((s) => s.events)])];
+    const v = view(), rank = new Map((ctx.events() ?? []).map((e, i) => [e.id, i]));
+    return [...new Set([...(when() === 'today' ? v.rail.events : []), ...v.sections.flatMap((s) => s.events)])]
+      .map((e) => { const f = ctx.full(e); return f === e ? e : { ...(f ?? e), rank: rank.get(e.id) }; });
   }
 
   // ---------- the event sheet ----------

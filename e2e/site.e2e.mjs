@@ -2992,8 +2992,8 @@ test('site: Events map: the other cities\' counts come from /v1, or the publishe
 });
 
 // #330: on skellyevents.com a phone's Events list reads /v1: an index of the city, and the words of the
-// events on screen. It says what it said from the published file, whatever is picked; the map and a
-// word search still read the file; and a return visit draws with no connection.
+// events on screen. It says what it said from the published file, whatever is picked; a
+// word search still reads the file; and a return visit draws with no connection.
 const MANY = { ...EVENTS, events: Array.from({ length: 140 }, (_, i) => ({ ...EVENTS.events[0], id: `many-${i}`, region: 'austin', title: `Pop-up number ${String(i).padStart(3, '0')}`, sourceUrl: `https://x.test/${i}`, venue: `Hall ${i}, ${i + 1} Main St`, lat: 30.2 + i / 1000, lng: -97.7 - i / 1000, endDate: undefined, dates: undefined,
   startDate: `2026-10-${25 + (i % 3)}`, startTime: ['16:00', '19:30', undefined][i % 3], endTime: ['23:00', '22:00', undefined][i % 3], description: i % 4 ? 'matcha and vintage' : 'live music' })) };
 /** A phone on the site: /v1 answers from `feed` (or refuses, `up: false`); `asked` gets each call. */
@@ -3037,7 +3037,7 @@ test("site: a phone's Events list from /v1 says what it says from the published 
   assert.deepEqual(said.v1, said.file);
   assert.ok(said.v1[1][2].split('\n').length > 100, 'there was a list to compare');
 });
-test('site: the map and a word search read every event, from the file; so does the list when /v1 refuses (#330)', async () => {
+test('site: a word search reads every event, from the file; so does the list when /v1 refuses (#330)', async () => {
   const asked = [];
   await open({ events: MANY, split: true, regions: { austin: austinSched() }, index: MAP_INDEX, maps: MAPS_AUSTIN, url: '/?view=events&region=austin&when=all', waitFor: '#events .hm-row:not(.hm-wait)', setup: phoneOnV1(MANY, asked) });
   assert.deepEqual(eventFiles(), []);
@@ -3047,16 +3047,63 @@ test('site: the map and a word search read every event, from the file; so does t
   assert.equal(await page.locator('#search').inputValue(), 'number 001');
   assert.equal(eventFiles().length, 1);
   await context.close();
-  await open({ events: MANY, split: true, regions: { austin: austinSched() }, index: MAP_INDEX, maps: MAPS_AUSTIN, url: '/?view=events&region=austin', waitFor: '#events .hm-row:not(.hm-wait)', setup: phoneOnV1(MANY, asked) });
-  await page.locator('#mapFab button').click();
-  await page.locator('#mapPanel [data-place], #mapPanel .p-row, #mapPanel button').first().waitFor();
-  assert.ok(!/undefined/.test(await page.locator('#mapPanel').innerText()));
-  assert.equal(eventFiles().length, 1);
-  assert.deepEqual(pageErrors, []);
-  await context.close();
   await open({ events: MANY, split: true, url: '/?view=events&region=austin', waitFor: '#events .hm-row:not(.hm-wait)', setup: phoneOnV1(MANY, asked, { up: false }) });
   assert.equal(eventFiles().length, 1);
   assert.equal(await page.locator('#events .hm-wait').count(), 0);
+  assert.deepEqual(pageErrors, []);
+});
+/** The map once no pin in sight waits for its name: each pin that shows, as it reads. */
+const settledPins = async () => {
+  await page.locator('#map .pin[data-pin]:not([hidden])').first().waitFor();
+  await page.waitForTimeout(600); // folding, then the names asked for
+  await page.waitForFunction(() => ![...document.querySelectorAll('#map .pin[data-pin]:not([hidden])')].some((x) => x.querySelector('.pin-bar')));
+  return (await page.locator('#map .pin[data-pin]:not([hidden])').evaluateAll((xs) => xs.map((x) => [x.dataset.pin, x.querySelector('b').textContent, x.querySelector('.more')?.textContent ?? '']))).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+};
+// #330, next piece: the map too. Its pins are placed, counted and folded from the index, and named as they come into sight.
+test("site: the Events map from /v1 says what it says from the published file, and asks only for the names in sight (#330)", async () => {
+  // Ten places around town, many events at each, and one address listed twice a few steps apart.
+  const feed = { ...MANY, events: MANY.events.map((e, i) => ({ ...e, venue: i === 139 ? "12 Main St" : `Hall ${i % 10}, ${i % 10 + 10} Main St`, lat: 30.2 + (i % 10) / 20 + (i === 139 ? -0.3496 : 0), lng: -97.9 + (i % 10) / 25 + (i === 139 ? -0.28 : 0) })) };
+  for (const width of [390, 1280]) {
+    const said = {};
+    for (const from of ['file', 'v1']) {
+      const calls = [];
+      const size = (p) => p.setViewportSize({ width, height: 844 });
+      const v1 = phoneOnV1(feed, calls);
+      await open({ events: feed, split: true, regions: { austin: austinSched() }, index: MAP_INDEX, maps: MAPS_AUSTIN, url: `/?view=events&region=austin&when=all${width < 1000 ? '&layout=map' : ''}`, waitFor: '#map .pin[data-pin]', setup: async (p) => { if (from === 'v1') await v1(p); await size(p); } });
+      const pins = await settledPins();
+      const names = () => new Set(calls.filter((c) => c.startsWith('events?')).flatMap((c) => new URLSearchParams(c.split('?')[1]).get('ids').split(','))).size;
+      if (from === 'v1') {
+        assert.deepEqual(eventFiles(), [], `${width}: not the file`);
+        assert.ok(names() > 0 && names() < 80, `${width}: ${names()} of 140 events' words asked for`);
+      }
+      // A pin keeps its place under the finger while names arrive, and its sheet lists all that's there.
+      const pin = page.locator(`#map .pin[data-pin="${pins[0][0]}"]`);
+      await pin.focus();
+      await page.evaluate((id) => document.querySelector(`#map .pin[data-pin="${id}"]`).click(), pins[0][0]);
+      if (await page.locator('#placeSheet').isHidden()) await page.evaluate((id) => document.querySelector(`#map .pin[data-pin="${id}"]`).click(), pins[0][0]); // a folded pin zooms in first
+      await page.locator('#placeSheet .map-cards').waitFor();
+      const sheet = await page.locator('#placeSheet').innerText();
+      assert.ok(sheet.split('Pop-up number').length > 10, sheet);
+      // The rows under the map (phone).
+      let list = '';
+      if (width < 1000) {
+        for (let i = 0; i < 12 && await page.locator('#mapPanel .pr-bar').count(); i++) { await page.locator('#mapPanel .pr-bar').last().scrollIntoViewIfNeeded().catch(() => {}); await page.waitForTimeout(150); }
+        list = await page.locator('#mapPanel').innerText();
+      }
+      said[from] = [pins, sheet, list, await page.locator('#asof').textContent()];
+      assert.ok(!/undefined/.test(JSON.stringify(said[from])));
+      assert.deepEqual(eventFiles().length, from === 'v1' ? 0 : 1);
+      assert.deepEqual(pageErrors, []);
+      await context.close();
+    }
+    assert.deepEqual(said.v1, said.file, `${width} wide`);
+  }
+  // Names that don't come from /v1 come from the file, without losing the pins.
+  const net = { up: true }, calls = [];
+  await open({ events: feed, split: true, regions: { austin: austinSched() }, index: MAP_INDEX, maps: MAPS_AUSTIN, url: '/?view=events&region=austin&when=all', waitFor: '#events .hm-row:not(.hm-wait)', setup: phoneOnV1(feed, calls, net) });
+  net.up = false;
+  await page.locator('#mapFab button').click();
+  await settledPins();
   assert.deepEqual(pageErrors, []);
 });
 test('site: a return visit draws the list from the device while /v1 and the files are out of reach (#330)', async () => {
