@@ -28,7 +28,7 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
-          node scripts/job-files.mjs load || {
+          node scripts/job-files.mjs load crawl-report || {
             echo "::warning::The jobs' files could not be read from the database; using the data branch."
             scripts/data-branch.sh pull
           }

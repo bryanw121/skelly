@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-// Load public/data/events.json (published on the data branch) into Schelagg's database
+// Load public/data/events.json (what the last refresh made) into Schelagg's database
 // (lib/events.js persistEvents), after every refresh (scrape.yml) and once a day as a backup
 // (load-events.yml). The same events the deploy publishes (lib/event-publish.js), so /v1 and the
 // site list the same ones.
@@ -51,6 +51,8 @@ const result = await persistEvents({
 
 if (result.skipped) {
   console.log('::notice::DATABASE_URL is not set; skipping the events load.');
+} else if (result.stats?.stale) {
+  console.log('::notice::The database already has newer events than this feed; nothing to load.');
 } else if (result.ok) {
   const { events, added, changed, removed, expired } = result.stats;
   console.log(`${events} events in the feed (+${added} ~${changed} -${removed}, ${expired} expired).`);
