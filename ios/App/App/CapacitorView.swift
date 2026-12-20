@@ -1,6 +1,7 @@
 import SwiftUI
 import Capacitor
 import CoreLocation
+import WidgetKit
 
 public struct CapacitorView: UIViewControllerRepresentable {
     public func makeUIViewController(context: Context) -> SkellyBridgeViewController {
@@ -48,6 +49,11 @@ public final class SkellyBridgeViewController: CAPBridgeViewController {
             if !web.isLoading { DispatchQueue.main.async { self?.webView?.scrollView.refreshControl?.endRefreshing() } }
         }
         if location.authorizationStatus == .notDetermined { location.requestWhenInUseAuthorization() }
+        // Each time Skelly comes up, the widget looks again: where the phone is now, and fresh picks.
+        // Opening the app after a trip is when a widget still showing the last city gets noticed (Dec 20 2026).
+        NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
 
     /// Reloads the page it's on (same address, so the same filters and day), which fetches fresh data.

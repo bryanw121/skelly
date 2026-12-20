@@ -141,6 +141,24 @@ test('the widget asks for a location fix instead of reading a cached one', () =>
   assert.match(plist, /NSWidgetWantsLocation<\/key>\s*<true\/>/, 'the widget declares it uses location');
 });
 
+// Dec 20 2026: back in Austin, the widget still showed Houston and "No events nearby". Its kept fix
+// counted forever, so once it couldn't get a new one it stayed in the last city for good. Guard the
+// pattern: everything the widget keeps (a place, a page) is read with its age, iOS's own fix too, and
+// the app asks the widget to look again whenever it opens.
+test('the widget never treats a place or page it kept as current without its age', () => {
+  const src = readFileSync(new URL('../ios/App/SkellyWidget/SkellyWidget.swift', import.meta.url), 'utf8');
+  const lines = src.split('\n');
+  const reads = lines.flatMap((l, i) => (/UserDefaults\.standard\.(array|object|double|string|value)\(forKey:/.test(l) ? [i] : []));
+  assert.ok(reads.length >= 3, 'the kept place and pages are found');
+  for (const i of reads) assert.match(lines.slice(i, i + 3).join('\n'), /timeIntervalSince1970 - v\[\d\] </, `line ${i + 1} reads a kept value without its age`);
+  for (const m of src.matchAll(/manager\.location\b.*/g)) assert.match(m[0], /timestamp/, "iOS's last fix is used only when it is recent");
+  assert.match(src, /static let keepFor: TimeInterval = (\d+) \* 60/);
+  assert.ok(Number(src.match(/keepFor: TimeInterval = (\d+) \* 60/)[1]) <= 120, 'a kept fix stops counting within two hours');
+  assert.match(src, /isAuthorizedForWidgetUpdates/, 'says how to let the widget look when iOS gives it no fix');
+  const app = readFileSync(new URL('../ios/App/App/CapacitorView.swift', import.meta.url), 'utf8');
+  assert.match(app, /didBecomeActiveNotification[\s\S]{0,200}WidgetCenter\.shared\.reloadAllTimelines\(\)/, 'opening the app makes the widget look again');
+});
+
 // Dec 10 2026: the medium widget cut off the title ("…Milwood Market o") and hid the chip. The
 // poster's art was a scaledToFill Image placed as a ZStack child, which sizes the stack to the
 // image rather than the slot. Guard the pattern in every Swift view in the app and widget: an
