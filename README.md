@@ -323,6 +323,9 @@ published anywhere, and `/v1` is the only way to read it.
   `GET /v1/courts?city=&sport=` (opening hours and booked times),
   each paged (`data`, `next`; pass `&cursor=<next>`), and `GET /v1/token` (a 15-minute visitor token for the site and app,
   only from the site's own origins).
+- **On the site:** `web/v1.ts` is the page's client (keeps the visitor token, renews it, reads lists page by page). First
+  to use it: the map's counts for the other cities (`web/city-counts.ts`), with the published file as a stand-in while
+  there is one. `test/published-reads.test.mjs` lists the published files the site still reads; it only shrinks.
 - **Who is asking:** an API key (`authorization: Bearer sk_...`), a visitor token (`x-skelly-visitor`), or nobody.
 - **Limits** (`LIMITS`, `PLANS`): visitors 60 a minute and 600 an hour, per token and per network (IPv4 /24, IPv6 /48);
   no token 10 a minute; keys by plan (free: 10 a minute, 1,000 a month, 7 days ahead; partner: more). Over a limit:

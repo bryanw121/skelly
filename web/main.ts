@@ -50,7 +50,8 @@ import { windowLabel } from './when.js';
 const PAGES = await pagesBase(); // '' next to the page, or the GitHub Pages address that answers (web/pages.js)
 const DATA = `${dataBase(PAGES)}data/`;
 const data = createSportsData({ base: DATA, maps: `${PAGES}maps/`, getJson });
-const eventsData = createEventsData({ base: DATA, getJson, loaded: () => { if (state.section === 'events') render(); } });
+const eventsData = createEventsData({ base: DATA, getJson, loaded: () => { if (state.section === 'events') render(); },
+  cityCounts: async (today) => { const [{ siteV1 }, { loadCityCounts }] = await Promise.all([import('./v1.ts'), import('./city-counts.ts')]); return loadCityCounts({ v1: siteV1(), file: () => getJson(`${DATA}events-summary.json`), today }); } });
 const clock = createCityClock();
 const { tz, today, week } = clock;
 watchClock(clock.live, () => { clock.set(); render(); }); // lists drop what has ended as time passes (web/clock.ts)
