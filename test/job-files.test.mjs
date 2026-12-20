@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import { migrate, wrapPglite } from '../lib/db.js';
+import { repoPath } from '../lib/paths.js';
 import { NOT_KEPT, branchFiles, gitBlob, gitSha, isKept, loadFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
 
 const quiet = { log: () => {} };
@@ -104,7 +105,7 @@ test('job files: no database is a skip, and an error never shows the connection 
 });
 
 test('job files: without a database, save is a notice and load fails, so the caller falls back', () => {
-  const script = new URL('../scripts/job-files.mjs', import.meta.url).pathname;
+  const script = repoPath('scripts/job-files.mjs');
   const run = (...a) => spawnSync(process.execPath, [script, ...a], { encoding: 'utf8', env: { ...process.env, DATABASE_URL: '' } });
   const save = run('save'), load = run('load');
   assert.equal(save.status, 0); assert.match(save.stdout, /::notice::/);
