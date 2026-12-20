@@ -353,6 +353,10 @@ database and never writes into one. Instead it publishes a feed, and consumers p
   the region's `venues.json`, or null), `status` (`scheduled` / `cancelled` / `rescheduled`, OpenActive's vocabulary) and
   `previous_starts_at` (where a rescheduled session was), and `lat` / `lng` (the canonical venue's coordinates, null when
   unknown; vteam's map, #660). `canceled` stays for existing consumers.
+- And what the Sports list says about a listing (#330): `source_url` (the page it came from), `signup_kind` (`link`: sign
+  up at `signup_url`; `drop_in`: just show up, the page has details; `source`: no link of its own, `signup_url` is the
+  source page), `check_failed` (the day its source last failed, so this is the last good listing) and `source_changed`
+  (the day its source's page changed after it was checked), both null otherwise.
 - **`public/data/<sport>.ics`** (`volleyball.ics`, `ice_skating.ics`): the same occurrences as calendar subscriptions.
   Cancelled sessions stay in with `STATUS:CANCELLED` and every occurrence keeps its UID, so a move shows as a move.
 - **`public/data/programs.json`** (`https://bryanw121.github.io/skelly/data/programs.json`): leagues and
