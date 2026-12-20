@@ -2,6 +2,62 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-20T15:13:39.215Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-20T15:13:39.014Z",
+   "hosts": {}
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-20T15:13:37.339Z",
+   "hosts": {
+    "app.getopencourt.com": {
+     "requests": 259,
+     "ok": 259,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 46578
+    },
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 218
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 7,
+     "ok": 7,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 3368
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 1015
+    },
+    "reclub.co": {
+     "requests": 60,
+     "ok": 60,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 66063
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-20T14:26:41.586Z",
    "hosts": {}
   },
@@ -1282,62 +1338,6 @@
      "ms": 117322
     }
    }
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-19T23:56:44.616Z",
-   "hosts": {
-    "app.getopencourt.com": {
-     "requests": 281,
-     "ok": 281,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 49669
-    },
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 915
-    },
-    "reclub.co": {
-     "requests": 62,
-     "ok": 62,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 67337
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1276
-    },
-    "apps.daysmartrecreation.com": {
-     "requests": 8,
-     "ok": 8,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 4287
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-19T22:58:50.143Z",
-   "hosts": {}
-  },
-  {
-   "job": "events",
-   "at": "2026-12-19T22:58:49.987Z",
-   "hosts": {}
   }
  ]
 }
