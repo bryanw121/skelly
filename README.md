@@ -195,7 +195,7 @@ The computer needs to be awake: set it not to sleep while plugged in.
   works (failing ones in red with the date they started failing). Fields come from `lib/sources.js`.
 - **Deploy site → Check the live map** (`.github/workflows/pages.yml`, job `verify-map`): after every deploy, opens the
   published Map view for each region with the real map files and today's data (`e2e/live-map.e2e.mjs`; locally
-  `SITE_URL=<site> npm run test:live-map`). Fails when a region has no map, its `.pmtiles` doesn't load, the page
+  `SITE_URL=<site> npm run test:live-map`). A region that fails is looked at once more in a fresh browser, and the failure says what the page showed (`e2e/live-map-look.mjs`). Fails when a region has no map, its `.pmtiles` doesn't load, the page
   throws, or a region with placed venues shows no pins all week.
 
 First-time setup: **Settings → Pages → Source: GitHub Actions**, then run both workflows once from the Actions tab.
