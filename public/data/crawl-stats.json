@@ -2,6 +2,116 @@
  "runs": [
   {
    "job": "geocode",
+   "at": "2026-12-20T17:52:01.716Z",
+   "hosts": {}
+  },
+  {
+   "job": "events",
+   "at": "2026-12-20T17:52:01.537Z",
+   "hosts": {
+    "allevents.in": {
+     "requests": 31,
+     "ok": 30,
+     "strikes": 0,
+     "failed": 1,
+     "skipped": 0,
+     "ms": 4803,
+     "cached": 87
+    },
+    "www.austintexas.org": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 224,
+     "cached": 12
+    },
+    "events.visitplano.com": {
+     "requests": 0,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 0,
+     "cached": 1
+    },
+    "www.fortworth.com": {
+     "requests": 0,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 0,
+     "cached": 1
+    },
+    "morimatchabar.com": {
+     "requests": 0,
+     "ok": 0,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 0,
+     "cached": 1
+    },
+    "graph.facebook.com": {
+     "requests": 53,
+     "ok": 50,
+     "strikes": 0,
+     "failed": 3,
+     "skipped": 0,
+     "ms": 41114
+    }
+   }
+  },
+  {
+   "job": "scrape",
+   "at": "2026-12-20T17:49:15.575Z",
+   "hosts": {
+    "app.getopencourt.com": {
+     "requests": 261,
+     "ok": 261,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 39266
+    },
+    "openplaymap.com": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 297
+    },
+    "apps.daysmartrecreation.com": {
+     "requests": 7,
+     "ok": 7,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2948
+    },
+    "reclub.co": {
+     "requests": 61,
+     "ok": 61,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 69488
+    },
+    "widget-api-tkaeguucxq-uc.a.run.app": {
+     "requests": 1,
+     "ok": 1,
+     "strikes": 0,
+     "failed": 0,
+     "skipped": 0,
+     "ms": 2130
+    }
+   }
+  },
+  {
+   "job": "geocode",
    "at": "2026-12-20T16:58:14.375Z",
    "hosts": {}
   },
@@ -1230,112 +1340,6 @@
    "job": "events",
    "at": "2026-12-20T02:44:34.568Z",
    "hosts": {}
-  },
-  {
-   "job": "scrape",
-   "at": "2026-12-20T02:44:31.598Z",
-   "hosts": {
-    "app.getopencourt.com": {
-     "requests": 283,
-     "ok": 283,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 49570
-    },
-    "apps.daysmartrecreation.com": {
-     "requests": 8,
-     "ok": 8,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 3527
-    },
-    "openplaymap.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 1029
-    },
-    "widget-api-tkaeguucxq-uc.a.run.app": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 3678
-    }
-   }
-  },
-  {
-   "job": "geocode",
-   "at": "2026-12-20T02:31:10.489Z",
-   "hosts": {
-    "geocoding.geo.census.gov": {
-     "requests": 2,
-     "ok": 2,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 266
-    }
-   }
-  },
-  {
-   "job": "events",
-   "at": "2026-12-20T02:31:05.923Z",
-   "hosts": {
-    "allevents.in": {
-     "requests": 160,
-     "ok": 159,
-     "strikes": 0,
-     "failed": 1,
-     "skipped": 37,
-     "ms": 36389
-    },
-    "www.austintexas.org": {
-     "requests": 13,
-     "ok": 13,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 2120
-    },
-    "events.visitplano.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 321
-    },
-    "www.fortworth.com": {
-     "requests": 1,
-     "ok": 1,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 508
-    },
-    "morimatchabar.com": {
-     "requests": 3,
-     "ok": 3,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 739
-    },
-    "graph.facebook.com": {
-     "requests": 107,
-     "ok": 107,
-     "strikes": 0,
-     "failed": 0,
-     "skipped": 0,
-     "ms": 122943
-    }
-   }
   }
  ]
 }

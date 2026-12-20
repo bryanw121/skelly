@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T16:58:10.181Z",
+  "generatedAt": "2026-12-20T17:49:15.230Z",
   "region": {
     "id": "austin",
     "name": "Austin, TX",
@@ -17,7 +17,7 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-12-20T16:53:10.326Z",
+      "checkedAt": "2026-12-20T17:44:11.713Z",
       "count": 265
     },
     {
@@ -30,7 +30,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-12-20T16:53:10.326Z",
+      "checkedAt": "2026-12-20T17:44:11.714Z",
       "count": 110
     },
     {
@@ -43,7 +43,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-12-20T16:53:10.327Z",
+      "checkedAt": "2026-12-20T17:44:11.714Z",
       "count": 0
     },
     {
@@ -56,7 +56,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-12-20T16:53:10.327Z",
+      "checkedAt": "2026-12-20T17:44:11.714Z",
       "count": 17
     },
     {
@@ -109,8 +109,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-20T16:31:25.862Z",
-      "count": 8
+      "checkedAt": "2026-12-20T17:44:11.715Z",
+      "count": 9
     },
     {
       "id": "volleyball-austin",
@@ -179,7 +179,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-12-20T16:53:10.328Z",
+      "checkedAt": "2026-12-20T17:44:11.715Z",
       "count": 37
     },
     {
@@ -192,7 +192,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-12-20T16:53:10.328Z",
+      "checkedAt": "2026-12-20T17:44:12.072Z",
       "count": 31
     },
     {
@@ -11632,6 +11632,35 @@
       "lat": 30.30074,
       "lng": -97.70275,
       "status": "cancelled"
+    },
+    {
+      "id": "reclub-QTDHAW",
+      "date": "2026-12-27",
+      "start": "10:00",
+      "end": "13:00",
+      "title": "Austin Lawn Club - Sunday Fun Day!",
+      "venue": "Mueller Lake Park",
+      "city": "Austin",
+      "surface": "grass",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$6",
+      "note": "Hosted by Austin Lawn Club, every Sunday.",
+      "capacity": 16,
+      "signup": {
+        "url": "https://reclub.co/m/QTDHAW",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/QTDHAW",
+      "sourceId": "reclub",
+      "sport": "volleyball",
+      "region": "austin",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-20",
+      "venueId": "mueller-lake-park",
+      "lat": 30.30074,
+      "lng": -97.70275,
+      "status": "scheduled"
     },
     {
       "id": "reclub-JH558I",
