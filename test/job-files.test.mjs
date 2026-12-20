@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import { migrate, wrapPglite } from '../lib/db.js';
 import { repoPath } from '../lib/paths.js';
-import { NOT_KEPT, READS, branchFiles, gitBlob, gitSha, isKept, loadFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
+import { NOT_KEPT, READS, WRITES, branchFiles, filesAt, gitBlob, gitSha, isKept, loadFiles, putFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
 
 const quiet = { log: () => {} };
 async function freshDb() { const db = wrapPglite(new PGlite()); await migrate(db, quiet); return db; }
@@ -110,7 +110,10 @@ test('job files: without a database, save is a notice and load fails, so the cal
   const save = run('save'), load = run('load', 'load-events');
   assert.equal(save.status, 0); assert.match(save.stdout, /::notice::/);
   assert.equal(load.status, 1); assert.match(load.stderr, /not loaded/);
-  for (const args of [[], ['load'], ['load', 'toString']]) assert.equal(run(...args).status, 2, args.join(' '));
+  // After that fallback the files are the data branch's, so put leaves the database to the refresh's copy.
+  const put = run('put', 'markets-osm');
+  assert.equal(put.status, 0); assert.match(put.stdout, /::warning::.*didn't come from the database/);
+  for (const args of [[], ['load'], ['load', 'toString'], ['put'], ['put', 'load-events']]) assert.equal(run(...args).status, 2, args.join(' '));
 });
 
 test('the refresh keeps the jobs\' files after its push, and a job that loads them can fall back', () => {
@@ -151,4 +154,66 @@ test('job files: each job\'s list is what its script reads', () => {
     assert.deepEqual([...read].sort(), [...new Set(list.map((p) => p.split('/').at(-1)))].sort(), job);
     for (const p of list) assert.ok(isKept(p), p);
   }
+});
+
+const MARKETS = 'public/data/markets-osm.json';
+const shas = (files) => Object.fromEntries(files.map((f) => [f.path, gitSha(f.body)]));
+const asFiles = (o) => Object.entries(o).map(([path, s]) => ({ path, body: Buffer.from(s) }));
+
+// #448 again, in the database: a run writes only what it changed since its load.
+test('job files: a job saves what it changed, and leaves what another job saved meanwhile', async () => {
+  const db = await freshDb();
+  const put = (o, base, at) => putFiles(db, { files: asFiles(o), base, at });
+  await put({ [MARKETS]: 'old', [HEALTH]: 'old', [VENUES]: 'old' }, {}, '2026-12-20T09:00:00Z');
+  const base = shas((await loadFiles(db)).files); // two jobs load; the second one saves first
+  assert.deepEqual(await put({ [MARKETS]: 'new' }, base, '2026-12-20T10:00:00Z'), { written: [MARKETS], clashes: [] });
+  assert.deepEqual(await put({ [MARKETS]: 'old', [HEALTH]: 'new', [VENUES]: 'old' }, base, '2026-12-20T10:10:00Z'), { written: [HEALTH], clashes: [] });
+  assert.deepEqual(bodies(await loadFiles(db)), { [MARKETS]: 'new', [HEALTH]: 'new', [VENUES]: 'old' });
+  assert.deepEqual(await put({ [VENUES]: 'old' }, base, '2026-12-20T10:11:00Z'), { written: [], clashes: [] });
+  // Both changed it: the later run's, and said so. The same change twice is no clash.
+  assert.deepEqual(await put({ [MARKETS]: 'mine' }, base, '2026-12-20T10:12:00Z'), { written: [MARKETS], clashes: [MARKETS] });
+  assert.deepEqual(await put({ [MARKETS]: 'mine' }, base, '2026-12-20T10:13:00Z'), { written: [], clashes: [] });
+  await assert.rejects(put({ 'public/data/page-cache.json': '{}' }, {}, '2026-12-20T10:14:00Z'), /is not a job file/);
+  await db.end();
+});
+
+test('job files: a file pushed, then saved straight to the database, outlives every later copy of the branch', async () => {
+  const b = branch(), db = await freshDb();
+  const old = b.commit({ [MARKETS]: 'old', [HEALTH]: 'a' }, '2026-12-20T10:00:00Z');
+  await saveFiles(db, { ...old, read: b.read });
+  const base = shas((await loadFiles(db, [MARKETS])).files);
+  const pushed = b.commit({ [MARKETS]: 'new' }, '2026-12-20T10:05:00Z');
+  await putFiles(db, { files: asFiles({ [MARKETS]: 'new' }), base, at: '2026-12-20T10:05:10Z' });
+  const refresh = b.commit({ [HEALTH]: 'b' }, '2026-12-20T10:06:00Z');
+  for (const copy of [old, pushed, refresh]) {
+    await saveFiles(db, { ...copy, read: b.read });
+    assert.equal(bodies(await loadFiles(db, [MARKETS]))[MARKETS], 'new');
+  }
+  await db.end();
+});
+
+test('job files: the files a job writes are found on disk by its list', () => {
+  const root = mkdtempSync(join(tmpdir(), 'skelly-at-'));
+  const city = (id) => `public/data/regions/${id}/schedule.json`;
+  writeFiles(root, asFiles({ [MARKETS]: 'm', [city('b')]: 'b', [city('a')]: 'a', 'public/data/regions/index.json': 'x', [HEALTH]: 'h' }));
+  assert.deepEqual(filesAt(root, [MARKETS, 'public/data/regions/*/schedule.json']).map((f) => [f.path, f.body.toString()]), [[MARKETS, 'm'], [city('a'), 'a'], [city('b'), 'b']]);
+});
+
+// A checkout that started from the database has main's old seed copy of everything else: a push that doesn't
+// name its files would write all of it over the data branch. And a put before the push can be undone (above).
+test('a job that saves its own files pushes only those, then saves them in the database', () => {
+  const dir = new URL('../.github/workflows/', import.meta.url), jobs = [];
+  for (const f of readdirSync(dir).filter((n) => /\.ya?ml$/.test(n))) {
+    const y = readFileSync(new URL(f, dir), 'utf8').split('\n').filter((l) => !/^\s*#/.test(l)).join('\n');
+    const pushes = [...y.matchAll(/data-branch\.sh push "(?:\$\([^)]*\)|[^"])*"(.*)/g)];
+    const puts = [...y.matchAll(/job-files\.mjs put ([\w-]+)/g)];
+    if (/job-files\.mjs load /.test(y) && pushes.length) assert.equal(puts.length, 1, `${f} loads from the database and pushes to the branch, so it has to save there too`);
+    for (const p of puts) {
+      const job = p[1]; jobs.push(job);
+      assert.equal(pushes.length, 1, f);
+      assert.deepEqual(pushes[0][1].trim().split(/\s+/), WRITES[job], `${f} names the files it pushes`);
+      assert.ok(y.indexOf(`job-files.mjs load ${job} `) >= 0 && pushes[0].index > y.indexOf(`job-files.mjs load ${job} `) && p.index > pushes[0].index, `${f}: load, push, then put`);
+    }
+  }
+  assert.deepEqual(jobs.sort(), Object.keys(WRITES).sort());
 });

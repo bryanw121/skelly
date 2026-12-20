@@ -3,18 +3,24 @@
 //
 //   node scripts/job-files.mjs save   copy the data branch (origin/data, as last fetched) into the database
 //   node scripts/job-files.mjs load <job>   write the files that job reads (READS) over this checkout's
+//   node scripts/job-files.mjs put <job>    save the files that job writes (WRITES), those it changed since its load
 //
 // save: a failure goes in scrape-failures/job-files.md (the workflow's issue) and still exits 0, since
 // the data branch is what the jobs read for now. load: anything but all of them exits 1, with no file
-// written, so the caller can fall back. Both need DATABASE_URL; without it save is a notice.
-import { mkdirSync, writeFileSync } from 'node:fs';
+// written, so the caller can fall back. put: a failure is a warning, and so is a run that didn't load from
+// here: it pushed to the data branch, which the next refresh copies. All need DATABASE_URL.
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { loadEnv, repoPath } from '../lib/paths.js';
 import { connect } from '../lib/db.js';
-import { READS, branchFiles, gitBlob, loadFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
+import { READS, WRITES, branchFiles, filesAt, gitBlob, gitSha, loadFiles, putFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
 
 loadEnv();
 const [cmd, job] = process.argv.slice(2);
 const url = process.env.DATABASE_URL;
+// What the last load gave ({ path: sha }), so put can tell the files this run changed from those it only read.
+const baseFile = () => join(resolve(repoPath(''), execFileSync('git', ['rev-parse', '--git-dir'], { cwd: repoPath(''), encoding: 'utf8' }).trim()), 'skelly-job-base.json');
 
 if (cmd === 'save') {
   const out = await withJobDb({ url, open: connect, work: (db) => saveFiles(db, { ...branchFiles(), read: (f) => gitBlob(f.sha) }) });
@@ -24,15 +30,28 @@ if (cmd === 'save') {
   else if (out.error) console.log(`::warning::The jobs' files were not kept in the database: ${out.error}`);
   else console.log(`${out.result.files} job files, ${out.result.written.length} new or changed: ${out.result.written.join(', ') || 'none'}`);
 } else if (cmd === 'load' && Object.hasOwn(READS, job ?? '')) {
+  rmSync(baseFile(), { force: true });
   const out = await withJobDb({ url, open: connect, work: (db) => loadFiles(db, READS[job]) });
   if (!out.ok) {
     console.error(`The jobs' files were not loaded: ${out.error ?? 'DATABASE_URL is not set'}`);
     process.exitCode = 1;
   } else {
     writeFiles(repoPath(''), out.result.files);
+    writeFileSync(baseFile(), JSON.stringify(Object.fromEntries(out.result.files.map((f) => [f.path, gitSha(f.body)]))));
     console.log(`Loaded ${out.result.files.length} job files from the database, as of ${out.result.at}.`);
   }
+} else if (cmd === 'put' && Object.hasOwn(WRITES, job ?? '')) {
+  if (!existsSync(baseFile())) console.log("::warning::This run's files didn't come from the database, so they aren't saved there; the next refresh copies them from the data branch.");
+  else {
+    const base = JSON.parse(readFileSync(baseFile(), 'utf8'));
+    const out = await withJobDb({ url, open: connect, work: (db) => putFiles(db, { files: filesAt(repoPath(''), WRITES[job]), base, at: new Date().toISOString() }) });
+    if (!out.ok) console.log(`::warning::This run's files were not saved in the database: ${out.error ?? 'DATABASE_URL is not set'}`);
+    else {
+      for (const p of out.result.clashes) console.log(`::warning::${p} was also changed by another run since this one's load; this run's copy was kept.`);
+      console.log(`Saved ${out.result.written.length} changed job files in the database: ${out.result.written.join(', ') || 'none'}`);
+    }
+  }
 } else {
-  console.error(`usage: job-files.mjs save | load <${Object.keys(READS).join(' | ')}>`);
+  console.error(`usage: job-files.mjs save | load <${Object.keys(READS).join(' | ')}> | put <${Object.keys(WRITES).join(' | ')}>`);
   process.exitCode = 2;
 }
