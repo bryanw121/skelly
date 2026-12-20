@@ -364,6 +364,7 @@ header .wrap>*,.filters,.chips-row{min-width:0}.chips-row>.seg{max-width:100%}
    (status dot, name, what it gives); "See details" (body.src-details) shows kind, groups and status. */
 .back{font:600 14px var(--body);color:var(--accent);text-decoration:none}
 .src-city select{font:600 15px var(--body);padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.sub .src-city{min-width:0;max-width:100%}.sub .src-city select{min-width:0;flex:0 1 auto}
 .src-head{margin:18px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .src-head h2{font:800 24px/1 var(--display);text-transform:uppercase;margin:0}
 .src-toggle{font:600 14px var(--body);color:var(--accent);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
@@ -376,7 +377,7 @@ header .wrap>*,.filters,.chips-row{min-width:0}.chips-row>.seg{max-width:100%}
 .src-group .src:first-of-type{border-top:0}
 .src .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);align-self:center}
 .src.bad .dot{background:var(--bad)}
-.src > a,.src > .name{color:var(--ink);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.src > a,.src > .name{color:var(--ink);font-weight:600;text-decoration:none;overflow-wrap:break-word}
 .src > a::after,.src .links a::after{content:" ↗";color:var(--muted);font-weight:400}
 .src .count{font:500 13px var(--body);text-align:right;color:var(--muted)}
 .src.bad .count{color:var(--bad);font-weight:600}

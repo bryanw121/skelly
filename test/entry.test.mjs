@@ -18,7 +18,7 @@ test('the page starts from type-checked code, and no file opts out of the checks
 });
 
 // The plain .js files left. They only go: new code is TypeScript. Remove a name when its file moves.
-const OLD_JS = ['calendar', 'day-grid', 'events-ui', 'fold', 'home', 'link-filters', 'live-update', 'location-rules', 'native-app', 'pages', 'rail', 'resume-view', 'saved', 'search', 'sources', 'sport-days', 'usage-page', 'usage', 'when'];
+const OLD_JS = ['calendar', 'day-grid', 'events-ui', 'fold', 'home', 'link-filters', 'live-update', 'location-rules', 'native-app', 'pages', 'rail', 'resume-view', 'saved', 'search', 'sport-days', 'usage-page', 'usage', 'when'];
 test('no new plain JavaScript in web/: it isn\'t type-checked', () => {
   assert.deepEqual(readdirSync(web, { recursive: true }).filter((f) => f.endsWith('.js')).sort(), OLD_JS.map((n) => `${n}.js`).sort());
 });
@@ -34,7 +34,7 @@ test('the page never falls back to one covered city or its time zone', () => {
   const regions = loadRegions().map((r) => r.info), quoted = new RegExp(`['"](${[...new Set(regions.flatMap((r) => [r.id, r.timezone]))].join('|')})['"]`);
   assert.match("data.region?.id ?? 'austin'", quoted);
   // How feeds from before cities are read (the first feed was one city's). Only goes down.
-  const OLD_FEEDS = ['events-data.ts', 'events-ui.js', 'sources.js'];
+  const OLD_FEEDS = ['events-data.ts', 'events-ui.js'];
   const code = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
   const named = readdirSync(web, { recursive: true }).map((f) => f.replaceAll('\\', '/')).filter((f) => /\.(js|tsx?)$/.test(f) && quoted.test(code(read(f)))).sort();
   assert.deepEqual(named, OLD_FEEDS);

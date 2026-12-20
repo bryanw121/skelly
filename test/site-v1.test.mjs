@@ -46,7 +46,7 @@ test('/v1 is there on the site and in the app, not on GitHub Pages or a local co
   const at = (url) => new URL(url);
   assert.equal(v1Base(at('https://skellyevents.com/')), '/v1/');
   assert.equal(v1Base(at('https://www.skellyevents.com/')), '/v1/');
-  assert.equal(v1Base(at('capacitor://localhost/index.html')), '/v1/', 'native-app.js sends it to skellyevents.com');
+  assert.equal(v1Base(at('capacitor://localhost/sources.html')), 'https://skellyevents.com/v1/', 'in the app a relative address is the app itself, and only index.html loads native-app.js');
   assert.equal(v1Base(at('https://bryanw121.github.io/skelly/')), null);
   assert.equal(v1Base(at('http://localhost:5173/')), null);
   assert.equal(v1Base(at('http://localhost:5173/'), 'on'), '/v1/', 'tests');

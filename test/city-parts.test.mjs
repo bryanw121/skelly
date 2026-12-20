@@ -18,6 +18,7 @@ import { runScrape, scrapePaths } from '../lib/pipeline.js';
 import { loadRegions } from '../lib/regions.js';
 import { occurrenceDate } from '../lib/occurrences.js';
 import { splitEvents, upcomingIn } from '../lib/events-split.js';
+import { sessionCounts } from '../lib/source-lists.js';
 import { newApiKey } from '../lib/gate.js';
 import { createHandler } from '../api/v1.js';
 
@@ -130,7 +131,9 @@ test("every city: /v1's cities, places and sources say what the site's files say
       assert.deepEqual(of('court'), s.publicCourts?.courts ?? [], `${id}: free public courts`);
       assert.equal((await get(`places?city=${id}`)).courtsNote, s.publicCourts?.note ?? null);
       assert.deepEqual(of('market'), EVENTS.markets.filter((m) => m.region === id), `${id}: markets`);
-      assert.deepEqual(without((await all(`sources?city=${id}`)).filter((x) => x.feeds === 'sessions'), 'feeds'), s.sources, `${id}: sources`);
+      const feeding = (await all(`sources?city=${id}`)).filter((x) => x.feeds === 'sessions');
+      assert.deepEqual(without(without(feeding, 'feeds'), 'lists'), s.sources, `${id}: sources`);
+      assert.deepEqual(feeding.map((x) => x.lists), s.sources.map((x) => sessionCounts(s.sessions.filter((y) => y.sourceId === x.id), '2026-12-19')), `${id}: what each lists this week`);
 
       // Nothing the Sports tab lists is missing: each session is in /v1/sessions, or is a place's open hours.
       const sessions = await all(`sessions?city=${id}&to=2027-01-16`);
@@ -152,12 +155,12 @@ test("a city's event and program sources: its own, what lists something there, a
   assert.deepEqual(of(ids[2], 'markets'), [], 'a city with none says so, so old ones go');
 
   const tx = { id: 'x', name: 'X, TX' }, wa = { id: 'w', name: 'W, WA' };
-  const feed = { generatedAt: AT, sources: [{ id: 'own', regions: ['x'], ok: true }, { id: 'state', ok: true }, { id: 'none', ok: true }], programs: [{ id: 'p', sport: 'volleyball', region: null, state: 'TX', feed_source: 'state' }] };
+  const feed = { generatedAt: AT, sources: [{ id: 'own', regions: ['x'], ok: true }, { id: 'state', ok: true }, { id: 'none', ok: true }], programs: [{ id: 'p', kind: 'tournament', sport: 'volleyball', region: null, state: 'TX', feed_source: 'state' }] };
   const rows = programParts(feed, { regions: [tx, wa] });
   assert.deepEqual(rows.map((r) => [r.region, r.data.map((s) => s.id)]), [['x', ['own', 'state']], ['w', []]]);
   const db = await freshDb();
   assert.equal((await persistPrograms({ url: 'postgres://x', open: async () => db, feed, parts: rows, log: quiet })).ok, true);
-  assert.deepEqual((await queryParts(db, 'x', ['programSources'])).parts.programSources, feed.sources.slice(0, 2));
+  assert.deepEqual((await queryParts(db, 'x', ['programSources'])).parts.programSources, [{ ...feed.sources[0], lists: { leagues: 0, tournaments: 0 } }, { ...feed.sources[1], lists: { leagues: 0, tournaments: 1, statewide: true } }]);
 });
 
 test('/v1/courts: a city\'s calendars by sport, bookings no further ahead than the caller sees', async () => {

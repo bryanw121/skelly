@@ -190,9 +190,10 @@ The computer needs to be awake: set it not to sleep while plugged in.
   from OpenStreetMap (and Google Places with `GOOGLE_PLACES_API_KEY`) and where each publishes its schedule.
 - **Test** (`.github/workflows/test.yml`): unit + integration tests and script checks on Linux, macOS and Windows,
   plus the site e2e in Chromium on Linux.
-- **Sources page** (`public/sources.html`, opened from "N sources" next to the city): per city, every source with a
+- **Sources page** (`web/sources.html`, opened from "N sources" next to the city): per city, every source with a
   link to it (`site` in config, or the groups/clubs it reads), what kind it is, what it gives this week, and whether it
-  works (failing ones in red with the date they started failing). Fields come from `lib/sources.js`.
+  works (failing ones in red with the date they started failing). Fields come from `lib/sources.js`; how
+  much each lists is counted when the jobs write the city's sources (`lib/source-lists.js`). The page reads `/v1` (`web/sources-data.ts`).
 - **Deploy site → Check the live map** (`.github/workflows/pages.yml`, job `verify-map`): after every deploy, opens the
   published Map view for each region with the real map files and today's data (`e2e/live-map.e2e.mjs`; locally
   `SITE_URL=<site> npm run test:live-map`). A region that fails is looked at once more in a fresh browser, and the failure says what the page showed (`e2e/live-map-look.mjs`). Fails when a region has no map, its `.pmtiles` doesn't load, the page
@@ -321,15 +322,15 @@ published anywhere, and `/v1` is the only way to read it.
   by id), `GET /v1/event-index?city=&q=` (every event of the city in a short row: when, where, what kind; no words, no link, and the street only where two listings of one address share a pin),
   `GET /v1/sessions?city=&sport=&from=&to=`,
   `GET /v1/programs?city=&sport=` (`errors`: the city's sources the last check couldn't read), `GET /v1/cities?sport=` (names, time zones, counts; with a sport, `days`: how many sessions of it are on there each day, yesterday through a week ahead), `GET /v1/places?city=&kind=` (`venue`,
-  `court`, `hours` for all-day open play, `market`), `GET /v1/sources?city=` (what feeds the city, and whether it works),
+  `court`, `hours` for all-day open play, `market`), `GET /v1/sources?city=` (what feeds the city, whether it works, and `lists`: how much it lists there),
   `GET /v1/courts?city=&sport=` (opening hours and booked times),
   each paged (`data`, `next`; pass `&cursor=<next>`), and `GET /v1/token` (a 15-minute visitor token for the site and app,
   only from the site's own origins).
-- **On the site:** `web/v1.ts` is the page's client (keeps the visitor token, renews it, reads lists page by page). Three
+- **On the site:** `web/v1.ts` is the page's client (keeps the visitor token, renews it, reads lists page by page). Four
   things use it, each with the published file as a stand-in while there is one: the map's counts for the other cities
   (`web/city-counts.ts`, one call for all of them), the Events list and map (`web/events-part.ts`), and everything
   Sports shows (`web/city-lists.ts`, asked for when Sports opens): the open sport's week with the city's places and sources,
-  its court calendars, leagues and tournaments. Events asks for none of those. The Events tab counts, filters and sorts on
+  its court calendars, leagues and tournaments; and the sources page (`web/sources-data.ts`). Events asks for none of those. The Events tab counts, filters and sorts on
   `/v1/event-index` (`lib/event-index.js`), so the phone's location stays on it, and asks for the events on screen with
   `&ids=`; the last answer stays on the device for a quick or offline return visit. The map names its pins
   as they come into sight. A word search, the markets and a first visit still load the city's file (`web/events-data.ts`). `test/published-reads.test.mjs` lists the published files the site still reads; it only shrinks.
@@ -529,6 +530,7 @@ lib/check.js             live re-check of one session (behind api/check.js)
 lib/pipeline.js          runScrape + buildCourts: the scheduled jobs, with injectable paths / fetch / clock
 lib/reserve.js           the copy /v1 answers visitors from when the budget is spent or the database is down
 lib/event-index.js       a city's events in short rows, for counting, filtering and sorting (/v1/event-index)
+lib/source-lists.js      how much each source lists in a city (`lists` in /v1/sources, the sources page)
 lib/city-parts.js        a city's venues, courts, markets and sources for /v1 (stored by lib/city-parts-db.js)
 lib/db.js                Postgres storage: connect, migrate, writeRun / persistRun, API reads (see Database)
 lib/devalue.js           reads Nuxt's __NUXT_DATA__ payload (Reclub pages)

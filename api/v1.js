@@ -19,7 +19,7 @@
 //                                   yesterday through a week ahead (the map's bubbles)
 //   GET /v1/places?city=&kind=      venues, free public courts, open hours (all-day open play, which
 //                                   /v1/sessions leaves out) and markets with no listed hours
-//   GET /v1/sources?city=           what feeds the city and whether each is working
+//   GET /v1/sources?city=           what feeds the city, whether each is working and how much it `lists` there
 //   GET /v1/courts?city=&sport=     court calendars: opening hours and booked times per court
 //   events also take &category=, &q= (title, venue, tags) and &near=lat,lng (nearest first)
 //   ...&cursor=<next>               the next page, from the last answer's `next`

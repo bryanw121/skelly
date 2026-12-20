@@ -59,7 +59,7 @@ async function gate({ written = true } = {}) {
   const db = { ...raw, end: async () => {} }, job = { url: 'postgres://x', open: async () => db, log: quiet };
   if (written) {
     assert.equal((await persistPrograms({ ...job, feed: PROGRAMS, parts: programParts(PROGRAMS, { regions }) })).ok, true);
-    const cities = regions.map((region) => (region.id === A ? { ...SCHEDULE, region } : { region, sources: [], sessions: [], venues: [] }));
+    const cities = regions.map((region) => (region.id === A ? { ...SCHEDULE, region } : { generatedAt: AT, region, sources: [], sessions: [], venues: [] }));
     assert.equal((await persistRun({ ...job, result: { out: SCHEDULE, feed: toOccurrences(SCHEDULE.sessions, { now: new Date(NOW) }), findings: [] }, parts: scheduleParts(cities, { regions: [] }), startedAt: NOW, finishedAt: NOW })).ok, true);
     assert.equal((await persistParts({ ...job, at: AT, rows: courtParts(COURTS, { regions, calendars: COURTS.venues }) })).ok, true);
   }
