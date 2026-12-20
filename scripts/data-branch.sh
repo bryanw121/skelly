@@ -19,6 +19,9 @@ data_files() {
   echo data/health.json
   echo data/moved.json
 }
+# Pulled but never pushed: the page cache (other sites' pages, 9 MB gzipped) lives in GitHub's Actions
+# cache now (scrape.yml, #330). The branch's last copy stays as the stand-in when that cache is empty.
+NOT_PUSHED='^public/data/page-cache\.json$'
 # Vercel reads vercel.json from the commit it is about to build, so the data branch carries
 # main's copy: its git.deploymentEnabled turns the data branch off. Pushed, never pulled.
 CONFIG=(vercel.json)
@@ -60,6 +63,7 @@ case "$cmd" in
     tmp=$(mktemp -d); changed=()
     for f in "${FILES[@]}" "${CONFIG[@]}"; do
       [ -f "$f" ] || continue
+      if [[ "$f" =~ $NOT_PUSHED ]]; then continue; fi
       if [ -n "$base" ] && [ "$f" != vercel.json ] && [ "$(git hash-object --no-filters "$f")" = "$(blob "$base" "$f")" ]; then continue; fi
       mkdir -p "$tmp/$(dirname "$f")"; cp "$f" "$tmp/$f"; changed+=("$f")
     done

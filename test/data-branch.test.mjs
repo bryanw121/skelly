@@ -105,3 +105,35 @@ test('data branch: a job that never pulled pushes only the files it names, not i
   sh(at, 'bash', script, 'push', 'again', MARKETS);
   assert.equal(sh(remote, 'git', 'log', '-1', '--format=%s', 'data').trim(), 'extract');
 });
+
+// #330: the page cache (9 MB gzipped) left the data branch for GitHub's Actions cache. Every job that crawls
+// (lib/crawl-run.js keeps it) restores it before and saves it after, and data-branch.sh never pushes it,
+// so a job that forgot the cache can't quietly fall back to sending 9 MB to the public branch every run.
+test('data branch: the page cache is pulled as a stand-in but never pushed', { skip }, () => {
+  const { refresh, published, remote } = twoJobs();
+  const CACHE = 'public/data/page-cache.json';
+  refresh.write(CACHE, '{"new":1}'); refresh.write(EVENTS, 'new');
+  refresh.run('push', 'refresh');
+  assert.equal(published(EVENTS), 'new');
+  assert.throws(() => sh(remote, 'git', 'cat-file', '-e', `data:${CACHE}`));
+});
+
+test('every workflow that crawls loads the page cache from the Actions cache first and saves it after, whatever happened', () => {
+  const dir = new URL('../.github/workflows/', import.meta.url);
+  const CRAWLS = /node scripts\/(scrape|events|geocode-events)\.mjs|npm run scrape\b/g;
+  let seen = 0;
+  for (const f of readdirSync(dir).filter((n) => /\.ya?ml$/.test(n))) {
+    const y = readFileSync(new URL(f, dir), 'utf8');
+    const runs = [...y.matchAll(CRAWLS)].map((m) => m.index);
+    if (!runs.length) continue;
+    seen++;
+    const restore = y.indexOf('uses: actions/cache/restore@'), save = y.indexOf('uses: actions/cache/save@');
+    assert.ok(restore > 0 && restore < Math.min(...runs), `${f}: restore public/data/page-cache.json (actions/cache/restore) before it crawls`);
+    assert.ok(restore > y.indexOf('data-branch.sh pull'), `${f}: after the data branch's pull, or the branch's old copy would replace the cache's`);
+    assert.ok(save > Math.max(...runs), `${f}: save public/data/page-cache.json (actions/cache/save) after its last crawl`);
+    const saveStep = y.slice(y.lastIndexOf('- name:', save), save);
+    assert.match(saveStep, /if: always\(\)/, `${f}: save the page cache even when a crawl failed`);
+    for (const at of [restore, save]) assert.match(y.slice(at, at + 300), /path: public\/data\/page-cache\.json/, f);
+  }
+  assert.ok(seen > 0, 'no workflow crawls: the pattern above is out of date');
+});

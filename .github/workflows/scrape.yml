@@ -69,6 +69,16 @@ jobs:
             echo "::warning::The jobs' files could not be read from the database; this run uses the data branch's (pulled above: data-branch.sh pull)."
           }
           cp public/data/schedule.json moved-before.json 2>/dev/null || true
+      # Other sites' pages, kept between runs so a page is asked "has it changed?" and read only when due
+      # (lib/revisit.js). 9 MB gzipped: too much for the database or the branch every run, and losing it
+      # only means pages are read again, so it lives in GitHub's Actions cache (#330), the newest entry
+      # first. On a miss the data branch's last copy, pulled above, stands in.
+      - name: Load the page cache
+        uses: actions/cache/restore@v4
+        with:
+          path: public/data/page-cache.json
+          key: page-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: page-cache-
       # Which sources are due (each has a cadence in its region's sources.json), and whether any
       # of them needs Chromium, so a tick of API-only sources skips the browser install.
       - name: Plan this run
@@ -120,6 +130,15 @@ jobs:
         run: |
           node scripts/events.mjs ${{ inputs.all && '--now' || '--if-due' }}
           node scripts/geocode-events.mjs
+      # After every step that reads pages through a crawl (the scrape, the events), whatever they did: a run that
+      # failed halfway still read pages worth keeping. data-branch.sh no longer pushes this file.
+      - name: Save the page cache
+        if: always() && hashFiles('public/data/page-cache.json') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: public/data/page-cache.json
+          key: page-cache-${{ github.run_id }}-${{ github.run_attempt }}
       # The step may fail without stopping the refresh, so nobody saw that it was ended before it
       # saved anything (five runs on Dec 19 2026, all green): an issue now, closed when it finishes.
       - name: Say when the events didn't finish
