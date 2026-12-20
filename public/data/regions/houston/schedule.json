@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T23:56:44.335Z",
+  "generatedAt": "2026-12-20T00:48:42.569Z",
   "region": {
     "id": "houston",
     "name": "Houston, TX",
@@ -95,8 +95,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-19T23:51:12.310Z",
-      "count": 29
+      "checkedAt": "2026-12-20T00:43:20.827Z",
+      "count": 31
     },
     {
       "id": "houston-city-active",
@@ -627,6 +627,64 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/GN31LQ",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-19",
+      "venueId": "src-collins-park",
+      "lat": 30.011,
+      "lng": -95.5077,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-8PHU2A",
+      "date": "2026-12-26",
+      "start": "17:00",
+      "end": "21:00",
+      "title": "The Volleyball Hangout",
+      "venue": "Collins Park",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by The Volleyball Hangout, every Saturday.",
+      "capacity": 30,
+      "signup": {
+        "url": "https://reclub.co/m/8PHU2A",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/8PHU2A",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-19",
+      "venueId": "src-collins-park",
+      "lat": 30.011,
+      "lng": -95.5077,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-WB0TME",
+      "date": "2026-12-26",
+      "start": "17:00",
+      "end": "21:00",
+      "title": "The Volleyball Hangout",
+      "venue": "Collins Park",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": null,
+      "note": "Hosted by The Volleyball Hangout, every Saturday.",
+      "capacity": 30,
+      "signup": {
+        "url": "https://reclub.co/m/WB0TME",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/WB0TME",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",

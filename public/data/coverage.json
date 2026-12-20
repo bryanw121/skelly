@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T00:08:20.783Z",
+ "generatedAt": "2026-12-20T00:48:48.005Z",
  "regions": [
   {
    "id": "austin",
@@ -33,7 +33,19 @@
      "venue": "Eastside Paddle Club",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 99,
+     "sessions": 100,
+     "pinned": true,
+     "booking": true,
+     "via": [
+      "austin-club-openplay"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Austin Pickle Ranch",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 84,
      "pinned": true,
      "booking": true,
      "via": [
@@ -46,18 +58,6 @@
      "city": "Austin",
      "sport": "pickleball",
      "sessions": 83,
-     "pinned": true,
-     "booking": true,
-     "via": [
-      "austin-club-openplay"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Austin Pickle Ranch",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 71,
      "pinned": true,
      "booking": true,
      "via": [
@@ -380,10 +380,10 @@
    "name": "Houston, TX",
    "rows": [
     {
-     "venue": "Champion Forest Baptist Church - Champions Campus",
+     "venue": "Collins Park",
      "city": "Houston",
      "sport": "volleyball",
-     "sessions": 3,
+     "sessions": 5,
      "pinned": true,
      "booking": false,
      "via": [
@@ -392,7 +392,7 @@
      "lead": true
     },
     {
-     "venue": "Collins Park",
+     "venue": "Champion Forest Baptist Church - Champions Campus",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 3,
