@@ -28,6 +28,10 @@ begin
     if exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'push_devices') then
       grant select, insert, update, delete on push_devices, push_saves to schelagg_reader;
     end if;
+    -- Picked for you (#416): the traits a phone's saves add up to, sent with the same call.
+    if exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'push_picks') then
+      grant select, insert, update, delete on push_picks to schelagg_reader;
+    end if;
     if exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'gate_awake') then
       grant select, insert on gate_awake to schelagg_reader;
     end if;
