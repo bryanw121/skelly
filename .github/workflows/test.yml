@@ -1,7 +1,7 @@
 name: Test
 
-# Proves the scripts run on macOS and Windows as well as Linux (where the
-# scheduled scrape runs). Scraping itself isn't repeated here, so the venues
+# Proves the scripts run on Windows as well as Linux (where the scheduled scrape
+# runs); macOS is test-macos.yml. Scraping itself isn't repeated here, so the venues
 # only see one scrape per hour.
 on:
   push:
@@ -20,12 +20,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macOS only on pushes to main (Dec 3, 2026): GitHub's Mac runners were unavailable twice in a
-        # week and held PRs for hours. Pull requests check Linux and Windows; main still checks all three,
-        # and a Mac that never starts there doesn't fail the push.
-        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest","windows-latest"]' || '["ubuntu-latest","macos-latest","windows-latest"]') }}
+        # Linux and Windows. macOS has its own workflow, test-macos.yml (Dec 21 2026): GitHub's Mac runners
+        # were unavailable twice in a week on Dec 3, and on Dec 21 a Mac job that never got a runner was
+        # cancelled and turned main's Test red although it was continue-on-error (a cancel fails the run).
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     timeout-minutes: 10
     steps:
       - run: echo "JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"

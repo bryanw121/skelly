@@ -1,0 +1,36 @@
+name: Test (macOS)
+
+# The scripts on macOS, after each push to main. Its own workflow (Dec 21 2026): GitHub's Mac
+# runners are sometimes unavailable for hours, and a Mac job that never gets one is cancelled,
+# which fails its whole run even with continue-on-error. Here that turns only this workflow red,
+# never Test (Linux, Windows, site e2e), which pull requests and main are judged by.
+# Not on pull requests: on Dec 3 2026 waiting Macs held PRs for hours.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: macos-latest
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - run: echo "JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+        shell: bash
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Syntax-check scripts
+        shell: bash
+        run: for f in scripts/*.mjs scripts/adapters/*.mjs lib/*.js api/*.js server.js e2e/*.mjs; do node --check "$f" || exit 1; done
+      - name: Source config loads and validates
+        run: node -e "import('./lib/registry.js').then((m) => console.log(m.loadSources().sources.map((s) => s.id).join(', ')))"
+      - name: Time used
+        if: success()
+        shell: bash
+        run: node scripts/job-time.mjs 10
