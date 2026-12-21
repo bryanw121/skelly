@@ -64,7 +64,7 @@ watchClock(clock.live, () => { clock.set(); render(); }); // lists drop what has
 const at = (iso: string) => clockTime(iso, tz()), ago = (iso: string) => agoText(iso, tz());
 
 const view = createViewState({ search: location.search, storage: () => localStorage, week: week() }), { state, link, save } = view;
-const syncUrl = () => view.syncUrl({ week: week(), today: today(), oneCity: data.regions().length <= 1, here: !!here, openEvent: home?.openId() ?? null, mapMayOpen: mapTab.ready() || !data.maps }); // !maps: maps.json not in yet; keep a link's map (Dec 7)
+const syncUrl = () => view.syncUrl({ week: week(), today: today(), oneCity: data.regions().length <= 1, here: !!here, openEvent: home?.openId() ?? null, mapMayOpen: mapTab.ready() || !data.maps?.maps.length }); // none: maps.json not in yet, or it failed; keep a link's map (Dec 7)
 /** A choice that moves the map's places: forget the one picked, keep the choice, draw. */
 const changed = () => { state.place = null; save(); render(); };
 
@@ -158,7 +158,7 @@ home = createHome({
 if (state.section === 'sports') data.warm();
 if (state.region) void eventsData.load(state.region);
 const knewRegion = !!state.region; // a saved or linked city
-await data.loadIndex(state.region);
+await data.loadIndex(state.region, render);
 openCity(state.region, { day: link.day });
 void import('./location-on-open.ts').then((m) => m.locateOnOpenNow({ regions: data.regions, region: () => data.region, choose: (id) => openCity(id), pickedNow: () => pickedCity, linked: !!link.region, knewRegion, loc })).catch(() => {});
 setInterval(() => { if (state.section === 'sports') meta.render(); }, 60_000); // keep "x min ago" current while the page stays open (the events line is an absolute date)

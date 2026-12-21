@@ -1,5 +1,5 @@
 // What the Sports tab loads (web/sports-data.ts, moved out of app.js, #191).
-import { test } from 'node:test';
+import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { createSportsData, getJson } from '../web/sports-data.ts';
 
@@ -37,6 +37,24 @@ test('the maps file is asked for with the index, not after it (#330)', async () 
   index.done({ regions: [AUSTIN] });
   await loading;
   assert.deepEqual(data.regions(), [AUSTIN]);
+});
+
+test('a maps file that failed is asked for again by itself, and says so once when it is here (Dec 21 2026)', async () => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  try {
+    const files = { 'data/index.json': { regions: [AUSTIN] } }, { data, asked } = make(files);
+    const tries = () => asked.filter((u) => u === 'maps/maps.json').length, pass = async (s) => { for (let i = 0; i < s; i++) { mock.timers.tick(1000); await new Promise(setImmediate); } };
+    let told = 0;
+    await data.loadIndex(null, () => { told++; });
+    assert.deepEqual([data.maps, tries(), told], [{ maps: [] }, 1, 0], 'the page goes on without maps');
+    await pass(2);
+    assert.deepEqual([data.maps, tries(), told], [{ maps: [] }, 2, 0]);
+    files['maps/maps.json'] = { maps: [1] };
+    await pass(4);
+    assert.deepEqual([data.maps, tries(), told], [{ maps: [1] }, 3, 1]);
+    await pass(600);
+    assert.deepEqual([tries(), told], [3, 1], 'here: not asked for again');
+  } finally { mock.timers.reset(); }
 });
 
 /** Every list that is on its way has arrived. */

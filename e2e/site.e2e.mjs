@@ -18,6 +18,7 @@ import { occurrenceDate, toOccurrences } from '../lib/occurrences.js';
 import { chromium } from 'playwright';
 import { stillOn } from '../web/home.js';
 import { repoPath, loadEnv } from '../lib/paths.js';
+import { OFFLINE } from './offline.mjs';
 
 loadEnv();
 
@@ -99,7 +100,7 @@ before(async () => {
     server.on('exit', (code) => reject(new Error(`server.js exited (${code}): ${out}`)));
   });
   // WebGL for the Map view: headless Chrome only offers it through SwiftShader when asked.
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] });
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: [...OFFLINE, '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] });
 });
 
 after(async () => {
@@ -1031,6 +1032,29 @@ test('site: the map comes back by itself after one of its downloads failed: its 
   }
 });
 
+test('site: the test browser can\'t reach the internet, not even where no route stops it (Dec 21 2026)', async () => {
+  // Opening an Instagram event connected to Instagram before page.route could refuse the frame.
+  context = await browser.newContext();
+  const p = await context.newPage();
+  await assert.rejects(p.goto('https://www.instagram.com/'), /ERR_NAME_NOT_RESOLVED/);
+});
+
+test('site: the Map button comes by itself after the list of maps failed to download; a map link still opens the map (Dec 21 2026)', async () => {
+  // Until then one failure hid Map until the page was reloaded, and took layout=map out of the address.
+  for (const [url, there] of [['/?view=events', '#mapFab button'], ['/?view=openplay', '#mapFab button'], ['/?view=events&layout=map', '#map']]) {
+    const list = flakyPart('**/maps/maps.json');
+    await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, maps: MAPS_AUSTIN, events: EVENTS, url, waitFor: 'header', touch: true, setup: async (p) => { await p.setViewportSize({ width: 390, height: 760 }); await list.setup(p); } });
+    while (!list.refused) await page.waitForTimeout(50);
+    await page.waitForTimeout(500); // the page has drawn without it
+    assert.equal(await page.locator(there).isVisible(), false, `${url}: no map yet`);
+    if (url.includes('layout')) assert.equal(new URL(page.url()).searchParams.get('layout'), 'map', 'a reload or share still says map');
+    list.failing = false; // nothing is tapped
+    await page.locator(there).waitFor({ timeout: 15000 }).catch(() => assert.fail(`${url}: the map did not come back by itself`));
+    assert.deepEqual(pageErrors, []);
+    await context.close(); context = null;
+  }
+});
+
 /** Fails the downloads of `address` until told otherwise: `x.failing = false`. */
 const flakyPart = (address) => {
   const x = { failing: true, refused: 0 };
@@ -1075,7 +1099,7 @@ test('site: a sheet whose code failed to download opens on the next tap (Dec 21 
 });
 
 test('site: no Map button without a map for the region', async () => {
-  await open({ index: { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }] }, regions: { austin: SCHEDULE }, url: '/?layout=map' });
+  await open({ index: { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }] }, regions: { austin: SCHEDULE }, maps: { maps: [{ region: 'dallas', bbox: [-97.5, 32.5, -96.4, 33.3] }] }, url: '/?layout=map' });
   assert.equal(await page.locator('[data-tab-go="map"]').count(), 0);
   assert.equal(await page.locator('#mapCard').isHidden(), true);
   assert.equal(await page.locator('#glance').isVisible(), true);
@@ -2654,8 +2678,8 @@ test('site: loading is shown: a spinner on the map while tiles download (gone on
   await page.locator('#mapLoading').waitFor({ state: 'visible' });
   assert.equal((await page.locator('#mapLoading').textContent()).trim(), 'Loading map…');
   assert.equal(await page.locator('#mapLoading .spin').evaluate((e) => getComputedStyle(e).animationName), 'spin');
-  await page.evaluate(() => window.__schelaggMap.fire('idle'));
-  assert.equal(await page.locator('#mapLoading').isHidden(), true);
+  // In one go: this map's file isn't there, so it is asked for again now and then, which shows the chip again.
+  assert.equal(await page.evaluate(() => { window.__schelaggMap.fire('idle'); return document.getElementById('mapLoading').hidden; }), true);
   // Location: a lookup that hasn't answered yet spins on 📍 and stops when it does.
   await page.evaluate(() => { navigator.geolocation.watchPosition = (ok, fail) => { window.__geoFail = fail; return 1; }; navigator.geolocation.clearWatch = () => {}; });
   await locate();

@@ -9,6 +9,7 @@ import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { chromium } from 'playwright';
+import { OFFLINE } from './offline.mjs';
 
 const DIST = process.argv[2] ?? 'dist', OUT = process.argv[3] ?? 'ui-shots';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
@@ -34,7 +35,7 @@ const VIEWS = [
 const SIZES = [['phone', { width: 375, height: 812 }, true], ['computer', { width: 1280, height: 800 }, false]];
 
 mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: [...OFFLINE] });
 const rows = [], errors = [];
 for (const scheme of ['light', 'dark']) {
   for (const [size, viewport, phone] of SIZES) {
