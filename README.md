@@ -149,7 +149,7 @@ ran `npm test` and the site e2e.
 Some sites refuse every cloud provider's servers. ACES sits behind Cloudflare, which returns
 403 to GitHub's runners and to Vercel alike (#53). A source with `"runsAt": "home"` in its
 region's `sources.json` is scraped by `scrape-home.yml` on a self-hosted runner on a home
-computer instead. That job writes `data/offsite/<id>.json` to the data branch, then saves it in
+computer instead. That job saves `data/offsite/<id>.json` in
 the database (`job-files.mjs put scrape-home`, with the `DATABASE_URL` secret); the regular
 refresh reads it (`lib/offsite.js`) rather than fetching, so validation, keep-last-good and
 failure issues work as usual. If the computer is off for over 3h (or 3 cadences), the source
@@ -174,7 +174,7 @@ The computer needs to be awake: set it not to sleep while plugged in.
   10pm Austin time and hourly from 10pm to 8am (a long-running job that sleeps between ticks, because GitHub's
   own cron drops many runs). It restarts itself every ~5.5 hours; a cron every 3 hours restarts it if the chain breaks.
 - **Deploy site** (`.github/workflows/pages.yml`): after each schedule refresh and on every push to main. Fetches court
-  calendars, then publishes `public/` to GitHub Pages. Vercel is not involved (the data branch has deployments off).
+  calendars, then publishes `public/` to GitHub Pages. Vercel is not involved.
   Each deploy keeps a copy of the data it publishes in GitHub's Actions cache (`site-data-*`), which the screenshots of
   UI pull requests are taken with (`ui-shots.yml`; those run a pull request's code, so they never get the database's address).
 - **Refresh schedules** (`.github/workflows/scrape.yml`): started by the scrape clock (its own hourly cron is only a
@@ -404,7 +404,7 @@ vteam or its database.
 
 ### Live API
 
-Scheduled refreshes push their output (`public/data/schedule.json`, `occurrences.json`, `data/watch.json`, `data/health.json`) to the **`data` branch**, never `main` (`scripts/data-branch.sh`). Each job writes back only the files it changed since its pull, so two jobs running at once can't undo each other (#448). Vercel deploys `main` only (`git.deploymentEnabled` in `vercel.json` turns the `data` branch off), so a refresh never uses a Vercel deployment: every push Vercel builds counts against its daily limit, even a skipped build. The same goes for throwaway branches: `probe/**` (one-off checks run on GitHub Actions) and `rm-*` are off too. On 7 Nov 2026 dozens of probe-branch pushes used up the Hobby plan's 100 deployments a day, and Vercel silently skipped a production deploy of `main`. A skipped deploy posts no status to GitHub; the Vercel dashboard shows it. GitHub Pages is built from `main` with the `data` branch laid over it, and `/api/check` reads the latest published schedule from Pages (falling back to the copy bundled with the function). The copies of those files on `main` are only a seed for local development.
+Scheduled refreshes save their output (`public/data/schedule.json`, `occurrences.json`, `data/watch.json`, `data/health.json` and the rest) in the **database's `job_files` table** (`scripts/job-files.mjs`), never on a branch: the data leaves only through `/v1` (#330). Each job saves only the files it changed since its load, so two jobs running at once can't undo each other (#448). Without the database a refresh or a deploy stops and the site keeps what it shows; a refresh then opens the issue "The jobs' files: database read or write failed". The old public `data` branch is no longer read or written. Vercel deploys `main` only (`git.deploymentEnabled` in `vercel.json`): every push Vercel builds counts against its daily limit, even a skipped build. The same goes for throwaway branches: `probe/**` (one-off checks run on GitHub Actions) and `rm-*` are off too. On 7 Nov 2026 dozens of probe-branch pushes used up the Hobby plan's 100 deployments a day, and Vercel silently skipped a production deploy of `main`. A skipped deploy posts no status to GitHub; the Vercel dashboard shows it. GitHub Pages is built from `main` with the jobs' files laid over it, and `/api/check` reads the latest published schedule from Pages (falling back to the copy bundled with the function). The copies of those files on `main` are only a seed for local development.
 
 Small JSON endpoints for views that need fresher data than the hourly feed (e.g. a booking screen) or one window of it. They run as
 Vercel functions (`api/*.js`, deployed with `vercel.json`; GitHub Pages only serves the static feed, so the API exists
@@ -479,7 +479,7 @@ migration step prints a notice, and the API serves the published files.
 | `session_changes` | History: `added`, `changed` (with `fields`), `canceled`, `uncanceled`, `removed`, with `before` / `after` |
 | `scrape_runs` | One row per run: start / finish, `generated_at`, `ok`, per-source `summary`, health `findings`, write `stats` |
 | `city_parts` | One row per city and part (`lib/city-parts.js`): venues, free public courts, open hours, markets without hours, source status, court calendars and counts, each replaced by the job that publishes the same file |
-| `job_files` | The refresh jobs' own files (`lib/job-files.js`), one row per file, gzipped: copied from the data branch after every refresh, where the jobs in `READS` start from and those in `WRITES` save their own, so that public branch can go one day. The deploy reads the published files from here too (`pages`; the branch stands in if that fails), and on an empty cache takes the organizers' pictures from the published site (`scripts/avatars-standin.mjs`). The refresh itself is one of them (`scrape`): it still pulls the branch first, for the stand-ins of the page cache and the organizers' pictures (both in GitHub's Actions cache), and keeps the branch's copy of any file the database disagrees on (a warning). Not for the API: `schelagg_reader` can't read it |
+| `job_files` | The refresh jobs' own files (`lib/job-files.js`), one row per file, gzipped, and nowhere else: the jobs in `READS` start from them (the refresh, `scrape`; the deploy, `pages`) and those in `WRITES` save their own. Two things are too big for it and live in GitHub's Actions cache: the page cache, and the organizers' pictures, which a job that finds that cache empty takes from the published site (`scripts/avatars-standin.mjs`). Not for the API: `schelagg_reader` can't read it |
 
 Each run is written in one transaction (`writeRun` in `lib/db.js`), with the same rules as the files:
 

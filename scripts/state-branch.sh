@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One small JSON state file kept on its own branch between workflow runs (never main, which
 # Vercel deploys). The branch carries main's vercel.json, whose git.deploymentEnabled turns
-# deployments off for it, the same way scripts/data-branch.sh does for the data branch.
+# deployments off for it.
 #
 #   scripts/state-branch.sh pull <branch> <file>           copy <file> from origin/<branch>, if it's there
 #   scripts/state-branch.sh push <branch> <file> "<msg>"   commit <file> (and vercel.json) to origin/<branch>

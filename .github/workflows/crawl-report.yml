@@ -3,7 +3,7 @@ name: Weekly crawl report
 # #231 step 6: once a week, how much each site was asked (and how much the revisit schedule and
 # "has it changed?" requests saved), and what each events source gave, as a comment on the
 # "Weekly crawl report" issue (opened the first time). Reads the jobs' files from the database
-# (lib/job-files.js, #330), or from the data branch when that fails; writes nothing to either.
+# (lib/job-files.js, #330) and writes nothing there.
 on:
   schedule:
     - cron: '29 15 * * 1' # Mondays, 9:29 AM Chicago
@@ -27,11 +27,7 @@ jobs:
       - name: Load the latest data
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: |
-          node scripts/job-files.mjs load crawl-report || {
-            echo "::warning::The jobs' files could not be read from the database; using the data branch."
-            scripts/data-branch.sh pull
-          }
+        run: node scripts/job-files.mjs load crawl-report
       - name: Write the report
         run: |
           node scripts/crawl-report.mjs

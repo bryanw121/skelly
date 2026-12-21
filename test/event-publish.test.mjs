@@ -100,8 +100,8 @@ test('the deploy publishes each event once', () => {
   assert.equal(JSON.parse(readFileSync(join(dir, 'events.json'), 'utf8')).events.length, 1, 'the whole feed too');
 });
 
-// The guard for the once-a-day load: a workflow that publishes events also loads them, after its
-// push and from a fresh pull, so the database never holds an older copy than the data branch.
+// The guard for the once-a-day load: a workflow that publishes events also loads them, after it saved
+// them, so /v1 says what the site says.
 test('every workflow that publishes events loads them into the database too', () => {
   const dir = new URL('../.github/workflows/', import.meta.url);
   let seen = 0;
@@ -109,8 +109,8 @@ test('every workflow that publishes events loads them into the database too', ()
     const y = readFileSync(new URL(f, dir), 'utf8').split('\n').filter((l) => !/^\s*#/.test(l)).join('\n');
     if (!/node scripts\/events\.mjs/.test(y)) continue;
     seen++;
-    const push = y.indexOf('data-branch.sh push'), load = y.indexOf('node scripts/load-events.mjs'), pull = y.lastIndexOf('data-branch.sh pull', load);
-    assert.ok(push > 0 && load > push && pull > push, `${f}: after "data-branch.sh push", pull again and run scripts/load-events.mjs`);
+    const save = y.indexOf('job-files.mjs put '), load = y.indexOf('node scripts/load-events.mjs');
+    assert.ok(save > 0 && load > save, `${f}: after "job-files.mjs put", run scripts/load-events.mjs`);
   }
   assert.ok(seen, 'no workflow builds the events any more: drop this test');
 });

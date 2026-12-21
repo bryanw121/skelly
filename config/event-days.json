@@ -1,5 +1,5 @@
 {
-  "_doc": "Events that are on only some days between their first and last (a monthly pop-up, Saturdays only). Each entry names the event by its link (sourceUrl) and lists its days. Applied to every published feed (lib/event-fixes.js: the events job and the deploy), so a refresh can't undo it. Hand edits to the data branch don't last: a refresh that started before them writes its own copy over them (Dec 4, 2026). Remove an entry once its last day has passed.",
+  "_doc": "Events that are on only some days between their first and last (a monthly pop-up, Saturdays only). Each entry names the event by its link (sourceUrl) and lists its days. Applied to every published feed (lib/event-fixes.js: the events job and the deploy), so a refresh can't undo it. Hand edits to the jobs' files don't last: a refresh that started before them writes its own copy over them (Dec 4, 2026). Remove an entry once its last day has passed.",
   "events": [
     { "sourceUrl": "https://www.instagram.com/p/DezoR3UG6E8/", "title": "Omotenashi ATX", "dates": ["2026-11-23", "2026-12-28"] },
     { "sourceUrl": "https://www.instagram.com/p/DgLH6mLiYym/", "title": "Christmas Market at DFW Car & Toy Museum", "dates": ["2026-11-28", "2026-12-05", "2026-12-12", "2026-12-19"] },

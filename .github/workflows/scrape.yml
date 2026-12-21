@@ -32,7 +32,7 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: read # (the refresh pushes nothing; the two fixing jobs below ask for their own)
   issues: write
   pull-requests: write # a moved schedule's new address is proposed as a pull request (lib/moved.js)
   actions: write # start the site deploy after each refresh
@@ -40,7 +40,7 @@ permissions:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 35 # the scrape (up to 8), programs (7), events (15) and the steps after them
+    timeout-minutes: 45 # loading (up to 7), the scrape (8), programs (7), events (15) and the steps after them
     # Per job, so an auto-fix still running doesn't hold up the next hour's scrape.
     concurrency: scrape
     outputs:
@@ -53,37 +53,32 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # The last run's data (keep-last-good, change detection, and when each source last ran)
-      # is on the data branch. Tests run on pushes (test.yml), not on every refresh.
+      # The last run's data (keep-last-good, change detection, and when each source last ran), from the
+      # database (lib/job-files.js, #330), its only home: without it the run stops here, reads nothing and
+      # publishes nothing (the site keeps what it has), and the issue step says why. Going on would start
+      # every source from main's old seed copy. Tests run on pushes (test.yml), not on every refresh.
       # moved-before.json: the schedule before this scrape, so a source that answers but reads nothing
       # still has its last good sessions to compare with (lib/moved.js suspects). With health-before.json it is
       # also what the auto-fix job checks a fix against. The sizes are for "Check the data sizes" below.
-      # Its own files come from the database (lib/job-files.js, #330), after a pull of the data branch: the
-      # home runner's results are committed there, and it holds the stand-ins for the two caches below. Where the two differ
-      # the branch's copy stays (the database is never newer while both are kept) and the log warns.
       - name: Load the latest data
+        timeout-minutes: 4
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
-          scripts/data-branch.sh pull
-          node scripts/job-files.mjs load scrape --after-pull || {
-            echo "::warning::The jobs' files could not be read from the database; this run uses the data branch's (pulled above: data-branch.sh pull)."
-          }
+          node scripts/job-files.mjs load scrape
           cp public/data/schedule.json moved-before.json 2>/dev/null || true
           cp data/health.json health-before.json 2>/dev/null || true
           node scripts/check-data-size.mjs --start || true
       # Other sites' pages, kept between runs so a page is asked "has it changed?" and read only when due
-      # (lib/revisit.js). 9 MB gzipped: too much for the database or the branch every run, and losing it
-      # only means pages are read again, so it lives in GitHub's Actions cache (#330), the newest entry
-      # first. On a miss the data branch's last copy, pulled above, stands in.
+      # (lib/revisit.js). 9 MB gzipped: too much for the database every run, and losing it only means
+      # pages are read again, so it lives in GitHub's Actions cache (#330), the newest entry first.
       - name: Load the page cache
         uses: actions/cache/restore@v4
         with:
           path: public/data/page-cache.json
           key: page-cache-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: page-cache-
-      # The organizers' pictures (lib/avatars.js, 32 MB), kept the same way: the newest entry, over the
-      # branch's last copy, which stands in on a miss (a picture is then read again when its turn comes).
+      # The organizers' pictures (lib/avatars.js, 32 MB), kept the same way.
       - name: Load the organizers' pictures
         id: avatars
         uses: actions/cache/restore@v4
@@ -91,6 +86,19 @@ jobs:
           path: public/data/avatars
           key: avatars-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: avatars-
+      # GitHub emptied the cache: the pictures the site shows now. If they can't all be read the run stops, as
+      # the deploy does (pages.yml): the events would be saved without them, and only a few new ones kept.
+      - name: Take the pictures from the published site
+        if: steps.avatars.outputs.cache-matched-key == ''
+        timeout-minutes: 3
+        env:
+          SITE_URL: https://bryanw121.github.io/skelly/
+        run: |
+          node scripts/avatars-standin.mjs || {
+            mkdir -p scrape-failures
+            echo "The organizers' pictures were in neither the Actions cache nor, in full, on the published site (scripts/avatars-standin.mjs), so this refresh read nothing." > scrape-failures/job-files.md
+            exit 1
+          }
       # Which sources are due (each has a cadence in its region's sources.json), and whether any
       # of them needs Chromium, so a tick of API-only sources skips the browser install.
       - name: Plan this run
@@ -113,10 +121,10 @@ jobs:
           # Requests to one host are queued and spaced this far apart (lib/http.js).
           SCHELAGG_HOST_GAP_MS: 300
       # Leagues and tournaments (public/data/programs.json): built twice a day, so most ticks
-      # skip it (--if-due). Before the commit, so it rides the same data-branch push.
+      # skip it (--if-due). Before the save, so it goes with the rest.
       - name: Leagues and tournaments
         continue-on-error: true
-        # Never let it hold up the data push below (the job has 35 minutes in all).
+        # Never let it hold up the save below (the job has 45 minutes in all).
         timeout-minutes: 7
         env:
           SCHELAGG_HOST_GAP_MS: 300
@@ -126,7 +134,7 @@ jobs:
         run: node scripts/programs.mjs ${{ inputs.all && '--now' || '--if-due' }}
       # Events from listing sites and organizers (config/events.json, into public/data/events.json),
       # every 5+ hours (--if-due), then coordinates for any venue without them. Also before the
-      # commit, so it rides the same data-branch push.
+      # save, so it goes with the rest.
       - name: Events
         id: events
         continue-on-error: true
@@ -143,7 +151,7 @@ jobs:
           node scripts/events.mjs ${{ inputs.all && '--now' || '--if-due' }}
           node scripts/geocode-events.mjs
       # After every step that reads pages through a crawl (the scrape, the events), whatever they did: a run that
-      # failed halfway still read pages worth keeping. data-branch.sh no longer pushes this file.
+      # failed halfway still read pages worth keeping.
       - name: Save the page cache
         if: always() && hashFiles('public/data/page-cache.json') != ''
         continue-on-error: true
@@ -154,7 +162,8 @@ jobs:
       # Named by what is in them, so a run that saved no new picture stores nothing. Before the deploy is
       # started below: pages.yml publishes the pictures from here.
       - name: Save the organizers' pictures
-        if: always() && hashFiles('public/data/avatars/**') != '' && steps.avatars.outputs.cache-matched-key != format('avatars-{0}', hashFiles('public/data/avatars/**'))
+        # (Not when the events never ran: a stand-in that stopped halfway leaves some pictures and no index.)
+        if: always() && steps.events.outcome != 'skipped' && hashFiles('public/data/avatars/**') != '' && steps.avatars.outputs.cache-matched-key != format('avatars-{0}', hashFiles('public/data/avatars/**'))
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
@@ -178,7 +187,7 @@ jobs:
         continue-on-error: true
         run: node scripts/coverage.mjs
       # Tier 2 of docs/testing.md: the feeds must be readable before they're published. If not,
-      # nothing is committed (the site keeps the last good copy) and the issue step reports why.
+      # nothing is saved (the site keeps the last good copy) and the issue step reports why.
       - name: Check the feeds
         run: node scripts/check-feeds.mjs
       # #258: a published file that grows more than 25% in one run slows every visit: reported
@@ -192,7 +201,7 @@ jobs:
         run: node scripts/check-reviews.mjs
       # Any source, in any city and any feed, that answers but has listed nothing for 12 hours (or
       # nothing since it was added, or far less than usual): a "Sources went quiet" issue (lib/quiet.js).
-      # Before the commit, so its memory (public/data/source-yield.json) is pushed with the data.
+      # Before the save, so its memory (public/data/source-yield.json) is saved with the data.
       - name: Check for sources that went quiet
         continue-on-error: true
         run: node scripts/check-quiet.mjs
@@ -209,42 +218,27 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: node scripts/find-moved.mjs
-      # To the data branch, never main: a push to main is a Vercel deployment.
-      - name: Commit updated data
-        run: |
-          git config user.name "volley-atx-bot"
-          git config user.email "volley-atx-bot@users.noreply.github.com"
-          scripts/data-branch.sh push "Refresh schedules $(date -u +'%F %H:%MZ')"
-      # The files this run changed, straight into the database, after the push (never before: the copy of
-      # the branch below would put the old ones back). A failure is only a warning: that copy has them.
+      # The files this run changed, into the database: the next run starts from them and the deploy publishes
+      # them. In one statement, all or none. A failure is an issue (below): nothing else keeps them, so the
+      # next run reads again from the older ones.
       - name: Save this run's files in the database
         continue-on-error: true
-        timeout-minutes: 3
+        timeout-minutes: 4
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: node scripts/job-files.mjs put scrape
       # The database gets the events just published, so /v1 and the push alerts say what the site says
       # (#330). Until Dec 19 2026 they were loaded once a day, so a cancelled event could stay in /v1,
-      # and its alert wait, for a day. After the push, from a fresh pull: never an older copy than the
-      # one on the data branch. A failed load is an issue (below); the published files don't need it.
+      # and its alert wait, for a day. This run's own feed, never a newer run's: one refresh at a time
+      # (concurrency above). A failed load is an issue (below); the published files don't need it.
       - name: Load the events into the database
         continue-on-error: true
         timeout-minutes: 3
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: |
-          scripts/data-branch.sh pull
-          node scripts/load-events.mjs
-      # The jobs' own files, copied from the data branch just pulled into the database, which is private
-      # (lib/job-files.js, #330): what the next runs will start from once that public branch is gone.
-      - name: Keep the jobs' files in the database
-        continue-on-error: true
-        timeout-minutes: 3
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: node scripts/job-files.mjs save
-      # Publish it, after both saves above: the deploy reads the files from the database (#330), so one
-      # started before them would publish the last run's. Started here, not by pages.yml's workflow_run: most
+        run: node scripts/load-events.mjs
+      # Publish it, after the save above: the deploy reads the files from the database (#330), so one
+      # started before it would publish the last run's. Started here, not by pages.yml's workflow_run: most
       # refreshes are started by the scrape clock with the workflow token, and GitHub doesn't chain workflow_run
       # onto those, so the site would only update after the occasional cron-started refresh.
       - name: Deploy the site
@@ -264,7 +258,7 @@ jobs:
             [ -e "$f" ] || continue
             key=$(basename "$f" .md)
             if [ "$key" = database ]; then title="Schedule scrape: database write failed"
-            elif [ "$key" = job-files ]; then title="The jobs' files: not kept in the database"
+            elif [ "$key" = job-files ]; then title="The jobs' files: database read or write failed"
             elif [ "$key" = events ]; then title="Events load: database write failed"
             elif [ "$key" = events-job ]; then title="Events: the job didn't finish"
             elif [ "$key" = feeds ]; then title="Schedule scrape: feeds failed the check, not published"
