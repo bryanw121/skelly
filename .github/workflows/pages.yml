@@ -4,8 +4,8 @@ name: Deploy site
 # after each schedule refresh, which starts this with workflow_dispatch (scrape.yml, "Deploy the
 # site"). Not workflow_run: GitHub doesn't fire it for refreshes the scrape clock started with the
 # workflow token, which is most of them. The safety cron covers a refresh whose dispatch failed.
-# The site is main's code, built with Vite (web/ → dist/), with the latest scrape output from the
-# data branch in public/data copied in as it is.
+# The site is main's code, built with Vite (web/ → dist/), with the latest scrape output in public/data
+# copied in as it is: from the database, where each refresh saves it (lib/job-files.js, #330).
 on:
   push:
     branches: [main]
@@ -37,26 +37,41 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci # before the data: reading it from the database needs its driver
+      # What the last refresh left, from the database (#330). The data branch stands in if that fails.
       - name: Load the latest data
-        run: scripts/data-branch.sh pull
-      # The organizers' pictures the events point at (scrape.yml saves them, #330), over the branch's
-      # last copy, which stands in on a miss.
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          node scripts/job-files.mjs load pages || {
+            echo "::warning::The data could not be read from the database; this deploy uses the data branch's."
+            scripts/data-branch.sh pull
+          }
+      # The organizers' pictures the events point at (scrape.yml saves them, #330).
       - name: Load the organizers' pictures
+        id: avatars
         uses: actions/cache/restore@v4
         with:
           path: public/data/avatars
           key: avatars-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: avatars-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
       # The events feed per city (#258): visitors download their city's events, not every city's.
       - name: Split the events feed by city
         run: node scripts/split-events.mjs
       - id: pages
         uses: actions/configure-pages@v5
-      - run: npm ci # before the courts: writing them to the database needs its driver
+      # GitHub emptied the cache: the pictures the site shows now, from the site itself. If they can't be
+      # read the deploy stops, and the site keeps them: publishing without would lose them for days.
+      - name: Take the pictures from the published site
+        if: steps.avatars.outputs.cache-matched-key == ''
+        timeout-minutes: 3
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: node scripts/avatars-standin.mjs
       - name: Fetch live court calendars
         run: node scripts/build-courts.mjs
         continue-on-error: true
@@ -83,7 +98,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       # The page (web/) built into dist/, with public/ (data, maps, vendor) copied in as it is.
       - run: npm run build
-      # The crawler's kept copies of listing pages (#231) stay on the data branch; they aren't the site's to serve.
+      # The crawler's kept copies of listing pages (#231) and what it learned of robots.txt aren't the site's to serve.
       - name: Leave the crawler's working files out of the site
         run: rm -f dist/data/page-cache.json dist/data/robots-delays.json
       # The iOS app's over-the-air update (web/live-update.js): its web files for this commit, zipped,
