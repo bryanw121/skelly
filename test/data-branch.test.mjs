@@ -176,7 +176,7 @@ test('a site built from the published data gets the organizers\' pictures from t
 });
 
 test('the data size check leaves out what the data branch only holds an old copy of', () => {
-  const sh = readFileSync(script, 'utf8'), notPushed = new RegExp(/^NOT_PUSHED='(.+)'$/m.exec(sh)[1]);
+  const sh = readFileSync(new URL('../scripts/data-branch.sh', import.meta.url), 'utf8'), notPushed = new RegExp(/^NOT_PUSHED='(.+)'$/m.exec(sh)[1]);
   for (const p of ['public/data/page-cache.json', 'public/data/avatars/index.json', 'public/data/events.json', 'public/data/regions/austin/schedule.json']) {
     assert.equal(isCompared(p), !notPushed.test(p), p);
   }
