@@ -36,7 +36,7 @@ function bothWays(sessions, sport, tz) {
 
 const base = { title: 'Open play', sport: 'volleyball', region: 'r', sourceId: 'gym', venue: 'Gym', venueId: 'gym', city: 'Town', surface: 'indoor', type: 'Open play', source: 'https://gym.test/list', verifiedAt: TODAY, start: '18:00', end: '20:00', date: TODAY, signup: { url: 'https://gym.test/join', label: 'Join' } };
 const CASES = {
-  plain: {}, weekly: { date: undefined, days: ['Mon', 'Sat'] }, 'no end': { end: null }, 'to midnight': { end: '24:00' }, 'past midnight': { end: '25:30' },
+  plain: {}, weekly: { date: undefined, days: ['Mon', 'Sat'] }, 'other hours today': { date: undefined, days: ['Mon', 'Sat'], exceptions: { [TODAY]: { start: '15:00', end: '17:00' }, '2026-12-21': null } }, 'no end': { end: null }, 'to midnight': { end: '24:00' }, 'past midnight': { end: '25:30' },
   "couldn't recheck": { checkFailed: TODAY, verifiedAt: '2026-12-17' }, 'source changed': { sourceChanged: '2026-12-16', verifiedAt: '2026-12-10' }, stale: { verifiedAt: '2026-11-20' },
   canceled: { canceled: true, status: 'cancelled' }, moved: { status: 'rescheduled', previousStart: '2026-12-18 19:00' },
   'drop in': { signup: { url: 'https://gym.test/list', label: 'Drop in', dropIn: true } }, 'drop in, no link': { signup: { url: null, label: 'Drop in', dropIn: true } }, 'no sign-up': { signup: undefined },
@@ -47,10 +47,10 @@ const CASES = {
 // Dec 20 2026: rows left out `facility`, which puts a Reclub game on its court's lane in Court bookings.
 // Nothing in the list reads it, so the comparison below couldn't see it was gone: every field has to
 // come back, or be named here with why not.
-const LEFT = { days: 'a row is one date', startsOn: 'no row is outside its season', validUntil: 'the same', region: 'the city asked for', timezone: 'the city\'s', watchError: 'not shown' };
+const LEFT = { days: 'a row is one date', exceptions: 'a row has its own date\'s hours', startsOn: 'no row is outside its season', validUntil: 'the same', region: 'the city asked for', timezone: 'the city\'s', watchError: 'not shown' };
 test('a session keeps every field in its row, or the field is one the site does without', () => {
   const full = Object.assign({}, base, ...Object.values(CASES).map((c) => Object.fromEntries(Object.entries(c).filter(([, v]) => v != null))),
-    { facility: 'court-site', classId: 'c1', timezone: 'America/Chicago', date: undefined, days: ['Sat'], startsOn: '2026-12-01', validUntil: '2026-12-31', start: '18:00', end: '20:00' });
+    { facility: 'court-site', classId: 'c1', timezone: 'America/Chicago', date: undefined, days: ['Sat'], startsOn: '2026-12-01', validUntil: '2026-12-31', exceptions: { '2026-12-26': null }, start: '18:00', end: '20:00' });
   const [row] = toOccurrences([full], { now: NOW }), back = sessionFromRow(JSON.parse(JSON.stringify(row)));
   assert.deepEqual(Object.keys(full).filter((k) => full[k] != null && back[k] == null && !(k in LEFT)), []);
   assert.deepEqual([back.facility, back.classId, back.previousStart], ['court-site', 'c1', full.previousStart]);

@@ -317,7 +317,7 @@ body.layout-map .map .maplibregl-ctrl-bottom-right,body.layout-map .map .maplibr
 .chips-row:not(:has(> :not([hidden]))){display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .linkish{border:0;background:none;padding:0 2px;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;min-height:44px;touch-action:manipulation}
-@media (max-width:360px){.pill-btn{padding:0 10px}.seg-btn{padding:0 10px;font-size:13px}h1{font-size:20px}.brand{gap:6px}#topTabs .seg-btn{padding:0 8px}}
+@media (max-width:360px){.pill-btn{padding:0 10px}.seg-btn{padding:0 10px;font-size:13px}h1{font-size:20px}}
 /* Sign-ups: leagues and tournaments (program-list.ts) */
 #signupsPanel{display:grid;gap:12px}
 #signupsPanel[hidden]{display:none}
@@ -356,7 +356,6 @@ body.layout-map .map .maplibregl-ctrl-bottom-right,body.layout-map .map .maplibr
 .kinds .pill-btn .n{font:600 11px var(--mono);opacity:.7}
 /* Four views: on a phone the control spans the row and its buttons share it. */
 @media (max-width:520px){#calendarModes{display:flex;width:100%;max-width:100%;box-sizing:border-box;overflow-x:auto;scrollbar-width:none}#calendarModes::-webkit-scrollbar{display:none}#calendarModes .seg-btn{flex:1 0 auto;padding:0 6px}}
-@media (max-width:360px){#calendarModes .seg-btn{font-size:13px;padding:0 4px;letter-spacing:-.01em}}
 .kinds .pill-btn{position:relative}
 header .wrap>*,.filters,.chips-row{min-width:0}.chips-row>.seg{max-width:100%}
 
@@ -711,7 +710,6 @@ header .wrap.sport-head{padding-block:0 10px;display:grid;gap:10px}
 /* The sections bar: at the bottom on a phone. */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;height:calc(var(--tb) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
 .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--muted);font:600 11px var(--body);touch-action:manipulation;min-height:44px}
-.tb[aria-current="page"]{color:var(--accent)}
 .tb .tb-n{display:none}
 .tabbar .tb-usage{display:none}
 body{padding-bottom:calc(var(--tb) + env(safe-area-inset-bottom,0px))}
@@ -835,7 +833,7 @@ dialog.ev-sheet .sheet-in::before{display:none}
 .fs-what[aria-pressed="true"]{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
 .fs-row{display:flex;flex-wrap:wrap;gap:8px}
 .fs-opt{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid color-mix(in srgb,var(--ink) 25%,var(--line));background:var(--panel);color:var(--ink);font:600 14px var(--body);display:inline-flex;align-items:center;gap:8px;cursor:pointer;touch-action:manipulation;position:relative}
-.fs-opt[aria-pressed="true"],.fs-date.on{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--ink)}
+.fs-opt[aria-pressed="true"]{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--ink)}
 .fs-locate svg{color:var(--accent)}
 .fs-free{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-weight:600;border-top:1px solid var(--line);margin-top:4px}
 .fs-free input{appearance:none;width:52px;height:32px;border-radius:16px;background:var(--line);position:relative;cursor:pointer;transition:background .15s}

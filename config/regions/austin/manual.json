@@ -1,5 +1,5 @@
 {
-  "_readme": "Sessions no scraper covers. When you re-check one, update verifiedAt. The nightly job watches each source page and flags the session if the page changes.",
+  "_readme": "Sessions no scraper covers. When you re-check one, update verifiedAt. The nightly job watches each source page and flags the session if the page changes. A weekly session's days with other hours, or closed, go in exceptions: { \"2026-12-24\": { \"start\": \"11:00\", \"end\": \"18:00\" }, \"2026-12-25\": null }; a note alone doesn't change what the list shows.",
   "sessions": [
     {
       "id": "aces-open-mon",
@@ -53,6 +53,7 @@
       "sport": "ice_skating",
       "days": [
         "Mon",
+        "Tue",
         "Wed",
         "Thu"
       ],
@@ -66,8 +67,55 @@
       "price": "$16 + tax · skates incl.",
       "startsOn": "2026-11-13",
       "validUntil": "2027-01-18",
-      "verifiedAt": "2026-10-26",
-      "note": "Seasonal outdoor rink. Hourly sessions with 50 minutes on the ice; holiday hours 10am–7pm.",
+      "exceptions": {
+        "2026-12-21": {
+          "start": "10:00",
+          "end": "22:00"
+        },
+        "2026-12-22": {
+          "start": "10:00",
+          "end": "22:00"
+        },
+        "2026-12-23": {
+          "start": "10:00",
+          "end": "22:00"
+        },
+        "2026-12-24": {
+          "start": "10:00",
+          "end": "19:00"
+        },
+        "2026-12-28": {
+          "start": "10:00",
+          "end": "22:00"
+        },
+        "2026-12-29": {
+          "start": "10:00",
+          "end": "22:00"
+        },
+        "2026-12-30": {
+          "start": "10:00",
+          "end": "22:00"
+        },
+        "2026-12-31": {
+          "start": "10:00",
+          "end": "19:00"
+        },
+        "2027-01-04": {
+          "start": "10:00",
+          "end": "22:00"
+        },
+        "2027-01-05": {
+          "start": "10:00",
+          "end": "22:00"
+        },
+        "2027-01-12": null,
+        "2027-01-18": {
+          "start": "10:00",
+          "end": "22:00"
+        }
+      },
+      "verifiedAt": "2026-12-21",
+      "note": "Seasonal outdoor rink. Hourly sessions with 50 minutes on the ice. School holidays (through Jan 5, and Jan 18) 10am–10pm; Christmas Eve and New Year’s Eve 10am–7pm.",
       "signup": {
         "url": "https://www.beecavetexas.gov/residents/events/bee_cave_on_ice/index.php",
         "label": "Tickets & hours"
@@ -90,8 +138,13 @@
       "price": "$11 + tax · skates incl.",
       "startsOn": "2026-11-13",
       "validUntil": "2027-01-18",
-      "verifiedAt": "2026-10-26",
-      "note": "Seasonal outdoor rink. Hourly sessions with 50 minutes on the ice; holiday hours 10am–7pm.",
+      "exceptions": {
+        "2026-12-22": null,
+        "2026-12-29": null,
+        "2027-01-05": null
+      },
+      "verifiedAt": "2026-12-21",
+      "note": "Seasonal outdoor rink. Hourly sessions with 50 minutes on the ice. Community night prices are only on some Tuesdays; the last one is Jan 12.",
       "signup": {
         "url": "https://www.beecavetexas.gov/residents/events/bee_cave_on_ice/index.php",
         "label": "Tickets & hours"
@@ -114,8 +167,18 @@
       "price": "$16 + tax · skates incl.",
       "startsOn": "2026-11-13",
       "validUntil": "2027-01-18",
-      "verifiedAt": "2026-10-26",
-      "note": "Seasonal outdoor rink. Hourly sessions with 50 minutes on the ice; holiday hours 10am–7pm.",
+      "exceptions": {
+        "2026-12-25": {
+          "start": "10:00",
+          "end": "19:00"
+        },
+        "2027-01-01": {
+          "start": "10:00",
+          "end": "19:00"
+        }
+      },
+      "verifiedAt": "2026-12-21",
+      "note": "Seasonal outdoor rink. Hourly sessions with 50 minutes on the ice. Christmas Day and New Year’s Day 10am–7pm.",
       "signup": {
         "url": "https://www.beecavetexas.gov/residents/events/bee_cave_on_ice/index.php",
         "label": "Tickets & hours"
@@ -138,8 +201,8 @@
       "price": "$16 + tax · skates incl.",
       "startsOn": "2026-11-13",
       "validUntil": "2027-01-18",
-      "verifiedAt": "2026-10-26",
-      "note": "Seasonal outdoor rink. Hourly sessions with 50 minutes on the ice; holiday hours 10am–7pm.",
+      "verifiedAt": "2026-12-21",
+      "note": "Seasonal outdoor rink. Hourly sessions with 50 minutes on the ice.",
       "signup": {
         "url": "https://www.beecavetexas.gov/residents/events/bee_cave_on_ice/index.php",
         "label": "Tickets & hours"
@@ -162,8 +225,8 @@
       "price": "$16 + tax · skates incl.",
       "startsOn": "2026-11-13",
       "validUntil": "2027-01-18",
-      "verifiedAt": "2026-10-26",
-      "note": "Seasonal outdoor rink. Hourly sessions with 50 minutes on the ice; holiday hours 10am–7pm.",
+      "verifiedAt": "2026-12-21",
+      "note": "Seasonal outdoor rink. Hourly sessions with 50 minutes on the ice.",
       "signup": {
         "url": "https://www.beecavetexas.gov/residents/events/bee_cave_on_ice/index.php",
         "label": "Tickets & hours"
@@ -272,6 +335,21 @@
       "price": "$16 · skates incl.",
       "startsOn": "2026-11-28",
       "validUntil": "2027-01-04",
+      "exceptions": {
+        "2026-12-24": {
+          "start": "11:00",
+          "end": "18:00"
+        },
+        "2026-12-25": null,
+        "2026-12-31": {
+          "start": "11:00",
+          "end": "18:00"
+        },
+        "2027-01-01": {
+          "start": "11:00",
+          "end": "18:00"
+        }
+      },
       "note": "Seasonal outdoor rink at Dripping Springs Ranch Park. Closed Christmas Day; closes at 6pm Christmas Eve, New Year’s Eve and New Year’s Day. Spectators free.",
       "signup": {
         "url": "https://www.drippingspringsranchpark.com/510/Ice-Skating",

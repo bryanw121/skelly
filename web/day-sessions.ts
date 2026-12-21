@@ -5,6 +5,7 @@
 import type { CalItem } from './cal-sheet.ts';
 import type { SessionsListProps, SessionView } from './components/SessionsList';
 import type { ViewState } from './view-state.ts';
+import { onDate } from '../lib/date-exceptions.js';
 import { addDays, DAYS, daysBetween, dowOf, fmtDate } from './dates.ts';
 import { fmtMiles } from './distance.ts';
 import { signupOf } from './out-links.ts';
@@ -20,7 +21,7 @@ export type FeedSession = {
   venue: string; venueId?: string; city?: string; date?: string | null; days?: string[]; start?: string | null; end?: string | null;
   source?: string; sourceId: string; sourceUrl?: string; priceSource?: string; fieldSources?: { spotsLeft?: string }; alsoOn?: { sourceId: string; source: string; signup?: { url?: string } }[];
   signup?: { url?: string | null; label?: string; dropIn?: boolean } | null;
-  verifiedAt?: string; validUntil?: string; startsOn?: string; canceled?: boolean; checkFailed?: boolean; sourceChanged?: boolean; scheduleBasis?: string;
+  verifiedAt?: string; validUntil?: string; startsOn?: string; exceptions?: Record<string, { start: string; end: string } | null>; canceled?: boolean; checkFailed?: boolean; sourceChanged?: boolean; scheduleBasis?: string;
   status?: string; previousStart?: string; full?: boolean; waitlist?: number; spotsLeft?: number; capacity?: number;
 };
 export type Freshness = { k: string; l: string };
@@ -80,7 +81,7 @@ export function createDaySessions(ctx: DaySessionsCtx) {
   /** Every session of this sport on a day that fits the filters, the ones left out of the list too. */
   function all(iso: string, { ignoreTab = false, ignoreWindow = false }: Which = {}): OnDay[] {
     const dn = DAYS[dowOf(iso)], win = ignoreWindow ? null : ctx.win(), q = ignoreWindow || st.section === 'events' ? '' : ctx.query();
-    return (ctx.schedule()?.sessions || [])
+    return (ctx.schedule()?.sessions || []).flatMap((x) => onDate(x, iso) ?? [])
       .filter((x) => sportOf(x) === st.sport && (ignoreTab || matchTab(x)) && (x.date ? x.date === iso : (x.days || []).includes(dn)) && inWindow(x.start, x.end, win) && (!q || matchesText(sessionText(x, [tabOf(x).label] as never[]), q)))
       .map((x) => ({ ...x, on: iso, f: freshness(x, iso, ctx.now().iso) })).sort(byStart);
   }
