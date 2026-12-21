@@ -21,7 +21,8 @@
   one-line description, never the caption. Without the secrets the step is skipped.
 - **Profile pictures** (`lib/avatars.js`): a small copy of each credited account's picture is kept
   under `data/avatars/` (Instagram's links expire; refreshed weekly) and its path is stamped on
-  that account's events (`avatar`, `account`). The site shows it on the card ("by @x" for the
+  that account's events (`avatar`, `account`). The pictures are kept between refreshes in GitHub's
+  Actions cache (`avatars-*`, saved by `scrape.yml`), and each deploy publishes them from there. The site shows it on the card ("by @x" for the
   organizer's own post, "via @x" for a credited repost), the map row and the pin; events without
   one look the same as before.
 - **Other discovery runs** (Muse) may write events too: the merge keeps their events that the

@@ -19,9 +19,10 @@ data_files() {
   echo data/health.json
   echo data/moved.json
 }
-# Pulled but never pushed: the page cache (other sites' pages, 9 MB gzipped) lives in GitHub's Actions
-# cache now (scrape.yml, #330). The branch's last copy stays as the stand-in when that cache is empty.
-NOT_PUSHED='^public/data/page-cache\.json$'
+# Pulled but never pushed: the page cache (other sites' pages, 9 MB gzipped) and the organizers' pictures
+# (32 MB) live in GitHub's Actions cache now (scrape.yml, #330). The branch's last copies stay as the
+# stand-in when that cache is empty.
+NOT_PUSHED='^public/data/(page-cache\.json$|avatars/)'
 # Vercel reads vercel.json from the commit it is about to build, so the data branch carries
 # main's copy: its git.deploymentEnabled turns the data branch off. Pushed, never pulled.
 CONFIG=(vercel.json)

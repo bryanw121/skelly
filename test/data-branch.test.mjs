@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { chmodSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { isCompared } from '../lib/data-size.js';
 
 const script = new URL('../scripts/data-branch.sh', import.meta.url).pathname;
 const skip = process.platform === 'win32';
@@ -109,31 +110,74 @@ test('data branch: a job that never pulled pushes only the files it names, not i
 // #330: the page cache (9 MB gzipped) left the data branch for GitHub's Actions cache. Every job that crawls
 // (lib/crawl-run.js keeps it) restores it before and saves it after, and data-branch.sh never pushes it,
 // so a job that forgot the cache can't quietly fall back to sending 9 MB to the public branch every run.
-test('data branch: the page cache is pulled as a stand-in but never pushed', { skip }, () => {
+// The organizers' pictures (32 MB) followed it.
+test('data branch: the page cache and the pictures are pulled as a stand-in but never pushed', { skip }, () => {
   const { refresh, published, remote } = twoJobs();
-  const CACHE = 'public/data/page-cache.json';
-  refresh.write(CACHE, '{"new":1}'); refresh.write(EVENTS, 'new');
+  const CACHED = ['public/data/page-cache.json', 'public/data/avatars/index.json', 'public/data/avatars/x.jpg'];
+  mkdirSync(join(refresh.at, 'public/data/avatars'), { recursive: true });
+  for (const f of CACHED) refresh.write(f, 'new');
+  refresh.write(EVENTS, 'new');
   refresh.run('push', 'refresh');
   assert.equal(published(EVENTS), 'new');
-  assert.throws(() => sh(remote, 'git', 'cat-file', '-e', `data:${CACHE}`));
+  for (const f of CACHED) assert.throws(() => sh(remote, 'git', 'cat-file', '-e', `data:${f}`), f);
 });
 
-test('every workflow that crawls loads the page cache from the Actions cache first and saves it after, whatever happened', () => {
-  const dir = new URL('../.github/workflows/', import.meta.url);
-  const CRAWLS = /node scripts\/(scrape|events|geocode-events)\.mjs|npm run scrape\b/g;
-  let seen = 0;
-  for (const f of readdirSync(dir).filter((n) => /\.ya?ml$/.test(n))) {
-    const y = readFileSync(new URL(f, dir), 'utf8');
-    const runs = [...y.matchAll(CRAWLS)].map((m) => m.index);
-    if (!runs.length) continue;
-    seen++;
-    const restore = y.indexOf('uses: actions/cache/restore@'), save = y.indexOf('uses: actions/cache/save@');
-    assert.ok(restore > 0 && restore < Math.min(...runs), `${f}: restore public/data/page-cache.json (actions/cache/restore) before it crawls`);
-    assert.ok(restore > y.indexOf('data-branch.sh pull'), `${f}: after the data branch's pull, or the branch's old copy would replace the cache's`);
-    assert.ok(save > Math.max(...runs), `${f}: save public/data/page-cache.json (actions/cache/save) after its last crawl`);
-    const saveStep = y.slice(y.lastIndexOf('- name:', save), save);
-    assert.match(saveStep, /if: always\(\)/, `${f}: save the page cache even when a crawl failed`);
-    for (const at of [restore, save]) assert.match(y.slice(at, at + 300), /path: public\/data\/page-cache\.json/, f);
+const WORKFLOWS = new URL('../.github/workflows/', import.meta.url);
+/** Each workflow's text, comments out, by file name. */
+const workflows = () => readdirSync(WORKFLOWS).filter((n) => /\.ya?ml$/.test(n))
+  .map((f) => [f, readFileSync(new URL(f, WORKFLOWS), 'utf8').replace(/^\s*#.*$/gm, '')]);
+/** Where the step using actions/cache/<how> for `path` is in a workflow, and its text; null without one. */
+function cacheStep(y, how, path) {
+  let from = 0;
+  for (const text of y.split(/^(?= {6}- )/m)) {
+    if (text.includes(`uses: actions/cache/${how}@`) && text.includes(`path: ${path}\n`)) return { at: from, text };
+    from += text.length;
   }
-  assert.ok(seen > 0, 'no workflow crawls: the pattern above is out of date');
+  return null;
+}
+
+for (const [what, path, needs] of [
+  ['the page cache', 'public/data/page-cache.json', /node scripts\/(scrape|events|geocode-events)\.mjs|npm run scrape\b/g],
+  ['the organizers\' pictures', 'public/data/avatars', /node scripts\/events\.mjs/g],
+]) {
+  test(`every workflow that crawls loads ${what} from the Actions cache first and saves it after, whatever happened`, () => {
+    let seen = 0;
+    for (const [f, y] of workflows()) {
+      const runs = [...y.matchAll(needs)].map((m) => m.index);
+      if (!runs.length) continue;
+      seen++;
+      const restore = cacheStep(y, 'restore', path), save = cacheStep(y, 'save', path);
+      assert.ok(restore && restore.at < Math.min(...runs), `${f}: restore ${path} (actions/cache/restore) before it crawls`);
+      assert.ok(restore.at > y.indexOf('data-branch.sh pull'), `${f}: after the data branch's pull, or the branch's old copy would replace the cache's`);
+      assert.ok(save && save.at > Math.max(...runs), `${f}: save ${path} (actions/cache/save) after its last crawl`);
+      assert.match(save.text, /if: always\(\)/, `${f}: save ${path} even when a crawl failed`);
+    }
+    assert.ok(seen > 0, 'no workflow crawls: the pattern above is out of date');
+  });
+}
+
+// The events point at pictures only the Actions cache has: a deploy that built from the data branch alone
+// would show broken ones, and one started before the save would miss the newest.
+test('a site built from the published data gets the organizers\' pictures from the Actions cache', () => {
+  let seen = 0;
+  for (const [f, y] of workflows()) {
+    const start = y.indexOf('gh workflow run pages.yml'), save = cacheStep(y, 'save', 'public/data/avatars');
+    if (start >= 0 && save) assert.ok(save.at < start, `${f}: starts the deploy before the pictures are saved`);
+    const pull = y.search(/data-branch\.sh pull|git archive origin\/data/), build = y.search(/npm run build\b|npx vite build/);
+    if (pull < 0 || build < 0) continue;
+    seen++;
+    const restore = cacheStep(y, 'restore', 'public/data/avatars');
+    assert.ok(restore && restore.at < build, `${f}: restore public/data/avatars (actions/cache/restore) before the build`);
+    // Laid over the branch's old copy, never under it.
+    if (y.includes('data-branch.sh pull')) assert.ok(restore.at > pull, `${f}: restore the pictures after the pull`);
+    else assert.ok(y.lastIndexOf('cp -r public/data/avatars dist/data/') > pull, `${f}: put the cache's pictures over the branch's`);
+  }
+  assert.ok(seen >= 2, 'the deploy and the UI screenshots both build with the published data');
+});
+
+test('the data size check leaves out what the data branch only holds an old copy of', () => {
+  const sh = readFileSync(new URL('../scripts/data-branch.sh', import.meta.url), 'utf8'), notPushed = new RegExp(/^NOT_PUSHED='(.+)'$/m.exec(sh)[1]);
+  for (const p of ['public/data/page-cache.json', 'public/data/avatars/index.json', 'public/data/events.json', 'public/data/regions/austin/schedule.json']) {
+    assert.equal(isCompared(p), !notPushed.test(p), p);
+  }
 });

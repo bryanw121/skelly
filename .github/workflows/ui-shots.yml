@@ -28,11 +28,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      # The organizers' pictures (scrape.yml saves them, #330); without them the branch's last copy shows.
+      - uses: actions/cache/restore@v4
+        with:
+          path: public/data/avatars
+          key: avatars-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: avatars-
       - name: Build with the published data
         run: |
           npx vite build
           git fetch -q origin data
           mkdir -p dist/data && git archive origin/data public/data | tar -x -C /tmp && cp -r /tmp/public/data/. dist/data/
+          if [ -d public/data/avatars ]; then cp -r public/data/avatars dist/data/; fi
           # The map tiles are built only for the published site (pages.yml); the Map tab and its pins show without them.
           mkdir -p dist/maps && node -e "const fs=require('fs');const maps=fs.readdirSync('config/regions').map((id)=>{const r=JSON.parse(fs.readFileSync('config/regions/'+id+'/region.json'));const [la,ln]=r.center;return {region:id,bbox:[ln-0.6,la-0.5,ln+0.6,la+0.5],maxzoom:14};});fs.writeFileSync('dist/maps/maps.json',JSON.stringify({maps}))"
       - name: Screenshots
