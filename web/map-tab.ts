@@ -12,7 +12,7 @@ import { eventVisualHtml } from './components/EventCard';
 import type { SkellyEvent } from './types';
 import type { createMap, MapContext, MapPlace } from './map/view';
 import { createMapPanels, type MapPanelsCtx, type PinnedPlace } from './map-panels.ts';
-import { createRetry } from './retry.ts';
+import { createImport, createRetry } from './retry.ts';
 import { PROGRAM_VIEWS, type Link, type ViewState } from './view-state.ts';
 
 export type MapTabCtx = Omit<MapPanelsCtx, 'st' | 'pick' | 'plays' | 'region' | 'here'> & Pick<MapContext, 'maps' | 'regions' | 'locate' | 'save' | 'syncUrl' | 'chooseRegion'> & {
@@ -53,8 +53,9 @@ export function createMapTab(ctx: MapTabCtx, pagesBase: string) {
   };
   /** The map's code didn't download: tried again by itself while the map is on screen (until Dec 21 2026 the note stayed until something else drew the map). */
   const again = createRetry(() => { if (!$('mapCard').hidden) void render(); });
+  const viewCode = createImport(() => import('./map/view'));
   /** The map, once its code is here; null when that didn't download (`again`, or the next draw, tries again). */
-  const load = () => (map ? Promise.resolve(map) : (coming ??= import('./map/view').then((m) => (map = m.createMap(parts, pagesBase)), () => null).finally(() => { coming = null; })));
+  const load = () => (map ? Promise.resolve(map) : (coming ??= viewCode().then((m) => (map = m.createMap(parts, pagesBase)), () => null).finally(() => { coming = null; })));
   /** Open a place's day, or close it. */
   function pickPlace(id: string, o?: { fromList: boolean }) {
     if (map) { map.pickPlace(id, o); return; }

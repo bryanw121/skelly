@@ -1011,7 +1011,7 @@ test('site: the map comes back by itself after one of its downloads failed: its 
   const index = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }] };
   const sched = structuredClone(SCHEDULE); sched.region = { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' };
   const mapFile = (r) => r.fulfill({ status: 206, contentType: 'application/octet-stream', body: tinyMapFile() });
-  for (const [what, address] of [['code', /\/assets\/view-[\w-]+\.js$/], ['library', '**/vendor/map/maplibre-gl.js'], ['map file', null]]) {
+  for (const [what, address] of [['code', /\/assets\/view-[\w-]+\.js/], ['library', '**/vendor/map/maplibre-gl.js'], ['map file', null]]) {
     let failing = true, refused = 0;
     const flaky = (then) => (r) => { if (!failing) return then(r); refused++; return r.abort(); };
     await open({ index, regions: { austin: sched }, maps: { maps: [{ region: 'austin', bbox: [-98.05, 30.1, -97.47, 30.78] }] }, url: '/?layout=map',

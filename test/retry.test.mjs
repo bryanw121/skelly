@@ -2,7 +2,7 @@
 import { test, beforeEach, afterEach, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createRetry } from '../web/retry.ts';
+import { createImport, createRetry } from '../web/retry.ts';
 
 let online;
 beforeEach(() => { mock.timers.enable({ apis: ['setTimeout'] }); online = []; globalThis.addEventListener = (n, f) => { if (n === 'online') online.push(f); }; });
@@ -50,9 +50,27 @@ test('retry: the connection coming back tries at once, only when something is do
   assert.equal(x.runs, 3);
 });
 
+test('a part of the site that failed to download is asked for at a new address, since some browsers refuse the old one for good', async () => {
+  const asked = [], refuse = (a) => { asked.push(a); return Promise.reject(new TypeError(`Failed to fetch dynamically imported module: https://x.test/assets/view-Ab_1.js${a.startsWith('?') ? a : ''}`)); };
+  let up = false;
+  const get = createImport(() => refuse('first'), (a) => (up ? (asked.push(a), Promise.resolve('here')) : refuse(a)));
+  await assert.rejects(get()); await assert.rejects(get());
+  up = true;
+  assert.equal(await get(), 'here');
+  assert.deepEqual(asked, ['first', 'https://x.test/assets/view-Ab_1.js?again=1', 'https://x.test/assets/view-Ab_1.js?again=2']);
+});
+
+test('a browser that doesn\'t name the address is asked the plain way again', async () => {
+  let n = 0;
+  const get = createImport(() => (n++ ? Promise.resolve('here') : Promise.reject(new TypeError('Importing a module script failed.'))), () => assert.fail('no address'));
+  await assert.rejects(get());
+  assert.equal(await get(), 'here');
+});
+
 test('every way a map download fails leads to another try', () => {
   const read = (f) => readFileSync(new URL(`../web/${f}`, import.meta.url), 'utf8');
   assert.match(read('map-tab.ts'), /if \(ok\) again\.worked\(\); else again\.failed\(\);/, 'its code');
+  assert.match(read('map-tab.ts'), /createImport\(\(\) => import\('\.\/map\/view'\)\)/, 'at a new address');
   assert.match(read('map/view.ts'), /view\.on\('error', .*fileFailed\(e\?\.sourceId\)/, 'its files');
   assert.match(read('components/MapPanel.tsx'), /could not load\. Trying again…/, 'and the note says so');
 });
