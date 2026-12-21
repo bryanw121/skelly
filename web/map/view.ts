@@ -10,6 +10,7 @@ import { frameAround, inBox, nearestTown, townGroups } from '../../lib/near.js';
 import { glyphUrls } from './glyphs';
 import { drawMapNear, drawMapLocate } from '../components/MapNear';
 import { track } from '../usage.js';
+import type { createRetry, Retry } from '../retry';
 
 type Box = [number, number, number, number]; // west, south, east, north
 export type Town = { name: string; center: [number, number] };
@@ -49,6 +50,8 @@ export type MapContext = {
   redraw: () => void;
   /** These pins can be seen: an event's name is asked for then, not before (#330). */
   inSight: (ps: MapPlace[]) => void;
+  /** Trying a failed download again (retry.ts), passed in so the first load stays one file. */
+  retry: typeof createRetry;
   /** 📍 on the map with location off: turn it on (the browser asks the first time). */
   locate: () => void;
 };
@@ -73,6 +76,19 @@ export function createMap(ctx: MapContext, pagesBase: string) {
   let cityMarkers: any[] = [], places: MapPlace[] = [];
   let busyTimer: ReturnType<typeof setTimeout> | null = null;
   let big = ctx.big();
+  let proto: any = null;
+  const again: Record<string, Retry> = {};
+  /** The address of a map file: a city's, or the overview's. */
+  const mapFile = (file: string) => `${new URL(MAPS(pagesBase), location.href).href}${file}`;
+  /** Read a map file (again): the reader keeps a failed first read for good, so it starts afresh. */
+  function readFile(source: string) {
+    const file = source === 'overview' ? ctx.maps()?.overview?.file : `${onRegion}.pmtiles`;
+    if (!file) return;
+    proto.tiles.delete(mapFile(file));
+    view.getSource(source)?.setUrl(`pmtiles://${mapFile(file)}`);
+  }
+  /** A map file (or a piece of it) didn't download: a few more tries, or the ground under the pins stays blank until the page is reloaded. */
+  const fileFailed = (source?: string) => { if (source) (again[source] ??= ctx.retry(() => readFile(source), { tries: 6 })).failed(); };
   const boxOf = (id: string) => ctx.maps()?.maps.find((m) => m.region === id)?.bbox ?? null;
 
   /**
@@ -305,7 +321,7 @@ export function createMap(ctx: MapContext, pagesBase: string) {
     const gl = (window as any).maplibregl, region = ctx.region(), maps = ctx.maps();
     if (!region || !maps) return true;
     if (!view) {
-      const proto = new (window as any).pmtiles.Protocol();
+      proto = new (window as any).pmtiles.Protocol();
       gl.addProtocol('pmtiles', proto.tile);
       const theme = document.documentElement.dataset.theme;
       const dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -336,7 +352,7 @@ export function createMap(ctx: MapContext, pagesBase: string) {
       view.addControl(new gl.NavigationControl({ showCompass: false }), 'top-right');
       view.on('zoomend', declutter); view.on('moveend', settle);
       // New tiles after a zoom or a pan: say so while they download ('idle' = everything asked for is drawn).
-      view.on('dataloading', () => busy(true)); view.on('idle', () => busy(false)); view.on('error', (e: any) => { busy(false); report('error', String(e?.error?.message ?? e?.error ?? '').slice(0, 60)); });
+      view.on('dataloading', () => busy(true)); view.on('idle', () => busy(false)); view.on('error', (e: any) => { busy(false); fileFailed(e?.sourceId); report('error', String(e?.error?.message ?? e?.error ?? '').slice(0, 60)); });
       // How the map's first draw went (usage, no names): ok with its time, or slow past 12 s.
       const t0 = performance.now();
       const slow = setTimeout(() => report('slow'), 12_000);
@@ -358,7 +374,8 @@ export function createMap(ctx: MapContext, pagesBase: string) {
       // Another city: its detailed file, and (without the overview) its own bounds.
       onRegion = region.id;
       const box = boxOf(region.id) as Box;
-      view.getSource('osm')?.setUrl(`pmtiles://${new URL(MAPS(pagesBase), location.href).href}${region.id}.pmtiles`);
+      again.osm?.worked(); // the last city's file no longer matters
+      readFile('osm');
       if (!maps.overview) view.setMaxBounds(regionBounds(box));
     }
     const pick = ctx.pick();

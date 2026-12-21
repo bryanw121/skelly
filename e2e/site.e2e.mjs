@@ -993,6 +993,44 @@ test('site: a map whose code failed to download tries again, and says how it wen
   assert.deepEqual(pageErrors, []);
 });
 
+/** A map file with a header and an empty tile index: enough for the map to open it. */
+function tinyMapFile() {
+  const root = Buffer.from([1, 5, 1, 1, 1]); // one entry, for a tile no view asks for
+  const h = Buffer.alloc(127);
+  h.write('PMTiles', 0, 'latin1'); h[7] = 3;
+  const u64 = [127, root.length, 127 + root.length, 0, 127 + root.length, 0, 127 + root.length, 1, 1, 1, 1];
+  u64.forEach((v, i) => h.writeBigUInt64LE(BigInt(v), 8 + i * 8));
+  h[96] = 1; h[97] = 1; h[98] = 1; h[99] = 1; h[100] = 0; h[101] = 0; // no compression, vector tiles, zoom 0
+  [-98.05, 30.1, -97.47, 30.78].forEach((v, i) => h.writeInt32LE(Math.round(v * 1e7), 102 + i * 4));
+  return Buffer.concat([h, root, Buffer.alloc(1)]);
+}
+
+test('site: the map comes back by itself after one of its downloads failed: its code, its library, the city\'s map file (Dec 21 2026)', async () => {
+  // Nothing is tapped after the failure: until Dec 21 the note stayed until something redrew the map,
+  // and a map file that failed once left blank ground under the pins until the page was reloaded.
+  const index = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }] };
+  const sched = structuredClone(SCHEDULE); sched.region = { id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago' };
+  const mapFile = (r) => r.fulfill({ status: 206, contentType: 'application/octet-stream', body: tinyMapFile() });
+  for (const [what, address] of [['code', /\/assets\/view-[\w-]+\.js/], ['library', '**/vendor/map/maplibre-gl.js'], ['map file', null]]) {
+    let failing = true, refused = 0;
+    const flaky = (then) => (r) => { if (!failing) return then(r); refused++; return r.abort(); };
+    await open({ index, regions: { austin: sched }, maps: { maps: [{ region: 'austin', bbox: [-98.05, 30.1, -97.47, 30.78] }] }, url: '/?layout=map',
+      setup: async (p) => {
+        await p.route('**/maps/austin.pmtiles', address ? mapFile : flaky(mapFile));
+        if (address) await p.route(address, flaky((r) => r.fallback()));
+      } });
+    const note = page.locator('#mapPanel .note', { hasText: 'could not load. Trying again' });
+    if (address) await note.waitFor();
+    else while (!refused) await page.waitForTimeout(50);
+    failing = false;
+    await page.waitForFunction(() => window.__schelaggMap?.getSource?.('osm')?.tiles?.length, null, { timeout: 15000 }).catch(() => assert.fail(`${what}: the map did not come back by itself`));
+    if (address) await note.waitFor({ state: 'detached' });
+    assert.ok(refused > 0, `${what}: a download was refused`);
+    assert.deepEqual(pageErrors, [], what);
+    await context.close(); context = null;
+  }
+});
+
 test('site: no Map button without a map for the region', async () => {
   await open({ index: { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }] }, regions: { austin: SCHEDULE }, url: '/?layout=map' });
   assert.equal(await page.locator('[data-tab-go="map"]').count(), 0);

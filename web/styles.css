@@ -69,8 +69,6 @@ h2{font:700 22px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03e
 .venue{font-size:13px;color:var(--muted);overflow-wrap:break-word}
 .venue b{color:var(--ink);font-weight:500}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
-.chip{border:1px solid var(--line);border-radius:4px;padding:1px 6px;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.chip.surf{border-color:transparent;color:var(--panel);background:var(--c)}
 .pill{white-space:nowrap;font:600 11px var(--mono);padding:2px 7px;border-radius:999px;border:1px solid currentColor}
 .fresh{color:var(--ok)}.maybe{color:var(--warn)}.aging{color:var(--warn)}.stale{color:var(--bad)}.changed{color:var(--changed)}.recheck{color:var(--warn)}.unverified,.expired{color:var(--dim)}
 .pill.canceled{color:var(--bad);text-decoration:line-through}
@@ -399,14 +397,13 @@ header .wrap>*,.filters,.chips-row{min-width:0}.chips-row>.seg{max-width:100%}
 .ev-row .ev-go{justify-self:start;margin-top:4px;min-height:40px}
 .ev-row details.more .location{margin:6px 0 2px}
 .via{display:block;font:500 11.5px var(--mono);color:var(--muted);margin-top:6px}
-.chip.tag{border-style:dashed}
 .ev-away{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 18px;display:grid;gap:10px;justify-items:start}
 .ev-away h2{font-size:24px}
 .ev-away p{margin:0;color:var(--muted);font-size:14px;max-width:52ch}
 .ev-away .signup{border:0;cursor:pointer;min-height:44px}
 /* The chips, the count and the list read as one group above the list or the map. */
 .opts .opt-h{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
-#whenOpts .tab.opt[aria-pressed="true"] .lbl small,#eventsOpts .tab.opt[aria-pressed="true"] .lbl small,#eventsOpts .tab.opt[aria-pressed="true"] .n{color:inherit;opacity:.8}
+#whenOpts .tab.opt[aria-pressed="true"] .lbl small{color:inherit;opacity:.8}
 .go-btn{margin-top:6px;min-height:48px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:700 15px var(--body);cursor:pointer;touch-action:manipulation}
 
 /* The place sheet (renderPlaceSheet): what's on at the picked pin, over the map. A bottom
@@ -447,7 +444,6 @@ header .wrap>*,.filters,.chips-row{min-width:0}.chips-row>.seg{max-width:100%}
 .pop-w .ev-what{display:block;-webkit-line-clamp:2}
 .pop-w .ev-facts{display:flex;margin-top:3px}
 /* The filter pills stay on one line on phones and scroll sideways, so the map keeps its room. */
-@media (max-width:600px){#eventCats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#eventCats::-webkit-scrollbar{display:none}#eventCats > *{flex:none}}
 .pr-name small.pr-at{display:block;margin:2px 0 0}
 
 /* Organizer pictures (avatarImg): on an event card's by-line, a map row and a pin. */
@@ -489,7 +485,7 @@ img.av{flex:none;border-radius:50%;object-fit:cover;background:var(--line)}
 @media (pointer:coarse){.src,.sources-link{display:inline-block;padding:13px 0;margin:-13px 0}}
 /* The brand row (name, Events/Sports, 📍) stays on one line at every phone width: it used to wrap 📍
    onto its own row between 361 and 411px (most iPhones) and at 320px. */
-@media (max-width:411px){.brand{gap:6px}#topTabs .seg-btn{padding:0 8px;font-size:13px}}
+@media (max-width:411px){.brand{gap:6px}}
 @media (max-width:340px){.brand h1{font-size:18px}}
 /* Search: one box above the list or map; on Events its tags show under it while the box is open. */
 .search-wrap{display:grid;gap:8px;margin-bottom:12px}
@@ -575,9 +571,6 @@ mark{background:color-mix(in srgb,#f5c400 38%,transparent);color:inherit;border-
 .mk-go:hover{text-decoration:underline}
 @media (max-width:440px){.mk-row{grid-template-columns:auto 1fr}.mk-go{grid-column:2;min-height:32px}}
 /* Sort sheet: Advanced holds the topics For you leans on. */
-.like{font:600 13px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
-.like[aria-pressed="true"]{background:color-mix(in srgb,var(--c,var(--accent)) 18%,var(--panel));border-color:var(--c,var(--accent));box-shadow:inset 0 0 0 1px var(--c,var(--accent))}
-.like:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ev-row > img.av,.ev-row > .ev-ic{grid-column:1;grid-row:1;align-self:start}
 .ev-row > .body{grid-column:2;grid-row:1;min-width:0}
 .ev-row > .time{grid-column:3;grid-row:1;text-align:right;white-space:nowrap}
