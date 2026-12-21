@@ -24,8 +24,8 @@ const planet = `https://build.protomaps.com/${latest}`;
 
 const out = repoPath('public/maps');
 mkdirSync(out, { recursive: true });
-// The events feed (public/data/events.json, overlaid from the data branch by data-branch.sh pull
-// before this runs in the deploy) also pins places on the map, so its points widen each region's
+// The events feed (public/data/events.json, loaded by scripts/job-files.mjs before this runs in the
+// deploy) also pins places on the map, so its points widen each region's
 // box: Vista Brewing sits just south of Austin's venue-only box. Absent locally, no widening.
 const feedPath = repoPath('public/data/events.json');
 const feed = existsSync(feedPath) ? JSON.parse(readFileSync(feedPath, 'utf8')) : null;

@@ -1,5 +1,5 @@
 // Before a scrape publishes (scrape.yml), check the feeds it wrote can be read (lib/feed-check.js).
-// Prints the problems and exits 1, so the data branch keeps the last good copy; also writes
+// Prints the problems and exits 1, so the database keeps the last good copy; also writes
 // scrape-failures/feeds.md for the workflow's issue step (empty when the feeds are fine).
 //
 //   node scripts/check-feeds.mjs [data dir]     (default public/data)

@@ -34,7 +34,7 @@ publishes them as a JSON feed. This repo stores the feed and loads it into Neon.
 
 ## The feed
 
-`public/data/events.json`, on the `data` branch (like the schedules feed):
+`public/data/events.json`, kept in the database's `job_files` (like the schedules feed):
 
 ```json
 {
@@ -95,8 +95,8 @@ The cache is keyed by the normalized venue string (lowercase, collapsed whitespa
 - `matched` is the address the coordinates came from (the Census match, or the
   hand-placed note). `unresolved` means no address could be geocoded and no hand-placed
   entry exists yet; the event stays list-only until one is added.
-- The cache lives under `public/data/`, so `scripts/data-branch.sh` overlays it onto
-  the `data` branch with the feed, and the site reads the coordinates from the feed.
+- The cache lives under `public/data/`, so `scripts/job-files.mjs` keeps it in the
+  database with the feed, and the site reads the coordinates from the feed.
 
 ```sh
 node scripts/geocode-events.mjs          # fill in what's missing and write the files
@@ -105,7 +105,7 @@ node scripts/geocode-events.mjs --dry    # print what it would set, write nothin
 
 ## The site
 
-The site reads the same feed (`data/events.json`, overlaid from the `data` branch at
+The site reads the same feed (`data/events.json`, loaded from the database at
 deploy), fetched first and in parallel with everything else, since Events is the front page.
 A feed covers one region (`region` on the feed or an event; Austin when neither says), and a
 city without one says "Events are Austin-only for now" and links to its open play.
@@ -146,14 +146,14 @@ write (`writeEvents`, `persistEvents`) and the reader (`queryEvents`), mirroring
 
 ## The loader
 
-Every schedule refresh (`scrape.yml`) loads the events right after it pushes them, so `/v1` and
+Every schedule refresh (`scrape.yml`) loads the events right after it saves them, so `/v1` and
 the push alerts are as fresh as the site (#330). Both get their events from the same step as the
 deploy, `lib/event-publish.js`: hand-kept days and events added, each event in its city, each once.
 `.github/workflows/load-events.yml` does the same once a day as a backup, plus on demand
 (`workflow_dispatch`):
 
 1. `node scripts/job-files.mjs load load-events` — the latest feed, from the jobs' files in the database
-   (`lib/job-files.js`); `scripts/data-branch.sh pull` when that fails.
+   (`lib/job-files.js`).
 2. `node scripts/db-migrate.mjs` — apply pending migrations (no-op when up to date).
 3. `node scripts/load-events.mjs` — write the feed into Neon, unless it is older than the last one written.
 

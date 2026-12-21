@@ -1,4 +1,4 @@
-// The shapes of the data files the site reads (public/data, published from the data branch).
+// The shapes of the data files the site reads (public/data, published by the deploy).
 // Written from the feeds as they are; a field marked optional is missing from some rows.
 import type { Venue } from './booking.ts';
 import type { PublicCourt } from './sport-places.ts';

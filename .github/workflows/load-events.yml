@@ -2,8 +2,7 @@ name: Load events into the database
 
 # The backup: every refresh loads the events it publishes (scrape.yml, "Load the events into the
 # database"); this loads the newest copy the jobs kept once a day, in case a refresh couldn't,
-# and by hand. That copy is in the database (lib/job-files.js, #330), or on the data branch when it
-# can't be read there. One older than what the database already lists is left alone (lib/events.js).
+# and by hand. That copy is in the database (lib/job-files.js, #330). One older than what the database already lists is left alone (lib/events.js).
 
 on:
   schedule:
@@ -31,11 +30,7 @@ jobs:
       - name: Load the latest data
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: |
-          node scripts/job-files.mjs load load-events || {
-            echo "::warning::The jobs' files could not be read from the database; using the data branch."
-            scripts/data-branch.sh pull
-          }
+        run: node scripts/job-files.mjs load load-events
 
       # Schelagg's database (Neon). Without the DATABASE_URL secret this is a notice and
       # the load is skipped. A database problem never stops the feed: a failed migration

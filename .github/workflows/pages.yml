@@ -42,15 +42,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci # before the data: reading it from the database needs its driver
-      # What the last refresh left, from the database (#330). The data branch stands in if that fails.
+      # What the last refresh left, from the database (#330). If that fails the deploy stops, the site keeps
+      # what it shows, and the alert job below opens an issue.
       - name: Load the latest data
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: |
-          node scripts/job-files.mjs load pages || {
-            echo "::warning::The data could not be read from the database; this deploy uses the data branch's."
-            scripts/data-branch.sh pull
-          }
+        run: node scripts/job-files.mjs load pages
       # The organizers' pictures the events point at (scrape.yml saves them, #330).
       - name: Load the organizers' pictures
         id: avatars

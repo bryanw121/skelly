@@ -1,6 +1,6 @@
 // Runs on the home computer (.github/workflows/scrape-home.yml): scrape the sources marked
 // "runsAt": "home" with their real adapters and write data/offsite/<id>.json. The workflow
-// commits those files to the data branch; the main scrape reads them (lib/offsite.js).
+// saves those files in the database; the main scrape reads them (lib/offsite.js).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { loadEnv } from '../lib/paths.js';
