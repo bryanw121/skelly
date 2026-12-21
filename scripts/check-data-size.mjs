@@ -1,23 +1,27 @@
-// After a scrape writes public/data (scrape.yml), compare each JSON file with the published copy
-// on the data branch and report any that grew more than 25% (lib/data-size.js) to
-// scrape-failures/data-size.md, which the workflow turns into an issue. Never blocks publishing.
-//   node scripts/check-data-size.mjs
+// After a scrape writes public/data (scrape.yml), compare each JSON file with what the run started from
+// and report any that grew more than 25% (lib/data-size.js) to scrape-failures/data-size.md, which the
+// workflow turns into an issue. Never blocks publishing.
+//   node scripts/check-data-size.mjs --start   right after the data is loaded: remember the sizes
+//   node scripts/check-data-size.mjs           after the scrape: compare with them
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { repoPath } from '../lib/paths.js';
-import { grown, grownReport, isCompared } from '../lib/data-size.js';
+import { dataSizes, grown, grownReport } from '../lib/data-size.js';
 
-const root = repoPath('.');
-const files = (dir) => readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? files(p) : n.endsWith('.json') ? [p] : []; });
-const after = new Map(), before = new Map();
-for (const p of files(repoPath('public/data'))) {
-  const rel = relative(root, p);
-  if (!isCompared(rel)) continue;
-  after.set(rel, statSync(p).size);
-  try { before.set(rel, Number(execFileSync('git', ['cat-file', '-s', `origin/data:${rel}`], { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim())); } catch { /* new file */ }
+const root = repoPath('');
+// Beside the job files' own note of what they loaded (scripts/job-files.mjs), out of the way of any commit.
+const startFile = join(resolve(root, execFileSync('git', ['rev-parse', '--git-dir'], { cwd: root, encoding: 'utf8' }).trim()), 'skelly-start-sizes.json');
+const now = dataSizes(root);
+if (process.argv.includes('--start')) {
+  writeFileSync(startFile, JSON.stringify(Object.fromEntries(now)));
+  console.log(`Noted the sizes of ${now.size} data files.`);
+} else if (!existsSync(startFile)) {
+  // No report either: an empty one would close an open issue nobody checked.
+  console.log("::warning::The data sizes weren't noted when this run started (check-data-size.mjs --start), so they weren't compared.");
+} else {
+  const rows = grown(new Map(Object.entries(JSON.parse(readFileSync(startFile, 'utf8')))), now);
+  mkdirSync(repoPath('scrape-failures'), { recursive: true });
+  writeFileSync(repoPath('scrape-failures/data-size.md'), grownReport(rows));
+  console.log(rows.length ? grownReport(rows) : `Data sizes OK (${now.size} files).`);
 }
-const rows = grown(before, after);
-mkdirSync(repoPath('scrape-failures'), { recursive: true });
-writeFileSync(repoPath('scrape-failures/data-size.md'), grownReport(rows));
-console.log(rows.length ? grownReport(rows) : `Data sizes OK (${after.size} files).`);

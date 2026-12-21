@@ -56,7 +56,8 @@ jobs:
       # The last run's data (keep-last-good, change detection, and when each source last ran)
       # is on the data branch. Tests run on pushes (test.yml), not on every refresh.
       # moved-before.json: the schedule before this scrape, so a source that answers but reads nothing
-      # still has its last good sessions to compare with (lib/moved.js suspects).
+      # still has its last good sessions to compare with (lib/moved.js suspects). With health-before.json it is
+      # also what the auto-fix job checks a fix against. The sizes are for "Check the data sizes" below.
       # Its own files come from the database (lib/job-files.js, #330), after a pull of the data branch: the
       # home runner's results are committed there, and it holds the stand-ins for the two caches below. Where the two differ
       # the branch's copy stays (the database is never newer while both are kept) and the log warns.
@@ -69,6 +70,8 @@ jobs:
             echo "::warning::The jobs' files could not be read from the database; this run uses the data branch's (pulled above: data-branch.sh pull)."
           }
           cp public/data/schedule.json moved-before.json 2>/dev/null || true
+          cp data/health.json health-before.json 2>/dev/null || true
+          node scripts/check-data-size.mjs --start || true
       # Other sites' pages, kept between runs so a page is asked "has it changed?" and read only when due
       # (lib/revisit.js). 9 MB gzipped: too much for the database or the branch every run, and losing it
       # only means pages are read again, so it lives in GitHub's Actions cache (#330), the newest entry
@@ -182,7 +185,7 @@ jobs:
       # as an issue (below), never blocking the publish.
       - name: Check the data sizes
         continue-on-error: true
-        run: git fetch -q origin data || true; node scripts/check-data-size.mjs
+        run: node scripts/check-data-size.mjs
       # Hand-reviewed sources publish nothing after their review date (the city pickleball schedule
       # went quiet on Nov 30, 2026): an issue 10 days ahead, kept open until reviewedThrough moves.
       - name: Check the source review dates
@@ -330,6 +333,21 @@ jobs:
             scrape-changes.md
             scrape-changes.json
           retention-days: 7
+      # What the auto-fix job needs of the data (#330): the schedule and health this run started from (the
+      # baseline a fix is checked against) and what it left. In the Actions cache, not the artifact: anyone
+      # signed in to GitHub can download a public repository's artifacts.
+      - name: Hand the data to the auto-fix job
+        if: steps.changes.outputs.fixable == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            moved-before.json
+            health-before.json
+            data/health.json
+            data/watch.json
+            public/data/schedule.json
+          key: autofix-data-${{ github.run_id }}-${{ github.run_attempt }}
 
   # A source whose schedule moved (lib/moved.js found it, lib/moved-act.js acts on it). One new
   # address that reads the same sessions: a branch with the config change and a fresh recording of
@@ -470,10 +488,19 @@ jobs:
           cache: npm
       - if: steps.token.outputs.present == 'true'
         run: npm ci && npx playwright install --with-deps chromium
-      # The data the scrape job just committed (and its history, for the verification baseline).
-      - name: Load the latest data
+      # What the refresh left, so Claude can see what the site shows now.
+      - name: Load the refresh's data
         if: steps.token.outputs.present == 'true'
-        run: git fetch -q --depth=50 origin data && scripts/data-branch.sh pull
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            moved-before.json
+            health-before.json
+            data/health.json
+            data/watch.json
+            public/data/schedule.json
+          key: autofix-data-${{ github.run_id }}-
+          restore-keys: autofix-data-${{ github.run_id }}-
       - uses: actions/download-artifact@v4
         if: steps.token.outputs.present == 'true'
         with:
@@ -504,6 +531,23 @@ jobs:
           If the log shows an authentication error, the CLAUDE_CODE_OAUTH_TOKEN secret has probably expired (it lasts a year). Run \`claude setup-token\` and update the secret in Settings → Secrets and variables → Actions."
           [ -n "$issue" ] && gh issue comment "$issue" --body "$msg"
           exit 1
+      # Again, over anything Claude wrote there: a fix is checked against the refresh's own files. Without
+      # them there is no baseline, and the fix waits as a pull request.
+      - name: Drop the baseline Claude could have edited
+        if: steps.claude.outcome == 'success'
+        run: rm -f moved-before.json health-before.json
+      - name: Load the refresh's data again
+        if: steps.claude.outcome == 'success'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            moved-before.json
+            health-before.json
+            data/health.json
+            data/watch.json
+            public/data/schedule.json
+          key: autofix-data-${{ github.run_id }}-
+          restore-keys: autofix-data-${{ github.run_id }}-
       - name: Merge the fix if every gate passes, otherwise open a pull request
         if: steps.claude.outcome == 'success'
         env:
