@@ -5,8 +5,9 @@ import type { Market, SkellyEvent } from './types';
 import { drawEventsHome, drawMapWhen, ROWS_SHOWN, type HomeProps } from './components/EventsHome';
 import type { EventSheetProps } from './components/EventSheet';
 // The event sheet (and the Instagram post in it, #300) loads with its first open, not with the page.
-const sheetMod = () => import('./components/EventSheet');
-const drawEventSheet = (el: HTMLElement, p: EventSheetProps | null) => sheetMod().then((m) => m.drawEventSheet(el, p));
+const sheetCode = createImport(() => import('./components/EventSheet'));
+/** False when its code didn't download: the next tap asks again. */
+const drawEventSheet = (el: HTMLElement, p: EventSheetProps | null) => sheetCode().then((m) => { m.drawEventSheet(el, p); return true; }, () => false);
 import { drawFiltersSheet } from './components/FiltersSheet';
 import { drawSaved, type SavedItem } from './components/Saved';
 import { ICON } from './components/Icons';
@@ -18,6 +19,8 @@ import { eventKind, avatarPath, isOnDay, lastDay, checkedOn } from './events-ui.
 import { milesBetween } from '../lib/near.js';
 import type { Search } from './events-part';
 import { track } from './usage.js';
+import { createImport } from './retry.ts';
+import { openDayPicker } from './day-picker.ts';
 import { windowLabel } from './when.js';
 
 type Ev = SkellyEvent & { avatar?: string };
@@ -178,8 +181,8 @@ export function createHome(ctx: HomeCtx) {
     track('detail', { tab: 'events', kind: 'event', source: ev.source?.slice(0, 40), region: ctx.usageRegion() });
     const d = $('eventSheet') as HTMLDialogElement & { returnTo?: Element | null };
     d.returnTo = from;
-    void drawSheet().then(() => {
-      if (openId !== id) return; // closed or another opened meanwhile
+    void drawSheet().then((drawn) => {
+      if (!drawn || openId !== id) return; // its code didn't download; or closed or another opened meanwhile
       d.classList.toggle('docked', wide());
       if (!d.open) { if (wide()) d.show(); else d.showModal(); }
       (d.querySelector('.es-x') as HTMLElement | null)?.focus({ preventScroll: true });
@@ -202,12 +205,12 @@ export function createHome(ctx: HomeCtx) {
   function pickDay(opener: HTMLElement) {
     const list = narrowed(), today = ctx.today();
     const last = list.reduce((m, e) => { const d = lastDay(e); return d > m ? d : m; }, today);
-    void import('./components/DayPicker').then(({ openDayPicker }) => openDayPicker({
+    openDayPicker({
       today, on: when(), last: last < addDays(today, 120) ? last : addDays(today, 120),
       has: (iso) => list.some((e) => isOnDay(e, iso)),
       count: (w) => countFor(list, { when: normalWhen(w, today), today, nowMin: ctx.nowMin(), milesOf }), noun: ['event', 'events'],
       pick: setWhen,
-    }, opener));
+    }, opener);
   }
 
   // ---------- Filters ----------

@@ -4,8 +4,10 @@
 // greyed out. No quick picks (Bryan, Dec 6 2026): the list opens on today and the chip's ✕ goes back.
 import { useState } from 'preact/hooks';
 import { mount } from './mount';
-import './DayPicker.css';
+import css from './DayPicker.css?inline'; // in the code, not a second download: a stylesheet that failed once isn't asked for again
 import { monthGrid, monthOf, addMonths, pickedRange, tapDay } from '../day-grid.js';
+
+document.head.append(Object.assign(document.createElement('style'), { textContent: css }));
 
 export type DayPickerProps = {
   today: string;

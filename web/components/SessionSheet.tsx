@@ -5,6 +5,7 @@
 import { mount } from './mount';
 import { Highlight } from './EventCard';
 import { Icon, ICON } from './Icons';
+import { createImport } from '../retry.ts';
 import type { SessionView } from './SessionsList';
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -46,13 +47,16 @@ export function SessionTile({ x, sport, day }: { x: SessionView; sport: string; 
   );
 }
 
+const sheetCode = createImport(() => import('./SessionSheetView'));
+/** The sheet's content; false when its code didn't download: the next tap asks again. */
+const draw = (x: SessionView, sport: string, day: string) => sheetCode().then(({ Sheet }) => { mount(<Sheet x={x} sport={sport} day={day} />, $('sessionSheetIn')); return true; }, () => false);
+
 let shown: { key: string; sport: string; day: string } | null = null;
 
 /** Open a session's sheet (from a row or a tile). */
 export async function openSession(x: SessionView, sport: string, day: string, opener?: Element | null) {
   shown = { key: x.key, sport, day };
-  const { Sheet } = await import('./SessionSheetView');
-  mount(<Sheet x={x} sport={sport} day={day} />, $('sessionSheetIn'));
+  if (!(await draw(x, sport, day))) return;
   const d = $('sessionSheet') as HTMLDialogElement & { returnTo?: Element | null };
   d.returnTo = opener ?? document.activeElement;
   d.classList.toggle('docked', wide());
@@ -66,8 +70,7 @@ export async function refreshSession(all: SessionView[]) {
   if (!shown || !d?.open) return;
   const at = shown, x = all.find((y) => y.key === at.key);
   if (!x) return;
-  const { Sheet } = await import('./SessionSheetView');
-  mount(<Sheet x={x} sport={at.sport} day={at.day} />, $('sessionSheetIn'));
+  await draw(x, at.sport, at.day);
 }
 
 if (typeof document !== 'undefined') {

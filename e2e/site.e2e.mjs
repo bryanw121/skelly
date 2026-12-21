@@ -1031,6 +1031,49 @@ test('site: the map comes back by itself after one of its downloads failed: its 
   }
 });
 
+/** Fails the downloads of `address` until told otherwise: `x.failing = false`. */
+const flakyPart = (address) => {
+  const x = { failing: true, refused: 0 };
+  x.setup = (p) => p.route(address, (r) => { if (!x.failing) return r.fallback(); x.refused++; return r.abort(); });
+  return x;
+};
+
+test('site: Sports gets its lists by itself after their code failed to download (Dec 21 2026)', async () => {
+  // Until then the failed download was kept: no schedule, courts or leagues until the page was reloaded.
+  const part = flakyPart(/\/assets\/city-lists-[\w-]+\.js/);
+  await open({ setup: part.setup, waitFor: '#list .error' });
+  part.failing = false; // nothing is tapped
+  await page.locator('#list .sx-row:visible').first().waitFor({ timeout: 15000 });
+  assert.ok((await titles()).includes('Sunday Sand Social'));
+  assert.ok(part.refused > 0);
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: a sheet whose code failed to download opens on the next tap (Dec 21 2026)', async () => {
+  const taps = [
+    ['session', /\/assets\/SessionSheetView-[\w-]+\.js/, '/?view=openplay', '#list .sx-row .hm-open:visible', '#sessionSheet[open] .es-x'],
+    ['day picker', /\/assets\/DayPicker-[\w-]+\.js/, '/?view=openplay', '#spWhen [data-daypick]', '#dayPickSheet[open] .dp-grid'],
+    ['event', /\/assets\/EventSheet-[\w-]+\.js/, '/?view=events', '#events .hm-row .hm-open:visible', '#eventSheet[open] .es-x'],
+    ['add a source', /\/assets\/add-source-form-[\w-]+\.js/, '/?view=openplay', '#addSourceBtn', 'dialog[open] form'],
+  ];
+  for (const [what, address, url, button, opened] of taps) {
+    const part = flakyPart(address);
+    await open({ setup: part.setup, url, events: EVENTS, ...(what === 'event' ? { waitFor: EV_WAIT } : {}) });
+    const failed = page.waitForEvent('requestfailed', (r) => address.test(r.url()));
+    await page.locator(button).first().click();
+    await failed;
+    await page.waitForTimeout(200);
+    assert.equal(await page.locator('dialog[open]').count(), 0, `${what}: nothing half open`);
+    part.failing = false;
+    await page.locator(button).first().click();
+    await page.locator(opened).first().waitFor({ timeout: 5000 }).catch(() => assert.fail(`${what}: did not open on the next tap`));
+    if (what === 'day picker') assert.equal(await page.locator('.dp-grid').evaluate((e) => getComputedStyle(e).display), 'grid', 'with its styles');
+    assert.ok(part.refused > 0, what);
+    assert.deepEqual(pageErrors, [], what);
+    await context.close(); context = null;
+  }
+});
+
 test('site: no Map button without a map for the region', async () => {
   await open({ index: { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball'] }] }, regions: { austin: SCHEDULE }, url: '/?layout=map' });
   assert.equal(await page.locator('[data-tab-go="map"]').count(), 0);

@@ -32,6 +32,7 @@ import { createSearch } from './search-box.ts';
 import { closeSheets, initSheets, openSheet } from './sheets.ts';
 import { createShell } from './shell.ts';
 import { sportDays } from './sport-days.js';
+import { createImport } from './retry.ts';
 import { createSportsChart } from './sports-chart.ts';
 import { createSportsData, getJson } from './sports-data.ts';
 import { createSportsMeta } from './sports-meta.ts';
@@ -52,8 +53,9 @@ const PAGES = await pagesBase(); // '' next to the page, or the GitHub Pages add
 const DATA = `${dataBase(PAGES)}data/`;
 const kept = (() => { try { return localStorage; } catch { return null; } })(); // null: storage off
 const data = createSportsData({ base: DATA, maps: `${PAGES}maps/`, getJson, v1: siteV1, store: kept });
+const countsCode = createImport(() => import('./city-counts.ts'));
 const eventsData = createEventsData({ base: DATA, getJson, loaded: () => { if (state.section === 'events') render(); },
-  cityCounts: async (today) => { const { loadCityCounts } = await import('./city-counts.ts'); return loadCityCounts({ v1: siteV1(), file: () => getJson(`${DATA}events-summary.json`), today }); },
+  cityCounts: async (today) => { const { loadCityCounts } = await countsCode(); return loadCityCounts({ v1: siteV1(), file: () => getJson(`${DATA}events-summary.json`), today }); },
   v1: siteV1, store: kept,
   query: () => (state.evTopic ? '' : state.evQ.trim()) });
 const clock = createCityClock();
