@@ -29,6 +29,8 @@ export type ViewState = {
 };
 /** What a link opens once its data is here. */
 export type Link = { region: string | null; day: string | null; place: string | null; event: string | null };
+/** What brought this visit here: a bare address, a shared link, that link's page reloaded, or a page Skelly wrote the address of (a reload, the app resumed). */
+export type OpenedBy = 'bare' | 'link' | 'link-again' | 'own';
 /** What the address also depends on. */
 export type AddressCtx = {
   week: string[]; // today first
@@ -149,14 +151,17 @@ export function addressOf(st: ViewState, href: string, ctx: AddressCtx, linkPlac
   return u.href;
 }
 
-export type ViewStateEnv = { search: string; storage: () => Pick<Storage, 'getItem' | 'setItem'>; week: string[] };
-export function createViewState({ search, storage, week }: ViewStateEnv) {
+export type ViewStateEnv = { search: string; storage: () => Pick<Storage, 'getItem' | 'setItem'>; week: string[]; /** history.state: syncUrl's mark, there after a reload and not on a fresh link. */ entry?: unknown };
+export function createViewState({ search, storage, week, entry }: ViewStateEnv) {
   const state = fresh();
   remember(state, storage);
   const kept = keptFilters(state); // a link's filters show for this visit only (web/link-filters.js)
   const link = readLink(state, search, week);
+  const mark = (entry as { city?: string } | null | undefined)?.city;
+  const openedBy: OpenedBy = !link.region ? 'bare' : mark === 'own' ? 'own' : mark === 'link' ? 'link-again' : 'link';
+  const kind = openedBy === 'bare' || openedBy === 'own' ? 'own' : 'link';
   return {
-    state, link,
+    state, link, openedBy,
     win: () => windowOf(state),
     query: () => queryOf(state),
     /** Keep the choices for the next visit on this device. */
@@ -167,7 +172,7 @@ export function createViewState({ search, storage, week }: ViewStateEnv) {
     /** Keep the address on what is shown, so it can be shared and reloaded. */
     syncUrl(ctx: AddressCtx) {
       const href = addressOf(state, location.href, ctx, link.place);
-      if (href !== location.href) history.replaceState(null, '', href);
+      if (href !== location.href || history.state?.city !== kind) history.replaceState({ city: kind }, '', href);
     },
   };
 }

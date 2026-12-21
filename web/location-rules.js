@@ -28,9 +28,27 @@ export function cityAfterFix({ regions, current, lastNearest, at, first }) {
 }
 
 /**
+ * How a visit starts choosing its city (Dec 21 2026, Bryan: he changed cities and Skelly still showed
+ * the old one). `phoneCity` is the city the phone was in when Skelly last looked, kept between visits:
+ * - a bare open shows the phone's city;
+ * - a city picked by hand, a reload or a resumed app keeps its city until the phone is in another
+ *   city than last time. Picks made before Skelly kept the phone's city (`oldPick`) had nothing to
+ *   compare with and stuck for good: those, and an own address without one, start over once;
+ * - a shared link's city stays for that visit; only where the phone is gets noted.
+ */
+export function startFrom({ openedBy, picked, oldPick, phoneCity }) {
+  if (openedBy === 'link') return { first: false, lastNearest: null };
+  const known = phoneCity ?? null;
+  if (openedBy === 'link-again' || (picked && !oldPick)) return { first: false, lastNearest: known };
+  if (picked || openedBy === 'own') return { first: known == null, lastNearest: known };
+  return { first: true, lastNearest: known };
+}
+
+/**
  * What to do about the phone's location when Skelly opens (Bryan, Dec 5 2026: "check location on
  * load to load the relevant games"; web/location-on-open.ts applies it):
- * - 'stay': a shared link's city or one picked by hand is the viewer's choice.
+ * - 'stay': a shared link's city is the viewer's choice; so is one picked by hand, unless location is
+ *   already allowed (then it's followed, and the pick holds until the phone changes cities: startFrom).
  * - 'follow': location is already allowed: turn "Use my location" on (no prompt), which opens the
  *   nearest city and keeps distances true.
  * - 'ask': the first open on this device: turn it on, which shows the browser's prompt once.
@@ -39,7 +57,7 @@ export function cityAfterFix({ regions, current, lastNearest, at, first }) {
  * Automated browsers keep the old first-visit behaviour (their tests set the city) unless they opt in.
  */
 export function locateOnOpen({ linked, pickedByHand, turnedOff, askedBefore, permission, automated }) {
-  if (linked || pickedByHand) return 'stay';
+  if (linked || (pickedByHand && permission !== 'granted')) return 'stay';
   if (automated || turnedOff) return permission === 'granted' ? 'nearest' : 'network';
   if (permission === 'granted') return 'follow';
   if (permission !== 'denied' && !askedBefore) return 'ask';

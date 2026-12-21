@@ -63,7 +63,7 @@ const { tz, today, week } = clock;
 watchClock(clock.live, () => { clock.set(); render(); }); // lists drop what has ended as time passes (web/clock.ts)
 const at = (iso: string) => clockTime(iso, tz()), ago = (iso: string) => agoText(iso, tz());
 
-const view = createViewState({ search: location.search, storage: () => localStorage, week: week() }), { state, link, save } = view;
+const view = createViewState({ search: location.search, storage: () => localStorage, week: week(), entry: history.state }), { state, link, save } = view;
 const syncUrl = () => view.syncUrl({ week: week(), today: today(), oneCity: data.regions().length <= 1, here: !!here, openEvent: home?.openId() ?? null, mapMayOpen: mapTab.ready() || !data.maps?.maps.length }); // none: maps.json not in yet, or it failed; keep a link's map (Dec 7)
 /** A choice that moves the map's places: forget the one picked, keep the choice, draw. */
 const changed = () => { state.place = null; save(); render(); };
@@ -108,7 +108,7 @@ const meta = createSportsMeta({ st: state, data, booking, tz, programs: programL
 let home: Home | null = null; // the Events tab, its sheets and Saved (web/events-tab.tsx)
 const usage = createUsageView({ st: state, open: () => data.region, ready: () => !!data.index, today });
 const shell = createShell({ st: state, region: () => data.region, regions: data.regions, here: () => here, saved: () => home?.savedCount() ?? 0, mapReady: () => mapTab.ready(),
-  pick: (id) => { pickedCity = true; notePickedByHand(true); openCity(id); }, changed });
+  pick: (id) => { pickedCity = true; notePickedByHand(true); loc.picked(); openCity(id); }, changed });
 const search = createSearch({ st: state, hasSchedule: () => !!data.schedule, sportLabel: () => SPORTS[state.sport].label, region: usage.region, changed: () => { state.place = null; render(); }, looking: () => state.section === 'events' && !!eventsData.search()?.looking, toEvents: () => shell.go('events') });
 const dayLabel = (i: number) => `${DAYS[dowOf(week()[i])]} ${+week()[i].slice(8)}`;
 const headFold = createHeadFold({ st: state, programView: () => !!PROGRAM_VIEWS[state.view], resizeMap: () => mapTab.resize(), win: () => (state.win ? windowLabel(state.win) : ''),
@@ -129,7 +129,7 @@ const render = createPage({
   saved: () => home?.renderSaved(), footer: (text) => drawFooter($('footer'), text), note: usage.note,
 });
 const openCity = createOpenCity({ st: state, data, clock, loadEvents: eventsData.load, save, render });
-const loc = createLocation({ regions: data.regions, region: () => data.region, switchCity: (id) => openCity(id), changed: (h) => { here = h; const where = $('citySheet') as HTMLDialogElement; if (h && where.open) where.close(); render(); },
+const loc = createLocation({ regions: data.regions, openedBy: view.openedBy, region: () => data.region, switchCity: (id) => openCity(id), changed: (h) => { here = h; const where = $('citySheet') as HTMLDialogElement; if (h && where.open) where.close(); render(); },
   busy: (on) => { document.body.classList.toggle('locating', on); for (const b of [$('nearest'), $('placeBtn')]) if (on) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); } });
 
 // ---------- the controls in index.html ----------
@@ -160,7 +160,7 @@ if (state.region) void eventsData.load(state.region);
 const knewRegion = !!state.region; // a saved or linked city
 await data.loadIndex(state.region, render);
 openCity(state.region, { day: link.day });
-void import('./location-on-open.ts').then((m) => m.locateOnOpenNow({ regions: data.regions, region: () => data.region, choose: (id) => openCity(id), pickedNow: () => pickedCity, linked: !!link.region, knewRegion, loc })).catch(() => {});
+void import('./location-on-open.ts').then((m) => m.locateOnOpenNow({ regions: data.regions, region: () => data.region, choose: (id) => openCity(id), pickedNow: () => pickedCity, linked: view.openedBy === 'link', knewRegion, loc })).catch(() => {});
 setInterval(() => { if (state.section === 'sports') meta.render(); }, 60_000); // keep "x min ago" current while the page stays open (the events line is an absolute date)
 // Warm the map's libraries once the page is idle, so the first tap on Map doesn't wait for them.
 if (mapTab.ready() && state.layout !== 'map') (window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500)))(() => mapTab.preload());
