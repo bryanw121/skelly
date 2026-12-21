@@ -58,7 +58,7 @@ jobs:
       # moved-before.json: the schedule before this scrape, so a source that answers but reads nothing
       # still has its last good sessions to compare with (lib/moved.js suspects).
       # Its own files come from the database (lib/job-files.js, #330), after a pull of the data branch: the
-      # home runner's results, the page cache and the pictures have no other home yet. Where the two differ
+      # home runner's results are committed there, and it holds the stand-ins for the two caches below. Where the two differ
       # the branch's copy stays (the database is never newer while both are kept) and the log warns.
       - name: Load the latest data
         env:
@@ -79,6 +79,15 @@ jobs:
           path: public/data/page-cache.json
           key: page-cache-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: page-cache-
+      # The organizers' pictures (lib/avatars.js, 32 MB), kept the same way: the newest entry, over the
+      # branch's last copy, which stands in on a miss (a picture is then read again when its turn comes).
+      - name: Load the organizers' pictures
+        id: avatars
+        uses: actions/cache/restore@v4
+        with:
+          path: public/data/avatars
+          key: avatars-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: avatars-
       # Which sources are due (each has a cadence in its region's sources.json), and whether any
       # of them needs Chromium, so a tick of API-only sources skips the browser install.
       - name: Plan this run
@@ -139,6 +148,15 @@ jobs:
         with:
           path: public/data/page-cache.json
           key: page-cache-${{ github.run_id }}-${{ github.run_attempt }}
+      # Named by what is in them, so a run that saved no new picture stores nothing. Before the deploy is
+      # started below: pages.yml publishes the pictures from here.
+      - name: Save the organizers' pictures
+        if: always() && hashFiles('public/data/avatars/**') != '' && steps.avatars.outputs.cache-matched-key != format('avatars-{0}', hashFiles('public/data/avatars/**'))
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: public/data/avatars
+          key: avatars-${{ hashFiles('public/data/avatars/**') }}
       # The step may fail without stopping the refresh, so nobody saw that it was ended before it
       # saved anything (five runs on Dec 19 2026, all green): an issue now, closed when it finishes.
       - name: Say when the events didn't finish

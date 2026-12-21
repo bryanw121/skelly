@@ -39,6 +39,14 @@ jobs:
           ref: main
       - name: Load the latest data
         run: scripts/data-branch.sh pull
+      # The organizers' pictures the events point at (scrape.yml saves them, #330), over the branch's
+      # last copy, which stands in on a miss.
+      - name: Load the organizers' pictures
+        uses: actions/cache/restore@v4
+        with:
+          path: public/data/avatars
+          key: avatars-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: avatars-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
