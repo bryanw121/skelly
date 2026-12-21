@@ -27,14 +27,14 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 |---|---|---|---|---|---|
 | Champion Forest Baptist Church - Champions Campus | Houston | volleyball | 3 | houston-reclub | yes |
 | Collins Park | Houston | volleyball | 3 | houston-reclub | yes |
+| Houston Stars | Houston | volleyball | 3 | houston-reclub | yes |
+| Katy Sports Complex | Houston | volleyball | 3 | houston-reclub | yes |
 | 1808 Woodcreek Bend Ln | Houston | volleyball | 2 | houston-reclub | yes |
-| Houston Stars | Houston | volleyball | 2 | houston-reclub | yes |
+| Absolute Volleyball Academy and Absolute Beach | Houston | volleyball | 2 | houston-reclub | yes |
 | Katy Sports Center | Houston | volleyball | 2 | houston-reclub | yes |
-| Katy Sports Complex | Houston | volleyball | 2 | houston-reclub | yes |
 | T4 Court Rentals | Houston | volleyball | 2 | houston-reclub | yes |
 | Tellepsen Family Downtown YMCA | Houston | volleyball | 2 | houston-reclub | yes |
 | UHD Wellness and Success Center | Houston | volleyball | 2 | houston-reclub | yes |
-| Absolute Volleyball Academy and Absolute Beach | Houston | volleyball | 1 | houston-reclub | yes |
 | Skyline Volleyball Academy | Houston | volleyball | 1 | houston-reclub | yes |
 | The Zone | Houston | volleyball | 1 | houston-reclub | yes |
 | Third Coast Volleyball Club | Houston | volleyball | 1 | houston-reclub | yes |

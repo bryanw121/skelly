@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T02:19:57.252Z",
+  "generatedAt": "2026-12-21T02:55:37.559Z",
   "sources": [
     {
       "id": "austin-club-openplay",
@@ -12,8 +12,8 @@
       "kind": "OpenPlay club directory",
       "site": "https://openplaymap.com/open-play/austin",
       "ok": true,
-      "checkedAt": "2026-12-21T02:14:51.399Z",
-      "count": 263
+      "checkedAt": "2026-12-21T02:50:22.453Z",
+      "count": 261
     },
     {
       "id": "austin-picklehaus",
@@ -25,7 +25,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/austinpicklehaus",
       "ok": true,
-      "checkedAt": "2026-12-21T02:14:51.399Z",
+      "checkedAt": "2026-12-21T02:50:22.453Z",
       "count": 107
     },
     {
@@ -38,7 +38,7 @@
       "kind": "OpenCourt booking calendar",
       "site": "https://app.getopencourt.com/club/holy-pickle",
       "ok": true,
-      "checkedAt": "2026-12-21T02:14:51.399Z",
+      "checkedAt": "2026-12-21T02:50:22.453Z",
       "count": 0
     },
     {
@@ -51,7 +51,7 @@
       "kind": "Venue's schedule page",
       "site": "https://app.arketa.co/iframe/volleyworld/schedule",
       "ok": true,
-      "checkedAt": "2026-12-21T02:14:51.399Z",
+      "checkedAt": "2026-12-21T02:50:22.453Z",
       "count": 17
     },
     {
@@ -104,7 +104,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-21T01:42:04.992Z",
+      "checkedAt": "2026-12-21T02:50:22.454Z",
       "count": 8
     },
     {
@@ -174,7 +174,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://apps.daysmartrecreation.com/dash/x/chaparralice/calendar?location=1&start={date}&end={date}&event_type={eventType}",
       "ok": true,
-      "checkedAt": "2026-12-21T02:14:51.400Z",
+      "checkedAt": "2026-12-21T02:50:22.454Z",
       "count": 37
     },
     {
@@ -187,7 +187,7 @@
       "kind": "Rink schedule (DaySmart)",
       "site": "https://iceandfield.com/public-skating/",
       "ok": true,
-      "checkedAt": "2026-12-21T02:14:51.401Z",
+      "checkedAt": "2026-12-21T02:50:22.820Z",
       "count": 31
     },
     {
@@ -227,7 +227,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-21T01:42:08.857Z",
+      "checkedAt": "2026-12-21T02:50:24.324Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -387,8 +387,8 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-21T01:42:09.167Z",
-      "count": 26
+      "checkedAt": "2026-12-21T02:50:26.074Z",
+      "count": 29
     },
     {
       "id": "houston-city-active",
@@ -423,7 +423,7 @@
         }
       ],
       "ok": true,
-      "checkedAt": "2026-12-21T01:42:14.719Z",
+      "checkedAt": "2026-12-21T02:50:31.942Z",
       "count": 0,
       "warnings": [
         "No upcoming Reclub meets on any club page"
@@ -431,64 +431,6 @@
     }
   ],
   "sessions": [
-    {
-      "id": "openplay-eastside-paddle-club-01a29565-cd8d-7668-97e4-03ac8e0e265c",
-      "date": "2026-12-20",
-      "start": "18:00",
-      "end": "20:00",
-      "sport": "pickleball",
-      "title": "Level 2 Session (Intermediate Open Play)",
-      "venue": "Eastside Paddle Club",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "Intermediate",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 20, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://espc.podplay.app/community/events/01a29565-cd8d-7668-97e4-03ac8e0e265c",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-20",
-      "venueId": "austin-eastside-paddle",
-      "lat": 30.26137,
-      "lng": -97.69818,
-      "status": "scheduled"
-    },
-    {
-      "id": "openplay-eastside-paddle-club-01a2642b-1e67-700c-ab1f-a214c96360be",
-      "date": "2026-12-20",
-      "start": "18:00",
-      "end": "20:00",
-      "sport": "pickleball",
-      "title": "Level 1 Session (Beginner Open Play)",
-      "venue": "Eastside Paddle Club",
-      "city": "Austin",
-      "surface": "unspecified",
-      "type": "Open play",
-      "level": "Beginner",
-      "price": "$18 / person (listed)",
-      "scheduleBasis": "directory_listing",
-      "note": "Listed by OpenPlay, an independent directory, updated Dec 20, 6:00 PM Austin time. Confirm time, skill requirements, final price and availability with the venue. Membership discounts may apply.",
-      "source": "https://openplaymap.com/open-play/austin",
-      "signup": {
-        "url": "https://espc.podplay.app/community/events/01a2642b-1e67-700c-ab1f-a214c96360be",
-        "label": "Book with venue"
-      },
-      "sourceId": "austin-club-openplay",
-      "region": "austin",
-      "timezone": "America/Chicago",
-      "verifiedAt": "2026-12-20",
-      "venueId": "austin-eastside-paddle",
-      "lat": 30.26137,
-      "lng": -97.69818,
-      "status": "scheduled"
-    },
     {
       "id": "openplay-austin-pickle-ranch-01a17528-e855-7bbd-9e00-6be3a5b8c76d",
       "date": "2026-12-20",
@@ -15108,6 +15050,35 @@
       "status": "scheduled"
     },
     {
+      "id": "reclub-P9WP7I",
+      "date": "2026-12-21",
+      "start": "20:30",
+      "end": "24:00",
+      "title": "30PM (prepay to play)",
+      "venue": "Houston Stars",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Houston Stars (Adults), every Monday.",
+      "capacity": 20,
+      "signup": {
+        "url": "https://reclub.co/m/P9WP7I",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/P9WP7I",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-20",
+      "venueId": "src-houston-stars",
+      "lat": 29.836397,
+      "lng": -95.49456,
+      "status": "scheduled"
+    },
+    {
       "id": "reclub-BWIBIW",
       "date": "2026-12-20",
       "start": "20:00",
@@ -15221,6 +15192,35 @@
       "venueId": "src-tellepsen-family-downtown-ymca",
       "lat": 29.7521,
       "lng": -95.3703,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-GOTIA6",
+      "date": "2026-12-26",
+      "start": "20:00",
+      "end": "23:00",
+      "title": "AVA Open Gym - 8 courts",
+      "venue": "Absolute Volleyball Academy and Absolute Beach",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Houston Vball, every Saturday.",
+      "capacity": 145,
+      "signup": {
+        "url": "https://reclub.co/m/GOTIA6",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/GOTIA6",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-20",
+      "venueId": "src-absolute-volleyball-academy-and-absolute-beach",
+      "lat": 29.536505,
+      "lng": -95.1123,
       "status": "scheduled"
     },
     {
@@ -15677,6 +15677,35 @@
         "label": "Sign up on Reclub"
       },
       "source": "https://reclub.co/m/IKTRH6",
+      "sourceId": "houston-reclub",
+      "sport": "volleyball",
+      "region": "houston",
+      "timezone": "America/Chicago",
+      "verifiedAt": "2026-12-20",
+      "venueId": "src-katy-sports-complex",
+      "lat": 29.802666,
+      "lng": -95.762695,
+      "status": "scheduled"
+    },
+    {
+      "id": "reclub-PFEA6Z",
+      "date": "2026-12-27",
+      "start": "19:00",
+      "end": "21:30",
+      "title": "✨KATY STARS OPEN GYM✨",
+      "venue": "Katy Sports Complex",
+      "city": "Houston",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "price": "$10",
+      "note": "Hosted by Katy Stars, every Sunday.",
+      "capacity": 18,
+      "signup": {
+        "url": "https://reclub.co/m/PFEA6Z",
+        "label": "Sign up on Reclub"
+      },
+      "source": "https://reclub.co/m/PFEA6Z",
       "sourceId": "houston-reclub",
       "sport": "volleyball",
       "region": "houston",
@@ -18233,6 +18262,15 @@
       "region": "seattle"
     },
     {
+      "id": "src-houston-stars",
+      "name": "Houston Stars",
+      "city": "Houston",
+      "address": "6942 Cotton Drive, Houston, Tx",
+      "lat": 29.836397,
+      "lng": -95.49456,
+      "region": "houston"
+    },
+    {
       "id": "src-absolute-volleyball-academy-and-absolute-beach",
       "name": "Absolute Volleyball Academy and Absolute Beach",
       "city": "Houston",
@@ -18302,15 +18340,6 @@
       "address": "6727 Cypresswood Drive, Spring, TX",
       "lat": 30.011,
       "lng": -95.5077,
-      "region": "houston"
-    },
-    {
-      "id": "src-houston-stars",
-      "name": "Houston Stars",
-      "city": "Houston",
-      "address": "6942 Cotton Drive, Houston, Tx",
-      "lat": 29.836397,
-      "lng": -95.49456,
       "region": "houston"
     },
     {
