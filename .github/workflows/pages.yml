@@ -101,6 +101,17 @@ jobs:
       # The crawler's kept copies of listing pages (#231) and what it learned of robots.txt aren't the site's to serve.
       - name: Leave the crawler's working files out of the site
         run: rm -f dist/data/page-cache.json dist/data/robots-delays.json
+      # What this deploy publishes, for the screenshots of UI pull requests (ui-shots.yml, #330): they run a
+      # pull request's code, so they get no DATABASE_URL. The pictures have a cache entry of their own.
+      - name: Copy the published data for the screenshots
+        run: |
+          rm -rf site-data && cp -r dist/data site-data
+          rm -rf site-data/avatars
+      - name: Keep the copy
+        uses: actions/cache/save@v4
+        with:
+          path: site-data
+          key: site-data-${{ github.run_id }}-${{ github.run_attempt }}
       # The iOS app's over-the-air update (web/live-update.js): its web files for this commit, zipped,
       # with update.json, at skellyevents.com/app/. Only the latest is published.
       - name: App update

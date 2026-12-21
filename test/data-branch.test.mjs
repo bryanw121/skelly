@@ -163,7 +163,7 @@ test('a site built from the published data gets the organizers\' pictures from t
   for (const [f, y] of workflows()) {
     const start = y.indexOf('gh workflow run pages.yml'), save = cacheStep(y, 'save', 'public/data/avatars');
     if (start >= 0 && save) assert.ok(save.at < start, `${f}: starts the deploy before the pictures are saved`);
-    const pull = y.search(/data-branch\.sh pull|git archive origin\/data/), build = y.search(/npm run build\b|npx vite build/);
+    const pull = y.search(/data-branch\.sh pull|path: site-data\n/), build = y.search(/npm run build\b|npx vite build/);
     if (pull < 0 || build < 0) continue;
     seen++;
     const restore = cacheStep(y, 'restore', 'public/data/avatars');
@@ -178,9 +178,29 @@ test('a site built from the published data gets the organizers\' pictures from t
     }
     // Laid over the branch's old copy, never under it.
     if (y.includes('data-branch.sh pull')) assert.ok(restore.at > pull, `${f}: restore the pictures after the pull`);
-    else assert.ok(y.lastIndexOf('cp -r public/data/avatars dist/data/') > pull, `${f}: put the cache's pictures over the branch's`);
   }
   assert.ok(seen >= 2, 'the deploy and the UI screenshots both build with the published data');
+});
+
+// The screenshots run a pull request's code, so they never get the database's address: each deploy leaves them
+// a copy of what it published. A path or a key that differs would quietly leave them with main's old samples.
+test('the UI screenshots use the data the last deploy published', () => {
+  const y = Object.fromEntries(workflows()), pages = y['pages.yml'], shots = y['ui-shots.yml'];
+  const save = cacheStep(pages, 'save', 'site-data'), restore = cacheStep(shots, 'restore', 'site-data');
+  assert.ok(save && restore, 'saved by the deploy, restored by the screenshots');
+  const prefix = /restore-keys: (\S+)\n/.exec(restore.text)[1];
+  assert.ok(/key: (.+)\n/.exec(save.text)[1].startsWith(prefix), 'the screenshots ask for what the deploy saves');
+  const copy = pages.indexOf('cp -r dist/data site-data');
+  assert.ok(copy > pages.indexOf('rm -f dist/data/page-cache.json') && copy > pages.indexOf('npm run build'), 'only what is published');
+  assert.ok(pages.indexOf('rm -rf site-data/avatars') > copy && save.at > copy, 'without the pictures (32 MB, an entry of their own)');
+  assert.ok(shots.indexOf('cp -r site-data/. dist/data/') > shots.indexOf('npx vite build'), 'over the build, which brings the samples');
+  assert.match(shots, /if: always\(\) && steps\.data\.outputs\.cache-matched-key == ''/, 'says so when it had none');
+});
+
+test('no workflow that runs on pull requests gets the database\'s address', () => {
+  for (const [f, y] of workflows()) {
+    if (/^ {2}pull_request(_target)?:/m.test(y)) assert.doesNotMatch(y, /secrets\.DATABASE_URL/, f);
+  }
 });
 
 test('the data size check leaves out what the data branch only holds an old copy of', () => {
@@ -194,7 +214,7 @@ test('the data size check leaves out what the data branch only holds an old copy
 // day the branch goes, or go on quietly with the seed copy. Take a file off this list when it stops reading it.
 test('nothing new reads the data branch', () => {
   const READERS = {
-    '.github/workflows/': ['crawl-report.yml', 'load-events.yml', 'markets-osm.yml', 'pages.yml', 'scrape.yml', 'ui-shots.yml'],
+    '.github/workflows/': ['crawl-report.yml', 'load-events.yml', 'markets-osm.yml', 'pages.yml', 'scrape.yml'],
     'scripts/': ['data-branch.sh'],
     'lib/': ['job-files.js'],
     '.github/': [],

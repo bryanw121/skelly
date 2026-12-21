@@ -175,6 +175,8 @@ The computer needs to be awake: set it not to sleep while plugged in.
   own cron drops many runs). It restarts itself every ~5.5 hours; a cron every 3 hours restarts it if the chain breaks.
 - **Deploy site** (`.github/workflows/pages.yml`): after each schedule refresh and on every push to main. Fetches court
   calendars, then publishes `public/` to GitHub Pages. Vercel is not involved (the data branch has deployments off).
+  Each deploy keeps a copy of the data it publishes in GitHub's Actions cache (`site-data-*`), which the screenshots of
+  UI pull requests are taken with (`ui-shots.yml`; those run a pull request's code, so they never get the database's address).
 - **Refresh schedules** (`.github/workflows/scrape.yml`): started by the scrape clock (its own hourly cron is only a
   backup). Plans which sources are due, installs Chromium only if one of them needs it, migrates
   the database (skipped without the `DATABASE_URL` secret), scrapes, writes the run to the database, and commits
