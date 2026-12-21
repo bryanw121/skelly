@@ -33,12 +33,16 @@ if (inApp()) {
   if (beacon) navigator.sendBeacon = (url, data) => beacon(remoteUrl(url) ?? url, data);
 }
 
+// Where the phone is, from the app itself (web/app-location.ts), before main.ts looks for it.
+import { useAppLocation } from './app-location.ts';
+if (inApp()) useAppLocation();
+
 // Coming back shows what was open (web/resume-view.js): a restart while away (an update switching
 // bundles, iOS dropping the web view) put the app back on its front page. Before main.ts reads the address.
 import { resumeSearch, saveView } from './resume-view.js';
 if (inApp()) {
   const back = resumeSearch(location, localStorage);
-  if (back) history.replaceState(history.state, '', `${location.pathname}${back}${location.hash}`);
+  if (back) history.replaceState({ city: 'own' }, '', `${location.pathname}${back}${location.hash}`);
   const keep = () => saveView(location, localStorage);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keep(); });
   addEventListener('pagehide', keep);

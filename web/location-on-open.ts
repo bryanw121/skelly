@@ -1,10 +1,10 @@
 // Where the phone is, checked when Skelly opens (Dec 5 2026, Bryan: "check location on load to load
 // the relevant games"; moved out of web/app.js, #191; loaded after the first screen, #258). The rules are pure in location-rules.js
 // (locateOnOpen, test/location.test.mjs); this applies them once per visit:
-// a shared link's city or one picked by hand stays; otherwise "Use my location" turns itself on
+// a shared link's city stays, and one picked by hand until the phone is in another city; otherwise "Use my location" turns itself on
 // (the first open on a device shows the browser's prompt once; later opens only when it's already
 // allowed), and the network's guess (api/where.js: approximate, only a city id) covers the rest.
-import { locateOnOpen, nearestRegion } from './location-rules.js';
+import { locateOnOpen } from './location-rules.js';
 import { pickedByHand, turnedOffByHand } from './location';
 
 type RegionLike = { id: string; center?: [number, number] };
@@ -18,7 +18,7 @@ export type OnOpenCtx = {
   linked: boolean;
   /** A city was saved from an earlier visit (the network is only asked without one). */
   knewRegion: boolean;
-  loc: { startOnOpen: () => void; on: () => boolean };
+  loc: { startOnOpen: () => void; look: () => void; on: () => boolean };
 };
 const ASKED_KEY = 'skelly.locationAsked';
 const get = (k: string) => { try { return localStorage.getItem(k) === '1'; } catch { return false; } };
@@ -45,11 +45,7 @@ export async function locateOnOpenNow(ctx: OnOpenCtx): Promise<string> {
     set(ASKED_KEY, true);
     if (!ctx.knewRegion) void whereAmI(); // while the prompt is up; a fix replaces it
     ctx.loc.startOnOpen();
-  } else if (step === 'nearest' && geo) {
-    geo.getCurrentPosition((pos) => {
-      const best = nearestRegion(ctx.regions(), { lat: pos.coords.latitude, lng: pos.coords.longitude });
-      if (best && best.id !== ctx.region()?.id && !ctx.pickedNow()) ctx.choose(best.id);
-    }, () => {}, { maximumAge: 3600e3, timeout: 10e3 });
-  } else if (step === 'network' && !ctx.knewRegion) void whereAmI();
+  } else if (step === 'nearest') ctx.loc.look();
+  else if (step === 'network' && !ctx.knewRegion) void whereAmI();
   return step;
 }

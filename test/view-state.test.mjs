@@ -90,9 +90,17 @@ test('the address leaves out what does not apply: one city, no location, no map,
 
 test('syncUrl writes only a changed address', (t) => {
   const wrote = [];
-  globalThis.location = { href: SITE }; globalThis.history = { replaceState: (a, b, href) => { wrote.push(href); globalThis.location.href = href; } };
+  globalThis.location = { href: SITE }; globalThis.history = { replaceState: (st, b, href) => { wrote.push(href); globalThis.history.state = st; globalThis.location.href = href; } };
   t.after(() => { delete globalThis.location; delete globalThis.history; });
   const v = open();
   v.syncUrl(CTX); v.syncUrl(CTX);
   assert.deepEqual(wrote, [`${SITE}?view=events`]);
+});
+
+test('openedBy: a fresh link, that page reloaded, Skelly\'s own address and a bare one are told apart (Dec 21 2026)', () => {
+  const by = (search, entry) => createViewState({ search, entry, week: WEEK, storage: () => ({ getItem: () => null, setItem() {} }) }).openedBy;
+  assert.equal(by('', null), 'bare');
+  assert.equal(by('?region=austin', null), 'link');
+  assert.equal(by('?region=austin', { city: 'link' }), 'link-again');
+  assert.equal(by('?region=austin', { city: 'own' }), 'own');
 });

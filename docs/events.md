@@ -247,4 +247,6 @@ Loading is always shown with the same spinner: beside "Loading…" in a list, in
 
 ## Which city a visitor sees
 
-A link or a saved choice wins. Otherwise a first visit opens on the nearest covered city: from the browser location if the visitor already shares it with the site (never prompted), else from `GET /api/where`, which answers only a region id worked out from the approximate location Vercel attaches to the request (nothing stored; within about 100 miles of a region, else the default, Austin). The city picker always changes it.
+Skelly looks at where the phone is each time it is opened, reloaded or brought back to the front (when location is allowed), and shows the new city once the phone is in another one than last time, also over a city picked by hand (`startFrom`, `web/location-rules.js`). Until then a picked city stays, and a shared link opens its own. In the iPhone app the app itself answers for the location (`web/app-location.ts`): the web view forgets its permission on every start.
+
+Without the phone's location, a link or a saved choice wins. Otherwise a first visit opens on the nearest covered city: from the browser location if the visitor already shares it with the site (never prompted), else from `GET /api/where`, which answers only a region id worked out from the approximate location Vercel attaches to the request (nothing stored; within about 100 miles of a region, else the default, Austin). The city picker always changes it.

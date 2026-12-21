@@ -2,7 +2,7 @@
 // "Using your location" went on saying where you'd been).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cityAfterFix, locateOnOpen, metersBetween, movedEnough, nearestRegion, MOVE_M } from '../web/location-rules.js';
+import { cityAfterFix, locateOnOpen, metersBetween, movedEnough, nearestRegion, startFrom, MOVE_M } from '../web/location-rules.js';
 
 const R = [{ id: 'austin', center: [30.2672, -97.7431] }, { id: 'dallas', center: [32.7767, -96.797] }, { id: 'houston', center: [29.7604, -95.3698] }];
 const DOMAIN = { lat: 30.4021, lng: -97.7253 }, DALLAS = { lat: 32.78, lng: -96.8 }, TEMPLE = { lat: 31.098, lng: -97.343 };
@@ -39,9 +39,28 @@ test('locateOnOpen: Skelly checks where the phone is when it opens (Dec 5 2026)'
   assert.equal(locateOnOpen({ ...base, permission: 'granted', askedBefore: true }), 'follow', 'allowed: follows the phone');
   assert.equal(locateOnOpen({ ...base, permission: 'denied' }), 'network');
   assert.equal(locateOnOpen({ ...base, linked: true, permission: 'granted' }), 'stay', "a shared link's city wins");
-  assert.equal(locateOnOpen({ ...base, pickedByHand: true, permission: 'granted' }), 'stay', 'a city picked by hand stays');
+  assert.equal(locateOnOpen({ ...base, pickedByHand: true, permission: 'granted' }), 'follow', 'a picked city holds until the phone changes cities (startFrom)');
+  assert.equal(locateOnOpen({ ...base, pickedByHand: true }), 'stay', 'and brings up no prompt');
   assert.equal(locateOnOpen({ ...base, turnedOff: true, permission: 'granted' }), 'nearest', '📍 turned off stays off');
   assert.equal(locateOnOpen({ ...base, turnedOff: true }), 'network', 'and never prompts');
   assert.equal(locateOnOpen({ ...base, automated: true }), 'network', 'test browsers keep the old first visit');
   assert.equal(locateOnOpen({ ...base, automated: true, permission: 'granted' }), 'nearest');
+});
+
+test('startFrom: every way into Skelly shows the new city once the phone has changed cities (Dec 21 2026)', () => {
+  const none = { openedBy: 'bare', picked: false, oldPick: false, phoneCity: null };
+  const opens = (o, current, at) => cityAfterFix({ regions: R, current, at, ...startFrom({ ...none, ...o }) }).switchTo;
+  for (const openedBy of ['bare', 'own', 'link-again']) for (const picked of [false, true]) {
+    assert.equal(opens({ openedBy, picked, phoneCity: 'austin' }, 'austin', DALLAS), 'dallas', `${openedBy}, picked ${picked}: Austin to Dallas`);
+  }
+  // The phone hasn't gone anywhere: a picked, resumed or linked city stays; a bare open is the phone's.
+  assert.equal(opens({ picked: true, phoneCity: 'austin' }, 'houston', DOMAIN), null);
+  assert.equal(opens({ openedBy: 'own', phoneCity: 'austin' }, 'houston', DOMAIN), null);
+  assert.equal(opens({ openedBy: 'link-again', phoneCity: 'austin' }, 'houston', DOMAIN), null);
+  assert.equal(opens({ phoneCity: 'austin' }, 'houston', DOMAIN), 'austin');
+  assert.equal(opens({ openedBy: 'link', phoneCity: 'austin' }, 'houston', DALLAS), null, 'a link that was just opened shows its city');
+  // Saved before the phone's city was kept: starts over once instead of sticking.
+  assert.equal(opens({ picked: true, oldPick: true }, 'austin', DALLAS), 'dallas');
+  assert.equal(opens({ openedBy: 'own' }, 'austin', DALLAS), 'dallas');
+  assert.equal(opens({ picked: true }, 'austin', DALLAS), null, 'a pick made without a known location stays');
 });

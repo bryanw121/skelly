@@ -2842,6 +2842,46 @@ test('site: opening Skelly checks where the phone is and shows that city (Dec 5 
   assert.deepEqual(pageErrors, []);
 });
 
+test('site: a new city shows when Skelly is opened, reloaded or brought back after the phone moved (Dec 21 2026)', async () => {
+  const two = { ...AUSTIN_ONLY, regions: [...AUSTIN_ONLY.regions, { ...AUSTIN_ONLY.regions[0], id: 'dallas', name: 'Dallas, TX', center: [32.78, -96.8] }] };
+  const regions = { austin: austinSched(), dallas: austinSched() };
+  const AUSTIN = { latitude: 30.27, longitude: -97.74 }, PLANO = { latitude: 33.02, longitude: -96.7 };
+  const shows = (id) => page.waitForFunction((c) => document.querySelector('#cityOpts [aria-pressed="true"]')?.dataset.city === c, id, { timeout: 8000 });
+  // The phone moves while Skelly is out of sight; then it is opened, reloaded or brought back.
+  const show = (v) => page.evaluate((to) => { Object.defineProperty(document, 'visibilityState', { configurable: true, value: to }); document.dispatchEvent(new Event('visibilitychange')); }, v);
+  const ways = {
+    open: () => page.goto(`${origin}/`),
+    reload: () => page.reload(),
+    'come back': () => show('visible'), // the page was alive all along
+  };
+  for (const [name, go] of Object.entries(ways)) for (const how of ['followed', 'picked', '📍 off']) {
+    await open({ index: two, regions, events: EVENTS, url: '/', waitFor: '#cityOpts [data-city="dallas"]', geolocation: how === 'picked' ? PLANO : AUSTIN, locateOnOpen: true });
+    await page.waitForFunction(() => document.querySelector('#nearest').getAttribute('aria-pressed') === 'true');
+    if (how === 'picked') { await shows('dallas'); await pickCity('austin'); await shows('austin'); await context.setGeolocation(AUSTIN); await page.goto(`${origin}/`); await shows('austin'); }
+    if (how === '📍 off') { await locate(); await page.reload(); await page.locator('#cityOpts [data-city="dallas"]').waitFor({ state: 'attached' }); await page.waitForTimeout(300); }
+    await shows('austin');
+    await show('hidden');
+    await context.setGeolocation(PLANO);
+    await go();
+    await shows('dallas').catch(() => assert.fail(`${name}, ${how}: still the old city`));
+    await context.close();
+  }
+  // A position that arrives before the list of cities still counts.
+  await open({ index: two, regions, events: EVENTS, url: '/', waitFor: '#cityOpts [data-city="dallas"]', geolocation: AUSTIN, locateOnOpen: true });
+  await shows('austin');
+  await page.waitForFunction(() => localStorage.getItem('skelly.locationOn') === '1');
+  await context.setGeolocation(PLANO);
+  await page.route('**/data/index.json', async (r) => { await new Promise((ok) => setTimeout(ok, 1200)); await r.fulfill({ contentType: 'application/json', body: JSON.stringify(two) }); });
+  await page.goto(`${origin}/`);
+  await shows('dallas');
+  // A shared link still opens its own city.
+  await page.goto(`${origin}/?region=austin`);
+  await page.locator('#cityOpts [data-city="dallas"]').waitFor({ state: 'attached' });
+  await page.waitForTimeout(800);
+  assert.equal(await cityOn(), 'austin');
+  assert.deepEqual(pageErrors, []);
+});
+
 test('site: usage page: locked until the owner key, then the totals; the Usage tab shows on that device only', async () => {
   await open({ url: '/', events: EVENTS, waitFor: EV_WAIT });
   assert.equal(await page.locator('#topNav .tb-usage').count(), 0, 'no Usage tab for visitors');

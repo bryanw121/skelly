@@ -1,6 +1,7 @@
 import SwiftUI
 import Capacitor
 import CoreLocation
+import WebKit
 import WidgetKit
 
 public struct CapacitorView: UIViewControllerRepresentable {
@@ -17,8 +18,13 @@ public final class SkellyBridgeViewController: CAPBridgeViewController {
     static let openPage = Notification.Name("SkellyOpenPage")
     /// A link that arrived before the web view was ready (the widget opened the app from cold).
     static var pending: String?
-    private let location = CLLocationManager()
+    private let location = PageLocation()
     private var loading: NSKeyValueObservation?
+
+    /// Before the first page loads: the page finds the app's location when it starts.
+    public override func capacitorDidLoad() {
+        webView?.configuration.userContentController.addScriptMessageHandler(location, contentWorld: .page, name: "skellyLocation")
+    }
 
     public override func viewDidLoad() {
         super.viewDidLoad()
@@ -48,7 +54,7 @@ public final class SkellyBridgeViewController: CAPBridgeViewController {
         loading = webView?.observe(\.isLoading, options: [.new]) { [weak self] web, _ in
             if !web.isLoading { DispatchQueue.main.async { self?.webView?.scrollView.refreshControl?.endRefreshing() } }
         }
-        if location.authorizationStatus == .notDetermined { location.requestWhenInUseAuthorization() }
+        location.askOnce()
         // Each time Skelly comes up, the widget looks again: where the phone is now, and fresh picks.
         // Opening the app after a trip is when a widget still showing the last city gets noticed (Dec 20 2026).
         NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
@@ -74,4 +80,65 @@ public final class SkellyBridgeViewController: CAPBridgeViewController {
         guard url.scheme == "skelly", url.host == "open" else { return nil }
         return URLComponents(url: url, resolvingAgainstBaseURL: false)?.percentEncodedQuery ?? ""
     }
+}
+
+/// Where the phone is, for the page (web/app-location.ts), with the app's own permission. The web view
+/// forgets its permission on every start, so Skelly went on showing the last city (Dec 21 2026).
+/// "status" answers granted, denied or prompt; "fix" answers { lat, lng, accuracy }, waiting for the
+/// permission question when it is still up. Nothing is sent anywhere: only the app's own page asks.
+final class PageLocation: NSObject, WKScriptMessageHandlerWithReply, CLLocationManagerDelegate {
+    typealias Reply = (Any?, String?) -> Void
+    private let manager = CLLocationManager()
+    private var waiting: [Reply] = []
+
+    override init() {
+        super.init()
+        manager.delegate = self
+        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+    }
+
+    func askOnce() {
+        if manager.authorizationStatus == .notDetermined { manager.requestWhenInUseAuthorization() }
+    }
+
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage, replyHandler: @escaping Reply) {
+        guard message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.host == "localhost" else { replyHandler(nil, "not allowed"); return }
+        if message.body as? String == "status" { replyHandler(status, nil); return }
+        if let last = manager.location, abs(last.timestamp.timeIntervalSinceNow) < 30, status == "granted" { replyHandler(answer(last), nil); return }
+        waiting.append(replyHandler)
+        look()
+    }
+
+    private var status: String {
+        switch manager.authorizationStatus {
+        case .authorizedAlways, .authorizedWhenInUse: return "granted"
+        case .notDetermined: return "prompt"
+        default: return "denied"
+        }
+    }
+
+    private func look() {
+        guard !waiting.isEmpty else { return }
+        switch status {
+        case "granted": manager.requestLocation()
+        case "prompt": askOnce()
+        default: finish(nil, "denied")
+        }
+    }
+
+    private func answer(_ at: CLLocation) -> [String: Double] {
+        ["lat": at.coordinate.latitude, "lng": at.coordinate.longitude, "accuracy": at.horizontalAccuracy]
+    }
+
+    private func finish(_ value: Any?, _ error: String?) {
+        let all = waiting
+        waiting = []
+        for reply in all { reply(value, error) }
+    }
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) { look() }
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        if let at = locations.last { finish(answer(at), nil) }
+    }
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) { finish(nil, "unavailable") }
 }
