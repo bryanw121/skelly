@@ -4,6 +4,7 @@
 // on GitHub instead, and the sheet says that route is public and needs an account.
 // Add a source: web/add-source-form.ts, loaded on the first tap.
 import { drawActs } from './components/Sheets';
+import { createImport } from './retry.ts';
 import { openSheet } from './sheets';
 
 export const FEEDBACK_ISSUES = 'https://github.com/bryanw121/skelly/issues/new';
@@ -53,10 +54,10 @@ export function initFooterForms(ctx: FooterFormsCtx) {
   });
 
   // Add a source: its code loads on the first tap (web/add-source-form.ts), not with the page.
+  const addCode = createImport(() => import('./add-source-form'));
   let openAdd: ((trigger: Element) => void) | null = null;
-  $('addSourceBtn').addEventListener('click', async (e) => {
+  $('addSourceBtn').addEventListener('click', (e) => {
     const trigger = e.currentTarget as Element;
-    openAdd ??= (await import('./add-source-form')).initAddSource(ctx);
-    openAdd(trigger);
+    void addCode().then((m) => (openAdd ??= m.initAddSource(ctx))(trigger), () => { /* the next tap asks again */ });
   });
 }

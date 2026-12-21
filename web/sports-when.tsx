@@ -6,6 +6,7 @@ import { mount } from './components/mount';
 import { Icon, ICON } from './components/Icons';
 import { DayChip } from './components/EventsHome';
 import { openSheet } from './sheets';
+import { openDayPicker } from './day-picker.ts';
 import { setSportDays, sportDays, sportWhen } from './sport-days.js';
 
 export type SportsWhenCtx = {
@@ -43,11 +44,11 @@ export function createSportsWhen(ctx: SportsWhenCtx) {
     const label = st.to > st.di ? `${ctx.dayName(week[st.di])} – ${ctx.dayName(week[st.to])}` : st.di === 0 ? '' : st.di === 1 ? 'Tomorrow' : ctx.dayName(week[st.di]);
     mount(
       <>
-        <DayChip label={label} onClick={(e) => { const at = e.currentTarget; void import('./components/DayPicker').then(({ openDayPicker }) => openDayPicker({
+        <DayChip label={label} onClick={(e) => openDayPicker({
           today: week[0], on: sportWhen(st, week), last: week[week.length - 1], has: (iso) => ctx.count(iso) > 0,
           count: st.view === 'booking' ? undefined : (w) => { const r = { di: 0, to: 0 }; setSportDays(r, w, week); return sportDays(r, week).reduce((n, iso) => n + ctx.count(iso), 0); }, noun: ['session', 'sessions'],
           note: 'Sports schedules go a week ahead.', pick,
-        }, at)); }} clear={ctx.today} />
+        }, e.currentTarget)} clear={ctx.today} />
         {lv.off && !openplay ? null : (
           <button type="button" class={`hm-chip hm-filt${filtersOn ? ' on' : ''}`} onClick={(e) => openSheet('spFiltersSheet', e.currentTarget)} aria-haspopup="dialog" id="spFiltersBtn">
             <Icon d={ICON.filters} size={16} sw={2.2} /><span class="hm-filt-l">Filters</span>{filtersOn ? <span class="hm-n">{filtersOn}</span> : null}

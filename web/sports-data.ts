@@ -5,6 +5,7 @@
 import { loadCities } from './cities.ts';
 import type { createPlays, Days, PlayCity } from './city-counts.ts';
 import type { CityLists, CitySchedule, Courts, ListsCtx } from './city-lists.ts';
+import { createImport, createRetry } from './retry.ts';
 import { SLOW_MS } from './events-part.ts'; // passed on, not imported there: a shared file would be one more in the first load
 import type { MapsInfo } from './map/view';
 import type { ProgramsFeed, Region } from './types';
@@ -24,10 +25,27 @@ export async function getJson(url: string): Promise<unknown> {
 }
 
 export function createSportsData({ base, maps, getJson, v1, store }: SportsDataCtx) {
-  let lists: Promise<CityLists> | null = null; // city-lists.ts
+  let lists: CityLists | null = null; // city-lists.ts
+  let redraw = () => {}; // the last Sports screen's `arrived`
   let listsFor: string | null = null, scheduleFor: string | null = null; // whose lists, and which city, sport and day's schedule, are here or on their way
   let opened = false; // a city was: before that, whose schedule to read isn't known
-  const load = () => (lists ??= import('./city-lists.ts').then((m) => m.createCityLists({ base, getJson, v1, store, slowMs: SLOW_MS })));
+  const listsCode = createImport(() => import('./city-lists.ts')), countsCode = createImport(() => import('./city-counts.ts'));
+  /**
+   * city-lists.ts didn't download: tried again by itself, then what went without it is asked for by the next
+   * draw (until Dec 21 2026 the failed download was kept, and Sports had no lists until the page was reloaded).
+   */
+  const again = createRetry(() => void load().catch(() => {}));
+  let without = false;
+  const load = (): Promise<CityLists> => listsCode().then((m) => {
+    lists ??= m.createCityLists({ base, getJson, v1, store, slowMs: SLOW_MS });
+    if (without) {
+      without = false; again.worked();
+      if (data.scheduleError) scheduleFor = null;
+      if (data.courtsError || data.programsError) listsFor = null;
+      redraw();
+    }
+    return lists;
+  }, (e) => { without = true; again.failed(); throw e; });
   let counting: Promise<void> | null = null, plays: ReturnType<typeof createPlays> | null = null; // city-counts.ts
   const data = {
     index: null as { regions?: Region[] } | null,
@@ -60,7 +78,7 @@ export function createSportsData({ base, maps, getJson, v1, store }: SportsDataC
       return data.region;
     },
     /** Sports opens first: have its code here by the time the cities are. */
-    warm: () => void load(),
+    warm: () => void load().catch(() => {}),
     /**
      * The open sport's week (`week`: its days) in the open city: asked for whenever a Sports screen
      * draws, read once, then `arrived`. Null while another city's or sport's is on its way; a new day
@@ -69,7 +87,7 @@ export function createSportsData({ base, maps, getJson, v1, store }: SportsDataC
     needSchedule(sport: string, week: string[], arrived: () => void) {
       const city = data.region?.id ?? '', want = `${city} ${sport} ${week[0]}`, last = scheduleFor;
       if (!opened || last === want || data.schedule?.every) return; // the file has every sport and day
-      scheduleFor = want;
+      scheduleFor = want; redraw = arrived;
       if (!last?.startsWith(`${city} ${sport} `)) data.schedule = null;
       data.scheduleError = null;
       const here = (d: CitySchedule | null, error: string | null) => {
@@ -86,7 +104,7 @@ export function createSportsData({ base, maps, getJson, v1, store }: SportsDataC
     needLists(arrived: () => void) {
       const city = data.region?.id ?? '';
       if (listsFor === city) return;
-      listsFor = city;
+      listsFor = city; redraw = arrived;
       data.courts = data.programs = data.courtsError = data.programsError = null;
       const lists = load(), here = (done: () => void) => { if (listsFor === city) { done(); arrived(); } };
       void lists.then((l) => l.courts(city)).then((d) => here(() => { data.courts = d; }), (e: Error) => here(() => { data.courtsError = e.message; }));
@@ -94,7 +112,7 @@ export function createSportsData({ base, maps, getJson, v1, store }: SportsDataC
     },
     /** How many of a sport's sessions are on in a city, by day (the map's city bubbles, city-counts.ts), or null until they're here; `arrived` says so. */
     plays(city: PlayCity, sport: string, today: string, arrived: () => void): Days | null {
-      counting ??= import('./city-counts.ts').then((m) => { plays = m.createPlays({ base, getJson, v1: v1?.() ?? null }); arrived(); }, () => { counting = null; });
+      counting ??= countsCode().then((m) => { plays = m.createPlays({ base, getJson, v1: v1?.() ?? null }); arrived(); }, () => { counting = null; });
       return plays?.(city, sport, today, arrived) ?? null;
     },
   };

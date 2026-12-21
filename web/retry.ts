@@ -13,7 +13,7 @@ export type RetryOptions = { first?: number; most?: number; /** How many tries b
 export function createRetry(run: () => void, { first = 2000, most = 60_000, tries = Infinity }: RetryOptions = {}): Retry {
   let wait = first, left = tries, down = false, timer: ReturnType<typeof setTimeout> | undefined;
   const reset = () => { clearTimeout(timer); down = false; wait = first; left = tries; };
-  addEventListener('online', () => { if (down) { reset(); run(); } });
+  globalThis.addEventListener?.('online', () => { if (down) { reset(); run(); } });
   return {
     failed() {
       if (down) return;
@@ -25,14 +25,16 @@ export function createRetry(run: () => void, { first = 2000, most = 60_000, trie
 }
 
 /**
- * A part of the site loaded when needed (`ask`: its import()), which can be asked for again after it
- * failed. Some browsers (Chrome 130, seen in CI) remember a failed import and refuse it for the rest
- * of the visit, so later tries use the address the error names, made new with a query.
+ * A part of the site loaded when needed (`ask`: its import()): kept once it is here, and asked for again
+ * after it failed. Every import() in web/ goes through this (test/retry.test.mjs). Some browsers (Chrome
+ * 130, seen in CI) remember a failed import and refuse it for the rest of the visit, so later tries use
+ * the address the error names, made new with a query; one copy is kept, or each use would be another.
  */
 export function createImport<T>(ask: () => Promise<T>, from: (address: string) => Promise<T> = (a) => import(/* @vite-ignore */ a)): () => Promise<T> {
-  let address = '', n = 0;
-  return () => (address ? from(`${address}?again=${++n}`) : ask()).catch((e) => {
+  let address = '', n = 0, got: Promise<T> | null = null;
+  return () => (got ??= (address ? from(`${address}?again=${++n}`) : ask()).catch((e) => {
+    got = null;
     address ||= /https?:\S+?\.js/.exec(String(e))?.[0] ?? '';
     throw e;
-  });
+  }));
 }

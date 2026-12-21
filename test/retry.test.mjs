@@ -1,7 +1,7 @@
 // web/retry.ts: a failed download is tried again by itself (the map's code and files, Dec 21 2026).
 import { test, beforeEach, afterEach, mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createImport, createRetry } from '../web/retry.ts';
 
 let online;
@@ -57,7 +57,8 @@ test('a part of the site that failed to download is asked for at a new address, 
   await assert.rejects(get()); await assert.rejects(get());
   up = true;
   assert.equal(await get(), 'here');
-  assert.deepEqual(asked, ['first', 'https://x.test/assets/view-Ab_1.js?again=1', 'https://x.test/assets/view-Ab_1.js?again=2']);
+  assert.equal(await get(), 'here');
+  assert.deepEqual(asked, ['first', 'https://x.test/assets/view-Ab_1.js?again=1', 'https://x.test/assets/view-Ab_1.js?again=2'], 'once here it is kept: another address would be another copy');
 });
 
 test('a browser that doesn\'t name the address is asked the plain way again', async () => {
@@ -73,4 +74,24 @@ test('every way a map download fails leads to another try', () => {
   assert.match(read('map-tab.ts'), /createImport\(\(\) => import\('\.\/map\/view'\)\)/, 'at a new address');
   assert.match(read('map/view.ts'), /view\.on\('error', .*fileFailed\(e\?\.sourceId\)/, 'its files');
   assert.match(read('components/MapPanel.tsx'), /could not load\. Trying again…/, 'and the note says so');
+});
+
+test('every part loaded when needed can be asked for again after its download failed (Dec 21 2026)', () => {
+  // Asked for once as the page opens, with nothing to tap again; push and live-update are inside the iPhone app.
+  const ONCE = ['./location-on-open.ts', './push.ts', './live-update.js', '@capgo/capacitor-updater'];
+  const web = new URL('../web/', import.meta.url), bare = [], styles = [];
+  let parts = 0;
+  for (const f of readdirSync(web, { recursive: true }).filter((n) => /\.(tsx?|js)$/.test(n))) {
+    for (const line of readFileSync(new URL(f, web), 'utf8').split('\n').filter((l) => !/^\s*(\/\/|\*)/.test(l))) {
+      const again = [...line.matchAll(/createImport\(\(\) => import\('[^']+'\)\)/g)].length;
+      parts += again;
+      const all = [...line.matchAll(/\bimport\('([^']+)'\)/g)].filter((m) => !ONCE.includes(m[1])).length;
+      if (all > again) bare.push(`${f}: ${line.trim()}`);
+      // A stylesheet of its own that failed isn't asked for again (Vite notes it as seen): the part would open without its looks.
+      if (/^import .*\.css'/.test(line) && f !== 'push.ts') styles.push(`${f}: ${line.trim()}`);
+    }
+  }
+  assert.deepEqual(bare, [], 'use createImport (web/retry.ts)');
+  assert.deepEqual(styles, [], "import css from './X.css?inline'");
+  assert.ok(parts >= 7, `${parts} parts found`);
 });
