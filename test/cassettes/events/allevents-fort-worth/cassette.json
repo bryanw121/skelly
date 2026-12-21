@@ -1,9 +1,9 @@
 {
- "recordedAt": "2026-12-06T18:52:30.037Z",
+ "recordedAt": "2026-12-21T19:57:09.738Z",
  "meta": {
   "unit": "events:allevents-fort-worth",
-  "now": "2026-12-06T18:52:30.037Z",
-  "count": 142
+  "now": "2026-12-21T19:57:09.738Z",
+  "count": 73
  },
  "requests": [
   {
@@ -100,25 +100,39 @@
   {
    "method": "GET",
    "url": "https://allevents.in/arlington-tx/markets",
-   "finalUrl": "https://allevents.in/arlington/markets",
-   "status": 200,
+   "location": "https://allevents.in/arlington/markets",
+   "status": 302,
    "contentType": "text/html",
    "body": "2b5ba739438b.html"
   },
   {
    "method": "GET",
-   "url": "https://allevents.in/arlington-tx/christmas",
+   "url": "https://allevents.in/arlington/markets",
    "status": 200,
+   "contentType": "text/html",
+   "body": "9132a483e4d5.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://allevents.in/arlington-tx/christmas",
+   "status": 404,
    "contentType": "text/html",
    "body": "ddaff855bb73.html"
   },
   {
    "method": "GET",
    "url": "https://allevents.in/arlington-tx/pop-up",
-   "finalUrl": "https://allevents.in/arlington/pop-up",
-   "status": 200,
+   "location": "https://allevents.in/arlington/pop-up",
+   "status": 302,
    "contentType": "text/html",
    "body": "0356ca09d33e.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://allevents.in/arlington/pop-up",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "339136588d35.html"
   },
   {
    "method": "GET",
