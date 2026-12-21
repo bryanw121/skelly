@@ -609,7 +609,7 @@ says where they came from).
 - **Court calendars on Skedda**: add the booking site to the region's `courts.json`. Each venue in `courts.json` /
   `/api/courts` has `region`, `calendar` (the booking page) and `calendarDay`, a template with `{date}` (YYYY-MM-DD) that
   opens the booking page on that day; a platform with no per-day link leaves `calendarDay` out.
-- **No machine-readable source**: add it to the region's `manual.json` with `verifiedAt`.
+- **No machine-readable source**: add it to the region's `manual.json` with `verifiedAt`. Holiday closings and early closings go in `exceptions` (`{ "2026-12-25": null }`, or `{ start, end }`), not only in the note.
 - **A new sport**: sessions carry `sport`; add its labels and filters to `SPORTS` in `web/sports.ts` and its allowed
   attribute values to `SPORT_ATTRIBUTES` in `lib/session.js`.
 
