@@ -10,7 +10,7 @@ const clock = () => { let t = 0; return { now: () => t, wait: (ms) => (ms >= 500
 test('live map check: each way a map can be missing has its own words', () => {
   assert.equal(notUp(UP), null);
   assert.match(notUp({ ...UP, hidden: true }), /hidden/);
-  assert.match(notUp({ ...UP, note: 'The map could not load. Switch to List.' }), /could not load/);
+  assert.match(notUp({ ...UP, note: 'The map could not load. Trying again…' }), /could not load/);
   assert.match(notUp({ ...UP, canvas: false }), /never appeared/);
   assert.match(notUp({ ...UP, frame: false }), /stopped drawing/);
 });

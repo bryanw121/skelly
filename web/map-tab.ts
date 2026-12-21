@@ -12,6 +12,7 @@ import { eventVisualHtml } from './components/EventCard';
 import type { SkellyEvent } from './types';
 import type { createMap, MapContext, MapPlace } from './map/view';
 import { createMapPanels, type MapPanelsCtx, type PinnedPlace } from './map-panels.ts';
+import { createRetry } from './retry.ts';
 import { PROGRAM_VIEWS, type Link, type ViewState } from './view-state.ts';
 
 export type MapTabCtx = Omit<MapPanelsCtx, 'st' | 'pick' | 'plays' | 'region' | 'here'> & Pick<MapContext, 'maps' | 'regions' | 'locate' | 'save' | 'syncUrl' | 'chooseRegion'> & {
@@ -47,9 +48,12 @@ export function createMapTab(ctx: MapTabCtx, pagesBase: string) {
     viewKey: () => (st.section === 'events' ? `${ctx.region()?.id}|events|all` : `${ctx.region()?.id}|${st.sport}|${st.view}|${st.di}-${st.to}|${st.tab}`),
     isEvents: () => st.section === 'events', isBooking: () => st.view === 'booking', cityCount: panels.cityCount, inSight: (ps) => panels.inSight(ps as PinnedPlace[]),
     hasPlaces: (id) => st.section !== 'events' || ctx.upcoming(id) > 0,
+    retry: createRetry,
     pinVisual: (p) => eventVisualHtml(p.lead as SkellyEvent, 24, p, ctx.dataBase),
   };
-  /** The map, once its code is here; null when that didn't download (the next draw tries again). */
+  /** The map's code didn't download: tried again by itself while the map is on screen (until Dec 21 2026 the note stayed until something else drew the map). */
+  const again = createRetry(() => { if (!$('mapCard').hidden) void render(); });
+  /** The map, once its code is here; null when that didn't download (`again`, or the next draw, tries again). */
   const load = () => (map ? Promise.resolve(map) : (coming ??= import('./map/view').then((m) => (map = m.createMap(parts, pagesBase)), () => null).finally(() => { coming = null; })));
   /** Open a place's day, or close it. */
   function pickPlace(id: string, o?: { fromList: boolean }) {
@@ -114,6 +118,7 @@ export function createMapTab(ctx: MapTabCtx, pagesBase: string) {
     $('mapTitle').textContent = panels.title();
     drawPanels();
     const ok = !!(await (await load())?.show(drawn as MapPlace[], { section: st.section }));
+    if (ok) again.worked(); else again.failed();
     if (failed === ok) { failed = !ok; drawPanels(); } // the note comes with the failure, and goes once the map draws
   }
   // A link that opens on the map: its code starts now, beside the event data, not after it

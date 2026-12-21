@@ -121,7 +121,7 @@ export function MapPanel(p: MapPanelProps) {
 }
 
 /** The list under the map; `failed`: the map's code didn't download, said once over the list. */
-export const drawMapPanel = (el: HTMLElement, p: MapPanelProps, failed = false) => mount(<>{failed ? <p class="note">The map could not load. Switch to List.</p> : null}<MapPanel {...p} /></>, el);
+export const drawMapPanel = (el: HTMLElement, p: MapPanelProps, failed = false) => mount(<>{failed ? <p class="note">The map could not load. Trying again…</p> : null}<MapPanel {...p} /></>, el);
 
 /** The place sheet: a handle, ✕ and the picked place (or nothing). */
 export const drawPlaceSheet = (el: HTMLElement, s: { id: string; name: string; panel: MapPanelProps; close: () => void } | null) => mount(s ? (
