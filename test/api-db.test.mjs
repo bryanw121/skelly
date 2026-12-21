@@ -1,10 +1,11 @@
 // /api/check (api/check.js) reading published sessions from Schelagg's database, and the closed
 // /api/sessions (api/sessions.js). Handlers are mounted on node:http on a
 // loopback port, as in api.test.mjs, and get a PGlite-backed database (real Postgres in WASM,
-// in-process) seeded through writeRun, or a stub fetch for the published-feed fallback.
+// in-process) seeded through writeRun.
 // Nothing here reaches the internet.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createServer, request } from 'node:http';
 import { PGlite } from '@electric-sql/pglite';
 import { loadSources } from '../lib/registry.js';
@@ -12,7 +13,6 @@ import { toOccurrences, FEED_VERSION } from '../lib/occurrences.js';
 import { wrapPglite, migrate, writeRun } from '../lib/db.js';
 import closedHandler, { GONE } from '../api/sessions.js';
 import { createHandler as checkHandler } from '../api/check.js';
-import { PUBLISHED_URL } from '../lib/check.js';
 
 const NOW = new Date('2026-10-25T20:00:00Z'); // Sunday 3pm in Austin
 const realFetch = globalThis.fetch;
@@ -103,25 +103,40 @@ test('/api/check: published sessions come from the database when it is configure
   assert.deepEqual(fetch.calls, [], 'neither Pages nor a source was asked');
 });
 
-test('/api/check: a database error or an empty database falls back to the published schedule', async () => {
+const MEET = readFileSync(new URL('./fixtures/sources/reclub-meet-VONMM8.html', import.meta.url), 'utf8');
+
+test('/api/check: without the database the source is asked alone, and no published file is (#330)', async () => {
+  const never = { query: () => new Promise(() => {}) }; // a database that hangs
+  const broken = { query: async () => { throw new Error('too many connections'); } };
+  for (const [d, why] of [[broken, /database read failed.*too many connections/], [never, /database read failed.*no answer in 20 ms/], [null, null]]) {
+    const logs = [];
+    let asked = 0;
+    const counted = d && { query: (...a) => { asked++; return d.query(...a); } };
+    const fetch = stubFetch((u) => { assert.equal(u.hostname, 'reclub.co'); return { body: MEET }; });
+    await withServer(checkHandler({ sources: SOURCES, db: counted, dbWaitMs: 20, fetch, now: () => NOW, log: (l) => logs.push(l) }), async (get) => {
+      const live = await get('/api/check?session=reclub-VONMM8');
+      assert.deepEqual([live.status, live.json.status, live.json.published], [200, 'scheduled', null]);
+      // Only the database knows whose it is: unknown for now, not "no such session", and asked again soon.
+      const manual = await get('/api/check?session=manual-sand-sun');
+      assert.deepEqual([manual.status, manual.json.status, manual.json.published, manual.json.error], [200, 'unknown', null, 'published session unavailable']);
+      assert.equal(manual.headers['cache-control'], 'public, s-maxage=5');
+      assert.equal((await get('/api/check?session=../x')).status, 400);
+    });
+    assert.equal(fetch.calls.length, 1);
+    assert.equal(asked, d ? 1 : 0, 'a failed database is left alone for a while');
+    if (why) assert.match(logs.join('\n'), why);
+  }
+});
+
+test('/api/check: a database that answers says which ids are not published', async () => {
   const empty = wrapPglite(new PGlite());
   await migrate(empty, { log: () => {} });
-  const broken = { query: async () => { throw new Error('too many connections'); } };
+  const fetch = stubFetch((u) => { throw new Error(`unexpected fetch ${u}`); });
   try {
-    for (const d of [broken, empty]) {
-      const logs = [];
-      const fetch = stubFetch((u) => {
-        assert.equal(u.href, PUBLISHED_URL);
-        return { body: { sessions: [{ id: 'manual-from-pages', sourceId: 'manual' }] } };
-      });
-      await withServer(checkHandler({ sources: SOURCES, db: d, fetch, now: () => NOW, log: (l) => logs.push(l) }), async (get) => {
-        const r = await get('/api/check?session=manual-from-pages');
-        assert.deepEqual([r.status, r.json.published, r.json.sourceId], [200, true, 'manual']);
-        assert.equal((await get('/api/check?session=manual-sand-sun')).status, 400, 'not in the Pages copy: no source owns it');
-      });
-      assert.deepEqual(fetch.calls, [PUBLISHED_URL], 'loaded once, then cached');
-      if (d === broken) assert.match(logs[0], /api\/check: database read failed/);
-    }
+    await withServer(checkHandler({ sources: SOURCES, db: empty, fetch, now: () => NOW, log: () => {} }), async (get) => {
+      assert.equal((await get('/api/check?session=manual-sand-sun')).status, 400);
+      assert.equal((await get('/api/check?session=aces-2026-10-26-19:30')).json.published, false);
+    });
   } finally {
     await empty.end();
   }

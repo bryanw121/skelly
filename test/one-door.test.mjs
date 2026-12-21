@@ -4,12 +4,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { repoPath } from '../lib/paths.js';
 
-/** The gate itself, and what may read rows beside it. This list only shrinks. */
+/** The gate itself, the only reader (/api/check reads one session by its id, never a list). */
 const MAY_READ = {
   'v1.js': 'the gate',
-  'check.js': "answers one session's status at its source, never a list",
 };
 /** Functions and files that hold whole lists of sessions, events or programs. */
 const ROWS = [
@@ -26,10 +26,23 @@ test('only /v1 reads lists of sessions, events or programs (#330)', () => {
   assert.deepEqual(readers.sort(), Object.keys(MAY_READ).sort(), 'a new reader belongs in /v1 (lib/gate.js); a closed one leaves the list');
 });
 
-test('only /api/check is deployed with a copy of the published data', () => {
+/** An api file and every file of ours it imports, as { path: code }. */
+function withImports(path, seen = {}) {
+  if (seen[path] !== undefined) return seen;
+  seen[path] = code(readFileSync(path, 'utf8'));
+  for (const [, to] of seen[path].matchAll(/(?:from|import)\s*\(?\s*['"](\.[^'"]+)['"]/g)) if (/\.m?js$/.test(to)) withImports(join(dirname(path), to), seen);
+  return seen;
+}
+const PUBLISHED_FILE = /skelly\/data\/|public\/data\/(regions|schedule|occurrences|events|programs|courts|index)/;
+
+// /api/check fell back to the published schedule.json until Dec 21 2026, from a copy deployed with it.
+test('no function reads the published files or is deployed with a copy of them (#330)', () => {
   const { functions } = JSON.parse(readFileSync(repoPath('vercel.json'), 'utf8'));
-  const bundled = Object.entries(functions).filter(([, f]) => /public\/data/.test(f.includeFiles ?? '')).map(([name]) => name);
-  assert.deepEqual(bundled, ['api/check.js']);
+  assert.deepEqual(Object.entries(functions).filter(([, f]) => /public|\bdata\b/.test(f.includeFiles ?? '')).map(([name]) => name), []);
+  for (const f of readdirSync(repoPath('api')).filter((x) => x.endsWith('.js'))) {
+    const files = withImports(repoPath(`api/${f}`));
+    assert.deepEqual(Object.keys(files).filter((p) => PUBLISHED_FILE.test(files[p])).map((p) => relative(repoPath('.'), p)), [], `api/${f}`);
+  }
 });
 
 test('the rule sees the ways the closed /api/sessions read its rows', () => {
