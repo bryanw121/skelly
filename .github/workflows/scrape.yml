@@ -220,13 +220,6 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: node scripts/job-files.mjs put scrape
-      # Publish it. Started here, not by pages.yml's workflow_run: most refreshes are started by
-      # the scrape clock with the workflow token, and GitHub doesn't chain workflow_run onto
-      # those, so the site would only update after the occasional cron-started refresh.
-      - name: Deploy the site
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --ref main || echo "::warning::Couldn't start the site deploy."
       # The database gets the events just published, so /v1 and the push alerts say what the site says
       # (#330). Until Dec 19 2026 they were loaded once a day, so a cancelled event could stay in /v1,
       # and its alert wait, for a day. After the push, from a fresh pull: never an older copy than the
@@ -247,6 +240,14 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: node scripts/job-files.mjs save
+      # Publish it, after both saves above: the deploy reads the files from the database (#330), so one
+      # started before them would publish the last run's. Started here, not by pages.yml's workflow_run: most
+      # refreshes are started by the scrape clock with the workflow token, and GitHub doesn't chain workflow_run
+      # onto those, so the site would only update after the occasional cron-started refresh.
+      - name: Deploy the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main || echo "::warning::Couldn't start the site deploy."
       - name: Open an issue per region if a source failed, close it when all recover
         if: always()
         env:

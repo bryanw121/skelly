@@ -168,6 +168,14 @@ test('a site built from the published data gets the organizers\' pictures from t
     seen++;
     const restore = cacheStep(y, 'restore', 'public/data/avatars');
     assert.ok(restore && restore.at < build, `${f}: restore public/data/avatars (actions/cache/restore) before the build`);
+    // Data from the database brings no old copy of the pictures: on an empty cache the published ones stand in.
+    if (/job-files\.mjs load /.test(y)) {
+      const standIn = y.split(/^(?= {6}- )/m).find((s) => s.includes('node scripts/avatars-standin.mjs')) ?? '';
+      assert.match(standIn, /if: steps\.avatars\.outputs\.cache-matched-key == ''/, `${f}: take the published pictures when the cache is empty`);
+      assert.match(restore.text, /id: avatars\n/, f);
+      assert.doesNotMatch(standIn, /continue-on-error/, `${f}: a deploy without the pictures would lose them`);
+      assert.ok(y.indexOf(standIn) > restore.at && y.indexOf(standIn) < build, f);
+    }
     // Laid over the branch's old copy, never under it.
     if (y.includes('data-branch.sh pull')) assert.ok(restore.at > pull, `${f}: restore the pictures after the pull`);
     else assert.ok(y.lastIndexOf('cp -r public/data/avatars dist/data/') > pull, `${f}: put the cache's pictures over the branch's`);

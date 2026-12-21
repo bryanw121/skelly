@@ -135,6 +135,21 @@ test('the refresh keeps the jobs\' files after its push, and a job that loads th
   assert.deepEqual(jobs.sort(), Object.keys(READS).sort(), 'every job in READS loads its own files, and no other does');
 });
 
+// The deploy reads the database: started before the refresh has saved there, it would publish the last run's data,
+// and nothing would say so. `save` counts too: it is what catches a `put` that failed.
+test('a deploy that reads the database is started only after the refresh has saved its files there', () => {
+  const dir = new URL('../.github/workflows/', import.meta.url);
+  let seen = 0;
+  for (const f of readdirSync(dir).filter((n) => /\.ya?ml$/.test(n))) {
+    const y = readFileSync(new URL(f, dir), 'utf8').replace(/^\s*#.*$/gm, '');
+    const start = y.indexOf('gh workflow run pages.yml');
+    if (start < 0) continue;
+    const saves = [...y.matchAll(/node scripts\/job-files\.mjs (put|save)/g)].map((m) => m.index);
+    if (/data-branch\.sh push/.test(y)) { seen++; assert.ok(saves.length && Math.max(...saves) < start, `${f}: put and save, then start the deploy`); }
+  }
+  assert.ok(seen, 'no workflow starts a deploy after a push: the pattern above is out of date');
+});
+
 test('job files: a job gets the files it names, a new city\'s too, and nothing else is sent', async () => {
   const db = await freshDb(), body = Buffer.from('{}'), asked = [];
   const save = (paths) => saveFiles(db, { files: paths.map((path) => ({ path, sha: gitSha(body) })), at: '2026-12-20T10:00:00Z', read: () => body });
@@ -251,6 +266,8 @@ test('job files: the refresh starts from every kept file and saves all but the h
   const want = kept.filter((p) => !home.includes(p));
   assert.ok(want.includes('public/data/regions/a-new-city/schedule.json') && !want.some((p) => /courts\.json$/.test(p)));
   assert.deepEqual(filesAt(root, READS.scrape).map((f) => f.path), kept.sort());
+  // The deploy publishes every one of them that is the site's: what it lacked would vanish from the site.
+  assert.deepEqual(filesAt(root, READS.pages).map((f) => f.path), kept.filter((p) => p.startsWith('public/')).sort());
   assert.deepEqual(filesAt(root, WRITES.scrape).map((f) => f.path), want.sort());
   assert.deepEqual(filesAt(root, WRITES['scrape-home']).map((f) => f.path), home.sort());
 });
