@@ -5,7 +5,7 @@ third ever reaches a source:
 
 | Tier | When | Requests to sources |
 | --- | --- | --- |
-| 1. Replay | every PR and push (`npm test`, `npm run coverage`, `npm run test:e2e`) | none: a request without a recording fails |
+| 1. Replay | every PR and push (`npm test`, `npm run coverage`, `npm run test:e2e`) | none: a request without a recording fails, and the test browser has no internet (`e2e/offline.mjs`) |
 | 2. Production check | after every real scrape (scrape.yml) | none extra: it reads what the scrape published |
 | 3. Live canary | weekly, a few sources a day (canary.yml), capped | about one per source page |
 

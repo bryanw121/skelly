@@ -51,7 +51,7 @@ export function createSportsData({ base, maps, getJson, v1, store }: SportsDataC
     index: null as { regions?: Region[] } | null,
     /** The open city, or null before the index is here (and for data from before cities). */
     region: null as Region | null,
-    /** maps.json: which cities have a map. Null while it loads; no maps when it failed. */
+    /** maps.json: which cities have a map. Null while it loads; no maps while it fails (it is tried again by itself). */
     maps: null as MapsInfo | null,
     /** The open city's schedule: null while it loads, and when it failed (`scheduleError` says why). */
     schedule: null as CitySchedule | null,
@@ -62,12 +62,20 @@ export function createSportsData({ base, maps, getJson, v1, store }: SportsDataC
     programsError: null as string | null,
 
     regions: (): Region[] => data.index?.regions ?? [],
-    /** The cities and their maps. `wanted`: the saved or linked city. */
-    async loadIndex(wanted: string | null = null) {
+    /**
+     * The cities and their maps. `wanted`: the saved or linked city. `mapsHere`: maps.json failed and came
+     * after all (until Dec 21 2026 one failure hid the Map button until the page was reloaded).
+     */
+    async loadIndex(wanted: string | null = null, mapsHere = () => {}) {
       // Side by side: a first visit's events wait for both.
-      const index = loadCities({ v1: v1?.(), file: () => getJson(`${base}index.json`), store, slowMs: SLOW_MS }, wanted), mapsFile = getJson(`${maps}maps.json`).catch(() => ({ maps: [] }));
+      const mapsFile = () => getJson(`${maps}maps.json`) as Promise<MapsInfo>;
+      const index = loadCities({ v1: v1?.(), file: () => getJson(`${base}index.json`), store, slowMs: SLOW_MS }, wanted), first = mapsFile().catch(() => null);
       try { data.index = await index; } catch { data.index = null; }
-      data.maps = (await mapsFile) as MapsInfo;
+      data.maps = await first;
+      if (data.maps) return;
+      data.maps = { maps: [] };
+      const late = createRetry(() => void mapsFile().then((m) => { late.worked(); data.maps = m; mapsHere(); }, late.failed), { tries: 8 }); // about 4 minutes, then when the connection returns
+      late.failed();
     },
     /** Open a city (the first one when the id isn't covered). The last city's schedule goes now, so it never shows under this one's name; picking a city again tries a schedule that failed once more. */
     pick(id: string | null) {
