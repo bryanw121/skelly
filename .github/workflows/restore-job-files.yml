@@ -1,0 +1,55 @@
+name: Restore the jobs' files
+
+# The refresh jobs' files live in the database only (lib/job-files.js, #330), whose free plan can go back
+# 6 hours. Each refresh (scrape.yml) keeps a copy in GitHub's Actions cache: this puts one back. By hand;
+# without "apply" it only says what differs. Every Monday it runs that way by itself, to know the newest
+# copy is there, complete and recent before anyone needs it.
+on:
+  schedule:
+    - cron: '32 15 * * 1' # with the weekly crawl report, so the database wakes once for both
+  workflow_dispatch:
+    inputs:
+      run:
+        description: The refresh run whose copy to use (its id, from the run's address); empty for the newest
+        type: string
+        default: ''
+      apply:
+        description: Write it to the database (off = only say what differs)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Writing waits for a running refresh, which would save its own files over these. A check must not wait
+# there: GitHub keeps one waiting run per group, so it could push out a refresh.
+concurrency:
+  group: ${{ inputs.apply && 'scrape' || 'restore-check' }}
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Load the backup
+        uses: actions/cache/restore@v4
+        with:
+          path: job-files-backup
+          key: job-files-${{ inputs.run || 'newest' }}-none
+          restore-keys: job-files-${{ inputs.run }}
+      # A new database has no tables yet.
+      - name: Migrate the database
+        if: inputs.apply
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: node scripts/db-migrate.mjs
+      - name: Compare it with the database, and put it back if asked
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: node scripts/job-files.mjs restore ${{ github.event_name == 'schedule' && '--fresh' || '' }} ${{ inputs.apply && '--apply' || '' }}

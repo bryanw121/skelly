@@ -153,3 +153,18 @@ test('the auto-fix gets its baseline from the refresh, after Claude has finished
   const sh = readFileSync(new URL('../.github/autofix-finish.sh', import.meta.url), 'utf8');
   for (const s of ['cp health-before.json baseline/health.json', 'cp moved-before.json baseline/schedule.json']) assert.ok(sh.includes(s), s);
 });
+
+// A path or a key that differs would leave no backup to find, and nobody would know until it was needed.
+test('the refresh backs up the jobs\' files, and the restore finds that copy and writes only when asked', () => {
+  const y = Object.fromEntries(workflows()), refresh = y['scrape.yml'], back = y['restore-job-files.yml'];
+  const save = cacheStep(refresh, 'save', 'job-files-backup'), restore = cacheStep(back, 'restore', 'job-files-backup');
+  assert.ok(save && restore, 'saved by the refresh, restored by hand');
+  assert.ok(save.at > refresh.indexOf('job-files.mjs copy') && refresh.indexOf('job-files.mjs copy') > refresh.indexOf('job-files.mjs put scrape'));
+  assert.doesNotMatch(save.text, /steps\.(?!copy\.)/, 'kept even when the database save failed: then it is the only copy');
+  assert.match(save.text, /key: job-files-\$\{\{ github\.run_id \}\}-/);
+  assert.match(restore.text, /restore-keys: job-files-\$\{\{ inputs\.run \}\}\n/);
+  assert.match(back, /^ {2}schedule:/m, 'checked every week');
+  assert.match(back, /inputs\.apply && '--apply' \|\| ''/);
+  assert.match(back, /event_name == 'schedule' && '--fresh'/);
+  assert.match(back, /group: \$\{\{ inputs\.apply && 'scrape' \|\|/, 'never beside a refresh, which would save over it');
+});

@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import { migrate, wrapPglite } from '../lib/db.js';
 import { repoPath } from '../lib/paths.js';
-import { MAY_BE_NONE, NOT_KEPT, READS, WRITES, soleWriter, filesAt, gitSha, isKept, loadFiles, putFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
+import { MAY_BE_NONE, NOT_KEPT, READS, WRITES, backupFiles, restoreFiles, soleWriter, filesAt, gitSha, isKept, loadFiles, putFiles, saveFiles, withJobDb, writeFiles } from '../lib/job-files.js';
 
 const quiet = { log: () => {} };
 async function freshDb() { const db = wrapPglite(new PGlite()); await migrate(db, quiet); return db; }
@@ -110,8 +110,22 @@ test('job files: without a database, load and put fail and leave the refresh its
   assert.match(said(), /didn't come from the database/);
   assert.equal(run('put', 'scrape-home').status, 1);
   assert.match(said(), /DATABASE_URL is not set/);
-  for (const args of [[], ['save'], ['load'], ['load', 'toString'], ['load', 'scrape', '--after-pull'], ['put'], ['put', 'load-events']]) assert.equal(run(...args).status, 2, args.join(' '));
+  for (const args of [[], ['save'], ['load'], ['load', 'toString'], ['load', 'scrape', '--after-pull'], ['put'], ['put', 'load-events'], ['copy', 'x'], ['restore', 'now']]) assert.equal(run(...args).status, 2, args.join(' '));
   assert.ok(!existsSync(file));
+  // The backup is made without a database; one missing, half there or old is said, never put back.
+  const copy = join(at, 'job-files-backup'), error = (...a) => { const r = run('restore', ...a); assert.equal(r.status, 1); return r.stdout; };
+  assert.match(error(), /there is no backup here/);
+  assert.notEqual(run('copy').status, 0, 'only half the files are here');
+  writeFiles(at, asFiles(Object.fromEntries(MADE.map((p) => [p, p]))));
+  assert.equal(run('copy').status, 0);
+  assert.deepEqual(filesAt(copy, READS.scrape).map((f) => f.path), MADE.filter(isKept).sort());
+  assert.ok(!existsSync(join(copy, 'public/data/page-cache.json')) && !existsSync(join(copy, 'public/data/avatars')));
+  assert.match(error('--fresh'), /DATABASE_URL is not set/);
+  writeFileSync(join(copy, 'made-at.txt'), '2026-12-01T00:00:00Z');
+  assert.match(error('--fresh'), /refreshes stopped making them/);
+  assert.match(error('--apply'), /DATABASE_URL is not set/, 'an old one can still be put back');
+  rmSync(join(copy, 'public/data/widget'), { recursive: true });
+  assert.match(error('--apply'), /nothing for public\/data\/widget/);
   rmSync(at, { recursive: true, force: true });
 });
 
@@ -256,5 +270,22 @@ test('job files: the home runner saves its results without a load, and the refre
   await putFiles(db, { files: asFiles({ ...base, [HEALTH]: 'h2' }), base: shas(none.files), at: '2026-12-20T11:30:00Z' });
   assert.deepEqual(bodies(await loadFiles(db, READS.scrape)), { ...base, [HEALTH]: 'h2', [HOME]: 'first' });
   await assert.rejects(putFiles(db, { files: asFiles({ 'public/data/page-cache.json': '{}' }), base: null, at: '2026-12-20T12:00:00Z' }), /is not a job file/);
+  await db.end();
+});
+
+// The database is the files' only home, and its free plan goes back 6 hours (#330).
+test('job files: a backup put back is what the refresh kept, and nothing is written unless asked', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'skelly-back-')), kept = MADE.filter(isKept).sort();
+  writeFiles(root, asFiles(Object.fromEntries(MADE.map((p) => [p, p]))));
+  const files = backupFiles(root), all = Object.fromEntries(kept.map((p) => [p, p])), db = await freshDb();
+  assert.deepEqual(await restoreFiles(db, { files }), { files: kept.length, differs: kept, written: [] });
+  await assert.rejects(loadFiles(db), /no job files yet/);
+  assert.deepEqual((await restoreFiles(db, { files, apply: true })).written, kept);
+  assert.deepEqual(bodies(await loadFiles(db, READS.scrape)), all);
+  // One file went bad later, and one is new since: the bad one goes back, the new one stays.
+  await saveFiles(db, { files: [HEALTH, 'public/data/new.json'].map((path) => ({ path, sha: gitSha(Buffer.from('bad')) })), at: new Date().toISOString(), read: () => Buffer.from('bad') });
+  assert.deepEqual((await restoreFiles(db, { files })).differs, [HEALTH]);
+  assert.deepEqual((await restoreFiles(db, { files, apply: true })).written, [HEALTH]);
+  assert.deepEqual(bodies(await loadFiles(db, READS.scrape)), { ...all, 'public/data/new.json': 'bad' });
   await db.end();
 });
