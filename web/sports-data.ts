@@ -74,7 +74,7 @@ export function createSportsData({ base, maps, getJson, v1, store }: SportsDataC
       data.maps = await first;
       if (data.maps) return;
       data.maps = { maps: [] };
-      const late = createRetry(() => void mapsFile().then((m) => { late.worked(); data.maps = m; mapsHere(); }, late.failed), { tries: 8 }); // about 5 minutes, then when the connection returns
+      const late = createRetry(() => void mapsFile().then((m) => { late.worked(); data.maps = m; mapsHere(); }, late.failed), { tries: 8 }); // about 4 minutes, then when the connection returns
       late.failed();
     },
     /** Open a city (the first one when the id isn't covered). The last city's schedule goes now, so it never shows under this one's name; picking a city again tries a schedule that failed once more. */
