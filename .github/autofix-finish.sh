@@ -62,14 +62,11 @@ if npm run test:e2e > e2e-output.txt 2>&1; then pass "Site end-to-end test"; els
 #    if nothing above already rules out merging).
 if $mergeable; then
   mkdir -p baseline
-  # The newest data-branch commit touching health.json is the run that reported the change;
-  # the one before it is the baseline. (Scrape output lives on the data branch, not main.)
-  git fetch -q --depth=50 origin data 2>/dev/null || true
-  base=$(git log --format=%H -n 2 origin/data -- data/health.json 2>/dev/null | sed -n 2p)
-  if [ -n "$base" ]; then
-    git show "$base:data/health.json" > baseline/health.json
-    git show "$base:public/data/schedule.json" > baseline/schedule.json
-  fi
+  # What the refresh that reported the change started from, handed over by it (scrape.yml). Without it
+  # verify-fix.mjs finds no baseline and the fix is reviewed.
+  rm -f baseline/*.json
+  cp health-before.json baseline/health.json 2>/dev/null || true
+  cp moved-before.json baseline/schedule.json 2>/dev/null || true
   node scripts/verify-fix.mjs baseline scrape-changes.json verify-result.json > verify-output.txt 2>&1
   if [ "$(jq -r .mergeable verify-result.json 2>/dev/null)" = true ]; then
     pass "Live re-run of the scrape: the reported problems are gone and nothing newly broke"

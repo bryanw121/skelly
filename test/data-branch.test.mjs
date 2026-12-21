@@ -40,7 +40,7 @@ function twoJobs() {
 test('data branch: a refresh that pulled earlier keeps what another job pushed meanwhile', { skip }, () => {
   const { refresh, extract, published } = twoJobs();
   extract.write(MARKETS, 'new'); extract.run('push', 'extract');
-  // The scrape rewrites the file with the same content, and fetches the branch before it pushes (check-data-size).
+  // The scrape rewrites the file with the same content, and something may fetch the branch before it pushes.
   refresh.write(MARKETS, 'old'); refresh.write(EVENTS, 'new'); sh(refresh.at, 'git', 'fetch', '-q', 'origin', 'data');
   refresh.run('push', 'refresh');
   assert.deepEqual([MARKETS, EVENTS, HEALTH].map(published), ['new', 'new', 'old']);
@@ -188,4 +188,47 @@ test('the data size check leaves out what the data branch only holds an old copy
   for (const p of ['public/data/page-cache.json', 'public/data/avatars/index.json', 'public/data/events.json', 'public/data/regions/austin/schedule.json']) {
     assert.equal(isCompared(p), !notPushed.test(p), p);
   }
+});
+
+// #330: the data branch is on its way out, so what reads it only shrinks. A new reader would lose its data the
+// day the branch goes, or go on quietly with the seed copy. Take a file off this list when it stops reading it.
+test('nothing new reads the data branch', () => {
+  const READERS = {
+    '.github/workflows/': ['crawl-report.yml', 'load-events.yml', 'markets-osm.yml', 'pages.yml', 'scrape.yml', 'ui-shots.yml'],
+    'scripts/': ['data-branch.sh'],
+    'lib/': ['job-files.js'],
+    '.github/': [],
+  };
+  for (const [dir, expected] of Object.entries(READERS)) {
+    const at = new URL(`../${dir}`, import.meta.url);
+    const found = readdirSync(at, { withFileTypes: true }).filter((e) => e.isFile()).map((e) => e.name)
+      .filter((f) => /origin[/ ]data\b|\borigin HEAD:data\b|data-branch\.sh pull/.test(readFileSync(new URL(f, at), 'utf8').replace(/^\s*(#|\/\/|\*|\/\*).*$/gm, '')));
+    assert.deepEqual(found.sort(), expected, dir);
+  }
+});
+
+test('the refresh notes what it started from before it reads any source, and never asks the branch for it', () => {
+  const y = Object.fromEntries(workflows())['scrape.yml'];
+  const load = y.indexOf('job-files.mjs load scrape'), first = y.indexOf('node scripts/scrape.mjs'), check = y.search(/check-data-size\.mjs$/m);
+  for (const s of ['check-data-size.mjs --start', 'cp public/data/schedule.json moved-before.json', 'cp data/health.json health-before.json']) {
+    const at = y.indexOf(s);
+    assert.ok(load > 0 && at > load && at < first && first < check, s);
+  }
+});
+
+// The auto-fix merges by itself, so what it compares with has to be the refresh's own files: handed over by that
+// run, and put back after Claude has had the checkout.
+test('the auto-fix gets its baseline from the refresh, after Claude has finished', () => {
+  const y = Object.fromEntries(workflows())['scrape.yml'];
+  const steps = y.split(/^(?= {6}- )/m), at = (re) => steps.findIndex((s) => re.test(s));
+  const moves = steps.filter((s) => /key: autofix-data-/.test(s));
+  const paths = moves.map((s) => /path: \|\n((?: {12}\S+\n)+)/.exec(s)?.[1]);
+  assert.equal(moves.length, 3, 'saved once, loaded before Claude and again after');
+  assert.ok(paths[0] && paths.every((p) => p === paths[0]), 'the Actions cache only finds an entry asked for with the same paths');
+  for (const f of ['moved-before.json', 'health-before.json', 'data/watch.json']) assert.ok(paths[0].includes(` ${f}\n`), f);
+  assert.match(moves[0], /cache\/save@/);
+  const claude = at(/prompt: Read \.github\/autofix-prompt\.md/), drop = at(/rm -f moved-before\.json health-before\.json/), finish = at(/autofix-finish\.sh/);
+  assert.ok(claude > 0 && drop > claude && steps.indexOf(moves[2], drop) > drop && finish > steps.lastIndexOf(moves[2]), 'Claude, drop, load again, finish');
+  const sh = readFileSync(new URL('../.github/autofix-finish.sh', import.meta.url), 'utf8');
+  for (const s of ['cp health-before.json baseline/health.json', 'cp moved-before.json baseline/schedule.json']) assert.ok(sh.includes(s), s);
 });
