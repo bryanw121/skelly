@@ -28,7 +28,16 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      # The organizers' pictures (scrape.yml saves them, #330); without them the branch's last copy shows.
+      # The data the last deploy published (pages.yml keeps a copy every time, #330). Never from the database:
+      # this runs the pull request's code. GitHub evicts what nobody used for a week; deploys run every 2 hours.
+      - name: Load the published data
+        id: data
+        uses: actions/cache/restore@v4
+        with:
+          path: site-data
+          key: site-data-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: site-data-
+      # The organizers' pictures (scrape.yml saves them, #330); without them the cards show no picture.
       - uses: actions/cache/restore@v4
         with:
           path: public/data/avatars
@@ -37,15 +46,19 @@ jobs:
       - name: Build with the published data
         run: |
           npx vite build
-          git fetch -q origin data
-          mkdir -p dist/data && git archive origin/data public/data | tar -x -C /tmp && cp -r /tmp/public/data/. dist/data/
-          if [ -d public/data/avatars ]; then cp -r public/data/avatars dist/data/; fi
+          if [ -d site-data ]; then cp -r site-data/. dist/data/; fi
           # The map tiles are built only for the published site (pages.yml); the Map tab and its pins show without them.
           mkdir -p dist/maps && node -e "const fs=require('fs');const maps=fs.readdirSync('config/regions').map((id)=>{const r=JSON.parse(fs.readFileSync('config/regions/'+id+'/region.json'));const [la,ln]=r.center;return {region:id,bbox:[ln-0.6,la-0.5,ln+0.6,la+0.5],maxzoom:14};});fs.writeFileSync('dist/maps/maps.json',JSON.stringify({maps}))"
       - name: Screenshots
         run: |
           node e2e/ui-shots.mjs dist ui-shots
           cat ui-shots/summary.md >> "$GITHUB_STEP_SUMMARY"
+      # The build brings main's few old sample files, so the screens are mostly empty: say so, don't let it pass for a bug.
+      - name: Say when the data is not the published one
+        if: always() && steps.data.outputs.cache-matched-key == ''
+        run: |
+          echo "::warning::No copy of the published data was found, so these screenshots show old sample data. Run this again after the next site deploy."
+          echo "**Old sample data:** no copy of the published data was found. Run this again after the next site deploy." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
