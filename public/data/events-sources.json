@@ -1,91 +1,95 @@
 {
- "generatedAt": "2026-12-20T23:34:05.645Z",
+ "generatedAt": "2026-12-21T00:55:32.100Z",
  "sources": [
   {
    "id": "allevents-austin",
    "ok": true,
    "count": 71,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-20T23:34:05.645Z"
+   "lastNonEmptyAt": "2026-12-21T00:55:32.100Z"
   },
   {
    "id": "visit-austin",
    "ok": true,
    "count": 8,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-20T23:34:05.645Z"
+   "lastNonEmptyAt": "2026-12-21T00:55:32.100Z"
   },
   {
    "id": "added-allevents-in-austin",
    "ok": true,
    "count": 1,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-20T23:34:05.645Z"
+   "lastNonEmptyAt": "2026-12-21T00:55:32.100Z"
   },
   {
    "id": "allevents-dallas",
    "ok": true,
    "count": 95,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-20T23:34:05.645Z"
+   "lastNonEmptyAt": "2026-12-21T00:55:32.100Z"
   },
   {
    "id": "allevents-north-dallas",
    "ok": true,
    "count": 74,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-20T23:34:05.645Z"
+   "lastNonEmptyAt": "2026-12-21T00:55:32.100Z"
   },
   {
    "id": "allevents-fort-worth",
    "ok": true,
    "count": 97,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-20T23:34:05.645Z"
+   "lastNonEmptyAt": "2026-12-21T00:55:32.100Z"
   },
   {
    "id": "visit-dfw",
    "ok": true,
    "count": 15,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-20T23:34:05.645Z"
+   "lastNonEmptyAt": "2026-12-21T00:55:32.100Z"
   },
   {
    "id": "allevents-houston",
    "ok": true,
    "count": 87,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-20T23:34:05.645Z"
+   "lastNonEmptyAt": "2026-12-21T00:55:32.100Z"
   },
   {
    "id": "allevents-seattle",
    "ok": true,
    "count": 69,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-20T23:34:05.645Z"
+   "lastNonEmptyAt": "2026-12-21T00:55:32.100Z"
   },
   {
    "id": "added-morimatchabar-com-austin",
    "ok": true,
    "count": 23,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-20T23:34:05.645Z"
+   "lastNonEmptyAt": "2026-12-21T00:55:32.100Z"
   },
   {
    "id": "weekly-markets",
    "ok": true,
    "count": 14,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-20T23:34:05.645Z"
+   "lastNonEmptyAt": "2026-12-21T00:55:32.100Z"
   },
   {
    "id": "instagram",
    "ok": true,
-   "count": 39,
+   "count": 15,
    "emptyRuns": 0,
-   "lastNonEmptyAt": "2026-12-20T23:34:05.645Z",
+   "lastNonEmptyAt": "2026-12-21T00:55:32.100Z",
    "partial": true,
-   "error": "Instagram API: OAuthException 4 (rate limit: stopped after 83 account(s))"
+   "skipped": [
+    "chipssourdough",
+    "matcha.moutth",
+    "monetdelights"
+   ]
   }
  ]
 }

@@ -21,7 +21,7 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 
 ## Houston, TX
 
-16 venues with sessions: 2 read directly or bookable, 14 second-hand only.
+15 venues with sessions: 2 read directly or bookable, 13 second-hand only.
 
 | Venue | City | Sport | Sessions | Seen via | Pin |
 |---|---|---|---|---|---|
@@ -35,7 +35,6 @@ Venues the schedule sees only through groups that host there (Reclub, Sweatpals,
 | Tellepsen Family Downtown YMCA | Houston | volleyball | 2 | houston-reclub | yes |
 | UHD Wellness and Success Center | Houston | volleyball | 2 | houston-reclub | yes |
 | Absolute Volleyball Academy and Absolute Beach | Houston | volleyball | 1 | houston-reclub | yes |
-| Blastros | Houston | volleyball | 1 | houston-reclub | yes |
 | Skyline Volleyball Academy | Houston | volleyball | 1 | houston-reclub | yes |
 | The Zone | Houston | volleyball | 1 | houston-reclub | yes |
 | Third Coast Volleyball Club | Houston | volleyball | 1 | houston-reclub | yes |

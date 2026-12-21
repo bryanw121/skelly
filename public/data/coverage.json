@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T23:47:10.652Z",
+ "generatedAt": "2026-12-21T01:00:45.792Z",
  "regions": [
   {
    "id": "austin",
@@ -33,7 +33,19 @@
      "venue": "Eastside Paddle Club",
      "city": "Austin",
      "sport": "pickleball",
-     "sessions": 98,
+     "sessions": 100,
+     "pinned": true,
+     "booking": true,
+     "via": [
+      "austin-club-openplay"
+     ],
+     "lead": false
+    },
+    {
+     "venue": "Austin Pickle Ranch",
+     "city": "Austin",
+     "sport": "pickleball",
+     "sessions": 86,
      "pinned": true,
      "booking": true,
      "via": [
@@ -46,18 +58,6 @@
      "city": "Austin",
      "sport": "pickleball",
      "sessions": 81,
-     "pinned": true,
-     "booking": true,
-     "via": [
-      "austin-club-openplay"
-     ],
-     "lead": false
-    },
-    {
-     "venue": "Austin Pickle Ranch",
-     "city": "Austin",
-     "sport": "pickleball",
-     "sessions": 76,
      "pinned": true,
      "booking": true,
      "via": [
@@ -501,18 +501,6 @@
     },
     {
      "venue": "Absolute Volleyball Academy and Absolute Beach",
-     "city": "Houston",
-     "sport": "volleyball",
-     "sessions": 1,
-     "pinned": true,
-     "booking": false,
-     "via": [
-      "houston-reclub"
-     ],
-     "lead": true
-    },
-    {
-     "venue": "Blastros",
      "city": "Houston",
      "sport": "volleyball",
      "sessions": 1,
