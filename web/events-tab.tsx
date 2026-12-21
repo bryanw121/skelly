@@ -87,12 +87,12 @@ export function createHome(ctx: HomeCtx) {
   const filtersOn = () => st.evWhat.length + (st.evFar && ctx.here() ? 1 : 0) + (st.evFree ? 1 : 0) + (st.win ? 1 : 0);
   const href = (ev: Ev) => { const u = new URL(location.href); u.search = ''; u.searchParams.set('view', 'events'); if (st.region) u.searchParams.set('region', st.region); u.searchParams.set('event', ev.id); return u.href; };
 
-  function setSaved(next: SavedItem[]) {
+  function setSaved(next: SavedItem[], item?: Ev | SavedItem) {
     const added = next.length > saved.length;
     saved = next; store(saved); ctx.changed();
-    document.dispatchEvent(new CustomEvent('skelly:saved', { detail: { added } })); // web/push.ts (#376)
+    document.dispatchEvent(new CustomEvent('skelly:saved', { detail: { added, item } })); // web/push.ts (#376), web/picks.ts (#416)
   }
-  function saveEv(ev: Ev) { setSaved(toggle(saved, savedEvent(ev, st.region)) as SavedItem[]); }
+  function saveEv(ev: Ev) { setSaved(toggle(saved, savedEvent(ev, st.region)) as SavedItem[], ev); }
 
   function setWhen(w: string) { note('when', w); st.evWhen = normalWhen(w, ctx.today()); ctx.changed(); if ($('filtersSheet').hasAttribute('open')) drawFilters(); }
   function clear() { st.evLink = false; st.evWhat = []; st.evFar = null; st.evFree = false; st.evQ = ''; st.evTopic = null; st.win = null; const s = document.getElementById('search') as HTMLInputElement | null; if (s) s.value = ''; ctx.changed(); if ($('filtersSheet').hasAttribute('open')) drawFilters(); }
@@ -254,7 +254,7 @@ export function createHome(ctx: HomeCtx) {
       miles: (x) => fmtMi(milesOf(x as unknown as { lat: number; lng: number })), icon: savedIcon,
       act: {
         open: (x) => { if (x.kind === 'event' && open(x.id)) return; if (/^https:\/\//.test(x.url)) window.open(x.url, '_blank', 'noopener'); },
-        remove: (x) => setSaved(saved.filter((y) => y.key !== x.key)),
+        remove: (x) => setSaved(saved.filter((y) => y.key !== x.key), x),
         bell: ctx.inApp ? (from) => document.dispatchEvent(new CustomEvent('skelly:push-settings', { detail: { from } })) : null,
         addAll: () => addAll(items),
       },

@@ -1,0 +1,18 @@
+/* Picked for you (#416, web/picks.ts): imported by web/push.ts, in its chunk, so the website never downloads it. */
+.pick-slot:empty{display:none}
+.pick-offer{display:grid;gap:10px;margin:0 0 16px;padding:16px;border-radius:16px;background:var(--panel);box-shadow:0 6px 20px rgba(21,32,43,.1)}
+.pick-offer>b{font-size:17px}.pick-offer>span,.pick-lead{color:var(--muted);font-size:15px;margin:0}
+.pick-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pick-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--accent);font:600 14px var(--body);text-align:left;overflow-wrap:anywhere}
+button.pick-chip,.pick-btn{min-height:44px;padding:0 14px;cursor:pointer}
+.pick-chip.add{border:1px dashed var(--muted);background:none;color:var(--ink)}
+.pick-tag{margin-bottom:6px;font-size:13px}
+.pick-note{display:grid;gap:6px;padding:12px;border-radius:12px;background:var(--bg)}
+.pick-note>span{color:var(--muted);font-size:14px}.pick-note .pick-chips{margin-top:4px}
+.pick-btn{border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:600 14px var(--body)}
+.pick-btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pick-btn.link{border-color:transparent;background:none;color:var(--accent)}
+.pick-pad{gap:10px;padding:0 14px 14px}.pick-pad .push-cap{padding:12px 0 0}
+.pick-more{padding-top:10px;border-top:1px solid var(--line)}
+.pick-late{font-size:14px}.pick-late b{color:var(--accent)}
+.pick-forget{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--bad);font:600 15px var(--body);cursor:pointer}

@@ -2,6 +2,7 @@
 // reminder an hour before each). Kept on this device only (web/saved.js).
 import { mount } from './mount';
 import { Icon, ICON } from './Icons';
+import { slot } from '../slots.ts';
 import { dayLabel, fmtSpan } from '../home.js';
 
 export type SavedItem = {
@@ -41,6 +42,7 @@ export function Saved(p: SavedProps) {
         {n ? <button type="button" class="sv-all" onClick={p.act.addAll}><Icon d={ICON.events} size={16} />Add all to calendar</button> : null}
         {p.act.bell ? <button type="button" class="sv-bell" aria-label="Notifications" onClick={(e) => p.act.bell?.(e.currentTarget)}><Icon d={ICON.bell} size={20} /></button> : null}
       </div>
+      {p.act.bell ? <div class="pick-slot" ref={slot('saved')} /> : null}
       {!n ? (
         <div class="empty sv-empty"><Icon d={ICON.heart} size={28} /><b>Nothing saved yet.</b><span>Tap ♡ on an event or a session and it waits here, by day.</span></div>
       ) : p.days.map((d) => (

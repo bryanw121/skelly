@@ -1,7 +1,8 @@
 // POST /api/push { token, remind, remindMinutes, changes, saved } -> 204: a phone turns push
 // notifications on, changes its switches, or saves/unsaves something (the whole Saved list is
 // sent each time). DELETE /api/push { token } -> 204: everything about that phone is deleted.
-// #376. Needs DATABASE_URL_READONLY, whose role may write push_devices and push_saves only
+// `picks` (#416): what the phone's saves add up to, only while "Picked for you" is on; off deletes it.
+// #376. Needs DATABASE_URL_READONLY, whose role may write push_devices, push_saves and push_picks only
 // (db/grants.sql); without it every call answers 503 so the app can try again later.
 import { lazyDb, redact } from '../lib/db.js';
 import { pushRequest, pushToken, registerDevice, forgetDevice } from '../lib/push.js';

@@ -5,6 +5,7 @@
 // sheet opens and never kept, with Open in Instagram as a second button.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { mount } from './mount';
+import { inApp, slot } from '../slots.ts';
 import type { SkellyEvent } from '../types';
 import { EventVisual } from './EventCard';
 import { Icon, ICON } from './Icons';
@@ -68,6 +69,7 @@ export function EventSheet(p: EventSheetProps) {
       <div class="es-head">
         <EventVisual ev={ev} size={72} dataBase={p.dataBase} />
         <div class="es-who">
+          {inApp() ? <div class="pick-slot" ref={slot('pick-tag', ev)} /> : null}
           {k ? <div class={`hm-kick ic-${icon}`}>{k}</div> : null}
           <h2 class="es-title" id="eventSheetTitle">{ev.title}</h2>
           {ev.account && avatarPath(ev) ? <div class="es-by">{ev.sourceId === 'instagram' ? 'by' : 'via'} <b>@{ev.account}</b></div> : null}
@@ -79,6 +81,7 @@ export function EventSheet(p: EventSheetProps) {
         <div class="es-fact"><Icon d={ICON.pin} size={20} /><div class="es-f1"><b>{parts[0] ?? ev.venue}</b>{parts.length > 1 || p.miles != null ? <><br /><span class="es-sub">{[...parts.slice(1), fmtMi(p.miles)].filter(Boolean).join(' · ')}</span></> : null}</div></div>
         {ev.price || isFree(ev) ? <div class="es-fact"><span class="es-cost" aria-hidden="true">$</span><div class="es-f1">{ev.price || 'Free'}</div></div> : null}
       </div>
+      {inApp() ? <div class="pick-slot" ref={slot('pick', ev)} /> : null}
       {summary ? <p class="es-what">{summary}</p> : null}
       {ig ? <IgPost key={ig} src={ig} account={ev.account} /> : null}
       {ig ? <a class="es-go alt" href={ev.sourceUrl} target="_blank" rel="noopener">Open in Instagram ↗</a>

@@ -9,7 +9,9 @@
 import { PushNotifications } from '@capacitor/push-notifications';
 import { load } from './saved.js';
 import { openSheet } from './sheets';
+import { initPicks, picksBody, picksOn, picksTapped, picksSaved, openPicks } from './picks.ts';
 import './push.css';
+import './picks.css'; // web/picks.ts, in this same chunk
 
 // The Notifications sheet and the ask card, added by the app only (the website's first load stays small).
 const MARKUP = `<dialog class="sheet" id="pushSheet" aria-labelledby="pushTitle">
@@ -22,6 +24,7 @@ const MARKUP = `<dialog class="sheet" id="pushSheet" aria-labelledby="pushTitle"
         <label class="push-row"><span><b>If it's moved or cancelled</b><small>New time, new place, or called off</small></span><input type="checkbox" id="pushChanges" role="switch"></label>
       </div>
     </div>
+    <button type="button" class="push-go" id="pushPicks"><span><b>Picked for you</b><small>New events like the ones you save</small></span><span aria-hidden="true">›</span></button>
     <p class="note" id="pushNote" role="status"></p>
   </div>
 </dialog>
@@ -40,16 +43,25 @@ const $ = (id: string) => document.getElementById(id);
 
 async function send() {
   if (!state.token) return;
-  const off = !state.remind && !state.changes;
+  const off = !state.remind && !state.changes && !picksOn();
   try {
     await fetch('/api/push', {
       method: off ? 'DELETE' : 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(off ? { token: state.token } : body(state, load())),
+      body: JSON.stringify(off ? { token: state.token } : { ...body(state, load()), picks: picksBody() }),
     });
   } catch { /* next change tries again */ }
 }
 const sync = () => { if (timer) clearTimeout(timer); timer = setTimeout(send, 1200); };
 const save = (next: Partial<PushState>) => { state = { ...state, ...next }; writeState(state); };
+
+/** "Tell me" about new picks (#416): asks iOS if it has to. Reminders stay as they were: off for someone who hadn't turned them on. */
+async function enablePicks(): Promise<boolean> {
+  if (state.token) { sync(); return true; }
+  const before = state;
+  if (!(await enable())) { state = { ...before, asked: true }; writeState(state); draw(); openSheet('pushSheet'); return false; }
+  save({ remind: false, changes: false }); draw();
+  return true;
+}
 
 async function enable(): Promise<boolean> {
   save({ asked: true });
@@ -83,17 +95,22 @@ export function initPush() {
   void PushNotifications.addListener('registrationError', () => { draw(); });
   void PushNotifications.addListener('pushNotificationActionPerformed', (a) => {
     const to = tapTarget((a.notification.data as { open?: unknown } | undefined)?.open);
+    picksTapped(to, a.notification.title);
     if (to) location.href = to;
   });
   // A phone that already allowed it registers again quietly (its token can change); never asks.
   if (state.token) void PushNotifications.checkPermissions().then((p) => { if (p.receive === 'granted') void PushNotifications.register(); });
 
   document.addEventListener('skelly:saved', (e) => {
-    const added = !!(e as CustomEvent<{ added: boolean }>).detail?.added;
+    const { added = false, item } = (e as CustomEvent<{ added?: boolean; item?: unknown }>).detail ?? {};
+    picksSaved(added, item);
     if (shouldAsk(state, added)) showAsk();
     if (state.token) sync();
   });
   document.addEventListener('skelly:push-settings', (e) => { draw(); openSheet('pushSheet', (e as CustomEvent<{ from?: Element }>).detail?.from ?? null); });
+
+  initPicks({ turnOn: enablePicks, changed: () => { if (state.token) sync(); } });
+  $('pushPicks')?.addEventListener('click', (e) => { d.close(); openPicks(e.currentTarget as Element); });
 
   $('pushAskYes')?.addEventListener('click', () => { hideAsk(); void enable(); });
   $('pushAskNo')?.addEventListener('click', () => { hideAsk(); save({ asked: true }); });

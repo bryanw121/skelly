@@ -9,4 +9,6 @@
 .push-row>span{flex:1;display:grid;gap:4px}.push-row small{color:var(--muted);font-size:14px}
 .push-row select{justify-self:start;font:16px var(--body);color:var(--accent);background:none;border:0;padding:0}
 .push-row input[type=checkbox]{width:28px;height:28px;accent-color:var(--accent)}
+.push-go{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin-top:12px;padding:10px 14px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);font:15px var(--body);text-align:left;cursor:pointer}
+.push-go>span:first-child{flex:1;display:grid;gap:4px}.push-go small{color:var(--muted);font-size:14px}
 .sv-bell{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--accent)}
