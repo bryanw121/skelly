@@ -13,7 +13,7 @@
   "functions": {
     "api/check.js": {
       "maxDuration": 10,
-      "includeFiles": "{config/regions/**,public/data/schedule.json}"
+      "includeFiles": "config/regions/**"
     },
     "api/courts.js": {
       "maxDuration": 10,

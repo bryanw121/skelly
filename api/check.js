@@ -2,43 +2,41 @@
 // For consumers to re-check one session when someone taps "Sign up". Runs as a Vercel
 // serverless function; also mounted by server.js for local dev. See README "Live API".
 import { loadSources } from '../lib/registry.js';
-import { CHECK_TIMEOUT_MS, loadPublished, runCheck } from '../lib/check.js';
-import { lazyDb, loadPublishedFromDb, redact } from '../lib/db.js';
+import { CHECK_TIMEOUT_MS, SESSION_ID, runCheck } from '../lib/check.js';
+import { lazyDb, readSession, redact } from '../lib/db.js';
 
-const PUBLISHED_TTL_MS = 60 * 1000;
+/** How long the database may take. The source gets CHECK_TIMEOUT_MS after it, and a function 10 s in all. */
+export const DB_WAIT_MS = 2000;
+/** After the database failed, this instance doesn't ask it again for this long. */
+const DOWN_MS = 30_000;
 
-/**
- * Published sessions from Schelagg's database (DATABASE_URL_READONLY), or null to fall back to
- * the published schedule.json (Pages, then the bundled copy): no database configured, a
- * database error, or no sessions written yet.
- */
-async function publishedFromDb(getDb, log) {
-  try {
-    const db = await getDb();
-    if (!db) return null;
-    const map = await loadPublishedFromDb(db);
-    return map.size ? map : null;
-  } catch (e) {
-    log(`api/check: database read failed, using the published schedule: ${redact(e?.message ?? e)}`);
-    return null;
-  }
-}
+const within = (promise, ms) => {
+  let timer;
+  return Promise.race([promise, new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${ms} ms`)), ms); })]).finally(() => clearTimeout(timer));
+};
 
 /**
- * Build a handler; tests pass stub sources / published sessions, or `db` (a lib/db.js handle;
- * null for none) to load the published sessions from. Without either, DATABASE_URL_READONLY decides.
+ * Build a handler; tests pass stub sources / published sessions (a Map), or `db` (a lib/db.js handle;
+ * null for none) to read the published session from. Without either, DATABASE_URL_READONLY decides.
  */
-export function createHandler({ sources, published, db, timeoutMs = CHECK_TIMEOUT_MS, fetch, now, log = console.warn } = {}) {
+export function createHandler({ sources, published, db, timeoutMs = CHECK_TIMEOUT_MS, dbWaitMs = DB_WAIT_MS, fetch, now, log = console.warn } = {}) {
   let cfg = sources ?? null;
-  let pub = published ? { at: Infinity, map: published } : null;
+  let downUntil = 0;
   const getSources = () => (cfg ??= loadSources().sources);
   const getDb = lazyDb(db);
-  const getPublished = async () => {
-    if (!pub || Date.now() - pub.at > PUBLISHED_TTL_MS) {
-      const map = (await publishedFromDb(getDb, log)) ?? await loadPublished({ fetch: fetch ?? globalThis.fetch });
-      pub = { at: Date.now(), map };
+  /** What was published under this id, by id; null when that can't be read (no database, or it failed). */
+  const publishedAs = async (id) => {
+    if (published) return published;
+    if (!SESSION_ID.test(id ?? '')) return new Map(); // refused by runCheck
+    if (downUntil > Date.now()) return null;
+    try {
+      const row = await within((async () => { const conn = await getDb(); return conn && { session: await readSession(conn, id) }; })(), dbWaitMs);
+      return row && new Map(row.session ? [[id, row.session]] : []);
+    } catch (e) {
+      log(`api/check: database read failed, asking the source alone: ${redact(e?.message ?? e)}`);
+      downUntil = Date.now() + DOWN_MS;
+      return null;
     }
-    return pub.map;
   };
 
   return async function handler(req, res) {
@@ -56,8 +54,9 @@ export function createHandler({ sources, published, db, timeoutMs = CHECK_TIMEOU
       return res.end(JSON.stringify({ error: 'GET only' }));
     }
     const url = new URL(req.url, 'http://local');
-    const { httpStatus, body } = await runCheck(url.searchParams.get('session'), {
-      sources: getSources(), published: await getPublished(), timeoutMs, fetch, now: now?.() ?? new Date(),
+    const id = url.searchParams.get('session');
+    const { httpStatus, body } = await runCheck(id, {
+      sources: getSources(), published: await publishedAs(id), timeoutMs, fetch, now: now?.() ?? new Date(),
     });
     res.statusCode = httpStatus;
     // CDN shares a result for a minute. A failed or timed-out check is only cached briefly.

@@ -404,7 +404,7 @@ vteam or its database.
 
 ### Live API
 
-Scheduled refreshes save their output (`public/data/schedule.json`, `occurrences.json`, `data/watch.json`, `data/health.json` and the rest) in the **database's `job_files` table** (`scripts/job-files.mjs`), never on a branch: the data leaves only through `/v1` (#330). Each job saves only the files it changed since its load, so two jobs running at once can't undo each other (#448). Each refresh also keeps a copy in GitHub's Actions cache for about a week; if the database's files are lost or wrong, run **Restore the jobs' files** (`restore-job-files.yml`) by hand: without "apply" it only says what differs, and `run` picks an older refresh's copy. Every Monday it checks that the newest copy is complete and recent. Without the database a refresh or a deploy stops and the site keeps what it shows; a refresh then opens the issue "The jobs' files: database read or write failed". The old public `data` branch is no longer read or written. Vercel deploys `main` only (`git.deploymentEnabled` in `vercel.json`): every push Vercel builds counts against its daily limit, even a skipped build. The same goes for throwaway branches: `probe/**` (one-off checks run on GitHub Actions) and `rm-*` are off too. On 7 Nov 2026 dozens of probe-branch pushes used up the Hobby plan's 100 deployments a day, and Vercel silently skipped a production deploy of `main`. A skipped deploy posts no status to GitHub; the Vercel dashboard shows it. GitHub Pages is built from `main` with the jobs' files laid over it, and `/api/check` reads the latest published schedule from Pages (falling back to the copy bundled with the function). The copies of those files on `main` are only a seed for local development.
+Scheduled refreshes save their output (`public/data/schedule.json`, `occurrences.json`, `data/watch.json`, `data/health.json` and the rest) in the **database's `job_files` table** (`scripts/job-files.mjs`), never on a branch: the data leaves only through `/v1` (#330). Each job saves only the files it changed since its load, so two jobs running at once can't undo each other (#448). Each refresh also keeps a copy in GitHub's Actions cache for about a week; if the database's files are lost or wrong, run **Restore the jobs' files** (`restore-job-files.yml`) by hand: without "apply" it only says what differs, and `run` picks an older refresh's copy. Every Monday it checks that the newest copy is complete and recent. Without the database a refresh or a deploy stops and the site keeps what it shows; a refresh then opens the issue "The jobs' files: database read or write failed". The old public `data` branch is no longer read or written. Vercel deploys `main` only (`git.deploymentEnabled` in `vercel.json`): every push Vercel builds counts against its daily limit, even a skipped build. The same goes for throwaway branches: `probe/**` (one-off checks run on GitHub Actions) and `rm-*` are off too. On 7 Nov 2026 dozens of probe-branch pushes used up the Hobby plan's 100 deployments a day, and Vercel silently skipped a production deploy of `main`. A skipped deploy posts no status to GitHub; the Vercel dashboard shows it. GitHub Pages is built from `main` with the jobs' files laid over it, and no function reads those files (`test/one-door.test.mjs`). The copies of those files on `main` are only a seed for local development.
 
 Small JSON endpoints for views that need fresher data than the hourly feed (e.g. a booking screen) or one window of it. They run as
 Vercel functions (`api/*.js`, deployed with `vercel.json`; GitHub Pages only serves the static feed, so the API exists
@@ -425,7 +425,7 @@ used as a URL: adapters only call their own fixed hosts. The source gets about 4
 {
   "id": "reclub-VONMM8",
   "sourceId": "reclub",
-  "published": true,                 // the id is in the current schedule.json
+  "published": true,                 // the id is published now; null when the database couldn't say
   "status": "scheduled",             // see below
   "checkedAt": "2026-10-25T20:00:00.000Z",
   "changes": ["start", "end"],       // only with status "changed": fields that differ from what was published
@@ -449,8 +449,9 @@ Reclub fetches that meet's page. Adapters implement it as
 `check({ sessionId, options, timezone, expected, now, fetch, signal }) -> { status, session?, changes?, checkedAt }`,
 where `expected` is the published session (if any) and `signal` aborts at the timeout.
 
-With `DATABASE_URL_READONLY` set, the published sessions come from the database; without it, or if the database fails,
-from the published `schedule.json` (Pages, then the copy bundled with the function).
+The published session comes from the database (`DATABASE_URL_READONLY`), one row by its id. Without it, or when the
+database fails or takes over 2 seconds, the source is asked alone: `published` is `null`, a moved session can't be told
+from one that's still on (Reclub) or gone (Volleyworld), and ice skating and hand-checked sessions are `unknown`.
 
 #### `GET /api/sessions` (closed)
 

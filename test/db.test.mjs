@@ -14,7 +14,7 @@ import { toOccurrences } from '../lib/occurrences.js';
 import { page, directory, holyHome, holyDetail, holyId, holySchedule } from './fixtures/public-calendars.mjs';
 import {
   wrapPglite, migrate, writeRun, persistRun, planRun, diffFields, sessionRow, occurrenceRow, sourceRows,
-  canonical, feedOrder, isPast, redact, queryOccurrences, loadPublishedFromDb, UNTRACKED_FIELDS,
+  canonical, feedOrder, isPast, redact, queryOccurrences, readSession, UNTRACKED_FIELDS,
 } from '../lib/db.js';
 
 const NOW = new Date('2026-10-25T20:00:00Z'); // Sunday 3pm in Austin
@@ -168,9 +168,9 @@ test('writeRun: the first run inserts sources, sessions, occurrences, changes an
     assert.deepEqual([runRow.ok, runRow.generated_at.toISOString(), runRow.summary, runRow.stats.added], [true, NOW.toISOString(), r.out.sources, 4]);
     assert.equal(runRow.started_at.toISOString(), new Date(NOW.getTime() - 60e3).toISOString());
 
-    // The published sessions, as /api/check wants them.
-    const published = await loadPublishedFromDb(db);
-    assert.deepEqual([...published.keys()].sort(), SESSIONS.map((s) => s.id).sort());
+    // One published session, as /api/check wants it.
+    for (const s of SESSIONS) assert.equal((await readSession(db, s.id))?.id, s.id);
+    assert.equal(await readSession(db, "x' or '1'='1"), null);
 
     // Writing the same run again (a retry) is a no-op.
     assert.deepEqual(await write(db, r), { skipped: true, generatedAt: NOW.toISOString() });
@@ -266,7 +266,7 @@ test('writeRun: a session gone at the source gets removed_at, a "removed" change
     assert.deepEqual(changes.map((c) => [c.kind, c.before === null, c.after === null]), [['added', true, false], ['removed', false, true]]);
     assert.deepEqual(changes[1].before, byId('reclub-BBB222'));
     assert.deepEqual(await occIds(db, 'reclub-BBB222'), []);
-    assert.ok(!(await loadPublishedFromDb(db)).has('reclub-BBB222'));
+    assert.equal(await readSession(db, 'reclub-BBB222'), null, 'no longer published');
 
     // It comes back: added again, removed_at cleared, first_seen_at kept.
     const back = new Date(NOW.getTime() + 2 * HOUR);
@@ -415,8 +415,8 @@ const shiftNov = (t) => t.replace(/202611(\d\d)/g, (m, d) => (+d <= 21 ? `202610
 
     const schedule = JSON.parse(readFileSync(paths.out, 'utf8'));
     const feed = JSON.parse(readFileSync(paths.feed, 'utf8'));
-    const published = await loadPublishedFromDb(db);
-    assert.deepEqual(new Map(schedule.sessions.map((s) => [s.id, s])), published);
+    const stored = await db.query('select data from sessions where removed_at is null');
+    assert.deepEqual(new Map(schedule.sessions.map((s) => [s.id, s])), new Map(stored.map((r) => [r.data.id, r.data])));
     // Each sport's query returns exactly that sport's part of the feed.
     for (const sport of ['volleyball', 'ice_skating', 'pickleball']) {
       const q = await queryOccurrences(db, { sport, region: 'austin', from: '2026-10-25', to: '2026-11-30' });
