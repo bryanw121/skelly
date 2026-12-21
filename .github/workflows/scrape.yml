@@ -227,6 +227,20 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: node scripts/job-files.mjs put scrape
+      # And a copy in the Actions cache, whether that save worked or not: the database is the files' only home,
+      # and its free plan can only go back 6 hours. One entry a run, about 1 MB; GitHub drops one nobody has read
+      # for 7 days. Put back by hand with restore-job-files.yml, which also checks every week that it could.
+      - name: Copy this run's files for the backup
+        id: copy
+        continue-on-error: true
+        run: node scripts/job-files.mjs copy
+      - name: Keep the backup
+        if: steps.copy.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: job-files-backup
+          key: job-files-${{ github.run_id }}-${{ github.run_attempt }}
       # The database gets the events just published, so /v1 and the push alerts say what the site says
       # (#330). Until Dec 19 2026 they were loaded once a day, so a cancelled event could stay in /v1,
       # and its alert wait, for a day. This run's own feed, never a newer run's: one refresh at a time
