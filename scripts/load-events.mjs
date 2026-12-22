@@ -17,7 +17,7 @@ import { loadEnv, repoPath } from '../lib/paths.js';
 import { persistEvents } from '../lib/events.js';
 import { eventParts } from '../lib/city-parts.js';
 import { publishedEvents } from '../lib/event-publish.js';
-import { readCheckedEvents, readEventDays } from '../lib/event-fixes.js';
+import { readCheckedEvents, readEventDays, readInstagramAccounts } from '../lib/event-fixes.js';
 import { feedToday, loadRegions } from '../lib/regions.js';
 
 loadEnv();
@@ -34,7 +34,7 @@ if (!existsSync(OUT)) {
 
 const whole = JSON.parse(readFileSync(OUT, 'utf8'));
 const regions = loadRegions().map((r) => r.info);
-const pub = publishedEvents(whole.events, { eventDays: readEventDays(), checked: readCheckedEvents(), regions, today: feedToday(new Date()) });
+const pub = publishedEvents(whole.events, { eventDays: readEventDays(), checked: readCheckedEvents(), regions, today: feedToday(new Date()), instagram: readInstagramAccounts() });
 for (const line of pub.log) console.log(line);
 const feed = { ...whole, events: pub.events };
 

@@ -19,6 +19,11 @@
   plainly gives an event word, a date after the post and a place (a 📍 line, "at <Place>", or the
   account's `venue`); anything unclear is skipped. The event links to the post and carries our own
   one-line description, never the caption. Without the secrets the step is skipped.
+- **Cleaning up posts** (`lib/event-posts.js`, when the feed is published): a post that isn't an
+  event (a call for vendors, a cancellation) is left out; one is listed in a city only when its
+  place, title, account or pin says so (never just by default); an account's posts about one day
+  and place are one event; a title like "YOU GUYS" becomes "Holiday event at Flipstone". The
+  deploy log has a `post:` line for each. Works per region, from its towns.
 - **Profile pictures** (`lib/avatars.js`): a small copy of each credited account's picture is kept
   under `data/avatars/` (Instagram's links expire; refreshed weekly) and its path is stamped on
   that account's events (`avatar`, `account`). The pictures are kept between refreshes in GitHub's
