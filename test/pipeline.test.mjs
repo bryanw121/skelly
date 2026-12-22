@@ -377,6 +377,8 @@ test('scrape pipeline: hand-checked pages are watched and flagged when they chan
   assert.equal(changed.schedule.sessions.find((s) => s.id === 'manual-sand-sun').sourceChanged, REF);
   assert.equal(readJson(ws.paths.watch)['https://example.test/sand'].changedOn, REF);
   assert.notEqual(readJson(ws.paths.watch)['https://example.test/sand'].hash, watch1['https://example.test/sand'].hash);
+  // The report says what changed, so nobody has to open the page to find out (#504).
+  assert.match(readFileSync(ws.paths.changes, 'utf8'), /manual-sand-sun: its source page changed on 2026-10-25\. What changed, new: “Moved to 8pm”; gone: “7pm, \$10”\. Re-check it/);
 });
 
 test('scrape pipeline: a source that still scrapes but changed what it sends is reported once', async () => {
