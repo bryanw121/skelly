@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { repoPath } from '../lib/paths.js';
 import { splitEvents } from '../lib/events-split.js';
 import { publishedEvents } from '../lib/event-publish.js';
-import { readCheckedEvents, readEventDays } from '../lib/event-fixes.js';
+import { readCheckedEvents, readEventDays, readInstagramAccounts } from '../lib/event-fixes.js';
 import { feedToday, loadRegions } from '../lib/regions.js';
 
 const dir = process.argv[2] ?? repoPath('public/data');
@@ -16,7 +16,7 @@ if (!existsSync(src)) { console.log('No events.json; nothing to split.'); proces
 const whole = JSON.parse(readFileSync(src, 'utf8'));
 const pub = publishedEvents(whole.events, {
   eventDays: readEventDays(), checked: readCheckedEvents(process.env.CHECKED_EVENTS_DIR || undefined),
-  regions: loadRegions().map((r) => r.info), today: feedToday(new Date()),
+  regions: loadRegions().map((r) => r.info), today: feedToday(new Date()), instagram: readInstagramAccounts(),
 });
 for (const line of pub.log) console.log(line);
 const feed = { ...whole, events: pub.events };
