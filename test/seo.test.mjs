@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { repoPath } from '../lib/paths.js';
-import { SITE, cityPage, homePage, seoCities, sitemap } from '../lib/seo.js';
+import { SITE, checkSearch, cityPage, homePage, seoCities, sitemap } from '../lib/seo.js';
 
 const html = readFileSync(repoPath('web/index.html'), 'utf8');
 const cities = seoCities();
@@ -41,4 +41,14 @@ test('vercel.json serves /<city> after every other address, and robots.txt names
     assert.ok(!existsSync(repoPath(`web/${c.id}.html`)) && !['data', 'app', 'maps', 'api'].includes(c.id));
   }
   assert.ok(readFileSync(repoPath('public/robots.txt'), 'utf8').includes(`Sitemap: ${SITE}/sitemap.xml`));
+});
+
+test('checkSearch: fails when the named address redirects, or a page is missing', async () => {
+  const site = (at, body) => ({ fetch: async (u) => { const r = new Response(body(new URL(u).pathname)); Object.defineProperty(r, 'url', { value: at + new URL(u).pathname }); return r; } });
+  const pages = (p) => (p === '/' ? homePage(html, cities) : sitemap(cities));
+  assert.equal((await checkSearch('https://skellyevents.com', site(SITE, pages))).ok, true);
+  const moved = await checkSearch('https://skellyevents.com', site('https://skellyevents.com', pages));
+  assert.equal(moved.ok, false);
+  assert.match(moved.detail, /answers at https:\/\/skellyevents\.com/);
+  assert.equal((await checkSearch(SITE, site(SITE, () => 'nope'))).ok, false);
 });
