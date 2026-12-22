@@ -48,3 +48,24 @@ export async function twice(look, say) {
   try { return await look(); } catch (e) { say(`${e.message}. Looking once more in a fresh browser.`); }
   return look();
 }
+
+/**
+ * A published file as JSON. A server error or a dropped connection is asked again (after 2 s, 4, 8,
+ * 16: about half a minute), because GitHub Pages can answer 503 for a few seconds right after a
+ * deploy (Dec 22 2026, #522: `data/index.json: HTTP 503` seven seconds after it). A 404 or another
+ * 4xx fails at once: that is the site, not the moment. Each retry is said.
+ */
+export async function getJson(url, { tries = 5, say = () => {}, get = fetch, wait = (t) => new Promise((r) => setTimeout(r, t)) } = {}) {
+  for (let n = 1; ; n++) {
+    let res, why;
+    try { res = await get(url, { headers: { 'cache-control': 'no-cache' } }); } catch (e) { why = e.message; }
+    if (res?.ok) return res.json();
+    if (res) {
+      why = `HTTP ${res.status}`;
+      if (res.status < 500) throw new Error(`${url}: ${why}`);
+    }
+    if (n >= tries) throw new Error(`${url}: ${why} (${n} tries)`);
+    say(`${url}: ${why}. Asking again.`);
+    await wait(2000 * 2 ** (n - 1));
+  }
+}

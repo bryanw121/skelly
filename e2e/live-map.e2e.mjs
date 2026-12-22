@@ -14,16 +14,13 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { appendFileSync } from 'node:fs';
 import { chromium } from 'playwright';
-import { pageState, twice, untilUp, within } from './live-map-look.mjs';
+import { getJson as getUrl, pageState, twice, untilUp, within } from './live-map-look.mjs';
 
 const SITE = (process.env.SITE_URL || 'https://bryanw121.github.io/skelly/').replace(/\/?$/, '/');
 let index, maps;
 
-const getJson = async (path) => {
-  const res = await fetch(new URL(path, SITE), { headers: { 'cache-control': 'no-cache' } });
-  assert.equal(res.ok, true, `${path}: HTTP ${res.status}`);
-  return res.json();
-};
+/** A published file; a server error is asked again and said (#522). */
+const getJson = (path) => getUrl(new URL(path, SITE).href, { say });
 
 before(async () => {
   index = await getJson('data/index.json');

@@ -1,7 +1,8 @@
 // The live map check says what went wrong, and only fails on what it sees twice (#480).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { notUp, twice, untilUp, within } from '../e2e/live-map-look.mjs';
+import { getJson, notUp, twice, untilUp, within } from '../e2e/live-map-look.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const UP = { frame: true, canvas: true, hidden: false, note: null };
 /** A clock that only moves when something waits a short while (the 5 s no-answer limit stays pending). */
@@ -39,4 +40,30 @@ test('live map check: one bad look is said and tried again; two fail', async () 
 test('live map check: a look that never ends is cut off', async () => {
   assert.equal(await within(Promise.resolve('ok'), 1000, 'late'), 'ok');
   await assert.rejects(within(new Promise(() => {}), 5, 'houston: the page did not answer'), /did not answer/);
+});
+
+// Dec 22 2026 (#522): GitHub Pages answered 503 for data/index.json seven seconds after a deploy,
+// and the check failed on that one answer and opened an issue.
+const answer = (status, body = {}) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
+test('live map check: a server error right after a deploy is asked again and said; a 404 fails at once', async () => {
+  const said = [], waits = []; let n = 0;
+  const got = await getJson('https://x/data/index.json', { say: (s) => said.push(s), wait: async (ms) => waits.push(ms),
+    get: async () => (++n < 3 ? answer(503) : answer(200, { regions: [] })) });
+  assert.deepEqual(got, { regions: [] });
+  assert.deepEqual(waits, [2000, 4000]);
+  assert.deepEqual(said, ['https://x/data/index.json: HTTP 503. Asking again.', 'https://x/data/index.json: HTTP 503. Asking again.']);
+
+  n = 0;
+  await assert.rejects(getJson('https://x/a.json', { wait: async () => {}, get: async () => { n++; return answer(404); } }), { message: 'https://x/a.json: HTTP 404' });
+  assert.equal(n, 1);
+  await assert.rejects(getJson('https://x/a.json', { wait: async () => {}, get: async () => { throw new Error('fetch failed'); } }), { message: 'https://x/a.json: fetch failed (5 tries)' });
+});
+
+test('live map check: every live check reads files through getJson, so none fails on one server error', () => {
+  const live = readdirSync(new URL('../e2e/', import.meta.url)).filter((f) => /^live-.*\.e2e\.mjs$/.test(f));
+  assert.ok(live.length > 0);
+  for (const f of live) {
+    const src = readFileSync(new URL(`../e2e/${f}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(src, /\bfetch\(/, `${f} calls fetch() itself: use getJson from live-map-look.mjs (#522)`);
+  }
 });
