@@ -238,6 +238,36 @@ test('readEventSources follow: a listing\'s linked event pages are read (robots.
   assert.equal(asked.length, 1 + FOLLOW_MAX);
 });
 
+test('readEventSources follow: what happened to the event pages is said, and none read is a failed read (#518)', async () => {
+  const { followNote } = await import('../lib/event-sources.js');
+  const { markShortAnswers } = await import('../lib/hedging.js');
+  const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
+  const at = { '@type': 'Place', name: 'Zilker Park', address: { '@type': 'PostalAddress', streetAddress: '2100 Barton Springs Rd', addressLocality: 'Austin' } };
+  const featured = (n) => ({ '@type': 'ListItem', item: { '@type': 'Event', name: `Holiday Market ${n}`, url: `https://v.test/event/holiday-market-${n}/${900 + n}/`, startDate: '2026-12-19', location: at } });
+  const listing = `${ld({ '@type': 'ItemList', itemListElement: [1, 2, 3].map(featured) })}
+    ${[1, 2, 3, 4].map((i) => `<a href="/event/linked-${i}/${1000 + i}/">x</a>`).join(' ')}`;
+  const src = { id: 'v', name: 'Visit Test', urls: ['https://v.test/events/'], follow: '^/event/[^/]+/\\d+/$' };
+  const regions = [{ id: 'austin', name: 'Austin, TX', center: REGION.center, radiusKm: 60 }];
+  const blocked = async (u) => (u.endsWith('/events/') ? { ok: true, status: 200, text: listing } : { ok: false, status: 403, text: '' });
+  // Every linked page refused: the 3 featured events alone are not a good read, whatever last time had.
+  const [r] = await readEventSources({ sources: [src] }, { get: blocked, today: TODAY, regions, allowed: async () => true });
+  assert.equal(r.ok, false);
+  assert.equal(r.events.length, 3, 'what was read still counts');
+  assert.deepEqual(r.followed, { links: 4, read: 0, closed: 0, failed: 4, last: 403 });
+  assert.match(r.error, /none of its 4 event pages read/);
+  assert.equal(followNote(r.followed), 'event pages: 0 of 4 read, 4 failed (last: 403)');
+  // robots.txt closing them is said too.
+  const [c] = await readEventSources({ sources: [src] }, { get: blocked, today: TODAY, regions, allowed: async (u) => u.endsWith('/events/') });
+  assert.equal(followNote(c.followed), 'event pages: 0 of 4 read, 4 closed by robots.txt');
+  // A short answer names its event pages, so the issue it opens says where to look.
+  const some = async (u) => (u.endsWith('/events/') ? { ok: true, status: 200, text: listing } : u.includes('linked-1') ? { ok: true, status: 200, text: '' } : { ok: false, status: 429, text: '' });
+  const [s] = await readEventSources({ sources: [src] }, { get: some, today: TODAY, regions, allowed: async () => true });
+  assert.equal(s.ok, true);
+  const before = { events: Array.from({ length: 7 }, (_, i) => ({ sourceId: 'v', startDate: '2026-12-20', title: `e${i}` })) };
+  const [short] = markShortAnswers([s], before, TODAY);
+  assert.equal(short.error, 'short answer: 3 upcoming events, 7 last time (kept the last ones); event pages: 1 of 4 read, 3 failed (last: 429)');
+});
+
 test('sameEvent / mergeEvents: listings from two cities are never one event, so no pin or venue crosses cities', () => {
   // Dec 2026: Visit Austin's Miracle on 5th Street took a Tacoma church's pin and was listed in Seattle.
   const miracle = { title: 'A Christmas Miracle Pop-Up Bar', startDate: '2026-11-12', endDate: '2026-12-30', venue: 'The Eleanor', source: 'Visit Austin', sourceId: 'visit-austin', sourceUrl: 'https://www.austintexas.org/event/miracle/380007/', region: 'austin' };
