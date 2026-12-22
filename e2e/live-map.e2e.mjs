@@ -19,6 +19,9 @@ import { getJson as getUrl, pageState, twice, untilUp, within } from './live-map
 const SITE = (process.env.SITE_URL || 'https://bryanw121.github.io/skelly/').replace(/\/?$/, '/');
 let index, maps;
 
+/** In the log, and on the run's page on GitHub. */
+const say = (line) => { console.log(line); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- Live map: ${line}\n`); };
+
 /** A published file; a server error is asked again and said (#522). */
 const getJson = (path) => getUrl(new URL(path, SITE).href, { say });
 
@@ -76,9 +79,6 @@ async function check(browser, region, schedule, pinnable) {
   assert.deepEqual(errors, [], `${region.id}: script errors`);
   console.log(`${region.id}: tiles ${[...new Set(tileStatus)].join('/')}, up to ${mostPins} pins a day, ${pinnable} pinnable sessions`);
 }
-
-/** In the log, and on the run's page on GitHub. */
-const say = (line) => { console.log(line); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- Live map: ${line}\n`); };
 
 test('live: each region\'s map loads its tiles, draws, and pins this week\'s venues', async () => {
   const broken = [];
