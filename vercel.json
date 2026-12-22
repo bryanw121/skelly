@@ -90,6 +90,10 @@
     {
       "source": "/maps/:path*",
       "destination": "https://bryanw121.github.io/skelly/maps/:path*"
+    },
+    {
+      "source": "/:city([a-z-]+)",
+      "destination": "/:city.html"
     }
   ]
 }
