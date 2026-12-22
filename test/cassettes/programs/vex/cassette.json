@@ -1,80 +1,108 @@
 {
- "recordedAt": "2026-11-24T03:01:17.648Z",
+ "recordedAt": "2026-12-22T17:41:07.729Z",
  "meta": {
   "unit": "programs:vex",
-  "now": "2026-11-24T03:01:17.648Z",
-  "count": 2
+  "now": "2026-12-22T17:41:07.729Z",
+  "count": 1
  },
  "requests": [
   {
    "method": "GET",
    "url": "https://vexvolleyball.com/",
+   "location": "https://www.vexvolleyball.com/",
+   "status": 301,
+   "contentType": "text/plain",
+   "body": "a4c6b54ce201.txt"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.vexvolleyball.com/",
    "status": 200,
    "contentType": "text/html",
-   "body": "a4c6b54ce201.html"
+   "body": "3d4a4b9ca81c.html"
   },
   {
    "method": "GET",
    "url": "https://vexvolleyball.com/league",
+   "location": "https://www.vexvolleyball.com/league",
+   "status": 301,
+   "contentType": "text/plain",
+   "body": "46111096c179.txt"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.vexvolleyball.com/league",
    "status": 200,
    "contentType": "text/html",
-   "body": "46111096c179.html"
+   "body": "9144923915d0.html"
   },
   {
    "method": "GET",
    "url": "https://vexvolleyball.com/tournaments-2",
+   "location": "https://www.vexvolleyball.com/tournaments-2",
+   "status": 301,
+   "contentType": "text/plain",
+   "body": "0d7d78abcbec.txt"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.vexvolleyball.com/tournaments-2",
+   "location": "/tournaments",
+   "status": 302,
+   "contentType": "text/plain",
+   "body": "f562d8afe96f.txt"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.vexvolleyball.com/tournaments",
    "status": 200,
    "contentType": "text/html",
-   "body": "0d7d78abcbec.html"
+   "body": "cc1a3cfea01a.html"
   },
   {
    "method": "GET",
    "url": "https://vexvolleyball.com/tournaments",
-   "status": 200,
-   "contentType": "text/html",
-   "body": "289339418eb5.html"
+   "location": "https://www.vexvolleyball.com/tournaments",
+   "status": 301,
+   "contentType": "text/plain",
+   "body": "289339418eb5.txt"
   },
   {
    "method": "GET",
-   "url": "https://vexvolleyball.com/koi",
+   "url": "https://www.vexvolleyball.com/tournaments",
    "status": 200,
    "contentType": "text/html",
-   "body": "e267a1252ce1.html"
+   "body": "cc1a3cfea01a.html"
   },
   {
    "method": "GET",
-   "url": "https://vexvolleyball.com/qilin",
-   "status": 200,
-   "contentType": "text/html",
-   "body": "ca2543c6bb2f.html"
+   "url": "https://vexvolleyball.com/mini",
+   "location": "https://www.vexvolleyball.com/mini",
+   "status": 301,
+   "contentType": "text/plain",
+   "body": "ed3b37371445.txt"
   },
   {
    "method": "GET",
-   "url": "https://vexvolleyball.com/dragon",
+   "url": "https://www.vexvolleyball.com/mini",
    "status": 200,
    "contentType": "text/html",
-   "body": "92587a3e921a.html"
-  },
-  {
-   "method": "GET",
-   "url": "https://vexvolleyball.com/6-feet-and-under-1",
-   "status": 200,
-   "contentType": "text/html",
-   "body": "4f5ffa6197fd.html"
-  },
-  {
-   "method": "GET",
-   "url": "https://vexvolleyball.com/6-feet-and-under",
-   "status": 200,
-   "contentType": "text/html",
-   "body": "b733eb409c9a.html"
+   "body": "a12130265440.html"
   },
   {
    "method": "GET",
    "url": "https://vexvolleyball.com/about",
+   "location": "https://www.vexvolleyball.com/about",
+   "status": 301,
+   "contentType": "text/plain",
+   "body": "1b97937477e8.txt"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.vexvolleyball.com/about",
    "status": 200,
    "contentType": "text/html",
-   "body": "1b97937477e8.html"
+   "body": "880d39f6ea23.html"
   }
  ]
 }
