@@ -26,7 +26,8 @@ createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://local').pathname);
   try {
     if (API[path]) return await API[path](req, res);
-    const file = normalize(join(PUBLIC, path === '/' ? 'index.html' : path));
+    // /austin is austin.html, as in vercel.json.
+    const file = normalize(join(PUBLIC, path === '/' ? 'index.html' : /^\/[a-z-]+$/.test(path) ? `${path}.html` : path));
     const rel = relative(PUBLIC, file);
     if (rel.startsWith('..') || isAbsolute(rel)) throw new Error('outside dist');
     const body = await readFile(file);

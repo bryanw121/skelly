@@ -6,6 +6,7 @@ import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { fileURLToPath } from 'node:url';
 import { rmSync } from 'node:fs';
+import { cityPage, homePage, seoCities, sitemap } from './lib/seo.js';
 import { join } from 'node:path';
 
 const web = (f) => fileURLToPath(new URL(`./web/${f}`, import.meta.url));
@@ -49,11 +50,25 @@ const appOnly = (mode) => ({
 /** The notes in web/*.html are for whoever edits them: pages go out without (1.4 KB of the first load, web/perf-budget.json). */
 const noNotes = { name: 'skelly-no-notes', transformIndexHtml: { order: 'post', handler: (html) => html.replace(/\s*<!--[^]*?-->/g, '') } };
 
+/** What Google reads (lib/seo.js): the home page's tags, a page per city in config/regions, and sitemap.xml. The app's build has none of it. */
+const search = (mode) => ({
+  name: 'skelly-search',
+  enforce: 'post',
+  generateBundle(_, bundle) {
+    if (mode === 'app') return;
+    const index = bundle['index.html'], cities = seoCities();
+    const html = String(index.source);
+    for (const c of cities) this.emitFile({ type: 'asset', fileName: `${c.id}.html`, source: cityPage(html, c) });
+    index.source = homePage(html, cities);
+    this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(cities) });
+  },
+});
+
 export default defineConfig(({ mode }) => ({
   root: 'web',
   publicDir: '../public',
   base: './',
-  plugins: [preact(), api(), appOnly(mode), noNotes],
+  plugins: [preact(), api(), appOnly(mode), noNotes, search(mode)],
   // Which build a bundle is (web/live-update.js compares it with skellyevents.com/app/update.json).
   define: { __APP_BUILD__: JSON.stringify((process.env.APP_BUILD || 'dev').slice(0, 12)) },
   build: {

@@ -388,7 +388,7 @@ test('site: pickleball level chips read words, DUPR numbers and "Level N", and s
 
 test('site: today\'s schedule renders in Austin time with freshness labels and sign-up links', async () => {
   await open();
-  assert.equal(await page.title(), 'Skelly');
+  assert.match(await page.title(), /^Skelly: /);
   assert.equal(await page.locator('#dayTitle').textContent(), 'Today · Sunday, Oct 25');
   // Older of the two refreshes (sessions 4:13pm, courts 4:55pm) against the 5pm clock.
   assert.equal(await page.locator('#asof').textContent(), 'Last updated 47 min ago');
@@ -3092,6 +3092,29 @@ test('site: Map has a way back: ☰ List and Back return to the same list, day a
 
 // #258: a phone opening Events downloads only what Events needs to draw (no map library), within
 // the first-load budget, and its first rows appear within the time budget on a 4x slower CPU.
+test('site: a city page (/austin) opens that city\'s Events at the usual address, whatever was open last (lib/seo.js)', async () => {
+  context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, timezoneId: 'America/Chicago', locale: 'en-US' });
+  page = await context.newPage();
+  await page.clock.setFixedTime(CLOCK);
+  await page.route('**/*', (route) => {
+    const u = new URL(route.request().url());
+    if (u.origin !== origin) return route.abort();
+    const json = (v) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(v) });
+    if (u.pathname === '/data/index.json') return json(MAP_INDEX);
+    if (u.pathname === '/data/events.json') return json(EVENTS);
+    if (u.pathname.startsWith('/api/')) return route.fulfill({ status: 404, body: '' });
+    return route.continue();
+  });
+  await page.addInitScript(() => localStorage.setItem('vatx', JSON.stringify({ region: 'dallas', section: 'sports' })));
+  await page.goto(`${origin}/austin`);
+  await page.locator(EV_WAIT).first().waitFor({ state: 'attached' });
+  const u = new URL(page.url());
+  assert.equal(u.pathname, '/');
+  assert.equal(u.searchParams.get('view'), 'events');
+  assert.match(await page.title(), /^Austin events/);
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('vatx')).region), 'austin');
+});
+
 test('site: first-load budget: a phone opening Events stays within web/perf-budget.json, without the map library (#258)', async () => {
   const budget = JSON.parse(readFileSync(new URL('../web/perf-budget.json', import.meta.url), 'utf8'));
   context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, timezoneId: 'America/Chicago', locale: 'en-US' });
