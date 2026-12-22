@@ -67,3 +67,29 @@ test('live map check: every live check reads files through getJson, so none fail
     assert.doesNotMatch(src, /\bfetch\(/, `${f} calls fetch() itself: use getJson from live-map-look.mjs (#522)`);
   }
 });
+
+// Dec 22 2026 (#524): #523 called `say` from `before()` ahead of its `const`, so the live check
+// threw "Cannot access 'say' before initialization" on its first deploy. The check itself now runs
+// here, against a stand-in site on this machine with no regions, whose first answer is a 503.
+test('live map check: the check itself starts, and gets past a 503, against a site with no regions', async () => {
+  const { createServer } = await import('node:http');
+  const { execFile } = await import('node:child_process');
+  let first = true;
+  const server = createServer((req, res) => {
+    if (req.url.startsWith('/data/index.json') && first) { first = false; res.writeHead(503); return res.end(); }
+    const body = req.url.startsWith('/data/index.json') ? { regions: [] } : req.url.startsWith('/maps/maps.json') ? { maps: [] } : null;
+    res.writeHead(body ? 200 : 404, { 'content-type': 'application/json' });
+    res.end(body ? JSON.stringify(body) : '');
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  try {
+    const site = `http://127.0.0.1:${server.address().port}/`;
+    const file = new URL('../e2e/live-map.e2e.mjs', import.meta.url).pathname;
+    const env = { ...process.env, SITE_URL: site, GITHUB_STEP_SUMMARY: '' };
+    delete env.NODE_TEST_CONTEXT; // or the child thinks it is part of this run and skips its tests
+    const { code, out } = await new Promise((done) => execFile(process.execPath, [file], { env },
+      (e, stdout, stderr) => done({ code: e ? e.code : 0, out: stdout + stderr })));
+    assert.equal(code, 0, out);
+    assert.match(out, /data\/index\.json: HTTP 503\. Asking again\./);
+  } finally { server.close(); }
+});
