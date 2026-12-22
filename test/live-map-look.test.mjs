@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { getJson, notUp, twice, untilUp, within } from '../e2e/live-map-look.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const UP = { frame: true, canvas: true, hidden: false, note: null };
 /** A clock that only moves when something waits a short while (the 5 s no-answer limit stays pending). */
@@ -84,7 +85,7 @@ test('live map check: the check itself starts, and gets past a 503, against a si
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   try {
     const site = `http://127.0.0.1:${server.address().port}/`;
-    const file = new URL('../e2e/live-map.e2e.mjs', import.meta.url).pathname;
+    const file = fileURLToPath(new URL('../e2e/live-map.e2e.mjs', import.meta.url)); // .pathname breaks on Windows
     const env = { ...process.env, SITE_URL: site, GITHUB_STEP_SUMMARY: '' };
     delete env.NODE_TEST_CONTEXT; // or the child thinks it is part of this run and skips its tests
     const { code, out } = await new Promise((done) => execFile(process.execPath, [file], { env },
