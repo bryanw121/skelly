@@ -5,50 +5,6 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 NAME:The - PROGRAM
 X-WR-CALNAME:The - PROGRAM
-BEGIN:VTIMEZONE
-TZID:America/Chicago
-TZURL:http://tzurl.org/zoneinfo-outlook/America/Chicago
-X-LIC-LOCATION:America/Chicago
-BEGIN:DAYLIGHT
-TZOFFSETFROM:-0600
-TZOFFSETTO:-0500
-TZNAME:CDT
-DTSTART:19700308T020000
-RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
-END:DAYLIGHT
-BEGIN:STANDARD
-TZOFFSETFROM:-0500
-TZOFFSETTO:-0600
-TZNAME:CST
-DTSTART:19701101T020000
-RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:event_317780682@meetup.com
-SEQUENCE:1
-DTSTAMP:20261216T200217Z
-DTSTART;TZID=America/Chicago:20261219T120000
-DTEND;TZID=America/Chicago:20261219T140000
-SUMMARY:Volleyball Christmas Classic Tournament
-DESCRIPTION:The - PROGRAM\n🔗 Registration is LIVE at [theprogramvb.com]
- (theprogramvb.com)\n\nTHE — PROGRAM Christmas Classic ❄️🏐\n\nWe
- ’re hitting the court this winter for a tournament with a purpose. Compe
- te\, have fun\, and help us raise funds to support THE — PROGRAM Volleyb
- all Club as we continue creating affordable competitive opportunities for 
- athletes.\n\n📅 Saturday\, December 19\n⏰ 12–2 PM\n📍 Intentional 
- Sports — North Austin\n🏐 Open to All\n💰 100 per team \\| $15 Indy 
- Player\n🔥 3-4 Guaranteed Matches + Playoffs\n🏆 Championship Medals\n
- \nBring your squad or sign up Indy\, and we’ll get you on a team.\n\n8 T
- EAM MAX — spots are limited.\n\n🔗 Registration is LIVE at theprogramv
- b.com\n\nCompete. Support the club. Be part of THE — PROGRAM. 🖤🏐
-URL;VALUE=URI:https://www.meetup.com/the-program-adult-volleyball-training
- /events/317780682/
-STATUS:CONFIRMED
-CREATED:20261210T212726Z
-LAST-MODIFIED:20261210T212726Z
-CLASS:PUBLIC
-END:VEVENT
 X-ORIGINAL-URL:https://www.meetup.com/the-program-adult-volleyball-trainin
  g/events/ical/
 X-WR-CALNAME:The - PROGRAM
