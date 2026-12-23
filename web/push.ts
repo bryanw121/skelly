@@ -10,6 +10,7 @@ import { PushNotifications } from '@capacitor/push-notifications';
 import { load } from './saved.js';
 import { openSheet } from './sheets';
 import { initPicks, picksBody, picksOn, picksTapped, picksSaved, openPicks } from './picks.ts';
+import { rateSaved } from './rate.ts';
 import './push.css';
 import './picks.css'; // web/picks.ts, in this same chunk
 
@@ -106,6 +107,7 @@ export function initPush() {
     picksSaved(added, item);
     if (shouldAsk(state, added)) showAsk();
     if (state.token) sync();
+    rateSaved(added, item);
   });
   document.addEventListener('skelly:push-settings', (e) => { draw(); openSheet('pushSheet', (e as CustomEvent<{ from?: Element }>).detail?.from ?? null); });
 

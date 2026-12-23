@@ -1,6 +1,7 @@
 import SwiftUI
 import Capacitor
 import CoreLocation
+import StoreKit
 import WebKit
 import WidgetKit
 
@@ -19,11 +20,13 @@ public final class SkellyBridgeViewController: CAPBridgeViewController {
     /// A link that arrived before the web view was ready (the widget opened the app from cold).
     static var pending: String?
     private let location = PageLocation()
+    private let review = PageReview()
     private var loading: NSKeyValueObservation?
 
     /// Before the first page loads: the page finds the app's location when it starts.
     public override func capacitorDidLoad() {
         webView?.configuration.userContentController.addScriptMessageHandler(location, contentWorld: .page, name: "skellyLocation")
+        webView?.configuration.userContentController.addScriptMessageHandler(review, contentWorld: .page, name: "skellyReview")
     }
 
     public override func viewDidLoad() {
@@ -141,4 +144,15 @@ final class PageLocation: NSObject, WKScriptMessageHandlerWithReply, CLLocationM
         if let at = locations.last { finish(answer(at), nil) }
     }
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) { finish(nil, "unavailable") }
+}
+
+/// Apple's own App Store rating box, when the page asks (web/rate.ts, Dec 23 2026). iOS decides whether
+/// it shows: at most three times a year, and never in a TestFlight build.
+final class PageReview: NSObject, WKScriptMessageHandlerWithReply {
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage, replyHandler: @escaping (Any?, String?) -> Void) {
+        guard message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.host == "localhost", message.body as? String == "ask" else { replyHandler(nil, "not allowed"); return }
+        guard let scene = message.webView?.window?.windowScene, scene.activationState == .foregroundActive else { replyHandler(nil, "no window"); return }
+        SKStoreReviewController.requestReview(in: scene)
+        replyHandler("asked", nil)
+    }
 }
