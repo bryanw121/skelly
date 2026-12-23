@@ -379,6 +379,29 @@ test('scrape pipeline: hand-checked pages are watched and flagged when they chan
   assert.notEqual(readJson(ws.paths.watch)['https://example.test/sand'].hash, watch1['https://example.test/sand'].hash);
   // The report says what changed, so nobody has to open the page to find out (#504).
   assert.match(readFileSync(ws.paths.changes, 'utf8'), /manual-sand-sun: its source page changed on 2026-10-25\. What changed, new: “Moved to 8pm”; gone: “7pm, \$10”\. Re-check it/);
+
+  // A bot check in its place is a page that can't be read, not a change (Hanovers, Dec 23): the page's
+  // hash and text stay, and the report says it can't be watched.
+  const kept = readJson(ws.paths.watch)['https://example.test/sand'];
+  const sgcaptcha = '<html><head><meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/?r=%2Fsand"></head><body><h1>One moment, please...</h1><p>Please wait while your request is being verified...</p></body></html>';
+  const blocked = await scrape({ ws, sources: apiOnly, fetch: network({ pages: { '/sand': sgcaptcha } }) });
+  const wb = readJson(ws.paths.watch)['https://example.test/sand'];
+  assert.deepEqual([wb.hash, wb.text, wb.changedOn], [kept.hash, kept.text, kept.changedOn]);
+  assert.equal(wb.error, "the site showed SiteGround's bot check instead of the page");
+  const sb = blocked.schedule.sessions.find((s) => s.id === 'manual-sand-sun');
+  assert.equal(sb.watchError, wb.error);
+  assert.match(readFileSync(ws.paths.changes, 'utf8'), /manual-sand-sun: its source page can't be watched \(the site showed SiteGround's bot check/);
+  assert.doesNotMatch(readFileSync(ws.paths.changes, 'utf8'), /One moment/);
+
+  // A bot check kept as the page's text before this (live, Dec 23) is never quoted as what went.
+  const w = readJson(ws.paths.watch);
+  w['https://example.test/sand'] = { ...w['https://example.test/sand'], hash: 'ab9e884de88c8659', text: 'One moment, please...\nPlease wait while your request is being verified...' };
+  writeFileSync(ws.paths.watch, JSON.stringify(w));
+  await scrape({ ws, sources: apiOnly, fetch: network({ pages: { '/sand': '<h1>Sunday Sand Social</h1><p>Moved to 8pm</p>' } }) });
+  const wr = readJson(ws.paths.watch)['https://example.test/sand'];
+  assert.equal(wr.error, undefined);
+  assert.equal(wr.diff, null);
+  assert.doesNotMatch(readFileSync(ws.paths.changes, 'utf8'), /One moment|being verified/);
 });
 
 test('scrape pipeline: a source that still scrapes but changed what it sends is reported once', async () => {
