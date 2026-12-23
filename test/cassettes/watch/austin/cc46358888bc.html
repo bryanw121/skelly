@@ -4,6 +4,7 @@
 <head>
 
 <meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <script>(function(w,d,s,l,i){w.GAMeasurementID='G-WL7YDVYY2L';w[l]=w[l]||[];w[l].push({'gtm.start':
 				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -81,38 +82,51 @@
 	</script>
 
 
+
 <script type="text/javascript">
 		window.departmentHeader = {};
 		window.pageSectionTracker = {};
-		window.isResponsiveEnabled = true;
+		// The page is the same for everyone, so Live Edit is decided here from the visitor's cookies (as FrontEnd.js does);
+		// FrontEnd.js loadLiveEditTools adds the editing tools, and Live Edit pages stay non-responsive.
+		window.hasLoginCookie = /(^|;\s*)isLoggedIn=/.test(document.cookie);
+		window.isLiveEditPage = true && window.hasLoginCookie && /(^|;\s*)enableLiveEdit=true(;|$)/.test(document.cookie);
+		// Signed-in visitors get their own toolbar from Toolbar.js; hide the signed-out one until it arrives.
+		if (window.hasLoginCookie) {
+			document.documentElement.className += ' userToolbarPending';
+		}
+		window.isResponsiveEnabled = true && !window.isLiveEditPage;
+		var viewportMeta = window.isLiveEditPage && document.querySelector('meta[name="viewport"]');
+		if (viewportMeta) {
+			viewportMeta.parentNode.removeChild(viewportMeta);
+		}
 		window.isRemoveSetHeights= true;
 		if (window.isRemoveSetHeights) {
 			document.documentElement.className += ' removeSetHeights';
 		}
 		window.mainMenuMediaQuery = 'screen and (max-width: 40em)';
-		window.isMobileBrowserIncludingTablets = false;
 		window.fixedResponsiveMenu = false;
 		window.fullWidthResponsiveMenu = true;
 		window.responsiveMenuHeight = '';
 		window.responsiveMenuFontSize = '';
 		window.isContentAdvisor = false;
 		(function () {
+			// Runs before SharedHeader.js loads, so setSiteCookie is not available yet.
+			var setCookie = function (name, value) {
+				document.cookie = name + "=" + value + "; path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+			};
 			window.setSizeCookie = function () {
-				document.cookie = "dpi=" + window.devicePixelRatio + "; path=/";
-				document.cookie = "viewportWidth=" + window.innerWidth + "; path=/";
-				document.cookie = "viewportHeight=" + window.innerHeight + "; path=/";
+				setCookie("viewportWidth", window.innerWidth);
+				setCookie("viewportHeight", window.innerHeight);
 				if (screen && screen.width && screen.height) {
-					document.cookie = "screenWidth=" + screen.width + "; path=/";
-					document.cookie = "screenHeight=" + screen.height + "; path=/";
+					setCookie("screenWidth", screen.width);
+					setCookie("screenHeight", screen.height);
 				}
-				document.cookie = "responsiveGhost=1; path=/";
+				setCookie("responsiveGhost", 1);
 			};
 
 			setSizeCookie();
 		}());
 	</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
 
 
 <meta name="category0" content="Home" />
@@ -131,6 +145,12 @@
 <meta name="description" content="">
 
 
+<script type="text/javascript">
+		// Widgets' Live Edit markup runs ready handlers that need the editing scripts, which FrontEnd.js loadLiveEditTools adds later.
+		if (window.isLiveEditPage) {
+			jQuery.holdReady(true);
+		}
+	</script>
 
 
 <!--[if IE 6]><script language="JavaScript" type="text/javascript"> var isie6 = true; </script><![endif]-->
@@ -145,6 +165,7 @@
 
 
 
+
 <script type="text/javascript">
 		window.Pages = window.Pages || {};
 		// FrontEnd RWD initialization
@@ -154,6 +175,9 @@
 		window.Pages.megaMenuLoaded = $.Deferred();
 		window.Pages.angularToolbarComplete = $.Deferred();
 		window.Pages.frontEndToolbarComplete = $.Deferred();
+		window.Pages.userToolbarLoaded = $.Deferred();
+		// Resolved once FrontEnd.js loadLiveEditTools has added the Live Edit scripts; Live Edit code that may run earlier waits on it.
+		window.Pages.liveEditToolsLoaded = $.Deferred();
 	</script>
 
 
@@ -171,7 +195,7 @@
 <!--[if lt IE 9]><![endif]-->
 
 <script type="text/javascript">
-		setEditorVariables(false, 840);
+		setEditorVariables(840);
 		function getPrintPreviewType() { return 0; } function printPreview() {pPreview(getPrintPreviewType()); }
 	</script>
 
@@ -380,7 +404,6 @@
 <div id=skipToContentLinks>
 <a href="#cc5f8c90dc-b4cb-431b-90ee-10648f8df655" target="_self" class="skipToContentLink">Skip to Main Content</a>
 </div>
-<form id="frmReferenceFormForTelerikEditorDialogs"></form>
 
 <input type="hidden" id="GoogleMapsKey" value="AIzaSyDWUuE-ifkbhxblF920N8MjpBdTg1Wt784" />
 
@@ -450,7 +473,7 @@
 </div>
 </div><div data-cpRole="structuralContainer" id="navTS">
 <nav data-cpRole="nav" id="mainNav" class="siteNav mainNav" aria-label="Main">
-<ol id="mainNavMenu" data-parent="220" class="rootNavMenu" role="menu"><li id="MainItem762" class="topMenuItem" role="none" data-pageid="762" data-displaymegamenu="False"> <a role="menuitem" id="mainNavCityHome" class="navMainItem mainNavItem mainNavItem1" href="/" target="_self"> City Home </a> </li><li id="MainItem483" class="topMenuItem" role="none" data-pageid="483" data-displaymegamenu="False"> <a role="menuitem" id="mainNavCalendar" class="navMainItem mainNavItem mainNavItem2" href="/calendar.aspx?CID=23" target="_self"> Calendar </a> </li><li id="MainItem221" class="topMenuItem" role="none" data-pageid="221" data-displaymegamenu="False"> <a role = "menuitem" aria-haspopup=true aria-expanded='false' aria-controls="ParentMainItem221" id = "mainNavVisitDSRP" class="navMainItem mainNavItem mainNavItem3 " href="/221/Visit-DSRP" target = "_self" > Visit DSRP </a> </li><li id="MainItem223" class="topMenuItem" role="none" data-pageid="223" data-displaymegamenu="False"> <a role = "menuitem" aria-haspopup=true aria-expanded='false' aria-controls="ParentMainItem223" id = "mainNavFacilityRentals" class="navMainItem mainNavItem mainNavItem4 " href="/223/Facility-Rentals" target = "_self" > Facility Rentals </a> </li><li id="MainItem224" class="topMenuItem" role="none" data-pageid="224" data-displaymegamenu="False"> <a role = "menuitem" aria-haspopup=true aria-expanded='false' aria-controls="ParentMainItem224" id = "mainNavAboutUs" class="navMainItem mainNavItem mainNavItem5 " href="/224/About-Us" target = "_self" > About Us </a> </li><li id="MainItem222" class="topMenuItem" role="none" data-pageid="222" data-displaymegamenu="False"> <a role = "menuitem" aria-haspopup=true aria-expanded='false' aria-controls="ParentMainItem222" id = "mainNavHowDoI" class="navMainItem mainNavItem mainNavItem6 " href="/222/How-Do-I" target = "_self" > How Do I... </a> </li>
+<ol id="mainNavMenu" data-parent="220" class="rootNavMenu" role="menu"><li id="MainItem762" class="topMenuItem " role="none" data-pageid="762" data-displaymegamenu="False"> <a role="menuitem" id="mainNavCityHome" class="navMainItem mainNavItem mainNavItem1" href="/" target="_self"> City Home </a> </li><li id="MainItem483" class="topMenuItem " role="none" data-pageid="483" data-displaymegamenu="False"> <a role="menuitem" id="mainNavCalendar" class="navMainItem mainNavItem mainNavItem2" href="/calendar.aspx?CID=23" target="_self"> Calendar </a> </li><li id="MainItem221" class="topMenuItem hasChildren" role="none" data-pageid="221" data-displaymegamenu="False"> <a role = "menuitem" aria-haspopup=true aria-expanded='false' aria-controls="ParentMainItem221" id = "mainNavVisitDSRP" class="navMainItem mainNavItem mainNavItem3 " href="/221/Visit-DSRP" target = "_self" > Visit DSRP </a> </li><li id="MainItem223" class="topMenuItem hasChildren" role="none" data-pageid="223" data-displaymegamenu="False"> <a role = "menuitem" aria-haspopup=true aria-expanded='false' aria-controls="ParentMainItem223" id = "mainNavFacilityRentals" class="navMainItem mainNavItem mainNavItem4 " href="/223/Facility-Rentals" target = "_self" > Facility Rentals </a> </li><li id="MainItem224" class="topMenuItem hasChildren" role="none" data-pageid="224" data-displaymegamenu="False"> <a role = "menuitem" aria-haspopup=true aria-expanded='false' aria-controls="ParentMainItem224" id = "mainNavAboutUs" class="navMainItem mainNavItem mainNavItem5 " href="/224/About-Us" target = "_self" > About Us </a> </li><li id="MainItem222" class="topMenuItem hasChildren" role="none" data-pageid="222" data-displaymegamenu="False"> <a role = "menuitem" aria-haspopup=true aria-expanded='false' aria-controls="ParentMainItem222" id = "mainNavHowDoI" class="navMainItem mainNavItem mainNavItem6 " href="/222/How-Do-I" target = "_self" > How Do I... </a> </li>
 </ol>
 
 
@@ -806,9 +829,9 @@
 
 
 <ol role="menu" id="secondaryMenusecondaryNav" data-parent="225" class="rootNavMenu accordionNav">
-<li class="topMenuItem sideNavLi hasAccordionChildren" role="menuitem" tabindex="0" id="SideItem231" data-pageid="231">
+<li class="topMenuItem sideNavLi hasAccordionChildren" role="none" id="SideItem231" data-pageid="231">
 <div class="accordionNavItem">
-<a href="/231/Frequently-Asked-Questions" target="_self" class="navMainItem secondaryNavItem cpComponent" data-type="SecondaryMainItem">Frequently Asked Questions</a>
+<a role="menuitem" href="/231/Frequently-Asked-Questions" target="_self" class="navMainItem secondaryNavItem cpComponent" data-type="SecondaryMainItem">Frequently Asked Questions</a>
 </div>
 </li>
 
@@ -944,7 +967,6 @@ Ice Skating </h1>
 
 
 <div class="newCP">
-
 </div>
 </div>
 </div><aside data-cpRole="contentContainer" id="featureColumn" class="secondaryContent containerTS">	<div id="ccd6923f64-2522-4bce-8783-61ad1b416b69" data-containerid="d6923f64-2522-4bce-8783-61ad1b416b69" class="pageContent cpGrid cpGrid24 showInMobile" data-contentcontainerbreakpoint="40">
@@ -972,7 +994,7 @@ Ice Skating </h1>
 </div>
 </div>
 <div class="widgetBody cpGrid cpGrid2 ">
-<nav class="widgetGraphicLinksNav" aria-labelledby="GraphicLinkHeaderText">
+<nav class="widgetGraphicLinksNav">
 <div class="row wide">
 <div class="col col1 first "><ul class="semanticList"><li class="widgetItem GraphicLinks">
 
@@ -1018,7 +1040,7 @@ Ice Skating </h1>
 </div>
 </div>
 <div class="widgetBody cpGrid cpGrid2 ">
-<nav class="widgetGraphicLinksNav" aria-labelledby="GraphicLinkHeaderText">
+<nav class="widgetGraphicLinksNav">
 <div class="row wide">
 <div class="col col1 first "><ul class="semanticList"><li class="widgetItem GraphicLinks">
 
@@ -1064,7 +1086,7 @@ Ice Skating </h1>
 </div>
 </div>
 <div class="widgetBody cpGrid cpGrid2 ">
-<nav class="widgetGraphicLinksNav" aria-labelledby="GraphicLinkHeaderText">
+<nav class="widgetGraphicLinksNav">
 <div class="row wide">
 <div class="col col1 first "><ul class="semanticList"><li class="widgetItem GraphicLinks">
 
@@ -1162,7 +1184,7 @@ Ice Skating </h1>
 </div>
 </div>
 <div class="widgetBody cpGrid cpGrid1 ">
-<nav class="widgetGraphicLinksNav" aria-labelledby="GraphicLinkHeaderText">
+<nav class="widgetGraphicLinksNav">
 <ul class="semanticList">
 <li class="widgetItem GraphicLinks"><a class="widgetDesc widgetGraphicLinksLink" href="https://www.facebook.com/DSRPEventCenter/" target="_blank">
 <img src="/ImageRepository/Document?documentID=48"
@@ -1459,6 +1481,7 @@ onblur="this.src='/ImageRepository/Document?documentID=48'">
 
 
 
+
 <div id="SplashMessageWrapper" class="cp-Splash-wrapper">
 <div role="dialog" aria-labelledby="cp-Splash-title" aria-describedby="editorContentDesc" aria-modal="true" tabindex="-1" id="SplashMessage" class="hidden cp-Splash cp-Splash--modal is-open">
 <div class="cp-Splash-header">
@@ -1486,6 +1509,11 @@ Loading
 <script>
 
 		$(document).ready(function () {
+			// Not while editing; the page is the same for everyone, so _RootFrontEnd.cshtml decides Live Edit in the browser.
+			if (window.isLiveEditPage) {
+				return;
+			}
+
 			var filter = {
 				targetId: '510',
 				targetType: 1
@@ -1494,6 +1522,10 @@ Loading
 			new SplashModalRender().triggerRender(filter);
 		});
 </script>
+
+
+
+
 
 
 
@@ -1774,19 +1806,24 @@ Loading
 
   moveBannerToOuterWrap();
 </script>
-
+<script type="text/javascript">
+		if (window.isLiveEditPage) {
+			loadLiveEditTools();
+		}
+	</script>
+<input type="hidden" id="hdnLiveEditTabsModuleID" value="76" />
 
 <script type="text/javascript">
-        $(function () {
-            document.cookie = "responsiveGhost=0; path=/";
-        });
-        $(window).on("load", function () {
-            $('body').addClass('doneLoading').removeClass('hideContent');
+		$(function () {
+			setSiteCookie("responsiveGhost", 0);
+		});
+		$(window).on("load", function () {
+			$('body').addClass('doneLoading').removeClass('hideContent');
 
-            if ($('#404Content').length > 0)
-                $('div#bodyWrapper').css('padding', '0px');
-        });
-    </script>
+			if ($('#404Content').length > 0)
+				$('div#bodyWrapper').css('padding', '0px');
+		});
+	</script>
 
 <noscript>
 
@@ -1803,9 +1840,6 @@ Loading
 <div>
 
 </div>
-
-
-
 
 <div id="root-picker-outlet"></div>
 </body>
