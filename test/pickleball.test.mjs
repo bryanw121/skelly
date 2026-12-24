@@ -10,6 +10,7 @@ import { toOccurrences } from '../lib/occurrences.js';
 
 test('Austin pickleball source survives the pipeline, keeps addresses and emits only its dated window', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'schelagg-pickleball-'));
+  const lines = [];
   try {
     const { sources, regions } = loadSources();
     const fixture = await readFile(new URL('./fixtures/sources/austin-pickleball.html', import.meta.url), 'utf8');
@@ -18,11 +19,15 @@ test('Austin pickleball source survives the pipeline, keeps addresses and emits 
         watch: join(dir, 'watch.json'), health: join(dir, 'health.json'),
         failures: join(dir, 'failures.md'), changes: join(dir, 'changes.md'), changesJson: join(dir, 'changes.json') }),
       now: () => new Date('2026-11-02T18:00:00Z'),
-      fetch: async () => new Response(fixture), log: () => {},
+      fetch: async () => new Response(fixture), log: (line) => lines.push(line),
       launchBrowser: () => { throw new Error('manual pilot needs no browser'); },
     });
     const sessions = result.out.sessions.filter((s) => s.sport === 'pickleball');
     assert.equal(sessions.length, 16);
+    // The November page predates Parque Zaragoza and South Austin: the log says they were withheld,
+    // not only how many sessions came (Parque Zaragoza was missing for days in December, unlogged).
+    assert.ok(lines.includes('ok    austin-city-pickleball: 16 sessions (2 warnings)'), lines.join('\n'));
+    assert.ok(lines.some((l) => l.startsWith('warn  austin-city-pickleball: Parque Zaragoza Recreation Center: source block disappeared')), lines.join('\n'));
     assert.equal(new Set(sessions.map((s) => s.venueId)).size, 7);
     for (const s of sessions) {
       assert.deepEqual(sessionProblems(s), { errors: [], notes: [] });

@@ -70,11 +70,21 @@ test('city pickleball: Dove Springs and Gus Garcia day-per-line schedules (Nov 4
   assert.throws(() => slots('Varsity Generation only: Sunday 1:00 p.m. to 2:30 p.m.'), /No explicit/);
 });
 
-test('city pickleball: Parque Zaragoza and South Austin (Dec 4 review, December fixture)', async () => {
+// The December fixture is the city page as the canary recorded it on Dec 24, 2026 (Parque Zaragoza's
+// Dec 19 classes cancelled; its open play unchanged), the page the Dec 24 review read.
+test('city pickleball: Parque Zaragoza and South Austin (Dec 4 review, re-checked Dec 24, December fixture)', async () => {
   const dec = readFileSync(new URL('./fixtures/sources/austin-pickleball-december.html', import.meta.url), 'utf8');
   const result = parse(dec, '2026-12-07', { ...all, venues: all.venues.filter((v) => LATER.includes(v.id)), reviewedThrough: '2026-12-31' });
   assert.deepEqual(result.warnings, []);
   assert.deepEqual(result.sessions.map((s) => `${s.venue.split(' ')[0]} ${s.date} ${s.start}-${s.end}`), ['Parque 2026-12-07 18:00-20:30', 'South 2026-12-08 19:00-21:00']);
+  // Every reviewed venue publishes from that page, and the January holiday holds keep their days empty.
+  const jan = (ref) => parse(dec, ref, { ...all, reviewedThrough: '2027-01-31' });
+  assert.deepEqual(jan('2027-01-04').warnings, []);
+  assert.equal(new Set(jan('2027-01-04').sessions.map((s) => s.venue)).size, all.venues.length);
+  const mlk = jan('2027-01-14').sessions;
+  assert.ok(!mlk.some((s) => s.date === '2027-01-18'), 'MLK Day is held');
+  assert.ok(!mlk.some((s) => /Parque/.test(s.venue)), 'Parque Zaragoza plays only Mondays');
+  assert.ok(mlk.some((s) => s.date === '2027-01-19'));
   // The beginner classes and the seniors' Varsity Generation hours are not open play.
   assert.throws(() => slots('Open Play: Mondays, 6:00–8:30 p.m.'), /a\.m\.\/p\.m\./);
   assert.throws(() => slots('All Ages Open Play Tuesday, 7 p.m. to 9 p.m. Varsity Generation Open Play Tuesday and Friday 11 a.m. to 2 p.m. Yoga'), /review required/);
