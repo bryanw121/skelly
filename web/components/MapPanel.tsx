@@ -7,13 +7,14 @@ import { Fragment } from 'preact';
 import { mount } from './mount';
 import type { SkellyEvent } from '../types';
 import { EventCard, EventFacts, EventKicker, EventVisual, Directions, hasFacts, type CardContext } from './EventCard';
+import { Heart } from './Heart';
 import { Location, type Place } from './SportsPanels';
 import { useSeen } from './seen';
 import type { Signup } from './SessionsList';
 
 export type EventPlaceRow = { id: string; on: boolean; lead: SkellyEvent | null; holder: { avatar?: string }; title: string; more: number; at: string; status: string; hours: string; /** Its name is on its way: ask for it as it comes into sight (#330). */ need: (() => void) | null };
 export type SportPlaceRow = { id: string; on: boolean; dim: boolean; name: string; at: string; status: string };
-export type SessionItem = { key: string; past: boolean; time: string; day?: string; what: string; price: string; signup: Signup; calendar: ((opener: Element) => void) | null; title: string };
+export type SessionItem = { key: string; past: boolean; time: string; day?: string; what: string; price: string; signup: Signup; calendar: ((opener: Element) => void) | null; save: (() => void) | null; saved: boolean; title: string };
 /** A row's tap: opens that place's day, or closes it. */
 type Pick = (id: string) => void;
 
@@ -110,6 +111,7 @@ export function MapPanel(p: MapPanelProps) {
                   <span class="pop-t">{x.day ? <small>{x.day}</small> : null}{x.time}</span>
                   <span class="pop-w">{x.what}{x.price ? <small>{x.price}</small> : null}</span>
                   <span class="pop-a"><SignupLinks s={x.signup} />{x.calendar ? <button type="button" class="cal-add" data-cal onClick={(e) => x.calendar!(e.currentTarget)} aria-haspopup="dialog" aria-label={`Add ${x.title} to your calendar`}><span aria-hidden="true">＋</span> Calendar</button> : null}</span>
+                  {x.save ? <Heart on={x.saved} title={x.title} onClick={x.save} /> : null}
                 </div>
               ))}
             </div>

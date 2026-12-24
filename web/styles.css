@@ -227,7 +227,6 @@ button.g-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px
 .map-place .g-venue{position:static;width:auto;padding-top:0}
 .map-sessions{position:static;width:auto;margin-top:8px}
 .map-place .location{margin-top:10px}
-.map-panel .pop-item{grid-template-columns:auto 1fr}.map-panel .pop-a{grid-column:2}
 .pin{display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:160px;border:0;border-radius:999px;padding:6px 10px;background:var(--accent);color:var(--accent-ink);box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer;text-align:left;touch-action:manipulation}
 .pin[hidden]{display:none}
 .pin b{font:700 12px/1.15 var(--body);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -240,7 +239,6 @@ button.g-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px
 @media (pointer:coarse){.pin{padding:7px 10px;min-height:40px;justify-content:center}}
 .you{width:14px;height:14px;border-radius:50%;background:#3b82f6;border:3px solid #fff;box-shadow:0 0 0 8px rgba(59,130,246,.2)}
 .pin.done{background:var(--panel);color:var(--muted);box-shadow:0 0 0 1px var(--line)}
-.map-panel .pop-item.past{opacity:.55}
 .place-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
 .place-row{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name go" "status go";gap:2px 10px;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:10px 12px;cursor:pointer;min-height:44px;touch-action:manipulation}
 .place-row:hover{border-color:var(--accent)}.place-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -417,13 +415,13 @@ header .wrap>*,.filters,.chips-row{min-width:0}.chips-row>.seg{max-width:100%}
 .place-sheet .v-name{font:800 24px/1.02 var(--display);text-transform:uppercase;letter-spacing:.01em}
 .place-sheet .v-name small{font:500 13px/1.4 var(--body);text-transform:none;letter-spacing:0;margin-top:4px}
 .place-sheet .map-sessions{background:none;border:0;border-radius:0;padding:0;margin:0}
-.place-sheet .pop-item{grid-template-columns:76px 1fr;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;align-items:start}
-.place-sheet .pop-item:first-child{border-top:0}
+.place-sheet .pop-item{grid-template-columns:76px 1fr auto;gap:4px 10px;padding:10px 0;font-size:15px;align-items:start}
+.place-sheet .pop-item + .pop-item{border-top-style:solid}
 .place-sheet .pop-t{font:600 14px/1.25 var(--mono);white-space:normal}
 .place-sheet .pop-t small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
 .place-sheet .pop-w b{font-weight:600}
 .place-sheet .pop-w small{font-size:13px;margin-top:2px}
-.place-sheet .pop-a{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.place-sheet .pop-a{grid-column:2 / -1;display:grid;gap:6px;justify-items:end}
 .place-sheet .pop-a .src{font-size:14px;font-weight:600}
 .place-sheet .map-status{margin:8px 0 0}
 .place-sheet .location{margin:10px 0 0}
@@ -592,8 +590,10 @@ mark{background:color-mix(in srgb,#f5c400 38%,transparent);color:inherit;border-
 /* The buttons and Details sit under the card's text and date, the full width beside the picture, so Event page and Calendar share a row on a phone. */
 .ev-row > .ev-foot{grid-column:2 / -1;grid-row:2;min-width:0;display:grid;gap:4px}
 .ev-row .ev-foot .ev-go{margin-top:0}
+/* ♡ at the end of the Details line: beside Calendar it wrapped onto a line of its own on a phone. */
+.ev-foot{grid-template-columns:minmax(0,1fr) auto}.ev-foot > .actions{grid-column:1 / -1}
+.ev-foot > .hm-heart{grid-column:2;grid-row:2}.ev-foot > .more{grid-column:1;grid-row:2}.ev-foot > .more > summary{min-height:44px}
 /* The map's place sheet has the same Calendar button as the list, under each row's main button. */
-.place-sheet .pop-a{display:grid;gap:6px;justify-items:end}
 .pop-a .cal-add{min-height:36px;padding:0 10px;font-size:12px}
 @media (pointer:coarse){.pop-a .cal-add{min-height:44px}}
 /* An event with no hours from its source says where they are, quietly. */
@@ -857,8 +857,8 @@ dialog.ev-sheet .sheet-in::before{display:none}
 .sv-empty svg{color:var(--accent)}
 .sv-note{margin:0}
 
-/* ---------- Sports cards: the ♡ beside Calendar ---------- */
-.row .actions .hm-heart{margin-left:auto}
+/* The map's sessions: ♡ at the right of the title, as in the list. */
+.place-sheet .pop-item .hm-heart{grid-column:3;grid-row:1;margin-top:-10px}
 
 /* ---------- Map: a tab of its own on a phone; beside the list on a computer ---------- */
 .map-switch-host:empty{display:none}

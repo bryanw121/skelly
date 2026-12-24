@@ -54,6 +54,7 @@ export type HomeCtx = {
   tz: () => string;
   calendar: (ev: Ev, opener: Element) => void; // opens Add to calendar
   toSports: () => void; // a city without events yet: see its open play
+  redraw: () => void; // what's saved changed: draw everything again, whatever is open stays open
   changed: () => void; // a filter changed: save, redraw everything, update the URL
   syncUrl: () => void;
   locate: () => void; // the Where? sheet's "Use my location"
@@ -89,7 +90,7 @@ export function createHome(ctx: HomeCtx) {
 
   function setSaved(next: SavedItem[], item?: Ev | SavedItem) {
     const added = next.length > saved.length;
-    saved = next; store(saved); ctx.changed();
+    saved = next; store(saved); ctx.redraw(); // not changed(): that closes the place open on the map
     document.dispatchEvent(new CustomEvent('skelly:saved', { detail: { added, item } })); // web/push.ts (#376), web/picks.ts (#416)
   }
   function saveEv(ev: Ev) { setSaved(toggle(saved, savedEvent(ev, st.region)) as SavedItem[], ev); }
@@ -272,6 +273,8 @@ export function createHome(ctx: HomeCtx) {
   return {
     render, renderSaved, shown, open, openId: () => openId, when,
     savedCount: () => prune(saved, ctx.today()).filter((x) => !st.region || !(x as { region?: string }).region || (x as { region?: string }).region === st.region).length,
+    /** Events: ♡ on the map's cards (events-panel.ts). */
+    isSaved, save: saveEv,
     /** Sessions: ♡ on a Sports card (day-sessions.ts passes the session and its day). */
     isSessionSaved: (key: string) => saved.some((x) => x.key === key),
     toggleSession: (x: Parameters<typeof savedSession>[0], date: string) => setSaved(toggle(saved, savedSession(x, date, st.region)) as SavedItem[]),

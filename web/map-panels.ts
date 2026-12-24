@@ -33,7 +33,7 @@ export type MapPanelsCtx = {
   week: () => string[]; // today first
   now: () => { iso: string; minutes: number };
   tz: () => string;
-  sessions: Pick<DaySessions, 'on' | 'calendar' | 'placeOf'>;
+  sessions: Pick<DaySessions, 'on' | 'calendar' | 'heart' | 'placeOf'>;
   facilities: () => Facility[]; // live court calendars here
   publicCourts: () => PublicCourt[]; // free public courts for this sport and court type
   price: SportPlacesInput['price'];
@@ -155,7 +155,7 @@ export function createMapPanels(ctx: MapPanelsCtx) {
     const rows = (p.sessions as OnDay[]).map((x) => {
       const own = ownTitle(x) || x.title, past = x.on === now.iso && hasEnded(x, now.minutes);
       return { key: `${x.id}|${x.date || x.on || ''}`, past, time: x.start ? `${fmtT(x.start)}${x.end ? `–${fmtT(x.end)}` : ''}` : 'Any time', day: all.length > 1 ? (isToday(x.on) ? 'Today' : fmtDate(x.on)) : undefined,
-        what: `${own}${x.level && !own.includes(x.level) ? ` · ${x.level}` : ''}`, price: x.price || '', signup: signupOf(x), calendar: past ? null : ctx.sessions.calendar(x), title: x.title };
+        what: `${own}${x.level && !own.includes(x.level) ? ` · ${x.level}` : ''}`, price: x.price || '', signup: signupOf(x), calendar: past ? null : ctx.sessions.calendar(x), ...(past ? { save: null, saved: false } : ctx.sessions.heart(x)), title: x.title };
     });
     return { kind: 'venue', status: booking() ? p.status : null, name: p.name, sub: words([p.city, miles(ctx.milesTo(p.id))]),
       price: booking() ? { text: ctx.price(p.booking) || null, none: NO_PRICE } : null,

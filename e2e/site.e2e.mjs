@@ -1856,6 +1856,53 @@ test('site: Saved (#249): ♡ on an event or a session keeps it here by day, on 
   assert.deepEqual(pageErrors, []);
 });
 
+test('site: ♡ is on the map too: every place sheet item with Calendar has it, it fills on the tap, and it lands in Saved (Dec 23)', async () => {
+  // Dec 23: the lists had ♡ but the map's place sheet didn't, on Events or Sports. Anything that can go
+  // in a calendar can be saved, wherever it shows: a card with Calendar and no ♡ fails here.
+  const sched = austinSched();
+  sched.venues = [{ id: 'a', name: 'Court A', city: 'Austin', lat: 30.3, lng: -97.7 }, { id: 'b', name: 'Court B', city: 'Austin', lat: 30.35, lng: -97.75 }];
+  sched.sessions = ['a', 'b'].map((v) => ({ ...SESSIONS[1], id: v, title: `Sand ${v}`, date: '2026-10-25', days: undefined, venueId: v, start: '18:00', end: '20:00' }));
+  for (const [section, url, beside] of [['events', '/?view=events&layout=map&when=all', '.ev-row summary'], ['sports', '/?view=openplay&layout=map', '.pop-w']]) {
+    await open({ index: AUSTIN_ONLY, regions: { austin: sched }, maps: MAPS_AUSTIN, events: EVENTS_MAP, url, waitFor: '#map .pin', touch: true });
+    const sheet = page.locator('#placeSheet'), rows = page.locator('#mapPanel .place-row');
+    await rows.first().waitFor();
+    let tried = 0;
+    for (let i = 0; i < await rows.count(); i++) {
+      await rows.nth(i).click();
+      await sheet.locator('.map-place').waitFor();
+      const n = await sheet.locator('[data-cal]').count();
+      assert.equal(await sheet.locator('.hm-heart').count(), n, `${section}: a ♡ for each Calendar`);
+      if (n && !tried) {
+        tried = 1;
+        const heart = sheet.locator('.hm-heart').first(), name = (await heart.getAttribute('aria-label')).replace(/^Save: /, '');
+        for (const width of [320, 390, 1280]) {
+          await page.setViewportSize({ width, height: 844 });
+          await heart.scrollIntoViewIfNeeded();
+          const h = await heart.boundingBox(), s = await sheet.boundingBox();
+          assert.ok(h.width >= 44 && h.height >= 44, `${section} ${width}px: 44px`);
+          assert.ok(h.x >= s.x && h.x + h.width <= s.x + s.width + 1, `${section} ${width}px: inside the sheet`);
+          const b = await sheet.locator(beside).first().boundingBox();
+          assert.ok(b.y < h.y + h.height && h.y < b.y + b.height, `${section} ${width}px: not wrapped onto a line of its own`);
+        }
+        await page.setViewportSize({ width: 390, height: 844 });
+        await heart.click();
+        await sheet.locator('.hm-heart[aria-pressed="true"]').waitFor();
+        assert.equal(await sheet.isVisible(), true, `${section}: the place stays open`);
+        assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('skelly.saved')).map((x) => x.title)), [name]);
+        if (process.env.HEART_SHOTS) await page.screenshot({ path: `${process.env.HEART_SHOTS}/${section}.png` });
+        await sheet.locator('.hm-heart[aria-pressed="true"]').click();
+        await page.waitForFunction(() => !document.querySelector('#placeSheet .hm-heart[aria-pressed="true"]'));
+        await sheet.locator('.hm-heart').first().click();
+      }
+      await sheet.locator('.ps-x').click();
+    }
+    assert.equal(tried, 1, `${section}: a place with something to save`);
+    await goTab('saved');
+    assert.equal(await page.locator('#savedPanel .sv-row').count(), 1, `${section}: on Saved`);
+  }
+  assert.deepEqual(pageErrors, []);
+});
+
 test('site: Sports (#249): the sports are chips with icons; picking one loads it; Events is one tap back', async () => {
   const INDEX = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball', 'pickleball', 'ice_skating'] }] };
   await open({ index: INDEX, regions: { austin: austinSched() }, events: EVENTS, url: '/', waitFor: EV_WAIT });

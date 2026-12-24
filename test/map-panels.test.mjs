@@ -54,6 +54,12 @@ test('whatever days are picked, the map holds exactly the sessions the list show
   }
 });
 
+test('♡ on the map: every session that offers Calendar can be saved, as in the list; ended ones offer neither', () => {
+  const p = setup({ list: [s('ended', { start: '08:00', end: '09:00' }), s('later'), s('off', { canceled: true })], st: { showAll: true } });
+  const rows = p.sheet('gym').sessions;
+  assert.deepEqual(rows.map((x) => [x.title, !!x.calendar, !!x.save]).sort(), [['ended', false, false], ['later', true, true], ['off', false, false]]);
+});
+
 test('a place sheet: its sessions, sign-ups, Book on the day and where it is', () => {
   const v = setup({ list: [s('Gym: Open gym', { level: 'B', price: '$5' }), s('tbd', { start: null, end: null })], st: { showAll: true } }).sheet('gym');
   assert.deepEqual([v.kind, v.status, v.sub, v.price, v.book.url, v.place], ['venue', null, 'Austin', null, `https://club.podplay.app/book/main/${FRI}`, { name: 'Gym', address: '1 Main St' }]);

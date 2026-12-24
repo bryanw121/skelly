@@ -5,6 +5,7 @@ import { mount } from './mount';
 import { useState } from 'preact/hooks';
 import type { Market, SkellyEvent } from '../types';
 import { EventVisual } from './EventCard';
+import { Heart } from './Heart';
 import { Icon, ICON } from './Icons';
 import { Rail } from './Rail';
 import { useSeen } from './seen';
@@ -74,14 +75,6 @@ function MarketsUnlisted({ markets, miles, dataBase }: { markets: Market[]; mile
   );
 }
 const iconOf = (ev: Ev) => (eventIcon as (e: unknown, k?: string | null) => string)(ev, eventKind(ev) as string | null);
-
-function Heart({ on, title, onClick }: { on: boolean; title: string; onClick: () => void }) {
-  return (
-    <button type="button" class={`hm-heart${on ? ' on' : ''}`} aria-pressed={on} aria-label={`${on ? 'Saved' : 'Save'}: ${title}`} onClick={onClick}>
-      <Icon d={ICON.heart} size={22} fill={on} />
-    </button>
-  );
-}
 
 function Tile({ ev, p }: { ev: Ev; p: Extract<HomeProps, { status: 'list' }> }) {
   const mi = fmtMi(p.milesOf(ev));
