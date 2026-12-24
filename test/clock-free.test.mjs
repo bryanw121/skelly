@@ -11,7 +11,7 @@ const SHIFTS = [3, 45, 400];
 // Without NODE_TEST_CONTEXT, or the inner run reports to this one and always exits 0.
 const env = (days) => { const e = { ...process.env, SKELLY_CLOCK_SHIFT_DAYS: String(days) }; delete e.NODE_TEST_CONTEXT; return e; };
 const root = fileURLToPath(new URL('..', import.meta.url));
-const shifter = fileURLToPath(new URL('./support/shift-clock.mjs', import.meta.url));
+const shifter = new URL('./support/shift-clock.mjs', import.meta.url).href; // a file:// URL: Windows refuses a d:\ path
 
 test('the clock shifter really moves the clock', () => {
   const out = spawnSync(process.execPath, ['--import', shifter, '-e', 'console.log(Date.now(), new Date().getTime())'], { env: env(10), encoding: 'utf8' });
