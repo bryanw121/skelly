@@ -111,9 +111,12 @@ test('the sender: new titles only, the best one, at most 2 a week a day apart, n
 });
 
 test('off deletes the picks (and what was sent, after a week); a dead phone is forgotten; no table yet is no failure', async () => {
+  // A fixed clock (Dec 24 2026): with today's, the Dec 26 event below was over by Dec 24 and the test went red.
+  const at = Date.parse('2026-12-23T14:00:00Z');
+  const iso = (days) => new Date(at + days * 86_400_000).toISOString();
   const empty = wrapPglite(new PGlite());
   await empty.query('create table push_sent (token text)');
-  assert.equal((await runPicks({ db: empty, sender: null, zoneOf: () => CT })).waiting, true);
+  assert.equal((await runPicks({ db: empty, sender: null, now: at, zoneOf: () => CT })).waiting, true);
   const db = await freshDb();
   await db.query('drop table push_picks');
   await registerDevice(db, pushRequest({ token: TOKEN, picks: PICKS }));
@@ -123,17 +126,18 @@ test('off deletes the picks (and what was sent, after a week); a dead phone is f
   await migrate(db, { log: () => {} });
   await registerDevice(db, pushRequest({ token: TOKEN, picks: PICKS }));
   assert.equal((await db.query('select count(*)::int as n from push_picks'))[0].n, 1);
-  await db.query("insert into push_sent (token, key, what, sent_at) values ($1, 'ev:x', 'pick:x', now() - interval '8 days'), ($1, 'ev:y', 'pick:y', now())", [TOKEN]);
+  await db.query("insert into push_sent (token, key, what, sent_at) values ($1, 'ev:x', 'pick:x', $2::text::timestamptz), ($1, 'ev:y', 'pick:y', $3::text::timestamptz)", [TOKEN, iso(-8), iso(0)]);
   await registerDevice(db, pushRequest({ token: TOKEN, picks: { ...PICKS, on: false } }));
   assert.equal((await db.query('select count(*)::int as n from push_picks'))[0].n, 0, 'off deletes the traits');
-  await runPicks({ db, sender: null, zoneOf: () => CT });
+  await runPicks({ db, sender: null, now: at, zoneOf: () => CT });
   assert.deepEqual((await db.query('select what from push_sent')).map((r) => r.what), ['pick:y'], 'what was sent stays a week, so off and on again is no new two');
   await registerDevice(db, pushRequest({ token: TOKEN, picks: PICKS }));
-  await event(db, 'evt-a', { first: new Date().toISOString() });
-  await db.query("update push_picks set since = now() - interval '1 day'");
-  const now = Date.now() + 2 * 86_400_000;
+  await event(db, 'evt-a', { first: iso(0) }); // Sat Dec 26
+  await db.query('update push_picks set since = $1::text::timestamptz', [iso(-1)]);
+  const now = at + 2 * 86_400_000; // Fri Dec 25, 14:00 UTC: not quiet
+  assert.equal(isQuiet(now, 'UTC'), false);
   const out = await runPicks({ db, sender: { send: async () => ({ ok: false, gone: true }) }, now, zoneOf: () => 'UTC' });
-  if (isQuiet(now, 'UTC')) assert.equal(out.sent + out.forgotten, 0); else assert.equal(out.forgotten, 1, 'a dead phone is forgotten');
+  assert.equal(out.forgotten, 1, 'a dead phone is forgotten');
   await forgetDevice(db, TOKEN);
   assert.equal((await db.query('select count(*)::int as n from push_picks'))[0].n, 0, 'forgetting the phone deletes its picks');
 });
