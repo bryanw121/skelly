@@ -22,6 +22,7 @@ Skelly will cover many cities. A new city is configuration and data, never code 
 
 ## Data leaves only through the gate
 - Every read of Skelly's data goes through `/v1` (`api/v1.js`, `lib/gate.js`): counted, limited, paged, one city at a time. Don't add another way to download data (a new public JSON file, an uncounted endpoint, a bulk export).
+- The one exception (Dec 23 2026, for Google): a city's page has its next 20 events in the HTML, name, day, hours and venue only (`lib/city-page.js`, held to that by `test/city-page.test.mjs`).
 - Every caller gets the same fields from the same sources; plans differ only in rate, volume and window (tested). Paid access sells the service, never the data.
 - Keys are made on a trusted machine (`scripts/api-key.mjs`); never print one in a workflow log.
 

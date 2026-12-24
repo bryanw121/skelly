@@ -218,4 +218,5 @@ export function EventsHome(p: HomeProps) {
   );
 }
 
-export const drawEventsHome = (el: HTMLElement, p: HomeProps) => mount(<EventsHome {...p} />, el);
+/** A city page comes with its next events in it (lib/city-page.js): they stay until there's a list to put in their place. */
+export const drawEventsHome = (el: HTMLElement, p: HomeProps) => { if (p.status !== 'loading' || !el.querySelector('[data-served]')) mount(<EventsHome {...p} />, el); };

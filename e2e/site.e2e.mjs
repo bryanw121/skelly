@@ -16,6 +16,7 @@ import { programParts, scheduleParts } from '../lib/city-parts.js';
 import { placeRows, sourceRows } from '../lib/city-parts-db.js';
 import { occurrenceDate, toOccurrences } from '../lib/occurrences.js';
 import { chromium } from 'playwright';
+import { nextEvents, withEvents } from '../lib/city-page.js';
 import { stillOn } from '../web/home.js';
 import { repoPath, loadEnv } from '../lib/paths.js';
 import { OFFLINE } from './offline.mjs';
@@ -245,7 +246,7 @@ async function pickCity(id) {
   await page.locator('#citySheet').waitFor({ state: 'hidden' });
 }
 /** The city picked in Where? */
-const cityOn = () => page.evaluate(() => document.querySelector('#cityOpts [aria-pressed="true"]')?.dataset.city ?? null);
+const cityOn = () => page.evaluate(() => document.querySelector('#cityOpts [aria-current]')?.dataset.city ?? null);
 /** The Events home (#249): its rows' and tiles' titles, its day headings, and what shows once it has drawn. */
 const rowTitles = () => page.locator('#events .hm-row .hm-t').allTextContents();
 const tileTitles = () => page.locator('#events .hm-tile .hm-tile-t').allTextContents();
@@ -1903,6 +1904,29 @@ test('site: ♡ is on the map too: every place sheet item with Calendar has it, 
   assert.deepEqual(pageErrors, []);
 });
 
+test('site: a city\'s page shows its next events before the app does, keeps them until its own list is ready, and Sports still opens (Dec 23)', async () => {
+  const built = readFileSync(new URL('../dist/austin.html', import.meta.url), 'utf8');
+  const html = withEvents(built, nextEvents(EVENTS.events, { now: new Date('2026-10-25T17:00:00Z'), timeZone: 'America/Chicago' }), 'austin');
+  let release; const held = new Promise((r) => { release = r; });
+  await open({ index: AUSTIN_ONLY, regions: { austin: austinSched() }, events: EVENTS, url: '/austin', waitFor: '#events [data-served]', touch: true, setup: async (p) => {
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.route('**/austin', (r) => r.fulfill({ contentType: 'text/html', body: html }));
+    await p.route('**/data/events.json', async (r) => { await held; await r.fallback(); });
+  } });
+  await page.locator('#tabBar .tb').first().waitFor(); // the app runs; its events are still on their way
+  await page.waitForTimeout(500);
+  assert.ok(await page.locator('#events [data-served] .hm-row', { hasText: 'Night Market' }).first().isVisible(), 'the served list stays');
+  assert.equal(await page.locator('#sessionsPanel').isVisible(), false);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'nothing sideways');
+  if (process.env.HEART_SHOTS) await page.screenshot({ path: `${process.env.HEART_SHOTS}/served.png` });
+  release();
+  await page.locator('#events .hm-heart').first().waitFor();
+  assert.equal(await page.locator('[data-served]').count(), 0, 'one list');
+  await goTab('sports');
+  await page.locator('#list .sx-row:visible').first().waitFor();
+  assert.deepEqual(pageErrors, []);
+});
+
 test('site: Sports (#249): the sports are chips with icons; picking one loads it; Events is one tap back', async () => {
   const INDEX = { generatedAt: SCHEDULE.generatedAt, regions: [{ id: 'austin', name: 'Austin, TX', timezone: 'America/Chicago', center: [30.27, -97.74], sports: ['volleyball', 'pickleball', 'ice_skating'] }] };
   await open({ index: INDEX, regions: { austin: austinSched() }, events: EVENTS, url: '/', waitFor: EV_WAIT });
@@ -2847,7 +2871,7 @@ test('site: a first visit opens on the city nearest the visitor (asked of the si
   const two = { ...AUSTIN_ONLY, regions: [...AUSTIN_ONLY.regions, { ...AUSTIN_ONLY.regions[0], id: 'dallas', name: 'Dallas, TX', center: [32.78, -96.8] }] };
   const regions = { austin: austinSched(), dallas: austinSched() };
   await open({ index: two, regions, events: EVENTS, url: '/', waitFor: '#cityOpts [data-city="dallas"]', where: 'dallas' });
-  await page.waitForFunction(() => document.querySelector('#cityOpts [aria-pressed="true"]')?.dataset.city === 'dallas');
+  await page.waitForFunction(() => document.querySelector('#cityOpts [aria-current]')?.dataset.city === 'dallas');
   assert.equal(apiCalls.filter((c) => c.startsWith('/api/where')).length, 1);
   assert.match(page.url(), /region=dallas/);
   // A link that names a city is left alone, and nothing is asked.
@@ -2868,7 +2892,7 @@ test('site: opening Skelly checks where the phone is and shows that city (Dec 5 
   const PLANO = { latitude: 33.02, longitude: -96.7 };
   // The network says Austin, the phone is in Plano: the phone wins, without a tap, and 📍 is on.
   await open({ index: two, regions, events: EVENTS, url: '/', waitFor: '#cityOpts [data-city="dallas"]', where: 'austin', geolocation: PLANO, locateOnOpen: true });
-  await page.waitForFunction(() => document.querySelector('#cityOpts [aria-pressed="true"]')?.dataset.city === 'dallas');
+  await page.waitForFunction(() => document.querySelector('#cityOpts [aria-current]')?.dataset.city === 'dallas');
   await page.waitForFunction(() => document.querySelector('#nearest').getAttribute('aria-pressed') === 'true');
   // A city picked by hand stays on the next open.
   await pickCity('austin');
@@ -2893,7 +2917,7 @@ test('site: a new city shows when Skelly is opened, reloaded or brought back aft
   const two = { ...AUSTIN_ONLY, regions: [...AUSTIN_ONLY.regions, { ...AUSTIN_ONLY.regions[0], id: 'dallas', name: 'Dallas, TX', center: [32.78, -96.8] }] };
   const regions = { austin: austinSched(), dallas: austinSched() };
   const AUSTIN = { latitude: 30.27, longitude: -97.74 }, PLANO = { latitude: 33.02, longitude: -96.7 };
-  const shows = (id) => page.waitForFunction((c) => document.querySelector('#cityOpts [aria-pressed="true"]')?.dataset.city === c, id, { timeout: 8000 });
+  const shows = (id) => page.waitForFunction((c) => document.querySelector('#cityOpts [aria-current]')?.dataset.city === c, id, { timeout: 8000 });
   // The phone moves while Skelly is out of sight; then it is opened, reloaded or brought back.
   const show = (v) => page.evaluate((to) => { Object.defineProperty(document, 'visibilityState', { configurable: true, value: to }); document.dispatchEvent(new Event('visibilitychange')); }, v);
   const ways = {
