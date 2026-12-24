@@ -57,6 +57,6 @@ export const drawLocate = (el: HTMLElement, p: { here: boolean; town: string | n
     <span>{p.here ? <>Using your location<small>{p.town ? `Near ${p.town} · ` : ''}tap to stop</small></> : <>Use my location<small>Nearest first, in the city you're in</small></>}</span>
   </>, el);
 
-/** The cities, one tap each. */
+/** The cities, one tap each: links to their pages (skellyevents.com/<city>), so Google can follow them and one can open in a new tab. */
 export const drawCities = (el: HTMLElement, cities: { id: string; name: string; on: boolean }[], pick: (id: string) => void) => mount(
-  <>{cities.map((c) => <button key={c.id} type="button" class="tab opt" aria-pressed={c.on} data-city={c.id} onClick={() => pick(c.id)}><span class="lbl">{c.name}</span></button>)}</>, el);
+  <>{cities.map((c) => <a key={c.id} href={`/${c.id}`} class="tab opt" aria-current={c.on ? 'true' : undefined} data-city={c.id} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); pick(c.id); }}><span class="lbl">{c.name}</span></a>)}</>, el);

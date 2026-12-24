@@ -6,7 +6,7 @@ import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { fileURLToPath } from 'node:url';
 import { rmSync } from 'node:fs';
-import { cityPage, homePage, seoCities, sitemap } from './lib/seo.js';
+import { OTHER_PAGES, cityPage, homePage, otherPage, seoCities, sitemap } from './lib/seo.js';
 import { join } from 'node:path';
 
 const web = (f) => fileURLToPath(new URL(`./web/${f}`, import.meta.url));
@@ -58,7 +58,8 @@ const search = (mode) => ({
     if (mode === 'app') return;
     const index = bundle['index.html'], cities = seoCities();
     const html = String(index.source);
-    for (const c of cities) this.emitFile({ type: 'asset', fileName: `${c.id}.html`, source: cityPage(html, c) });
+    for (const c of cities) this.emitFile({ type: 'asset', fileName: `${c.id}.html`, source: cityPage(html, c, cities) });
+    for (const f of OTHER_PAGES) bundle[f].source = otherPage(String(bundle[f].source), f);
     index.source = homePage(html, cities);
     this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(cities) });
   },

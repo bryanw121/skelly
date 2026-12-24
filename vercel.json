@@ -34,6 +34,10 @@
       "maxDuration": 5,
       "includeFiles": "config/regions/**"
     },
+    "api/city.js": {
+      "maxDuration": 10,
+      "includeFiles": "{dist/*.html,config/regions/**}"
+    },
     "api/push.js": {
       "maxDuration": 10
     }
@@ -93,7 +97,7 @@
     },
     {
       "source": "/:city([a-z-]+)",
-      "destination": "/:city.html"
+      "destination": "/api/city?city=:city"
     }
   ]
 }
