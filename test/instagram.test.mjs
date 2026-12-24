@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { captionDates, captionTimes, captionVenue, discoveryUrl, handleOf, postToEvent, readInstagram, tryAccountsTable } from '../lib/instagram.js';
+import { captionDates, captionTimes, captionVenue, discoveryUrl, handleOf, noAnswer, noteReads, postToEvent, readInstagram, tryAccountsTable } from '../lib/instagram.js';
+import { endCrawl, get as httpGet, startCrawl } from '../lib/http.js';
 import { saveAvatars, stampAvatars } from '../lib/avatars.js';
 import { avatarPath } from '../web/events-ui.js';
 
@@ -105,6 +106,48 @@ test('readInstagram: a rate limit partway keeps what was read and stops asking; 
   calls = 0;
   const none = await readInstagram(cfg, { get: limitAfter(0), today: TODAY, igUserId: '1', token: 'T' });
   assert.deepEqual([none.ok, none.limited, none.error, calls], [false, true, 'Instagram API: OAuthException 4 (rate limit)', 1]);
+});
+
+test('readInstagram: no answer from Meta (timeout, backoff, 5xx) stops the run; it never makes accounts unreadable (#533)', async () => {
+  const handleIn = (url) => decodeURIComponent(url).match(/username\(([^)]+)\)/)[1];
+  const cfg = { accounts: ['a', 'b', 'c', 'd'].map((handle) => ({ handle })) };
+  // Each way of not answering, after one account was read.
+  for (const fail of [
+    async () => { throw Object.assign(new Error('The operation was aborted due to timeout'), { name: 'TimeoutError' }); },
+    async () => ({ ok: false, status: 502, text: '<html>Bad gateway</html>' }),
+    async () => ({ ok: false, status: 500, text: JSON.stringify({ error: { code: 2, type: 'OAuthException', message: 'Service temporarily unavailable' } }) }),
+    async () => ({ ok: false, status: 400, text: JSON.stringify({ error: { code: 2, type: 'OAuthException' } }) }),
+  ]) {
+    let calls = 0;
+    const get = async (url, o) => (++calls === 1 ? { ok: true, status: 200, text: answer(handleIn(url), [post({ permalink: 'https://www.instagram.com/p/a/' })]) } : fail(url, o));
+    const r = await readInstagram(cfg, { get, today: TODAY, igUserId: '1', token: 'T' });
+    assert.deepEqual([r.ok, r.limited, r.read, r.skipped, r.events.length, calls], [true, true, ['a'], [], 1, 2], `stops at the first non-answer: ${fail}`);
+    assert.match(r.error, /didn't answer.*stopped after 1 account/);
+    const first = await readInstagram(cfg, { get: fail, today: TODAY, igUserId: '1', token: 'T' });
+    assert.deepEqual([first.ok, first.limited, first.skipped], [false, true, []], 'none answered: a failed read (the last events are kept), still nobody unreadable');
+  }
+
+  // The real thing (Dec 24, 2026): through lib/http.js in a crawl session, one timeout puts
+  // graph.facebook.com in backoff and every later request is refused before it's sent.
+  startCrawl({ clock: () => Date.parse('2026-12-24T14:23:00Z') });
+  let sent = 0;
+  const fetch = async (url) => {
+    sent++;
+    if (sent === 2) throw Object.assign(new Error('timeout'), { name: 'TimeoutError' });
+    return new Response(answer(handleIn(url), null), { status: 200, headers: { 'content-type': 'application/json' } });
+  };
+  try {
+    const r = await readInstagram(cfg, { get: (u, o) => httpGet(u, { ...o, fetch }), today: TODAY, igUserId: '1', token: 'T' });
+    assert.deepEqual([r.ok, r.limited, r.read, r.skipped, sent], [true, true, ['a'], [], 2]);
+    // Only accounts asked and answered are stamped (lib/events-job.js stamps read + skipped).
+    const reads = noteReads({}, ['a', 'b', 'c', 'd'].filter((h) => r.read.includes(h) || r.skipped.includes(h)), r.skipped, Date.parse('2026-12-24T14:25:00Z'));
+    assert.deepEqual(Object.keys(reads), ['a'], 'b, c and d stay first in line, with no failure counted');
+  } finally { endCrawl(); }
+
+  // An account Meta can't find is an answer: skipped, and the run goes on.
+  assert.equal(noAnswer({ status: 400 }, { error: { code: 110 } }), false);
+  assert.equal(noAnswer({ status: 'fetch failed' }, null), true);
+  assert.equal(noAnswer({ status: 200 }, { business_discovery: {} }), false);
 });
 
 test('avatars: a small copy per account, an index, and the path stamped on credited events', async () => {
