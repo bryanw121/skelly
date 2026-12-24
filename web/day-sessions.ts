@@ -95,6 +95,8 @@ export function createDaySessions(ctx: DaySessionsCtx) {
   const calendar = (x: OnDay) => (x.f.k === 'expired' || x.f.k === 'canceled' ? null : (from: Element) => ctx.calendar(key(x), {
     title: x.title, date: dayOf(x), start: x.start ?? undefined, end: x.end ?? undefined, tz: ctx.tz(), location: [x.venue, x.city].filter(Boolean).join(', '),
     url: x.signup?.url || x.sourceUrl || '', details: [x.level, x.price].filter(Boolean).join(' · ') }, from));
+  /** ♡ for a session on its day, and whether it's on; null when it can't be put in a calendar either. */
+  const heart = (x: OnDay): Pick<SessionView, 'save' | 'saved'> => (calendar(x) ? { save: () => ctx.save(x, dayOf(x)), saved: ctx.isSaved(key(x)) } : { save: null, saved: false });
   /** A venue's name and address for the Location block, or null without an address. */
   const placeOf = (venueId?: string) => { const v = ctx.schedule()?.venues?.find((x) => x.id === venueId); return v?.address ? { name: v.name, address: v.address } : null; };
   const sourceName = (id: string) => ctx.schedule()?.sources?.find((s) => s.id === id)?.name ?? (id === 'manual' ? 'hand-checked' : id);
@@ -135,7 +137,7 @@ export function createDaySessions(ctx: DaySessionsCtx) {
       capacity: capacityOf(x),
       recheck: k === 'recheck' ? { last: x.verifiedAt === now.iso ? 'earlier today' : fmtDate(x.verifiedAt!), source: x.source || null } : null,
       moved: movedFrom(x), fit: windowNote(x.start, x.end, ctx.win()) || '',
-      signup: signupOf(x), calendar: add, save: add && (() => ctx.save(x, dayOf(x))), saved: !!add && ctx.isSaved(key(x)),
+      signup: signupOf(x), calendar: add, ...heart(x),
       note: x.note ?? '', links: sourceLinks(x), city: x.city ?? '', miles: mi != null ? fmtMiles(mi) : '', mi, price: x.price ?? '', live, place: placeOf(x.venueId),
     };
   }
@@ -163,7 +165,7 @@ export function createDaySessions(ctx: DaySessionsCtx) {
       hiddenNote: shown.length && hiddenN ? `${hiddenN} ended, canceled or unconfirmed session${hiddenN > 1 ? 's' : ''} hidden.` : '',
     };
   }
-  return { all, on, calendar, placeOf, view, list };
+  return { all, on, calendar, heart, placeOf, view, list };
 }
 export type DaySessions = ReturnType<typeof createDaySessions>;
 

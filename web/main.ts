@@ -114,7 +114,7 @@ const dayLabel = (i: number) => `${DAYS[dowOf(week()[i])]} ${+week()[i].slice(8)
 const headFold = createHeadFold({ st: state, programView: () => !!PROGRAM_VIEWS[state.view], resizeMap: () => mapTab.resize(), win: () => (state.win ? windowLabel(state.win) : ''),
   day: () => (state.to > state.di ? `${dayLabel(state.di)} – ${dayLabel(state.to)}` : ['Today', 'Tomorrow'][state.di] ?? dayLabel(state.di)),
   tab: () => (state.tab !== 'all' ? tabsOf(state.sport)[state.tab]?.label ?? '' : '') });
-const eventsPanel = createEventsPanel({ events: regionEvents, data: eventsData, now: clock.live, tz, link, open: (id, from) => !!home?.open(id, from), home: () => home?.render(), search: search.render, topic: search.topic,
+const eventsPanel = createEventsPanel({ events: regionEvents, data: eventsData, now: clock.live, tz, link, open: (id, from) => !!home?.open(id, from), save: (ev) => home?.save(ev), saved: (ev) => !!home?.isSaved(ev), home: () => home?.render(), search: search.render, topic: search.topic,
   query: view.query, win: view.win, dataBase: DATA, milesToCoords, addToCalendar: cal.open });
 const mapTab = createMapTab({
   st: state, link, save, syncUrl, dataBase: DATA, schedule: () => data.schedule, region: () => data.region, regions: data.regions, maps: () => data.maps, regionEvents: () => (eventsData.waiting() ? null : regionEvents()),
@@ -148,7 +148,7 @@ showAll.addEventListener('change', () => { state.showAll = showAll.checked; save
 home = createHome({
   st: state, events: regionEvents, markets: () => { const city = cityId(); return eventsData.markets().filter((m) => m.region === city); }, full: eventsData.full, need: eventsData.need, search: eventsData.search, waiting: eventsData.waiting, error: () => eventsData.error, regionName: () => data.region?.name ?? 'this city', generatedAt: () => eventsData.feed?.generatedAt ?? null,
   today, nowMin: () => clock.live().minutes, here: () => here, town: shell.town, dataBase: DATA, tz, ios: IOS, inApp: document.documentElement.classList.contains('app'), usageRegion: usage.region,
-  calendar: eventsPanel.calendar, toSports: () => shell.go('sports'), changed, syncUrl, locate: () => $('nearest').click(),
+  calendar: eventsPanel.calendar, toSports: () => shell.go('sports'), changed, redraw: () => render(), syncUrl, locate: () => $('nearest').click(),
 });
 
 // ---------- loading ----------

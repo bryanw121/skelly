@@ -2,6 +2,7 @@
 // The pieces (visual, kicker, facts) are
 // exported for the map's place rows; eventVisualHtml is for the map pins, which MapLibre draws.
 import type { ComponentChildren } from 'preact';
+import { Heart } from './Heart';
 import { MapsLinks } from './MapsLinks';
 import { mount } from './mount';
 import type { SkellyEvent } from '../types';
@@ -24,6 +25,8 @@ export type CardContext = {
   fitNote: (start?: string, end?: string) => string; // how it fits the time picked in When, or ''
   nowMin: () => number; // minutes since midnight in the region's time zone
   calendar: (ev: SkellyEvent, opener: Element) => void; // opens Add to calendar
+  saved: (ev: SkellyEvent) => boolean;
+  save: (ev: SkellyEvent) => void; // ♡, on or off
   topic: (id: string) => void; // shows only the events with this topic
   openPost: (id: string, opener: Element) => boolean; // an Instagram post's event opens its sheet, where the post shows live (#300); false when it isn't loaded
 };
@@ -119,6 +122,7 @@ export function EventCard({ ev, ctx }: { ev: Ev; ctx: CardContext }) {
             : <a class="signup ev-go" href={ev.sourceUrl} target="_blank" rel="noopener">{eventCta(ev)} ↗</a>) : null}
           <button type="button" class="cal-add" data-cal onClick={(e) => ctx.calendar(ev, e.currentTarget)} aria-haspopup="dialog" aria-label={`Add ${ev.title} to your calendar`}><span aria-hidden="true">＋</span> Calendar</button>
         </div>
+        <Heart on={ctx.saved(ev)} title={ev.title} onClick={() => ctx.save(ev)} />
         <details class="more" open={linked}>
           <summary>Details</summary>
           {ev.description ? <div class="note">{ev.description}</div> : null}

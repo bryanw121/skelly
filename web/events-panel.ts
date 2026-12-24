@@ -22,6 +22,9 @@ export type EventsPanelCtx = {
   tz: () => string;
   link: { event: string | null };
   open: (id: string, from?: Element) => boolean;
+  /** ♡ on an event, and whether it's on (events-tab.tsx keeps Saved). */
+  save: (ev: SkellyEvent) => void;
+  saved: (ev: SkellyEvent) => boolean;
   /** The tab's lists, and the search box over them. */
   home: () => void;
   search: (events: SkellyEvent[] | null) => void;
@@ -44,7 +47,7 @@ export function createEventsPanel(ctx: EventsPanelCtx) {
       today: ctx.now().iso, query: ctx.query() || '', dataBase: ctx.dataBase, linkedId: null,
       milesTo: (ev) => ctx.milesToCoords(ev.lat as number, ev.lng as number),
       fmtMiles, fmtTime: fmtT, fitNote: (start, end) => windowNote(start, end, ctx.win()) || '', nowMin: () => ctx.now().minutes,
-      calendar, topic: ctx.topic, openPost: ctx.open,
+      calendar, save: ctx.save, saved: ctx.saved, topic: ctx.topic, openPost: ctx.open,
     }),
     render() {
       hide(SPORTS_PARTS);
