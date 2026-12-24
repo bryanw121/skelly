@@ -108,6 +108,9 @@ test('ig lookup: tries likely usernames, keeps the one in the city, never more t
   assert.ok(none.tried.length <= MAX_GUESSES);
   const elsewhere = await lookupAccount('mori matcha', { region: austin, get: web({}, { morimatcha: MORI_IG.morimatcha }), ...ig });
   assert.deepEqual([elsewhere.reason, elsewhere.elsewhere], ['elsewhere', 'morimatcha']);
+  // Meta not answering (a timeout, its host backing off) is not "no such account" (#533).
+  const silent = await lookupAccount('mori matcha', { region: austin, get: async () => { throw new Error('graph.facebook.com asked us to slow down'); }, ...ig });
+  assert.deepEqual([silent.reason, silent.tried.length], ['instagram-limit', 0]);
 });
 
 test('checkSource: "mori matcha" for Events finds the account, its website and the schedule behind it', async () => {
