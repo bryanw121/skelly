@@ -399,15 +399,17 @@
       "cadence": "1d",
       "options": {
         "horizonDays": 7,
-        "reviewedThrough": "2026-12-31",
+        "reviewedThrough": "2027-01-31",
         "excludeDates": [
           "2026-11-11",
           "2026-11-26",
           "2026-11-27",
           "2026-12-24",
-          "2026-12-25"
+          "2026-12-25",
+          "2027-01-01",
+          "2027-01-18"
         ],
-        "_review": "Dec 4, 2026: Parque Zaragoza (Mon 6-8:30pm) and South Austin (all-ages Tue 7-9pm; its Varsity Generation senior hours left out) added from the city page as recorded Dec 2. Re-checked Dec 2, 2026: all six venue blocks unchanged on the city page, and Dittmar added (the city page and its own October 2026 gym schedule agree: Tue/Thu 12-3pm, Sat 10am-2pm; https://austin.widen.net/view/pdf/jnfqs1xi9i). Austin Recreation Center stays held back (city page Mon/Fri 9am-12pm vs its own gym schedule Mon 9:15-11:30am, Wed, Fri 9-11:30am). Holiday holds: Dec 24 and 25 (official city holidays). Checked Nov 2, 2026; Dove Springs and Gus Garcia added Nov 4, 2026 (their hashes come from blocks rebuilt from a text rendering of the page, so the first live run may report changed fingerprints to confirm). This is an editorial review deadline, not a season. Official city holidays withheld pending venue confirmation: https://www.austintexas.gov/human-resources/official-city-holidays . Hashes are of normalized venue blocks; re-review source and venue pages before updating.",
+        "_review": "Re-checked Dec 24, 2026 on the city page as the canary recorded it that day (test/cassettes/schedule/austin-city-pickleball): every configured venue block unchanged except Parque Zaragoza, whose only change is a notice that its Dec 19 beginner classes were cancelled (city cold weather shelters); its open play is still Mondays 6-8:30pm, so its fingerprint moved to bbb6866c79e6c9fa. Venues' own pages not re-read. Holiday holds through Jan 31: Jan 1 and Jan 18, 2027 (New Year's Day, MLK Day). Dec 4, 2026: Parque Zaragoza (Mon 6-8:30pm) and South Austin (all-ages Tue 7-9pm; its Varsity Generation senior hours left out) added from the city page as recorded Dec 2. Re-checked Dec 2, 2026: all six venue blocks unchanged on the city page, and Dittmar added (the city page and its own October 2026 gym schedule agree: Tue/Thu 12-3pm, Sat 10am-2pm; https://austin.widen.net/view/pdf/jnfqs1xi9i). Austin Recreation Center stays held back (city page Mon/Fri 9am-12pm vs its own gym schedule Mon 9:15-11:30am, Wed, Fri 9-11:30am). Holiday holds: Dec 24 and 25 (official city holidays). Checked Nov 2, 2026; Dove Springs and Gus Garcia added Nov 4, 2026 (their hashes come from blocks rebuilt from a text rendering of the page, so the first live run may report changed fingerprints to confirm). This is an editorial review deadline, not a season. Official city holidays withheld pending venue confirmation: https://www.austintexas.gov/human-resources/official-city-holidays . Hashes are of normalized venue blocks; re-review source and venue pages before updating.",
         "venues": [
           {
             "id": "austin-dittmar-rec",
@@ -470,7 +472,7 @@
             "venue": "Parque Zaragoza Recreation Center",
             "surface": "indoor",
             "url": "https://www.austintexas.gov/parks/programs/pickleball",
-            "reviewedHash": "efaae3c7530f0ec1",
+            "reviewedHash": "bbb6866c79e6c9fa",
             "until": [
               "Beginner Classes"
             ],
