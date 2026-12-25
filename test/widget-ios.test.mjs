@@ -78,15 +78,34 @@ test('the app icon is a 1024×1024 PNG with no alpha channel', () => {
   }
 });
 
-// App Store privacy answers (Dec 5 2026): the app collects only what people type into Send
-// feedback / Add a source. Usage counting must stay off inside the app (its page is served from
-// localhost), and the widget must never send the phone's location. If either changes, the App
-// Privacy answers in App Store Connect must change in the same PR.
-test('the app keeps to its App Store privacy answers', () => {
-  const usage = readFileSync(new URL('../web/usage.js', import.meta.url), 'utf8');
-  const hosts = new RegExp(usage.match(/const HOSTS = \/(.+)\/;/)[1]);
-  for (const appHost of ['localhost', '']) assert.ok(!hosts.test(appHost), `usage counting would run in the app (${appHost})`);
-  assert.ok(hosts.test('skellyevents.com'), 'the regex still matches the site');
+// App Store privacy answers. On Dec 7 2026 the app began counting usage, but the label still said it
+// collected only feedback until Dec 24: this test checked one regex the change had gone around.
+// Now every usage event, stored column and server address the app has is listed in
+// docs/app-privacy.json under the label's data types, and a new one fails here until the label in App
+// Store Connect covers it. The widget still never sends the phone's location.
+test('the app keeps to its App Store privacy answers', async () => {
+  const p = JSON.parse(readFileSync(new URL('../docs/app-privacy.json', import.meta.url), 'utf8'));
+  const { USAGE_EVENTS, insertUsage } = await import('../lib/usage.js');
+  const fix = 'update the label in App Store Connect, then docs/app-privacy.json';
+  assert.deepEqual(Object.keys(p.sends.usageEvents).sort(), Object.keys(USAGE_EVENTS).sort(), `usage events: ${fix}`);
+  let sql = '';
+  await insertUsage({ query: async (text) => { sql = text; return []; } }, [{ props: {} }]);
+  const columns = sql.match(/usage_events \(([^)]+)\)/)[1].split(', ');
+  assert.deepEqual(Object.keys(p.sends.usageColumns).sort(), columns.sort(), `usage columns: ${fix}`);
+  const used = new Set();
+  for (const dir of ['../web/', '../ios/App/']) {
+    const root = new URL(dir, import.meta.url);
+    for (const f of readdirSync(root, { recursive: true }).filter((x) => /\.(js|ts|tsx|swift)$/.test(x) && !/node_modules|public/.test(x))) {
+      for (const m of readFileSync(new URL(String(f).replaceAll('\\', '/'), root), 'utf8').matchAll(/\/api\/[a-z][a-z-]*/g)) used.add(m[0]);
+    }
+  }
+  assert.deepEqual([...used].sort(), Object.keys(p.sends.addresses).sort(), `server addresses: ${fix}`);
+  const known = new Set([...Object.keys(p.label), ...Object.keys(p.notOnLabelYet)]);
+  const sent = new Set(Object.values(p.sends).flatMap((group) => Object.values(group).flat()));
+  for (const type of sent) assert.ok(known.has(type), `${type} is sent but not on the label: ${fix}`);
+  for (const type of Object.keys(p.label)) assert.ok(sent.has(type), `${type} is on the label but nothing sends it`);
+  // The one known gap. This list only shrinks.
+  for (const type of Object.keys(p.notOnLabelYet)) assert.ok(['Performance Data'].includes(type), `${type}: add it to the label instead of the waiting list`);
   const widget = readFileSync(new URL('../ios/App/SkellyWidget/SkellyWidget.swift', import.meta.url), 'utf8');
   const fetches = [...widget.matchAll(/fetch\("([^"]+)"/g)].map((m) => m[1]);
   assert.ok(fetches.length >= 2);
