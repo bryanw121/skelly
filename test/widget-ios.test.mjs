@@ -81,12 +81,12 @@ test('the app icon is a 1024×1024 PNG with no alpha channel', () => {
 // App Store privacy answers. On Dec 7 2026 the app began counting usage, but the label still said it
 // collected only feedback until Dec 24: this test checked one regex the change had gone around.
 // Now every usage event, stored column and server address the app has is listed in
-// ios/app-privacy.json under the label's data types, and a new one fails here until the label in App
+// docs/app-privacy.json under the label's data types, and a new one fails here until the label in App
 // Store Connect covers it. The widget still never sends the phone's location.
 test('the app keeps to its App Store privacy answers', async () => {
-  const p = JSON.parse(readFileSync(new URL('../ios/app-privacy.json', import.meta.url), 'utf8'));
+  const p = JSON.parse(readFileSync(new URL('../docs/app-privacy.json', import.meta.url), 'utf8'));
   const { USAGE_EVENTS, insertUsage } = await import('../lib/usage.js');
-  const fix = 'update the label in App Store Connect, then ios/app-privacy.json';
+  const fix = 'update the label in App Store Connect, then docs/app-privacy.json';
   assert.deepEqual(Object.keys(p.sends.usageEvents).sort(), Object.keys(USAGE_EVENTS).sort(), `usage events: ${fix}`);
   let sql = '';
   await insertUsage({ query: async (text) => { sql = text; return []; } }, [{ props: {} }]);
