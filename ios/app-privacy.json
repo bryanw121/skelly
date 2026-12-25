@@ -1,0 +1,46 @@
+{
+  "about": "What Skelly's App Privacy label says in App Store Connect (App Privacy page), and which data the app sends falls under which type. test/widget-ios.test.mjs fails when the app sends something this file doesn't cover. Change the label first, then this file.",
+  "published": "2026-12-24",
+  "tracking": false,
+  "label": {
+    "Coarse Location": { "linked": true, "for": ["Analytics"] },
+    "Search History": { "linked": true, "for": ["Analytics", "App Functionality"] },
+    "Device ID": { "linked": true, "for": ["Analytics", "App Functionality"] },
+    "Product Interaction": { "linked": true, "for": ["Analytics", "Product Personalization", "App Functionality"] },
+    "Customer Support": { "linked": false, "for": ["App Functionality"] },
+    "Other User Content": { "linked": false, "for": ["App Functionality"] }
+  },
+  "notOnLabelYet": {
+    "Performance Data": "Load and map timings (Dec 24 2026). Waiting for Bryan's OK to add it to the label."
+  },
+  "sends": {
+    "usageEvents": {
+      "open": ["Product Interaction"],
+      "view": ["Product Interaction"],
+      "search": ["Product Interaction", "Search History"],
+      "filter": ["Product Interaction"],
+      "detail": ["Product Interaction"],
+      "out": ["Product Interaction"],
+      "ping": ["Product Interaction"],
+      "load": ["Performance Data"],
+      "map": ["Performance Data"]
+    },
+    "usageColumns": {
+      "name": ["Product Interaction"],
+      "device": ["Device ID"],
+      "session": ["Device ID"],
+      "city": ["Coarse Location"],
+      "area": ["Coarse Location"],
+      "country": ["Coarse Location"],
+      "device_type": ["Product Interaction"],
+      "props": ["Product Interaction", "Search History", "Performance Data"]
+    },
+    "addresses": {
+      "/api/hit": ["Product Interaction", "Search History", "Device ID", "Coarse Location", "Performance Data"],
+      "/api/push": ["Device ID", "Product Interaction"],
+      "/api/feedback": ["Customer Support"],
+      "/api/add-source": ["Other User Content"],
+      "/api/usage": []
+    }
+  }
+}
