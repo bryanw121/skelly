@@ -1,8 +1,8 @@
 {
- "recordedAt": "2026-12-20T15:50:46.611Z",
+ "recordedAt": "2026-12-27T17:06:19.870Z",
  "meta": {
   "unit": "schedule:holy-pickle",
-  "now": "2026-12-20T15:50:46.611Z",
+  "now": "2026-12-27T17:06:19.870Z",
   "count": 0
  },
  "requests": [
@@ -12,55 +12,6 @@
    "status": 200,
    "contentType": "text/html",
    "body": "dec11c880955.html"
-  },
-  {
-   "method": "GET",
-   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2026-12-20",
-   "status": 200,
-   "contentType": "application/json",
-   "body": "f96125040be6.json"
-  },
-  {
-   "method": "GET",
-   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2026-12-21",
-   "status": 200,
-   "contentType": "application/json",
-   "body": "9e72e66183a5.json"
-  },
-  {
-   "method": "GET",
-   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2026-12-22",
-   "status": 200,
-   "contentType": "application/json",
-   "body": "08d1c3974d33.json"
-  },
-  {
-   "method": "GET",
-   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2026-12-23",
-   "status": 200,
-   "contentType": "application/json",
-   "body": "cdf38ca0b9d6.json"
-  },
-  {
-   "method": "GET",
-   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2026-12-24",
-   "status": 200,
-   "contentType": "application/json",
-   "body": "6b561ea2e2d2.json"
-  },
-  {
-   "method": "GET",
-   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2026-12-25",
-   "status": 200,
-   "contentType": "application/json",
-   "body": "36a558aa6585.json"
-  },
-  {
-   "method": "GET",
-   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2026-12-26",
-   "status": 200,
-   "contentType": "application/json",
-   "body": "0eb2bebf8879.json"
   },
   {
    "method": "GET",
@@ -120,66 +71,80 @@
   },
   {
    "method": "GET",
-   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/a00d1239-0a00-42d3-a0bd-df273f3bea2f",
+   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2027-01-04",
    "status": 200,
-   "contentType": "text/html",
-   "body": "14ad0b5ad16b.html"
+   "contentType": "application/json",
+   "body": "7d0c78c1a564.json"
   },
   {
    "method": "GET",
-   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/d8e43996-d69c-4fe1-8f85-6e042c58473f",
+   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2027-01-05",
    "status": 200,
-   "contentType": "text/html",
-   "body": "0a204704cb4e.html"
+   "contentType": "application/json",
+   "body": "25211fd86c1d.json"
   },
   {
    "method": "GET",
-   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/9363fcd9-f7db-4144-87c4-09d8663e5e1b",
+   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2027-01-06",
    "status": 200,
-   "contentType": "text/html",
-   "body": "c45ccf6b9c9a.html"
+   "contentType": "application/json",
+   "body": "8697180f12ab.json"
   },
   {
    "method": "GET",
-   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/19c77b16-3b2f-4acc-9870-0857c307269e",
+   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2027-01-07",
    "status": 200,
-   "contentType": "text/html",
-   "body": "64db7b9e68bf.html"
+   "contentType": "application/json",
+   "body": "ca43e1c56fc4.json"
   },
   {
    "method": "GET",
-   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/32bc5cec-f8a1-4ad6-bfa6-1b589a47ee09",
+   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2027-01-08",
    "status": 200,
-   "contentType": "text/html",
-   "body": "b3322c20e496.html"
+   "contentType": "application/json",
+   "body": "a73552e7441e.json"
   },
   {
    "method": "GET",
-   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/44a156a8-2305-4de1-8485-cc6505c634b7",
+   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2027-01-09",
    "status": 200,
-   "contentType": "text/html",
-   "body": "ebccf43daa93.html"
+   "contentType": "application/json",
+   "body": "8d6bdd6f1749.json"
   },
   {
    "method": "GET",
-   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/f3fb176c-a2d3-4cde-ab65-c271aa5d20b6",
+   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2027-01-10",
    "status": 200,
-   "contentType": "text/html",
-   "body": "98dac00c7034.html"
+   "contentType": "application/json",
+   "body": "c66c76639852.json"
   },
   {
    "method": "GET",
-   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/447478d2-8714-4554-84c3-d088e0213a97",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/280d571c-a4e3-4fa7-a374-70c892b9e6a8",
    "status": 200,
    "contentType": "text/html",
-   "body": "046014ebcdc9.html"
+   "body": "4a310d5aab47.html"
   },
   {
    "method": "GET",
-   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/dd916a0d-4b3d-4bc2-9ef4-4c8bf9c8b05a",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/0c6c8157-6ac3-4443-a9d6-d46e03d28e1f",
    "status": 200,
    "contentType": "text/html",
-   "body": "d5fbffb6aadc.html"
+   "body": "4a8541c06abc.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/ba5475bf-177a-4a5c-8ae8-f645be524657",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "0da43a17719a.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/2d29854a-73d7-4ac3-b0d8-b01d90eaec79",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "9f8b8833f431.html"
   }
  ]
 }
