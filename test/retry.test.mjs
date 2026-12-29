@@ -78,7 +78,7 @@ test('every way a map download fails leads to another try', () => {
 
 test('every part loaded when needed can be asked for again after its download failed (Dec 21 2026)', () => {
   // Asked for once as the page opens, with nothing to tap again; push and live-update are inside the iPhone app.
-  const ONCE = ['./location-on-open.ts', './push.ts', './live-update.js', '@capgo/capacitor-updater'];
+  const ONCE = ['./push.ts', './live-update.js', '@capgo/capacitor-updater'];
   const web = new URL('../web/', import.meta.url), bare = [], styles = [];
   let parts = 0;
   for (const f of readdirSync(web, { recursive: true }).filter((n) => /\.(tsx?|js)$/.test(n))) {

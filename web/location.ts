@@ -9,7 +9,7 @@
 //   by itself (Dec 5 2026, web/location-on-open.ts): the first open asks once, later opens only when
 //   the browser already allows it.
 // - Never sent anywhere: distances are worked out here from the venues' coordinates.
-import { cityAfterFix, movedEnough, RENDER_EVERY_MS, startFrom } from './location-rules.js';
+import { cityAfterFix, isFresh, movedEnough, RENDER_EVERY_MS, startFrom } from './location-rules.js';
 
 import type { OpenedBy } from './view-state.ts';
 
@@ -27,6 +27,8 @@ export type LocationCtx = {
   changed: (here: Here | null) => void;
   /** Finding the phone (spinners on the location buttons). */
   busy: (on: boolean) => void;
+  /** Entered again after a while away, with location off: the open check once more (web/location-on-open.ts). */
+  back?: () => void;
 };
 const ON_KEY = 'skelly.locationOn';
 const OLD_KEY = 'schelagg.here'; // the one-off position kept for a day before; no longer used
@@ -45,12 +47,18 @@ export const pickedByHand = () => !!pick();
 const PHONE_KEY = 'skelly.phoneCity';
 const phoneCity = () => { try { return localStorage.getItem(PHONE_KEY); } catch { return null; } };
 const notePhoneCity = (id: string) => { try { localStorage.setItem(PHONE_KEY, id); } catch { /* storage off */ } };
+/** When Skelly was last left (hidden or closed), to tell entering it anew from a reload. */
+const LEFT_KEY = 'skelly.leftAt';
+const leftAt = () => { try { const v = localStorage.getItem(LEFT_KEY); return v ? +v : null; } catch { return null; } };
+const noteLeft = () => { try { localStorage.setItem(LEFT_KEY, String(Date.now())); } catch { /* storage off */ } };
 export const turnedOffByHand = () => { try { return localStorage.getItem(OFF_KEY) === '1'; } catch { return false; } };
 
 export function createLocation(ctx: LocationCtx) {
   const geo = typeof navigator !== 'undefined' ? navigator.geolocation : undefined;
   let here: Here | null = null, watch: number | null = null, on = false, looking = false;
-  let { first, lastNearest } = startFrom({ openedBy: ctx.openedBy, picked: pickedByHand(), oldPick: pick() === '1', phoneCity: phoneCity() });
+  let fresh = isFresh(leftAt(), Date.now());
+  if (fresh && ctx.openedBy !== 'link' && ctx.openedBy !== 'link-again') notePickedByHand(false);
+  let { first, lastNearest } = startFrom({ openedBy: ctx.openedBy, picked: pickedByHand(), oldPick: pick() === '1', phoneCity: phoneCity(), fresh });
   let lastRender = 0, pending: ReturnType<typeof setTimeout> | null = null;
 
   /** The city to change to for a phone at `at`, or null. Before the list of cities is in, nothing is decided (startOnOpen asks again). */
@@ -102,7 +110,15 @@ export function createLocation(ctx: LocationCtx) {
       if (to) ctx.switchCity(to);
     }, () => {}, { timeout: 10e3 });
   }
-  document.addEventListener('visibilitychange', () => { if (!on) { if (looking && document.visibilityState !== 'hidden') look(); return; } if (document.visibilityState === 'hidden') pauseWatch(); else startWatch(); });
+  addEventListener('pagehide', noteLeft);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { noteLeft(); pauseWatch(); return; }
+    fresh = isFresh(leftAt(), Date.now());
+    if (fresh && ctx.openedBy !== 'link' && ctx.openedBy !== 'link-again') { notePickedByHand(false); first = true; }
+    if (on) startWatch();
+    else if (looking) look();
+    else if (fresh) ctx.back?.(); // location wasn't readable last time: see if it is now
+  });
 
   // A visit after it was left on: resume only where the browser already allows it (no prompt).
   if (geo && wasOn()) {
@@ -123,6 +139,10 @@ export function createLocation(ctx: LocationCtx) {
       if (to) { ctx.switchCity(to); ctx.changed(here); }
     },
     look,
+    /** Entering Skelly anew: first time, or after AWAY_MS away. */
+    fresh: () => fresh,
+    /** Someone who let Skelly read where the phone is before. */
+    saidYes: () => phoneCity() != null,
     /** A city was just picked: an answer still on its way doesn't undo it. */
     picked() { first = false; lastNearest ??= phoneCity(); },
   };

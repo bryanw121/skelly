@@ -2,7 +2,7 @@
 // "Using your location" went on saying where you'd been).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cityAfterFix, locateOnOpen, metersBetween, movedEnough, nearestRegion, startFrom, MOVE_M } from '../web/location-rules.js';
+import { askAgain, AWAY_MS, isFresh, cityAfterFix, locateOnOpen, metersBetween, movedEnough, nearestRegion, startFrom, MOVE_M } from '../web/location-rules.js';
 
 const R = [{ id: 'austin', center: [30.2672, -97.7431] }, { id: 'dallas', center: [32.7767, -96.797] }, { id: 'houston', center: [29.7604, -95.3698] }];
 const DOMAIN = { lat: 30.4021, lng: -97.7253 }, DALLAS = { lat: 32.78, lng: -96.8 }, TEMPLE = { lat: 31.098, lng: -97.343 };
@@ -63,4 +63,24 @@ test('startFrom: every way into Skelly shows the new city once the phone has cha
   assert.equal(opens({ picked: true, oldPick: true }, 'austin', DALLAS), 'dallas');
   assert.equal(opens({ openedBy: 'own' }, 'austin', DALLAS), 'dallas');
   assert.equal(opens({ picked: true }, 'austin', DALLAS), null, 'a pick made without a known location stays');
+});
+
+test('entering Skelly anew (30 minutes away) shows the phone\'s city, whatever was picked or open before (Dec 29 2026)', () => {
+  assert.deepEqual([isFresh(null, 1e9), isFresh(1e9, 1e9 + AWAY_MS - 1), isFresh(1e9, 1e9 + AWAY_MS), isFresh(2e9, 1e9)], [true, false, true, true]);
+  const opens = (o) => cityAfterFix({ regions: R, current: 'austin', at: DALLAS, ...startFrom({ picked: false, oldPick: false, phoneCity: 'dallas', ...o }) }).switchTo;
+  for (const openedBy of ['bare', 'own']) for (const picked of [false, true]) assert.equal(opens({ openedBy, picked, fresh: true }), 'dallas', `${openedBy}, picked ${picked}`);
+  assert.equal(opens({ openedBy: 'own', picked: true }), null, 'a reload or a moment away keeps the pick');
+  for (const openedBy of ['link', 'link-again']) assert.equal(opens({ openedBy, fresh: true }), null, `${openedBy}: a shared city stays`);
+});
+
+test('a permission that isn\'t kept: the app\'s own question is heard on every start, the browser\'s comes back only after a move (Dec 29 2026)', () => {
+  const base = { linked: false, pickedByHand: false, turnedOff: false, askedBefore: true, permission: 'prompt', automated: false };
+  assert.equal(locateOnOpen({ ...base, appAsks: true }), 'ask', '"Allow Once" in the iPhone app');
+  assert.equal(locateOnOpen({ ...base, appAsks: true, permission: 'denied' }), 'network');
+  const again = { fresh: true, saidYes: true, turnedOff: false, permission: 'prompt', current: 'austin', network: 'dallas', askedFor: null };
+  assert.equal(askAgain(again), true, 'Safari forgot, and the network says Dallas');
+  for (const no of [{ fresh: false }, { saidYes: false }, { turnedOff: true }, { permission: 'denied' }, { permission: 'granted' }, { network: 'austin' }, { network: null }, { askedFor: 'dallas' }]) {
+    assert.equal(askAgain({ ...again, ...no }), false, JSON.stringify(no));
+  }
+  assert.equal(askAgain({ ...again, askedFor: 'dallas', current: 'dallas', network: 'austin' }), true, 'and home again');
 });

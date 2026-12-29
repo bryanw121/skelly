@@ -1,8 +1,9 @@
 // GET /api/where -> { region: "<id>" | null }: the covered city nearest to the caller, from the
 // approximate location Vercel attaches to every request (x-vercel-ip-latitude / -longitude, looked
 // up from the caller's network address). No prompt, nothing stored or logged, and only the region
-// id is sent back, never the coordinates. Used once, on a first visit with no saved or linked
-// city, so someone in Dallas opens on Dallas. null when the location is unknown or too far from
+// id is sent back, never the coordinates. Used on a first visit with no saved or linked
+// city, so someone in Dallas opens on Dallas, and to notice a trip when the browser has forgotten its
+// location permission (askAgain, web/location-rules.js). null when the location is unknown or too far from
 // any region (the site then keeps its default).
 import { loadRegions } from '../lib/regions.js';
 import { kmBetween } from '../lib/geocode.js';
