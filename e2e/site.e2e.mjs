@@ -2997,6 +2997,29 @@ test('site: a new city shows when Skelly is opened, reloaded or brought back aft
     await shows('dallas').catch(() => assert.fail(`${name}, ${how}: still the old city`));
     await context.close();
   }
+  // Entering anew after 31 minutes (Dec 29 2026): the phone's city, even over one picked by hand while already there.
+  for (const [name, go] of Object.entries(ways)) {
+    await open({ index: two, regions, events: EVENTS, url: '/', waitFor: '#cityOpts [data-city="dallas"]', geolocation: PLANO, locateOnOpen: true });
+    await shows('dallas'); await pickCity('austin'); await shows('austin');
+    await show('hidden');
+    await page.addInitScript(() => localStorage.setItem('skelly.leftAt', String(Date.now() - 31 * 60e3)));
+    await page.evaluate(() => { addEventListener('pagehide', (e) => e.stopImmediatePropagation(), true); localStorage.setItem('skelly.leftAt', String(Date.now() - 31 * 60e3)); });
+    await go();
+    await shows('dallas').catch(() => assert.fail(`${name}, 31 minutes later: still the city picked before`));
+    await context.close();
+  }
+  // Safari forgets a yes: back in another city, the question comes back and its answer counts; never for someone who hasn't moved.
+  for (const [where, city] of [['dallas', 'dallas'], ['austin', 'austin']]) {
+    await open({ index: two, regions, events: EVENTS, url: '/', waitFor: '#cityOpts [data-city="dallas"]', where, geolocation: PLANO, locateOnOpen: true, setup: (p) => p.addInitScript(() => {
+      for (const [k, v] of Object.entries({ 'skelly.locationAsked': '1', 'skelly.phoneCity': 'austin', vatx: '{"region":"austin"}' })) localStorage.setItem(k, v);
+      const q = navigator.permissions.query.bind(navigator.permissions);
+      navigator.permissions.query = (d) => (d.name === 'geolocation' ? Promise.resolve({ state: 'prompt' }) : q(d));
+    }) });
+    await page.waitForTimeout(500);
+    await shows(city);
+    assert.equal(await page.locator('#nearest').getAttribute('aria-pressed'), String(where === 'dallas'));
+    await context.close();
+  }
   // A position that arrives before the list of cities still counts.
   await open({ index: two, regions, events: EVENTS, url: '/', waitFor: '#cityOpts [data-city="dallas"]', geolocation: AUSTIN, locateOnOpen: true });
   await shows('austin');

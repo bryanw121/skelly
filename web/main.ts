@@ -54,6 +54,7 @@ const DATA = `${dataBase(PAGES)}data/`;
 const kept = (() => { try { return localStorage; } catch { return null; } })(); // null: storage off
 const data = createSportsData({ base: DATA, maps: `${PAGES}maps/`, getJson, v1: siteV1, store: kept });
 const countsCode = createImport(() => import('./city-counts.ts'));
+const placeCode = createImport(() => import('./location-on-open.ts'));
 const eventsData = createEventsData({ base: DATA, getJson, loaded: () => { if (state.section === 'events') render(); },
   cityCounts: async (today) => { const { loadCityCounts } = await countsCode(); return loadCityCounts({ v1: siteV1(), file: () => getJson(`${DATA}events-summary.json`), today }); },
   v1: siteV1, store: kept,
@@ -130,6 +131,7 @@ const render = createPage({
 });
 const openCity = createOpenCity({ st: state, data, clock, loadEvents: eventsData.load, save, render });
 const loc = createLocation({ regions: data.regions, openedBy: view.openedBy, region: () => data.region, switchCity: (id) => openCity(id), changed: (h) => { here = h; const where = $('citySheet') as HTMLDialogElement; if (h && where.open) where.close(); render(); },
+  back: () => { pickedCity = false; checkPlace(true); },
   busy: (on) => { document.body.classList.toggle('locating', on); for (const b of [$('nearest'), $('placeBtn')]) if (on) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); } });
 
 // ---------- the controls in index.html ----------
@@ -158,9 +160,11 @@ home = createHome({
 if (state.section === 'sports') data.warm();
 if (state.region) void eventsData.load(state.region);
 const knewRegion = !!state.region; // a saved or linked city
+/** Where is the phone? On open, and on coming back after a while away. */
+const checkPlace = (knew: boolean) => void placeCode().then((m) => m.locateOnOpenNow({ regions: data.regions, region: () => data.region, choose: (id) => openCity(id), pickedNow: () => pickedCity, linked: view.openedBy === 'link', knewRegion: knew, loc })).catch(() => {});
 await data.loadIndex(state.region, render);
 openCity(state.region, { day: link.day });
-void import('./location-on-open.ts').then((m) => m.locateOnOpenNow({ regions: data.regions, region: () => data.region, choose: (id) => openCity(id), pickedNow: () => pickedCity, linked: view.openedBy === 'link', knewRegion, loc })).catch(() => {});
+checkPlace(knewRegion);
 setInterval(() => { if (state.section === 'sports') meta.render(); }, 60_000); // keep "x min ago" current while the page stays open (the events line is an absolute date)
 // Warm the map's libraries once the page is idle, so the first tap on Map doesn't wait for them.
 if (mapTab.ready() && state.layout !== 'map') (window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500)))(() => mapTab.preload());
