@@ -37,7 +37,8 @@ function bookable(url, venue) {
   const numbered = /^\d+$/.test(url.searchParams.get('resId') ?? '');
   if (url.protocol !== 'https:') return false;
   if (venue?.bookingHost) return host === venue.bookingHost && (venue.bookingPathPrefix ? path.startsWith(venue.bookingPathPrefix) && numbered : PODPLAY.test(path));
-  return host === 'app.courtreserve.com' ? COURTRESERVE.test(path) && numbered : /^[a-z0-9-]+\.podplay\.app$/.test(host) && PODPLAY.test(path);
+  // mobileapp: the same pages under CourtReserve's other address (Courtside Kitchen, Fort Worth).
+  return host === 'app.courtreserve.com' || host === 'mobileapp.courtreserve.com' ? COURTRESERVE.test(path) && numbered : /^[a-z0-9-]+\.podplay\.app$/.test(host) && PODPLAY.test(path);
 }
 
 /** "830 Katy Ft Bend Rd, Katy, TX" -> its city, and the address when it has a street number to place it by. */
