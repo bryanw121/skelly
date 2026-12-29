@@ -1857,6 +1857,63 @@ test('site: Saved (#249): ♡ on an event or a session keeps it here by day, on 
   assert.deepEqual(pageErrors, []);
 });
 
+test('site: "What are you into?" on a first visit: one tap and Picked for you is on top; Your taste undoes it; closing stays closed (Dec 28)', async () => {
+  await open({ events: EVENTS, url: '/?view=events&when=all', waitFor: '.ts-kind', touch: true });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.locator('.ts-kind', { hasText: 'Vintage' }).click();
+  await page.locator('.ts-picks [data-pick]').first().waitFor();
+  assert.deepEqual((await page.locator('.ts-picks .hm-tile-t').allTextContents()).sort(), ['Sunday Pop-up', 'Vintage Market']);
+  const y = (sel) => page.locator(sel).first().evaluate((e) => e.getBoundingClientRect().top);
+  assert.ok(await y('.ts-picks') < await y('#events .hm-row'), 'in front of the other events');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'fits 320px');
+  for (const b of await page.locator('.ts-kind, .ts-start .ts-x, .ts-open').all()) assert.ok((await b.boundingBox()).height >= 43.5, '44px');
+  await page.locator('.ts-picks [data-pick]').first().click();
+  await page.locator('dialog[open] .ts-note').waitFor();
+  assert.match(await page.locator('dialog[open] .ts-note').textContent(), /Fits your picks: Vintage/);
+  await page.locator('dialog[open] .es-x').click();
+  await page.locator('.ts-open').click();
+  await page.locator('#tasteSheet[open] [aria-label="Drop Vintage"]').click();
+  await page.locator('#tasteSheet [data-close]').click();
+  assert.equal(await page.locator('[data-pick]').count(), 0);
+  await page.locator('.ts-start .ts-x').click();
+  await page.reload();
+  await page.locator(EV_WAIT).first().waitFor();
+  await page.waitForTimeout(1200);
+  assert.equal(await page.locator('.ts-start').count(), 0);
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: Been to: the day after a saved event it asks, Yes keeps it with its next date, and it has its own address (Dec 28)', async () => {
+  const past = { kind: 'event', key: 'ev:past', id: 'past', region: 'austin', title: 'Vintage Market', venue: 'Vista Brewing', city: 'Driftwood', date: '2026-10-24', endDate: '2026-10-24', start: null, end: null, url: 'https://example.test/v', avatar: null, lat: 30.10485, lng: -98.02175 };
+  await open({ events: EVENTS, url: '/?view=events&when=all', waitFor: '.ts-ask', touch: true, setup: (p) => p.addInitScript((x) => { if (!localStorage.getItem('skelly.saved')) localStorage.setItem('skelly.saved', JSON.stringify([x])); }, past) });
+  assert.match(await page.locator('.ts-ask').textContent(), /Did you go\?Vintage MarketSat, Oct 24/);
+  await page.locator('.ts-yes').click();
+  await page.locator('.ts-added button').click();
+  await page.locator('[data-been="past"]').waitFor();
+  assert.match(page.url(), /view=saved&show=been/);
+  await page.reload();
+  assert.match(await page.locator('[data-been="past"]').textContent(), /Sat, Oct 24 · Vista BrewingBack Sun, Nov 15/);
+  await page.locator('[data-been="past"] .hm-heart').click();
+  assert.match(await page.locator('.sv-seg').textContent(), /Coming up · 1/, 'its next date is saved');
+  await page.locator('[data-been="past"] .hm-open').click();
+  await page.locator('#beenSheet[open]', { hasText: 'You went Sat, Oct 24' }).locator('.ts-quiet').click();
+  await page.locator('#beenSheet[open]').waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('[data-been]').count(), 0);
+  await page.locator('.sv-seg button').first().click();
+  assert.doesNotMatch(page.url(), /show=/);
+  assert.deepEqual(pageErrors, []);
+});
+
+test('site: Been to never stays on "Loading…": when its code can\'t download it says so, and Try again works (Dec 28)', async () => {
+  let down = true;
+  await open({ events: EVENTS, url: '/?view=saved&show=been', waitFor: '#savedPanel .error', setup: (p) => p.route(/\/assets\/taste-[^/]*\.js/, (r) => (down ? r.abort() : r.continue())) });
+  assert.match(await page.locator('#savedPanel').textContent(), /Couldn't load what you've been to/);
+  assert.equal(await page.locator('#savedPanel .loading').count(), 0);
+  down = false;
+  await page.locator('#savedPanel .error button').click();
+  await page.locator('#savedPanel .ts-card').waitFor();
+});
+
 test('site: ♡ is on the map too: every place sheet item with Calendar has it, it fills on the tap, and it lands in Saved (Dec 23)', async () => {
   // Dec 23: the lists had ♡ but the map's place sheet didn't, on Events or Sports. Anything that can go
   // in a calendar can be saved, wherever it shows: a card with Calendar and no ♡ fails here.
@@ -2237,9 +2294,12 @@ const CONTROLS = {
     'Open play list': ['/?view=openplay', { Sections: '#tabBar', City: '#placeBtn', Search: '#searchBtn', Sport: '#sportsOpts button', 'Open play / Court bookings / Leagues': '#calendarModes', 'Pick a day': '#spWhen .hm-daypick', Filters: '#spWhen .hm-filt', Map: '#mapFab button' }],
     'Open play map': ['/?view=openplay&layout=map', { Sections: '#tabBar', City: '#placeBtn', Search: '#searchBtn', 'Open play / Court bookings / Leagues': '#calendarModes', 'Pick a day': '#spWhen .hm-daypick', Filters: '#spWhen .hm-filt', 'Events / sport switch': '.map-switch', Zoom: '.maplibregl-ctrl-zoom-in', 'My location': '.map-locate', 'Expand map': '#mapSize', List: '.map-list' }],
     'Court bookings map': ['/?view=booking&layout=map', { Sections: '#tabBar', 'Open play / Court bookings / Leagues': '#calendarModes', 'Pick a day': '#spWhen .hm-daypick', 'Events / sport switch': '.map-switch', 'My location': '.map-locate', 'Expand map': '#mapSize', List: '.map-list' }],
-    Saved: ['/?view=saved', { Sections: '#tabBar', City: '#placeBtn', Search: '#searchBtn' }],
+    Saved: ['/?view=saved', { Sections: '#tabBar', City: '#placeBtn', Search: '#searchBtn', 'Coming up / Been to': '#savedPanel .sv-seg' }],
+    'Been to': ['/?view=saved&show=been', { Sections: '#tabBar', 'Coming up / Been to': '#savedPanel .sv-seg', 'Your taste': '#savedPanel .ts-open' }],
+    'Events, first visit': ['/?view=events&when=all', { 'What are you into?': '#eventsPanel .ts-kind', 'Close it': '#eventsPanel .ts-start .ts-x' }],
   },
   computer: {
+    'Been to': ['/?view=saved&show=been', { Sections: '#topNav', 'Coming up / Been to': '#savedPanel .sv-seg', 'Your taste': '#savedPanel .ts-open' }],
     'Events list': ['/?view=events&when=all', { Sections: '#topNav', City: '#placeBtn', Search: '#searchBtn', 'Pick a day': '#eventsPanel [aria-label="When"] .hm-daypick', Filters: '#eventsPanel [aria-label="When"] .hm-filt', 'Map beside the list': '#map', 'My location': '.map-locate' }],
     'Open play list': ['/?view=openplay', { Sections: '#topNav', City: '#placeBtn', Search: '#searchBtn', Sport: '#sportsOpts button', 'Open play / Court bookings / Leagues': '#calendarModes', 'Pick a day': '#spWhen .hm-daypick', Filters: '#spWhen .hm-filt', 'Map beside the list': '#map', 'My location': '.map-locate' }],
   },

@@ -1,0 +1,42 @@
+/* Been to, Your taste and Picked for you (web/taste.ts): downloaded with it, after the first screen. */
+.ts-ask,.ts-start,.ts-added{margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.ts-ask{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px}
+.sv .ts-ask{margin:0;border-color:var(--accent)}
+.ts-ask-t{flex:1;min-width:0;display:grid}.ts-ask-t span{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.ts-yes,.ts-no{flex:none;min-width:52px;min-height:44px;padding:0 14px;border-radius:22px;font:700 15px var(--body);cursor:pointer;touch-action:manipulation}
+.ts-yes{border:0;background:var(--accent);color:var(--accent-ink)}
+.ts-no{border:1px solid color-mix(in srgb,var(--ink) 25%,var(--line));background:var(--panel);color:var(--ink);font-weight:600}
+.ts-added{display:flex;align-items:center;gap:10px;padding:2px 6px 2px 14px;background:var(--ink);color:var(--bg);font-weight:600}.ts-added span{flex:1}
+.ts-added button{min-height:44px;padding:0 10px;border:0;background:none;color:inherit;font:700 15px var(--body);text-decoration:underline;cursor:pointer}
+.ts-start{padding:4px 14px 14px}
+.ts-start-h{display:flex;align-items:center;justify-content:space-between;margin-right:-10px}.ts-start-h h2{font:800 22px/1.1 var(--display);letter-spacing:.01em}
+.ts-x{flex:none;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.ts-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:760px){.ts-kinds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ts-kind{min-height:48px;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:var(--panel);display:flex;align-items:center;gap:8px;font:600 14px/1.2 var(--body);text-align:left;cursor:pointer;touch-action:manipulation}
+.ts-kind svg{flex:none;color:var(--c)}.ts-kind span{color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.ts-kind[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+.ts-picks .hm-rail-head{align-items:center;margin-bottom:4px}.ts-picks .ts-open{min-height:44px}
+.ts-picks .hm-tile{border:0;font:inherit;text-align:left;cursor:pointer}
+.ts-tile{display:grid;margin-top:auto;width:100%;min-width:0}
+.ts-card{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font:15px var(--body);text-align:left;cursor:pointer}
+.ts-card>svg{flex:none;color:var(--muted)}.ts-card-t{flex:1;min-width:0;display:grid;gap:8px}.ts-card b{font-size:16px}
+.ts-chips{display:flex;flex-wrap:wrap;gap:6px 8px}
+.ts-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px 4px 6px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--panel));font-size:13px;font-weight:600}.ts-chip svg{color:var(--c)}
+.ts-dim{color:var(--muted);font-size:14px}.ts-lead{margin:0}
+.ts-group{border-radius:14px;background:var(--bg);overflow:hidden}.ts-pad{display:grid;gap:8px;padding:12px 14px}.ts-pad .hm-day{padding:0}
+.ts-row{display:flex;align-items:center;gap:12px;margin:0;padding:10px 6px 10px 12px;border-bottom:1px solid var(--line)}.ts-row-t{flex:1;min-width:0;display:grid}
+.ts-row .ev-ic{border-radius:12px;border:0}
+.ts-add{width:100%;min-height:48px;padding:0 14px;border:0;background:none;color:var(--accent);font:700 15px var(--body);text-align:left;cursor:pointer}
+.ts-more{padding:0 14px 14px}
+.ts-new,.ts-fact{min-height:44px;padding:0 14px;border-radius:22px;font:600 14px var(--body);cursor:pointer;overflow-wrap:anywhere}
+.ts-new{border:1px dashed var(--muted);background:none;color:var(--ink)}
+.ts-fact{border:0;background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--accent)}
+.ts-votes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ts-votes button{min-height:48px;border:1px solid color-mix(in srgb,var(--ink) 25%,var(--line));border-radius:24px;background:var(--panel);color:var(--ink);font:600 15px var(--body);cursor:pointer}
+.ts-votes button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ts-back{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border:1px solid var(--accent);border-radius:14px}.ts-back>span{flex:1;display:grid}.ts-back small{color:var(--muted);font-size:13px}
+.ts-quiet{min-height:44px;border:0;background:none;color:var(--bad);font:600 15px var(--body);cursor:pointer}
+.ts-note{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:var(--bg)}.ts-note-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.ts-note-h button{min-height:44px;margin:-10px 0}
+.ts-tag{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--accent);font:600 13px var(--body)}
+#beenIn{gap:14px}#beenIn .es-head .ev-ic{border-radius:16px}

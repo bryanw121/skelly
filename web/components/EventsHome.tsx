@@ -5,6 +5,7 @@ import { mount } from './mount';
 import { useState } from 'preact/hooks';
 import type { Market, SkellyEvent } from '../types';
 import { EventVisual } from './EventCard';
+import { slot } from '../slots.ts';
 import { Heart } from './Heart';
 import { Icon, ICON } from './Icons';
 import { Rail } from './Rail';
@@ -45,6 +46,8 @@ export type HomeProps =
     narrowed: string; // "Results for “matcha”" / "Pop-ups · within 10 mi", or ''
     next: { label: string; when: string }[]; // what to look at after the list
     markets: Market[]; // Markets picked: the weekly markets whose hours aren't listed, linked to where they are
+    /** How much room the top keeps for what web/taste.ts will draw there, so the list doesn't jump when it does. */
+    top: 'picks' | 'start' | null;
     dataBase: string;
     milesOf: (ev: Ev) => number | null;
     saved: (ev: Ev) => boolean;
@@ -197,6 +200,7 @@ export function EventsHome(p: HomeProps) {
   }
   return (
     <>
+      <div class={`ts-top${p.top ? ` ts-room-${p.top}` : ''}`} ref={slot('events-top')} />
       {p.rail.length && p.when !== 'now' ? (
         <section class="hm-rail-sec" aria-labelledby="hmNowH">
           <div class="hm-rail-head">

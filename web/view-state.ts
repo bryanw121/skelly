@@ -24,6 +24,8 @@ export type ViewState = {
   evLink: boolean;
   /** The time of day picked. */
   win: Window | null;
+  /** Saved: Been to, not Coming up. */
+  been: boolean;
   /** The place open on the map. */
   place: string | null;
 };
@@ -48,7 +50,7 @@ export const PROGRAM_VIEWS: Record<string, string> = { leagues: 'league', tourna
 /** A view from a remembered or shared value; the old single "signups" view (kind=…) maps onto the new two. */
 const viewFrom = (v: string | null, kind: string | null) => (v === 'signups' ? (kind === 'tournament' || kind === 'nagva' ? 'tournaments' : 'leagues') : v && VIEWS.includes(v) ? v : null);
 
-const fresh = (): ViewState => ({ region: null, sport: 'volleyball', tab: 'all', di: 0, to: 0, showAll: false, view: 'openplay', layout: 'list', host: 'all', section: 'events', evWhen: 'today', evWhat: [], evFar: null, evFree: false, win: null, evQ: '', evTopic: null, spQ: '', evLink: false, place: null });
+const fresh = (): ViewState => ({ region: null, sport: 'volleyball', tab: 'all', di: 0, to: 0, showAll: false, view: 'openplay', layout: 'list', host: 'all', section: 'events', evWhen: 'today', evWhat: [], evFar: null, evFree: false, win: null, evQ: '', evTopic: null, spQ: '', evLink: false, been: false, place: null });
 
 /** The last visit's choices; anything unknown (an older site's value, a broken save) is left at its default. */
 function remember(state: ViewState, storage: () => Pick<Storage, 'getItem'>) {
@@ -83,6 +85,7 @@ function readLink(state: ViewState, search: string, week: string[]): Link {
     // ?view=events opens Events.
     state.section = 'sports';
   }
+  state.been = state.section === 'saved' && params.get('show') === 'been';
   if (params.get('kind') === 'nagva') state.host = 'NAGVA';
   state.host = params.get('host') || state.host;
   if (params.has('layout')) state.layout = params.get('layout') === 'map' ? 'map' : 'list';
@@ -119,7 +122,7 @@ const windowOf = (st: ViewState) => (st.section === 'events' || st.view === 'ope
 const queryOf = (st: ViewState) => (st.section === 'events' ? (st.evTopic ? '' : st.evQ) : st.view === 'openplay' ? st.spQ : '').trim();
 
 /** Every address part that is this page's, old links' ones first: all go, then what is on screen is written in one order, so nothing is left over from another screen and a screen has one address. */
-const OWN = ['kind', 'type', 'tag', 'weekend', 'sort', 'cat', 'page', 'region', 'sport', 'view', 'on', 'when', 'what', 'far', 'free', 'event', 'host', 'day', 'court', 'q', 'topic', 'from', 'to', 'layout', 'place'];
+const OWN = ['kind', 'type', 'tag', 'weekend', 'sort', 'cat', 'page', 'region', 'sport', 'view', 'on', 'when', 'what', 'far', 'free', 'event', 'host', 'day', 'court', 'q', 'topic', 'from', 'to', 'layout', 'place', 'show'];
 /** The address of what is on screen (the defaults are left out); parts that aren't this page's stay. */
 export function addressOf(st: ViewState, href: string, ctx: AddressCtx, linkPlace: string | null = null): string {
   const u = new URL(href), p = u.searchParams;
@@ -130,6 +133,7 @@ export function addressOf(st: ViewState, href: string, ctx: AddressCtx, linkPlac
   put('region', !ctx.oneCity && st.region);
   put('sport', !events && st.sport !== 'volleyball' && st.sport); // Events aren't about a sport, so its links don't name one
   put('view', sports ? st.view : st.section); // always named, open play too: a bare link opens Events
+  put('show', saved && st.been && 'been');
   if (events) {
     const w = normalWhen(st.evWhen, ctx.today);
     if (/^\d/.test(w)) p.set('on', w); else if (w !== 'today') p.set('when', w);

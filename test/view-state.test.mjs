@@ -104,3 +104,12 @@ test('openedBy: a fresh link, that page reloaded, Skelly\'s own address and a ba
   assert.equal(by('?region=austin', { city: 'link' }), 'link-again');
   assert.equal(by('?region=austin', { city: 'own' }), 'own');
 });
+
+test('Been to has its own address, kept by Saved only', () => {
+  const v = open('?view=saved&show=been');
+  assert.equal(v.state.been, true);
+  assert.match(address(v), /view=saved&show=been/);
+  v.state.section = 'events';
+  assert.doesNotMatch(address(v), /show=/);
+  assert.equal(open('?view=events&show=been').state.been, false);
+});
