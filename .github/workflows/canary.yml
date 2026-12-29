@@ -86,9 +86,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$(git status --porcelain test/cassettes)" ]; then echo "Recordings unchanged."; exit 0; fi
-          branch="canary/$(date -u +%F-%H%M)"
           git config user.name "schelagg-bot"
           git config user.email "schelagg-bot@users.noreply.github.com"
+          # Run on a branch (a new source's first recording): they go on that branch, for its own pull
+          # request and its checks. Opening one to main here would merge the branch's code with them.
+          if [ "$GITHUB_REF_NAME" != "main" ]; then
+            git add test/cassettes
+            git commit -m "Canary recordings $(date -u +'%F %H:%MZ')"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+            exit 0
+          fi
+          branch="canary/$(date -u +%F-%H%M)"
           git checkout -b "$branch"
           git add test/cassettes
           git commit -m "Canary recordings $(date -u +'%F %H:%MZ')"
