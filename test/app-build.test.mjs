@@ -26,7 +26,7 @@ test('website build has none of the app-only code', async () => {
   const { html, js } = await page('production');
   assert.ok(scripts(html).length >= 1);
   assert.doesNotMatch(html + js, /capacitor:|native-app/, 'app-only code leaked into the site');
-  assert.doesNotMatch(js, /Hear about events like these|Forget my picks/, 'Picked for you (#416) is app code too');
+  assert.doesNotMatch(js, /Hear about events like these|Tell me about new picks/, 'alerts about picks (#416) are app code too');
 });
 
 test('app build loads native-app.js before main.ts', async () => {

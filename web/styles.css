@@ -1036,3 +1036,10 @@ body.layout-map[data-section="events"]:not(.map-big) .map-when:not(:empty){displ
   body.layout-map:not(.map-big):not(.filters-open) header #filters{max-height:260px;opacity:1;overflow:visible;visibility:visible;pointer-events:auto}
   body.layout-map:not(.map-big) .filters-summary{display:none!important}
 }
+/* The top of Events keeps room for Picked for you or "What are you into?" until its code is here (web/taste.ts), so nothing below jumps. */
+.ts-room-picks:empty{min-height:212px}.ts-room-start:empty{min-height:242px}
+.pick-slot:empty{display:none}
+.sv-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ink) 9%,var(--bg))}
+.sv-seg button{min-height:44px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 15px var(--body);cursor:pointer;touch-action:manipulation}
+.sv-seg button[aria-pressed=true]{background:var(--panel);font-weight:700}
+@media(prefers-color-scheme:dark){.sv-seg button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 24%,var(--bg))}}

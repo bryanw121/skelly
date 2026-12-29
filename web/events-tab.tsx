@@ -8,6 +8,9 @@ import type { EventSheetProps } from './components/EventSheet';
 const sheetCode = createImport(() => import('./components/EventSheet'));
 /** False when its code didn't download: the next tap asks again. */
 const drawEventSheet = (el: HTMLElement, p: EventSheetProps | null) => sheetCode().then((m) => { m.drawEventSheet(el, p); return true; }, () => false);
+// Been to, Your taste and Picked for you: after the first screen (web/taste.ts).
+const tasteCode = createImport(() => import('./taste.ts'));
+import type { Taste } from './taste.ts';
 import { drawFiltersSheet } from './components/FiltersSheet';
 import { drawSaved, type SavedItem } from './components/Saved';
 import { ICON } from './components/Icons';
@@ -17,6 +20,7 @@ import { icsAll, icsName } from './calendar.js';
 import { EVENT_ICONS, eventIcon, searchTagLabel } from './search.js';
 import { eventKind, avatarPath, isOnDay, lastDay, checkedOn } from './events-ui.js';
 import { milesBetween } from '../lib/near.js';
+import { tasteRoom } from './taste-room.ts';
 import type { Search } from './events-part';
 import { track } from './usage.js';
 import { createImport } from './retry.ts';
@@ -30,6 +34,7 @@ export type HomeState = {
   evWhen: string; evWhat: string[]; evFar: number | null; evFree: boolean;
   evLink: boolean; // the filters on screen came from a link: saved only once changed here (web/link-filters.js)
   evQ: string; evTopic: string | null; win: { from: number; to: number } | null;
+  been: boolean; // Saved: Been to
 };
 export type HomeCtx = {
   st: HomeState;
@@ -72,6 +77,7 @@ export function createHome(ctx: HomeCtx) {
   let saved: SavedItem[] = load();
   let openId: string | null = null;
   let shared = '';
+  let taste: Taste | null = null;
   const st = ctx.st;
   const note = (what: string, value: string) => track('filter', { tab: 'events', what, value: value.slice(0, 40), region: ctx.usageRegion() });
 
@@ -84,13 +90,15 @@ export function createHome(ctx: HomeCtx) {
   const narrowOpts = () => { const s = ctx.search(); return { whats: st.evWhat, far: ctx.here() ? st.evFar : null, free: st.evFree, window: st.win, q: s || st.evTopic ? '' : st.evQ.trim(), found: s?.ids ?? null, topic: st.evTopic }; };
   const narrowed = () => narrow(upcoming(), narrowOpts(), milesOf);
   const view = () => homeView(narrowed(), { when: when(), today: ctx.today(), nowMin: ctx.nowMin(), milesOf });
-  const isSaved = (ev: Ev) => saved.some((x) => x.key === `ev:${ev.id}`);
+  const isSaved = (ev: { id: string }) => saved.some((x) => x.key === `ev:${ev.id}`);
   const filtersOn = () => st.evWhat.length + (st.evFar && ctx.here() ? 1 : 0) + (st.evFree ? 1 : 0) + (st.win ? 1 : 0);
   const href = (ev: Ev) => { const u = new URL(location.href); u.search = ''; u.searchParams.set('view', 'events'); if (st.region) u.searchParams.set('region', st.region); u.searchParams.set('event', ev.id); return u.href; };
 
+  /** What ended stays on the device a month, out of every list, so Been to can ask about it (web/been.ts). */
+  const keep = (list: SavedItem[]) => prune(list, addDays(ctx.today(), -30)) as SavedItem[];
   function setSaved(next: SavedItem[], item?: Ev | SavedItem) {
     const added = next.length > saved.length;
-    saved = next; store(saved); ctx.redraw(); // not changed(): that closes the place open on the map
+    saved = keep(next); store(saved); ctx.redraw(); // not changed(): that closes the place open on the map
     document.dispatchEvent(new CustomEvent('skelly:saved', { detail: { added, item } })); // web/push.ts (#376), web/picks.ts (#416)
   }
   function saveEv(ev: Ev) { setSaved(toggle(saved, savedEvent(ev, st.region)) as SavedItem[], ev); }
@@ -138,11 +146,12 @@ export function createHome(ctx: HomeCtx) {
     if (ctx.error() && first.length && !first.some((e) => ctx.full(e))) { drawMapWhen($('mapWhen'), null); drawEventsHome(el, { status: 'error', message: ctx.error()! }); return; }
     const props: HomeProps = {
       status: 'list', today: ctx.today(), when: when(), whenLabel: whenLabel(when(), ctx.today()), near: !!ctx.here(), railTotal: v.rail.total, rail: words(v.rail.events), sections: v.sections.map((s) => ({ ...s, events: words(s.events) })), need: (ev) => void ctx.need([ev.id]), rolled: v.rolled,
-      filtersOn: filtersOn(), narrowed: narrowedLine(), next: nextLinks(narrowed()),
+      filtersOn: filtersOn(), narrowed: narrowedLine(), next: nextLinks(narrowed()), top: when() === 'now' || narrowedLine() ? null : tasteRoom(),
       markets: st.evWhat.includes('markets') && !st.evQ.trim() && !st.evTopic ? [...ctx.markets()].sort((a, b) => (milesOf(a) ?? 0) - (milesOf(b) ?? 0) || a.name.localeCompare(b.name)) : [], dataBase: ctx.dataBase, milesOf, saved: isSaved, href,
       act: { open: (ev) => open(ev.id), save: saveEv, when: setWhen, pickDay, filters: openFilters, clear },
     };
     drawEventsHome(el, props);
+    needTaste();
     drawMapWhen($('mapWhen'), props);
     if (openId) void drawSheet();
     if ($('filtersSheet').hasAttribute('open')) drawFilters();
@@ -151,7 +160,7 @@ export function createHome(ctx: HomeCtx) {
   /** The events the list shows (tiles too): what the map pins, with the words that are here. */
   function shown(): Ev[] {
     const v = view(), rank = new Map((ctx.events() ?? []).map((e, i) => [e.id, i]));
-    return [...new Set([...(when() === 'today' ? v.rail.events : []), ...v.sections.flatMap((s) => s.events)])]
+    return [...new Set([...(taste?.picks() ?? []), ...(when() === 'today' ? v.rail.events : []), ...v.sections.flatMap((s) => s.events)])]
       .map((e) => { const f = ctx.full(e); return f === e ? e : { ...(f ?? e), rank: rank.get(e.id) }; });
   }
 
@@ -247,13 +256,33 @@ export function createHome(ctx: HomeCtx) {
     const icon = (eventIcon as (e: unknown, k?: string | null) => string)(ev, eventKind(ev) as string | null);
     return { cls: `ic-${icon}`, path: (EVENT_ICONS as Record<string, string>)[icon] ?? EVENT_ICONS.popup, raw: true };
   };
-  function renderSaved() {
-    saved = prune(load(), ctx.today()) as SavedItem[];
-    const items = saved.filter((x) => !st.region || !(x as SavedItem & { region?: string }).region || (x as SavedItem & { region?: string }).region === st.region);
+  /** Its code, once something it fills is on screen: after that screen has drawn. A failed download is asked for again at the next draw. */
+  let asking = false, tasteFailed = false;
+  function needTaste() {
+    if (taste || asking) return;
+    asking = true; tasteFailed = false;
+    const idle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 200));
+    idle(() => void tasteCode().then((m) => {
+      taste ??= m.createTaste({
+        events: upcoming, pool: () => (st.evQ.trim() || st.evTopic || ctx.waiting() ? null : narrowed()), full: ctx.full, need: ctx.need, when, today: ctx.today, region: () => st.region, milesOf, isSaved, save: saveEv,
+        open: (id, from) => { open(id, from); }, toBeen: () => { st.section = 'saved'; showBeen(true); }, dataBase: ctx.dataBase, redraw: ctx.redraw,
+      });
+      asking = false;
+      ctx.redraw();
+    }, () => { asking = false; tasteFailed = true; if (st.section === 'saved' && st.been) renderSaved(false); }));
+  }
+  function showBeen(on: boolean) { st.been = on; ctx.changed(); scrollTo({ top: 0 }); }
+
+  function renderSaved(ask = true) {
+    saved = keep(load());
+    if (ask) needTaste();
+    const items = (prune(saved, ctx.today()) as SavedItem[]).filter((x) => !st.region || !(x as SavedItem & { region?: string }).region || (x as SavedItem & { region?: string }).region === st.region);
     drawSaved($('savedPanel'), {
+      been: st.been, failed: tasteFailed && !taste,
       days: byDay(items, ctx.today()) as { day: string; items: SavedItem[] }[], today: ctx.today(), nowMin: ctx.nowMin(), dataBase: ctx.dataBase,
       miles: (x) => fmtMi(milesOf(x as unknown as { lat: number; lng: number })), icon: savedIcon,
       act: {
+        been: showBeen, again: () => renderSaved(),
         open: (x) => { if (x.kind === 'event' && open(x.id)) return; if (/^https:\/\//.test(x.url)) window.open(x.url, '_blank', 'noopener'); },
         remove: (x) => setSaved(saved.filter((y) => y.key !== x.key), x),
         bell: ctx.inApp ? (from) => document.dispatchEvent(new CustomEvent('skelly:push-settings', { detail: { from } })) : null,

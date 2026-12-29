@@ -10,13 +10,15 @@ export type SavedItem = {
   date: string; endDate: string; dates?: string[]; start: string | null; end: string | null; url: string; avatar?: string | null; sport?: string;
 };
 export type SavedProps = {
+  been: boolean; // Been to is showing (web/taste.ts fills it)
+  failed: boolean; // its code didn't come
   days: { day: string; items: SavedItem[] }[];
   today: string;
   nowMin: number;
   dataBase: string;
   miles: (x: SavedItem) => string; // "4.1 mi" or ''
   icon: (x: SavedItem) => { cls: string; path: string; raw: boolean }; // its picture when it has no photo
-  act: { open: (x: SavedItem) => void; remove: (x: SavedItem) => void; addAll: () => void; bell?: ((from: Element) => void) | null }; // bell: only in the iOS app (#376)
+  act: { been: (on: boolean) => void; again: () => void; open: (x: SavedItem) => void; remove: (x: SavedItem) => void; addAll: () => void; bell?: ((from: Element) => void) | null }; // bell: only in the iOS app (#376)
 };
 const toMin = (t: string | null) => (t ? +t.slice(0, 2) * 60 + +t.slice(3, 5) : null);
 
@@ -39,11 +41,23 @@ export function Saved(p: SavedProps) {
     <div class="sv">
       <div class="sv-head">
         <h2 class="sv-h">Saved</h2>
-        {n ? <button type="button" class="sv-all" onClick={p.act.addAll}><Icon d={ICON.events} size={16} />Add all to calendar</button> : null}
+        {n && !p.been ? <button type="button" class="sv-all" onClick={p.act.addAll}><Icon d={ICON.events} size={16} />Add all to calendar</button> : null}
         {p.act.bell ? <button type="button" class="sv-bell" aria-label="Notifications" onClick={(e) => p.act.bell?.(e.currentTarget)}><Icon d={ICON.bell} size={20} /></button> : null}
       </div>
+      <div class="sv-seg" role="group" aria-label="Saved">
+        <button type="button" aria-pressed={!p.been} onClick={() => p.act.been(false)}>Coming up{n ? ` · ${n}` : ''}</button>
+        <button type="button" aria-pressed={p.been} onClick={() => p.act.been(true)}>Been to</button>
+      </div>
+      {p.been && p.failed ? <div key="failed" class="error">Couldn't load what you've been to. Check your connection. <button type="button" class="linkish" onClick={p.act.again}>Try again</button></div>
+        : p.been ? <div key="been" class="sv" ref={slot('been')}><p class="loading">Loading…</p></div> : <ComingUp key="up" {...p} n={n} />}
+    </div>
+  );
+}
+function ComingUp(p: SavedProps & { n: number }) {
+  return (
+    <>
       {p.act.bell ? <div class="pick-slot" ref={slot('saved')} /> : null}
-      {!n ? (
+      {!p.n ? (
         <div class="empty sv-empty"><Icon d={ICON.heart} size={28} /><b>Nothing saved yet.</b><span>Tap ♡ on an event or a session and it waits here, by day.</span></div>
       ) : p.days.map((d) => (
         <section key={d.day} class="sv-day">
@@ -70,8 +84,8 @@ export function Saved(p: SavedProps) {
           })}
         </section>
       ))}
-      <p class="note sv-note">Saved on this device only. Past ones clear themselves the next day.</p>
-    </div>
+      <p class="note sv-note">Saved on this device only. Past events move to Been to.</p>
+    </>
   );
 }
 export const drawSaved = (el: HTMLElement, p: SavedProps) => mount(<Saved {...p} />, el);

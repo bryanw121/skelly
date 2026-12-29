@@ -31,6 +31,7 @@ const VIEWS = [
   ['sports-scrolled', '/?view=openplay', async (p) => { await p.evaluate(() => scrollTo(0, 400)); await p.waitForTimeout(300); await p.evaluate(() => scrollTo(0, 900)); }],
   ['map', '/?view=openplay&layout=map'],
   ['saved', '/?view=saved'],
+  ['been', '/?view=saved&show=been'],
 ];
 const SIZES = [['phone', { width: 375, height: 812 }, true], ['computer', { width: 1280, height: 800 }, false]];
 
