@@ -1,8 +1,8 @@
 {
- "recordedAt": "2026-12-22T17:41:07.729Z",
+ "recordedAt": "2026-12-29T18:17:29.648Z",
  "meta": {
   "unit": "programs:vex",
-  "now": "2026-12-22T17:41:07.729Z",
+  "now": "2026-12-29T18:17:29.648Z",
   "count": 1
  },
  "requests": [
@@ -20,6 +20,21 @@
    "status": 200,
    "contentType": "text/html",
    "body": "3d4a4b9ca81c.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://vexvolleyball.com/opengym",
+   "location": "https://www.vexvolleyball.com/opengym",
+   "status": 301,
+   "contentType": "text/plain",
+   "body": "64727c241427.txt"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.vexvolleyball.com/opengym",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "275b3978d374.html"
   },
   {
    "method": "GET",
@@ -47,17 +62,9 @@
   {
    "method": "GET",
    "url": "https://www.vexvolleyball.com/tournaments-2",
-   "location": "/tournaments",
-   "status": 302,
-   "contentType": "text/plain",
-   "body": "f562d8afe96f.txt"
-  },
-  {
-   "method": "GET",
-   "url": "https://www.vexvolleyball.com/tournaments",
-   "status": 200,
+   "status": 503,
    "contentType": "text/html",
-   "body": "cc1a3cfea01a.html"
+   "body": "f562d8afe96f.html"
   },
   {
    "method": "GET",
@@ -91,18 +98,18 @@
   },
   {
    "method": "GET",
-   "url": "https://vexvolleyball.com/about",
-   "location": "https://www.vexvolleyball.com/about",
+   "url": "https://vexvolleyball.com/calendar",
+   "location": "https://www.vexvolleyball.com/calendar",
    "status": 301,
    "contentType": "text/plain",
-   "body": "1b97937477e8.txt"
+   "body": "241e9343860d.txt"
   },
   {
    "method": "GET",
-   "url": "https://www.vexvolleyball.com/about",
+   "url": "https://www.vexvolleyball.com/calendar",
    "status": 200,
    "contentType": "text/html",
-   "body": "880d39f6ea23.html"
+   "body": "e3fb898f860b.html"
   }
  ]
 }
