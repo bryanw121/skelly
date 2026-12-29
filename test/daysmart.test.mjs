@@ -103,3 +103,24 @@ test('check: scheduled, changed or gone against that day\'s events; needs the pu
   assert.deepEqual([asked.searchParams.get('filter[start__gte]'), asked.searchParams.get('filter[start__lte]')], ['2026-10-27', '2026-10-27T23:59:59']);
   assert.equal((await daysmart.check({ sessionId: expected.id, options: s.options, expected: null, fetch })).status, 'unknown');
 });
+
+test('programs: a rink that sells public skates as programs keeps those by name, not the rest of the type', async () => {
+  const options = src('kraken-iceplex').options;
+  const ev = (id, hteam_id, start, end, more = {}) => ({ id, attributes: { start, end, event_type_id: 'k', hteam_id, resource_id: 3, publish: true, desc: '', ...more } });
+  const day = {
+    data: [ev('1', 14352, '2026-12-30T11:00:00', '2026-12-30T12:30:00'), ev('2', 14381, '2026-12-30T09:15:00', '2026-12-30T10:30:00'), ev('3', 14382, '2026-12-30T14:45:00', '2026-12-30T15:45:00'),
+      ev('4', 14352, '2026-12-30T13:15:00', '2026-12-30T15:00:00', { publish: false }), ev('5', 99, '2026-12-30T16:00:00', '2026-12-30T17:00:00'), ev('6', 14352, '2026-12-30T18:00:00', '2026-12-30T19:00:00', { event_type_id: 'c' })],
+    included: [{ type: 'teams', id: '14352', attributes: { name: 'Holiday Public Skates Wed 12/30' } }, { type: 'teams', id: '14381', attributes: { name: 'Sensory Public Skate' } }, { type: 'teams', id: '14382', attributes: { name: 'Stick & Puck' } }],
+    meta: { page: { 'last-page': 1 } },
+  };
+  let asked;
+  const fetch = async (u) => { asked = new URL(u); return new Response(JSON.stringify(day)); };
+  const { sessions } = await daysmart.scrape({ ref: '2026-12-30', options, fetch, delayMs: 0 });
+  assert.deepEqual(sessions.map((s) => [s.id, s.start, s.end, s.title, s.type, s.rink]), [
+    ['daysmart-kraken-2', '09:15', '10:30', 'Sensory Public Skate', 'Public skate', 'VMFH Rink'], ['daysmart-kraken-1', '11:00', '12:30', 'Holiday Public Skates', 'Public skate', 'VMFH Rink']]);
+  assert.deepEqual([asked.searchParams.get('filter[event_type_id]'), asked.searchParams.get('include')], ['k', 'homeTeam']);
+  assert.equal(sessions[1].signup.url, 'https://apps.daysmartrecreation.com/dash/x/kraken/event-registration?date=2026-12-30&facility_ids=1&sport_ids=30');
+  // The live re-check asks the same way: without the names it would call every session gone.
+  const expected = sessions[1];
+  assert.equal((await daysmart.check({ sessionId: expected.id, options, expected, fetch })).status, 'scheduled');
+});

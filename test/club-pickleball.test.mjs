@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadSources } from '../lib/registry.js';
 import { pageObjects } from '../lib/public-page-data.js';
-import { parse, eventTimes, scrape as directoryScrape } from '../scripts/adapters/openplay-directory.mjs';
+import { parse, eventTimes, pageOf, placeOf, scrape as directoryScrape } from '../scripts/adapters/openplay-directory.mjs';
 import { upcoming, parseDetail, scrape, scheduleEventIds } from '../scripts/adapters/opencourt.mjs';
 import { page, directory, holyId, holyListing, holyHome, holyDetail, holySchedule } from './fixtures/public-calendars.mjs';
 
@@ -139,4 +139,48 @@ test('directory: an evening session is dated by its Austin heading day, not the 
   const s = parse(page({ initialData: { ...directory.initialData, checkedAt: '2026-11-04T18:00:00Z', events: [e] } }), '2026-11-04', directoryOptions, TZ).sessions[0];
   assert.deepEqual([s.date, s.start, s.end], ['2026-11-04', '20:00', '22:00']);
   assert.match(s.signup.url, /^https:\/\/austinpickleranch\.podplay\.app\/community\/events\/[0-9a-f-]+$/, 'links the venue booking event, not the dated directory page');
+});
+
+const market = (events, slug = 'houston') => page({ initialData: { ...directory.initialData, market: { slug, label: 'Houston', timezone: TZ }, events } });
+const club = (over = {}) => ({ ...directory.initialData.events[0], venueSlug: 'pace', venue: 'PACE Pickleball Club', address: '830 Katy Ft Bend Rd, Katy, TX',
+  name: 'Recreational Open-Play', bookingUrl: 'https://app.courtreserve.com/Online/Events/Details/11330/3D632W?resId=46107507&utm_source=openplaymap', ...over });
+
+test('directory, a whole market: every club on the page, its city from its address, and no club named in config', () => {
+  const r = parse(market([club(), club({ venueSlug: 'new-club', venue: 'New Club', address: 'Multiple locations, Spring, TX', bookingUrl: 'https://newclub.podplay.app/community/events/01a2-b3' })]), '2026-10-25', { market: 'houston' }, TZ);
+  assert.deepEqual(r.warnings, []);
+  assert.deepEqual(r.sessions.map((s) => [s.venue, s.city, s.venueAddress, s.source]), [
+    ['PACE Pickleball Club', 'Katy', '830 Katy Ft Bend Rd, Katy, TX', 'https://openplaymap.com/open-play/houston'],
+    ['New Club', 'Spring', undefined, 'https://openplaymap.com/open-play/houston']]);
+  assert.ok(!/utm_/.test(r.sessions[0].signup.url));
+  assert.equal(new Set(r.sessions.map((s) => s.id)).size, 2);
+  assert.deepEqual(parse(market([club()]), '2026-10-25', { market: 'houston', exclude: '^pace' }, TZ).sessions, []);
+});
+
+test('directory, a whole market: another city’s page, and links that are not a club’s booking page, are refused', () => {
+  assert.throws(() => parse(market([club()], 'dallas-fort-worth'), '2026-10-25', { market: 'houston' }, TZ), /answered for dallas-fort-worth/);
+  for (const bookingUrl of ['https://evil.test/Online/Events/Details/1/A?resId=1', 'https://app.courtreserve.com/Online/Events/Details/1/A', 'http://x.podplay.app/community/events/a', 'https://podplay.app.evil.test/community/events/a']) {
+    const r = parse(market([club({ bookingUrl })]), '2026-10-25', { market: 'houston' }, TZ);
+    assert.equal(r.sessions.length, 0, bookingUrl);
+    assert.match(r.warnings[0], /booking URL/);
+  }
+});
+
+test('directory: a club’s place, and its point on the map (suites left out of the geocoder’s question)', async () => {
+  assert.deepEqual(placeOf('4801 Spring Valley Rd, Suite 108, Farmers Branch, TX'), { city: 'Farmers Branch', address: '4801 Spring Valley Rd, Suite 108, Farmers Branch, TX' });
+  assert.deepEqual(placeOf('Multiple Austin locations, Austin, TX'), { city: 'Austin' });
+  assert.deepEqual(placeOf(null), { city: null });
+  assert.equal(pageOf({}), 'https://openplaymap.com/open-play/austin');
+  const asked = [];
+  const fetch = async (u) => {
+    asked.push(new URL(u));
+    if (/census/.test(u)) return new Response(JSON.stringify({ result: { addressMatches: [{ coordinates: { x: -95.8, y: 29.7 }, matchedAddress: 'M' }] } }));
+    return new Response(market([club({ address: '3415 S Cooper St #126, Katy, TX' }), club({ address: '3415 S Cooper St #126, Katy, TX', name: 'Open Play 3.5+', bookingUrl: 'https://app.courtreserve.com/Online/Events/Details/1/B?resId=2' }),
+      club({ address: '3415 S Cooper St #126, Katy, TX', name: 'Open Play 3.5+', bookingUrl: 'https://app.courtreserve.com/Online/Events/Details/1/C?resId=3' })])); // the last: listed twice by its club
+  };
+  const r = await directoryScrape({ ref: '2026-10-25', options: { market: 'houston' }, timezone: TZ, fetch });
+  assert.equal(asked.length, 2, 'one page, one question per address');
+  assert.equal(asked[1].searchParams.get('address'), '3415 S Cooper St, Katy, TX');
+  assert.deepEqual(r.sessions.map((s) => [s.venueLat, s.venueLng]), [[29.7, -95.8], [29.7, -95.8]]);
+  const down = await directoryScrape({ ref: '2026-10-25', options: { market: 'houston' }, timezone: TZ, fetch: async (u) => (/census/.test(u) ? new Response('', { status: 500 }) : new Response(market([club()]))) });
+  assert.equal(down.sessions.length, 1, 'a geocoder that is down costs the pin, not the session');
 });

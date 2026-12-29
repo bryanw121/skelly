@@ -1,4 +1,105 @@
 {
   "_readme": "Sessions no scraper covers. When you re-check one, update verifiedAt. The nightly job watches each source page and flags the session if the page changes.",
-  "sessions": []
+  "sessions": [
+    {
+      "id": "seattle-miller-dropin-mon",
+      "sport": "volleyball",
+      "days": [
+        "Mon"
+      ],
+      "start": "18:00",
+      "end": "20:30",
+      "title": "Drop-In: Adult Volleyball",
+      "venue": "Miller Community Center",
+      "city": "Seattle",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "startsOn": "2027-01-04",
+      "validUntil": "2027-03-29",
+      "verifiedAt": "2026-12-28",
+      "note": "Seattle Parks drop-in, ages 18+. Check the city page for the fee and any skipped dates.",
+      "exceptions": {
+        "2027-01-18": null,
+        "2027-02-15": null
+      },
+      "signup": {
+        "url": "https://anc.apm.activecommunities.com/seattle/activity/search?onlineSiteId=0&activity_category_ids=39&activity_keyword=volleyball&viewMode=list",
+        "label": "Seattle Parks page"
+      },
+      "source": "https://anc.apm.activecommunities.com/seattle/activity/search?onlineSiteId=0&activity_category_ids=39&activity_keyword=volleyball&viewMode=list"
+    },
+    {
+      "id": "seattle-meadowbrook-dropin-wed",
+      "sport": "volleyball",
+      "days": [
+        "Wed"
+      ],
+      "start": "18:15",
+      "end": "20:15",
+      "title": "Drop-In: Adult Volleyball",
+      "venue": "Meadowbrook Community Center",
+      "city": "Seattle",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "startsOn": "2027-01-06",
+      "validUntil": "2027-03-31",
+      "verifiedAt": "2026-12-28",
+      "note": "Seattle Parks drop-in, ages 18+. Check the city page for the fee and any skipped dates.",
+      "signup": {
+        "url": "https://anc.apm.activecommunities.com/seattle/activity/search?onlineSiteId=0&activity_category_ids=39&activity_keyword=volleyball&viewMode=list",
+        "label": "Seattle Parks page"
+      },
+      "source": "https://anc.apm.activecommunities.com/seattle/activity/search?onlineSiteId=0&activity_category_ids=39&activity_keyword=volleyball&viewMode=list"
+    },
+    {
+      "id": "seattle-garfield-dropin-thu",
+      "sport": "volleyball",
+      "days": [
+        "Thu"
+      ],
+      "start": "17:30",
+      "end": "19:30",
+      "title": "Drop-In: Adult Volleyball",
+      "venue": "Garfield Community Center",
+      "city": "Seattle",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "startsOn": "2027-01-07",
+      "validUntil": "2027-03-25",
+      "verifiedAt": "2026-12-28",
+      "note": "Seattle Parks drop-in, ages 18+. Check the city page for the fee and any skipped dates.",
+      "signup": {
+        "url": "https://anc.apm.activecommunities.com/seattle/activity/search?onlineSiteId=0&activity_category_ids=39&activity_keyword=volleyball&viewMode=list",
+        "label": "Seattle Parks page"
+      },
+      "source": "https://anc.apm.activecommunities.com/seattle/activity/search?onlineSiteId=0&activity_category_ids=39&activity_keyword=volleyball&viewMode=list"
+    },
+    {
+      "id": "seattle-chinatown-dropin-sat",
+      "sport": "volleyball",
+      "days": [
+        "Sat"
+      ],
+      "start": "09:00",
+      "end": "11:30",
+      "title": "Drop-In: Adult Volleyball",
+      "venue": "International District/Chinatown Community Center",
+      "city": "Seattle",
+      "surface": "indoor",
+      "type": "Open play",
+      "level": "All levels",
+      "startsOn": "2027-01-02",
+      "validUntil": "2027-03-27",
+      "verifiedAt": "2026-12-28",
+      "note": "Seattle Parks drop-in, ages 18+. Check the city page for the fee and any skipped dates.",
+      "signup": {
+        "url": "https://anc.apm.activecommunities.com/seattle/activity/search?onlineSiteId=0&activity_category_ids=39&activity_keyword=volleyball&viewMode=list",
+        "label": "Seattle Parks page"
+      },
+      "source": "https://anc.apm.activecommunities.com/seattle/activity/search?onlineSiteId=0&activity_category_ids=39&activity_keyword=volleyball&viewMode=list"
+    }
+  ]
 }

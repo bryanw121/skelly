@@ -6,8 +6,8 @@
 //
 // The raw feed holds every event on the company's calendar, including unpublished private
 // rentals linked to customers. We keep only `publish: true` events whose event type is in the
-// source's `eventTypes` allowlist, and read nothing but the event's own attributes (no
-// relationships, no customer or registrant data).
+// source's `eventTypes` allowlist, and read nothing but the event's own attributes (no customer or
+// registrant data). One exception, with `programs`: the name of the program an event belongs to.
 //
 // Options (config/sources.json):
 //   company      DaySmart company code, e.g. "chaparralice"
@@ -15,6 +15,9 @@
 //   resources    { "<resource_id>": "<rink name>" | { rink, venue, city, surface } }: the rink sheets to read.
 //                Events on other resources are skipped (and counted in a warning), so a company that
 //                also runs another building doesn't land under the wrong venue.
+//   programs     { eventType, include, type }: a rink that sells its public skates as "programs" (Kraken:
+//                event type "k", which also holds freestyle and stick & puck). Only events of that type
+//                whose program's name matches `include` (a regex) are kept, under that name.
 //   venue, city, surface, price, signup { url, label }, source (calendar link), note
 //   api          the events endpoint, when DaySmart moves it (default API below). lib/moved.js finds a
 //                moved endpoint and proposes this option, so following it is a config change.
@@ -39,15 +42,16 @@ const addDays = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); retu
 const minutesBetween = (a, b) => (Date.parse(`${b}Z`) - Date.parse(`${a}Z`)) / 60000;
 
 /** The endpoint, for lib/moved.js: which option overrides it, its default, and a request that shows whether it still answers. */
-export const api = { option: 'api', base: API, probe: (options, ref) => eventsUrl(options?.company, ref, ref, 1, options?.api) };
+export const api = { option: 'api', base: API, probe: (options, ref) => eventsUrl(options?.company, ref, ref, 1, options?.api, options?.programs) };
 
-export function eventsUrl(company, from, to, page = 1, base = API) {
+export function eventsUrl(company, from, to, page = 1, base = API, programs = null) {
   const q = new URLSearchParams({
     company,
     'filter[start__gte]': from,
     'filter[start__lte]': `${to}T23:59:59`,
     'page[size]': String(PAGE_SIZE),
     'page[number]': String(page),
+    ...(programs ? { 'filter[event_type_id]': programs.eventType, include: 'homeTeam' } : {}),
   });
   return `${base || API}?${q}`;
 }
@@ -57,16 +61,29 @@ export function fillLink(url, { date, eventType }) {
   return String(url).replaceAll('{date}', encodeURIComponent(date)).replaceAll('{eventType}', encodeURIComponent(eventType));
 }
 
+/** "Holiday Public Skates Wed 12/30" -> "Holiday Public Skates": the day is on the session already. */
+const programTitle = (name) => name.replace(/\s+(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?\s+)?\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\s*$/i, '').trim();
+
+/** One answer's events, each with the name of the program it belongs to when the answer has them. */
+export function named(json) {
+  const names = new Map((json.included ?? []).filter((x) => x?.type === 'teams').map((x) => [String(x.id), String(x.attributes?.name ?? '').replace(/\s+/g, ' ').trim()]));
+  return names.size ? json.data.map((r) => ({ ...r, program: names.get(String(r?.attributes?.hteam_id)) ?? null })) : json.data;
+}
+
 /** JSON:API event records (one or more pages' `data`) -> { sessions, skipped } (skipped: public sessions on unlisted rinks). */
 export function parseEvents(records, options = {}) {
   const { company, eventTypes = {}, resources, venue, city, surface = 'indoor', price, signup, source, note } = options;
   if (!company) throw new Error('daysmart: no company configured');
+  const { programs } = options;
+  const wanted = programs ? new RegExp(programs.include, 'i') : null;
   const sessions = [];
   let skipped = 0;
   for (const r of records) {
     const a = r?.attributes ?? {};
     if (a.publish !== true) continue;
-    const t = eventTypes[String(a.event_type_id)];
+    const t = programs
+      ? (String(a.event_type_id) === programs.eventType && r.program && wanted.test(r.program) ? { title: programTitle(r.program), type: programs.type } : null)
+      : eventTypes[String(a.event_type_id)];
     if (!t) continue;
     const res = resources ? resources[String(a.resource_id)] : undefined;
     if (resources && !res) { skipped++; continue; }
@@ -96,17 +113,17 @@ export function parseEvents(records, options = {}) {
 }
 
 /** Read every page of events from `ref` through `days` ahead. */
-export async function fetchEvents({ company, ref, days = DAYS, fetch, delayMs = 1000, base }) {
+export async function fetchEvents({ company, ref, days = DAYS, fetch, delayMs = 1000, base, programs }) {
   const to = addDays(ref, days);
   const records = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
     if (page > 1 && delayMs) await new Promise((r) => setTimeout(r, delayMs));
-    const res = await get(eventsUrl(company, ref, to, page, base), { fetch, headers: { accept: 'application/vnd.api+json' } });
+    const res = await get(eventsUrl(company, ref, to, page, base, programs), { fetch, headers: { accept: 'application/vnd.api+json' } });
     if (!res.ok) throw new Error(`DaySmart ${company} HTTP ${res.status}`);
     let json;
     try { json = JSON.parse(res.text); } catch { throw new Error(`DaySmart ${company}: response isn't JSON`); }
     if (!Array.isArray(json?.data)) throw new Error(`DaySmart ${company}: no data array`);
-    records.push(...json.data);
+    records.push(...named(json));
     const last = Number(json.meta?.page?.['last-page'] ?? 1);
     if (page >= last || !json.data.length) break;
   }
@@ -114,7 +131,7 @@ export async function fetchEvents({ company, ref, days = DAYS, fetch, delayMs = 
 }
 
 export async function scrape({ ref, options, fetch, delayMs }) {
-  const records = await fetchEvents({ company: options?.company, ref, days: options?.days, fetch, delayMs, base: options?.api });
+  const records = await fetchEvents({ company: options?.company, ref, days: options?.days, fetch, delayMs, base: options?.api, programs: options?.programs });
   const { sessions, skipped } = parseEvents(records, options);
   if (!sessions.length) throw new Error(`DaySmart ${options?.company}: no matching public sessions in ${options?.days ?? DAYS} days`);
   const warnings = skipped ? [`${skipped} public session${skipped > 1 ? 's' : ''} on rinks not listed in options.resources`] : [];
@@ -148,9 +165,9 @@ export async function check({ sessionId, options, expected, now = new Date(), fe
   if (!parseId(sessionId)) throw new RangeError(`not a DaySmart session id: ${sessionId}`);
   // The id doesn't carry a date, so this needs the published session to know which day to read.
   if (!expected?.date) return { status: 'unknown', checkedAt: now.toISOString() };
-  const res = await get(eventsUrl(options.company, expected.date, expected.date, 1, options.api), { fetch, signal, timeoutMs: 4000, headers: { accept: 'application/vnd.api+json' } });
+  const res = await get(eventsUrl(options.company, expected.date, expected.date, 1, options.api, options.programs), { fetch, signal, timeoutMs: 4000, headers: { accept: 'application/vnd.api+json' } });
   if (!res.ok) throw new Error(`DaySmart HTTP ${res.status}`);
-  const data = JSON.parse(res.text)?.data;
-  if (!Array.isArray(data)) throw new Error('DaySmart: no data array');
-  return { ...checkDay(data, sessionId, { options, expected }), checkedAt: now.toISOString() };
+  const json = JSON.parse(res.text);
+  if (!Array.isArray(json?.data)) throw new Error('DaySmart: no data array');
+  return { ...checkDay(named(json), sessionId, { options, expected }), checkedAt: now.toISOString() };
 }

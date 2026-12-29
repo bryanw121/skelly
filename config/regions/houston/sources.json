@@ -113,6 +113,50 @@
           "surface": "sand"
         }
       }
+    },
+    {
+      "id": "houston-openplay",
+      "name": "OpenPlay directory · Houston clubs",
+      "site": "https://openplaymap.com/open-play/houston",
+      "adapter": "openplay-directory",
+      "sport": "pickleball",
+      "cadence": "1h",
+      "options": {
+        "_doc": "Every club on the directory's page for this area; a club it adds shows up by itself.",
+        "market": "houston"
+      }
+    },
+    {
+      "id": "aerodrome-ice",
+      "name": "Aerodrome Ice Skating Complex",
+      "adapter": "daysmart",
+      "cadence": "6h",
+      "sport": "ice_skating",
+      "options": {
+        "company": "aerodrome",
+        "eventTypes": {
+          "11": {
+            "title": "Public Skating",
+            "type": "Public skate"
+          },
+          "17": {
+            "title": "Public Skating",
+            "type": "Public skate"
+          }
+        },
+        "resources": {
+          "1": "Ice Rink",
+          "7": "Ice Rink"
+        },
+        "surface": "indoor",
+        "venue": "Aerodrome Ice Skating Complex",
+        "city": "Houston",
+        "signup": {
+          "url": "https://apps.daysmartrecreation.com/dash/x/aerodrome/calendar?start={date}&end={date}&event_type={eventType}",
+          "label": "Rink calendar for this day"
+        },
+        "source": "https://apps.daysmartrecreation.com/dash/x/#/online/aerodrome/calendar"
+      }
     }
   ],
   "manual": {

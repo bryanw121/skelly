@@ -135,6 +135,18 @@
           }
         ]
       }
+    },
+    {
+      "id": "dallas-openplay",
+      "name": "OpenPlay directory · Dallas–Fort Worth clubs",
+      "site": "https://openplaymap.com/open-play/dallas-fort-worth",
+      "adapter": "openplay-directory",
+      "sport": "pickleball",
+      "cadence": "1h",
+      "options": {
+        "_doc": "Every club on the directory's page for this area; a club it adds shows up by itself.",
+        "market": "dallas-fort-worth"
+      }
     }
   ],
   "manual": {

@@ -56,6 +56,96 @@
           ]
         }
       }
+    },
+    {
+      "id": "seattle-openplay",
+      "name": "OpenPlay directory · Seattle clubs",
+      "site": "https://openplaymap.com/open-play/seattle",
+      "adapter": "openplay-directory",
+      "sport": "pickleball",
+      "cadence": "1h",
+      "options": {
+        "_doc": "Every club on the directory's page for this area; a club it adds shows up by itself.",
+        "market": "seattle"
+      }
+    },
+    {
+      "id": "kraken-iceplex",
+      "name": "Kraken Community Iceplex",
+      "adapter": "daysmart",
+      "cadence": "6h",
+      "sport": "ice_skating",
+      "options": {
+        "company": "kraken",
+        "programs": {
+          "eventType": "k",
+          "include": "public skate",
+          "type": "Public skate"
+        },
+        "resources": {
+          "1": "Starbucks Rink",
+          "2": "Smartsheet Rink",
+          "3": "VMFH Rink"
+        },
+        "surface": "indoor",
+        "venue": "Kraken Community Iceplex",
+        "city": "Seattle",
+        "price": "$16.29 + tax (sensory skates $10.85) · skates $6.33",
+        "signup": {
+          "url": "https://apps.daysmartrecreation.com/dash/x/kraken/event-registration?date={date}&facility_ids=1&sport_ids=30",
+          "label": "Sign up for this day"
+        },
+        "source": "https://apps.daysmartrecreation.com/dash/x/#/online/kraken/calendar"
+      }
+    },
+    {
+      "id": "sno-king-ice",
+      "name": "Sno-King Ice Arenas",
+      "adapter": "daysmart",
+      "cadence": "6h",
+      "sport": "ice_skating",
+      "options": {
+        "company": "snoking",
+        "eventTypes": {
+          "12": {
+            "title": "Public Skate",
+            "type": "Public skate"
+          }
+        },
+        "resources": {
+          "1": {
+            "rink": "Kirkland Ice",
+            "venue": "Sno-King Ice Arena Kirkland",
+            "city": "Kirkland"
+          },
+          "11": {
+            "rink": "Large Ice",
+            "venue": "Sno-King Ice Arena Renton",
+            "city": "Renton"
+          },
+          "12": {
+            "rink": "Small Ice",
+            "venue": "Sno-King Ice Arena Renton",
+            "city": "Renton"
+          },
+          "13": {
+            "rink": "Rink A",
+            "venue": "Sno-King Ice Arena Snoqualmie",
+            "city": "Snoqualmie"
+          },
+          "14": {
+            "rink": "Rink B",
+            "venue": "Sno-King Ice Arena Snoqualmie",
+            "city": "Snoqualmie"
+          }
+        },
+        "surface": "indoor",
+        "signup": {
+          "url": "https://apps.daysmartrecreation.com/dash/x/snoking/calendar?start={date}&end={date}&event_type={eventType}",
+          "label": "Rink calendar for this day"
+        },
+        "source": "https://apps.daysmartrecreation.com/dash/x/#/online/snoking/calendar"
+      }
     }
   ],
   "manual": {
