@@ -174,7 +174,8 @@ test('directory: a club’s place, and its point on the map (suites left out of 
   const fetch = async (u) => {
     asked.push(new URL(u));
     if (/census/.test(u)) return new Response(JSON.stringify({ result: { addressMatches: [{ coordinates: { x: -95.8, y: 29.7 }, matchedAddress: 'M' }] } }));
-    return new Response(market([club({ address: '3415 S Cooper St #126, Katy, TX' }), club({ address: '3415 S Cooper St #126, Katy, TX', bookingUrl: 'https://app.courtreserve.com/Online/Events/Details/1/B?resId=2' })]));
+    return new Response(market([club({ address: '3415 S Cooper St #126, Katy, TX' }), club({ address: '3415 S Cooper St #126, Katy, TX', name: 'Open Play 3.5+', bookingUrl: 'https://app.courtreserve.com/Online/Events/Details/1/B?resId=2' }),
+      club({ address: '3415 S Cooper St #126, Katy, TX', name: 'Open Play 3.5+', bookingUrl: 'https://app.courtreserve.com/Online/Events/Details/1/C?resId=3' })])); // the last: listed twice by its club
   };
   const r = await directoryScrape({ ref: '2026-10-25', options: { market: 'houston' }, timezone: TZ, fetch });
   assert.equal(asked.length, 2, 'one page, one question per address');

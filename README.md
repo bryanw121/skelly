@@ -603,9 +603,11 @@ says where they came from).
   quickly, also export `check()` (see [Live API](#live-api)). The "Capture source fixtures" workflow saves raw
   responses under `test/fixtures/sources/` to test against, run through `scripts/sanitize-fixtures.mjs` first
   (the repo is public: no hosts, participants, notes or tokens; a test fails if an email or phone number slips in).
+- **Pickleball clubs in a new city**: add an `openplay-directory` source with the city's `market` (the last part of its
+  page, `openplaymap.com/open-play/<market>`). Every club on the page is read, and one it adds later shows up by itself.
 - **A rink on DaySmart Recreation**: add a `daysmart` source with its `company` code, the `eventTypes` to keep
   (`/dash/jsonapi/api/v1/event-types?company=<code>` lists them) and the `resources` (rink sheets) to read. The raw
-  API also returns private rentals; only `publish: true` events of listed types are kept.
+  API also returns private rentals; only `publish: true` events of listed types are kept. A rink that sells public skates as programs (Kraken) uses `programs` in place of `eventTypes`.
 - **Court calendars on Skedda**: add the booking site to the region's `courts.json`. Each venue in `courts.json` /
   `/api/courts` has `region`, `calendar` (the booking page) and `calendarDay`, a template with `{date}` (YYYY-MM-DD) that
   opens the booking page on that day; a platform with no per-day link leaves `calendarDay` out.
