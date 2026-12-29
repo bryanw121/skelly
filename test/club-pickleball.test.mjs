@@ -158,7 +158,9 @@ test('directory, a whole market: every club on the page, its city from its addre
 
 test('directory, a whole market: another city’s page, and links that are not a club’s booking page, are refused', () => {
   assert.throws(() => parse(market([club()], 'dallas-fort-worth'), '2026-10-25', { market: 'houston' }, TZ), /answered for dallas-fort-worth/);
-  for (const bookingUrl of ['https://evil.test/Online/Events/Details/1/A?resId=1', 'https://app.courtreserve.com/Online/Events/Details/1/A', 'http://x.podplay.app/community/events/a', 'https://podplay.app.evil.test/community/events/a']) {
+  const mobile = parse(market([club({ bookingUrl: 'https://mobileapp.courtreserve.com/Online/Events/Details/6965/A?resId=1' })]), '2026-10-25', { market: 'houston' }, TZ);
+  assert.deepEqual([mobile.sessions.length, mobile.warnings], [1, []], "CourtReserve's other address (Dec 28 2026: Courtside Kitchen was withheld)");
+  for (const bookingUrl of ['https://mobileapp.courtreserve.com.evil.test/Online/Events/Details/1/A?resId=1', 'https://evil.test/Online/Events/Details/1/A?resId=1', 'https://app.courtreserve.com/Online/Events/Details/1/A', 'http://x.podplay.app/community/events/a', 'https://podplay.app.evil.test/community/events/a']) {
     const r = parse(market([club({ bookingUrl })]), '2026-10-25', { market: 'houston' }, TZ);
     assert.equal(r.sessions.length, 0, bookingUrl);
     assert.match(r.warnings[0], /booking URL/);

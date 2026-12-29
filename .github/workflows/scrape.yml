@@ -467,7 +467,9 @@ jobs:
   # secret (`claude setup-token`, valid for a year); skipped without it.
   autofix:
     needs: scrape
-    if: needs.scrape.outputs.fixable == 'true'
+    # Not after a merge: the Claude action refuses push events, so the run went red and the issue blamed
+    # an expired token (Dec 28 2026). The issue still lists the change for whoever merged.
+    if: needs.scrape.outputs.fixable == 'true' && github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency: autofix

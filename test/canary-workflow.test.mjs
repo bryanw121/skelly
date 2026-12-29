@@ -12,3 +12,15 @@ test('canary.yml: a run on a branch leaves its recordings there and stops before
   assert.doesNotMatch(branch[1], /gh pr/);
   assert.ok(step.indexOf(branch[0]) < step.indexOf('gh pr create'), 'and comes before the pull request');
 });
+
+test('scrape.yml: the auto-fix never starts where its Claude step can\'t run (push), which used to turn the refresh red', () => {
+  const yml = readFileSync(new URL('../.github/workflows/scrape.yml', import.meta.url), 'utf8');
+  const jobs = yml.split(/\n(?= {2}[\w-]+:\n)/).filter((j) => /uses: anthropics\/claude-code-action/.test(j));
+  assert.ok(jobs.length, 'a job uses it');
+  for (const j of jobs) {
+    // Red when Claude couldn't run: a later step ends the job over it.
+    const red = /claude\.outcome == 'failure'[\s\S]*?exit 1/.test(j);
+    const fine = !red || /\n {4}if: .*github\.event_name != 'push'/.test(j);
+    assert.ok(fine, `${j.trim().split('\n')[0]} skip it on push, or don't fail over it`);
+  }
+});
