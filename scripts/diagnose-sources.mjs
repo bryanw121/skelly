@@ -45,6 +45,20 @@ for (const id of ids) {
     const r = await src.adapter.scrape({ ref: today(new Date(), src.timezone), options: src.options, timezone: src.timezone, fetch: fetchLogged });
     say(`ok: ${r.sessions.length} sessions`);
     for (const w of r.warnings ?? []) say(`warning: ${w}`);
+    // What a new source lists, in counts: a wrong rink or event type, or one session twice, shows here.
+    const tally = new Map(), at = new Set();
+    let twice = 0, first = null, last = null;
+    for (const x of r.sessions) {
+      const k = `${x.venue ?? '?'} · ${x.city ?? '?'} · ${x.type ?? '?'}${x.venueAddress ? ` · ${x.venueLat ? 'on the map' : 'NOT on the map'}` : ''}`;
+      tally.set(k, (tally.get(k) ?? 0) + 1);
+      const slot = `${x.date ?? x.days} ${x.start} ${x.venue} ${x.rink ?? ''} ${x.title}`;
+      if (at.has(slot)) twice++;
+      at.add(slot);
+      if (x.date) { first = !first || x.date < first ? x.date : first; last = !last || x.date > last ? x.date : last; }
+    }
+    if (first) say(`from ${first} to ${last}`);
+    for (const [k, n] of tally) say(`lists ${n}: ${k}`);
+    if (twice) say(`listed twice (same time, place and title): ${twice}`);
     for (const x of r.sessions.filter((x) => !x.surface || !x.venue)) say(`missing ${!x.venue ? 'venue' : 'surface'}: ${x.id} · ${x.venue ?? '?'} · ${x.city ?? '?'}`);
   } catch (e) {
     say(`error: ${e.message}${e.cause ? ` (cause: ${rootCause(e)})` : ''}`);
