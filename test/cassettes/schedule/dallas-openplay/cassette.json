@@ -1,9 +1,9 @@
 {
- "recordedAt": "2026-12-29T00:53:03.219Z",
+ "recordedAt": "2026-12-29T01:41:49.945Z",
  "meta": {
   "unit": "schedule:dallas-openplay",
-  "now": "2026-12-29T00:53:03.219Z",
-  "count": 604
+  "now": "2026-12-29T01:41:49.945Z",
+  "count": 602
  },
  "requests": [
   {
@@ -12,20 +12,6 @@
    "status": 200,
    "contentType": "text/html",
    "body": "bbd51e7f7146.html"
-  },
-  {
-   "method": "GET",
-   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=2800+N+Interstate+35E%2C+Carrollton%2C+TX&benchmark=Public_AR_Current&format=json",
-   "status": 200,
-   "contentType": "application/json",
-   "body": "14a5dc25c80e.json"
-  },
-  {
-   "method": "GET",
-   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=904+N+Central+Expy%2C+Plano%2C+TX&benchmark=Public_AR_Current&format=json",
-   "status": 200,
-   "contentType": "application/json",
-   "body": "24f822d6e919.json"
   },
   {
    "method": "GET",
@@ -57,6 +43,13 @@
   },
   {
    "method": "GET",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=2800+N+Interstate+35E%2C+Carrollton%2C+TX&benchmark=Public_AR_Current&format=json",
+   "status": 200,
+   "contentType": "application/json",
+   "body": "14a5dc25c80e.json"
+  },
+  {
+   "method": "GET",
    "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=2330+Jett+St%2C+Farmers+Branch%2C+TX&benchmark=Public_AR_Current&format=json",
    "status": 200,
    "contentType": "application/json",
@@ -68,6 +61,20 @@
    "status": 200,
    "contentType": "application/json",
    "body": "386166da6a58.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=904+N+Central+Expy%2C+Plano%2C+TX&benchmark=Public_AR_Current&format=json",
+   "status": 200,
+   "contentType": "application/json",
+   "body": "24f822d6e919.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1615+Rogers+Rd%2C+Fort+Worth%2C+TX&benchmark=Public_AR_Current&format=json",
+   "status": 200,
+   "contentType": "application/json",
+   "body": "adf6f4dfb4ec.json"
   }
  ]
 }
