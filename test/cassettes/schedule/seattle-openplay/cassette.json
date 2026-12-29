@@ -1,0 +1,45 @@
+{
+ "recordedAt": "2026-12-29T00:53:03.219Z",
+ "meta": {
+  "unit": "schedule:seattle-openplay",
+  "now": "2026-12-29T00:53:03.219Z",
+  "count": 421
+ },
+ "requests": [
+  {
+   "method": "GET",
+   "url": "https://openplaymap.com/open-play/seattle",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "4e60f032e1ae.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=2300+26th+Ave+S%2C+Seattle%2C+WA&benchmark=Public_AR_Current&format=json",
+   "status": 200,
+   "contentType": "application/json",
+   "body": "5541c2196fee.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=22503+97th+St+E%2C+Bonney+Lake%2C+WA&benchmark=Public_AR_Current&format=json",
+   "status": 200,
+   "contentType": "application/json",
+   "body": "822190ca3823.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=2360+S+Fawcett+Ave%2C+Tacoma%2C+WA&benchmark=Public_AR_Current&format=json",
+   "status": 200,
+   "contentType": "application/json",
+   "body": "b4c790d1ee30.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=10600+231st+Way+NE%2C+Redmond%2C+WA&benchmark=Public_AR_Current&format=json",
+   "status": 200,
+   "contentType": "application/json",
+   "body": "03f336005a71.json"
+  }
+ ]
+}

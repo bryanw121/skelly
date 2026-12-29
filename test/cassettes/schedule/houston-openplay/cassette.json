@@ -1,0 +1,38 @@
+{
+ "recordedAt": "2026-12-29T00:53:03.219Z",
+ "meta": {
+  "unit": "schedule:houston-openplay",
+  "now": "2026-12-29T00:53:03.219Z",
+  "count": 195
+ },
+ "requests": [
+  {
+   "method": "GET",
+   "url": "https://openplaymap.com/open-play/houston",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "227f28c02c84.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=20100+Holzwarth+Rd%2C+Spring%2C+TX&benchmark=Public_AR_Current&format=json",
+   "status": 200,
+   "contentType": "application/json",
+   "body": "14a761df4ae7.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=650+W+6th+St%2C+Houston%2C+TX&benchmark=Public_AR_Current&format=json",
+   "status": 200,
+   "contentType": "application/json",
+   "body": "e91e0341c615.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=830+Katy+Ft+Bend+Rd%2C+Katy%2C+TX&benchmark=Public_AR_Current&format=json",
+   "status": 200,
+   "contentType": "application/json",
+   "body": "350729c151a6.json"
+  }
+ ]
+}
