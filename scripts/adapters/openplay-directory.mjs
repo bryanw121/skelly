@@ -68,13 +68,15 @@ export function parse(html, ref, options, timezone) {
     if (!venue || e.preview || !/open[\s-]*play/i.test(e.name ?? '') || RESTRICTED.test(e.name)) continue;
     try {
       const url = new URL(e.bookingUrl);
-      if (!bookable(url, venue)) throw new Error('Unexpected booking URL');
+      if (!bookable(url, venue)) throw new Error(`Unexpected booking URL (${url.hostname})`);
       for (const key of [...url.searchParams.keys()]) if (key.startsWith('utm_')) url.searchParams.delete(key);
       const times = eventTimes(e.startsAt, e.endsAt, timezone);
       if (times.date < ref || times.date > addDays(ref, 14)) continue;
       const id = `openplay-${venue.slug}-${url.searchParams.has('resId') ? contentHash(url.pathname + url.search) : url.pathname.split('/').pop()}`;
-      if (seen.has(id)) continue;
-      seen.add(id);
+      // A club that lists one session twice (two booking entries): shown once.
+      const slot = `${venue.slug}|${times.date}|${times.start}|${times.end}|${e.name}`;
+      if (seen.has(id) || (options.market && seen.has(slot))) continue;
+      seen.add(id).add(slot);
       let price = typeof e.price === 'number' && Number.isFinite(e.price) && e.price >= 0
         ? `$${e.price} / person (listed)` : 'Price not listed';
       const rate = venue.openPlayRate;

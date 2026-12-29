@@ -73,19 +73,14 @@
       "id": "kraken-iceplex",
       "name": "Kraken Community Iceplex",
       "adapter": "daysmart",
-      "cadence": "1h",
+      "cadence": "6h",
       "sport": "ice_skating",
       "options": {
         "company": "kraken",
-        "eventTypes": {
-          "7": {
-            "title": "Public Skate",
-            "type": "Public skate"
-          },
-          "17": {
-            "title": "Public Skate",
-            "type": "Public skate"
-          }
+        "programs": {
+          "eventType": "k",
+          "include": "public skate",
+          "type": "Public skate"
         },
         "resources": {
           "1": "Starbucks Rink",
@@ -97,8 +92,8 @@
         "city": "Seattle",
         "price": "$16.29 + tax · skates $6.33",
         "signup": {
-          "url": "https://apps.daysmartrecreation.com/dash/x/kraken/calendar?start={date}&end={date}&event_type={eventType}",
-          "label": "Rink calendar for this day"
+          "url": "https://apps.daysmartrecreation.com/dash/x/kraken/event-registration?date={date}&facility_ids=1&sport_ids=30",
+          "label": "Sign up for this day"
         },
         "source": "https://apps.daysmartrecreation.com/dash/x/#/online/kraken/calendar"
       }
@@ -107,7 +102,7 @@
       "id": "sno-king-ice",
       "name": "Sno-King Ice Arenas",
       "adapter": "daysmart",
-      "cadence": "1h",
+      "cadence": "6h",
       "sport": "ice_skating",
       "options": {
         "company": "snoking",
@@ -150,34 +145,6 @@
           "label": "Rink calendar for this day"
         },
         "source": "https://apps.daysmartrecreation.com/dash/x/#/online/snoking/calendar"
-      }
-    },
-    {
-      "id": "bremerton-ice",
-      "name": "Bremerton Ice Center",
-      "adapter": "daysmart",
-      "cadence": "1h",
-      "sport": "ice_skating",
-      "options": {
-        "company": "bremertonice",
-        "eventTypes": {
-          "10": {
-            "title": "Public Skate",
-            "type": "Public skate"
-          },
-          "22": {
-            "title": "Senior Skate",
-            "type": "Adult skate"
-          }
-        },
-        "surface": "indoor",
-        "venue": "Bremerton Ice Center",
-        "city": "Bremerton",
-        "signup": {
-          "url": "https://apps.daysmartrecreation.com/dash/x/bremertonice/calendar?start={date}&end={date}&event_type={eventType}",
-          "label": "Rink calendar for this day"
-        },
-        "source": "https://apps.daysmartrecreation.com/dash/x/#/online/bremertonice/calendar"
       }
     }
   ],
