@@ -1,8 +1,8 @@
 {
- "recordedAt": "2026-12-27T17:06:19.870Z",
+ "recordedAt": "2026-12-29T18:17:29.648Z",
  "meta": {
   "unit": "schedule:holy-pickle",
-  "now": "2026-12-27T17:06:19.870Z",
+  "now": "2026-12-29T18:17:29.648Z",
   "count": 0
  },
  "requests": [
@@ -12,20 +12,6 @@
    "status": 200,
    "contentType": "text/html",
    "body": "dec11c880955.html"
-  },
-  {
-   "method": "GET",
-   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2026-12-27",
-   "status": 200,
-   "contentType": "application/json",
-   "body": "06701b92cf2b.json"
-  },
-  {
-   "method": "GET",
-   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2026-12-28",
-   "status": 200,
-   "contentType": "application/json",
-   "body": "6e60e1fce4f6.json"
   },
   {
    "method": "GET",
@@ -120,31 +106,108 @@
   },
   {
    "method": "GET",
-   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/280d571c-a4e3-4fa7-a374-70c892b9e6a8",
+   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2027-01-11",
    "status": 200,
-   "contentType": "text/html",
-   "body": "4a310d5aab47.html"
+   "contentType": "application/json",
+   "body": "47270a7a9c1d.json"
   },
   {
    "method": "GET",
-   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/0c6c8157-6ac3-4443-a9d6-d46e03d28e1f",
+   "url": "https://app.getopencourt.com/api/club/holy-pickle/schedule?date=2027-01-12",
    "status": 200,
-   "contentType": "text/html",
-   "body": "4a8541c06abc.html"
+   "contentType": "application/json",
+   "body": "c16557fda76a.json"
   },
   {
    "method": "GET",
-   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/ba5475bf-177a-4a5c-8ae8-f645be524657",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/81932013-6da9-47d0-b101-b4e4e02e5d27",
    "status": 200,
    "contentType": "text/html",
-   "body": "0da43a17719a.html"
+   "body": "91a8a304615a.html"
   },
   {
    "method": "GET",
-   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/2d29854a-73d7-4ac3-b0d8-b01d90eaec79",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/624197ff-a96b-4ea4-aaf5-87d6ef074902",
    "status": 200,
    "contentType": "text/html",
-   "body": "9f8b8833f431.html"
+   "body": "f5d796d080e7.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/5d69c30d-25ed-490a-be54-6f25b0cb7497",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "f0631f4684c5.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/698cf7e5-3466-4368-a755-54fd4df1f63c",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "a87194439d21.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/303c88e4-b569-4a11-95fd-4670ffdb32af",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "6b8c95574486.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/5aedb450-4d3a-4f52-aea1-6feaec145cdc",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "b12979545bf8.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/832e6a51-56d8-436e-8e0b-20637bbb3f25",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "6556ba830dd8.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/028a35a8-4b48-48c6-afe6-83e2c477bd45",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "b03b754e4855.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/eb5e19d3-fcbe-4890-89b3-cc2de7f70f70",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "ca448d58bd36.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/0fd4ed15-bd55-4ca6-81aa-52c73b3e9879",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "66994e513173.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/b34323ee-4e65-4c61-80b8-cfa77c8de6eb",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "4d6b3ba2aa8a.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/e9191f40-2db4-4686-921b-a70d7729e90c",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "2da7d4da1f43.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://app.getopencourt.com/club/holy-pickle/schedule/event/5c0fdaba-3e05-4145-99c2-dca65678d5e9",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "d004f5a69817.html"
   }
  ]
 }
