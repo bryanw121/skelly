@@ -1,24 +1,38 @@
 {
- "recordedAt": "2026-12-22T17:41:07.729Z",
+ "recordedAt": "2026-12-30T18:01:51.674Z",
  "meta": {
   "unit": "schedule:chaparral-ice",
-  "now": "2026-12-22T17:41:07.729Z",
-  "count": 30
+  "now": "2026-12-30T18:01:51.674Z",
+  "count": 35
  },
  "requests": [
   {
    "method": "GET",
-   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=chaparralice&filter%5Bstart__gte%5D=2026-12-22&filter%5Bstart__lte%5D=2027-01-05T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=1",
+   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=chaparralice&filter%5Bstart__gte%5D=2026-12-30&filter%5Bstart__lte%5D=2027-01-13T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=1",
    "status": 200,
    "contentType": "application/vnd.api+json",
-   "body": "f8f5e5248440.json"
+   "body": "1ed8390ae57e.json"
   },
   {
    "method": "GET",
-   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=chaparralice&filter%5Bstart__gte%5D=2026-12-22&filter%5Bstart__lte%5D=2027-01-05T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=2",
+   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=chaparralice&filter%5Bstart__gte%5D=2026-12-30&filter%5Bstart__lte%5D=2027-01-13T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=2",
    "status": 200,
    "contentType": "application/vnd.api+json",
-   "body": "73092144d264.json"
+   "body": "e07a9893ff29.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=chaparralice&filter%5Bstart__gte%5D=2026-12-30&filter%5Bstart__lte%5D=2027-01-13T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=3",
+   "status": 200,
+   "contentType": "application/vnd.api+json",
+   "body": "4176c781e009.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=chaparralice&filter%5Bstart__gte%5D=2026-12-30&filter%5Bstart__lte%5D=2027-01-13T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=4",
+   "status": 200,
+   "contentType": "application/vnd.api+json",
+   "body": "b47d0f037825.json"
   }
  ]
 }
