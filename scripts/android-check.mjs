@@ -19,6 +19,7 @@ async function until(what, fn, ms = 90_000) {
     if (Date.now() > end) throw new Error(`${what}: not after ${ms / 1000} s (last: ${last})`);
   }
 }
+/** Runs in the page as a person's tap would (userGesture): Back skips screens opened without one. */
 async function page() {
   adb('forward', `tcp:${PORT}`, `localabstract:webview_devtools_remote_${pid()}`);
   const list = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json();
@@ -34,7 +35,7 @@ async function page() {
       if (d.result?.exceptionDetails) no(new Error(d.result.exceptionDetails.exception?.description ?? 'error')); else ok(d.result?.result?.value);
     };
     ws.addEventListener('message', hear);
-    ws.send(JSON.stringify({ id: me, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true } }));
+    ws.send(JSON.stringify({ id: me, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true, userGesture: true } }));
   });
 }
 const failed = [];
