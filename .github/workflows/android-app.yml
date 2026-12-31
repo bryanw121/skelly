@@ -82,7 +82,7 @@ jobs:
             adb shell pm grant com.skellyevents.skelly android.permission.ACCESS_COARSE_LOCATION
             adb shell pm grant com.skellyevents.skelly android.permission.ACCESS_FINE_LOCATION
             adb emu geo fix -97.7431 30.2672
-            node scripts/android-check.mjs shots || (adb logcat -d -t 400 '*:E' && exit 1)
+            node scripts/android-check.mjs shots
       # Small copies in the log, for whoever can read the log but not download the pictures.
       - name: The pictures, in the log
         if: always()

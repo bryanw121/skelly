@@ -40,9 +40,12 @@ async function page() {
 const failed = [];
 const check = (name, ok, got = '') => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${got === '' ? '' : `: ${JSON.stringify(got)}`}`); if (!ok) failed.push(name); };
 
-adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`);
-await until('the app runs', pid);
+/** Why it stopped: the crash log, and what the app said. */
+const why = () => { console.log(adb('logcat', '-d', '-b', 'crash').slice(-6000)); console.log(adb('logcat', '-d', '-t', '4000').split('\n').filter((l) => /capacitor|skelly/i.test(l)).slice(-60).join('\n')); };
+
+console.log(adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`));
 try {
+  await until('the app runs', pid, 30_000);
   const js = await until('the page answers', page);
   const events = await until('events are listed', () => js("document.querySelectorAll('.ev-what').length"));
   check('events are listed', events > 0, events);
@@ -67,4 +70,4 @@ try {
   picture('3-back');
 } catch (e) { check(e.message, false); picture('failed'); }
 check('it is still running', !!pid());
-if (failed.length) { console.log(`::error::${failed.join('; ')}`); process.exit(1); }
+if (failed.length) { why(); console.log(`::error::${failed.join('; ')}`); process.exit(1); }
