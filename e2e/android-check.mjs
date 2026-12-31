@@ -2,7 +2,7 @@
 // Opens the Android app on the emulator (android-app.yml) and checks it as a person would meet it: events on
 // screen, location answered by the app, Back closing a sheet and then leaving without ending the app. Talks to
 // the page over the web view's debugging socket, which only the workflow's test build opens.
-//   node scripts/android-check.mjs <folder for the pictures>
+//   node e2e/android-check.mjs <folder for the pictures>
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
@@ -74,7 +74,9 @@ try {
   picture('2-map');
   adb('shell', 'input', 'keyevent', '4');
   check('Back leaves the map for the list', await until('the list', () => js("!document.body.classList.contains('layout-map')"), 15_000).catch(() => false));
-  picture('3-back');
+  await js("document.querySelector('[data-tab-go=\"openplay\"],[data-tab-go=\"sports\"]')?.click()");
+  await sleep(6000);
+  picture('3-sports');
 } catch (e) { check(e.message, false); picture('failed'); }
 check('it is still running', !!pid());
 if (failed.length && js) {
@@ -82,3 +84,4 @@ if (failed.length && js) {
   console.log('asked:', await js("Promise.all(['https://skellyevents.com/v1/','https://skellyevents.com/api/where','https://bryanw121.github.io/skelly/maps/maps.json'].map(u=>fetch(u).then(async r=>u+' '+r.status+' '+(await r.text()).slice(0,150),e=>u+' '+e))).then(a=>a.join('\\n'))").catch(String));
 }
 if (failed.length) { why(); console.log(`::error::${failed.join('; ')}`); process.exit(1); }
+process.exit(0); // the page's socket would keep it waiting

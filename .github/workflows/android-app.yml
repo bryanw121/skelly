@@ -1,12 +1,12 @@
 name: Android app
 
 # Builds the Skelly Android app (Capacitor, android/): the release build, run on an emulator and checked
-# (scripts/android-check.mjs), and the bundle Google Play takes. Nothing is sent to Play from here.
+# (e2e/android-check.mjs), and the bundle Google Play takes. Nothing is sent to Play from here.
 # The bundle is signed only when the secrets ANDROID_KEYSTORE_B64 (the upload key file, base64) and
 # ANDROID_KEYSTORE_PASSWORD are set, and never on a pull request.
 on:
   pull_request:
-    paths: [android/**, capacitor.config.json, web/native-app.js, web/app-page.ts, web/app-location.ts, vite.config.js, package.json, .github/workflows/android-app.yml, scripts/android-check.mjs]
+    paths: [android/**, capacitor.config.json, web/native-app.js, web/app-page.ts, web/app-location.ts, vite.config.js, package.json, .github/workflows/android-app.yml, e2e/android-check.mjs]
   push:
     branches: [main]
     paths: [android/**, .github/workflows/android-app.yml]
@@ -69,6 +69,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Open it on an emulator
+        timeout-minutes: 15
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -83,8 +84,8 @@ jobs:
             adb install android/app/build/outputs/apk/release/app-release.apk
             adb shell pm grant com.skellyevents.skelly android.permission.ACCESS_COARSE_LOCATION
             adb shell pm grant com.skellyevents.skelly android.permission.ACCESS_FINE_LOCATION
-            node scripts/android-check.mjs shots
-      # Small copies in the log, for whoever can read the log but not download the pictures.
+            node e2e/android-check.mjs shots
+      # Copies in the log, for whoever can read the log but not download the pictures.
       - name: The pictures, in the log
         if: always()
         run: |
@@ -93,7 +94,7 @@ jobs:
           import base64, glob, io, os
           from PIL import Image
           for f in sorted(glob.glob('shots/*.png')):
-              im = Image.open(f).convert('RGB'); im.thumbnail((400, 1000)); b = io.BytesIO(); im.save(b, 'JPEG', quality=60)
+              b = io.BytesIO(); Image.open(f).convert('RGB').save(b, 'WEBP', quality=85)
               print('PICTURE', os.path.basename(f), base64.b64encode(b.getvalue()).decode())
           EOF
       - uses: actions/upload-artifact@v4
