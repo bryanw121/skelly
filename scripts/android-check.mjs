@@ -48,9 +48,12 @@ console.log(adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`));
 try {
   await until('the app runs', pid, 30_000);
   js = await until('the page answers', page);
-  const events = await until('events are listed', () => js("document.querySelectorAll('.hm-open').length"));
+  // A phone reports where it is again and again; one report before the app listens is lost.
+  const events = await until('events are listed', () => adb('emu', 'geo', 'fix', '-97.7431', '30.2672') && js("document.querySelectorAll('.hm-open').length"));
   check('events are listed', events > 0, events);
   check('the page knows it is the app', await js("document.documentElement.classList.contains('app')"));
+  const city = await js("document.querySelector('.pl-l')?.textContent");
+  check('it found the city from the location', /Austin/.test(city ?? ''), city ?? '');
   check('no notifications bell', !(await js("document.documentElement.classList.contains('app-push')")));
   const location = await js("navigator.permissions.query({name:'geolocation'}).then(s=>s.state)");
   check('the app answers for location', location === 'granted', location);
