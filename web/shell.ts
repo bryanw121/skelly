@@ -3,6 +3,7 @@
 // the bottom on a phone, in the header on a computer). main.ts connects it to the data.
 import { drawTabs, drawMapButton, drawPlace, drawLocate, drawCities, type Tab } from './components/Shell';
 import { nearestTown, inBox } from '../lib/near.js';
+import { appPage } from './app-page.ts';
 import { watchFirstScreen } from './load-timing';
 import type { Region } from './types';
 
@@ -20,9 +21,9 @@ export type ShellCtx = {
 };
 const $ = (id: string) => document.getElementById(id)!;
 
-/** The service worker (public/sw.js, #258): registered once the page has settled, on https or this machine. */
+/** The service worker (public/sw.js, #258): registered once the page has settled, on https or this machine, never in the apps (their files are inside them, and a kept copy would hide an update). */
 function registerWorker() {
-  if (!('serviceWorker' in navigator) || !(location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) return;
+  if (!('serviceWorker' in navigator) || appPage() || !(location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) return;
   const go = () => setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 1000);
   if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); // the page may have loaded while the data did
 }

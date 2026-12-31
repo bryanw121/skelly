@@ -39,7 +39,7 @@ test('the iOS app can receive push: entitlement, signing, delegate, plugin (#376
   assert.match(del, /capacitorDidFailToRegisterForRemoteNotifications/);
   assert.match(read('ios/App/CapApp-SPM/Package.swift'), /CapacitorPushNotifications/);
   assert.deepEqual(JSON.parse(read('capacitor.config.json')).plugins.PushNotifications.presentationOptions, ['alert', 'sound']);
-  assert.match(read('web/native-app.js'), /if \(inApp\(\)\) import\('\.\/push\.ts'\)/, 'loaded only in the app');
+  assert.match(read('web/native-app.js'), /if \(hasPush\(\)\) import\('\.\/push\.ts'\)/, 'loaded only in the app that can notify');
   const onSave = /addEventListener\('skelly:saved'[^]*?\n  \}\);/.exec(read('web/push.ts'))?.[0] ?? '';
   assert.match(onSave, /showAsk\(\)/);
   assert.doesNotMatch(onSave, /enable\(|requestPermissions/, 'a save shows the card; iOS is asked only from a tap on Remind me');

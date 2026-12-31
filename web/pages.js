@@ -3,15 +3,16 @@
 // the repository's name. The repository was renamed schelagg -> skelly on Nov 19, 2026, which moved
 // it with no redirect and took the site down; both names are tried (the current one first) and
 // the one that answers is remembered for the visit.
+import { appPage } from './app-page.ts';
 const BASES = ['https://bryanw121.github.io/skelly/', 'https://bryanw121.github.io/schelagg/'];
 const here = typeof location !== 'undefined' ? location.hostname : 'localhost';
 /**
- * Whether data/ and maps/ are elsewhere (on GitHub Pages) rather than next to the page. A page not
- * served over http(s) is the iOS app, which holds the code only (vite.config.js leaves data and
+ * Whether data/ and maps/ are elsewhere (on GitHub Pages) rather than next to the page. The apps
+ * (web/app-page.ts) hold the code only (vite.config.js leaves data and
  * maps out): before Dec 6 2026 it counted as a local copy, so the app asked itself for its map and
  * pictures and showed neither.
  */
-export const offPages = (loc) => (!!loc?.protocol && !/^https?:$/.test(loc.protocol)) || !/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(loc?.hostname ?? 'localhost');
+export const offPages = (loc) => appPage(loc) || !/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(loc?.hostname ?? 'localhost');
 export const OFF_PAGES = offPages(typeof location !== 'undefined' ? location : undefined);
 /** The site's own addresses, where vercel.json passes /data/* through to GitHub Pages (#258). */
 export const OWN_HOST = /(^|\.)skellyevents\.com$|\.vercel\.app$/;

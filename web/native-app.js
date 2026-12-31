@@ -1,9 +1,13 @@
-// Inside the iOS app (Capacitor, Dec 5 2026) the page is served from capacitor://localhost, so the
+// Inside the phone apps (Capacitor; iPhone Dec 5 2026, Android Dec 31 2026) the page is served from
+// capacitor://localhost or https://localhost (web/app-page.ts), so the
 // site's relative addresses would ask the app itself. Requests for data, maps and the API go to
 // skellyevents.com instead; CapacitorHttp sends them natively (capacitor.config.json), so no CORS.
+import { androidPage } from './app-page.ts';
 const SITE = 'https://skellyevents.com';
 const REMOTE = /^\/(api|data|maps|v1)(\/|$)/;
-export const inApp = (loc = globalThis.location) => loc?.protocol === 'capacitor:';
+export const inApp = (loc = globalThis.location) => loc?.protocol === 'capacitor:' || androidPage(loc);
+/** Push notifications and the rating box are the iPhone app's: the Android app has no Firebase set up, and registering without it crashes. */
+export const hasPush = (loc = globalThis.location) => inApp(loc) && !androidPage(loc);
 /** An address the app must fetch from the site, or null to leave it alone. */
 export function remoteUrl(input, loc = globalThis.location) {
   let u;
@@ -23,9 +27,10 @@ export function directFetch(input, loc = globalThis.location) {
   return /(^|\.)github\.io$/.test(u.hostname) && /\/maps\//.test(u.pathname);
 }
 if (inApp()) {
-  // html.app marks the iOS app. Pulling down there refreshes (a native refresh control,
+  // html.app marks an app, html.app-push one that can notify. In the iPhone's, pulling down there refreshes (a native refresh control,
   // ios/App/App/CapacitorView.swift), like Safari's pull-to-refresh on the website.
   document.documentElement.classList.add('app');
+  if (hasPush()) document.documentElement.classList.add('app-push');
   const f = globalThis.fetch.bind(globalThis);
   const web = globalThis.CapacitorWebFetch?.bind(globalThis); // the web view's fetch, kept by Capacitor when it patches fetch
   globalThis.fetch = (input, init) => { if (web && directFetch(input)) return web(input, init); const r = remoteUrl(input); return f(r ?? input, init); };
@@ -34,8 +39,8 @@ if (inApp()) {
 }
 
 // Where the phone is, from the app itself (web/app-location.ts), before main.ts looks for it.
-import { useAppLocation } from './app-location.ts';
-if (inApp()) useAppLocation();
+import { useAndroidLocation, useAppLocation } from './app-location.ts';
+if (inApp() && !useAppLocation()) useAndroidLocation();
 
 // Coming back shows what was open (web/resume-view.js): a restart while away (an update switching
 // bundles, iOS dropping the web view) put the app back on its front page. Before main.ts reads the address.
@@ -48,12 +53,12 @@ if (inApp()) {
   addEventListener('pagehide', keep);
 }
 
-// Push notifications (#376, web/push.ts): only inside the app, in its own chunk.
-if (inApp()) import('./push.ts').then(({ initPush }) => initPush()).catch(() => {});
+// Push notifications (#376, web/push.ts): only inside the iPhone app, in its own chunk.
+if (hasPush()) import('./push.ts').then(({ initPush }) => initPush()).catch(() => {});
 
 // Over-the-air updates (web/live-update.js): loaded only inside the app, after the page has started.
 if (inApp()) {
   Promise.all([import('@capgo/capacitor-updater'), import('./live-update.js')])
-    .then(([{ CapacitorUpdater }, { checkForUpdate }]) => checkForUpdate({ updater: CapacitorUpdater }))
+    .then(([{ CapacitorUpdater }, { checkForUpdate }]) => checkForUpdate({ updater: CapacitorUpdater, android: androidPage() }))
     .catch(() => {});
 }
