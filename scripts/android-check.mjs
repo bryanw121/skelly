@@ -42,13 +42,13 @@ let js = null;
 const check = (name, ok, got = '') => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${got === '' ? '' : `: ${JSON.stringify(got)}`}`); if (!ok) failed.push(name); };
 
 /** Why it stopped: the crash log, and what the app said. */
-const why = () => { console.log(adb('logcat', '-d', '-b', 'crash').slice(-6000)); console.log(adb('logcat', '-d', '-t', '4000').split('\n').filter((l) => /capacitor|skelly/i.test(l)).slice(-60).join('\n')); };
+const why = () => { console.log(adb('logcat', '-d', '-b', 'crash').slice(-6000)); try { console.log(adb('logcat', '-d').split('\n').filter((l) => /capacitor|skelly/i.test(l)).slice(-40).join('\n').slice(-5000)); } catch { /* the log was cut off */ } };
 
 console.log(adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`));
 try {
   await until('the app runs', pid, 30_000);
   js = await until('the page answers', page);
-  const events = await until('events are listed', () => js("document.querySelectorAll('.ev-row').length"));
+  const events = await until('events are listed', () => js("document.querySelectorAll('.hm-open').length"));
   check('events are listed', events > 0, events);
   check('the page knows it is the app', await js("document.documentElement.classList.contains('app')"));
   check('no notifications bell', !(await js("document.documentElement.classList.contains('app-push')")));
@@ -58,9 +58,11 @@ try {
   const top = await js("(()=>{const p=parseFloat(getComputedStyle(document.documentElement).paddingTop);return {pad:p,screen:screen.height,inner:innerHeight}})()");
   console.log('top of the page', JSON.stringify(top));
   picture('1-events');
-  await js("document.querySelector('dialog.sheet').showModal()");
+  await js("document.querySelector('.hm-open').click()");
+  await until('an event opens', () => js("document.querySelectorAll('dialog[open]').length"), 15_000);
+  picture('1-event');
   adb('shell', 'input', 'keyevent', '4');
-  check('Back closes an open sheet', await until('the sheet closes', async () => (await js("document.querySelectorAll('dialog[open]').length")) === 0, 15_000).catch(() => false));
+  check('Back closes the event', await until('the sheet closes', async () => (await js("document.querySelectorAll('dialog[open]').length")) === 0, 15_000).catch(() => false));
   const button = await js("(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent&&/^\\W*Map\\W*$/.test(b.textContent.trim()));if(b)b.click();return !!b})()");
   check('there is a Map button', button);
   await until('the map draws', () => js("!!document.querySelector('.maplibregl-canvas')"), 60_000).then(() => check('the map draws', true), (e) => check('the map draws', false, e.message));
