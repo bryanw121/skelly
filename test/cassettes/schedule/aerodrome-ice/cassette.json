@@ -1,38 +1,38 @@
 {
- "recordedAt": "2026-12-29T00:53:03.219Z",
+ "recordedAt": "2026-12-31T18:12:01.061Z",
  "meta": {
   "unit": "schedule:aerodrome-ice",
-  "now": "2026-12-29T00:53:03.219Z",
+  "now": "2026-12-31T18:12:01.061Z",
   "count": 15
  },
  "requests": [
   {
    "method": "GET",
-   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=aerodrome&filter%5Bstart__gte%5D=2026-12-28&filter%5Bstart__lte%5D=2027-01-11T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=1",
+   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=aerodrome&filter%5Bstart__gte%5D=2026-12-31&filter%5Bstart__lte%5D=2027-01-14T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=1",
    "status": 200,
    "contentType": "application/vnd.api+json",
-   "body": "d44e4a09da77.json"
+   "body": "18c447cd04a0.json"
   },
   {
    "method": "GET",
-   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=aerodrome&filter%5Bstart__gte%5D=2026-12-28&filter%5Bstart__lte%5D=2027-01-11T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=2",
+   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=aerodrome&filter%5Bstart__gte%5D=2026-12-31&filter%5Bstart__lte%5D=2027-01-14T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=2",
    "status": 200,
    "contentType": "application/vnd.api+json",
-   "body": "ee6349165188.json"
+   "body": "d9534e5693ce.json"
   },
   {
    "method": "GET",
-   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=aerodrome&filter%5Bstart__gte%5D=2026-12-28&filter%5Bstart__lte%5D=2027-01-11T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=3",
+   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=aerodrome&filter%5Bstart__gte%5D=2026-12-31&filter%5Bstart__lte%5D=2027-01-14T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=3",
    "status": 200,
    "contentType": "application/vnd.api+json",
-   "body": "0d681ce02965.json"
+   "body": "a4e546b33cdd.json"
   },
   {
    "method": "GET",
-   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=aerodrome&filter%5Bstart__gte%5D=2026-12-28&filter%5Bstart__lte%5D=2027-01-11T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=4",
+   "url": "https://apps.daysmartrecreation.com/dash/jsonapi/api/v1/events?company=aerodrome&filter%5Bstart__gte%5D=2026-12-31&filter%5Bstart__lte%5D=2027-01-14T23%3A59%3A59&page%5Bsize%5D=100&page%5Bnumber%5D=4",
    "status": 200,
    "contentType": "application/vnd.api+json",
-   "body": "7ace17c06987.json"
+   "body": "d2439ea0a577.json"
   }
  ]
 }
