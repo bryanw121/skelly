@@ -1,0 +1,30 @@
+name: Play bundle (once)
+# Temporary branch, never merged: builds the unsigned bundle and leaves it on the branch play-kit.
+on:
+  push:
+    branches: [play-bundle]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run build:app
+        env:
+          APP_BUILD: d0c23db03e890cfb6c4de4c0d6fc2d53e94787b2
+      - run: npx cap sync android
+      - run: cd android && ANDROID_VERSION_CODE=1 ./gradlew --no-daemon bundleRelease
+      - run: |
+          sha256sum android/app/build/outputs/bundle/release/app-release.aab
+          mkdir /tmp/kit && cp android/app/build/outputs/bundle/release/app-release.aab /tmp/kit/unsigned.aab
+          echo '{"git":{"deploymentEnabled":false}}' > /tmp/kit/vercel.json
+          cd /tmp/kit && git init -q -b play-kit && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Unsigned bundle"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" play-kit
