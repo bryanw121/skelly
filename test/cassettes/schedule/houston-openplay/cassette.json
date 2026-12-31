@@ -1,9 +1,9 @@
 {
- "recordedAt": "2026-12-29T00:53:03.219Z",
+ "recordedAt": "2026-12-31T18:12:01.061Z",
  "meta": {
   "unit": "schedule:houston-openplay",
-  "now": "2026-12-29T00:53:03.219Z",
-  "count": 195
+  "now": "2026-12-31T18:12:01.061Z",
+  "count": 193
  },
  "requests": [
   {
@@ -15,10 +15,10 @@
   },
   {
    "method": "GET",
-   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=20100+Holzwarth+Rd%2C+Spring%2C+TX&benchmark=Public_AR_Current&format=json",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=830+Katy+Ft+Bend+Rd%2C+Katy%2C+TX&benchmark=Public_AR_Current&format=json",
    "status": 200,
    "contentType": "application/json",
-   "body": "14a761df4ae7.json"
+   "body": "350729c151a6.json"
   },
   {
    "method": "GET",
@@ -29,10 +29,10 @@
   },
   {
    "method": "GET",
-   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=830+Katy+Ft+Bend+Rd%2C+Katy%2C+TX&benchmark=Public_AR_Current&format=json",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=20100+Holzwarth+Rd%2C+Spring%2C+TX&benchmark=Public_AR_Current&format=json",
    "status": 200,
    "contentType": "application/json",
-   "body": "350729c151a6.json"
+   "body": "14a761df4ae7.json"
   }
  ]
 }
