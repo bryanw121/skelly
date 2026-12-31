@@ -64,7 +64,7 @@ test('the Android app: what it asks for, and what only its own code does', () =>
   assert.match(java, /OnBackPressedCallback/, 'without it Back closes the app from any screen');
   assert.match(java, /web\.goBack\(\)/);
   assert.match(java, /setDownloadListener/, 'without it the calendar file link does nothing');
-  assert.match(readFileSync('android/app/proguard-rules.pro', 'utf8'), /JavascriptInterface/, 'the release build would drop what the page calls');
+  assert.match(readFileSync('android/app/build.gradle', 'utf8'), /minifyEnabled false/, 'shrinking crashed the store build on launch, and drops what the page calls by name');
   assert.equal(JSON.parse(readFileSync('capacitor.config.json', 'utf8')).appId, 'com.skellyevents.skelly');
   assert.match(readFileSync('android/app/build.gradle', 'utf8'), /applicationId "com\.skellyevents\.skelly"/, 'Play never lets this change');
 });

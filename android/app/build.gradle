@@ -38,8 +38,9 @@ android {
             // -PtestSign: the release build with the debug key, so the emulator can run what ships.
             if (project.hasProperty("testSign")) signingConfig = signingConfigs.debug
             else if (keystore) signingConfig = signingConfigs.upload
-            minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // No shrinking: it removed what a library makes by name, and the store build crashed on launch
+            // where a debug build didn't (Dec 31 2026). The app is a few MB either way.
+            minifyEnabled false
         }
     }
 }
