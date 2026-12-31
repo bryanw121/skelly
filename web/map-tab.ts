@@ -6,6 +6,7 @@
 // (public/vendor/map) load only when someone opens it, and so does the code that draws it (map/view.ts). Without WebGL or a map for the region, the Map
 // button doesn't appear and the list stays.
 import { $ } from './parts.ts';
+import { appPage } from './app-page.ts';
 import { drawMapPanel, drawPlaceSheet } from './components/MapPanel';
 import { drawMapSwitch, type MapSwitchProps } from './components/MapNear';
 import { eventVisualHtml } from './components/EventCard';
@@ -35,8 +36,8 @@ type MapView = ReturnType<typeof createMap>;
 const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
 /** The size button's last choice (map/view.ts keeps it). */
 const wasBig = () => { try { return localStorage.getItem('schelagg.mapBig') === '1'; } catch { return false; } }; // private mode: half map
-/** A page not served over http(s) is the iPhone app, whose map scripts are part of the app. */
-const bundledLibs = () => !/^https?:$/.test(location.protocol);
+/** The apps' map scripts are part of the app. */
+const bundledLibs = () => appPage();
 
 export function createMapTab(ctx: MapTabCtx, pagesBase: string) {
   const st = ctx.st;
@@ -70,7 +71,7 @@ export function createMapTab(ctx: MapTabCtx, pagesBase: string) {
   function preload() {
     const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     if (!ready()) return;
-    // In the iPhone app the scripts are inside the app (no download), so warming them costs nothing
+    // In the apps the scripts are inside the app (no download), so warming them costs nothing
     // and the first tap on Map no longer waits for them (Dec 7 2026). On the web, computers only.
     if (!bundledLibs() && (!matchMedia('(min-width: 1000px)').matches || c?.saveData || /(^|-)(2g|3g)$/.test(c?.effectiveType ?? ''))) return;
     void load().then((m) => m?.warm());

@@ -1,0 +1,70 @@
+#!/usr/bin/env node
+// Opens the Android app on the emulator (android-app.yml) and checks it as a person would meet it: events on
+// screen, location answered by the app, Back closing a sheet and then leaving without ending the app. Talks to
+// the page over the web view's debugging socket, which only the workflow's test build opens.
+//   node scripts/android-check.mjs <folder for the pictures>
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+
+const APP = 'com.skellyevents.skelly', PORT = 9333, out = process.argv[2] ?? 'shots';
+mkdirSync(out, { recursive: true });
+const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 64e6 }).trim();
+const sleep = (ms) => new Promise((r) => { setTimeout(r, ms); });
+const pid = () => { try { return adb('shell', 'pidof', APP); } catch { return ''; } };
+const picture = (name) => writeFileSync(`${out}/${name}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 64e6 }));
+async function until(what, fn, ms = 90_000) {
+  const end = Date.now() + ms;
+  for (let last; ; await sleep(1500)) {
+    try { last = await fn(); if (last) return last; } catch (e) { last = e.message; }
+    if (Date.now() > end) throw new Error(`${what}: not after ${ms / 1000} s (last: ${last})`);
+  }
+}
+async function page() {
+  adb('forward', `tcp:${PORT}`, `localabstract:webview_devtools_remote_${pid()}`);
+  const list = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json();
+  const ws = new WebSocket(list.find((p) => p.type === 'page' && /^https:\/\/localhost/.test(p.url)).webSocketDebuggerUrl);
+  await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
+  let id = 0;
+  return (expression) => new Promise((ok, no) => {
+    const me = ++id;
+    const hear = (m) => {
+      const d = JSON.parse(m.data);
+      if (d.id !== me) return;
+      ws.removeEventListener('message', hear);
+      if (d.result?.exceptionDetails) no(new Error(d.result.exceptionDetails.exception?.description ?? 'error')); else ok(d.result?.result?.value);
+    };
+    ws.addEventListener('message', hear);
+    ws.send(JSON.stringify({ id: me, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true } }));
+  });
+}
+const failed = [];
+const check = (name, ok, got = '') => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${got === '' ? '' : `: ${JSON.stringify(got)}`}`); if (!ok) failed.push(name); };
+
+adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`);
+await until('the app runs', pid);
+try {
+  const js = await until('the page answers', page);
+  const events = await until('events are listed', () => js("document.querySelectorAll('.ev-what').length"));
+  check('events are listed', events > 0, events);
+  check('the page knows it is the app', await js("document.documentElement.classList.contains('app')"));
+  check('no notifications bell', !(await js("document.documentElement.classList.contains('app-push')")));
+  const location = await js("navigator.permissions.query({name:'geolocation'}).then(s=>s.state)");
+  check('the app answers for location', location === 'granted', location);
+  check('no service worker', (await js('navigator.serviceWorker.getRegistrations().then(r=>r.length)')) === 0);
+  const top = await js("(()=>{const p=parseFloat(getComputedStyle(document.documentElement).paddingTop);return {pad:p,screen:screen.height,inner:innerHeight}})()");
+  console.log('top of the page', JSON.stringify(top));
+  picture('1-events');
+  await js("document.querySelector('dialog.sheet').showModal()");
+  adb('shell', 'input', 'keyevent', '4');
+  check('Back closes an open sheet', await until('the sheet closes', async () => (await js("document.querySelectorAll('dialog[open]').length")) === 0, 15_000).catch(() => false));
+  const button = await js("(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent&&/^\\W*Map\\W*$/.test(b.textContent.trim()));if(b)b.click();return !!b})()");
+  check('there is a Map button', button);
+  await until('the map draws', () => js("!!document.querySelector('.maplibregl-canvas')"), 60_000).then(() => check('the map draws', true), (e) => check('the map draws', false, e.message));
+  await sleep(12_000);
+  picture('2-map');
+  adb('shell', 'input', 'keyevent', '4');
+  check('Back leaves the map for the list', await until('the list', () => js("!document.body.classList.contains('layout-map')"), 15_000).catch(() => false));
+  picture('3-back');
+} catch (e) { check(e.message, false); picture('failed'); }
+check('it is still running', !!pid());
+if (failed.length) { console.log(`::error::${failed.join('; ')}`); process.exit(1); }

@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { checkForUpdate, UPDATE_URL } from '../web/live-update.js';
 import { remoteUrl } from '../web/native-app.js';
-import { manifest, marketingVersion, PBXPROJ } from '../scripts/app-update.mjs';
-import { fingerprint, RECORD } from '../scripts/native-fingerprint.mjs';
+import { androidVersion, GRADLE, manifest, marketingVersion, PBXPROJ } from '../scripts/app-update.mjs';
+import { ANDROID_RECORD, androidFingerprint, fingerprint, RECORD } from '../scripts/native-fingerprint.mjs';
 import { APP_LEAVES_OUT } from '../vite.config.js';
 
 const SHA = 'a'.repeat(64);
@@ -47,6 +47,20 @@ test('an update built for another native version never installs', async () => {
   const updater = fakeUpdater({ native: '1.1' });
   assert.equal(await checkForUpdate({ updater, fetchFn: serve(good), build: 'c' }), 'other-native');
   assert.deepEqual(updater.calls, ['ready']);
+});
+
+test('Android matches its own version, never the iPhone\'s', async () => {
+  const both = { ...good, native: '1.14', nativeAndroid: '1.0' };
+  assert.equal(await checkForUpdate({ updater: fakeUpdater({ native: '1.0' }), fetchFn: serve(both), build: 'c', android: true }), 'downloaded');
+  assert.equal(await checkForUpdate({ updater: fakeUpdater({ native: '1.14' }), fetchFn: serve(both), build: 'c', android: true }), 'other-native');
+  assert.equal(await checkForUpdate({ updater: fakeUpdater({ native: '1.0' }), fetchFn: serve(both), build: 'c' }), 'other-native');
+  assert.equal(await checkForUpdate({ updater: fakeUpdater({ native: '1.0' }), fetchFn: serve({ ...good, native: '1.0' }), build: 'c', android: true }), 'other-native', 'a manifest from before Android');
+});
+
+test('Android native code that changes needs a new versionName (android/native-version.json)', () => {
+  const record = JSON.parse(readFileSync(ANDROID_RECORD, 'utf8'));
+  assert.equal(androidFingerprint(), record.fingerprint, 'The Android app\'s native side changed: bump versionName in android/app/build.gradle, then run npm run native:version.');
+  assert.equal(androidVersion(readFileSync(GRADLE, 'utf8')), record.versionName, 'versionName changed: run npm run native:version to record it.');
 });
 
 test('the running build is the latest: nothing to do', async () => {
@@ -116,6 +130,7 @@ test('app-update.mjs packages a build: zip, checksum and update.json; refuses a 
   const m = JSON.parse(readFileSync(join(to, 'update.json'), 'utf8'));
   assert.equal(m.version, 'bbbbbbbbbbbb');
   assert.equal(m.native, marketingVersion(readFileSync(PBXPROJ, 'utf8')));
+  assert.equal(m.nativeAndroid, androidVersion(readFileSync(GRADLE, 'utf8')));
   assert.equal(m.sha256, createHash('sha256').update(readFileSync(join(to, 'skelly-bbbbbbbbbbbb.zip'))).digest('hex'));
 
   mkdirSync(join(from, 'data'));

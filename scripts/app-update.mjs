@@ -4,9 +4,9 @@
 //   APP_BUILD=<sha> npx vite build --mode app --outDir dist-app
 //   node scripts/app-update.mjs --from dist-app --to dist/app --version <sha>
 //
-// writes <to>/skelly-<version>.zip and <to>/update.json {version, native, url, sha256}. `native` is
+// writes <to>/skelly-<version>.zip and <to>/update.json {version, native, nativeAndroid, url, sha256}. `native` is
 // the app's MARKETING_VERSION from the Xcode project: an update only reaches app builds with the
-// same one. Only the latest update is published (the Pages site is rebuilt each time), so this adds
+// same one (`nativeAndroid`: the Android app's versionName, the same way). Only the latest update is published (the Pages site is rebuilt each time), so this adds
 // one zip (about 1.5 MB) to the site, not one per publish.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -24,9 +24,17 @@ export function marketingVersion(pbxproj) {
   return all[0];
 }
 
-export function manifest({ version, native, sha256 }) {
+export const GRADLE = 'android/app/build.gradle';
+/** The Android app's versionName. */
+export function androidVersion(gradle) {
+  const all = [...gradle.matchAll(/^\s*versionName "([^"]+)"/gm)].map((m) => m[1]);
+  if (all.length !== 1) throw new Error(`Expected one versionName in ${GRADLE}, found ${JSON.stringify(all)}`);
+  return all[0];
+}
+
+export function manifest({ version, native, nativeAndroid, sha256 }) {
   if (!/^[0-9a-f]{7,40}$/.test(version)) throw new Error(`version should be a commit hash, got ${version}`);
-  return { version, native, url: `${SITE}/app/skelly-${version}.zip`, sha256 };
+  return { version, native, ...(nativeAndroid && { nativeAndroid }), url: `${SITE}/app/skelly-${version}.zip`, sha256 };
 }
 
 function main() {
@@ -44,9 +52,9 @@ function main() {
   writeFileSync(zip, bytes);
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   const native = marketingVersion(readFileSync(PBXPROJ, 'utf8'));
-  const m = manifest({ version, native, sha256 });
+  const m = manifest({ version, native, nativeAndroid: androidVersion(readFileSync(GRADLE, 'utf8')), sha256 });
   writeFileSync(join(to, 'update.json'), JSON.stringify(m, null, 2) + '\n');
-  console.log(`App update ${m.version} for native ${m.native}: ${m.url}`);
+  console.log(`App update ${m.version} for iOS ${m.native} and Android ${m.nativeAndroid}: ${m.url}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();

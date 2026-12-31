@@ -1,0 +1,98 @@
+name: Android app
+
+# Builds the Skelly Android app (Capacitor, android/): the release build, run on an emulator and checked
+# (scripts/android-check.mjs), and the bundle Google Play takes. Nothing is sent to Play from here.
+# The bundle is signed only when the secrets ANDROID_KEYSTORE_B64 (the upload key file, base64) and
+# ANDROID_KEYSTORE_PASSWORD are set, and never on a pull request.
+on:
+  pull_request:
+    paths: [android/**, capacitor.config.json, web/native-app.js, web/app-page.ts, web/app-location.ts, vite.config.js, package.json, .github/workflows/android-app.yml, scripts/android-check.mjs]
+  push:
+    branches: [main]
+    paths: [android/**, .github/workflows/android-app.yml]
+  workflow_dispatch:
+
+concurrency:
+  group: android-app-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # Capacitor 9's CLI needs Node 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run build:app
+        env:
+          APP_BUILD: ${{ github.sha }}
+      - run: npx cap sync android
+      - name: The bundle for Google Play
+        env:
+          ANDROID_VERSION_CODE: ${{ github.run_number }}
+          KEYSTORE: ${{ github.event_name != 'pull_request' && secrets.ANDROID_KEYSTORE_B64 || '' }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ github.event_name != 'pull_request' && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
+        run: |
+          if [ -n "$KEYSTORE" ]; then
+            printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"
+          fi
+          cd android && ./gradlew --no-daemon bundleRelease
+          rm -f "$RUNNER_TEMP/upload.jks"
+          ls -l app/build/outputs/bundle/release
+          sha256sum app/build/outputs/bundle/release/app-release.aab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skelly-android-bundle
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 30
+      # The same release build with the debug key and the web view's debugging socket open, for the check.
+      - name: The test build
+        run: |
+          node -e "const f='android/app/src/main/assets/capacitor.config.json',fs=require('fs'),c=JSON.parse(fs.readFileSync(f));c.android={...c.android,webContentsDebuggingEnabled:true};fs.writeFileSync(f,JSON.stringify(c))"
+          cd android && ./gradlew --no-daemon assembleRelease -PtestSign
+      - name: Let the emulator use the machine's virtualization
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Open it on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            adb install android/app/build/outputs/apk/release/app-release.apk
+            adb shell pm grant com.skellyevents.skelly android.permission.ACCESS_COARSE_LOCATION
+            adb shell pm grant com.skellyevents.skelly android.permission.ACCESS_FINE_LOCATION
+            adb emu geo fix -97.7431 30.2672
+            node scripts/android-check.mjs shots || (adb logcat -d -t 400 '*:E' && exit 1)
+      # Small copies in the log, for whoever can read the log but not download the pictures.
+      - name: The pictures, in the log
+        if: always()
+        run: |
+          for f in shots/*.png; do
+            [ -f "$f" ] || continue
+            echo "PICTURE $(basename "$f") $(convert "$f" -resize 400x -quality 60 jpg:- | base64 -w0)"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-screenshots
+          path: shots/

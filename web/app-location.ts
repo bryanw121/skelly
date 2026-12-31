@@ -30,15 +30,30 @@ export function appGeolocation(ask: Ask, every = EVERY_MS) {
   };
 }
 
+/**
+ * The Android app: the web view's own location works, but its answer to "is it allowed?" doesn't say yes on
+ * the next start, so Skelly wouldn't follow the phone. The app answers that one (MainActivity.java).
+ */
+type AndroidWindow = { SkellyAndroid?: { locationStatus: () => string } };
+export function useAndroidLocation(win: AndroidWindow = globalThis as AndroidWindow, nav: Navigator = navigator): boolean {
+  const app = win.SkellyAndroid;
+  if (!app) return false;
+  answerPermission(nav, async () => app.locationStatus());
+  return true;
+}
+function answerPermission(nav: Navigator, status: () => Promise<unknown>) {
+  const query = nav.permissions?.query?.bind(nav.permissions);
+  Object.defineProperty(nav, 'permissions', { configurable: true, value: {
+    query: (d: PermissionDescriptor) => ((d.name as string) === 'geolocation' ? status().then((state) => ({ state })) : query ? query(d) : Promise.reject(new TypeError('permissions'))),
+  } });
+}
+
 type AppWindow = { webkit?: { messageHandlers?: { skellyLocation?: { postMessage: Ask } } } };
 export function useAppLocation(win: AppWindow = globalThis as AppWindow, nav: Navigator = navigator): boolean {
   const app = win.webkit?.messageHandlers?.skellyLocation;
   if (!app) return false;
   const ask: Ask = (what) => app.postMessage(what);
   Object.defineProperty(nav, 'geolocation', { configurable: true, value: appGeolocation(ask) });
-  const query = nav.permissions?.query?.bind(nav.permissions);
-  Object.defineProperty(nav, 'permissions', { configurable: true, value: {
-    query: (d: PermissionDescriptor) => ((d.name as string) === 'geolocation' ? ask('status').then((state) => ({ state })) : query ? query(d) : Promise.reject(new TypeError('permissions'))),
-  } });
+  answerPermission(nav, () => ask('status'));
   return true;
 }

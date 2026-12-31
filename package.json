@@ -23,6 +23,7 @@
     "native:version": "node scripts/native-fingerprint.mjs --write"
   },
   "dependencies": {
+    "@capacitor/android": "^9.1.0",
     "@capacitor/core": "^9.1.0",
     "@capacitor/ios": "^9.1.0",
     "@capacitor/push-notifications": "^9.0.2",

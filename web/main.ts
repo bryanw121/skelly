@@ -149,7 +149,7 @@ showAll.addEventListener('change', () => { state.showAll = showAll.checked; save
 
 home = createHome({
   st: state, events: regionEvents, markets: () => { const city = cityId(); return eventsData.markets().filter((m) => m.region === city); }, full: eventsData.full, need: eventsData.need, search: eventsData.search, waiting: eventsData.waiting, error: () => eventsData.error, regionName: () => data.region?.name ?? 'this city', generatedAt: () => eventsData.feed?.generatedAt ?? null,
-  today, nowMin: () => clock.live().minutes, here: () => here, town: shell.town, dataBase: DATA, tz, ios: IOS, inApp: document.documentElement.classList.contains('app'), usageRegion: usage.region,
+  today, nowMin: () => clock.live().minutes, here: () => here, town: shell.town, dataBase: DATA, tz, ios: IOS, inApp: document.documentElement.classList.contains('app-push'), usageRegion: usage.region,
   calendar: eventsPanel.calendar, toSports: () => shell.go('sports'), changed, redraw: () => render(), syncUrl, locate: () => $('nearest').click(),
 });
 

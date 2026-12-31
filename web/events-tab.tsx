@@ -64,7 +64,7 @@ export type HomeCtx = {
   syncUrl: () => void;
   locate: () => void; // the Where? sheet's "Use my location"
   ios: boolean;
-  inApp: boolean; // the iOS app (web/native-app.js): push notifications (#376)
+  inApp: boolean; // an app that can notify (html.app-push, web/native-app.js): push notifications (#376)
   usageRegion: () => string | undefined; // the city usage events name
 };
 

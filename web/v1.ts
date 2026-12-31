@@ -1,6 +1,7 @@
 // The site's door to its data (#330): /v1 with a visitor token (lib/gate.js), one city at a time,
 // counted and limited. Published files (data/) go away one by one as their readers move here
 // (test/published-reads.test.mjs).
+import { appPage } from './app-page.ts';
 import { OWN_HOST } from './pages.js';
 
 type Token = { token: string; expiresAt: string };
@@ -12,12 +13,12 @@ const WAIT_MS = 8000;    // longer than /v1 waits for its own database
 const MAX_PAGES = 40;
 
 /**
- * Where /v1 answers this page: on the site's own addresses and in the iOS app (a page not served
- * over http(s), which asks skellyevents.com: every page of it, also those without web/native-app.js).
+ * Where /v1 answers this page: on the site's own addresses and in the apps (web/app-page.ts,
+ * which ask skellyevents.com: every page of it, also those without web/native-app.js).
  * Null on GitHub Pages and local copies, which have no functions; tests turn it on with `pref`.
  */
 export const v1Base = (loc: { protocol: string; hostname: string }, pref: string | null = null) =>
-  (!/^(https?|file):$/.test(loc.protocol) ? 'https://skellyevents.com/v1/' : pref === 'on' || OWN_HOST.test(loc.hostname) ? '/v1/' : null);
+  (appPage(loc) ? 'https://skellyevents.com/v1/' : pref === 'on' || OWN_HOST.test(loc.hostname) ? '/v1/' : null);
 
 export function createV1({ base, fetch: f = (u, o) => fetch(u, o), store = null, now = Date.now }: {
   base: string; fetch?: (url: string, init?: RequestInit) => Promise<Response>; store?: Store | null; now?: () => number;

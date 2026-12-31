@@ -10,6 +10,7 @@ import { frameAround, inBox, nearestTown, townGroups } from '../../lib/near.js';
 import { glyphUrls } from './glyphs';
 import { drawMapNear, drawMapLocate } from '../components/MapNear';
 import { track } from '../usage.js';
+import { androidPage, appPage } from '../app-page.ts';
 import type { createRetry, Retry } from '../retry';
 
 type Box = [number, number, number, number]; // west, south, east, north
@@ -422,7 +423,7 @@ export function createMap(ctx: MapContext, pagesBase: string) {
   function report(stage: string, error = '', ms?: number) {
     if (reported.has(stage)) return;
     reported.add(stage);
-    track('map', { stage, error, ms, app: /^https?:$/.test(location.protocol) ? 'web' : 'ios', region: ctx.region()?.id ?? '' });
+    track('map', { stage, error, ms, app: androidPage() ? 'android' : appPage() ? 'ios' : 'web', region: ctx.region()?.id ?? '' });
   }
   function close() { if (ctx.pick()) { ctx.setPick(null); ctx.save(); if (!showPick()) ctx.drawPick(); } }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ctx.pick() && !document.querySelector('dialog.sheet[open]')) close(); });
