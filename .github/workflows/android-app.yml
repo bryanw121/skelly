@@ -87,10 +87,14 @@ jobs:
       - name: The pictures, in the log
         if: always()
         run: |
-          for f in shots/*.png; do
-            [ -f "$f" ] || continue
-            echo "PICTURE $(basename "$f") $(convert "$f" -resize 400x -quality 60 jpg:- | base64 -w0)"
-          done
+          python3 -m pip install --quiet --break-system-packages pillow
+          python3 - <<'EOF'
+          import base64, glob, io, os
+          from PIL import Image
+          for f in sorted(glob.glob('shots/*.png')):
+              im = Image.open(f).convert('RGB'); im.thumbnail((400, 1000)); b = io.BytesIO(); im.save(b, 'JPEG', quality=60)
+              print('PICTURE', os.path.basename(f), base64.b64encode(b.getvalue()).decode())
+          EOF
       - uses: actions/upload-artifact@v4
         if: always()
         with:

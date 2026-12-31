@@ -38,6 +38,7 @@ async function page() {
   });
 }
 const failed = [];
+let js = null;
 const check = (name, ok, got = '') => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${got === '' ? '' : `: ${JSON.stringify(got)}`}`); if (!ok) failed.push(name); };
 
 /** Why it stopped: the crash log, and what the app said. */
@@ -46,8 +47,8 @@ const why = () => { console.log(adb('logcat', '-d', '-b', 'crash').slice(-6000))
 console.log(adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`));
 try {
   await until('the app runs', pid, 30_000);
-  const js = await until('the page answers', page);
-  const events = await until('events are listed', () => js("document.querySelectorAll('.ev-what').length"));
+  js = await until('the page answers', page);
+  const events = await until('events are listed', () => js("document.querySelectorAll('.ev').length"));
   check('events are listed', events > 0, events);
   check('the page knows it is the app', await js("document.documentElement.classList.contains('app')"));
   check('no notifications bell', !(await js("document.documentElement.classList.contains('app-push')")));
@@ -70,4 +71,8 @@ try {
   picture('3-back');
 } catch (e) { check(e.message, false); picture('failed'); }
 check('it is still running', !!pid());
+if (failed.length && js) {
+  console.log('on screen:', await js("JSON.stringify({url:location.href,cls:document.documentElement.className,ua:navigator.userAgent,text:document.body.innerText.slice(0,900)})").catch(String));
+  console.log('asked:', await js("Promise.all(['https://skellyevents.com/v1/','https://skellyevents.com/api/where','https://bryanw121.github.io/skelly/maps/maps.json'].map(u=>fetch(u).then(async r=>u+' '+r.status+' '+(await r.text()).slice(0,150),e=>u+' '+e))).then(a=>a.join('\\n'))").catch(String));
+}
 if (failed.length) { why(); console.log(`::error::${failed.join('; ')}`); process.exit(1); }
