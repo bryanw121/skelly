@@ -48,7 +48,7 @@ console.log(adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`));
 try {
   await until('the app runs', pid, 30_000);
   js = await until('the page answers', page);
-  const events = await until('events are listed', () => js("document.querySelectorAll('.ev').length"));
+  const events = await until('events are listed', () => js("document.querySelectorAll('.ev-row').length"));
   check('events are listed', events > 0, events);
   check('the page knows it is the app', await js("document.documentElement.classList.contains('app')"));
   check('no notifications bell', !(await js("document.documentElement.classList.contains('app-push')")));
