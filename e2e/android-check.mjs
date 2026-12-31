@@ -11,6 +11,8 @@ mkdirSync(out, { recursive: true });
 const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 64e6 }).trim();
 const sleep = (ms) => new Promise((r) => { setTimeout(r, ms); });
 const pid = () => { try { return adb('shell', 'pidof', APP); } catch { return ''; } };
+/** The emulator's home screen hangs on a slow machine, and its "isn't responding" box covers Skelly and takes the Back press. */
+const clearScreen = () => { try { adb('shell', 'am', 'force-stop', 'com.google.android.apps.nexuslauncher'); } catch { /* another image, another launcher */ } };
 const picture = (name) => writeFileSync(`${out}/${name}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 64e6 }));
 async function until(what, fn, ms = 90_000) {
   const end = Date.now() + ms;
@@ -45,6 +47,7 @@ const check = (name, ok, got = '') => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${n
 /** Why it stopped: the crash log, and what the app said. */
 const why = () => { console.log(adb('logcat', '-d', '-b', 'crash').slice(-6000)); try { console.log(adb('logcat', '-d').split('\n').filter((l) => /capacitor|skelly/i.test(l)).slice(-40).join('\n').slice(-5000)); } catch { /* the log was cut off */ } };
 
+clearScreen();
 console.log(adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`));
 try {
   await until('the app runs', pid, 30_000);
@@ -61,9 +64,11 @@ try {
   check('no service worker', (await js('navigator.serviceWorker.getRegistrations().then(r=>r.length)')) === 0);
   const top = await js("(()=>{const p=parseFloat(getComputedStyle(document.documentElement).paddingTop);return {pad:p,screen:screen.height,inner:innerHeight}})()");
   console.log('top of the page', JSON.stringify(top));
+  clearScreen(); await sleep(1500);
   picture('1-events');
   await js("document.querySelector('.hm-open').click()");
   await until('an event opens', () => js("document.querySelectorAll('dialog[open]').length"), 15_000);
+  await sleep(1500);
   picture('1-event');
   adb('shell', 'input', 'keyevent', '4');
   check('Back closes the event', await until('the sheet closes', async () => (await js("document.querySelectorAll('dialog[open]').length")) === 0, 15_000).catch(() => false));
@@ -71,11 +76,13 @@ try {
   check('there is a Map button', button);
   await until('the map draws', () => js("!!document.querySelector('.maplibregl-canvas')"), 60_000).then(() => check('the map draws', true), (e) => check('the map draws', false, e.message));
   await sleep(12_000);
+  clearScreen(); await sleep(1500);
   picture('2-map');
   adb('shell', 'input', 'keyevent', '4');
   check('Back leaves the map for the list', await until('the list', () => js("!document.body.classList.contains('layout-map')"), 15_000).catch(() => false));
   await js("document.querySelector('[data-tab-go=\"openplay\"],[data-tab-go=\"sports\"]')?.click()");
   await sleep(6000);
+  clearScreen(); await sleep(1500);
   picture('3-sports');
 } catch (e) { check(e.message, false); picture('failed'); }
 check('it is still running', !!pid());
