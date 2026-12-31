@@ -66,7 +66,7 @@ try {
   picture('1-event');
   adb('shell', 'input', 'keyevent', '4');
   check('Back closes the event', await until('the sheet closes', async () => (await js("document.querySelectorAll('dialog[open]').length")) === 0, 15_000).catch(() => false));
-  const button = await js("(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent&&/^\\W*Map\\W*$/.test(b.textContent.trim()));if(b)b.click();return !!b})()");
+  const button = await js("(()=>{const b=document.querySelector('#mapFab button');b?.click();return !!b})()");
   check('there is a Map button', button);
   await until('the map draws', () => js("!!document.querySelector('.maplibregl-canvas')"), 60_000).then(() => check('the map draws', true), (e) => check('the map draws', false, e.message));
   await sleep(12_000);
