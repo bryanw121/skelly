@@ -1,9 +1,9 @@
 {
- "recordedAt": "2026-12-25T17:23:45.213Z",
+ "recordedAt": "2027-01-01T18:31:38.101Z",
  "meta": {
   "unit": "events:visit-austin",
-  "now": "2026-12-25T17:23:45.213Z",
-  "count": 5
+  "now": "2027-01-01T18:31:38.101Z",
+  "count": 3
  },
  "requests": [
   {
@@ -29,10 +29,24 @@
   },
   {
    "method": "GET",
+   "url": "https://www.austintexas.org/event/spurs-austin-international-half-marathon/386078/",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "26176bb9a860.html"
+  },
+  {
+   "method": "GET",
    "url": "https://www.austintexas.org/event/blue-genie-art-bazaar/376404/",
    "status": 200,
    "contentType": "text/html",
    "body": "a9bee6ff27bb.html"
+  },
+  {
+   "method": "GET",
+   "url": "https://www.austintexas.org/event/miracle-on-5th-street-christmas-pop-up-bar/380007/",
+   "status": 200,
+   "contentType": "text/html",
+   "body": "dc08cb2948a3.html"
   },
   {
    "method": "GET",
@@ -78,17 +92,10 @@
   },
   {
    "method": "GET",
-   "url": "https://www.austintexas.org/event/spurs-austin-international-half-marathon/386078/",
+   "url": "https://www.austintexas.org/event/austins-new-year/383808/",
    "status": 200,
    "contentType": "text/html",
-   "body": "26176bb9a860.html"
-  },
-  {
-   "method": "GET",
-   "url": "https://www.austintexas.org/event/austin-mlk-day-march-festival-and-food-drive/377820/",
-   "status": 200,
-   "contentType": "text/html",
-   "body": "3995d5078e73.html"
+   "body": "c274fc47253b.html"
   },
   {
    "method": "GET",
